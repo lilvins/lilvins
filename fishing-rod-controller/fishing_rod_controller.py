@@ -112,10 +112,12 @@ HANDLE_PROFILE = [(-140.0, 14.5), (-132.0, 16.3), (-112.0, 18.8), (-90.0, 19.5),
 SPIGOT_D, SPIGOT_LEN = 28.0, 14.0     # codolo che entra nella testa
 FLANGE_D, FLANGE_T = 32.0, 4.0        # flangia di ritegno in punta al codolo
 FLANGE_FLAT = 13.0                    # mezza altezza tra i due piani antirotazione
-CABLE_D = 5.0            # diametro del cavo USB: il tappo lo stringe (misura il tuo)
+CABLE_D = 5.0            # diametro del cavo USB (misura il tuo)
+CABLE_EXIT = "punta"     # "punta": il cavo esce dal naso della testa; "manico": esce dal tappo del manico
+CABLE_GRIP = 0.4         # il foro e' piu' stretto del cavo di questo valore: i gusci lo stringono
 
 # --- punta canna (opzionale) --------------------------------------------------
-ROD_TIP = True
+ROD_TIP = False          # punta a sfera ("antenna") sul naso della testa
 ROD_PEG_D, ROD_PEG_LEN = 10.0, 14.0
 ROD_FLANGE_D, ROD_FLANGE_T = 14.0, 3.0
 ROD_LEN = 62.0
@@ -341,6 +343,14 @@ def socket_negative() -> Solid:
     return fuse(sp, fl, bore, mouth)
 
 
+def cable_exit_negative() -> Solid:
+    """Foro per il cavo USB sul naso della testa, a cavallo dei due gusci (che lo stringono)."""
+    r = (CABLE_D - CABLE_GRIP) / 2
+    hole = cyl_x(0, 0, CAV_X1 - 6.0, HEAD_LEN + 1.0, r)
+    flare = cone_x(0, 0, HEAD_LEN - 1.0, HEAD_LEN + 0.01, r, r + 1.0)          # bordo esterno smussato
+    return fuse(hole, flare)
+
+
 def rod_socket_negative() -> Solid:
     x_peg0 = HEAD_LEN - ROD_PEG_LEN
     peg = cyl_x(0, 0, x_peg0 - 0.1, HEAD_LEN + 1.0, ROD_PEG_D / 2 + FIT)
@@ -384,6 +394,8 @@ def build_head():
     negs = [socket_negative()]                       # sede manico + passaggio cavo
     if ROD_TIP:
         negs.append(rod_socket_negative())           # sede della punta
+    elif CABLE_EXIT == "punta":
+        negs.append(cable_exit_negative())           # uscita del cavo dal naso
 
     # ---------------- guscio inferiore ----------------
     posts_b = [cyl_z(x, y, -60.0, 0.0, POST_BOTTOM_D / 2) for (x, y) in SCREWS]            # viti
@@ -468,9 +480,10 @@ def build_butt_cap() -> Solid:
     prof = [(xb + 8.0, 0.0), (xb + 8.0, r_plug - 0.6), (xb + 7.4, r_plug), (xb, r_plug), (xb, r_out),
             (xb - 1.5, r_out), (xb - 4.0, r_out - 2.5), (xb - 5.0, r_out - 6.0), (xb - 5.0, 0.0)]
     cap = revolve_x(prof)
-    cap = cut(cap,
-              cyl_x(0, 0, xb - 6.0, xb + 9.0, CABLE_D / 2),
-              box(xb - 6.0, xb + 9.0, -(CABLE_D - 0.8) / 2, (CABLE_D - 0.8) / 2, -BIG, 0.0))
+    if CABLE_EXIT == "manico":
+        cap = cut(cap,
+                  cyl_x(0, 0, xb - 6.0, xb + 9.0, CABLE_D / 2),
+                  box(xb - 6.0, xb + 9.0, -(CABLE_D - 0.8) / 2, (CABLE_D - 0.8) / 2, -BIG, 0.0))
     return cap.clean()
 
 

@@ -17,7 +17,7 @@ encoder rotativo (opzionale).
 
 | File | A cosa serve |
 |---|---|
-| `out/fishing_rod_controller.step` | **Da aprire in Autodesk Fusion.** I 7 pezzi da stampare, senza colori. I componenti non ci sono: restano solo i fori e le sedi per montarli |
+| `out/fishing_rod_controller.step` | **Da aprire in Autodesk Fusion.** I 6 pezzi da stampare, senza colori. I componenti non ci sono: restano solo i fori e le sedi per montarli |
 | `out/stl/*.stl` | Un STL per pezzo, pronto per lo slicer (in posizione di montaggio: va orientato) |
 | `fishing_rod_controller.py` | Sorgente parametrico (CadQuery): cambi i numeri in cima e rigeneri tutto |
 | `viewer/` | Visualizzatore 3D per browser (dati in `scene.json`) |
@@ -37,7 +37,7 @@ script (vedi sotto).
 
 | | |
 |---|---|
-| Lunghezza totale | 416 mm (347 mm senza la punta) |
+| Lunghezza totale | 347 mm |
 | Testa | 202 × 77 × 48 mm |
 | Manico | 140 mm, Ø 29–39 mm |
 | Fori sul piano comandi | 22,3 mm (22 + 0,3 di gioco per la stampa) |
@@ -56,10 +56,10 @@ parametri indicati e rigenerare.**
 | Analogico | Modulo tipo KY-023 / "PS2" (PCB 34 × 26 mm, fori 26,67 × 20,32), corsa ±23° | `JOY_*` |
 | Pulsante | Arcade a scatto per foro da 22 mm, corpo profondo fino a 30 mm, ghiera fino a 27,5 mm | `BTN_*` |
 | Mulinello | Encoder rotativo EC11 / KY-040, boccola M7, albero Ø 6 a "D" | `REEL`, `ENC_*`, `CRANK_*` |
-| Cavo | USB-A / USB-B, passa dentro il manico ed esce dal tappo | `HANDLE_BORE_D`, `CABLE_D` |
+| Cavo | USB-A / USB-B Ø 5 mm, esce da un foro sul naso della testa (al posto della vecchia punta) | `CABLE_EXIT`, `CABLE_D` |
 
 Il mulinello non era nella richiesta iniziale: si toglie con `REEL = False`, si sposta a
-sinistra con `REEL_SIDE = +1`. La punta della canna si toglie con `ROD_TIP = False`.
+sinistra con `REEL_SIDE = +1`. La punta a sfera è tolta (`ROD_TIP = False`); con `CABLE_EXIT = "manico"` il cavo torna a uscire dal tappo.
 
 ## Pezzi da stampare
 
@@ -69,7 +69,6 @@ sinistra con `REEL_SIDE = +1`. La punta della canna si toglie con `ROD_TIP = Fal
 | `testa_guscio_inferiore` | Pancia sul piatto, bordo in alto | Sotto i fianchi arrotondati, dal piatto |
 | `manico` | In piedi, fondo sul piatto | Anello sotto la flangia in cima (sporge 2 mm) |
 | `tappo_manico` | Faccia esterna sul piatto | No |
-| `punta_canna` | In piedi, flangia sul piatto | Sotto il collare, dal piatto |
 | `manovella` | Braccio piatto sul piatto, mozzo in alto | No |
 | `pomello` | Punta in basso, perno in alto (con brim) | No |
 
@@ -90,13 +89,14 @@ Strato 0,2 mm, 3 perimetri, riempimento 15–20 %. PLA o PETG vanno bene.
    entra da sotto nella sede sferica), inserisci il pulsante dall'alto, fissa l'encoder
    nella piazzola laterale con il suo dado.
 2. Guscio inferiore: avvita l'Arduino sulle 4 colonnine, con la presa USB verso il manico.
-3. Infila il cavo USB nel manico partendo dal lato testa (la spina USB-A passa nel canale
-   da 22 mm) e collega la spina USB-B all'Arduino.
+3. Collega la spina USB-B all'Arduino. Il cavo fa una curva verso il manico, torna in
+   avanti passando sopra la scheda (sul lato sinistro, lontano dal pulsante) e si appoggia
+   nel mezzo foro sul naso del guscio inferiore. Con un cavo USB-B a 90° la curva è più comoda.
 4. Collega i cavetti (vedi sotto).
-5. Appoggia il codolo del manico e la punta nelle loro sedi del guscio inferiore: la
+5. Appoggia il codolo del manico nella sua sede del guscio inferiore: la
    flangia del manico ha due piani che gli impediscono di ruotare.
-6. Chiudi con il guscio superiore e stringi le 6 viti da sotto.
-7. Incastra il cavo nella fessura del tappo e premi il tappo in fondo al manico.
+6. Chiudi con il guscio superiore e stringi le 6 viti da sotto: il foro sul naso stringe il cavo.
+7. Premi il tappo in fondo al manico.
 8. Incolla l'impugnatura nel foro all'estremità della manovella e infila la manovella sull'albero
    dell'encoder.
 
