@@ -2,7 +2,8 @@
 
 Controller a forma di canna da pesca da stampare in 3D, con dentro un **Arduino Uno**,
 un **analogico** (foro Ø 22 mm) e **un pulsante arcade** (foro Ø 22 mm). Sul fianco destro
-c'è una manovella da mulinello montata su un encoder rotativo (opzionale).
+c'è una manovella da mulinello a un braccio, con un'impugnatura cilindrica orizzontale, montata su un
+encoder rotativo (opzionale).
 
 ![Vista d'insieme](preview/01_vista.jpg)
 
@@ -16,8 +17,7 @@ c'è una manovella da mulinello montata su un encoder rotativo (opzionale).
 
 | File | A cosa serve |
 |---|---|
-| `out/fishing_rod_controller.step` | **Da aprire in Autodesk Fusion.** Assieme completo: 8 pezzi da stampare + ingombri dei componenti (`REF_...`) |
-| `out/fishing_rod_controller_print.step` | Solo gli 8 pezzi da stampare |
+| `out/fishing_rod_controller.step` | **Da aprire in Autodesk Fusion.** I 7 pezzi da stampare, senza colori. I componenti non ci sono: restano solo i fori e le sedi per montarli |
 | `out/stl/*.stl` | Un STL per pezzo, pronto per lo slicer (in posizione di montaggio: va orientato) |
 | `fishing_rod_controller.py` | Sorgente parametrico (CadQuery): cambi i numeri in cima e rigeneri tutto |
 | `viewer/` | Visualizzatore 3D per browser (dati in `scene.json`) |
@@ -27,9 +27,7 @@ c'è una manovella da mulinello montata su un encoder rotativo (opzionale).
 
 1. Scarica `out/fishing_rod_controller.step` sul computer.
 2. In Fusion: **File > Apri > Apri dal mio computer** e scegli il file.
-3. Ogni pezzo arriva come corpo separato con il suo nome. I corpi `REF_...` sono solo
-   ingombri di controllo (Arduino, joystick, pulsante, encoder, spina USB): nascondili o
-   eliminali quando non servono.
+3. Ogni pezzo arriva come corpo separato con il suo nome.
 
 Lo STEP contiene solidi "fermi", senza cronologia: in Fusion puoi forare, tagliare,
 raccordare e aggiungere dettagli, ma le quote di base si cambiano più comodamente dallo
@@ -45,7 +43,7 @@ script (vedi sotto).
 | Fori sul piano comandi | 22,3 mm (22 + 0,3 di gioco per la stampa) |
 | Parete dei gusci | 2,5 mm, piano comandi 3 mm |
 | Pezzo più lungo da stampare | 202 mm (entra su un piano 220 × 220) |
-| Volume totale dei pezzi | 248 cm³ pieni (indicativamente 180–220 g di PLA) |
+| Volume totale dei pezzi | 244 cm³ pieni (indicativamente 180–220 g di PLA) |
 
 ## Componenti previsti
 
@@ -73,7 +71,7 @@ sinistra con `REEL_SIDE = +1`. La punta della canna si toglie con `ROD_TIP = Fal
 | `tappo_manico` | Faccia esterna sul piatto | No |
 | `punta_canna` | In piedi, flangia sul piatto | Sotto il collare, dal piatto |
 | `manovella` | Braccio piatto sul piatto, mozzo in alto | No |
-| `pomello_1`, `pomello_2` | Punta in basso, perno in alto (con brim) | No |
+| `pomello` | Punta in basso, perno in alto (con brim) | No |
 
 Strato 0,2 mm, 3 perimetri, riempimento 15–20 %. PLA o PETG vanno bene.
 
@@ -99,7 +97,7 @@ Strato 0,2 mm, 3 perimetri, riempimento 15–20 %. PLA o PETG vanno bene.
    flangia del manico ha due piani che gli impediscono di ruotare.
 6. Chiudi con il guscio superiore e stringi le 6 viti da sotto.
 7. Incastra il cavo nella fessura del tappo e premi il tappo in fondo al manico.
-8. Incolla i due pomelli nei fori della manovella e infila la manovella sull'albero
+8. Incolla l'impugnatura nel foro all'estremità della manovella e infila la manovella sull'albero
    dell'encoder.
 
 ### Collegamenti suggeriti

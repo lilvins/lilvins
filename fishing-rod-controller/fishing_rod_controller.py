@@ -5,8 +5,8 @@ Fishing rod controller - modello CAD parametrico (CadQuery / OpenCascade).
 Genera i pezzi stampabili del controller e gli ingombri di riferimento dei
 componenti (Arduino Uno, joystick, pulsante, encoder, spina USB), poi esporta:
 
-    out/fishing_rod_controller.step      assieme completo per Autodesk Fusion
-    out/fishing_rod_controller_print.step  solo i pezzi da stampare
+    out/fishing_rod_controller.step      pezzi da stampare per Autodesk Fusion (senza colori
+                                         e senza i componenti: restano solo le loro sedi)
     out/stl/<pezzo>.stl                  un STL per ogni pezzo da stampare
     viewer/scene.json                    mesh per il viewer 3D (viewer/index.html)
 
@@ -506,15 +506,14 @@ def build_crank() -> Solid:
     # braccio "a stadio": rettangolo lungo la direzione della manovella + estremita' tonde
     (tx, tz) = crank_axes()[1]
     corners = [Vector(REEL_X + sa * CRANK_R * ax + st * hw * tx, ya0, REEL_Z + sa * CRANK_R * az + st * hw * tz)
-               for sa, st in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+               for sa, st in ((0, -1), (1, -1), (1, 1), (0, 1))]      # braccio singolo: dal mozzo a un'estremita' 
     arm = Solid.extrudeLinear(cq.Face.makeFromWires(Wire.makePolygon(corners, close=True)),
                               Vector(0, CRANK_ARM_T, 0))
     body = fuse(hub, arm)
-    ends = []
-    for s_ in (-1, 1):
-        cx, cz = REEL_X + s_ * CRANK_R * ax, REEL_Z + s_ * CRANK_R * az
-        ends.append((cx, cz))
-        body = body.fuse(cyl_y(cx, cz, ya0, ya1, hw))
+    body = body.fuse(cyl_y(REEL_X, REEL_Z, ya0, ya1, hw))          # estremita' tonda sul mozzo
+    cx, cz = REEL_X + CRANK_R * ax, REEL_Z + CRANK_R * az
+    ends = [(cx, cz)]
+    body = body.fuse(cyl_y(cx, cz, ya0, ya1, hw))
     # foro a "D" per l'albero dell'encoder
     rd = (ENC_SHAFT_D + PRINT_TOL) / 2
     flat = ENC_D_FLAT - ENC_SHAFT_D / 2 + PRINT_TOL / 2
@@ -528,17 +527,15 @@ def build_crank() -> Solid:
     return reel_side(body.clean())
 
 
-def build_knobs():
+def build_knob() -> Solid:
+    """Impugnatura: un cilindro orizzontale (asse Y) con perno che entra nel braccio."""
     (ax, az), _ = crank_axes()
-    r = KNOB_D / 2
-    prof = [(0.0, -CRANK_ARM_T), (2.5, -CRANK_ARM_T), (2.5, 0.0), (r - 1.2, 0.0), (r, 3.0), (r, KNOB_L - 9.0),
-            (r - 0.9, KNOB_L - 3.0), (r - 3.2, KNOB_L), (0.0, KNOB_L)]
+    r, ch = KNOB_D / 2, 1.0
+    prof = [(0.0, -CRANK_ARM_T), (2.5, -CRANK_ARM_T), (2.5, 0.0), (r, 0.0), (r, KNOB_L - ch),
+            (r - ch, KNOB_L), (0.0, KNOB_L)]
     base = cq.Workplane("XY").polyline(prof).close().revolve(360.0, (0, 0, 0), (0, 1, 0)).val()
-    out = []
-    for s in (-1, 1):
-        cx, cz = REEL_X + s * CRANK_R * ax, REEL_Z + s * CRANK_R * az
-        out.append(reel_side(base.moved(cq.Location(Vector(cx, CRANK_Y1, cz)))))
-    return out
+    cx, cz = REEL_X + CRANK_R * ax, REEL_Z + CRANK_R * az
+    return reel_side(base.moved(cq.Location(Vector(cx, CRANK_Y1, cz))))
 
 
 # =============================================================================
@@ -673,7 +670,6 @@ def wiring_keepouts():
 # COSTRUZIONE COMPLETA
 # =============================================================================
 GREY = (0.86, 0.85, 0.80)
-GREY2 = (0.80, 0.79, 0.74)
 DARK = (0.23, 0.25, 0.28)
 ORANGE = (0.95, 0.47, 0.13)
 PCB = (0.00, 0.42, 0.46)
@@ -729,17 +725,15 @@ def build_all(cache_dir: Path | None = None):
     t0 = time.time()
     bottom, top, cav = build_head_cached(cache_dir)
     print(f"  testa pronta in {time.time() - t0:.1f} s")
-    parts["testa_guscio_inferiore"] = (bottom, GREY2, "print")
+    parts["testa_guscio_inferiore"] = (bottom, GREY, "print")
     parts["testa_guscio_superiore"] = (top, GREY, "print")
     parts["manico"] = (build_handle(), GREY, "print")
-    parts["tappo_manico"] = (build_butt_cap(), ORANGE, "print")
+    parts["tappo_manico"] = (build_butt_cap(), GREY, "print")
     if ROD_TIP:
-        parts["punta_canna"] = (build_rod_tip(), DARK, "print")
+        parts["punta_canna"] = (build_rod_tip(), GREY, "print")
     if REEL:
-        parts["manovella"] = (build_crank(), DARK, "print")
-        k1, k2 = build_knobs()
-        parts["pomello_1"] = (k1, ORANGE, "print")
-        parts["pomello_2"] = (k2, ORANGE, "print")
+        parts["manovella"] = (build_crank(), GREY, "print")
+        parts["pomello"] = (build_knob(), GREY, "print")
         parts["REF_encoder"] = (ref_encoder(), METAL, "ref")
     board, comps = ref_uno()
     parts["REF_arduino_uno_scheda"] = (board, PCB, "ref")
@@ -871,14 +865,17 @@ def run_checks(parts, cav) -> bool:
 def export_all(parts, outdir: Path):
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "stl").mkdir(exist_ok=True)
-    for fname, kinds in (("fishing_rod_controller.step", ("print", "ref")),
-                         ("fishing_rod_controller_print.step", ("print",))):
-        assy = cq.Assembly(name=fname.rsplit(".", 1)[0])
-        for name, (shape, color, kind) in parts.items():
-            if kind in kinds:
-                assy.add(shape, name=name, color=cq.Color(*color))
-        assy.export(str(outdir / fname))
-        print(f"  scritto {outdir / fname}")
+    # solo i pezzi da stampare (le sedi dei componenti restano, i componenti no), senza colori
+    fname = "fishing_rod_controller.step"
+    assy = cq.Assembly(name=fname.rsplit(".", 1)[0])
+    for name, (shape, _, kind) in parts.items():
+        if kind == "print":
+            assy.add(shape, name=name)
+    assy.export(str(outdir / fname))
+    old = outdir / "fishing_rod_controller_print.step"
+    if old.exists():
+        old.unlink()
+    print(f"  scritto {outdir / fname}")
     for name, (shape, _, kind) in parts.items():
         if kind == "print":
             write_stl(shape, outdir / "stl" / f"{name}.stl")
@@ -888,7 +885,7 @@ def export_all(parts, outdir: Path):
 LABELS = {
     "testa_guscio_inferiore": "Testa, guscio inferiore", "testa_guscio_superiore": "Testa, guscio superiore",
     "manico": "Manico", "tappo_manico": "Tappo del manico", "punta_canna": "Punta della canna",
-    "manovella": "Manovella del mulinello", "pomello_1": "Pomello", "pomello_2": "Pomello",
+    "manovella": "Manovella del mulinello", "pomello": "Impugnatura della manovella",
     "REF_encoder": "Encoder rotativo (mulinello)", "REF_arduino_uno_scheda": "Arduino Uno",
     "REF_arduino_uno_componenti": "Arduino Uno", "REF_spina_usb_b": "Spina USB-B",
     "REF_joystick_modulo": "Modulo joystick", "REF_joystick_cappuccio": "Joystick analogico",
@@ -897,7 +894,7 @@ LABELS = {
 EXPLODE = {   # spostamento (mm, assi del modello) con esploso al 100 %
     "testa_guscio_inferiore": (0, 0, -55), "testa_guscio_superiore": (0, 0, 60), "manico": (-45, 0, 0),
     "tappo_manico": (-75, 0, 0), "punta_canna": (40, 0, 0), "manovella": (0, 45 * REEL_SIDE, 60),
-    "pomello_1": (0, 75 * REEL_SIDE, 60), "pomello_2": (0, 75 * REEL_SIDE, 60),
+    "pomello": (0, 75 * REEL_SIDE, 60),
     "REF_encoder": (0, 14 * REEL_SIDE, 60), "REF_spina_usb_b": (-30, 0, 0),
     "REF_joystick_modulo": (0, 0, 28), "REF_joystick_cappuccio": (0, 0, 88),
     "REF_pulsante_corpo": (0, 0, 125), "REF_pulsante_tasto": (0, 0, 125),
