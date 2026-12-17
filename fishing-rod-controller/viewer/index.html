@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishing rod controller 3D</title>
+<meta name="claude:search" content="Viewer 3D interattivo del modello CAD di un controller a forma di canna da pesca con Arduino Uno, joystick analogico e pulsante arcade. Si ruota e si ingrandisce il modello con le dita, si nascondono i componenti, si rendono trasparenti i gusci, si apre una sezione e si separano i pezzi in vista esplosa. Toccando un pezzo compare il suo nome. Anteprima del progetto da aprire poi in Autodesk Fusion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+<style>
+:root {
+  /* tavola tecnica: carta grigio-fredda, inchiostro blu-nero, accento arancio come i pomelli */
+  --paper: #e6e9ec;
+  --paper-2: #d9dde2;
+  --ink: #1b232e;
+  --ink-soft: #55606e;
+  --panel: rgba(250, 251, 252, 0.88);
+  --line: rgba(27, 35, 46, 0.18);
+  --accent: #d9560f;
+  --edge: #1b232e;
+  --font-label: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161b21; --paper-2: #1f262e; --ink: #e7eaee; --ink-soft: #9aa5b3;
+    --panel: rgba(28, 34, 42, 0.88); --line: rgba(231, 234, 238, 0.2); --accent: #ff8a3d; --edge: #0b0e12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #161b21; --paper-2: #1f262e; --ink: #e7eaee; --ink-soft: #9aa5b3;
+  --panel: rgba(28, 34, 42, 0.88); --line: rgba(231, 234, 238, 0.2); --accent: #ff8a3d; --edge: #0b0e12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: radial-gradient(120% 90% at 50% 35%, var(--paper) 0%, var(--paper-2) 100%);
+  color: var(--ink); font-family: var(--font-label); font-size: 16px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+#stage { position: relative; flex: 1 1 auto; min-height: 0; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+#view:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+
+#titleblock {
+  position: absolute; left: 16px; top: 16px; max-width: min(360px, calc(100% - 32px));
+  background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+  padding: 10px 12px; backdrop-filter: blur(6px); pointer-events: none;
+}
+#titleblock h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: 0.02em; text-wrap: balance; }
+#titleblock dl { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
+#titleblock dt { color: var(--ink-soft); }
+#titleblock dd { margin: 0; font-family: var(--font-num); font-size: 13px; font-variant-numeric: tabular-nums; }
+#picked { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid var(--line); font-size: 15px; min-height: 1.2em; }
+#picked b { color: var(--accent); font-weight: 600; }
+
+#status { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; color: var(--ink-soft); pointer-events: none; text-align: center; padding: 16px; }
+
+#bar {
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--panel); border-top: 1px solid var(--line);
+}
+.tog { position: relative; }
+.tog input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.tog span {
+  display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 4px;
+  font-size: 15px; font-weight: 500; letter-spacing: 0.01em; user-select: none; white-space: nowrap;
+}
+.tog input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tog input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.slide { display: flex; align-items: center; gap: 8px; flex: 1 1 180px; min-width: 0; font-size: 15px; font-weight: 500; }
+.slide input { flex: 1 1 auto; min-width: 60px; accent-color: var(--accent); }
+button#reset {
+  font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; cursor: pointer;
+}
+button#reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.noui #titleblock, body.noui #bar { display: none; }
+@media (max-width: 520px) {
+  #titleblock { left: 12px; top: 12px; padding: 8px 10px; }
+  #titleblock h1 { font-size: 18px; }
+  #titleblock dl { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="view" tabindex="0" aria-label="Modello 3D del fishing rod controller: trascina per ruotare, pizzica per ingrandire"></canvas>
+  <div id="titleblock">
+    <h1>Fishing rod controller</h1>
+    <dl id="specs"></dl>
+    <p id="picked">Tocca un pezzo per vederne il nome</p>
+  </div>
+  <div id="status">Carico il modello…</div>
+</div>
+<div id="bar">
+  <label class="tog"><input type="checkbox" id="t-refs" checked><span>Componenti</span></label>
+  <label class="tog"><input type="checkbox" id="t-xray"><span>Gusci trasparenti</span></label>
+  <label class="tog"><input type="checkbox" id="t-clip"><span>Sezione</span></label>
+  <label class="slide" for="s-explode">Esploso <input type="range" id="s-explode" min="0" max="100" value="0"></label>
+  <button id="reset" type="button">Vista iniziale</button>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const q = new URLSearchParams(location.search);          // solo per i render locali
+const num = (k, d) => (q.has(k) ? parseFloat(q.get(k)) : d);
+if (q.get("ui") === "0") document.body.classList.add("noui");
+
+const canvas = document.getElementById("view");
+const statusEl = document.getElementById("status");
+const pickedEl = document.getElementById("picked");
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 5000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.12; controls.zoomSpeed = 0.9;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8d949e, 1.25));
+const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(0.5, 0.9, 0.7);
+const fill = new THREE.DirectionalLight(0xffffff, 0.55); fill.position.set(-0.8, 0.2, -0.4);
+camera.add(key, fill); scene.add(camera);       // le luci seguono la camera
+
+// modello: Z in alto -> three.js: Y in alto
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);
+const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);   // orientato al caricamento: toglie la meta' verso la camera
+const parts = [];
+let home = null;
+
+function b64(buf, T) {
+  const bin = atob(buf), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return new T(u8.buffer);
+}
+
+function addPart(rec) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(b64(rec.v, Float32Array), 3));
+  g.setIndex(new THREE.BufferAttribute(b64(rec.t, Uint32Array), 1));
+  g.setAttribute("normal", new THREE.BufferAttribute(b64(rec.n, Int8Array), 4, true));   // normali CAD (xyz + riempitivo)
+  const mat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color().setRGB(rec.color[0], rec.color[1], rec.color[2], THREE.SRGBColorSpace),
+    roughness: rec.kind === "ref" ? 0.5 : 0.68, metalness: 0.0, side: THREE.DoubleSide,
+    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+  });
+  const mesh = new THREE.Mesh(g, mat);
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 32),
+    new THREE.LineBasicMaterial({ color: css("--edge"), transparent: true, opacity: 0.42 }));
+  const grp = new THREE.Group(); grp.add(mesh, edges); root.add(grp);
+  parts.push({ rec, grp, mesh, edges, mat });
+}
+
+function applyState() {
+  const refs = document.getElementById("t-refs").checked;
+  const xray = document.getElementById("t-xray").checked;
+  const clip = document.getElementById("t-clip").checked;
+  const ex = document.getElementById("s-explode").value / 100;
+  const hide = (q.get("hide") || "").split(",").filter(Boolean);
+  const only = (q.get("only") || "").split(",").filter(Boolean);
+  for (const p of parts) {
+    const n = p.rec.name;
+    let vis = p.rec.kind !== "ref" || refs;
+    if (hide.some((h) => n.startsWith(h))) vis = false;
+    if (only.length && !only.some((h) => n.startsWith(h))) vis = false;
+    p.grp.visible = vis;
+    const shell = p.rec.kind === "print" && (n.startsWith("testa") || n === "manico");
+    p.mat.transparent = xray && shell; p.mat.opacity = xray && shell ? 0.22 : 1; p.mat.depthWrite = !(xray && shell);
+    p.edges.material.opacity = xray && shell ? 0.25 : 0.42;
+    const planes = clip ? [clipPlane] : [];
+    p.mat.clippingPlanes = planes; p.edges.material.clippingPlanes = planes;
+    p.mat.needsUpdate = true;
+    p.grp.position.set(p.rec.explode[0] * ex, p.rec.explode[1] * ex, p.rec.explode[2] * ex);
+  }
+}
+
+function fit(az, el, zoom) {
+  const box = new THREE.Box3();
+  for (const p of parts) if (p.grp.visible) box.expandByObject(p.grp);
+  const c = box.getCenter(new THREE.Vector3());
+  const corners = [];
+  for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z])
+    corners.push(new THREE.Vector3(x, y, z));
+  const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
+  // az misurato nel piano del modello a partire da +X verso +Y (sinistra); el = elevazione
+  const dir = new THREE.Vector3(Math.cos(e) * Math.cos(a), Math.sin(e), -Math.cos(e) * Math.sin(a));
+  let dist = box.getSize(new THREE.Vector3()).length() * 2;
+  for (let i = 0; i < 6; i++) {             // avvicina finche' l'ingombro riempie l'inquadratura
+    camera.position.copy(c).addScaledVector(dir, dist); camera.lookAt(c);
+    camera.near = dist / 100; camera.far = dist * 10; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    let m = 0;
+    for (const p of corners) { const n = p.clone().project(camera); m = Math.max(m, Math.abs(n.x), Math.abs(n.y)); }
+    dist *= m / 0.86;
+  }
+  dist *= zoom;
+  controls.target.copy(c);
+  camera.position.copy(c).addScaledVector(dir, dist);
+  camera.near = dist / 100; camera.far = dist * 10; camera.updateProjectionMatrix();
+  controls.update();
+}
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / Math.max(r.height, 1); camera.updateProjectionMatrix();
+}
+
+function specs(meta) {
+  const dl = document.getElementById("specs");
+  for (const [k, v] of meta) {
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v;
+    dl.append(dt, dd);
+  }
+}
+
+// tocco su un pezzo -> nome
+const ray = new THREE.Raycaster(); let down = null;
+canvas.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+canvas.addEventListener("pointerup", (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const r = canvas.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+  const clip = document.getElementById("t-clip").checked;
+  const hits = ray.intersectObjects(parts.filter((p) => p.grp.visible).map((p) => p.mesh), false)
+    .filter((h) => !clip || clipPlane.distanceToPoint(h.point) >= 0);
+  const hit = hits.length ? parts.find((p) => p.mesh === hits[0].object) : null;
+  pickedEl.innerHTML = "";
+  if (hit) {
+    const b = document.createElement("b"); b.textContent = hit.rec.label;
+    pickedEl.append(b, document.createTextNode(hit.rec.kind === "ref" ? " · componente (non si stampa)" : " · pezzo da stampare"));
+  } else pickedEl.textContent = "Tocca un pezzo per vederne il nome";
+});
+
+for (const id of ["t-refs", "t-xray", "t-clip", "s-explode"]) document.getElementById(id).addEventListener("input", applyState);
+document.getElementById("reset").addEventListener("click", () => home && fit(...home));
+new ResizeObserver(resize).observe(canvas.parentElement);
+const retheme = () => { for (const p of parts) p.edges.material.color.set(css("--edge")); };
+new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
+
+(function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+
+try {
+  const res = await fetch("scene.json");
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const data = await res.json();
+  specs(data[0].meta);
+  const side = data[0].side || 1;                 // lato della manovella: la vista iniziale la mostra
+  clipPlane.normal.set(0, 0, side);               // la sezione toglie la meta' dal lato della manovella
+  for (const rec of data.slice(1)) addPart(rec);
+  if (q.has("refs")) document.getElementById("t-refs").checked = q.get("refs") !== "0";
+  if (q.has("xray")) document.getElementById("t-xray").checked = q.get("xray") === "1";
+  if (q.has("clip")) document.getElementById("t-clip").checked = q.get("clip") === "1";
+  if (q.has("explode")) document.getElementById("s-explode").value = num("explode", 0) * 100;
+  resize(); applyState();
+  const portrait = camera.aspect < 0.9;
+  home = [num("az", side * (portrait ? 148 : 122)), num("el", portrait ? 36 : 24), num("zoom", 1.0)];
+  fit(...home);
+  statusEl.remove();
+  requestAnimationFrame(() => requestAnimationFrame(() => { window.__ready = true; }));
+} catch (err) {
+  statusEl.textContent = "Non riesco a caricare il modello (" + err.message + "). Ricarica la pagina.";
+}
+</script>
+</body>
+</html>
