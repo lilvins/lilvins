@@ -10,13 +10,13 @@ static napi_value supported(napi_env env, napi_callback_info info) { (void)info;
 static napi_value load(napi_env env, napi_callback_info info) {
   ARG(3); size_t len; const float *src = data(env, a[0], &len); float *w = aligned_alloc(64, (len * 4 + 63) / 64 * 64); memcpy(w, src, len * 4);
   Net *n = build(w, data(env, a[1], 0), data(env, a[2], 0)); if (!n) { napi_throw_error(env, 0, "fastnet: heads must be 32 wide"); return 0; }
-  n->own = w; napi_value r; napi_create_external(env, n, 0, 0, &r); return r;
+  static struct Room one; n->rm = &one; n->own = w; napi_value r; napi_create_external(env, n, 0, 0, &r); return r;
 }
 /** drop(net): gives the memory back */
 static napi_value drop(napi_env env, napi_callback_info info) { ARG(1); Net *n; napi_get_value_external(env, a[0], (void **)&n); scrap(n); return 0; }
-/** run(net, glob, nc, ci, cn, no, oi, on, logits, value) */
+/** run(net, glob, nc, ci, cn, no, oi, on, logits, value, [256 numbers for each position]) */
 static napi_value run(napi_env env, napi_callback_info info) {
-  ARG(10); Net *n; size_t B; napi_get_value_external(env, a[0], (void **)&n); const int32_t *nc = data(env, a[2], &B);
+  ARG(11); Net *n; size_t B; napi_get_value_external(env, a[0], (void **)&n); n->feat = argc > 10 ? data(env, a[10], 0) : 0; const int32_t *nc = data(env, a[2], &B);
   forward(n, B, data(env, a[1], 0), nc, data(env, a[3], 0), data(env, a[4], 0), data(env, a[5], 0), data(env, a[6], 0), data(env, a[7], 0), data(env, a[8], 0), data(env, a[9], 0)); return 0;
 }
 static napi_value init(napi_env env, napi_value x) {

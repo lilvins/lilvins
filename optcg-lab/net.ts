@@ -2,34 +2,26 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { GameObservation, LegalAction } from "@one-piece-sim/protocol";
-import { compactDecision, type CompactDecision } from "../../packages/agents/src/scorer/compact.js";
-import { prunedActions } from "../../packages/agents/src/scorer/dominance.js";
+import type { CompactDecision } from "../../packages/agents/src/scorer/compact.js";
 import { roundHalf } from "../../packages/agents/src/scorer/compact-model.js";
+import { flatten, look, rowsOf, scores, table, unpack, widths, type Player, type Score } from "./net-core.js";
+import { HandModel } from "./imagine.js";
+export { look, table, type Score };
 const ort = createRequire(process.env.LAB_NODE_MODULES! + "/x.js")("onnxruntime-node");
 
 const FAST = process.env.LAB_HOME + "/fastnet/fastnet.node", fast = !process.env.SLOWNET && existsSync(FAST) ? createRequire(import.meta.url)(FAST) : undefined;
-/** The order in which fastnet.c reads the tensors. */
-const ORDER = (layers: number) => {
-  const lin = (x: string) => [`${x}.w`, `${x}.b`], mlp = (x: string) => [...lin(`${x}.layers.0`), ...lin(`${x}.layers.2`)];
-  return ["card.weight", "zone.weight", "type.weight", "kind.weight", "norm.weight", "norm.bias", ...["glob", "card_num", "option_num"].flatMap(mlp), ...["ptr1", "ptr2", "option_card", "searched_card", "pool"].flatMap(lin), ...mlp("policy"), ...lin("policy_out"), ...mlp("value"), ...lin("value_out"),
-    ...Array.from({ length: layers }, (_, i) => `blocks.${i}.`).flatMap((b) => [`${b}norm1.weight`, `${b}norm1.bias`, `${b}norm2.weight`, `${b}norm2.bias`, ...lin(`${b}adaln`), ...lin(`${b}qkv`), ...lin(`${b}out`), ...mlp(`${b}ff`)])];
-};
-const unhalf = (h: number) => { const s = h >> 15 ? -1 : 1, e = (h >> 10) & 31, f = h & 1023; return e === 0 ? s * f * 2 ** -24 : e === 31 ? (f ? NaN : s * Infinity) : s * (1 + f / 1024) * 2 ** (e - 15); };
-
-export interface Score { probs: Float32Array; value: number }
-export class Net {
+export class Net implements Player {
   queue: { d: CompactDecision; ok: (s: Score) => void }[] = [];
   busy = false; calls = 0; scored = 0; ms = 0; tokens = 0;
   constructor(readonly session: any, readonly rows: Map<string, number>, readonly widths: number[], readonly maxBatch: number, readonly amx = false) {}
+  /** How to guess the opponent's hand, where hands.py has been run for this network. */ hands?: HandModel;
   static async load(dir: string, threads = 1, maxBatch = 32): Promise<Net> {
+    const net = await Net.read(dir, threads, maxBatch); if (existsSync(`${dir}/hands.json`)) net.hands = new HandModel(`${dir}/hands.json`); return net;
+  }
+  private static async read(dir: string, threads: number, maxBatch: number): Promise<Net> {
     const pack = JSON.parse(readFileSync(`${dir}/scorer-model.json`, "utf8"));
-    const w = ["glob", "card_num", "option_num"].map((k) => pack.tensors[`${k}.layers.0.w`].shape[0]);
-    const rows = new Map<string, number>(pack.cards.map((c: string, i: number) => [c, i]));
-    if (fast?.supported()) {
-      const raw = Buffer.from(pack.data, "base64"), h = new Uint16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)), table = Float32Array.from({ length: 65536 }, (_, i) => unhalf(i)), f = new Float32Array(h.length); for (let i = 0; i < h.length; i++) f[i] = table[h[i]!]!;
-      const c = pack.config; if (c.d !== 256 || !c.leaderAdaln || !c.oppLeaderAdaln) throw new Error("fastnet: unknown network shape");
-      return new Net(fast.load(f, Int32Array.from([...w, pack.tensors["card.weight"].shape[0], c.layers, c.heads]), Int32Array.from(ORDER(c.layers).map((k) => pack.tensors[k].offset))), rows, w, maxBatch, true);
-    }
+    const w = widths(pack), rows = rowsOf(pack);
+    if (fast?.supported()) { const u = unpack(pack, Buffer.from(pack.data, "base64")); return new Net(fast.load(u.weights, u.shape, u.at), rows, w, maxBatch, true); }
     const s = await ort.InferenceSession.create(`${dir}/net.onnx`, { intraOpNumThreads: threads, interOpNumThreads: 1, graphOptimizationLevel: "all" });
     return new Net(s, rows, w, maxBatch);
   }
@@ -50,7 +42,7 @@ export class Net {
   }
   async run(ds: CompactDecision[]): Promise<Score[]> {
     const [G, CN, ON] = this.widths as [number, number, number], B = ds.length;
-    if (this.amx) return this.runFast(ds, G, CN, ON);
+    if (this.amx) return this.runFast(ds);
     const C = Math.max(1, ...ds.map((d) => d.cards.length)), K = Math.max(...ds.map((d) => d.options.length));
     const glob = new Float32Array(B * G), cn = new Float32Array(B * C * CN), on = new Float32Array(B * K * ON);
     const ci = new BigInt64Array(B * C).fill(-1n), cz = new BigInt64Array(B * C).fill(-1n), oi = new BigInt64Array(B * K * 6).fill(-1n);
@@ -85,31 +77,15 @@ export class Net {
       return { probs: l, value: r.value.data[b] };
     });
   }
-  runFast(ds: CompactDecision[], G: number, CN: number, ON: number): Score[] {
-    const B = ds.length, nc = Int32Array.from(ds, (d) => d.cards.length), no = Int32Array.from(ds, (d) => d.options.length), C = nc.reduce((a, b) => a + b, 0), K = no.reduce((a, b) => a + b, 0);
-    const glob = new Float32Array(B * G), ci = new Int32Array(C * 2), cn = new Float32Array(C * CN), oi = new Int32Array(K * 6), on = new Float32Array(K * ON), logits = new Float32Array(K), value = new Float32Array(B);
-    let c = 0, k = 0;
-    ds.forEach((d, b) => {
-      if (d.global.length !== G || d.cards[0]!.length !== CN + 2 || d.options[0]!.length !== ON + 5) throw new Error("fastnet: input width");
-      glob.set(d.global, b * G);
-      for (const r of d.cards) { ci[2 * c] = r[0]!; ci[2 * c + 1] = r[1]!; const at = c++ * CN; for (let i = 0; i < CN; i++) cn[at + i] = r[i + 2]!; }
-      for (const r of d.options) { const o = k * 6; for (let i = 0; i < 5; i++) oi[o + i] = r[i]!; oi[o + 5] = r[27]!; const at = k++ * ON; for (let i = 0; i < ON; i++) on[at + i] = r[i + 5]!; on[at + 22] = 0; }
-    });
-    const t = performance.now(); fast.run(this.session, glob, nc, ci, cn, no, oi, on, logits, value); this.ms += performance.now() - t; this.calls++; this.scored += B; k = 0;
-    return ds.map((d, b) => {
-      const l = logits.slice(k, (k += d.options.length)); let m = -Infinity, s = 0;
-      for (const v of l) if (v > m) m = v;
-      for (let i = 0; i < l.length; i++) s += l[i] = Math.exp(l[i]! - m);
-      for (let i = 0; i < l.length; i++) l[i]! /= s;
-      return { probs: l, value: value[b]! };
-    });
+  runFast(ds: CompactDecision[]): Score[] {
+    const b = flatten(ds, this.widths), logits = new Float32Array(b.K), value = new Float32Array(b.B), feat = new Float32Array(b.B * 256), t = performance.now();
+    fast.run(this.session, b.glob, b.nc, b.ci, b.cn, b.no, b.oi, b.on, logits, value, feat); this.ms += performance.now() - t; this.calls++; this.scored += b.B; return scores(b, logits, value, feat);
   }
 }
 /** Same choice rule as open-optcg's CompactScorerAgent, on top of `Net`. */
 export async function choose(net: Net, o: GameObservation, ownDeck: Record<string, number>): Promise<{ action: LegalAction; score?: Score; offered: LegalAction[] }> {
-  const pruned = prunedActions(o), offered = o.legalActions.filter((_, i) => !pruned.has(i));
-  if (o.legalActions.length === 1 || offered.length === 1) return { action: (o.legalActions.length === 1 ? o.legalActions : offered)[0]!, offered };
-  const score = await net.score(compactDecision(o, offered, net.rows, { ownDeck })); let best = 0;
+  const { d, off: offered } = table(o, net.rows, ownDeck); if (!d) return { action: offered[0]!, offered };
+  const score = await net.score(d); let best = 0;
   score.probs.forEach((p, i) => { if (p > score.probs[best]!) best = i; });
   return { action: offered[best]!, score, offered };
 }

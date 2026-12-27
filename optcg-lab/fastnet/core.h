@@ -1,27 +1,36 @@
 // open-optcg's CompactScorer on one core with AMX and AVX-512 (Intel Sapphire Rapids or later). About seven times faster than ONNX Runtime.
 // Tokens of all the decisions of a batch lie one after the other, without padding; only attention works decision by decision.
 // Matrices are bfloat16, everything else is float32. net.ts falls back to ONNX where the processor lacks AMX.
+#ifndef PLAIN
 #define _GNU_SOURCE
 #include <immintrin.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+#endif
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/syscall.h>
-#include <unistd.h>
 #define D 256
+#ifndef PLAIN
 #define V __m512
+#endif
 typedef struct { int in, out; float *w, *b; uint16_t *p; } Lin; // w: in x out; p: the same packed for AMX
 typedef struct { Lin adaln, qkv, out, ffa, ffb; const float *n1w, *n1b, *n2w, *n2b; } Block;
+/** Working memory; networks that never run at the same time can share one. */
+struct Room { float *buf[12]; size_t cap[12]; };
 typedef struct {
   int G, CN, ON, cards, layers, heads; const float *card, *zone, *type, *kind, *nw, *nb;
-  Lin ga, gb, ca, cb, oa, ob, ptr1, ptr2, ocard, scard, pool, pa, pb, pout, va, vb, vout; Block *l;
-  float *own, *buf[12]; size_t cap[12];
+  Lin ga, gb, ca, cb, oa, ob, ptr1, ptr2, ocard, scard, pool, pa, pb, pout, va, vb, vout; Block *l; float *feat; /* where to leave what the last layer says of each position; 0 = nowhere */
+  float *own; struct Room *rm;
 } Net;
 static float *room(Net *n, int i, size_t len) {
-  if (n->cap[i] < len) { free(n->buf[i]); n->cap[i] = len + len / 2; n->buf[i] = aligned_alloc(64, (n->cap[i] * 4 + 127) / 64 * 64); }
-  return n->buf[i];
+  struct Room *r = n->rm; if (r->cap[i] < len) { free(r->buf[i]); r->cap[i] = len + len / 2; r->buf[i] = aligned_alloc(64, (r->cap[i] * 4 + 127) / 64 * 64); }
+  return r->buf[i];
 }
+#ifdef PLAIN
+#include "plain.h"
+#else
 // ---- matrices
 static void pack(Lin *l) {
   if (l->in % 32 || l->out % 32) { l->p = 0; return; }
@@ -66,6 +75,7 @@ static void apply(const Lin *l, const float *x, int n, float *y, uint16_t *tmp) 
   }
   for (int i = 0; i < n; i++) for (int c = 0; c < out; c += 16) { float *o = y + (size_t)i * out + c; _mm512_storeu_ps(o, _mm512_add_ps(_mm512_loadu_ps(o), _mm512_loadu_ps(l->b + c))); }
 }
+#endif
 // ---- functions
 static inline V vexp(V x) {
   x = _mm512_max_ps(x, _mm512_set1_ps(-87.f)); V k = _mm512_roundscale_ps(_mm512_mul_ps(x, _mm512_set1_ps(1.44269504f)), 0);
@@ -73,6 +83,7 @@ static inline V vexp(V x) {
   V p = _mm512_set1_ps(1.f / 720); p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(1.f / 120)); p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(1.f / 24)); p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(1.f / 6)); p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(.5f)); p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(1)); p = _mm512_fmadd_ps(p, r, _mm512_set1_ps(1));
   return _mm512_scalef_ps(p, k);
 }
+#ifndef PLAIN
 static float curve[4][32] __attribute__((aligned(64)));
 /** gelu(x) = max(x, 0) - t(|x|) with t(u) = u * (1 - cdf(u)), read from 32 cubics on [0, 16/3): off by less than 1e-5. */
 static void curves(void) {
@@ -90,6 +101,7 @@ static void gelu(float *x, size_t n) {
     _mm512_storeu_ps(x + i, _mm512_sub_ps(_mm512_max_ps(v, zero), t));
   }
 }
+#endif
 static void norm(const float *x, const float *w, const float *b, const float *shift, const float *scale, float *y) {
   V s = _mm512_setzero_ps(), q = s; for (int i = 0; i < D; i += 16) s = _mm512_add_ps(s, _mm512_loadu_ps(x + i));
   V m = _mm512_set1_ps(_mm512_reduce_add_ps(s) / D); for (int i = 0; i < D; i += 16) { V d = _mm512_sub_ps(_mm512_loadu_ps(x + i), m); q = _mm512_fmadd_ps(d, d, q); }
@@ -129,7 +141,9 @@ static void attend(const float *qkv, int T, int H, float *y) { // one decision: 
   }
 }
 static inline void addto(float *y, const float *x) { for (int i = 0; i < D; i += 16) _mm512_storeu_ps(y + i, _mm512_add_ps(_mm512_loadu_ps(y + i), _mm512_loadu_ps(x + i))); }
+#ifndef PLAIN
 static void half(const float *x, float *y, size_t n) { for (size_t i = 0; i < n; i += 16) { __mmask16 k = n - i < 16 ? (1 << (n - i)) - 1 : 0xffff; _mm512_mask_storeu_ps(y + i, k, _mm512_cvtph_ps(_mm512_cvtps_ph(_mm512_maskz_loadu_ps(k, x + i), 0))); } }
+#endif
 /** nc, no: cards and options of each decision. ci: card row and zone. oi: type, kind, two pointers to cards, two card rows. */
 static void forward(Net *n, int B, const float *glob, const int32_t *nc, const int32_t *ci, const float *cn, const int32_t *no, const int32_t *oi, const float *on, float *logits, float *value) {
   int C = 0, K = 0; for (int b = 0; b < B; b++) { C += nc[b]; K += no[b]; }
@@ -173,6 +187,7 @@ static void forward(Net *n, int B, const float *glob, const int32_t *nc, const i
     for (int i = 0; i < N; i++) addto(x + (size_t)i * D, y + (size_t)i * D);
   }
   int m = 0; for (int b = 0; b < B; b++) { norm(x + (size_t)off[b] * D, n->nw, n->nb, 0, 0, g + (size_t)b * D); for (int i = at[b]; i < off[b + 1]; i++) norm(x + (size_t)i * D, n->nw, n->nb, 0, 0, o + (size_t)m++ * D); }
+  if (n->feat) memcpy(n->feat, g, (size_t)B * D * 4);
   mlp(n, &n->va, &n->vb, g, B, q = room(n, 7, (size_t)(K > B ? K : B) * D)); apply(&n->vout, q, B, value, t); for (int b = 0; b < B; b++) value[b] = tanhf(value[b]);
   mlp(n, &n->pa, &n->pb, o, K, q); apply(&n->pout, q, K, logits, t); free(off); free(hasp); _tile_release();
 }
@@ -186,11 +201,12 @@ static Net *build(float *w, const int32_t *s, const int32_t *o) {
   for (int i = 0; i < n->layers; i++) { Block *b = n->l + i; b->n1w = w + *o++; b->n1b = w + *o++; b->n2w = w + *o++; b->n2b = w + *o++; L(b->adaln, 2 * D, 4 * D); L(b->qkv, D, 3 * D); L(b->out, D, D); L(b->ffa, D, 4 * D); L(b->ffb, 4 * D, D); }
   return n;
 }
+#ifndef PLAIN
 static int able(void) { return __builtin_cpu_supports("avx512f") && __builtin_cpu_supports("avx512bf16") && __builtin_cpu_supports("amx-bf16") && syscall(SYS_arch_prctl, 0x1023, 18) == 0; }
 static __attribute__((unused)) void scrap(Net *n) {
   Lin *l[] = {&n->ga, &n->gb, &n->ca, &n->cb, &n->oa, &n->ob, &n->ptr1, &n->ptr2, &n->ocard, &n->scard, &n->pool, &n->pa, &n->pb, &n->pout, &n->va, &n->vb, &n->vout};
   for (int i = 0; i < 17; i++) free(l[i]->p);
   for (int i = 0; i < n->layers; i++) { Block *b = n->l + i; free(b->adaln.p); free(b->qkv.p); free(b->out.p); free(b->ffa.p); free(b->ffb.p); }
-  for (int i = 0; i < 12; i++) free(n->buf[i]);
   free(n->l); free(n->own); free(n);
 }
+#endif

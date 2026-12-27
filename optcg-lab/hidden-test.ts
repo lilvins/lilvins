@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { RegistryRulesAgent, acceptsSimulator } from "@one-piece-sim/agents/local";
 import { observe, simulateAction, type GameState } from "@one-piece-sim/engine-core";
 import { nextInt, seedRng } from "@one-piece-sim/protocol";
-import { compactDecision } from "../../packages/agents/src/scorer/compact.js";
+import { look } from "./net.js";
 import { deal, legal, step, withOrder } from "./control.js";
 import { redeal } from "./hidden.js";
 import { LISTS } from "./lists.js";
@@ -27,7 +27,7 @@ for (let i = sh; i < n; i += of) {
     if (h(s) !== h(z)) hands++; if (h(s) !== h(z) || d(s) !== d(z)) moved++;
     try { assert.deepEqual(b, a); } catch (e) { leak("observation", `${at}: ${(e as Error).message.slice(0, 400)}`); }
     const own = LISTS[names[p === "p1" ? 0 : 1]!]!.cards;
-    try { assert.deepEqual(compactDecision(b, legal(z), rows, { ownDeck: own }), compactDecision(a, L, rows, { ownDeck: own })); } catch (e) { leak("network input", `${at}: ${(e as Error).message.slice(0, 300)}`); }
+    try { assert.deepEqual(look(b, legal(z), rows, own), look(a, L, rows, own)); } catch (e) { leak("network input", `${at}: ${(e as Error).message.slice(0, 300)}`); }
     const m = await think(s); if (L.length > 1) { const w = await think(z); if (w !== m) leak("rules bot move", `${at} (${s.phase}): ${L.find((x) => x.actionId === m)?.summary?.slice(0, 120)} / ${L.find((x) => x.actionId === w)?.summary?.slice(0, 120)}`); }
     s = step(s, withOrder(rnd(4) === 0 ? L[rnd(L.length)]! : L.find((x) => x.actionId === m)!, rnd));
   }

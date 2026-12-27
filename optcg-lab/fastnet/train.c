@@ -143,7 +143,7 @@ void net_train(Tr *s, int B, const float *glob, const int32_t *nc, const int32_t
     double lp = logit[k + pick[b]] - lse, lr = lp - old[b], ra = exp(lr), v = tanh(val[b]), e = v - ret[b]; int cut = (adv[b] > 0 && ra > 1 + clip) || (adv[b] < 0 && ra < 1 - clip); double push = cut || !wp[b] ? 0 : adv[b] * ra * wp[b];
     for (int i = 0; i < no[b]; i++) { double lq = logit[k + i] - lse, p = exp(lq); dl[k + i] = sc * (-push * ((i == pick[b]) - p) + ce * wp[b] * p * (lq + H) + (teach && wt[b] ? wt[b] * (p * tt - teach[k + i]) : 0)); }
     dv[b] = sc * cv * wv[b] * 2 * e * (1 - v * v); double cr = ra < 1 - clip ? 1 - clip : ra > 1 + clip ? 1 + clip : ra;
-    stats[0] -= wp[b] * fmin(ra * adv[b], cr * adv[b]); stats[1] += wv[b] * e * e; stats[2] += wp[b] * H; stats[3] += wp[b] ? ra - 1 - lr : 0; stats[4] += wp[b] && fabs(ra - 1) > clip; stats[5] += wt[b] * tl;
+    stats[0] -= wp[b] * fmin(ra * adv[b], cr * adv[b]); stats[1] += wv[b] * e * e; stats[2] += wp[b] * H; stats[3] += wp[b] * (ra - 1 - lr); stats[4] += wp[b] * (fabs(ra - 1) > clip); stats[5] += wt[b] * tl;
   }
   // ---- backward
   for (int b = 0; b < B; b++) for (int i = 0; i < D; i++) dg[(size_t)b * D + i] = dv[b] * n->vout.w[i];
@@ -183,7 +183,7 @@ void net_train(Tr *s, int B, const float *glob, const int32_t *nc, const int32_t
 Tr *net_new(float *w, float *g, const int32_t *shapes, const int32_t *offsets) {
   if (!able()) return 0;
   Net *n = build(w, shapes, offsets); if (!n) return 0;
-  Tr *s = calloc(1, sizeof *s); s->n = *n; free(n); s->n.own = w; s->g = g; s->tl = calloc(s->n.layers, sizeof *s->tl); return s;
+  Tr *s = calloc(1, sizeof *s); s->n = *n; free(n); s->n.own = w; s->n.rm = calloc(1, sizeof(struct Room)); s->g = g; s->tl = calloc(s->n.layers, sizeof *s->tl); return s;
 }
 static void each(Net *n, int i, Lin **a) { Lin *l[] = {&n->ga, &n->gb, &n->ca, &n->cb, &n->oa, &n->ob, &n->ptr1, &n->ptr2, &n->ocard, &n->scard, &n->pool, &n->pa, &n->pb, &n->pout, &n->va, &n->vb, &n->vout}; *a = l[i]; }
 /** After the weights have changed: packs them again. With `of`, borrows what another thread has packed. */

@@ -57,8 +57,25 @@ export function listWeights(leader: string, seen: List): number[] {
   const w = (FIELD[leader] ?? []).map(([n, l]) => Object.entries(seen).reduce((a, [c, k]) => { const have = l[c] ?? 0, fit = Math.min(k, have); return a + logChoose(have, fit) - (k - fit) * Math.log(100); }, Math.log(n)));
   const m = Math.max(...w), e = w.map((x) => Math.exp(x - m)), t = e.reduce((a, b) => a + b, 0); return e.map((x) => x / t);
 }
+const priors = new Map<string, Map<string, number>>();
+/** The opponent's list as the network sees it: the average of the tournament lists, each counted for how well it fits what has been shown. */
+export function opponentPrior(leader: string, shown: readonly string[]): Map<string, number> {
+  const f = FIELD[leader]; if (!f) return undefined as any; const key = leader + [...shown].sort().join(); let m = priors.get(key); if (m) return m;
+  const seen: List = {}; for (const c of shown) seen[c] = (seen[c] ?? 0) + 1; const w = listWeights(leader, seen); m = new Map();
+  f.forEach(([, l], i) => { if (w[i]! > 1e-3) for (const [c, n] of Object.entries(l)) m!.set(c, (m!.get(c) ?? 0) + n * w[i]!); });
+  if (priors.size > 20000) priors.clear(); priors.set(key, m); return m;
+}
 /** `hand(card, copies)`: relative weight of a card being in the opponent's hand rather than in the deck; 1 = no idea. */
 export type HandGuess = (card: string) => number;
+/** What hands.py learned: with the network's 256 numbers about a position, how much likelier each card is to be in the opponent's hand. */
+export class HandModel {
+  private rank: number; private view: Float32Array; private cards: Map<string, [number[], number]>;
+  constructor(from: string | { rank: number; view: number[]; cards: Record<string, [number[], number]> }) { const m = typeof from === "string" ? JSON.parse(readFileSync(from, "utf8")) : from; this.rank = m.rank; this.view = Float32Array.from(m.view); this.cards = new Map(Object.entries(m.cards)); }
+  guess(feat: Float32Array): HandGuess {
+    const f = new Float32Array(this.rank), kept = new Map<string, number>(); for (let i = 0; i < feat.length; i++) for (let j = 0; j < this.rank; j++) f[j]! += feat[i]! * this.view[i * this.rank + j]!;
+    return (c) => { let g = kept.get(c); if (g === undefined) { const m = this.cards.get(c); g = m ? Math.exp(Math.max(-5, Math.min(5, m[0].reduce((a, x, j) => a + x * f[j]!, m[1])))) : 1; kept.set(c, g); } return g; };
+  }
+}
 
 export function imagine(s: GameState, viewer: PlayerId, legal: readonly LegalAction[], seed: string, k: Known = knowledge(s, viewer, legal), weights?: number[], guess?: HandGuess): GameState {
   const rng = new Rng(seed), foe: PlayerId = viewer === "p1" ? "p2" : "p1", me = s.players[viewer], op = s.players[foe];

@@ -1,0 +1,55 @@
+// The bot, off the page's own thread. The same file runs as the bot (which plays the engine) and as each of its helpers (which only run the network).
+import { applyOfferedAction, createGame, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { resolveMatchDecks } from "@one-piece-sim/decks";
+import type { PlayerId } from "@one-piece-sim/protocol";
+import type { CompactDecision } from "../../../packages/agents/src/scorer/compact.js";
+import { WasmNet, flatten, rowsOf, scores, widths, type Pack, type Player, type Score } from "../net-core.js";
+import { HandModel, Rng } from "../imagine.js";
+import { DEFAULTS, offers, think } from "../search.js";
+import { review } from "../review.js";
+import { say, why } from "./say.js";
+
+/** Shares the decisions out among the helpers, a few at a time. */
+class PoolNet implements Player {
+  private queue: { d: CompactDecision; ok: (s: Score) => void }[] = []; private idle: MessagePort[]; private soon = false;
+  constructor(ports: MessagePort[], readonly rows: Map<string, number>, private w: number[], readonly hands?: HandModel) { this.idle = [...ports]; }
+  score(d: CompactDecision): Promise<Score> { return new Promise((ok) => { this.queue.push({ d, ok }); if (!this.soon) { this.soon = true; setTimeout(() => { this.soon = false; this.flush(); }, 0); } }); }
+  private flush() {
+    while (this.idle.length && this.queue.length) {
+      const q = this.queue.splice(0, Math.min(8, Math.ceil(this.queue.length / this.idle.length))), port = this.idle.pop()!, b = flatten(q.map((x) => x.d), this.w);
+      port.onmessage = ({ data }) => { this.idle.push(port); scores(b, data.logits, data.value, data.feat).forEach((s, i) => q[i]!.ok(s)); this.flush(); }; port.postMessage(b);
+    }
+  }
+}
+let net: PoolNet;
+/** The game as far as it has been told, move by move. */
+let told: { key: string; actions: string[]; states: GameState[] } | undefined;
+function follow(save: { config: any; actions: readonly string[] }): GameState[] {
+  const { config } = save, key = JSON.stringify([config.seed, config.startingPlayer, config.p1CustomDeck, config.p2CustomDeck]);
+  if (told?.key !== key) told = { key, actions: [], states: [createGame({ gameId: "g-1", ...resolveMatchDecks(config), seed: config.seed, startingPlayer: config.startingPlayer } as any)] };
+  let same = 0; while (same < told.actions.length && same < save.actions.length && told.actions[same] === save.actions[same]) same++;
+  told.actions.length = same; told.states.length = same + 1;
+  for (const id of save.actions.slice(same)) { const s = told.states.at(-1)!, a = getLegalActions(s, s.activePlayer).find((x) => x.actionId === id); if (!a) throw new Error(`mossa sconosciuta: ${id}`); told.states.push(applyOfferedAction(s, toGameAction(a, s.revision), a).state); told.actions.push(id); }
+  return told.states;
+}
+const list = (config: any, p: PlayerId): Record<string, number> => config[p === "p1" ? "p1CustomDeck" : "p2CustomDeck"].cards;
+/** Level 1 and 2 play by chance, following the network's odds; 3 plays its favourite move; 4 looks ahead. */
+async function move(save: any, level: number): Promise<string> {
+  const s = follow(save).at(-1)!, own = list(save.config, s.activePlayer), seed = `${save.config.seed}/bot`;
+  if (level >= 4) return (await think(net, s, own, seed, { ...DEFAULTS, ...LEVEL4 })).action.actionId;
+  const { d, off } = offers(s, net, own); if (!d) return off[0]!.actionId;
+  const r = await net.score(d); if (level === 3) return off[r.probs.indexOf(Math.max(...r.probs))]!.actionId;
+  const p = [...r.probs].map((x) => x ** (level === 1 ? 0.5 : 1)); let z = new Rng(`${seed}/${s.revision}`).unit() * p.reduce((a, b) => a + b, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; return off[i]!.actionId;
+}
+const LEVEL4 = { worlds: 4, moves: 5, more: 4, lethal: 1 };
+async function judge(save: any, seat: PlayerId, id: number) {
+  const states = follow(save), mine = save.actions.map((played: string, index: number) => ({ index, state: states[index]!, played })).filter((x: any) => x.state.activePlayer === seat && getLegalActions(x.state, seat).length > 1);
+  const v = await review(net, mine, list(save.config, seat), `${save.config.seed}/review`, undefined, (done, of) => self.postMessage({ id, done, of }));
+  return { mistakes: v.map((x) => { const s = states[x.index]!; return { index: x.index, turn: x.turn, phase: s.phase, played: say(s, x.played.action), best: say(s, x.best.action), before: x.best.win, after: x.best.win - x.cost, cost: x.cost, margin: x.margin, why: why(s, x.played.action, x.best.action, x.played.after, x.best.after) }; }), choices: mine.map((x: any) => { const s: GameState = x.state, a = getLegalActions(s, seat).find((y) => y.actionId === x.played)!; return { index: x.index, turn: s.turn, text: say(s, a) }; }) };
+}
+self.onmessage = async ({ data: m }: MessageEvent) => {
+  if (m.kind === "helper") { const w = await WasmNet.load(m.wasm, m.pack, m.raw), port: MessagePort = m.port; port.onmessage = ({ data }) => port.postMessage(w.runBatch(data)); port.postMessage("ready"); return; }
+  if (m.kind === "bot") { await Promise.all(m.ports.map((p: MessagePort) => new Promise<void>((ok) => (p.onmessage = () => ok())))); net = new PoolNet(m.ports, rowsOf(m.pack as Pack), widths(m.pack), m.hands ? new HandModel(m.hands) : undefined); self.postMessage({ ready: m.ports.length }); return; }
+  try { self.postMessage(m.kind === "review" ? { id: m.id, review: await judge(m.save, m.seat, m.id) } : { id: m.id, actionId: await move(m.save, m.level) }); }
+  catch (e) { self.postMessage({ id: m.id, error: e instanceof Error ? e.message : String(e) }); }
+};

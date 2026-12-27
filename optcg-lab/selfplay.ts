@@ -5,16 +5,18 @@ import { createInterface } from "node:readline";
 import { applyOfferedAction, createGame, getLegalActions, observe, simulateAction, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import { RegistryRulesAgent, acceptsSimulator } from "@one-piece-sim/agents/local";
 import type { LegalAction } from "@one-piece-sim/protocol";
-import { compactDecision, type CompactDecision } from "../../packages/agents/src/scorer/compact.js";
-import { prunedActions } from "../../packages/agents/src/scorer/dominance.js";
-import { Net } from "./net.js";
+import type { CompactDecision } from "../../packages/agents/src/scorer/compact.js";
+import { Net, table } from "./net.js";
 import { META, LEADERS } from "./meta.js";
 import { FIELD, Rng } from "./imagine.js";
 type List = Record<string, number>;
-const cfg = { par: 32, gamma: 0.995, lam: 0.95, field: 0.5, twist: 0, leaders: LEADERS as string[], greedy: 0.5, ...JSON.parse(process.argv[2] ?? "{}") };
-interface Row { d: CompactDecision; pick: number; logp: number; value: number; adv: number; ret: number; seat: number; lead: number; foe: number }
+const cfg = { par: 32, gamma: 0.995, lam: 0.5, vlam: 0.95, field: 0.5, twist: 0, leaders: LEADERS as string[], greedy: 0.5, ...JSON.parse(process.argv[2] ?? "{}") };
+/** A decision in flat arrays: as nested lists, tens of thousands of them would fill the memory. */
+interface Flat { global: Float32Array; cards: Float32Array; options: Float32Array; nc: number; no: number }
+const flat = (d: CompactDecision): Flat => { const f = (x: readonly (readonly number[])[]) => { const w = x[0]?.length ?? 0, a = new Float32Array(x.length * w); x.forEach((r, i) => a.set(r, i * w)); return a; }; return { global: Float32Array.from(d.global), cards: f(d.cards), options: f(d.options), nc: d.cards.length, no: d.options.length }; };
+interface Row { d: Flat; pick: number; logp: number; value: number; adv: number; ret: number; seat: number; lead: number; foe: number }
 let learner: Net, order: any, league: { net: Net; share: number; name: string }[] = [], rows: Row[] = [], waiting: (() => void) | undefined, open = false, id = 0;
-const kept = new Map<string, Net>(), tally = { games: 0, turns: 0, unfinished: 0, forced: 0 }; let results: Record<string, [number, number]> = {}, pairs: Record<string, [number, number]> = {};
+const busy = new Map<Net, number>(), kept = new Map<string, Net>(), tally = { games: 0, turns: 0, unfinished: 0, forced: 0 }; let results: Record<string, [number, number]> = {}, pairs: Record<string, [number, number]> = {};
 /** Decisions of the learner wait here while nobody has given an order. */
 const held: { d: CompactDecision; ok: (s: any) => void }[] = [];
 const ask = (d: CompactDecision): Promise<{ probs: Float32Array; value: number }> => (open ? learner.score(d) : new Promise((ok) => held.push({ d, ok })));
@@ -29,41 +31,43 @@ async function game() {
   const me = `${order.seed}/${id++}`, r = new Rng(me), two = [cfg.leaders[r.int(cfg.leaders.length)]!, cfg.leaders[r.int(cfg.leaders.length)]!], lists = two.map((l) => pickList(l, r));
   let u = r.unit(), foe: (typeof league)[number] | undefined; for (const m of league) { if ((u -= m.share) < 0) { foe = m; break; } }
   const rulesSeat = !foe && u < (order.rules ?? 0), seat = r.int(2), greedy = r.unit() < cfg.greedy, bot = rulesSeat ? new RegistryRulesAgent(two[seat]!) : undefined; // `seat` is the opponent's, when there is one
+  if (foe) busy.set(foe.net, (busy.get(foe.net) ?? 0) + 1); // in use until this game ends
   let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]!), p2: deck(two[1]!, lists[1]!), seed: me, startingPlayer: r.int(2) ? "p2" : "p1" } as any); const mine: Row[] = [];
   for (let k = 0; s.phase !== "finished" && k < 2500; k++) {
     const p = s.activePlayer === "p1" ? 0 : 1, legal = getLegalActions(s, s.activePlayer); let a: LegalAction;
     if (legal.length === 1) a = legal[0]!;
     else if (bot && p === seat) { const now = s; if (acceptsSimulator(bot)) bot.useSimulator((x: string) => simulateAction(now, x, now.activePlayer, legal)); const c = await bot.chooseAction(observe(s, s.activePlayer, undefined, legal)); a = legal.find((x) => x.actionId === c.actionId)!; }
     else {
-      const o = observe(s, s.activePlayer, undefined, legal), pr = prunedActions(o), off = legal.filter((_, i) => !pr.has(i));
-      if (off.length === 1) a = off[0]!;
+      const o = observe(s, s.activePlayer, undefined, legal), { d, off } = table(o, learner.rows, lists[p]!, legal);
+      if (!d) a = off[0]!;
       else {
-        const d = compactDecision(o, off, learner.rows, { ownDeck: lists[p]! }), other = foe && p === seat, q = other ? await foe!.net.score(d) : await ask(d); let pick = 0;
+        const other = foe && p === seat, q = other ? await foe!.net.score(d) : await ask(d); let pick = 0;
         if (other && greedy) q.probs.forEach((v, i) => { if (v > q.probs[pick]!) pick = i; }); else { let z = r.unit(); while (pick < off.length - 1 && (z -= q.probs[pick]!) > 0) pick++; }
-        a = off[pick]!; if (!other) mine.push({ d, pick, logp: Math.log(Math.max(q.probs[pick]!, 1e-9)), value: q.value, adv: 0, ret: 0, seat: p, lead: LEADERS.indexOf(two[p]!), foe: LEADERS.indexOf(two[1 - p]!) });
+        a = off[pick]!; if (!other) mine.push({ d: flat(d), pick, logp: Math.log(Math.max(q.probs[pick]!, 1e-9)), value: q.value, adv: 0, ret: 0, seat: p, lead: LEADERS.indexOf(two[p]!), foe: LEADERS.indexOf(two[1 - p]!) });
       }
     }
     s = applyOfferedAction(s, toGameAction(a, s.revision), a).state;
   }
-  tally.games++; tally.turns += s.turn; if (s.phase !== "finished") { tally.unfinished++; return; }
-  for (const p of [0, 1]) { // generalised advantage, seat by seat; the only reward is the result
-    const t = mine.filter((x) => x.seat === p), win = s.winner === (p ? "p2" : "p1") ? 1 : -1; let next = win, g = 0;
-    for (let i = t.length - 1; i >= 0; i--) { const x = t[i]!, last = i === t.length - 1, delta = (last ? win : cfg.gamma * next) - x.value; g = delta + (last ? 0 : cfg.gamma * cfg.lam * g); x.adv = g; x.ret = Math.max(-1, Math.min(1, g + x.value)); next = x.value; }
+  if (foe) busy.set(foe.net, busy.get(foe.net)! - 1); tally.games++; tally.turns += s.turn; if (s.phase !== "finished") { tally.unfinished++; return; }
+  for (const p of [0, 1]) { // generalised advantage, seat by seat; the only reward is the result. Moves are credited with what soon follows (lam), the value learns from further ahead (vlam)
+    const t = mine.filter((x) => x.seat === p), win = s.winner === (p ? "p2" : "p1") ? 1 : -1; let next = win, g = 0, h = 0;
+    for (let i = t.length - 1; i >= 0; i--) { const x = t[i]!, last = i === t.length - 1, delta = (last ? win : cfg.gamma * next) - x.value; g = delta + (last ? 0 : cfg.gamma * cfg.lam * g); h = delta + (last ? 0 : cfg.gamma * cfg.vlam * h); x.adv = g; x.ret = Math.max(-1, Math.min(1, h + x.value)); next = x.value; }
+    rows.push(...t); // each seat's moves in a row, in the order they were made (credit.py counts on it)
   }
-  rows.push(...mine); const won = s.winner === (seat ? "p1" : "p2") ? 1 : 0; // of the learner
+  const won = s.winner === (seat ? "p1" : "p2") ? 1 : 0; // of the learner
   if (foe || bot) { const w = (results[foe?.name ?? "rules"] ??= [0, 0]); w[0] += won; w[1]++; } else { const w = (pairs[two.join()] ??= [0, 0]); w[0] += s.winner === "p1" ? 1 : 0; w[1]++; }
   if (rows.length >= order.decisions) { open = false; waiting?.(); }
 }
 async function slot() { for (;;) { if (!open) await new Promise<void>((ok) => idle.push(ok)); await game(); } }
 const idle: (() => void)[] = [];
 function write(path: string, rs: Row[]) {
-  const [G, CN, ON] = learner.widths as [number, number, number], n = rs.length, C = rs.reduce((a, x) => a + x.d.cards.length, 0), K = rs.reduce((a, x) => a + x.d.options.length, 0);
+  const [G, CN, ON] = learner.widths as [number, number, number], n = rs.length, C = rs.reduce((a, x) => a + x.d.nc, 0), K = rs.reduce((a, x) => a + x.d.no, 0), cw = CN + 2, ow = ON + 5;
   const A: Record<string, Float32Array | Int32Array> = { glob: new Float32Array(n * G), nc: new Int32Array(n), ci: new Int32Array(C * 2), cn: new Float32Array(C * CN), no: new Int32Array(n), oi: new Int32Array(K * 6), on: new Float32Array(K * ON), pick: new Int32Array(n), old: new Float32Array(n), adv: new Float32Array(n), ret: new Float32Array(n), value: new Float32Array(n), lead: new Int32Array(n), foe: new Int32Array(n) };
   let c = 0, k = 0;
   rs.forEach((x, i) => {
-    A.glob!.set(x.d.global, i * G); A.nc![i] = x.d.cards.length; A.no![i] = x.d.options.length; A.pick![i] = x.pick; A.old![i] = x.logp; A.adv![i] = x.adv; A.ret![i] = x.ret; A.value![i] = x.value; A.lead![i] = x.lead; A.foe![i] = x.foe;
-    for (const r of x.d.cards) { A.ci![2 * c] = r[0]!; A.ci![2 * c + 1] = r[1]!; const at = c++ * CN; for (let j = 0; j < CN; j++) A.cn![at + j] = r[j + 2]!; }
-    for (const r of x.d.options) { for (let j = 0; j < 5; j++) A.oi![k * 6 + j] = r[j]!; A.oi![k * 6 + 5] = r[27]!; const at = k++ * ON; for (let j = 0; j < ON; j++) A.on![at + j] = r[j + 5]!; A.on![at + 22] = 0; }
+    A.glob!.set(x.d.global, i * G); A.nc![i] = x.d.nc; A.no![i] = x.d.no; A.pick![i] = x.pick; A.old![i] = x.logp; A.adv![i] = x.adv; A.ret![i] = x.ret; A.value![i] = x.value; A.lead![i] = x.lead; A.foe![i] = x.foe;
+    for (let q = 0; q < x.d.nc; q++, c++) { const r = x.d.cards.subarray(q * cw, q * cw + cw); A.ci![2 * c] = r[0]!; A.ci![2 * c + 1] = r[1]!; A.cn!.set(r.subarray(2), c * CN); }
+    for (let q = 0; q < x.d.no; q++, k++) { const r = x.d.options.subarray(q * ow, q * ow + ow); for (let j = 0; j < 5; j++) A.oi![k * 6 + j] = r[j]!; A.oi![k * 6 + 5] = r[27]!; A.on!.set(r.subarray(5), k * ON); A.on![k * ON + 22] = 0; }
   });
   const f = openSync(path, "w"); for (const a of Object.values(A)) { const b = new Uint8Array(a.buffer); for (let at = 0; at < b.length; ) at += writeSync(f, b, at, Math.min(b.length - at, 1 << 30)); } closeSync(f);
   return Object.fromEntries(Object.entries(A).map(([k, a]) => [k, a.length]));
@@ -72,6 +76,7 @@ let started = false;
 for await (const line of createInterface({ input: process.stdin })) {
   order = JSON.parse(line); const t = performance.now(), old = learner!; learner = await Net.load(order.net, 1, 32); if (old && ![...kept.values()].includes(old)) old.drop();
   for (const [d] of order.league ?? []) if (!kept.has(d)) kept.set(d, await Net.load(d, 1, 32));
+  for (const [d, n] of kept) if (!busy.get(n) && !(order.league ?? []).some(([x]: [string, number]) => x === d)) { kept.delete(d); busy.delete(n); n.drop(); } // left the league
   league = (order.league ?? []).map(([d, share]: [string, number]) => ({ net: kept.get(d)!, share, name: d })); results = {}; pairs = {}; Object.assign(tally, { games: 0, turns: 0, unfinished: 0 });
   open = true; const done = new Promise<void>((ok) => (waiting = ok)); for (const h of held.splice(0)) void learner.score(h.d).then(h.ok); for (const w of idle.splice(0)) w();
   if (!started) { started = true; for (let i = 0; i < cfg.par; i++) void slot().catch((e) => { console.error(e); process.exit(1); }); }

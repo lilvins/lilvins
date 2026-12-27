@@ -3,5 +3,5 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd); W=${LAB_WORK:-$here/.work}
 export LAB_HOME=$here OPEN_OPTCG=$W/open-optcg LAB_NODE_MODULES=$W/modules MODEL=$W/model CONTROL=${CONTROL:-$here/../optcg-engine/target/release/optcg-engine} TWIN=${TWIN:-$here/control/target/release/optcg-control}
-mkdir -p "$OPEN_OPTCG/tools/lab"; cp -u "$here"/*.ts "$OPEN_OPTCG/tools/lab/"
+mkdir -p "$OPEN_OPTCG/tools/lab/page"; cp -u "$here"/*.ts "$here"/types.json "$OPEN_OPTCG/tools/lab/"; cp -u "$here"/page/* "$OPEN_OPTCG/tools/lab/page/"
 s=$1; shift; cd "$OPEN_OPTCG"; exec node --import tsx "tools/lab/$s" "$@"
