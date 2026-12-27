@@ -83,10 +83,12 @@ impl W {
             return match (f, a) {
                 (_, Act::Pass) => 0.0,
                 (Fr::Discard { .. }, Act::Pick(c)) => -self.hold(c) - if me.hand.iter().filter(|&&x| x == c).count() > 1 { -0.5 } else { 0.0 },
+                (Fr::Which { a, .. }, Act::T(Tgt::C(u))) => if u == a { 0.1 } else { 0.0 },
                 (Fr::PlayFree { .. }, Act::Pick(c)) => self.char_value(g, p, c, true),
                 (Fr::Kick { .. }, Act::T(Tgt::C(u))) => -self.play(g.ch(u).unwrap().card),
-                (Fr::Remove { .. }, Act::T(t)) => 1.0 + self.worth(g, t),
-                (Fr::Repl { uid, .. }, Act::Use(_)) => self.worth(g, Tgt::C(uid)) - self.s(10),
+                (Fr::Remove { .. } | Fr::Two { .. }, Act::T(Tgt::C(u))) => if g.find(u).unwrap().0 == o { 1.0 + self.worth(g, Tgt::C(u)) } else { -5.0 },
+                (Fr::Bump { .. }, Act::T(t)) => if t == g.bat.df { 2.0 } else { 0.5 },
+                (Fr::Repl { uid, next, .. }, Act::Use(_)) => self.worth(g, Tgt::C(uid)) + if next > 0 { self.worth(g, Tgt::C(next)) } else { 0.0 } - self.s(10),
                 (Fr::Lock { .. }, Act::T(Tgt::C(u))) => { let c = g.ch(u).unwrap(); 1.0 + g.power(Tgt::C(u)) as f64 / 1000.0 - if c.lock > g.turn { 20.0 } else { 0.0 } }
                 (Fr::Negate { .. }, Act::T(Tgt::C(u))) => { let c = g.ch(u).unwrap().card; 1.0 + def(c).cost as f64 + if def(c).blocker { 5.0 } else { 0.0 } + if c == KYO { 8.0 } else { 0.0 } }
                 (Fr::Weaken { .. }, Act::T(t)) => {
@@ -94,7 +96,7 @@ impl W {
                     self.worth(g, t) + if let Tgt::C(u) = t { if g.ch(u).unwrap().rested { 6.0 } else { 0.0 } } else { 0.0 }
                 }
                 (Fr::Search { .. }, Act::Pick(c)) => 1.0 + self.hold(c),
-                (Fr::Arrange { .. }, Act::Opt(k)) => { let d = &me.deck; let n = d.len(); let (x, y) = (self.hold(d[n - 1]), self.hold(d[n - 2])); match k { 0 => x, 1 => y, 2 => x - (y - 3.0) * 0.5, 3 => y - (x - 3.0) * 0.5, _ => 3.0 - (x + y) * 0.1 } }
+                (Fr::Arrange { .. }, Act::Opt(k)) => { let d = &me.deck; let n = d.len(); let (x, y) = (self.hold(d[n - 1]), self.hold(d[n - 2])); match k { 0 => x, 1 => y, _ => 3.0 - (x + y) * 0.1 } }
                 (Fr::Linlin { .. }, Act::Opt(k)) => if (me.hand.len() as f64 >= self.s(11)) == (k == 1) { 1.0 } else { 0.0 },
                 (Fr::Mr4 { .. }, _) => if op.board.iter().any(|c| def(c.card).cost >= 4 && g.cost(o, c) <= 6) { 1.0 } else { -1.0 },
                 _ => 1.0,
@@ -137,6 +139,7 @@ impl W {
                 s
             }
             (Phase::Main, Act::Don(t)) => {
+                if !g.opts.iter().any(|x| matches!(x, Act::Attack(y, _) if *y == t)) { return -1.0 } // only for attackers
                 let m = g.power(t) - 5000; let push = (self.s(5) * 1000.0) as i32;
                 if m < 0 { if -m / 1000 <= me.act as i32 { 9.0 + m as f64 / 1000.0 * 0.1 } else { -1.0 } } else if m < push { 8.5 } else { 7.0 - m as f64 / 1e5 }
             }

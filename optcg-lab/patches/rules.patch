@@ -1,0 +1,668 @@
+diff --git a/packages/engine-core/src/engine.ts b/packages/engine-core/src/engine.ts
+index 4219c22..471e170 100644
+--- a/packages/engine-core/src/engine.ts
++++ b/packages/engine-core/src/engine.ts
+@@ -58,6 +58,7 @@ import {
+   queuePendingContinuations,
+   releaseDamageReactions,
+ } from "./effects.js";
++import { pendingEffectChain } from "./model.js";
+ import type {
+   BoardCard,
+   GameAction,
+@@ -82,6 +83,7 @@ import {
+   couldAttackThisTurn,
+   hasKeyword,
+   survivesEmptyDeck,
++  winsOnEmptyDeck,
+ } from "./board.js";
+ import { EngineError } from "./errors.js";
+ import {
+@@ -454,6 +456,28 @@ export function applyOfferedAction(
+   offerDonReturnChoice(state);
+   resumeStartOfTurn(state, events);
+   noteLifeDrawn(state, events);
++  // CR 9-2-1-2: a deck that runs out loses at the next rule processing, not at the next draw.
++  if (state.phase !== "finished" && ruleChecks.emptyDeckLosesAtOnce) {
++    const out = (["p1", "p2"] as const).filter(
++      (playerId) =>
++        deckSize(current, playerId) > 0 &&
++        deckSize(state, playerId) === 0 &&
++        !survivesEmptyDeck(state, playerId, db),
++    );
++    if (out.length > 0) {
++      // Both at once is a draw in the rules; the protocol has none, so the turn player loses.
++      const empty = out.includes(state.turnPlayerId)
++        ? state.turnPlayerId
++        : out[0]!;
++      const winner = winsOnEmptyDeck(state, empty, db)
++        ? empty
++        : opponentOf(empty);
++      state.phase = "finished";
++      state.winner = winner;
++      state.resultReason = "deck-exhaustion";
++      events.push({ type: "game-ended", winner, reason: "deck-exhaustion" });
++    }
++  }
+   state.revision += 1;
+   state.eventSequence += events.length;
+   state.events = [...history, ...events];
+@@ -461,6 +485,23 @@ export function applyOfferedAction(
+   return { state, events };
+ }
+ 
++/** Switched off only by the older tests, whose decks hold a handful of cards. */
++export const ruleChecks = { emptyDeckLosesAtOnce: true };
++
++// Cards being looked at by a search still belong to the deck.
++function deckSize(state: GameState, playerId: PlayerId): number {
++  let count = state.players[playerId].deck.length;
++  for (const pending of pendingEffectChain(state.pendingEffect)) {
++    if (
++      (pending.kind === "search-top-five" || pending.kind === "navy-search") &&
++      pending.playerId === playerId
++    ) {
++      count += pending.revealed.length;
++    }
++  }
++  return count;
++}
++
+ function grantedKeywords(
+   state: GameState,
+   card: BoardCard,
+diff --git a/packages/engine-core/src/index.ts b/packages/engine-core/src/index.ts
+index 2a46570..4fd32b2 100644
+--- a/packages/engine-core/src/index.ts
++++ b/packages/engine-core/src/index.ts
+@@ -7,6 +7,7 @@ export {
+   observe,
+   type Callback,
+   type GameTransitionEvent,
++  ruleChecks,
+ } from "./engine.js";
+ export {
+   canAttack,
+diff --git a/packages/engine-core/src/legal-actions/main/attacks.ts b/packages/engine-core/src/legal-actions/main/attacks.ts
+index a8aa1a3..58d58d7 100644
+--- a/packages/engine-core/src/legal-actions/main/attacks.ts
++++ b/packages/engine-core/src/legal-actions/main/attacks.ts
+@@ -200,9 +200,13 @@ export function attackOffers(
+           .filter((card) => card.cardNumber === "OP17-044" && card.rested)
+           .map((card) => card.instanceId),
+       );
++      // A negated copy no longer bars other attacks, but stays a [Captain John] the others leave open.
+       const captainJohnTaunt =
+-        captainJohns.size > 0 &&
+-        hasCardType(opponent.leaderCardNumber, "Rocks Pirates");
++        opponent.board.some(
++          (card) =>
++            captainJohns.has(card.instanceId) &&
++            !effectsNegated(state, card.instanceId),
++        ) && hasCardType(opponent.leaderCardNumber, "Rocks Pirates");
+       const leadersBarred =
+         (player.cannotAttackLeadersUntilTurn ?? -1) >= state.turn;
+       for (const targetInstanceId of targets.filter((target) => {
+diff --git a/packages/engine-core/src/mechanic-dsl.ts b/packages/engine-core/src/mechanic-dsl.ts
+index aaa3ada..c356f23 100644
+--- a/packages/engine-core/src/mechanic-dsl.ts
++++ b/packages/engine-core/src/mechanic-dsl.ts
+@@ -436,6 +436,8 @@ export type MechanicEffect =
+       amount: number;
+       // 0 = this turn; 1 = end of opponent's next turn (this turn if resolved on theirs, Bandai ST21-015 Q&A 2); 2 = end of your next turn.
+       expiresAfterTurns: number;
++      // "during this battle" instead of the turn.
++      battleScoped?: true;
+       perGivenDonOf?: string;
+       perCards?: { binding: string; each: number };
+       perCostOf?: string;
+diff --git a/packages/engine-core/src/mechanic-exec/control.ts b/packages/engine-core/src/mechanic-exec/control.ts
+index 9d442fc..ed59c1f 100644
+--- a/packages/engine-core/src/mechanic-exec/control.ts
++++ b/packages/engine-core/src/mechanic-exec/control.ts
+@@ -9,7 +9,13 @@ import { recordDeckTopKnowledge } from "../queries.js";
+ 
+ import { returnDonToDeck } from "../don.js";
+ import { shuffleCards } from "../recorded-shuffle.js";
+-import { type MechanicPendingChoice } from "../mechanic-dsl.js";
++import {
++  type MechanicEffect,
++  type MechanicExecution,
++  type MechanicPendingChoice,
++} from "../mechanic-dsl.js";
++import { type GameState } from "../model.js";
++import { type CardDatabase } from "@one-piece-sim/cards";
+ import { conditionMatches, selectCards } from "../mechanic-conditions.js";
+ import {
+   getMechanicChoiceOptions,
+@@ -30,6 +36,41 @@ import {
+   type EffectStepHandler,
+ } from "./helpers.js";
+ 
++const COST_STEPS = new Set([
++  "choose",
++  "move",
++  "rest",
++  "rest-don",
++  "return-don",
++]);
++
++// "You may X: Y": with too few cards to pay X, the choice below is skipped and Y would come for free.
++function leadingCostPayable(
++  state: GameState,
++  execution: MechanicExecution,
++  effect: MechanicEffect,
++  db: CardDatabase,
++): boolean {
++  if (effect.kind !== "sequence") return true;
++  for (const step of effect.effects.slice(0, -1)) {
++    if (!COST_STEPS.has(step.kind)) break;
++    if (step.kind !== "choose" || step.min === 0) continue;
++    const payable = choiceCandidates(
++      state,
++      step,
++      selectCards(
++        state,
++        execution.context,
++        step.selector,
++        execution.bindings,
++        db,
++      ),
++    );
++    if (payable.length < step.min) return false;
++  }
++  return true;
++}
++
+ export const controlHandlers: {
+   [
+     K in
+@@ -82,7 +123,9 @@ export const controlHandlers: {
+     return null;
+   },
+   optional: (effect, ctx) => {
+-    const { execution } = ctx;
++    const { state, execution, db } = ctx;
++    // CR 8-3-1-3: a cost that cannot be paid in full cannot be paid at all, so its effect is never offered.
++    if (!leadingCostPayable(state, execution, effect.effect, db)) return null;
+ 
+     const chooserPlayerId =
+       effect.chooser === undefined || effect.chooser === "self"
+diff --git a/packages/engine-core/src/mechanic-exec/modifiers.ts b/packages/engine-core/src/mechanic-exec/modifiers.ts
+index a335693..0942113 100644
+--- a/packages/engine-core/src/mechanic-exec/modifiers.ts
++++ b/packages/engine-core/src/mechanic-exec/modifiers.ts
+@@ -736,6 +736,7 @@ export const modifiersHandlers: {
+       const modifier = {
+         amount,
+         expiresAtTurn,
++        ...(effect.battleScoped ? { battleScoped: true as const } : {}),
+         sourceCardNumber,
+         sourceInstanceId,
+       };
+diff --git a/packages/engine-core/src/mechanic-exec/zones.ts b/packages/engine-core/src/mechanic-exec/zones.ts
+index ce3f8be..ba835d4 100644
+--- a/packages/engine-core/src/mechanic-exec/zones.ts
++++ b/packages/engine-core/src/mechanic-exec/zones.ts
+@@ -58,7 +58,7 @@ export const zonesHandlers: {
+     ) {
+       return null;
+     }
+-    for (const instanceId of instanceIds) {
++    for (const [played, instanceId] of instanceIds.entries()) {
+       if (effectPlayBarredFromHand(state, instanceId, db)) continue;
+       if (eventPlay(state, instanceId, db)) continue;
+       if (stagePlay(state, instanceId, execution.context, db)) {
+@@ -113,6 +113,13 @@ export const zonesHandlers: {
+         const ownTrigger =
+           !located && instanceId === execution.context.source.instanceId;
+         if (!located && !ownTrigger) break;
++        // The rest of the cards still have to be played once room is made for this one.
++        const waiting = instanceIds.slice(played + 1);
++        if (waiting.length > 0) {
++          const binding = `${effect.binding}:waiting`;
++          execution.bindings[binding] = waiting;
++          execution.queue.unshift({ ...effect, binding });
++        }
+         return {
+           kind: "area-replacement",
+           execution,
+diff --git a/packages/engine-core/src/mechanics/op17-battle.ts b/packages/engine-core/src/mechanics/op17-battle.ts
+index 7ba85b6..f87a708 100644
+--- a/packages/engine-core/src/mechanics/op17-battle.ts
++++ b/packages/engine-core/src/mechanics/op17-battle.ts
+@@ -1,6 +1,10 @@
+ import { SOURCE_BINDING, restableCards } from "../mechanics.js";
+ import { type SetMechanics } from "./registry.js";
+-import { donMinus, trashForBattlePower } from "./shared.js";
++import {
++  donMinus,
++  trashForBattlePower,
++  trashForChosenBattlePower,
++} from "./shared.js";
+ 
+ export const op17BattleMechanics: SetMechanics = {
+   counterEvent: [
+@@ -280,7 +284,7 @@ export const op17BattleMechanics: SetMechanics = {
+       {
+         oncePerTurn: true,
+         requires: { handCards: 1 },
+-        program: trashForBattlePower(1_000, "op17-linlin049-cost"),
++        program: trashForChosenBattlePower(1_000, "op17-linlin049-cost"),
+       },
+     ],
+     [
+diff --git a/packages/engine-core/src/mechanics/op17-main.ts b/packages/engine-core/src/mechanics/op17-main.ts
+index 9191ab5..ea6777d 100644
+--- a/packages/engine-core/src/mechanics/op17-main.ts
++++ b/packages/engine-core/src/mechanics/op17-main.ts
+@@ -296,22 +296,53 @@ export const op17MainMechanics: SetMechanics = {
+         cost: 0,
+         restDon: 5,
+         program: {
++          // "Return up to 1 Character": either player's.
+           effect: {
+-            kind: "choose",
+-            selector: {
+-              player: "opponent",
+-              zone: "board",
+-              category: "character",
+-              maxCost: 6,
+-            },
+-            bind: "op17-056-bounce",
+-            min: 0,
+-            max: 1,
+-            effect: {
+-              kind: "move",
+-              binding: "op17-056-bounce",
+-              to: { player: "opponent", zone: "hand" },
+-            },
++            kind: "choice",
++            branches: [
++              {
++                id: "self",
++                label: "Return your own cost-6-or-less Character",
++                effect: {
++                  kind: "choose",
++                  selector: {
++                    player: "self",
++                    zone: "board",
++                    category: "character",
++                    maxCost: 6,
++                  },
++                  bind: "op17-056-bounce-self",
++                  min: 0,
++                  max: 1,
++                  effect: {
++                    kind: "move",
++                    binding: "op17-056-bounce-self",
++                    to: { player: "self", zone: "hand" },
++                  },
++                },
++              },
++              {
++                id: "opponent",
++                label: "Return your opponent's cost-6-or-less Character",
++                effect: {
++                  kind: "choose",
++                  selector: {
++                    player: "opponent",
++                    zone: "board",
++                    category: "character",
++                    maxCost: 6,
++                  },
++                  bind: "op17-056-bounce-opponent",
++                  min: 0,
++                  max: 1,
++                  effect: {
++                    kind: "move",
++                    binding: "op17-056-bounce-opponent",
++                    to: { player: "opponent", zone: "hand" },
++                  },
++                },
++              },
++            ],
+           },
+         },
+       },
+@@ -728,7 +759,7 @@ export const op17MainMechanics: SetMechanics = {
+       "OP17-054",
+       {
+         oncePerTurn: false,
+-        requires: { activeDon: 3 },
++        requires: { activeDon: 3, sourceActive: true },
+         program: {
+           effect: {
+             kind: "optional",
+diff --git a/packages/engine-core/src/mechanics/shared.ts b/packages/engine-core/src/mechanics/shared.ts
+index 31c5ab1..6ed9d3b 100644
+--- a/packages/engine-core/src/mechanics/shared.ts
++++ b/packages/engine-core/src/mechanics/shared.ts
+@@ -300,6 +300,30 @@ export const trashForBattlePower = (
+   },
+ });
+ 
++// "Up to 1 of your Leader or Characters": the player picks who gets the power, before blockers are declared.
++export const trashForChosenBattlePower = (
++  amount: number,
++  bind: string,
++): MechanicProgram => ({
++  effect: {
++    kind: "optional",
++    effect: payFromHand({ player: "self", zone: "hand" }, bind, 1, {
++      kind: "choose",
++      selector: { player: "self", zone: "board", includeLeader: true },
++      bind: `${bind}-target`,
++      min: 0,
++      max: 1,
++      effect: {
++        kind: "modify-power",
++        binding: `${bind}-target`,
++        amount,
++        expiresAfterTurns: 0,
++        battleScoped: true,
++      },
++    }),
++  },
++});
++
+ export const drawAndDiscard = (
+   draw: number,
+   discard: number,
+diff --git a/test/lab-rules.test.ts b/test/lab-rules.test.ts
+new file mode 100644
+index 0000000..ca0879c
+--- /dev/null
++++ b/test/lab-rules.test.ts
+@@ -0,0 +1,184 @@
++// Rules corrected by optcg-lab, each checked against the official text or Comprehensive Rules 1.2.2.
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import { currentPower, ruleChecks } from "@one-piece-sim/engine-core";
++
++import {
++  character,
++  copies,
++  instance,
++  scenario,
++  type Game,
++} from "./support/index.js";
++
++const table = (seed: string, active: "p1" | "p2" = "p1") =>
++  scenario()
++    .seed(seed)
++    .atTurn(active === "p1" ? 11 : 12, { active })
++    .bareTable()
++    .withState((state) => {
++      for (const id of ["p1", "p2"] as const) {
++        state.players[id].deck = copies(20, "FIX-001", `${id}-deck`);
++        state.players[id].life = copies(3, "FIX-001", `${id}-life`);
++      }
++    });
++const offers = (game: Game): string[] =>
++  game
++    .legalActions(game.player)
++    .flatMap((a) => (a.type === "resolve-effect" ? [a.optionId] : []));
++const take = (game: Game, optionId: string) =>
++  game.play({ type: "resolve-effect", optionId });
++const attack = (game: Game, attacker: string, target: string) =>
++  game.play({
++    type: "attack",
++    attackerInstanceId: attacker,
++    targetInstanceId: target,
++  });
++const attackTargets = (game: Game): string[] =>
++  game
++    .legalActions(game.player)
++    .flatMap((a) => (a.type === "attack" ? [a.targetInstanceId] : []));
++
++describe("costs that cannot be paid (CR 8-3-1-3)", () => {
++  it.each([
++    [0, false],
++    [1, true],
++  ])("OP17-039 with %i cards in hand", (size, offered) => {
++    const game = table(`lab-xebec-${size}`)
++      .withLeader("p1", "OP17-039")
++      .withHand("p1", copies(size, "FIX-001", "hand"))
++      .build();
++    attack(game, "p1-leader", "p2-leader");
++    expect(offers(game).includes("apply")).toBe(offered);
++    expect(game.state.players.p1.hand).toHaveLength(size);
++  });
++
++  it("OP17-054 cannot be activated while it is already rested", () => {
++    const usable = (rested: boolean) => {
++      const game = table(`lab-054-${rested}`)
++        .withLeader("p1", "OP17-039")
++        .withHand("p1", copies(3, "OP17-049", "hand"))
++        .withBoard("p1", [character("stussy", "OP17-054", { rested })])
++        .build();
++      return game
++        .legalActions()
++        .some(
++          (a) => a.type === "activate-main" && a.sourceInstanceId === "stussy",
++        );
++    };
++    expect(usable(false)).toBe(true);
++    expect(usable(true)).toBe(false);
++  });
++});
++
++describe("a deck that runs out (CR 9-2-1-2)", () => {
++  beforeAll(() => void (ruleChecks.emptyDeckLosesAtOnce = true));
++  afterAll(() => void (ruleChecks.emptyDeckLosesAtOnce = false));
++
++  const drawTwo = (left: number) => {
++    const game = table(`lab-deck-${left}`)
++      .withLeader("p1", "OP17-039")
++      .withHand("p1", copies(2, "FIX-001", "hand"))
++      .withState((state) => {
++        state.players.p1.deck = copies(left, "OP17-048", "rocks");
++      })
++      .build();
++    attack(game, "p1-leader", "p2-leader");
++    take(game, "apply");
++    while (offers(game).some((o) => o.startsWith("hand-"))) {
++      take(
++        game,
++        offers(game).find((o) => o.startsWith("hand-"))!,
++      );
++    }
++    return game.state;
++  };
++  it("loses at once, without waiting for the next draw", () => {
++    const state = drawTwo(2);
++    expect(state.phase).toBe("finished");
++    expect(state.winner).toBe("p2");
++    expect(state.resultReason).toBe("deck-exhaustion");
++  });
++  it("goes on with cards left", () => {
++    expect(drawTwo(5).winner).toBeNull();
++  });
++});
++
++describe("targets the text lets the player choose", () => {
++  it("OP17-049 can boost a Character that is not being attacked", () => {
++    const game = table("lab-049", "p2")
++      .withBoard("p1", [
++        character("linlin", "OP17-049"),
++        character("other", "FIX-002"),
++      ])
++      .withHand("p1", copies(1, "FIX-001", "hand"))
++      .withBoard("p2", [character("attacker", "FIX-002")])
++      .build();
++    const before = currentPower(game.state, "p1", "other", false);
++    attack(game, "attacker", "p1-leader");
++    take(game, "apply");
++    if (offers(game).includes("hand-1")) take(game, "hand-1");
++    expect(offers(game)).toEqual(
++      expect.arrayContaining(["p1-leader", "linlin", "other"]),
++    );
++    take(game, "other");
++    expect(currentPower(game.state, "p1", "other", false)).toBe(before + 1000);
++    expect(game.state.activeAttack?.counterPower ?? 0).toBe(0);
++  });
++
++  it("OP17-056 can return the player's own Character", () => {
++    const game = table("lab-056")
++      .withLeader("p1", "OP17-039")
++      .withHand("p1", [instance("event", "OP17-056")])
++      .withBoard("p1", [character("mine", "FIX-002")])
++      .withBoard("p2", [character("theirs", "FIX-002")])
++      .build();
++    game.play(
++      (a) => a.type === "activate-main" && a.actionId.endsWith(":event"),
++    );
++    take(game, "self");
++    take(game, "mine");
++    expect(game.state.players.p1.board).toEqual([]);
++    expect(game.state.players.p2.board).toHaveLength(1);
++  });
++});
++
++describe("OP17-044 and negated effects", () => {
++  const targets = (negated: boolean) => {
++    const setup = table(`lab-044-${negated}`)
++      .withLeader("p2", "OP17-039")
++      .withBoard("p2", [character("john", "OP17-044", { rested: true })]);
++    return attackTargets((negated ? setup.withNegated("john") : setup).build());
++  };
++  it("must be attacked while its effect is active", () => {
++    expect(new Set(targets(false))).toEqual(new Set(["john"]));
++  });
++  it("does not have to be once negated", () => {
++    expect(targets(true)).toContain("p2-leader");
++  });
++});
++
++describe("OP17-118 onto a board with one free space", () => {
++  it("plays both cards, making room for the second", () => {
++    const game = table("lab-118")
++      .withLeader("p1", "OP17-039")
++      .withDon("p1", {})
++      .withBoard(
++        "p1",
++        [1, 2, 3].map((i) => character(`old-${i}`, "FIX-001")),
++      )
++      .withHand("p1", [
++        instance("xebec", "OP17-118"),
++        instance("a", "OP17-048"),
++        instance("b", "OP17-045"),
++      ])
++      .build();
++    game.play((a) => a.type === "play-card" && a.actionId.includes("xebec"));
++    for (let i = 0; i < 12 && game.state.pendingEffect; i += 1) {
++      const o = offers(game);
++      take(game, ["old-1", "a", "b"].find((x) => o.includes(x)) ?? o.at(-1)!);
++    }
++    const board = game.state.players.p1.board.map((c) => c.instanceId);
++    expect(board).toHaveLength(5);
++    expect(board).toEqual(expect.arrayContaining(["xebec", "a", "b"]));
++  });
++});
+diff --git a/test/op17.test.ts b/test/op17.test.ts
+index 95ea555..342495f 100644
+--- a/test/op17.test.ts
++++ b/test/op17.test.ts
+@@ -17,6 +17,7 @@ import {
+   createOnPlayEffect,
+   createTriggerResult,
+   currentPower,
++  type CardInstance,
+   effectiveCost,
+   getLegalActions,
+   hasKeyword,
+@@ -2742,11 +2743,12 @@ describe("OP17 Counter Event resolution matches its offer", () => {
+     cardNumber: string,
+     setUp: (state: GameState) => void,
+     targetInstanceId = "p1-leader",
++    spare: CardInstance[] = [],
+   ): GameState {
+     const state = scenario();
+     setTurnPlayer(state, "p2");
+     setUp(state);
+-    state.players.p1.hand = [{ instanceId: "event", cardNumber }];
++    state.players.p1.hand = [{ instanceId: "event", cardNumber }, ...spare];
+     const declared = submit(
+       state,
+       requireAction(
+@@ -2851,12 +2853,9 @@ describe("OP17 Counter Event resolution matches its offer", () => {
+     expect(state.activeAttack?.counterPower).toBe(3000);
+     expect(state.players.p1.board[0]!.rested).toBe(true);
+ 
+-    // counterWith overwrites hand after setUp returns, so the spare card to trash must be pushed afterward.
+-    let state2 = counterWith("OP17-076", () => {});
+-    state2.players.p1.hand.push({
+-      instanceId: "spare",
+-      cardNumber: "FIX-001",
+-    });
++    let state2 = counterWith("OP17-076", () => {}, "p1-leader", [
++      { instanceId: "spare", cardNumber: "FIX-001" },
++    ]);
+     state2 = submit(
+       state2,
+       requireAction(
+@@ -3840,6 +3839,14 @@ describe("OP17-036 / OP17-055 / OP17-056 events", () => {
+           action.actionId.endsWith("mechanic-event:evt"),
+       ),
+     );
++    played = submit(
++      played,
++      requireAction(
++        played,
++        (action) =>
++          action.type === "resolve-effect" && action.optionId === "opponent",
++      ),
++    );
+     played = submit(
+       played,
+       requireAction(
+@@ -6107,7 +6114,15 @@ describe("OP17-049 Charlotte Linlin", () => {
+           action.type === "resolve-effect" && action.optionId === "pitch",
+       ),
+     );
+-    expect(played.activeAttack?.counterPower).toBe(1000);
++    played = submit(
++      played,
++      requireAction(
++        played,
++        (action) =>
++          action.type === "resolve-effect" && action.optionId === "p1-leader",
++      ),
++    );
++    expect(currentPower(played, "p1", "p1-leader", false)).toBe(6000);
+   });
+ });
+ 
+@@ -6477,6 +6492,7 @@ describe("OP17-040 Edward.Newgate's leader-watcher", () => {
+       character("newgate-p2", "OP17-040"),
+       character("victim", "FIX-002", { rested: true }),
+     ];
++    state.players.p1.hand = [{ instanceId: "own", cardNumber: "FIX-002" }];
+     state.players.p2.hand = [{ instanceId: "oppcard", cardNumber: "FIX-002" }];
+ 
+     let played = submit(
+diff --git a/test/optcgsim-fixes.test.ts b/test/optcgsim-fixes.test.ts
+index e704dd2..9be41c7 100644
+--- a/test/optcgsim-fixes.test.ts
++++ b/test/optcgsim-fixes.test.ts
+@@ -128,7 +128,7 @@ describe("OPTCGSim patch notes 1.42a-1.44a", () => {
+ 
+     expect(game.state.players.p1.hand).toEqual([]);
+     expect(ids(game.state.players.p1.trash)).toEqual(["last"]);
+-    expect(game.state.activeAttack?.counterPower).toBe(1000);
++    expect(currentPower(game.state, "p1", "p1-leader", false)).toBe(6000);
+   });
+ 
+   covers("OP17-038", "[Main]");
+diff --git a/test/support/printed-text-setup.ts b/test/support/printed-text-setup.ts
+index 3112ef8..4333a95 100644
+--- a/test/support/printed-text-setup.ts
++++ b/test/support/printed-text-setup.ts
+@@ -1,3 +1,7 @@
+ import { loadPrintedTextCache } from "@one-piece-sim/cards/node";
++import { ruleChecks } from "@one-piece-sim/engine-core";
+ 
+ loadPrintedTextCache();
++
++// These fixtures use decks of a handful of cards; test/lab-rules.test.ts turns the check back on.
++ruleChecks.emptyDeckLosesAtOnce = false;

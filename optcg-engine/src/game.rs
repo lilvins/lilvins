@@ -20,6 +20,8 @@ pub enum Tgt { L(usize), C(u16) }
 pub enum Act {
     Keep, Mull, End, Pass,
     Play(u8), Don(Tgt), Attack(Tgt, Tgt), Use(Tgt), // main phase
+    /// A Counter spent on a card that is not under attack: legal and pointless, offered only with `every`.
+    Side(u8, Tgt),
     Pick(u8), T(Tgt), Opt(u8),                      // answers to effects
 }
 
@@ -35,8 +37,13 @@ pub enum Fr {
     PlayFree { p: usize, rocks: bool, budget: i32, left: u8, not: u8 },
     Kick { p: usize, card: u8 },
     Place { p: usize, card: u8 },
-    Remove { p: usize, how: How, max: i32 },
-    Repl { p: usize, uid: u16, how: How },
+    /// "Up to 1 Character" goes away; `both`: the text does not say "your opponent's".
+    Remove { p: usize, how: How, max: i32, both: bool },
+    /// One replacement saves every card the same effect takes and it covers (official Q&A OP05-001 #3).
+    /// `next`: the second card taken; `no`: replacements already turned down (1 Kyo, 2 Crocodile & Mihawk).
+    Repl { p: usize, uid: u16, how: How, next: u16, no: u8 },
+    Gone { uid: u16, how: How }, Which { p: usize, a: u16, b: u16 }, Two { p: usize, first: u16 }, Owner { p: usize, a: u16, b: u16 },
+    Order { p: usize, cards: [u8; 4], n: u8 }, Reveal3 { p: usize }, PayPray { p: usize }, Bump { p: usize },
     Lock { p: usize, max: i32, base: bool },
     Weaken { p: usize },
     Negate { p: usize },
@@ -55,7 +62,7 @@ pub enum Fr {
 }
 
 #[derive(Clone, Copy, Debug)]
-pub struct Ch { pub uid: u16, pub card: u8, pub rested: bool, pub don: u8, pub since: u16, pub weak: i32, pub weak_t: u16, pub lock: u16, pub neg: u16, pub unbl: u16, pub used: u16 }
+pub struct Ch { pub uid: u16, pub card: u8, pub rested: bool, pub don: u8, pub since: u16, pub weak: i32, pub weak_t: u16, pub lock: u16, pub neg: u16, pub unbl: u16, pub used: u16, pub bb: i32 }
 
 #[derive(Clone, Debug)]
 pub struct Pl {
@@ -64,14 +71,24 @@ pub struct Pl {
 }
 
 #[derive(Clone, Copy, Debug)]
-pub struct Battle { pub at: Tgt, pub df: Tgt, pub ab: i32, pub db: i32, pub used: bool }
+pub struct Battle { pub at: Tgt, pub df: Tgt, pub ab: i32, pub db: i32, pub lb: i32, pub used: bool }
 
 #[derive(Clone)]
 pub struct Game {
     pub pl: [Pl; 2], pub turn: u16, pub cur: usize, pub first: usize, pub phase: Phase, pub stack: Vec<Fr>,
     pub q: VecDeque<(usize, u16, u8)>, pub bat: Battle, pub winner: Option<usize>, pub noplay: u16, pub uid: u16,
     pub rng: Rng, pub who: usize, pub opts: Vec<Act>, pub steps: u32,
+    /// Also stop where only one move is possible (for playing in step with another engine).
+    pub every: bool,
 }
+
+/// Every order of 0 to 4 cards.
+static PERMS: [&[[u8; 4]]; 5] = [&[], &[[0, 9, 9, 9]], &[[0, 1, 9, 9], [1, 0, 9, 9]],
+    &[[0, 1, 2, 9], [0, 2, 1, 9], [1, 0, 2, 9], [1, 2, 0, 9], [2, 0, 1, 9], [2, 1, 0, 9]],
+    &[[0, 1, 2, 3], [0, 1, 3, 2], [0, 2, 1, 3], [0, 2, 3, 1], [0, 3, 1, 2], [0, 3, 2, 1], [1, 0, 2, 3], [1, 0, 3, 2], [1, 2, 0, 3], [1, 2, 3, 0], [1, 3, 0, 2], [1, 3, 2, 0],
+      [2, 0, 1, 3], [2, 0, 3, 1], [2, 1, 0, 3], [2, 1, 3, 0], [2, 3, 0, 1], [2, 3, 1, 0], [3, 0, 1, 2], [3, 0, 2, 1], [3, 1, 0, 2], [3, 1, 2, 0], [3, 2, 0, 1], [3, 2, 1, 0]]];
+
+fn has_on_play(c: u8) -> bool { matches!(c, XEBEC | LINLIN | NEWGATE | KYO | GLORIOSA | STUSSY | MARLON | KAIDO | STREUSEN | ALVIDA | CROCMIHAWK | MIHAWK | MOHCAB | BUGGY10 | GAL1 | MR1 | MR4) }
 
 fn uniq(v: &[u8], f: impl Fn(u8) -> bool, out: &mut Vec<Act>, mk: impl Fn(u8) -> Act) {
     let mut seen = 0u64;
@@ -88,8 +105,15 @@ impl Game {
         };
         let pl = [mk(leaders[0]), mk(leaders[1])];
         let mut g = Game { pl, turn: 0, cur: first, first, phase: Phase::Mull(first), stack: vec![], q: VecDeque::new(),
-            bat: Battle { at: Tgt::L(0), df: Tgt::L(1), ab: 0, db: 0, used: false }, winner: None, noplay: 0, uid: 1, rng, who: first, opts: vec![], steps: 0 };
+            bat: Battle { at: Tgt::L(0), df: Tgt::L(1), ab: 0, db: 0, lb: 0, used: false }, winner: None, noplay: 0, uid: 1, rng, who: first, opts: vec![], steps: 0, every: false };
         g.run(); g
+    }
+
+    /// A game already past the mulligans: hand, life and deck of each player, top card first.
+    pub fn dealt(leaders: [usize; 2], first: usize, z: [[Vec<u8>; 3]; 2]) -> Game {
+        let mut g = Game::new(leaders, first, 1);
+        for (p, [hand, mut life, mut deck]) in z.into_iter().enumerate() { life.reverse(); deck.reverse(); let m = &mut g.pl[p]; m.hand = hand; m.life = life; m.deck = deck; }
+        g.every = true; g.start_turn(); g.run(); g
     }
 
     // ---- queries ----
@@ -119,15 +143,16 @@ impl Game {
         }
     }
     pub fn atk_power(&self) -> i32 { self.power(self.bat.at) + self.bat.ab }
-    pub fn def_power(&self) -> i32 { self.power(self.bat.df) + self.bat.db }
+    /// Boosts given before the Block Step stay with the card that got them; Counters come after it, so they are the target's.
+    pub fn def_power(&self) -> i32 { self.power(self.bat.df) + self.bat.db + match self.bat.df { Tgt::L(_) => self.bat.lb, Tgt::C(u) => self.ch(u).map_or(0, |c| c.bb) } }
     /// Counter value of a card in hand for the current battle (0 if it can't counter now).
     pub fn counter(&self, p: usize, c: u8) -> i32 {
         let me = &self.pl[p];
         match c {
             AUTHORITY | ROCKSEV => match self.bat.df { Tgt::L(_) => if me.leader == ROCKS { 2000 } else { 0 }, Tgt::C(u) => if self.ch(u).map_or(false, |x| def(x.card).rocks) { 2000 } else { 0 } },
-            PRAY => if me.hand.len() >= 2 { 3000 } else { 0 },
+            PRAY => if me.hand.len() >= 2 { 3000 } else { 0 }, // paid in Fr::PayPray
             PRISONERS => if me.act >= 1 && match self.bat.df { Tgt::L(_) => me.leader == BUGGY, Tgt::C(u) => self.ch(u).map_or(false, |x| x.card == BUGGY10) } { 4000 } else { 0 },
-            // An empty board is read as "condition not met"; not confirmed by an official ruling.
+            // With no Characters there is no bonus (official Q&A OP17-118 #1).
             XEBEC => if !me.board.is_empty() && me.board.iter().all(|x| def(x.card).counter == 0) { 2000 } else { 0 },
             _ => def(c).counter,
         }
@@ -155,6 +180,11 @@ impl Game {
     fn remove(&mut self, u: u16, how: How) {
         if let Some((p, c)) = self.leave(u) { match how { How::Bottom => self.pl[p].deck.insert(0, c), How::Hand => self.pl[p].hand.push(c) } }
     }
+    /// An effect of `p` removes a Character: only an opponent's effect can be replaced.
+    fn go(&mut self, p: usize, u: u16, how: How) {
+        if let Some((q, _)) = self.find(u) { if q == p { self.stack.push(Fr::Gone { uid: u, how }) } else { self.stack.push(Fr::Repl { p: q, uid: u, how, next: 0, no: 0 }) } }
+    }
+    fn covers(&self, card: u8, uid: u16) -> bool { card == KYO || card == CROCMIHAWK && self.ch(uid).map_or(false, |c| def(c.card).cross) }
     fn chm(&mut self, u: u16) -> Option<&mut Ch> { let (p, i) = self.find(u)?; Some(&mut self.pl[p].board[i]) }
 
     // ---- main loop ----
@@ -164,11 +194,16 @@ impl Game {
     fn run(&mut self) {
         loop {
             self.opts.clear();
+            for p in 0..2 { if self.turn > 0 && self.pl[p].deck.is_empty() && !matches!(self.stack.last(), Some(Fr::Search { .. } | Fr::Order { .. })) { self.win(1 - p) } }
             if self.winner.is_some() { return; }
             if let Some(&f) = self.stack.last() { self.frame(f); }
-            else if let Some((p, u, c)) = self.q.pop_front() { self.on_play(p, u, c); continue; }
+            else if let Some((p, u, c)) = self.q.pop_front() {
+                // Two Characters played by one effect: their player says which [On Play] goes first.
+                if let Some(&(z, w, d)) = self.q.front() { if z == p && u > 0 && w > 0 && has_on_play(c) && has_on_play(d) && self.find(u).is_some() && self.find(w).is_some() { self.stack.push(Fr::Which { p, a: u, b: w }); continue } }
+                self.on_play(p, u, c); continue;
+            }
             else { self.phase_opts(); }
-            match self.opts.len() { 0 => continue, 1 => { let a = self.opts[0]; self.exec(a); } _ => return }
+            match self.opts.len() { 0 => continue, 1 if !self.every => { let a = self.opts[0]; self.exec(a); } _ => return }
         }
     }
 
@@ -196,6 +231,12 @@ impl Game {
         v
     }
 
+    fn any_targets(&self, p: usize, both: bool, f: impl Fn(usize, &Ch) -> bool) -> Vec<Act> {
+        let mut v = vec![Act::Pass];
+        for q in [1 - p, p] { if q != p || both { v.extend(self.pl[q].board.iter().filter(|c| f(q, c)).map(|c| Act::T(Tgt::C(c.uid)))) } }
+        v
+    }
+
     /// Fills `opts` for a frame that needs a choice, or resolves it.
     fn frame(&mut self, f: Fr) {
         let mut v = vec![];
@@ -208,13 +249,25 @@ impl Game {
                 p
             }
             Fr::Kick { p, .. } => { v.extend(self.pl[p].board.iter().map(|c| Act::T(Tgt::C(c.uid)))); p }
-            Fr::Remove { p, max, .. } => { v = self.opp_targets(p, |c| self.cost(1 - p, c) <= max); p }
-            Fr::Repl { p, uid, .. } => {
+            Fr::Remove { p, max, both, .. } => { v = self.any_targets(p, both, |q, c| self.cost(q, c) <= max.abs()); p }
+            Fr::Two { p, first } => { v = self.any_targets(p, true, |q, c| c.uid != first && self.cost(q, c) <= 5); p }
+            Fr::Owner { p, .. } => { v.extend([Act::Opt(0), Act::Opt(1)]); p }
+            Fr::Reveal3 { p } => { v.push(Act::Pass); if self.pl[p].hand.iter().filter(|&&c| def(c).rocks).count() >= 3 { v.push(Act::Opt(1)) } p }
+            Fr::PayPray { p } => { v.push(Act::Pass); if !self.pl[p].hand.is_empty() { v.push(Act::Opt(1)) } p }
+            Fr::Bump { p } => { v.extend([Act::Pass, Act::T(Tgt::L(p))]); v.extend(self.pl[p].board.iter().map(|c| Act::T(Tgt::C(c.uid)))); p }
+            Fr::Order { p, cards, n } => {
+                let mut seen: Vec<[u8; 4]> = vec![];
+                for (k, q) in PERMS[n as usize].iter().enumerate() {
+                    let mut x = [255u8; 4]; for i in 0..n as usize { x[i] = cards[q[i] as usize] }
+                    if !seen.contains(&x) { seen.push(x); v.push(Act::Opt(k as u8)) }
+                }
+                p
+            }
+            Fr::Repl { p, uid, no, .. } => {
                 v.push(Act::Pass);
                 let me = &self.pl[p];
-                let cross = self.ch(uid).map_or(false, |c| def(c.card).cross);
                 for c in &me.board {
-                    if self.live(c) && (c.card == KYO && me.hand.len() >= 2 || c.card == CROCMIHAWK && cross && c.used != self.turn && !me.hand.is_empty()) { v.push(Act::Use(Tgt::C(c.uid))) }
+                    if self.live(c) && self.covers(c.card, uid) && (c.card == KYO && no & 1 == 0 && me.hand.len() >= 2 || c.card == CROCMIHAWK && no & 2 == 0 && c.used != self.turn && !me.hand.is_empty()) { v.push(Act::Use(Tgt::C(c.uid))) }
                 }
                 p
             }
@@ -227,9 +280,10 @@ impl Game {
             }
             Fr::Arrange { p } => {
                 let d = &self.pl[p].deck; let n = d.len();
-                if n < 2 { self.stack.pop(); return }
-                v.extend([Act::Opt(0), Act::Opt(4)]);
-                if d[n - 1] != d[n - 2] { v.extend([Act::Opt(1), Act::Opt(2), Act::Opt(3)]) }
+                if n < 2 { self.stack.pop(); return } // one card: top and bottom are the same place
+                // 0/1: back on top, 2/3: to the bottom; both cards go to the same end (official Q&A OP17-050 #1)
+                v.extend([Act::Opt(0), Act::Opt(2)]);
+                if d[n - 1] != d[n - 2] { v.extend([Act::Opt(1), Act::Opt(3)]) }
                 p
             }
             Fr::Linlin { p } => { v.extend([Act::Opt(0), Act::Opt(1)]); p }
@@ -240,7 +294,7 @@ impl Game {
                 self.stack.pop();
                 if self.pl[p].board.len() >= 5 { self.stack.push(Fr::Kick { p, card }); return }
                 let uid = self.uid; self.uid += 1; let since = self.turn;
-                self.pl[p].board.push(Ch { uid, card, rested: false, don: 0, since, weak: 0, weak_t: 0, lock: 0, neg: 0, unbl: 0, used: 0 });
+                self.pl[p].board.push(Ch { uid, card, rested: false, don: 0, since, weak: 0, weak_t: 0, lock: 0, neg: 0, unbl: 0, used: 0, bb: 0 });
                 self.q.push_back((p, uid, card));
                 return;
             }
@@ -250,13 +304,16 @@ impl Game {
                 if self.pl[p].board.iter().filter(|c| self.cost(p, c) >= 5).count() < 5 { self.remove(uid, How::Bottom) }
                 return;
             }
+            Fr::Which { p, a, b } => { v.extend([Act::T(Tgt::C(a)), Act::T(Tgt::C(b))]); p }
+            Fr::Gone { uid, how } => { self.stack.pop(); self.remove(uid, how); return }
             Fr::NoPlay => { self.stack.pop(); self.noplay = self.turn; return }
             Fr::Reveal { p } => { self.stack.pop(); if self.pl[p].deck.last().map_or(false, |&c| def(c).rocks) { self.draw(p, 2) } return }
-            Fr::Boost { atk, amt } => { self.stack.pop(); if atk { self.bat.ab += amt } else { self.bat.db += amt } return }
+            Fr::Boost { atk, amt } => { self.stack.pop(); if atk { self.bat.ab += amt } else { self.bat.lb += amt } return }
             Fr::Unblock { p } => {
+                v.push(Act::Pass);
                 if self.pl[p].leader == ROCKS { v.push(Act::T(Tgt::L(p))) }
                 v.extend(self.pl[p].board.iter().filter(|c| c.card == XEBEC).map(|c| Act::T(Tgt::C(c.uid))));
-                if v.is_empty() { self.stack.pop(); return } p
+                p
             }
         };
         self.ask(p, v);
@@ -265,21 +322,22 @@ impl Game {
     /// [On Play]; also used with `uid` 0 for a K.O. draw.
     fn on_play(&mut self, p: usize, u: u16, c: u8) {
         if u == 0 { self.draw(p, 1); return }
+        if self.find(u).is_none() { return } // it left the field first (rule 8-1-3-1-3)
         let s = &mut self.stack;
         match c { // pushed in reverse: the last one resolves first
             XEBEC => s.extend([Fr::PlayFree { p, rocks: true, budget: 9, left: 2, not: 255 }, Fr::Draw { p, n: 1 }]),
             LINLIN => s.push(Fr::Linlin { p: 1 - p }),
             NEWGATE | KYO => s.push(Fr::Draw { p, n: 1 }),
-            GLORIOSA => s.push(Fr::Remove { p, how: How::Bottom, max: 5 }),
+            GLORIOSA => s.push(Fr::Remove { p, how: How::Bottom, max: 5, both: true }),
             STUSSY => s.push(Fr::Lock { p, max: 6, base: true }),
             MARLON => s.push(Fr::Recover { p }),
-            KAIDO => if self.pl[p].hand.iter().filter(|&&c| def(c).rocks).count() >= 3 { s.push(Fr::Weaken { p }) },
+            KAIDO => s.push(Fr::Reveal3 { p }),
             STREUSEN => s.extend([Fr::Draw { p, n: 1 }, Fr::Arrange { p }]),
             ALVIDA => s.extend([Fr::NoPlay, Fr::PlayFree { p, rocks: false, budget: 8, left: 1, not: 255 }, Fr::Draw { p, n: 2 }]),
             CROCMIHAWK => s.extend([Fr::PlayFree { p, rocks: false, budget: 4, left: 1, not: 255 }, Fr::Discard { p, baroque: false }, Fr::Draw { p, n: 2 }]),
             MIHAWK => s.extend([Fr::Discard { p, baroque: false }, Fr::Draw { p, n: 2 }]),
             MOHCAB => if self.pl[p].hand.len() <= 5 { s.push(Fr::Draw { p, n: 2 }) },
-            BUGGY10 => s.extend([Fr::BuggyCheck { p, uid: u }, Fr::Remove { p, how: How::Bottom, max: 99 }]),
+            BUGGY10 => s.extend([Fr::BuggyCheck { p, uid: u }, Fr::Remove { p, how: How::Bottom, max: 99, both: false }]),
             GAL1 => self.search(p, true),
             MR1 => if self.pl[p].leader == BUGGY { self.pl[p].lunbl = self.turn },
             MR4 => s.push(Fr::Mr4 { p }),
@@ -305,19 +363,20 @@ impl Game {
                 uniq(&me.hand, |c| {
                     let d = def(c);
                     match c {
-                        AUTHORITY => me.act >= 1 && (me.leader == ROCKS || me.board.iter().any(|x| x.card == XEBEC)),
-                        ROCKSEV => me.act >= 5 && op.board.iter().any(|x| self.cost(o, x) <= 6),
+                        AUTHORITY => me.act >= 1,
+                        ROCKSEV => me.act >= 5,
                         PRAY => me.act >= 1 && me.hand.iter().filter(|&&x| def(x).baroque).count() >= 2,
-                        PRISONERS => false, // main effect needs a card neither deck plays
+                        PRISONERS => me.act >= 1, // changes cards neither deck plays, but the Event can still be used
                         CROSSGUILD => me.act >= 1,
                         _ => d.cost <= me.act as i32 && self.noplay != self.turn,
                     }
                 }, &mut v, Act::Play);
-                if me.leader == BUGGY && me.act >= 5 && me.hand.len() >= 2 && self.noplay != self.turn && me.hand.iter().any(|&c| def(c).cross && def(c).kind == Kind::Char) { v.push(Act::Use(Tgt::L(p))) }
+                if me.leader == BUGGY && me.act >= 5 && !me.hand.is_empty() { v.push(Act::Use(Tgt::L(p))) }
                 for c in &me.board {
                     if !self.live(c) { continue }
-                    if match c.card { STUSSY => !c.rested && me.act >= 3 && !op.board.is_empty(), JOHN => !c.rested, GAL4 => true, _ => false } { v.push(Act::Use(Tgt::C(c.uid))) }
+                    if match c.card { STUSSY => !c.rested && me.act >= 3, JOHN => !c.rested, GAL4 => true, _ => false } { v.push(Act::Use(Tgt::C(c.uid))) }
                 }
+                if me.act > 0 { v.push(Act::Don(Tgt::L(p))); v.extend(me.board.iter().map(|c| Act::Don(Tgt::C(c.uid)))) }
                 if self.turn > 2 {
                     let john = op.leader == ROCKS && op.board.iter().any(|c| c.card == JOHN && c.rested && self.live(c));
                     let tg: Vec<Tgt> = op.board.iter().filter(|c| c.rested && (!john || c.card == JOHN)).map(|c| Tgt::C(c.uid)).collect();
@@ -325,7 +384,6 @@ impl Game {
                         let a = Tgt::L(p);
                         if !john { v.push(Act::Attack(a, Tgt::L(o))) }
                         v.extend(tg.iter().map(|&t| Act::Attack(a, t)));
-                        if me.act > 0 { v.push(Act::Don(a)) }
                     }
                     for c in &me.board {
                         if !self.can_attack(c) { continue }
@@ -333,7 +391,6 @@ impl Game {
                         if fresh && !(c.card == SHIKI && self.live(c)) { continue }
                         if !fresh && !john { v.push(Act::Attack(a, Tgt::L(o))) }
                         v.extend(tg.iter().map(|&t| Act::Attack(a, t)));
-                        if me.act > 0 && (!fresh || !tg.is_empty()) { v.push(Act::Don(a)) }
                     }
                 }
                 self.ask(p, v);
@@ -347,7 +404,7 @@ impl Game {
                         if me.leader == ROCKS && hand { v.extend(me.board.iter().filter(|c| c.card == NEWGATE && self.live(c) && c.used != self.turn).map(|c| Act::Use(Tgt::C(c.uid)))) }
                     }
                     Tgt::C(u) => if let Some(c) = self.ch(u) {
-                        if self.live(c) && (c.card == SHIKI && c.used != self.turn && me.hand.iter().any(|&x| def(x).rocks) || c.card == ALVIDA && !self.bat.used) && !self.pl[o].board.is_empty() { v.push(Act::Use(Tgt::C(u))) }
+                        if self.live(c) && (c.card == SHIKI && c.used != self.turn && me.hand.iter().any(|&x| def(x).rocks) || c.card == ALVIDA && !self.bat.used) { v.push(Act::Use(Tgt::C(u))) }
                     }
                 }
                 if v.len() == 1 { self.phase = Phase::Def; return }
@@ -359,7 +416,7 @@ impl Game {
                 if !me.hand.is_empty() {
                     for c in &me.board {
                         if !self.live(c) || c.used == self.turn { continue }
-                        if match c.card { LINLIN => true, NEWGATE => self.bat.df == Tgt::L(o) && me.leader == ROCKS, SHIKI => !self.pl[p].board.is_empty() && me.hand.iter().any(|&x| def(x).rocks), _ => false } { v.push(Act::Use(Tgt::C(c.uid))) }
+                        if match c.card { LINLIN => true, NEWGATE => self.bat.df == Tgt::L(o) && me.leader == ROCKS, SHIKI => me.hand.iter().any(|&x| def(x).rocks), _ => false } { v.push(Act::Use(Tgt::C(c.uid))) }
                     }
                 }
                 if v.len() == 1 { self.phase = Phase::Block; return }
@@ -369,13 +426,19 @@ impl Game {
                 let un = match self.bat.at { Tgt::L(q) => self.pl[q].lunbl == self.turn, Tgt::C(u) => self.ch(u).map_or(false, |c| c.unbl == self.turn) };
                 v.push(Act::Pass);
                 if !un { v.extend(self.pl[o].board.iter().filter(|c| self.bat.df != Tgt::C(c.uid) && self.blocker(o, c)).map(|c| Act::T(Tgt::C(c.uid)))) }
-                if v.len() == 1 { self.phase = Phase::Counter; return }
+                if v.len() == 1 && !self.every { self.phase = Phase::Counter; return }
                 self.ask(o, v);
             }
             Phase::Counter => {
                 v.push(Act::Pass);
                 uniq(&self.pl[o].hand, |c| self.counter(o, c) > 0, &mut v, Act::Pick);
-                if v.len() == 1 { self.phase = Phase::Damage; return }
+                if self.every {
+                    let (me, df) = (&self.pl[o], self.bat.df);
+                    for t in std::iter::once(Tgt::L(o)).chain(me.board.iter().map(|c| Tgt::C(c.uid))) {
+                        if t != df { uniq(&me.hand, |c| def(c).kind == Kind::Char && self.counter(o, c) > 0, &mut v, |c| Act::Side(c, t)) }
+                    }
+                }
+                if v.len() == 1 && !self.every { self.phase = Phase::Damage; return }
                 self.ask(o, v);
             }
             Phase::Damage => {
@@ -405,15 +468,39 @@ impl Game {
             self.stack.pop();
             match (f, a) {
                 (Fr::Discard { p, .. }, Act::Pick(c)) => self.to_trash(p, c),
-                (Fr::PlayFree { p, rocks, budget, left, .. }, Act::Pick(c)) => {
-                    self.take(p, c);
-                    self.stack.push(Fr::PlayFree { p, rocks, budget: budget - def(c).cost, left: left - 1, not: c });
-                    self.stack.push(Fr::Place { p, card: c });
+                // Xebec chooses both cards before either is played.
+                (Fr::PlayFree { p, budget, left: 2, .. }, Act::Pick(c)) => { self.take(p, c); self.stack.push(Fr::PlayFree { p, rocks: true, budget: budget - def(c).cost, left: 1, not: c }) }
+                (Fr::PlayFree { p, not, .. }, a) => {
+                    if let Act::Pick(c) = a { self.take(p, c); self.stack.push(Fr::Place { p, card: c }) }
+                    if not != 255 { self.stack.push(Fr::Place { p, card: not }) }
                 }
+                (Fr::Which { a, b, .. }, Act::T(Tgt::C(u))) => for x in [if u == a { b } else { a }, u] { let (p, i) = self.find(x).unwrap(); let c = self.pl[p].board[i].card; if x == u { self.on_play(p, x, c) } else { self.q.pop_front(); self.q.push_front((p, x, c)) } },
                 (Fr::Kick { p, card }, Act::T(Tgt::C(u))) => { if let Some((q, c)) = self.leave(u) { self.pl[q].trash.push(c) } self.stack.push(Fr::Place { p, card }) }
-                (Fr::Remove { p, how, .. }, Act::T(Tgt::C(u))) => self.stack.push(Fr::Repl { p: 1 - p, uid: u, how }),
-                (Fr::Repl { uid, how, .. }, Act::Pass) => self.remove(uid, how),
-                (Fr::Repl { p, .. }, Act::Use(Tgt::C(u))) => {
+                // max -6 marks Mr.4's first pick (cost 6 or less): the second is chosen before anything moves.
+                (Fr::Remove { p, max: -6, .. }, Act::T(Tgt::C(u))) => self.stack.push(Fr::Two { p, first: u }),
+                (Fr::Remove { p, max: -6, .. }, _) => self.stack.push(Fr::Two { p, first: 0 }),
+                (Fr::Remove { p, how, .. }, Act::T(Tgt::C(u))) => self.go(p, u, how),
+                (Fr::Two { p, first }, a) => {
+                    let second = if let Act::T(Tgt::C(u)) = a { u } else { 0 };
+                    match (self.find(first), self.find(second)) {
+                        (Some((q, _)), Some((z, _))) if q == z => self.stack.push(Fr::Owner { p: q, a: first, b: second }),
+                        _ => { self.go(p, second, How::Bottom); self.go(p, first, How::Bottom) }
+                    }
+                }
+                // The owner says which of their two cards goes down first.
+                (Fr::Owner { p, a, b }, Act::Opt(k)) => { let (x, y) = if k == 0 { (a, b) } else { (b, a) };
+                    if p == self.cur { self.go(p, y, How::Bottom); self.go(p, x, How::Bottom) } else { self.stack.push(Fr::Repl { p, uid: x, how: How::Bottom, next: y, no: 0 }) } }
+                (Fr::Order { p, cards, n }, Act::Opt(k)) => for i in 0..n as usize { self.pl[p].deck.insert(0, cards[PERMS[n as usize][k as usize][i] as usize]) },
+                (Fr::Reveal3 { p }, Act::Opt(_)) => self.stack.push(Fr::Weaken { p }),
+                (Fr::PayPray { p }, Act::Opt(_)) => { self.bat.db += 3000; self.stack.push(Fr::Discard { p, baroque: false }) }
+                (Fr::Bump { .. }, Act::T(t)) => match t { Tgt::L(_) => self.bat.lb += 1000, Tgt::C(u) => self.chm(u).unwrap().bb += 1000 },
+                (Fr::Repl { p, uid, how, next, no }, Act::Pass) => {
+                    let no = no | 1 | if self.covers(CROCMIHAWK, uid) { 2 } else { 0 };
+                    self.remove(uid, how);
+                    if next > 0 { self.stack.push(Fr::Repl { p, uid: next, how, next: 0, no }) }
+                }
+                (Fr::Repl { p, how, next, .. }, Act::Use(Tgt::C(u))) => {
+                    if next > 0 && !self.covers(self.ch(u).unwrap().card, next) { self.stack.push(Fr::Repl { p, uid: next, how, next: 0, no: 0 }) }
                     self.stack.push(Fr::Discard { p, baroque: false });
                     if let Some(c) = self.chm(u) { if c.card == KYO { self.stack.push(Fr::Discard { p, baroque: false }) } else { c.used = turn } }
                 }
@@ -422,11 +509,14 @@ impl Game {
                 (Fr::Negate { .. }, Act::T(Tgt::C(u))) => if let Some(c) = self.chm(u) { c.neg = turn },
                 (Fr::Search { p, cards, n, .. }, a) => {
                     let mut got = if let Act::Pick(c) = a { self.pl[p].hand.push(c); Some(c) } else { None };
-                    for &c in &cards[..n as usize] { if got == Some(c) { got = None } else { self.pl[p].deck.insert(0, c) } }
+                    let (mut rest, mut k) = ([255u8; 4], 0);
+                    for &c in &cards[..n as usize] { if got == Some(c) { got = None } else { rest[k] = c; k += 1 } }
+                    if k > 0 { self.stack.push(Fr::Order { p, cards: rest, n: k as u8 }) }
                 }
                 (Fr::Arrange { p }, Act::Opt(k)) => {
                     let d = &mut self.pl[p].deck; let n = d.len();
-                    match k { 1 => d.swap(n - 1, n - 2), 2 => { let c = d.remove(n - 2); d.insert(0, c) } 3 => { let c = d.remove(n - 1); d.insert(0, c) } 4 => for _ in 0..2 { let c = d.pop().unwrap(); d.insert(0, c) }, _ => {} }
+                    if k & 1 == 1 { d.swap(n - 1, n - 2) }
+                    if k >= 2 { for _ in 0..2 { let c = d.pop().unwrap(); d.insert(0, c) } }
                 }
                 // The chooser is the opponent of Linlin's controller.
                 (Fr::Linlin { p }, Act::Opt(0)) => self.stack.push(Fr::Draw { p: 1 - p, n: 2 }),
@@ -434,7 +524,7 @@ impl Game {
                 (Fr::Trigger { p }, Act::Pass) => self.pl[p].hand.push(CROSSGUILD),
                 (Fr::Trigger { p }, _) => { self.pl[p].trash.push(CROSSGUILD); self.search(p, false) }
                 (Fr::Recover { p }, Act::Pick(c)) => { let i = self.pl[p].trash.iter().position(|&x| x == c).unwrap(); self.pl[p].trash.remove(i); self.pl[p].hand.push(c) }
-                (Fr::Mr4 { p }, Act::Opt(_)) => { self.pay(p, 5); self.stack.extend([Fr::Remove { p, how: How::Bottom, max: 5 }, Fr::Remove { p, how: How::Bottom, max: 6 }]) }
+                (Fr::Mr4 { p }, Act::Opt(_)) => { self.pay(p, 5); self.stack.push(Fr::Remove { p, how: How::Bottom, max: -6, both: true }) }
                 (Fr::Unblock { .. }, Act::T(t)) => match t { Tgt::L(q) => self.pl[q].lunbl = turn, Tgt::C(u) => if let Some(c) = self.chm(u) { c.unbl = turn } },
                 _ => {} // declined
             }
@@ -459,9 +549,10 @@ impl Game {
                 self.take(p, c);
                 match c {
                     AUTHORITY => { self.pl[p].trash.push(c); self.pay(p, 1); self.stack.push(Fr::Unblock { p }) }
-                    ROCKSEV => { self.pl[p].trash.push(c); self.pay(p, 5); self.stack.push(Fr::Remove { p, how: How::Hand, max: 6 }) }
+                    ROCKSEV => { self.pl[p].trash.push(c); self.pay(p, 5); self.stack.push(Fr::Remove { p, how: How::Hand, max: 6, both: true }) }
                     PRAY => { self.pl[p].trash.push(c); self.pay(p, 1); self.stack.extend([Fr::Draw { p, n: 2 }, Fr::Discard { p, baroque: true }]) }
                     CROSSGUILD => { self.pl[p].trash.push(c); self.pay(p, 1); self.search(p, false) }
+                    PRISONERS => { self.pl[p].trash.push(c); self.pay(p, 1) }
                     _ => { self.pay(p, def(c).cost as u8); self.stack.push(Fr::Place { p, card: c }) }
                 }
             }
@@ -474,7 +565,8 @@ impl Game {
             },
             (Phase::Main, Act::Attack(at, df)) => {
                 match at { Tgt::L(q) => self.pl[q].lrest = true, Tgt::C(u) => self.chm(u).unwrap().rested = true }
-                self.bat = Battle { at, df, ab: 0, db: 0, used: false }; self.phase = Phase::Atk;
+                for m in self.pl.iter_mut() { for c in m.board.iter_mut() { c.bb = 0 } }
+                self.bat = Battle { at, df, ab: 0, db: 0, lb: 0, used: false }; self.phase = Phase::Atk;
             }
             (Phase::Atk, Act::Use(Tgt::L(_))) => { self.bat.used = true; self.stack.extend([Fr::Reveal { p }, Fr::Discard { p, baroque: false }]) }
             (Phase::Atk, Act::Use(Tgt::C(u))) => {
@@ -490,17 +582,18 @@ impl Game {
                 let c = self.chm(u).unwrap(); let card = c.card; c.used = turn;
                 match card {
                     NEWGATE => self.stack.extend([Fr::Boost { atk: false, amt: 3000 }, Fr::Discard { p: o, baroque: false }]),
-                    LINLIN => self.stack.extend([Fr::Boost { atk: false, amt: 1000 }, Fr::Discard { p: o, baroque: false }]),
+                    LINLIN => self.stack.extend([Fr::Bump { p: o }, Fr::Discard { p: o, baroque: false }]),
                     _ => self.stack.extend([Fr::Weaken { p: o }, Fr::Discard { p: o, baroque: false }]),
                 }
             }
             (Phase::Def, _) => self.phase = Phase::Block,
             (Phase::Block, Act::T(t)) => { if let Tgt::C(u) = t { self.chm(u).unwrap().rested = true } self.bat.df = t; self.phase = Phase::Counter }
             (Phase::Block, _) => self.phase = Phase::Counter,
+            (Phase::Counter, Act::Side(c, _)) => self.to_trash(o, c),
             (Phase::Counter, Act::Pick(c)) => {
-                self.bat.db += self.counter(o, c); self.to_trash(o, c);
+                let v = self.counter(o, c); self.to_trash(o, c);
+                if c == PRAY { self.stack.push(Fr::PayPray { p: o }) } else { self.bat.db += v }
                 if c == PRISONERS { self.pay(o, 1) }
-                if c == PRAY { self.stack.push(Fr::Discard { p: o, baroque: false }) }
             }
             (Phase::Counter, _) => self.phase = Phase::Damage,
             x => unreachable!("{x:?}"),
@@ -537,8 +630,35 @@ impl Game {
     pub fn count(&self, p: usize) -> usize {
         let m = &self.pl[p];
         let mut n = m.deck.len() + m.hand.len() + m.trash.len() + m.life.len() + m.board.len();
-        for f in &self.stack { match *f { Fr::Search { p: q, n: k, .. } if q == p => n += k as usize, Fr::Trigger { p: q } if q == p => n += 1, Fr::Kick { p: q, .. } | Fr::Place { p: q, .. } if q == p => n += 1, _ => {} } }
+        for f in &self.stack { match *f { Fr::Search { p: q, n: k, .. } | Fr::Order { p: q, n: k, .. } if q == p => n += k as usize, Fr::PlayFree { p: q, not, .. } if q == p && not != 255 => n += 1, Fr::Trigger { p: q } if q == p => n += 1, Fr::Kick { p: q, .. } | Fr::Place { p: q, .. } if q == p => n += 1, _ => {} } }
         n
     }
     pub fn dons(&self, p: usize) -> usize { let m = &self.pl[p]; (m.act + m.rest + m.ddeck + m.ldon) as usize + m.board.iter().map(|c| c.don as usize).sum::<usize>() }
+
+    // ---- text protocol, for playing in step with another engine ----
+    fn place(&self, t: Tgt) -> String { match t { Tgt::L(p) => format!("L{p}"), Tgt::C(u) => self.find(u).map_or("?".into(), |(p, i)| format!("{p}:{i}")) } }
+    /// Position-based names for the current options: `play:OP17-045`, `atk:L0>1:2`, `t:1:0`, `pick:OP09-057`, `opt:1`, `ord:A,B`...
+    pub fn code(&self, a: Act) -> String {
+        let id = |c: u8| def(c).id;
+        match a {
+            Act::Play(c) => format!("play:{}", id(c)), Act::Pick(c) => format!("pick:{}", id(c)), Act::Side(c, t) => format!("pick:{}@{}", id(c), self.place(t)), Act::Don(t) => format!("don:{}", self.place(t)),
+            Act::Attack(x, y) => format!("atk:{}>{}", self.place(x), self.place(y)), Act::Use(t) => format!("use:{}", self.place(t)), Act::T(t) => format!("t:{}", self.place(t)),
+            Act::Opt(k) => match self.stack.last() {
+                Some(Fr::Order { cards, n, .. }) => format!("ord:{}", (0..*n as usize).map(|i| id(cards[PERMS[*n as usize][k as usize][i] as usize])).collect::<Vec<_>>().join(",")),
+                Some(Fr::Owner { a, b, .. }) => { let (x, y) = if k == 0 { (a, b) } else { (b, a) }; let c = |u: &u16| id(self.ch(*u).unwrap().card); format!("ord:{},{}", c(x), c(y)) }
+                Some(Fr::Arrange { p }) => { let d = &self.pl[*p].deck; let n = d.len(); let (x, y) = (id(d[n - 1]), id(d[n - 2])); let (x, y) = if k & 1 == 1 { (y, x) } else { (x, y) }; format!("{}:{x},{y}", if k < 2 { "top" } else { "bottom" }) }
+                _ => format!("opt:{k}") },
+            Act::Keep => "keep".into(), Act::Mull => "mull".into(), Act::End => "end".into(), Act::Pass => "pass".into(),
+        }
+    }
+    pub fn stage(&self) -> String { match self.stack.last() { Some(f) => format!("{f:?}").split([' ', '{']).next().unwrap().into(), None => format!("{:?}", self.phase).split('(').next().unwrap().into() } }
+    /// Everything on the table, both hands included.
+    pub fn snapshot(&self) -> String {
+        let ids = |v: &mut dyn Iterator<Item = u8>, sort: bool| { let mut v: Vec<_> = v.map(|c| def(c).id).collect(); if sort { v.sort() } v.join(",") };
+        let side = |p: usize| { let m = &self.pl[p];
+            let b: Vec<_> = m.board.iter().map(|c| format!("{} {} don{} pow{} cost{}{}", def(c.card).id, if c.rested { "rested" } else { "active" }, c.don, self.power(Tgt::C(c.uid)), self.cost(p, c), if self.blocker(p, &Ch { rested: false, ..*c }) { " blocker" } else { "" })).collect();
+            format!("hand={}|life={}|deck={}|trash={}|don={}/{}/{}|leader={} don{} pow{}|board={}", ids(&mut m.hand.iter().copied(), true), ids(&mut m.life.iter().rev().copied(), false), ids(&mut m.deck.iter().rev().copied(), false),
+                ids(&mut m.trash.iter().copied(), true), m.act, m.rest, m.ddeck, if m.lrest { "rested" } else { "active" }, m.ldon, self.power(Tgt::L(p)), b.join(";")) };
+        format!("turn={} player={} winner={}#{}#{}", self.turn, self.cur, self.winner.map_or("-".into(), |w| w.to_string()), side(0), side(1))
+    }
 }

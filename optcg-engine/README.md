@@ -21,21 +21,24 @@ $B teach out.tsv weights/best.tsv 60 800         # altro allenamento
 - `weights/best.tsv`: 70 pesi imparati in self-play (cross-entropy method) partendo da `base`.
 - `:N`: per ogni mossa ridistribuisce a caso le carte che il giocatore non vede e gioca N partite simulate fino in fondo.
 
-## Risultati (26 dicembre 2026)
+## Risultati (26 dicembre 2026, dopo le correzioni alle regole)
 
 | Sfida (entrambi i mazzi) | Vittorie | Partite |
 |---|---|---|
-| playbook contro base | 53,0% | 20.000 |
-| best contro playbook | 82,4% | 20.000 |
-| best contro base | 84,3% | 20.000 |
-| best:1000 contro best | 91,2% | 80 |
-| best:1000 contro from_playbook | 83,8% | 80 |
+| playbook contro base | 54,0% | 20.000 |
+| best contro playbook | 80,0% | 20.000 |
+| best contro base | 82,1% | 20.000 |
+| best:1000 contro best | 87,5% | 40 |
 
-L'allenamento partito da `playbook` ha perso (42,4%) contro quello partito da `base`.
-Una ricerca corta fa danni: con 60 tentativi scende al 30,7%.
+Rocks contro Buggy con `best` sui due lati: 64,2% ±0,9 (10.000 partite). I giocatori veri: 48,2% ([matrice OP18](https://www.opdecks.xyz/winmatrix), ladder online, 18 dicembre 2026).
+I pesi sono stati allenati prima delle correzioni. Con pochi tentativi la ricerca fa danni: a 60 scendeva al 30,7% (misura precedente alle correzioni).
 
-Rocks contro Buggy, stesso bot sui due lati: playbook 90%, best 63%, best:400 51% ±9,8 (100 partite).
-I giocatori veri: 48,2% ([matrice OP18](https://www.opdecks.xyz/winmatrix), ladder online, 18 dicembre 2026).
+## Ruolo nel progetto
+
+Il bot gioca su open-optcg; questo motore fa da controllo indipendente. Il confronto mossa per mossa è in [`optcg-lab`](../optcg-lab).
+`serve` parla con l'altro motore via stdin/stdout; `bench BOT` misura la velocità.
+
+Errori trovati qui grazie al confronto, tutti corretti: Streusen poteva dividere le due carte tra cima e fondo; il +1000 di Linlin passava al blocker; un [On Play] partiva anche se la carta era già uscita dal campo; una sostituzione salvava una sola delle due carte prese dallo stesso effetto; "up to 1 Character" non poteva scegliere i propri personaggi.
 
 ## Limiti noti
 
@@ -43,9 +46,6 @@ I giocatori veri: 48,2% ([matrice OP18](https://www.opdecks.xyz/winmatrix), ladd
 - `:N` simula un avversario che gioca come `best`; contro stili diversi il vantaggio cala.
 - Le liste sono medie di liste da torneo, non una singola lista vincente.
 - La ricerca conosce la lista avversaria e dimentica le carte già rivelate (cercate, rimbalzate, messe in fondo).
-- "Up to 1 Character" può colpire solo personaggi avversari; Xebec gioca solo personaggi, non eventi; i DON!! vanno solo a chi può attaccare.
-- Xebec come counter +2000 richiede almeno un personaggio in campo: interpretazione non confermata da un ruling.
-- Gli effetti seguono i testi ufficiali, ma non sono stati confrontati con partite di un altro simulatore.
 
 ## Playbook: da dove vengono i consigli
 

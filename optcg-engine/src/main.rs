@@ -98,6 +98,42 @@ fn teach(out: &str, start: &str, iters: usize, games: usize) {
     save(out, &W(mean), &format!("learned by self-play from '{start}': {iters} rounds, {pop} players, {games} games each"));
 }
 
+/// Single-thread speed: decisions and games per second.
+fn bench(a: &Bot, n: usize) {
+    let (t, mut steps, mut turns) = (Instant::now(), 0u64, 0u64);
+    for i in 0..n {
+        let mut g = Game::new([i % 2, 1 - i % 2], (i / 2) % 2, 7_000_000_000 + (i / 4) as u64); let mut r = Rng::new(i as u64);
+        while g.winner.is_none() && g.steps < 4000 { let x = a.pick(&g, &mut r); g.apply(x) }
+        steps += g.steps as u64; turns += g.turn as u64;
+    }
+    let s = t.elapsed().as_secs_f64();
+    println!("{n} games in {s:.2}s on one thread: {:.0} games/s, {:.0} decisions/s, {:.1} decisions and {:.1} turns per game", n as f64 / s, steps as f64 / s, steps as f64 / n as f64, turns as f64 / n as f64);
+}
+
+/// Plays in step with another engine over stdin/stdout.
+/// `new FIRST LEADER0 LEADER1 HAND0 LIFE0 DECK0 HAND1 LIFE1 DECK1` | `act N` | `bot SPEC` (answers with the option it picks) | `redeal`-free, one game at a time.
+fn serve() {
+    use std::io::{BufRead, Write};
+    let id = |s: &str| (0..NCARDS as u8).find(|&c| def(c).id == s).unwrap_or_else(|| panic!("unknown card {s}: refused"));
+    let (mut g, mut r, mut bots) = (Game::new([0, 1], 0, 1), Rng::new(1), std::collections::HashMap::<String, Bot>::new());
+    let mut out = std::io::stdout().lock();
+    for l in std::io::stdin().lock().lines() {
+        let l = l.unwrap(); let t: Vec<&str> = l.split(' ').collect();
+        match t[0] {
+            "new" => {
+                let n = |i: usize| t[i].parse::<usize>().unwrap(); let z = |i: usize| t[i].split(',').map(id).collect::<Vec<u8>>();
+                g = Game::dealt([n(2), n(3)], n(1), [[z(4), z(5), z(6)], [z(7), z(8), z(9)]]);
+            }
+            "act" => { let a = g.opts[t[1].parse::<usize>().unwrap()]; g.apply(a) }
+            "bot" => { let b = bots.entry(t[1].into()).or_insert_with(|| bot(t[1])); let a = b.pick(&g, &mut r); writeln!(out, "{}", g.opts.iter().position(|&x| x == a).unwrap()).unwrap(); out.flush().unwrap(); continue }
+            x => panic!("unknown command {x}"),
+        }
+        let o: Vec<_> = g.opts.iter().map(|&a| g.code(a)).collect();
+        let b = if g.phase == Phase::Main && g.stack.is_empty() { "-".into() } else { format!("{}/{}", g.atk_power(), g.def_power()) };
+        writeln!(out, "{}\t{}\t{}\t{}\t{}", g.who, g.stage(), o.join(" "), b, g.snapshot()).unwrap(); out.flush().unwrap();
+    }
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let num = |i: usize, d: usize| a.get(i).map_or(d, |x| x.parse().unwrap());
@@ -122,8 +158,10 @@ fn main() {
             }
             println!("winner: {:?}", g.winner.map(|w| ["Rocks", "Buggy"][w]));
         }
+        Some("serve") => return serve(),
+        Some("bench") => bench(&bot(&a[1]), num(2, 20000)),
         Some("teach") => teach(&a[1], &a[2], num(3, 30), num(4, 400)),
-        _ => println!("usage: check [games] | duel A B [games] | teach OUT START [rounds] [games]\nbots: random, base, playbook, a weights file; add :N to search with N tries"),
+        _ => println!("usage: check [games] | bench BOT [games] | duel A B [games] | teach OUT START [rounds] [games]\nbots: random, base, playbook, a weights file; add :N to search with N tries"),
     }
     eprintln!("{:.1}s", t.elapsed().as_secs_f64());
 }
