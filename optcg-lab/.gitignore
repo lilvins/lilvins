@@ -1,2 +1,7 @@
 .work/
+.work-dev/
 __pycache__/
+control/target/
+fastnet/*.node
+fastnet/*.so
+runs/

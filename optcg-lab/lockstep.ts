@@ -1,10 +1,13 @@
 // lockstep.ts games [seed prefix] [bot]: same games on both engines, state compared after every move. bot: random (default) or rules.
+import { ruleChecks } from "@one-piece-sim/engine-core";
 import { RegistryRulesAgent, acceptsSimulator } from "@one-piece-sim/agents/local";
 import { observe, simulateAction, type GameState } from "@one-piece-sim/engine-core";
 import { nextInt, seedRng } from "@one-piece-sim/protocol";
 import { Control, deal, legal, step, withOrder, word } from "./control.js";
 import { Follower, Gap } from "./follow.js";
 import { LISTS } from "./lists.js";
+// The control of phase 1 has no exact choices ("up to N", unpaid costs...): twin.ts covers those.
+ruleChecks.everyChoice = false;
 const n = Number(process.argv[2] ?? 100), prefix = process.argv[3] ?? "lock", bot = process.argv[4] ?? "random";
 const [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number];
 const c = new Control(), gaps: Record<string, { n: number; ex: string }> = {}, notes: Record<string, number> = {}; let same = 0, moves = 0;

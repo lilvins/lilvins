@@ -6,7 +6,8 @@ Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. 
 |---|---|---|
 | 0. Scelta della base | tabella con numeri misurati | superato |
 | 1. Motore affidabile | 10.000 partite Rocks-Buggy senza differenze inspiegate | superato: 10.000 su 10.000 |
-| 2. Meta (10 leader) | ogni carta ha test dell'Arbitro, ogni leader passa la fase 1 | in corso |
+| 2. Meta (10 leader) | ogni carta ha test dell'Arbitro, ogni leader passa la fase 1 | superato, con 5 correzioni nate dalle prove finali |
+| 3. Giocatore | batte la versione precedente; sfruttatore sotto il 60%; matchup entro 5 punti da quelli umani | in corso |
 
 ## Fase 0: i due motori a confronto
 
@@ -42,11 +43,35 @@ Rocks contro Buggy, stesse liste, stessa macchina (4 core, senza GPU).
 - Regola 1: 12 partite, 2.402 decisioni, 0 fughe di informazioni. La controprova, un bot che sbircia, viene scoperta.
 - La rete convertita in ONNX sceglie la stessa mossa dell'originale 150 volte su 150.
 
+## Fase 2: 10 leader, 209 carte
+
+Leader: Rocks, Buggy, Gunko, Franky, Luffy ST10, Spandam, Robin, Law, Enel, Luffy OP13, con le carte presenti in almeno il 10% delle loro liste da torneo.
+Il controllo è un secondo motore scritto da noi in Rust (`control/`) dai testi ufficiali. L'Arbitro ha scritto 891 test senza leggere il codice delle carte: passano tutti.
+
+| Prova (semi mai usati prima) | Partite identiche | Differenze |
+|---|---|---|
+| mosse casuali | 25.000 su 25.000 | 0 |
+| bot a regole, primo giro | 24.997 su 25.000 | 2 errori di open-optcg sul turno extra, 1 limite dello strumento |
+| bot a regole, secondo giro, dopo la correzione | 24.999 su 25.000 | 1 errore di open-optcg sugli effetti annullati |
+| turni extra forzati | 3.000 su 3.000 | 0 |
+| effetti annullati forzati, primo giro | 6.000 su 6.000 | un attacco offerto e vietato dalle regole (P-084), corretto |
+| effetti annullati forzati, secondo giro | 8.000 su 8.000 | 0 |
+| bot a regole, versione finale | 9.999 su 10.000 | 1 limite dello strumento |
+
+- In tutto circa 17.000 partite per leader, oltre 12 milioni di mosse confrontate. Sull'ultima versione del motore: 2.000 partite per leader, più quelle forzate.
+- "Limite dello strumento": troppe risposte possibili da seguire. Rigiocate con una ricerca più larga, le due partite risultano identiche. Nessuna differenza è rimasta senza spiegazione.
+- Suite completa di open-optcg con le nostre correzioni: restano 3 fallimenti (`browser-parity`, `strategy-profiles` ×2), presenti anche nel progetto originale non modificato.
+- OP02-121 è ammessa solo nella stampa ancora legale. Tre letture dubbie dei testi sono elencate nel [README](README.md).
+- Regola 1: anche la ricerca in avanti è controllata, 9.095 posizioni, 0 dipendenze dalle carte nascoste.
+
 ## Cosa abbiamo imparato
 
 - Due motori scritti separatamente trovano errori che i test di ciascuno non vedono: 12 in tutto, uno molto pesante (Rocks pescava gratis a mano vuota).
 - Rocks contro Buggy tra i giocatori veri è 48,2%. Con il nostro bot è 64,2%, con la rete di open-optcg circa 35% (960 partite): nessuno dei due riproduce ancora il matchup reale.
 
+- Gli errori rimasti alla fine erano tutti in combinazioni rare (turno extra, due copie di cui una annullata): le partite normali li toccano una volta su 15.000 circa, forzare le situazioni li trova subito.
+- La rete riscritta in C per questo processore impiega 0,7-0,9 ms a decisione invece di 13-16: l'allenamento diventa possibile senza GPU.
+
 ## Prossimo passo
 
-Fase 2: motore di controllo per i 10 leader più giocati (199 carte più i leader), test dell'Arbitro scritti dai testi ufficiali, poi 10.000 partite per leader.
+Fase 3: misurare la rete di partenza contro i matchup umani, poi allenarla in self-play sui 10 leader con le regole corrette e aggiungere la ricerca in avanti.

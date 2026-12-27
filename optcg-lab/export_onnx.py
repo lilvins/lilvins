@@ -1,8 +1,9 @@
 """Rebuilds open-optcg's CompactScorer (scorer-model.json, MIT) as a padded-batch ONNX graph.
 
 usage: python3 export_onnx.py scorer-model.json out.onnx
-Inputs per batch: glob, card_id, card_zone, card_num, opt_i (type, kind, ptr1, ptr2, card, searched), opt_num.
+Inputs per batch: glob, card_id, card_zone, card_num, seq, opt_i (type, kind, ptr1, ptr2, card, searched), opt_num.
 Absent cards have card_zone -1, absent options have opt_i[..., 0] = -1.
+seq holds the positions of the cards that are tokens of their own (-1 = none): the unseen cards are summed into one token each and stay out of the blocks.
 """
 import base64, json, sys
 import numpy as np, onnx
@@ -51,16 +52,16 @@ options = add(options, mlp("option_num", "opt_num"))
 options = add(options, add(lin("ptr1", point(optc[2])), lin("ptr2", point(optc[3]))))
 options = add(options, add(only(lin("option_card", table(optc[4])), optc[4]), only(lin("searched_card", table(optc[5])), optc[5])))
 
-pool_tok, pool_mask, is_pooled = [], [], None
+pool_tok, pool_mask = [], []
 for z in POOLED:
     m = fl(op("Equal", "card_zone", I(z)))
     pool_tok.append(lin("pool", op("ReduceSum", mul(cards, un(m, 2)), I(1), keepdims=1)))
     pool_mask.append(op("ReduceMax", m, I(1), keepdims=1))
-    is_pooled = m if is_pooled is None else add(is_pooled, m)
-card_mask = mul(fl(present), op("Sub", F(1), is_pooled))
+own = op("Shape", "seq"); seq_ix = op("Expand", un(relu0("seq"), 2), op("Concat", own, I(d), axis=0))
+card_mask = fl(op("GreaterOrEqual", "seq", I(0))); tokens = mul(op("GatherElements", cards, seq_ix, axis=1), un(card_mask, 2))
 opt_mask = fl(op("GreaterOrEqual", optc[0], I(0)))
 g_mask = op("Slice", op("Add", mul(op("Slice", "glob", I(0), I(1), I(1)), F(0)), F(1)), I(0), I(1), I(1))
-x = op("Concat", glob, *pool_tok, cards, options, axis=1)
+x = op("Concat", glob, *pool_tok, tokens, options, axis=1)
 mask = op("Concat", g_mask, *pool_mask, card_mask, opt_mask, axis=1)
 bias = mul(op("Sub", F(1), un(un(mask, 1), 1)), F(-1e9))  # B,1,1,T
 
@@ -89,7 +90,7 @@ nodes += [h.make_node("Identity", [value], ["value"]), h.make_node("Identity", [
 inp = lambda name, t, s: h.make_tensor_value_info(name, t, s)
 G, CN, ON = W["glob.layers.0.w"].shape[0], W["card_num.layers.0.w"].shape[0], W["option_num.layers.0.w"].shape[0]
 graph = h.make_graph(nodes, "compact", [inp("glob", T.FLOAT, ["B", G]), inp("card_id", T.INT64, ["B", "C"]), inp("card_zone", T.INT64, ["B", "C"]),
-    inp("card_num", T.FLOAT, ["B", "C", CN]), inp("opt_i", T.INT64, ["B", "K", 6]), inp("opt_num", T.FLOAT, ["B", "K", ON])],
+    inp("card_num", T.FLOAT, ["B", "C", CN]), inp("seq", T.INT64, ["B", "S"]), inp("opt_i", T.INT64, ["B", "K", 6]), inp("opt_num", T.FLOAT, ["B", "K", ON])],
     [inp("logits", T.FLOAT, ["B", "K"]), inp("value", T.FLOAT, ["B"])], inits)
 m = h.make_model(graph, opset_imports=[h.make_opsetid("", 18)], ir_version=9)
 onnx.checker.check_model(m); onnx.save(m, sys.argv[2]); print("saved", sys.argv[2], cfg)

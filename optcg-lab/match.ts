@@ -1,6 +1,6 @@
 // match.ts BOT_A BOT_B games [seed prefix]: A vs B, Rocks vs Buggy. Blocks of 4 games share the shuffles: A plays each deck, first and second.
 // bots: random | rules (open-optcg's hand-written agent) | net (open-optcg's trained network) | rust:SPEC (a bot of our Rust engine, e.g. rust:weights/best.tsv). SHARD=i/n plays a part; prints one JSON line.
-import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, simulateAction, seedRng, nextInt } from "@one-piece-sim/engine-core";
+import { applyOfferedAction, createGame, getLegalActions, observe, ruleChecks, toGameAction, simulateAction, seedRng, nextInt } from "@one-piece-sim/engine-core";
 import { RegistryRulesAgent, acceptsSimulator } from "@one-piece-sim/agents/local";
 import { cards } from "@one-piece-sim/cards";
 import { Net, choose } from "./net.js";
@@ -9,6 +9,7 @@ import { Control } from "./control.js";
 import { Follower, Gap } from "./follow.js";
 import { RustBot } from "./rust.js";
 const [A, B, n0, prefix = "eval"] = process.argv.slice(2) as [string, string, string, string?];
+if (A.startsWith("rust:") || B.startsWith("rust:")) ruleChecks.everyChoice = false; // the Rust bots know only the rules of phase 1
 const [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number], n = Number(n0), par = Number(process.env.PAR ?? 16);
 const net = A === "net" || B === "net" ? await Net.load(process.env.MODEL!, 1) : undefined;
 const wins: Record<string, [number, number]> = {}; let decisions = 0, unfinished = 0, turns = 0, asked = 0, lost = 0, broken = 0; const t0 = performance.now();
