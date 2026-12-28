@@ -2,7 +2,7 @@
 Gradients from separate games are compared: noise does not agree with itself, signal does. Each lambda is judged against the others' halves at 0.95 and 1."""
 import json, os, subprocess, sys, time, numpy as np
 import fast
-here = os.path.dirname(os.path.abspath(__file__)); net, state = os.path.abspath(sys.argv[1]), sys.argv[2]; rounds = int(sys.argv[3]) if len(sys.argv) > 3 else 4; LAM = [(1., 1.), (.95, .95), (.8, .8), (.5, .5), (0., 0.), (1., 0.), (1., .5), (.9, .3), (.95, .8)]
+here = os.path.dirname(os.path.abspath(__file__)); net, state = os.path.abspath(sys.argv[1]), sys.argv[2]; rounds = int(sys.argv[3]) if len(sys.argv) > 3 else 4; LAM = [(1., 1.), (.95, .95), (.95, .8), (.95, .5), (.8, .8), (0., 0.)]
 src = open(here + "/ppo.py").read(); a, b = src.index("KIND = dict("), src.index("base = pack.w.copy()"); pack = fast.Pack(net + "/scorer-model.json"); G, CN, ON = pack.widths; exec(src[a:b])
 cfg = json.dumps(dict(par=32, gamma=.995, lam=1.0, vlam=1.0, field=.7, twist=.15, greedy=.5)); crew = [subprocess.Popen([here + "/run.sh", "selfplay.ts", cfg], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) for _ in range(4)]
 tr = fast.Trainer(pack, 4); rng = np.random.default_rng(0); vv = np.load(state)["v"]; W = 1 / np.sqrt(np.sqrt(vv / vv.mean()) + 1e-3); H = [[] for _ in LAM]

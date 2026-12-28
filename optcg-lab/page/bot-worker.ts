@@ -5,7 +5,8 @@ import type { PlayerId } from "@one-piece-sim/protocol";
 import type { CompactDecision } from "../../../packages/agents/src/scorer/compact.js";
 import { WasmNet, flatten, rowsOf, scores, widths, type Pack, type Player, type Score } from "../net-core.js";
 import { HandModel, Rng } from "../imagine.js";
-import { DEFAULTS, offers, think } from "../search.js";
+import { offers } from "../search.js";
+import { PLAN, Planner } from "../plan.js";
 import { review } from "../review.js";
 import { say, why } from "./say.js";
 
@@ -33,15 +34,16 @@ function follow(save: { config: any; actions: readonly string[] }): GameState[] 
   return told.states;
 }
 const list = (config: any, p: PlayerId): Record<string, number> => config[p === "p1" ? "p1CustomDeck" : "p2CustomDeck"].cards;
-/** Level 1 and 2 play by chance, following the network's odds; 3 plays its favourite move; 4 looks ahead. */
+/** Level 1 and 2 play by chance, following the network's odds; 3 plays its favourite move; 4 tries whole turns before it plays one. */
+let mind: { key: string; planner: Planner } | undefined;
 async function move(save: any, level: number): Promise<string> {
   const s = follow(save).at(-1)!, own = list(save.config, s.activePlayer), seed = `${save.config.seed}/bot`;
-  if (level >= 4) return (await think(net, s, own, seed, { ...DEFAULTS, ...LEVEL4 })).action.actionId;
+  if (level >= 4) { const key = `${seed}/${s.activePlayer}`; if (mind?.key !== key) mind = { key, planner: new Planner(net, own, { ...PLAN, ...LEVEL4 }) }; return (await mind.planner.choose(s, seed)).actionId; }
   const { d, off } = offers(s, net, own); if (!d) return off[0]!.actionId;
   const r = await net.score(d); if (level === 3) return off[r.probs.indexOf(Math.max(...r.probs))]!.actionId;
   const p = [...r.probs].map((x) => x ** (level === 1 ? 0.5 : 1)); let z = new Rng(`${seed}/${s.revision}`).unit() * p.reduce((a, b) => a + b, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; return off[i]!.actionId;
 }
-const LEVEL4 = { worlds: 4, moves: 5, more: 4, lethal: 1 };
+const LEVEL4 = { ways: 16, second: 3, third: 6, worlds: 4 };
 async function judge(save: any, seat: PlayerId, id: number) {
   const states = follow(save), mine = save.actions.map((played: string, index: number) => ({ index, state: states[index]!, played })).filter((x: any) => x.state.activePlayer === seat && getLegalActions(x.state, seat).length > 1);
   const v = await review(net, mine, list(save.config, seat), `${save.config.seed}/review`, undefined, (done, of) => self.postMessage({ id, done, of }));

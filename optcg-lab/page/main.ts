@@ -18,7 +18,7 @@ type Mistake = { index: number; turn: number; phase: string; played: string; bes
 type Report = { mistakes: Mistake[]; choices: { index: number; turn: number; text: string }[] };
 interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; report?: Report }
 const app = document.querySelector<HTMLDivElement>("#app")!, $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!, esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-const LEVELS = ["Principiante", "Intermedio", "Forte", "Massimo"], TELL = ["Sbaglia spesso, per provare un mazzo nuovo.", "Gioca bene ma non sempre la mossa migliore.", "Gioca sempre la mossa che preferisce.", "Guarda avanti prima di decidere. Pensa qualche secondo."];
+const LEVELS = ["Principiante", "Intermedio", "Forte", "Massimo"], TELL = ["Sbaglia spesso, per provare un mazzo nuovo.", "Gioca bene ma non sempre la mossa migliore.", "Gioca sempre la mossa che preferisce.", "Prova tanti modi di giocare il turno intero, poi sceglie. Pensa qualche secondo."];
 const keep = { get<T>(k: string, d: T): T { try { return JSON.parse(localStorage.getItem(`sparring.${k}`) ?? "null") ?? d; } catch { return d; } }, set(k: string, v: unknown) { try { localStorage.setItem(`sparring.${k}`, JSON.stringify(v)); } catch { /* full: the match goes on in memory */ } } };
 let games: Kept[] = keep.get("games", []), now: Kept | undefined, note = "";
 const choice = { mine: LEADERS[0]!, theirs: "meta", level: 3, first: "random", list: "", ...keep.get("choice", {}) } as { mine: string; theirs: string; level: number; first: string; list: string };

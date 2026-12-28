@@ -73,7 +73,21 @@ Come verrà misurato, deciso il 28 dicembre 2026 prima di vedere i risultati. I 
 | batte la versione precedente | rete nuova contro la rete di partenza della fase 2, 2.000 partite; bot completo (rete e ricerca) contro la stessa, 400 partite | intervallo al 95% tutto sopra il 50% |
 | sfruttatore dedicato | una copia della rete allenata solo contro il nostro bot, che resta fermo, per 100 giri da 65.000 decisioni; poi 2.000 partite | lo sfruttatore non supera il 60% |
 | matrice dei matchup | la rete contro sé stessa su tutte le 45 coppie di leader, almeno 200 partite ciascuna, accanto ai dati di `ladder.json` | distanza media al massimo 5 punti |
-| regola 1 | `hidden-test.ts`, `imagine-test.ts` | zero dipendenze dalle carte nascoste |
+| regola 1 | `hidden-test.ts`, `imagine-test.ts`, `mind-test.ts` | zero dipendenze dalle carte nascoste |
+
+Misure lungo la strada, su semi di sviluppo (non sono la prova finale):
+
+| Versione | Distanza media dalla matrice umana (45 coppie, 100 partite ciascuna) | Testa a testa |
+|---|---|---|
+| rete di partenza | 20,8 punti | |
+| a/0040 | 16,4 | 68,9% ±2,5 contro la partenza (a/0032) |
+| p/0100 | 13,5 | 57,9% ±1,9 contro la media B |
+| v/0190 | 10,8 | 50,4% ±1,9 contro la media P |
+
+- Circa 5,8 punti di quella distanza sono solo rumore delle nostre 100 partite per coppia. Rispondere sempre 50% darebbe 9,4.
+- Il testa a testa è fermo da p/0060, ma i matchup continuano ad avvicinarsi a quelli umani: guardare solo il testa a testa inganna.
+- Il giocatore che pianifica i turni (`plan.ts`) batte la stessa rete senza pianificazione nel 59,6% ±5,6 (240 partite), con meno calcoli della ricerca di prima (58,0% ±4,5).
+- Enel vince il 31% contro il 49% degli umani anche con la ricerca accesa per entrambi: non è un errore di calcolo del singolo turno.
 
 ## Cosa abbiamo imparato
 

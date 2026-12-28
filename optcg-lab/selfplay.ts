@@ -11,11 +11,11 @@ import { META, LEADERS } from "./meta.js";
 import { FIELD, Rng, imagine, knowledge, listWeights } from "./imagine.js";
 import { follow } from "./search.js";
 type List = Record<string, number>;
-const cfg = { par: 32, gamma: 0.995, lam: 0.5, turnlam: 0.95, vlam: 0.95, field: 0.5, twist: 0, leaders: LEADERS as string[], greedy: 0.5, habit: 0, ponder: 0, tries: 4, soft: 0.03, trust: 0.6, ...JSON.parse(process.argv[2] ?? "{}") };
+const cfg = { par: 32, gamma: 0.995, lam: 0.5, turnlam: 0.95, vlam: 0.95, field: 0.5, twist: 0, leaders: LEADERS as string[], greedy: 0.5, ways: 1, side: 0.3, habit: 0, ponder: 0, tries: 4, soft: 0.03, trust: 0.6, ...JSON.parse(process.argv[2] ?? "{}") };
 /** A decision in flat arrays: as nested lists, tens of thousands of them would fill the memory. */
 interface Flat { global: Float32Array; cards: Float32Array; options: Float32Array; nc: number; no: number }
 const flat = (d: CompactDecision): Flat => { const f = (x: readonly (readonly number[])[]) => { const w = x[0]?.length ?? 0, a = new Float32Array(x.length * w); x.forEach((r, i) => a.set(r, i * w)); return a; }; return { global: Float32Array.from(d.global), cards: f(d.cards), options: f(d.options), nc: d.cards.length, no: d.options.length }; };
-interface Row { d: Flat; pick: number; logp: number; value: number; adv: number; ret: number; seat: number; lead: number; foe: number; teach?: Float32Array }
+interface Row { d: Flat; pick: number; logp: number; value: number; adv: number; ret: number; seat: number; lead: number; foe: number; own: number; use: number; vw: number; teach?: Float32Array }
 let learner: Net, order: any, league: { net: Net; share: number; name: string }[] = [], rows: Row[] = [], waiting: (() => void) | undefined, open = false, id = 0;
 const busy = new Map<Net, number>(), kept = new Map<string, Net>(), tally = { games: 0, turns: 0, unfinished: 0, lessons: 0, changed: 0 }; let results: Record<string, [number, number]> = {}, pairs: Record<string, [number, number]> = {};
 /** Decisions of the learner wait here while nobody has given an order. */
@@ -29,7 +29,7 @@ function pickList(l: string, r: Rng): List {
   return x;
 }
 /** A way of playing kept up for some turns: a liking or dislike, drawn at random, for certain cards and kinds of move (say, never giving DON!! back). It takes games to positions the network would not reach by itself.
- * What is done out of habit is not learnt from; what follows, played normally from there, is. */
+ * Moves made out of habit are learnt from as well, each counting as much as the network itself would have made it: rare moves are seen often enough to be judged. */
 interface Habit { until: number; like: (s: GameState, a: LegalAction) => number }
 function pickHabit(r: Rng, list: List): Habit {
   const gauss = () => Math.sqrt(-2 * Math.log(1 - r.unit())) * Math.cos(6.283185 * r.unit()), some = (p: number, k: number) => (r.unit() < p ? gauss() * k : 0), card = new Map(Object.keys(list).map((c) => [c, some(0.35, 3)])), kind = new Map<string, number>(), of = (k: string) => { if (!kind.has(k)) kind.set(k, some(0.4, 2)); return kind.get(k)!; };
@@ -65,33 +65,70 @@ async function game() {
       const o = observe(s, s.activePlayer, undefined, legal), { d, off } = table(o, learner.rows, lists[p]!, legal);
       if (!d) a = off[0]!;
       else {
-        const other = foe && p === seat, q = other ? await foe!.net.score(d) : await ask(d); let pick = 0; const habit = habits[p] && s.turn < habits[p]!.until ? habits[p] : undefined;
-        if (habit) { const w = off.map((a, i) => Math.exp(Math.log(q.probs[i]! + 1e-4) + habit.like(s, a))); let z = r.unit() * w.reduce((a, b) => a + b, 0); while (pick < off.length - 1 && (z -= w[pick]!) > 0) pick++; }
+        const other = foe && p === seat, q = other ? await foe!.net.score(d) : await ask(d); let pick = 0, chance = 0; const habit = habits[p] && s.turn < habits[p]!.until ? habits[p] : undefined;
+        if (habit) { const w = off.map((a, i) => Math.exp(Math.log(q.probs[i]! + 1e-4) + habit.like(s, a))); let z = r.unit() * w.reduce((a, b) => a + b, 0); while (pick < off.length - 1 && (z -= w[pick]!) > 0) pick++; chance = w[pick]! / w.reduce((a, b) => a + b, 0); }
         else if (other && greedy) q.probs.forEach((v, i) => { if (v > q.probs[pick]!) pick = i; }); else { let z = r.unit(); while (pick < off.length - 1 && (z -= q.probs[pick]!) > 0) pick++; }
         a = off[pick]!; const teach = !other && !habit && cfg.ponder && s.phase !== "mulligan" && r.unit() < cfg.ponder * (Math.max(...q.probs) > 0.97 ? 0.25 : 1) ? await ponder(s, legal, off, q.probs, lists[p]!, r) : undefined;
-        if (!other && !habit) mine.push({ ...(teach ? { teach } : {}), d: flat(d), pick, logp: Math.log(Math.max(q.probs[pick]!, 1e-9)), value: q.value, adv: 0, ret: 0, seat: p, lead: LEADERS.indexOf(two[p]!), foe: LEADERS.indexOf(two[1 - p]!) });
+        const odds = Math.max(q.probs[pick]!, 1e-9), ratio = habit ? odds / chance : 1; // a move much likelier for the network than for the habit is left to the games without habits
+        if (!other) mine.push({ vw: 1, own: Math.min(1, ratio), use: ratio > 1.25 ? 0 : ratio, ...(teach ? { teach } : {}), d: flat(d), pick, logp: Math.log(odds), value: q.value, adv: 0, ret: 0, seat: p, lead: LEADERS.indexOf(two[p]!), foe: LEADERS.indexOf(two[1 - p]!) });
       }
     }
     s = applyOfferedAction(s, toGameAction(a, s.revision), a).state;
   }
   if (foe) busy.set(foe.net, busy.get(foe.net)! - 1); tally.games++; tally.turns += s.turn; if (s.phase !== "finished") { tally.unfinished++; return; }
-  for (const p of [0, 1]) { // generalised advantage, seat by seat; the only reward is the result. Moves are credited with what follows in the same turn (turnlam) and, less, later (lam), the value learns from further ahead (vlam)
+  for (const p of [0, 1]) { // generalised advantage, seat by seat; the only reward is the result. Moves are credited with what follows in the same turn (turnlam) and, less, later (lam), the value learns from further ahead (vlam); past a move that the network would hardly have made, what follows counts less (own)
     const t = mine.filter((x) => x.seat === p), win = s.winner === (p ? "p2" : "p1") ? 1 : -1; let next = win, g = 0, h = 0;
-    for (let i = t.length - 1; i >= 0; i--) { const x = t[i]!, last = i === t.length - 1, near = !last && t[i + 1]!.d.global[0] === x.d.global[0] ? cfg.turnlam : cfg.lam, delta = (last ? win : cfg.gamma * next) - x.value; g = delta + (last ? 0 : cfg.gamma * near * g); h = delta + (last ? 0 : cfg.gamma * cfg.vlam * h); x.adv = g; x.ret = Math.max(-1, Math.min(1, h + x.value)); next = x.value; }
+    for (let i = t.length - 1; i >= 0; i--) { const x = t[i]!, last = i === t.length - 1, near = !last && t[i + 1]!.d.global[0] === x.d.global[0] ? cfg.turnlam : cfg.lam, delta = (last ? win : cfg.gamma * next) - x.value; g = delta + (last ? 0 : cfg.gamma * near * t[i + 1]!.own * g); h = x.own * (delta + (last ? 0 : cfg.gamma * cfg.vlam * h)); x.adv = g; x.ret = Math.max(-1, Math.min(1, h + x.value)); next = x.value; }
     rows.push(...t); // each seat's moves in a row, in the order they were made (credit.py counts on it)
   }
   const won = s.winner === (seat ? "p1" : "p2") ? 1 : 0; // of the learner
   if (foe || bot) { const w = (results[foe?.name ?? "rules"] ??= [0, 0]); w[0] += won; w[1]++; } else { const w = (pairs[two.join()] ??= [0, 0]); w[0] += s.winner === "p1" ? 1 : 0; w[1]++; }
   if (rows.length >= order.decisions) { open = false; waiting?.(); }
 }
-async function slot() { for (;;) { if (!open) await new Promise<void>((ok) => idle.push(ok)); await game(); } }
+/** A game in which every turn is played in several ways from the same position (same decks in the same order), each until the turn ends. A way is judged by how much better its end looks than the ends of the others:
+ * the luck they share (the draw, a bad forecast) cancels out, and that is most of the noise (vine-test.ts). The game goes on from one of the ways, taken by chance. */
+async function vine() {
+  const me = `${order.seed}/${id++}`, r = new Rng(me), two = [cfg.leaders[r.int(cfg.leaders.length)]!, cfg.leaders[r.int(cfg.leaders.length)]!], lists = two.map((l) => pickList(l, r)), at = two.map((l) => LEADERS.indexOf(l));
+  let u = r.unit(), foe: (typeof league)[number] | undefined; for (const m of league) { if ((u -= m.share) < 0) { foe = m; break; } }
+  const seat = r.int(2), greedy = r.unit() < cfg.greedy, habits = [0, 1].map((p) => (r.unit() < cfg.habit ? pickHabit(r, lists[p]!) : undefined)); if (foe) busy.set(foe.net, (busy.get(foe.net) ?? 0) + 1);
+  let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]!), p2: deck(two[1]!, lists[1]!), seed: me, startingPlayer: r.int(2) ? "p2" : "p1" } as any); const path: Row[] = [], aside: Row[] = [];
+  /** One way to play the turn: the learner's choices, and how the end looks to the first player. */
+  const way = async (s: GameState, r: Rng, wild: boolean): Promise<{ s: GameState; mine: Row[]; v: number }> => {
+    const turn = s.turn, mine: Row[] = [];
+    for (let k = 0; ; k++) {
+      if (s.phase === "finished" || k > 600) return { s, mine, v: s.winner === "p1" ? 1 : s.winner === "p2" ? -1 : 0 };
+      const p = s.activePlayer === "p1" ? 0 : 1, legal = getLegalActions(s, s.activePlayer), { d, off } = legal.length === 1 ? { d: undefined, off: legal } : table(observe(s, s.activePlayer, undefined, legal), learner.rows, lists[p]!, legal);
+      if (!d) { const a = off[0]!; s = applyOfferedAction(s, toGameAction(a, s.revision), a).state; continue; }
+      if (s.turn > turn) { const v = (await ask(d)).value; return { s, mine, v: p ? -v : v }; }
+      const other = foe && p === seat, q = other ? await foe!.net.score(d) : await ask(d), habit = wild ? habits[p] : undefined; let pick = 0, ratio = 1;
+      if (habit) { const w = off.map((a, i) => Math.exp(Math.log(q.probs[i]! + 1e-4) + habit.like(s, a))), sum = w.reduce((a, b) => a + b, 0); let z = r.unit() * sum; while (pick < off.length - 1 && (z -= w[pick]!) > 0) pick++; ratio = q.probs[pick]! / (w[pick]! / sum); }
+      else if (other && greedy) q.probs.forEach((v, i) => { if (v > q.probs[pick]!) pick = i; }); else { let z = r.unit(); while (pick < off.length - 1 && (z -= q.probs[pick]!) > 0) pick++; }
+      if (!other) mine.push({ d: flat(d), pick, logp: Math.log(Math.max(q.probs[pick]!, 1e-9)), value: q.value, adv: 0, ret: 0, seat: p, lead: at[p]!, foe: at[1 - p]!, own: Math.min(1, ratio), use: 0, vw: 1 });
+      const a = off[pick]!; s = applyOfferedAction(s, toGameAction(a, s.revision), a).state;
+    }
+  };
+  while (s.phase !== "finished" && s.turn < 80) {
+    // Turns with a habit are only a road to unusual positions: played once, not learnt from.
+    const wild = habits.some((h, p) => h && s.turn < h.until && !(foe && p === seat)), n = wild ? 1 : cfg.ways, from = s, ws = await Promise.all(Array.from({ length: n }, (_, i) => way(from, new Rng(`${me}/${from.revision}/${i}`), wild))), sum = ws.reduce((a, w) => a + w.v, 0), on = r.int(n);
+    ws.forEach((w, i) => { for (const x of w.mine) { const mine = x.seat ? -w.v : w.v, rest = n > 1 ? (sum - w.v) / (n - 1) : 0; if (n > 1) { x.adv = mine - (x.seat ? -rest : rest); x.use = 1; } if (i === on) path.push(x); else { x.ret = mine; x.vw = cfg.side; aside.push(x); } } }); s = ws[on]!.s;
+  }
+  if (foe) busy.set(foe.net, busy.get(foe.net)! - 1); tally.games++; tally.turns += s.turn; if (s.phase !== "finished") { tally.unfinished++; return; }
+  for (const p of [0, 1]) { // the value learns from the game as it went
+    const t = path.filter((x) => x.seat === p), win = s.winner === (p ? "p2" : "p1") ? 1 : -1; let next = win, h = 0;
+    for (let i = t.length - 1; i >= 0; i--) { const x = t[i]!, last = i === t.length - 1; h = x.own * ((last ? win : cfg.gamma * next) - x.value + (last ? 0 : cfg.gamma * cfg.vlam * h)); x.ret = Math.max(-1, Math.min(1, h + x.value)); next = x.value; }
+    rows.push(...t);
+  }
+  rows.push(...aside); const won = s.winner === (seat ? "p1" : "p2") ? 1 : 0;
+  if (foe) { const w = (results[foe.name] ??= [0, 0]); w[0] += won; w[1]++; } if (rows.length >= order.decisions) { open = false; waiting?.(); }
+}
+async function slot() { for (;;) { if (!open) await new Promise<void>((ok) => idle.push(ok)); await (cfg.ways > 1 ? vine() : game()); } }
 const idle: (() => void)[] = [];
 function write(path: string, rs: Row[]) {
   const [G, CN, ON] = learner.widths as [number, number, number], n = rs.length, C = rs.reduce((a, x) => a + x.d.nc, 0), K = rs.reduce((a, x) => a + x.d.no, 0), cw = CN + 2, ow = ON + 5;
-  const A: Record<string, Float32Array | Int32Array> = { glob: new Float32Array(n * G), nc: new Int32Array(n), ci: new Int32Array(C * 2), cn: new Float32Array(C * CN), no: new Int32Array(n), oi: new Int32Array(K * 6), on: new Float32Array(K * ON), pick: new Int32Array(n), old: new Float32Array(n), adv: new Float32Array(n), ret: new Float32Array(n), value: new Float32Array(n), lead: new Int32Array(n), foe: new Int32Array(n), teach: new Float32Array(K), wt: new Float32Array(n) };
+  const A: Record<string, Float32Array | Int32Array> = { glob: new Float32Array(n * G), nc: new Int32Array(n), ci: new Int32Array(C * 2), cn: new Float32Array(C * CN), no: new Int32Array(n), oi: new Int32Array(K * 6), on: new Float32Array(K * ON), pick: new Int32Array(n), old: new Float32Array(n), adv: new Float32Array(n), ret: new Float32Array(n), value: new Float32Array(n), lead: new Int32Array(n), foe: new Int32Array(n), teach: new Float32Array(K), wt: new Float32Array(n), use: new Float32Array(n), vw: new Float32Array(n) };
   let c = 0, k = 0;
   rs.forEach((x, i) => {
-    A.glob!.set(x.d.global, i * G); A.nc![i] = x.d.nc; A.no![i] = x.d.no; A.pick![i] = x.pick; A.old![i] = x.logp; A.adv![i] = x.adv; A.ret![i] = x.ret; A.value![i] = x.value; if (x.teach) { A.teach!.set(x.teach, k); A.wt![i] = 1; } A.lead![i] = x.lead; A.foe![i] = x.foe;
+    A.glob!.set(x.d.global, i * G); A.nc![i] = x.d.nc; A.no![i] = x.d.no; A.pick![i] = x.pick; A.old![i] = x.logp; A.adv![i] = x.adv; A.ret![i] = x.ret; A.value![i] = x.value; A.use![i] = x.use; A.vw![i] = x.vw; if (x.teach) { A.teach!.set(x.teach, k); A.wt![i] = 1; } A.lead![i] = x.lead; A.foe![i] = x.foe;
     for (let q = 0; q < x.d.nc; q++, c++) { const r = x.d.cards.subarray(q * cw, q * cw + cw); A.ci![2 * c] = r[0]!; A.ci![2 * c + 1] = r[1]!; A.cn!.set(r.subarray(2), c * CN); }
     for (let q = 0; q < x.d.no; q++, k++) { const r = x.d.options.subarray(q * ow, q * ow + ow); for (let j = 0; j < 5; j++) A.oi![k * 6 + j] = r[j]!; A.oi![k * 6 + 5] = r[27]!; A.on!.set(r.subarray(5), k * ON); A.on![k * ON + 22] = 0; }
   });

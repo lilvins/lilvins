@@ -16,6 +16,7 @@ Progetto amatoriale, non affiliato a Bandai. Lo stato dei lavori è in [STATO.md
 python3 twin.py 1000 seme random       # stesse partite su open-optcg e sul controllo, i 10 leader del meta, stato confrontato dopo ogni mossa ("rules" = partite più sensate)
 ./tests.sh                             # test dell'Arbitro, poi quelli di open-optcg e i nostri (lungo; ONLY_REFEREE=1 per i soli test dell'Arbitro)
 ./run.sh hidden-test.ts 40             # il bot vede solo ciò che vedrebbe un giocatore? (esce con errore se no)
+./run.sh mind-test.ts 10               # e il giocatore che pianifica i turni?
 ./run.sh imagine-test.ts 40            # e la ricerca in avanti? Le posizioni immaginate non devono dipendere dalle carte nascoste vere
 python3 arena.py net rules 400 seme    # bot contro bot sui 10 leader: random, rules (regole di open-optcg), net (la rete), search:worlds=4,... (rete e ricerca)
 ./run.sh parity.ts 100                 # la rete in ONNX sceglie come l'originale
@@ -37,7 +38,13 @@ In `twin.py`, una partita che differisce viene rigiocata con una ricerca più la
 - `net.ts`, `export_onnx.py`, `parity.ts`: la rete `model-v71-ppo` di open-optcg in ONNX. I pesi non sono nel repo. `model.py`: la stessa rete in PyTorch, per allenarla.
 - `imagine.ts`, `imagine-test.ts`: posizioni possibili dal punto di vista di un giocatore, con una lista avversaria probabile. `search.ts`: la ricerca in avanti. `arena.ts`, `arena.py`: le partite tra bot.
 - `fastnet/`: la stessa rete scritta in C per i processori Intel con AMX: 0,7-0,9 ms a decisione contro 4-5 di ONNX. `core.h` è il calcolo, `fastnet.c` lo collega a Node, `train.c` aggiunge il gradiente per l'allenamento. Senza AMX, o con `SLOWNET=1`, si usa ONNX.
-- `selfplay.ts`, `ppo.py`, `fast.py`: l'allenamento per self-play contro una lega di versioni passate. `grad_test.py` controlla il gradiente contro PyTorch.
+- `selfplay.ts`, `ppo.py`, `fast.py`: l'allenamento per self-play contro una lega di versioni passate. `grad_test.py` controlla il gradiente contro PyTorch. Tre cose che contano: la versione salvata è la media dei pesi lungo il percorso (`slow`), parte delle partite segue per qualche turno abitudini casuali (`habit`: "gioca spesso questa carta", "non restituire mai DON!!") per scoprire strategie rare, e le liste sono variate di 1-4 carte (`twist`). `average.py` fa la media di più reti.
+- `ways` in `selfplay.ts`: ogni turno viene giocato in quattro modi dalla stessa posizione e i risultati si confrontano tra loro, così fortuna di pescata e stime sbagliate si annullano (`vine-test.ts` misura quanto).
+- `plan.ts`: il giocatore che prova turni interi. Immagina la posizione, gioca il turno in molti modi, riprova i migliori in altre posizioni possibili e segue il piano finché non succede qualcosa di imprevisto. `mind-test.ts`: la regola 1 per questo giocatore, partita intera.
+- `credit.py`: quanto del gradiente è segnale e quanto rumore, per diversi modi di dividere il merito tra le mosse. `truth.ts`: se guardare avanti fino a fine turno sceglie meglio della rete, controllato giocando fino in fondo.
+- `hands.ts`, `hands.py`: la stima della mano avversaria, imparata dal modo di giocare. `habits.ts`: quanto spesso viene giocata ogni carta. `watch.ts`: una partita del bot, mossa per mossa. `blind-test.ts`, `twin-test.ts`: mosse diverse che la rete non distingue, e copie della stessa mossa.
+- `review.ts`, `review-test.ts`: gli errori più costosi di una partita, e la prova con errori messi apposta. `page/`: la pagina per giocare contro il bot (`./run.sh page/build.ts RETE net.wasm sparring.html`), un file solo, senza connessione. Senza immagini le carte sono disegnate con numeri e testo (`page/proxy.ts`); i testi ufficiali ci finiscono solo con `--text`, per una copia personale. `page/page-test.mjs` la prova in un browser vero.
+- `decks.py`, `deckgames.ts`, `deckinfo.ts`: la ricerca di liste migliori (fase 4).
 - `matrix.py`, `ladder.json`: i matchup del bot accanto a quelli dei giocatori veri (opdecks.xyz/winmatrix).
 - `patches/rules.patch`: le nostre correzioni alle regole di open-optcg (MIT, stessa licenza dell'originale: `patches/LICENSE.open-optcg`). Contiene anche i test delle correzioni (`test/lab-*.test.ts`). I vecchi test di open-optcg spengono `ruleChecks`: hanno mazzi di poche carte e si aspettano che certe scelte vengano fatte al posto del giocatore.
 

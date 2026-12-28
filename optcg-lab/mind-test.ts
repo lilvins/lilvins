@@ -1,0 +1,20 @@
+// mind-test.ts games [seed]: rule 1 for the bot that looks ahead. The same planner plays from the true position and from one where every card its player cannot see has been dealt again, from another likely list too: the moves must be the same, all game long.
+// Hidden cards keep their serial numbers, which the bot never reads as information: a deal that changes those too (hidden.ts) makes it lose the thread of a plan now and then, about 1 move in 200.
+import { applyOfferedAction, createGame, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { Net } from "./net.js"; import { LEADERS } from "./meta.js"; import { FIELD, Rng, imagine, knowledge } from "./imagine.js"; import { PLAN, Planner } from "./plan.js";
+const [games = "10", seed = "mind"] = process.argv.slice(2), net = await Net.load(process.env.NET ?? process.env.MODEL!, 1, 32); let checked = 0, moved = 0, broken = 0; const leaks: string[] = [];
+async function play(g: number) {
+  const two = [LEADERS[g % LEADERS.length]!, LEADERS[(g * 3 + 1 + Math.floor(g / 10)) % LEADERS.length]!], r = new Rng(`${seed}-${g}`), lists = two.map((l) => FIELD[l]![r.int(FIELD[l]!.length)]![1]), deck = (l: string, x: any) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) });
+  const pair = () => lists.map((l) => new Planner(net, l, { ...PLAN, ways: 4, second: 1, third: 2 })), A = pair(), B = pair(); let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]), p2: deck(two[1]!, lists[1]), seed: `${seed}-${g}`, startingPlayer: g & 1 ? "p2" : "p1" } as any);
+  for (let k = 0; s.phase !== "finished" && k < 1500; k++) {
+    const p = s.activePlayer, q = p === "p1" ? "p2" : "p1", at = p === "p1" ? 0 : 1, L = getLegalActions(s, p); let a = L[0]!;
+    if (L.length > 1) {
+      const z = imagine(s, p, L, `${seed}/${g}/${k}`), [x, y] = await Promise.all([A[at]!.choose(s, "m"), B[at]!.choose(z, "m")]), hid = (t: GameState) => [t.players[q].hand, t.players[p].deck, t.players[q].deck].flat().map((c) => c.cardNumber).join(); checked++; if (hid(s) !== hid(z)) moved++;
+      const known = [...knowledge(s, p, L).id].filter(([id, c]) => [...z.players[q].hand, ...z.players[q].deck, ...z.players[q].life, ...z.players[p].deck, ...z.players[p].life].some((v) => v.instanceId === id && v.cardNumber !== c)).length; if (known) broken++;
+      if (x.actionId !== y.actionId) leaks.push(`${known ? `${known} KNOWN CARDS CHANGED ` : ""}game ${g} move ${k} (${s.phase}): ${x.summary?.slice(0, 90)} / ${y.summary?.slice(0, 90)}`); a = x;
+    }
+    s = applyOfferedAction(s, toGameAction(a, s.revision), a).state;
+  }
+}
+const todo = Array.from({ length: Number(games) }, (_, i) => i); await Promise.all(Array.from({ length: 4 }, async () => { for (let g; (g = todo.shift()) !== undefined; ) await play(g); }));
+console.log(JSON.stringify({ checked, moved, knownCardsChanged: broken, leaks: leaks.length, examples: leaks.slice(0, 8) }, null, 1)); process.exit(leaks.length || moved < checked * 0.9 ? 1 : 0);
