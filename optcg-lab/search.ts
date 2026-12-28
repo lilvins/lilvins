@@ -14,7 +14,7 @@ export interface SearchOptions {
   /** 1 = when the opponent could be beaten this turn, try every move that may do it */ lethal: number;
   /** 1 = deal the opponent the hands they are likelier to hold, not any hand */ hand: number;
 }
-export const DEFAULTS: SearchOptions = { worlds: 4, moves: 6, turns: 1, more: 0, beta: 4, sure: 0.97, floor: 0.01, lethal: 0, hand: 1 };
+export const DEFAULTS: SearchOptions = { worlds: 3, moves: 4, turns: 1, more: 0, beta: 40, sure: 0.9, floor: 0.03, lethal: 0, hand: 1 };
 type List = Record<string, number>;
 export const offers = (s: GameState, net: Player, own: List) => table(observe(s, s.activePlayer), net.rows, own);
 const step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;

@@ -83,9 +83,13 @@ Misure lungo la strada, su semi di sviluppo (non sono la prova finale):
 | a/0040 | 16,4 | 68,9% ±2,5 contro la partenza (a/0032) |
 | p/0100 | 13,5 | 57,9% ±1,9 contro la media B |
 | v/0190 | 10,8 | 50,4% ±1,9 contro la media P |
+| v/0230 | 12,9 | 47,0% ±1,9 contro la media P |
+| W, media di P, q/0170, v/0180, v/0190 | 12,9 | 50,5% ±1,5 contro la media P |
 
 - Circa 5,8 punti di quella distanza sono solo rumore delle nostre 100 partite per coppia. Rispondere sempre 50% darebbe 9,4.
-- Il testa a testa è fermo da p/0060, ma i matchup continuano ad avvicinarsi a quelli umani: guardare solo il testa a testa inganna.
+- Il 10,8 di v/0190 era in parte fortuna: la versione dopo e la media tornano a 12,9. Da p/0060 in poi l'allenamento su questa macchina non migliora più, né nel testa a testa né nella matrice.
+- Provati senza guadagno, 1.600 partite ciascuno contro P: merito più lungo nel tempo (49,9% ±1,9), imparare dalle mosse d'esplorazione (51,2% ±1,9), meno casualità (51,0% ±1,8), ogni turno giocato in quattro modi (51,8%, 50,4% e poi 47,0%).
+- Il bot scelto per la misura finale è W con il giocatore che pianifica i turni. La stima della mano avversaria, riallenata per W, guadagna 0,80 ±0,03 bit a mano su partite nuove.
 - Il giocatore che pianifica i turni (`plan.ts`) batte la stessa rete senza pianificazione nel 59,6% ±5,6 (240 partite), con meno calcoli della ricerca di prima (58,0% ±4,5).
 - Enel vince il 31% contro il 49% degli umani anche con la ricerca accesa per entrambi: non è un errore di calcolo del singolo turno.
 
