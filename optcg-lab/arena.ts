@@ -1,6 +1,6 @@
 // arena.ts BOT_A BOT_B games [seed prefix]: bot against bot on the ten meta leaders. SHARD=i/n plays a part; prints one JSON line.
 // Games come in blocks of 4 with the same two lists and the same shuffles: each bot plays both lists, first and second.
-// bots: random | rules | net[:DIR] | search[:key=value,...][@DIR]. LEADERS=a,b keeps some leaders; LISTS=field draws real tournament lists instead of the average ones; PAIRS=all goes round every pairing in turn.
+// bots: random | rules | net[:DIR] | search[:key=value,...][@DIR]. LEADERS=a,b keeps some leaders; LISTS=field draws real tournament lists instead of the average ones; PAIRS=all goes round every pairing in turn; HERO=leader puts that leader on one side of every game.
 import { applyOfferedAction, createGame, getLegalActions, observe, simulateAction, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import { RegistryRulesAgent, acceptsSimulator } from "@one-piece-sim/agents/local";
 import type { LegalAction } from "@one-piece-sim/protocol";
@@ -29,7 +29,7 @@ const pairs = use.flatMap((a, i) => use.slice(i).map((b) => [a, b] as [string, s
 const out: [number, string, string, number, number][] = []; let decisions = 0, unfinished = 0, turns = 0; const t0 = performance.now();
 async function play(i: number) {
   const block = i >> 2, r = new Rng(`${prefix}#${block}`);
-  const two = process.env.PAIRS === "all" ? pairs[block % pairs.length]! : [use[r.int(use.length)]!, use[r.int(use.length)]!] as [string, string];
+  const two = process.env.HERO ? [process.env.HERO, use[r.int(use.length)]!] as [string, string] : process.env.PAIRS === "all" ? pairs[block % pairs.length]! : [use[r.int(use.length)]!, use[r.int(use.length)]!] as [string, string];
   const lists = two.map((l) => { const f = process.env.LISTS === "field" ? FIELD[l] : undefined; return f ? f[r.int(f.length)]![1] : META[l]!.list; });
   const swap = i & 1, first = (i >> 1) & 1, seed = `${prefix}-${block}`; // p1 always plays the first list; swap: bot B is p1
   let s: GameState = createGame({ gameId: "g", p1: deck(two[0], lists[0]!), p2: deck(two[1], lists[1]!), seed, startingPlayer: first ? "p2" : "p1" } as any), steps = 0; const rng = new Rng(`${seed}/${i}`);

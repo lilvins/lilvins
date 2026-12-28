@@ -3,7 +3,7 @@ OUT=file.jsonl also appends the raw results; MATRIX=1 prints the leader matrix (
 import collections, json, math, os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__)); J = int(os.environ.get("JOBS", "4"))
 ps = [subprocess.Popen([f"{here}/run.sh", "arena.ts", *sys.argv[1:]], env={**os.environ, "SHARD": f"{i}/{J}"}, stdout=subprocess.PIPE, text=True) for i in range(J)]
-outs = [p.communicate()[0] for p in ps]; assert all(p.returncode == 0 for p in ps), outs
+outs = [p.communicate()[0] for p in ps]; assert all(p.returncode == 0 for p in ps), "a shard failed"
 R = [json.loads(o.strip().splitlines()[-1]) for o in outs]; G = [tuple(g) for r in R for g in r["out"]]
 def rate(gs):
     b = collections.defaultdict(list)

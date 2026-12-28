@@ -6,7 +6,7 @@ import { nextInt, seedRng, type LegalAction, type PlayerId } from "@one-piece-si
 
 type List = Record<string, number>;
 /** field.json: for each leader, tournament lists with how many times each was seen. */
-export const FIELD: Record<string, [number, List][]> = JSON.parse(readFileSync(process.env.LAB_HOME + "/field.json", "utf8"));
+export const FIELD: Record<string, [number, List][]> = JSON.parse(readFileSync(process.env.FIELD_FILE ?? process.env.LAB_HOME + "/field.json", "utf8"));
 
 export class Rng {
   private s; constructor(seed: string) { this.s = seedRng(seed); }

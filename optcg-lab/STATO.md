@@ -64,6 +64,17 @@ Il controllo è un secondo motore scritto da noi in Rust (`control/`) dai testi 
 - OP02-121 è ammessa solo nella stampa ancora legale. Tre letture dubbie dei testi sono elencate nel [README](README.md).
 - Regola 1: anche la ricerca in avanti è controllata, 9.095 posizioni, 0 dipendenze dalle carte nascoste.
 
+## Fase 3: il giocatore (in corso)
+
+Come verrà misurato, deciso il 28 dicembre 2026 prima di vedere i risultati. I semi vengono sorteggiati al momento della misura e usati una volta sola; liste da torneo vere, entrambi i mazzi, metà partite da primo.
+
+| Criterio | Misura | Superato se |
+|---|---|---|
+| batte la versione precedente | rete nuova contro la rete di partenza della fase 2, 2.000 partite; bot completo (rete e ricerca) contro la stessa, 400 partite | intervallo al 95% tutto sopra il 50% |
+| sfruttatore dedicato | una copia della rete allenata solo contro il nostro bot, che resta fermo, per 100 giri da 65.000 decisioni; poi 2.000 partite | lo sfruttatore non supera il 60% |
+| matrice dei matchup | la rete contro sé stessa su tutte le 45 coppie di leader, almeno 200 partite ciascuna, accanto ai dati di `ladder.json` | distanza media al massimo 5 punti |
+| regola 1 | `hidden-test.ts`, `imagine-test.ts` | zero dipendenze dalle carte nascoste |
+
 ## Cosa abbiamo imparato
 
 - Due motori scritti separatamente trovano errori che i test di ciascuno non vedono: 12 in tutto, uno molto pesante (Rocks pescava gratis a mano vuota).

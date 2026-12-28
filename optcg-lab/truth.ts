@@ -2,7 +2,7 @@
 // env LEADER=OP15-058 only that leader's choices; TYPE=activate-main only choices whose first or second move is of that type.
 import { applyOfferedAction, createGame, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import { Net } from "./net.js"; import { META, LEADERS } from "./meta.js"; import { FIELD, Rng, imagine, knowledge, listWeights } from "./imagine.js"; import { follow, offers } from "./search.js";
-const [N, K, seed = "truth"] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]], net = await Net.load(process.env.NET ?? process.env.MODEL!, 2, 64), only = process.env.LEADER, type = process.env.TYPE;
+const [N, K, seed = "truth"] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]], net = await Net.load(process.env.NET ?? process.env.MODEL!, 1, 32), only = process.env.LEADER, type = process.env.TYPE;
 const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length, out: { t: string; l: string; near: number; far: number; se: number; root: number }[] = []; let game = 0;
 async function one() {
   while (out.length < N) {
