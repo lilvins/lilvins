@@ -1,13 +1,13 @@
 # Stato del progetto
 
-Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 27 dicembre 2026.
+Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 28 dicembre 2026.
 
 | Fase | Criterio | Esito |
 |---|---|---|
 | 0. Scelta della base | tabella con numeri misurati | superato |
 | 1. Motore affidabile | 10.000 partite Rocks-Buggy senza differenze inspiegate | superato: 10.000 su 10.000 |
 | 2. Meta (10 leader) | ogni carta ha test dell'Arbitro, ogni leader passa la fase 1 | superato, con 5 correzioni nate dalle prove finali |
-| 3. Giocatore | batte la versione precedente; sfruttatore sotto il 60%; matchup entro 5 punti da quelli umani | in corso |
+| 3. Giocatore | batte la versione precedente; sfruttatore sotto il 60%; matchup entro 5 punti da quelli umani | **non superato**: i primi due criteri sì, i matchup no (13,3 punti) |
 
 ## Fase 0: i due motori a confronto
 
@@ -64,7 +64,7 @@ Il controllo è un secondo motore scritto da noi in Rust (`control/`) dai testi 
 - OP02-121 è ammessa solo nella stampa ancora legale. Tre letture dubbie dei testi sono elencate nel [README](README.md).
 - Regola 1: anche la ricerca in avanti è controllata, 9.095 posizioni, 0 dipendenze dalle carte nascoste.
 
-## Fase 3: il giocatore (in corso)
+## Fase 3: il giocatore (misurata, non superata)
 
 Come verrà misurato, deciso il 28 dicembre 2026 prima di vedere i risultati. I semi vengono sorteggiati al momento della misura e usati una volta sola; liste da torneo vere, entrambi i mazzi, metà partite da primo.
 
@@ -80,11 +80,17 @@ Come verrà misurato, deciso il 28 dicembre 2026 prima di vedere i risultati. I 
 | Criterio | Risultato | Superato |
 |---|---|---|
 | batte la versione precedente | rete: 80,5% ±1,7 (2.000 partite); bot completo: 88,0% ±3,2 (400 partite) | sì |
-| sfruttatore dedicato | in corso (`exploit.sh`) | |
+| sfruttatore dedicato | 50,6% ±1,7 (2.000 partite; 50,7% da primo, 50,5% da secondo) | sì |
 | matrice dei matchup | 13,3 punti di distanza media su 9.000 partite, 200 per coppia; correlazione 0,56 | **no**, ne servivano 5 |
 | regola 1 | 0 dipendenze su 7.358, 6.129 e 2.187 posizioni | sì |
 
 La matrice in dettaglio: 11 coppie su 45 sono entro 5 punti. Gli errori si concentrano su tre leader: Enel (20,2 punti di media) e Gunko (17,1) vincono troppo poco, Spandam (18,5) troppo; tra gli altri sette la distanza media è 8,1. Con 200 partite per coppia circa 4 punti sono rumore nostro, e i dati umani hanno il loro: il criterio chiede in pratica una matrice quasi perfetta. Non lo cambiamo: non è superato.
+
+Tre cose da sapere prima di usare questi numeri:
+
+- **Rispondere sempre 50% darebbe 9,4 punti, meno dei nostri 13,3.** La nostra matrice indovina spesso chi è favorito (correlazione 0,56) ma esagera di quanto: in media i nostri matchup stanno a 19,7 punti dal 50%, quelli umani a 12,0. Avvicinandola al 50% la distanza scenderebbe a 8,0: serve per leggerla, non per superare il criterio.
+- **Gli 11 matchup entro 5 punti non sono 11 matchup affidabili.** Rimescolando a caso i dati umani se ne otterrebbero in media 7,6, e 11 o più nell'11% dei casi: buona parte può essere fortuna. `matrix.py` ora lo calcola da solo.
+- **Lo sfruttatore era limitato**: 100 giri, circa 60.000 partite, partendo da una copia del bot, e contro la sola rete, senza la ricerca. Il risultato dice che con questi mezzi non trova un punto debole, non che non ne esistano.
 
 Misure lungo la strada, su semi di sviluppo (non sono la prova finale):
 
@@ -115,3 +121,5 @@ Misure lungo la strada, su semi di sviluppo (non sono la prova finale):
 ## Prossimo passo
 
 La matrice dei matchup non è superata dopo più di tre metodi diversi di allenamento, quindi la fase 3 si ferma qui e decide chi ha chiesto il progetto. Su questa macchina (4 processori) il segnale utile in un giro da 65.000 decisioni è circa il 6% del totale, il resto è rumore: per andare oltre servono molte più partite per giro, cioè una macchina più grande, oppure le partite vere contro una persona per trovare gli errori.
+
+Se si passa alla fase 4, si parte da Franky: è il mazzo che il bot gioca più vicino ai giocatori veri, con 6 matchup su 9 entro 5 punti (Rocks, Buggy, Luffy ST10, Luffy OP13, Robin, Law), cioè il 78% del campo pesato sulle quote reali. Enel, Gunko, Spandam e Luffy ST10 vanno lasciati per ultimi: lì un risultato sul mazzo misurerebbe soprattutto gli errori del bot.

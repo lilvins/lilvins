@@ -46,7 +46,7 @@ In `twin.py`, una partita che differisce viene rigiocata con una ricerca più la
 - `hands.ts`, `hands.py`: la stima della mano avversaria, imparata dal modo di giocare. `habits.ts`: quanto spesso viene giocata ogni carta. `watch.ts`: una partita del bot, mossa per mossa. `blind-test.ts`, `twin-test.ts`: mosse diverse che la rete non distingue, e copie della stessa mossa.
 - `review.ts`, `review-test.ts`: gli errori più costosi di una partita, e la prova con errori messi apposta. `page/`: la pagina per giocare contro il bot (`./run.sh page/build.ts RETE net.wasm sparring.html`), un file solo, senza connessione. Senza immagini le carte sono disegnate con numeri e testo (`page/proxy.ts`); i testi ufficiali ci finiscono solo con `--text`, per una copia personale. `page/page-test.mjs` la prova in un browser vero.
 - `decks.py`, `deckgames.ts`, `deckinfo.ts`: la ricerca di liste migliori (fase 4).
-- `matrix.py`, `ladder.json`: i matchup del bot accanto a quelli dei giocatori veri (opdecks.xyz/winmatrix).
+- `matrix.py`, `ladder.json`: i matchup del bot accanto a quelli dei giocatori veri (opdecks.xyz/winmatrix), e quanti di quelli giusti possono esserlo per caso.
 - `patches/rules.patch`: le nostre correzioni alle regole di open-optcg (MIT, stessa licenza dell'originale: `patches/LICENSE.open-optcg`). Contiene anche i test delle correzioni (`test/lab-*.test.ts`). I vecchi test di open-optcg spengono `ruleChecks`: hanno mazzi di poche carte e si aspettano che certe scelte vengano fatte al posto del giocatore.
 
 ## Errori corretti in open-optcg
