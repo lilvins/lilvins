@@ -1,3 +1,79 @@
+diff --git a/packages/agents/src/scorer/compact.ts b/packages/agents/src/scorer/compact.ts
+index d3ef67a..e0f85d1 100644
+--- a/packages/agents/src/scorer/compact.ts
++++ b/packages/agents/src/scorer/compact.ts
+@@ -172,6 +172,11 @@ export const GLOBAL_NUMBERS =
+   (COMPACT_FEATURES.replacements ? 2 : 0);
+ 
+ export interface CompactContext {
++  /** Expected copies of each card in the opponent's list, given the cards they have shown; the Leader's average list when absent. */
++  opponentPrior?: (
++    leader: string,
++    shown: readonly string[],
++  ) => Map<string, number>;
+   ownDeck?: Record<string, number>;
+ }
+ 
+@@ -417,15 +422,17 @@ function unseen(
+       true,
+       1,
+     );
++  const shown = [
++    ...opponent.board.map((e) => e.cardNumber),
++    opponent.stage?.cardNumber,
++    ...opponent.trash.map((e) => e.cardNumber),
++    ...opponent.life.filter((e) => e.faceUp).map((e) => e.cardNumber),
++    ...known,
++  ].filter((number): number is string => Boolean(number));
+   less(
+-    leaderPrior(opponent.leader.cardNumber),
+-    [
+-      ...opponent.board.map((e) => e.cardNumber),
+-      opponent.stage?.cardNumber,
+-      ...opponent.trash.map((e) => e.cardNumber),
+-      ...opponent.life.filter((e) => e.faceUp).map((e) => e.cardNumber),
+-      ...known,
+-    ],
++    context.opponentPrior?.(opponent.leader.cardNumber, shown) ??
++      leaderPrior(opponent.leader.cardNumber),
++    shown,
+     "op-unseen",
+     false,
+     0.25,
+@@ -872,6 +879,23 @@ export function compactDecision(
+           case "mode": {
+             const { action: name, instanceId } = modeParts(option.mode);
+             p1 = ptr(instanceId);
++            if (name === "return-don") {
++              // Which DON!! goes back is a choice of its own; as a bare mode, an active and a rested one would look the same.
++              const pool = ["active", "rested"].indexOf(instanceId ?? "");
++              const holder = self.board.find(
++                (card) => card.instanceId === instanceId,
++              );
++              kind = "don-return";
++              n[21] = pool < 0 ? 3 : pool + 1;
++              n[24] =
++                pool === 0
++                  ? self.activeDon
++                  : pool === 1
++                    ? self.restedDon
++                    : ((holder ?? self.leader).attachedDon ?? 0);
++              n[25] = 1;
++              break;
++            }
+             n[21] = 1 + bucket(name, 32);
+             modeBits(name).forEach((bit, i) => {
+               n[OPTION_MODE_COLUMN + i] = bit;
+@@ -902,6 +926,9 @@ export function compactDecision(
+             break;
+           case "order":
+             n[21] = option.cards.length;
++            // Top or bottom, and which card comes first.
++            n[24] = / top of /.test(action.summary ?? "") ? 1 : -1;
++            n[22] = row(option.cards[0]?.cardNumber);
+             break;
+           default:
+             break;
 diff --git a/packages/cards/src/index.ts b/packages/cards/src/index.ts
 index 07b31c3..29aeff7 100644
 --- a/packages/cards/src/index.ts

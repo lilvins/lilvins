@@ -75,6 +75,17 @@ Come verrà misurato, deciso il 28 dicembre 2026 prima di vedere i risultati. I 
 | matrice dei matchup | la rete contro sé stessa su tutte le 45 coppie di leader, almeno 200 partite ciascuna, accanto ai dati di `ladder.json` | distanza media al massimo 5 punti |
 | regola 1 | `hidden-test.ts`, `imagine-test.ts`, `mind-test.ts` | zero dipendenze dalle carte nascoste |
 
+### Misura finale, primo giro (28 dicembre 2026, semi estratti al momento)
+
+| Criterio | Risultato | Superato |
+|---|---|---|
+| batte la versione precedente | rete: 80,5% ±1,7 (2.000 partite); bot completo: 88,0% ±3,2 (400 partite) | sì |
+| sfruttatore dedicato | in corso (`exploit.sh`) | |
+| matrice dei matchup | 13,3 punti di distanza media su 9.000 partite, 200 per coppia; correlazione 0,56 | **no**, ne servivano 5 |
+| regola 1 | 0 dipendenze su 7.358, 6.129 e 2.187 posizioni | sì |
+
+La matrice in dettaglio: 11 coppie su 45 sono entro 5 punti. Gli errori si concentrano su tre leader: Enel (20,2 punti di media) e Gunko (17,1) vincono troppo poco, Spandam (18,5) troppo; tra gli altri sette la distanza media è 8,1. Con 200 partite per coppia circa 4 punti sono rumore nostro, e i dati umani hanno il loro: il criterio chiede in pratica una matrice quasi perfetta. Non lo cambiamo: non è superato.
+
 Misure lungo la strada, su semi di sviluppo (non sono la prova finale):
 
 | Versione | Distanza media dalla matrice umana (45 coppie, 100 partite ciascuna) | Testa a testa |
@@ -103,4 +114,4 @@ Misure lungo la strada, su semi di sviluppo (non sono la prova finale):
 
 ## Prossimo passo
 
-Fase 3: misurare la rete di partenza contro i matchup umani, poi allenarla in self-play sui 10 leader con le regole corrette e aggiungere la ricerca in avanti.
+La matrice dei matchup non è superata dopo più di tre metodi diversi di allenamento, quindi la fase 3 si ferma qui e decide chi ha chiesto il progetto. Su questa macchina (4 processori) il segnale utile in un giro da 65.000 decisioni è circa il 6% del totale, il resto è rumore: per andare oltre servono molte più partite per giro, cioè una macchina più grande, oppure le partite vere contro una persona per trovare gli errori.
