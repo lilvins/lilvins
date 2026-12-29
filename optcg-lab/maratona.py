@@ -1,7 +1,8 @@
 """maratona.py OUT_DIR variant=A|B|C rows=DIR [judge=DIR lessons=DIR] key=value ...: trains W on the choices of the marathon (the rows of `maratona.ts scan`; `judge` for B and C). STATO.md says what the variants are.
 Rows that teach: the target is `alpha` on the move to learn and the rest on W's own odds. Rows that hold: W's odds as they are, so that the network stays W where there is nothing to learn. Half of each batch is of either kind.
 The value learns the result of the match for the mover; the move never does. The matches held out (a tenth, by id) only say when to stop: every `every` steps the running average of the weights is marked on them, and OUT_DIR/best/ keeps the best mark (and OUT_DIR/at/STEP/ every one, unless keep=0).
-maratona.py OUT_DIR memorize=200 ...: the check before any long run: 200 choices learnt by heart."""
+maratona.py OUT_DIR memorize=200 ...: the check before any long run: 200 choices learnt by heart.
+maratona.py OUT_DIR score=NET_DIR,NET_DIR rows=DIR judge=DIR: on the matches held out, how often each network plays the planner's move where the judge calls it better and where it does not (`follows`). Trains nothing."""
 import glob, json, os, sys, time
 import numpy as np
 import fast
@@ -22,19 +23,34 @@ def marks(tr, D, C, T, H):
     if T.any(): r.update(n=int(T.sum()), miss=round(float(-np.log(np.maximum(pm[T], 1e-9)).mean()), 4), hit=round(float((b1 == D["pick"])[T].mean()), 4))
     if H.any(): r.update(held=int(H.sum()), moved=round(float(kl[H].mean()), 5), kept=round(float((b1 == D["fav"])[H].mean()), 4))
     r.update(value=round(float(((val - D["z"]) ** 2).mean()), 4), value_w=round(float(((D["root"] - D["z"]) ** 2).mean()), 4), same=round(float(np.abs(val - D["root"]).mean()), 4)); return r
+def subset(D, keep):
+    n = len(D["nc"]); return join([{k: (x[keep] if len(x) == n else x[np.repeat(keep, D["no"])] if len(x) == len(D["row"]) else x[np.repeat(keep, D["nc"])]) for k, x in D.items() if k not in ("c0", "o0", "row")}])
+def verdicts(D, folder):
+    """Match, move -> mean difference in new deals (`maratona.ts judge`); the last line of a pair counts."""
+    J = {}
+    for f in sorted(glob.glob(folder + "/judge-*.jsonl")):
+        for l in open(f):
+            if l.startswith("["): x = json.loads(l); J[(x[0], x[1])] = x[3] if x[2] >= 2 else np.nan
+    return np.array([J.get((g, k), np.nan) for g, k in zip(D["gid"].tolist(), D["k"].tolist())])
+def follows(D, C, md, nets, log):
+    """On the matches held out, the choices where the planner changed W's move and the judge has a verdict: how often each network now plays the planner's move, and what the judge says of what it would play (the planner's move: the verdict; W's old favourite: zero; a third move: not known, counted apart)."""
+    S = subset(D, (D["held"] == 1) & (D["pick"] != D["fav"]) & (D["phase"] != 0) & np.isfinite(md)); d = md[(D["held"] == 1) & (D["pick"] != D["fav"]) & (D["phase"] != 0) & np.isfinite(md)]; n = len(d); good = d > 0
+    log(f"{n} changed choices held out with a verdict; the planner's move is better in {100 * good.mean():.1f}%; following it always is worth {50 * d.mean():+.3f} points a choice, following it only where it is better {50 * (d * good).mean():+.3f}")
+    for name in nets:
+        tr = fast.Trainer(fast.Pack(name + "/scorer-model.json"), C["threads"]); B, ix = batches(S, np.arange(n), C, S["prior"], np.ones(n, np.float32), 128); lp = np.zeros(len(S["prior"])); at = 0
+        for (l, v), b in zip(tr.eval(B), B): i = ix[at:at + len(v)]; at += len(v); lp[np.concatenate([np.arange(S["o0"][j], S["o0"][j] + S["no"][j]) for j in i])] = l
+        o = np.lexsort((-lp, S["row"])); b1 = o[np.unique(S["row"][o], return_index=True)[1]] - S["o0"]; f = b1 == S["pick"]; third = ~f & (b1 != S["fav"]); g = f * d; se = 50 * g.std() / np.sqrt(n)
+        log(f"  {name}: plays the planner's move in {100 * f.mean():.1f}% ({100 * f[good].mean():.1f}% where it is better, {100 * f[~good].mean():.1f}% where it is not), a third move in {100 * third.mean():.1f}%; worth {50 * g.mean():+.3f} points a choice (±{1.96 * se:.3f})")
 if __name__ == "__main__":
-    out = os.path.abspath(sys.argv[1]); C = dict(init=os.environ.get("NET", ""), rows="", judge="", lessons="", variant="A", minibatch=512, micro=64, lr=3e-5, max_grad=0.5, slow=0.01, alpha=0.8, value=0.25, value_on=1.0, steps=2000, every=100, patience=3, threads=3, memorize=0, seed=1, lesson_share=0.25, tau=0.03, files=0, note="", keep=1)
+    out = os.path.abspath(sys.argv[1]); C = dict(init=os.environ.get("NET", ""), rows="", judge="", lessons="", variant="A", score="", minibatch=512, micro=64, lr=3e-5, max_grad=0.5, slow=0.01, alpha=0.8, value=0.25, value_on=1.0, steps=2000, every=100, patience=3, threads=3, memorize=0, seed=1, lesson_share=0.25, tau=0.03, files=0, note="", keep=1)
     for a in sys.argv[2:]: k, v = a.split("=", 1); assert k in C, k; C[k] = type(C[k])(v)
     os.makedirs(out, exist_ok=True); log = lambda x: (print(x, flush=True), open(out + "/log.txt", "a").write(x + "\n")); rng = np.random.default_rng(C["seed"]); t0 = time.time()
     files = sorted(glob.glob(C["rows"] + "/rows-*.json")); files = files[:C["files"]] if C["files"] else files; D = join([load(f) for f in files]); n = len(D["nc"]); log(f"{n} choices of {len(np.unique(D['gid']))} matches read in {time.time()-t0:.0f}s | {json.dumps({k: v for k, v in C.items() if k != 'init'})}")
     changed = D["pick"] != D["fav"]; mull = D["phase"] == 0; held = D["held"] == 1; V = C["variant"]
+    if C["score"]: follows(D, C, verdicts(D, C["judge"]), C["score"].split(","), log); sys.exit(0)
     if V == "A": teach = changed & ~mull & (D["taste"] != 1); drop = changed & ~mull & (D["taste"] == 1)
     else:
-        J = {}  # match, move -> mean difference in new deals; the last line of a pair counts
-        for f in sorted(glob.glob(C["judge"] + "/judge-*.jsonl")):
-            for l in open(f):
-                if l.startswith("["): x = json.loads(l); J[(x[0], x[1])] = x[3] if x[2] >= 2 else np.nan
-        md = np.array([J.get((g, k), np.nan) for g, k in zip(D["gid"].tolist(), D["k"].tolist())]); judged = np.isfinite(md); teach = changed & ~mull & judged & (md > 0); drop = np.zeros(n, bool)
+        md = verdicts(D, C["judge"]); judged = np.isfinite(md); teach = changed & ~mull & judged & (md > 0); drop = np.zeros(n, bool)
         log(f"judged {int((judged & changed).sum())} of {int((changed & ~mull).sum())} changed choices; the planner's move stays better in {int(teach.sum())} ({100 * teach.sum() / max(1, (judged & changed).sum()):.1f}%), mean difference {50 * np.nanmean(md[changed & judged]):.2f} points")
     hold = ~teach & ~drop; one = onehot(D); a = np.where(teach, C["alpha"], 0.0)[D["row"]]; target = ((1 - a) * D["prior"] + a * one).astype(np.float32)
     tr_T, tr_H, te_T, te_H = np.flatnonzero(teach & ~held), np.flatnonzero(hold & ~held), teach & held, hold & held
