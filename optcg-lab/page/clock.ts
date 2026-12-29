@@ -36,7 +36,15 @@ export const inOrder = <T extends { cards: Cards; order?: string }>(d: T): T => 
 export class World {
   state: any = null; private people = new Map<number, Person[]>(); private lists = new WeakMap<Person, { hist: [number, number, number, number][]; last: Past[] }>(); private plays = new Map<number, RawGame[]>(); private byId = new Map<string, RawGame>(); private tapes = new Map<string, number[][]>(); private talk = new Map<number, Message[]>(); private tests = new Map<string, any>(); private cups = new Map<string, any>(); private groups: Group[] = []; private decks = new Map<string, any>(); private labDoc: any = null; private ideaDoc: any = null; private names = new Map<string, Person>();
   private olds = new Map<string, any>(); private kept = new Map<string, RawGame>(); private slips = new Map<string, any>(); private events = new Map<string, any>();
-  constructor(readonly now: () => number = () => Date.now()) {}
+  constructor(private readonly real: () => number = () => Date.now()) {}
+  /** The reader's own choice, in ms: null follows the document. */
+  private own: { id: string; ms: number } | null = null; private race: any = null;
+  /** The marathon is played before it is shown, so the clock of the pages can run ahead of the real one, up to its end. */
+  now(): number { const t = this.real(), d = this.race, ms = this.ahead; return d && ms && t < d.end ? Math.max(t, Math.min(t + ms, d.end + 60_000)) : t; }
+  get ahead(): number { const d = this.race; if (!d || this.real() >= d.end) return 0; const ms = this.own?.id === d.id ? this.own.ms : Number(d.ahead ?? 0); return Number.isFinite(ms) && ms > 0 ? ms : 0; }
+  jump(own: { id: string; ms: number } | null) { this.own = own && typeof own.id === "string" && Number.isFinite(own.ms) ? own : null; }
+  /** The turns that can be jumped to: those already played. Hours only, nothing of what happens in them. */
+  turns(): { id: string; real: number; list: { n: number; start: number }[] } | null { const d = this.race, t = this.real(); return d && t < d.end ? { id: d.id, real: t, list: (d.rounds ?? []).filter((r: any) => r.n <= (d.played ?? 0)).map((r: any) => ({ n: r.n, start: r.start })) } : null; }
   /** Takes one document of the store. Whatever is not as expected is left out. */
   put(path: string, d: any) {
     const [where, id] = path.split("/") as [string, string]; if (!d || d.v !== 1) return;
@@ -44,7 +52,7 @@ export class World {
     if (where === "w_people") { const all = (d.bots ?? []).filter((b: any) => clean(b.id) && clean(b.leader) && list(b.hist).length > 0); this.people.set(Number(id), all); this.names = new Map([...this.people.values()].flat().map((b) => [b.id, b])); }
     if (where === "w_play") { const q = Number(id), all = (d.games ?? []).filter((g: any) => clean(g.id) && clean(g.a) && clean(g.b) && g.end >= g.start); for (const g of this.plays.get(q) ?? []) { this.byId.delete(g.id); this.tapes.delete(g.id); } this.plays.set(q, all); for (const g of all) this.byId.set(g.id, g); }
     if (where === "w_seasons" && Array.isArray(d.sections)) { /* the engine keeps other documents there, w_seasons/N and N-K */ this.olds.set(id, d); for (const g of d.games ?? []) if (clean(g.id) && clean(g.a) && clean(g.b)) this.kept.set(g.id, g); for (const [k, v] of Object.entries<any>(d.decks ?? {})) if (!this.decks.has(k)) this.decks.set(k, inOrder(v)); }
-    if (where === "w_errors") this.slips.set(id, d); if (where === "w_events") this.events.set(id, { ...d, id });
+    if (where === "w_errors") this.slips.set(id, d); if (where === "w_events") { this.events.set(id, { ...d, id }); this.race = [...this.events.values()].sort((x, y) => y.start - x.start)[0]; }
     if (where === "w_talk") this.talk.set(Number(id), (d.msgs ?? []).filter((m: any) => clean(m.id) && clean(m.who) && typeof m.text === "string"));
     if (where === "w_tests") this.tests.set(id, { ...d, id }); if (where === "w_cups") this.cups.set(id, { ...d, id }); if (where === "w_groups") this.groups = (d.groups ?? []).filter((g: any) => clean(g.id)); if (where === "w_decks") for (const [k, v] of Object.entries<any>(d.decks ?? {})) this.decks.set(k, inOrder(v)); if (where === "w_lab") { if (id === "ideas") this.ideaDoc = d; else this.labDoc = d; }
   }
