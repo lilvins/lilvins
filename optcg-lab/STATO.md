@@ -310,3 +310,16 @@ Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e
 - Quella ripetizione ha trovato un crash (`MISSING_CARD`): "spreca i counter" guardava la potenza di un Personaggio attaccato e già uscito dal campo. Corretto; le 600 partite sono poi finite tutte, e le 184 già giocate nelle due parti interrotte sono identiche. `faults-test.ts` ora lo controlla.
 - **Un lettore alla cieca non li distingue ancora:** su 8 partite di bot deboli ha riconosciuto il sistema (difetti o caso) in 5. Troppo poche per dire qualcosa. "Sembrano persone" resta un'opinione, "fanno meno assurdità" è misurato.
 - Provati e scartati: "usa i counter troppo presto" da solo non cambiava quasi nulla (0,3 volte a partita), perché la rete difende già presto di suo; ora sta insieme a "scarta il counter più grosso".
+
+## DON!! solo a chi attacca subito dopo (29 dicembre 2026)
+
+Difetto visto in partita: il bot dà DON!! a X, poi attacca prima con Y. L'avversario sa già dove sono i DON!! e può spendere o tenere i counter di conseguenza; se intanto cambia qualcosa, i DON!! sono già impegnati. Script: `don.ts`, conti in `don.py`.
+
+**Quanto spesso** (120 partite di sviluppo, Leader e liste dei bot del mondo, rete sola): 7,6 DON!! dati a partita, di cui 0,75 a uno mentre poi attacca un altro (in 27 partite su 100) e 0,44 a una carta che non può attaccare (quasi sempre un DON!! che avanzava al primo turno). Le carte con [DON!! x1] e simili sono escluse: su di loro un DON!! fa altro.
+
+**La modifica (`both`).** Prima di dare un DON!! il bot guarda che cosa farebbe dopo: se dopo i DON!! attacca un altro, fa prima quell'attacco e tiene i DON!!. Non dà DON!! a chi non può attaccare. Tre versioni secondarie: solo la prima metà (`defer`), solo la seconda (`idle`), oppure chi ha ricevuto DON!! deve attaccare per primo (`commit`).
+
+**Criterio, scritto prima della misura finale.** 6.000 partite, seme estratto al momento, una volta sola; Leader e liste sorteggiati fra i 162 bot, rete sola da entrambe le parti, metà da primo, stesse mescolate; la differenza è su tutte le partite, anche quelle in cui non cambia niente.
+- `both` è confermata se il suo intervallo al 95% sta tutto sopra lo zero, scartata se sta tutto sotto; altrimenti il guadagno non si vede e lo si dice.
+- `defer`, `idle` e `commit` si riportano con l'intervallo corretto per 3 prove (z = 2,39) e non decidono niente da sole.
+- Se passa, vale per la rete senza ricerca: sul bot dello sparring, che pianifica il turno, va rimisurata.
