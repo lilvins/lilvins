@@ -41,6 +41,8 @@ export class World {
     const { id, kind, start, a, b, first, cup, round, test, la, lb } = g, out = { id, kind, start, a, b, first, cup, round, test, la, lb, over, turn: at[1]!, life: [at[2]!, at[3]!], board: [at[4]!, at[5]!] }; return over ? { ...out, end: g.end, won: g.won, da: g.da, db: g.db, turns: g.turns } as Game : out as Game;
   }
   game(id: string): Game | null { const g = this.byId.get(id); return g ? this.show(g) : null; }
+  /** What the table needs to play a match again, only once it has begun. The moves are all there, `upTo` says how many may be shown now; `ends` is how it ended, to check that it was played again the same: neither is ever to be written on the page. */
+  script(id: string): { moves: (number | string)[]; first: 0 | 1; upTo: () => number; ends: number[] } | null { const g = this.byId.get(id); if (!g || this.now() < g.start) return null; return { moves: list<number | string>(g.moves), first: g.first, upTo: () => (this.now() >= g.end ? Infinity : Math.max(0, Math.floor((this.now() - g.start) / g.pace))), ends: this.tape(g).at(-1) ?? [] }; }
   /** Every match begun by now among those loaded, the latest first. */
   games(): Game[] { return [...this.byId.values()].map((g) => this.show(g)).filter((g): g is Game => !!g).sort((x, y) => y.start - x.start || (x.id < y.id ? 1 : -1)); }
   /** The ladder at this moment. `hist` and `last` hold the near future too: only what is past is read. */

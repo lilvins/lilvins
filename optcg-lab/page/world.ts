@@ -54,17 +54,18 @@ function cup(n: number) {
 const packs = new Map<number, Promise<{ id: string; moves: (number | string)[] }[]>>();
 type Who = Pick<Bot, "id" | "name" | "leader" | "deck">;
 /** A match on air: how many of its moves have been shown so far, by the clock. */
-interface Air { game: { id: string; moves: (number | string)[] }; pair: [Who, Who]; head: string; upTo: () => number; more: () => string }
+interface Air { /** how it ended, as recorded: if it does not come out the same it is not shown */ ends?: number[]; game: { id: string; moves: (number | string)[] }; pair: [Who, Who]; head: string; upTo: () => number; more: () => string }
 function retell(m: Row, id: string, moves: (number | string)[], [a, b]: [Who, Who]): Tale {
   const deck = (x: Who) => ({ leader: x.leader, cards: Object.entries(x.deck).flatMap(([c, k]) => Array<string>(k).fill(c)) }); return tale(rerun({ p1: deck(a), p2: deck(b), seed: id, startingPlayer: m[5] ? "p2" : "p1" }, moves));
 }
 let view: Viewer | null = null;
-async function match(m: Row, side: string, air?: Air) {
+async function match(m: Row, side: string, air?: Air): Promise<boolean> {
   const [a, b] = air?.pair ?? [by.get(m[3])!, by.get(m[4])!], low: PlayerId = side === b.id ? "p2" : "p1", high: PlayerId = low === "p1" ? "p2" : "p1", who = { p1: a, p2: b }, at0 = location.hash;
   app.innerHTML = `<div class="game"><header><p>${air ? air.head : `<a href="#bot-${who[low].id}">${esc(who[low].name)}</a> contro <a href="#bot-${who[high].id}">${esc(who[high].name)}</a><small><a href="#cup-${m[0]}">Coppa ${m[0] + 1}</a>, ${stage(m[2]).toLowerCase()}</small>`}</p></header><p class="wait">Rigioco la partita…</p></div>`;
   let t: Tale; try { if (air) { await new Promise((r) => setTimeout(r, 30)); t = retell(m, air.game.id, air.game.moves, [a, b]); } else { if (!packs.has(m[0])) packs.set(m[0], fetch(`cups/${m[0]}.json`).then((r) => { if (!r.ok) throw new Error(`file della coppa non trovato (${r.status})`); return r.json(); })); const g = (await packs.get(m[0])!)[m[1]]!; t = retell(m, g.id, g.moves, [a, b]); } }
-  catch (e) { packs.delete(m[0]); const w = app.querySelector(".wait"); if (w) w.textContent = `Non riesco a rigiocare la partita: ${e instanceof Error ? e.message : String(e)}`; return; }
-  const w = app.querySelector(".wait"); if (!w || (air && location.hash !== at0)) return; // gone elsewhere in the meantime
+  catch (e) { if (air?.ends) return false; packs.delete(m[0]); const w = app.querySelector(".wait"); if (w) w.textContent = `Non riesco a rigiocare la partita: ${e instanceof Error ? e.message : String(e)}`; return false; }
+  if (air?.ends) { const e = air.ends, s = t.end; if (t.moves.length !== air.game.moves.length || s.turn !== e[1] || s.players.p1.life.length !== e[2] || s.players.p2.life.length !== e[3]) return false; }
+  const w = app.querySelector(".wait"); if (!w || (air && location.hash !== at0)) return true; // gone elsewhere in the meantime
   const seen = () => Math.max(0, Math.min(t.moves.length, air ? air.upTo() : t.moves.length)); let was = seen(), live = was < t.moves.length;
   const box = document.createElement("div"); w.replaceWith(box); view = mountViewer(box, { tale: live ? upTo(t, was) : t, cast: { p1: { name: a.name }, p2: { name: b.name } }, low, art, open: enlarge, live }); const mine = view; stop = () => { mine.destroy(); if (view === mine) view = null; };
   Object.assign(window, { replay: { tale: t, view } }); // for the tests
@@ -72,6 +73,7 @@ async function match(m: Row, side: string, air?: Air) {
     const after = document.createElement("p"); after.id = "after"; after.role = "status"; box.before(after); let said = "";
     const beat = () => { const to = seen(); if (live && to !== was) { was = to; live = to < t.moves.length; mine.grow(live ? upTo(t, to) : t, live); } const x = air.more(); if (x !== said) after.innerHTML = said = x; }; beat(); const id = window.setInterval(beat, 200), old = stop; stop = () => { clearInterval(id); old(); };
   }
+  return true;
 }
 // ---- a tournament on air: document `live/now` of the site's store, written by live.ts. It is already played; the clock decides what is shown.
 interface LiveMatch { id: string; round: string; a: string; b: string; first: 0 | 1; won: 0 | 1; turns: number; moves: string; tape: string }
@@ -139,7 +141,7 @@ async function sparring() {
   } catch (e) { table = "no"; for (const s of theirs) s.remove(); theirs = []; part("world"); if (location.hash === "#sparring") app.innerHTML = `<p class="in">Non riesco ad aprire lo sparring: ${esc(e instanceof Error ? e.message : String(e))}. Ricarica la pagina.</p>`; }
 }
 // ---- the living world, when the store holds one; until then the first page is the archive of the old cups
-const M = mondo({ app, esc, img, pic, bar, foot, built: BUILT, plan: (x) => __PLANS__[x], beat: tick, onAir: () => { if (!L) return null; const s = state(); return { title: L.title, text: s.text, past: s.over && clock() - legs.at(-1)!.to > 3 * 3600_000 }; } }); let waiting = false;
+const M = mondo({ app, esc, img, pic, bar, foot, built: BUILT, plan: (x) => __PLANS__[x], beat: tick, table: (x) => { stop(); stop = () => {}; const [a, b] = x.pair as [Who, Who]; return match([0, 0, "", a.id, b.id, x.first, 0, 0, 0, 0], a.id, { game: x, pair: [a, b], ends: x.ends, head: x.head, upTo: x.upTo, more: x.more }); }, onAir: () => { if (!L) return null; const s = state(); return { title: L.title, text: s.text, past: s.over && clock() - legs.at(-1)!.to > 3 * 3600_000 }; } }); let waiting = false;
 async function wake() {
   const use = (window as any).claude?.use; if (!use) return; waiting = true; const late = new Promise<null>((ok) => setTimeout(() => ok(null), 12_000)); let db: any = null;
   const all = (async () => { db = await use("db"); return !!db && (await M.open(db)); })().catch(() => false), show = () => { const was = waiting; waiting = false; document.querySelectorAll<HTMLElement>("nav [data-live]").forEach((a) => { a.hidden = !M.world.ready; }); if (M.world.ready) document.querySelector("#nav-home")!.textContent = "Ladder"; if (was || M.world.ready) route(); };
