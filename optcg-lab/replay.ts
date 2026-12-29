@@ -23,7 +23,7 @@ console.log(`\nFINE: ${s.phase}, vince ${s.winner === k.me ? "la persona" : "il 
 const net = process.argv.find((x) => x.startsWith("--review="))?.slice(9);
 if (net) {
   const { Net } = await import("./net.js"), { review } = await import("./review.js"), n = await Net.load(net, 1, 32);
-  for (const p of ["p1", "p2"] as PlayerId[]) { const mine = (actions as string[]).map((played, index) => ({ index, state: states[index]!, played })).filter((x) => x.state.activePlayer === p && getLegalActions(x.state, p).length > 1), v = await review(n, mine, config[`${p}CustomDeck`].cards, `${config.seed}/replay`, { quick: 16, moves: 6, again: 16, careful: 160 });
+  for (const p of ["p1", "p2"] as PlayerId[]) { const mine = (actions as string[]).map((played, index) => ({ index, state: states[index]!, played })).filter((x) => x.state.activePlayer === p && getLegalActions(x.state, p).length > 1), v = await review(n, mine, config[`${p}CustomDeck`].cards, `${config.seed}/replay`);
     console.log(`\nERRORI di ${p === k.me ? "la persona" : "il bot"}:`); for (const x of v) console.log(`  mossa ${x.index}, turno ${x.turn}: ${say(states[x.index]!, x.played.action, p === k.me ? "self" : "across")} -> meglio ${say(states[x.index]!, x.best.action, p === k.me ? "self" : "across")}: ${(100 * x.best.win).toFixed(0)}% invece di ${(100 * (x.best.win - x.cost)).toFixed(0)}% (±${(100 * x.margin).toFixed(1)})`); }
 }
 process.exit(0);
