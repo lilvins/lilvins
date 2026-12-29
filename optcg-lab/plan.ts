@@ -29,7 +29,7 @@ function table(s: GameState, viewer: PlayerId, off: readonly LegalAction[]): str
 }
 export class Planner {
   private plan: Point[] = [];
-  /** what the last search for a win this turn found: odds by the powers, odds on the engine, thousands of counter it asks */ said?: { powers: number; engine: number; asks: number };
+  /** what the last search for a win this turn found: odds by the powers, odds on the engine, thousands of counter it asks */ said: { powers: number; engine: number; asks: number } | undefined;
   constructor(readonly net: Player, readonly own: List, readonly opt: PlanOptions) {}
   /** Plays the turn to its end: along `plan` as long as it can be followed, then with the network's favourite moves, or by chance when `rng` is given. */
   private async run(s: GameState, viewer: PlayerId, theirs: List, plan: readonly Point[] | undefined, first: LegalAction | undefined, rng?: Rng, line?: Line): Promise<{ points: Point[]; v: number; now?: boolean }> {
