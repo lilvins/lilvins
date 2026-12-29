@@ -34,10 +34,11 @@ export async function judge(net: Player, s: GameState, played: string, own: List
   const diff = got.get(best)!.slice(half).map((x, j) => (x.v - got.get(at)![half + j]!.v) / 2), cost = mean(diff), sd = Math.sqrt(diff.reduce((a, x) => a + (x - cost) ** 2, 0) / Math.max(1, diff.length - 1));
   return { turn: s.turn, player: viewer, played: line(at), best: line(best), cost: best === at ? 0 : cost, margin: best === at ? 0 : (1.96 * sd) / Math.sqrt(diff.length), worlds: n };
 }
-/** Every choice quickly, then the costliest again with care. */
-export async function review(net: Player, states: { index: number; state: GameState; played: string }[], own: List, seed: string, opt = { quick: 8, moves: 4, again: 12, careful: 64 }, told?: (done: number, of: number) => void): Promise<Verdict[]> {
-  const first: Verdict[] = []; let done = 0; const of = states.length + opt.again, at = new Map(states.map((x) => [x.index, x]));
+/** Every choice quickly, then the costliest again with care. The opening hand comes last, because it takes whole games: `early` hears the rest as soon as it is ready. */
+export async function review(net: Player, all: { index: number; state: GameState; played: string }[], own: List, seed: string, opt = { quick: 8, moves: 4, again: 12, careful: 64 }, told?: (done: number, of: number) => void, early?: (soFar: Verdict[]) => void): Promise<Verdict[]> {
+  const hands = all.filter((x) => whole(x.state)), states = all.filter((x) => !whole(x.state)), clear = (v: Verdict[]) => v.filter((x) => x.cost > x.margin && x.cost > 0.01).sort((a, b) => b.cost - a.cost), first: Verdict[] = []; let done = 0; const of = states.length + opt.again, at = new Map(states.map((x) => [x.index, x]));
   const queue = [...states]; await Promise.all(Array.from({ length: 4 }, async () => { for (let x; (x = queue.shift()); ) { const v = await judge(net, x.state, x.played, own, `${seed}/quick`, opt.quick, opt.moves); if (v) first.push({ index: x.index, ...v }); told?.(++done, of); } }));
   const last: Verdict[] = []; for (const f of first.filter((v) => v.cost > 0.005).sort((a, b) => b.cost - a.cost).slice(0, opt.again)) { const x = at.get(f.index)!, v = await judge(net, x.state, x.played, own, `${seed}/careful`, opt.careful, opt.moves); if (v) last.push({ index: x.index, ...v }); told?.(Math.min(of, ++done), of); }
-  return last.filter((v) => v.cost > v.margin && v.cost > 0.01).sort((a, b) => b.cost - a.cost);
+  if (hands.length) early?.(clear(last)); for (const x of hands) { const v = await judge(net, x.state, x.played, own, `${seed}/careful`, opt.careful, opt.moves); if (v) last.push({ index: x.index, ...v }); }
+  return clear(last);
 }

@@ -42,7 +42,7 @@ if (choice.list) try { const id = newId(); shelf.put({ id, name: shelf.free("La 
 // ---- the bot
 const text = (id: string) => document.getElementById(id)!.textContent!, bytes = (b64: string) => { const s = atob(b64.trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
 const src = URL.createObjectURL(new Blob([__BOT_SOURCE__], { type: "text/javascript" })), bot = new Worker(src); let ready = false, asked = 0;
-const waiting = new Map<number, { ok: (r: any) => void; bad: (e: Error) => void; told: (x: number) => void }>(), ears = new Set<(e: MessageEvent) => void>();
+const waiting = new Map<number, { ok: (r: any) => void; bad: (e: Error) => void; told: (x: number) => void; part: (r: any) => void }>(), ears = new Set<(e: MessageEvent) => void>();
 /** The network's numbers: in the page, or in a file beside it when the page is online. */
 async function weights(): Promise<Uint8Array> {
   if (!__ONLINE__) return bytes(text("bot-weights")); const all = Number(text("bot-size")), out = new Uint8Array(all); let n = 0;
@@ -57,7 +57,7 @@ async function wake() {
 bot.onmessage = (e) => {
   if (e.data.ready) { ready = true; const b = document.querySelector<HTMLButtonElement>("#go"); if (b) { b.disabled = false; b.textContent = "Gioca"; } return; }
   const w = waiting.get(e.data.id); if (!w) { tellMove(e); return; }
-  if (e.data.of) return w.told(e.data.done / e.data.of); waiting.delete(e.data.id); if (e.data.error) w.bad(new Error(e.data.error)); else w.ok(e.data.review);
+  if (e.data.of) return w.told(e.data.done / e.data.of); if (e.data.part) return w.part(e.data.part); waiting.delete(e.data.id); if (e.data.error) w.bad(new Error(e.data.error)); else w.ok(e.data.review);
 };
 /** The bot's moves one at a time, each with its card and a line saying what it is, so they can be followed. */
 let free = 0; const PACE = { immersive: 1400, reduced: 800, competitive: 0 };
@@ -68,7 +68,7 @@ function tellMove(e: MessageEvent) {
     const b = document.querySelector("#said") ?? document.body.appendChild(Object.assign(document.createElement("div"), { id: "said", role: "status" })); b.innerHTML = `${m.card ? `<img src="${assetUrl(m.card) ?? ""}" alt="">` : ""}<p><b>Il bot${/^effetto/.test(m.text) ? ":" : ""}</b> ${esc(m.text)}</p>`; b.className = ""; void (b as HTMLElement).offsetWidth; b.className = "on";
   }, wait);
 }
-const ask = <T>(m: Record<string, unknown>, told: (x: number) => void = () => undefined) => new Promise<T>((ok, bad) => { const id = -++asked; waiting.set(id, { ok, bad, told }); bot.postMessage({ ...m, id }); });
+const ask = <T>(m: Record<string, unknown>, told: (x: number) => void = () => undefined, part: (r: T) => void = () => undefined) => new Promise<T>((ok, bad) => { const id = -++asked; waiting.set(id, { ok, bad, told, part }); bot.postMessage({ ...m, id }); });
 /** What the table talks to in place of a worker of its own: it hands over the moves made so far, never the position. */
 const seat = { postMessage: (m: { id: number }) => bot.postMessage({ kind: "move", id: m.id, save: store.game!.save(), level: now!.level }), addEventListener: (t: string, f: any) => (t === "message" ? ears.add(f) : bot.addEventListener(t as "error", f)) } as unknown as Worker;
 
@@ -154,17 +154,21 @@ function retry(k: Kept, index: number) { sit({ id: `${k.id}~${Date.now().toStrin
 async function showReview(k: Kept) {
   document.querySelector("#said")?.remove(); store.game = null; const head = `<header><h1>${{ win: "Hai vinto", loss: "Hai perso", draw: "Pari" }[k.result ?? "draw"]}</h1><p>${sides(k)}, livello ${LEVELS[k.level - 1]}.</p></header>`;
   const page = (x: string) => { app.innerHTML = `<main class="sp">${head}${x}<p><button type="button" id="home">Torna all'inizio</button></p></main>`; $("#home").onclick = showHome; scrollTo(0, 0); };
+  const draw = (r: Report, more: boolean) => {
+    const { mistakes, choices } = r, pc = (x: number) => `${Math.round(100 * x)}%`, one = (m: Mistake, i: number) => `<li class="sp-card sp-miss"><p class="sp-turn">Turno ${m.turn}</p><div class="sp-swing" role="img" aria-label="Da ${pc(m.before)} a ${pc(m.after)}"><b>${pc(m.before)}</b><span class="sp-track"><i style="left:${100 * m.after}%;width:${100 * m.cost}%"></i></span><b>${pc(m.after)}</b></div><p><span class="sp-key">Hai scelto di</span> ${esc(m.played)}</p><p><span class="sp-key">Era meglio</span> ${esc(m.best)}</p><p>${esc(m.why)}</p><button type="button" data-retry="${m.index}">Riprova da qui</button></li>`;
+    const y = scrollY, top = !document.querySelector("#more"); page(`${more ? `<p id="more" role="status">Sto ancora giocando la tua mano iniziale fino in fondo: se il mulligan era sbagliato, comparirà qui tra un minuto o due.</p>` : ""}${mistakes.length ? `<h2>${mistakes.length === 1 ? "L'errore più costoso" : `I ${Math.min(3, mistakes.length)} errori più costosi`}</h2><p>Le percentuali sono le tue probabilità di vincere, stimate dal bot, prima e dopo la mossa.</p><ol class="sp-list">${mistakes.slice(0, 3).map(one).join("")}</ol>` : `<section class="sp-card"><h2>Nessun errore chiaro</h2><p>Dove il bot avrebbe scelto diversamente, la differenza è troppo piccola per esserne sicuri.</p></section>`}
+      ${mistakes.length > 3 ? `<details class="sp-card"><summary>Altre ${mistakes.length - 3} imprecisioni</summary><ul class="sp-games">${mistakes.slice(3).map((m) => `<li><span>Turno ${m.turn}</span><span>${esc(m.played)}: meglio ${esc(m.best)} <small>−${(100 * m.cost).toFixed(1).replace(".", ",")} punti</small></span><button type="button" data-retry="${m.index}">Riprova</button></li>`).join("")}</ul></details>` : ""}
+      <details class="sp-card"><summary>Tutte le tue decisioni (${choices.length})</summary><ul class="sp-games">${choices.map((c) => `<li><span>Turno ${c.turn}</span><span>${esc(c.text)}</span><button type="button" data-retry="${c.index}">Riprova</button></li>`).join("")}</ul></details><p><button type="button" id="hand">Guarda la mano del bot e le ricerche</button></p>`); $("#hand").onclick = () => showHand(k);
+    document.querySelectorAll<HTMLElement>("[data-retry]").forEach((b) => (b.onclick = () => retry(k, Number(b.dataset.retry))));
+    if (!top) scrollTo(0, y);
+  };
   if (!k.report) {
     page(`<section class="sp-card"><h2>Riguardo le tue scelte</h2><progress id="bar" max="1" value="0"></progress><p>Per ognuna provo le alternative in decine di situazioni possibili, sapendo solo quello che sapevi tu.</p></section><p><button type="button" id="hand">Guarda la mano del bot e le ricerche</button></p>`); $("#hand").onclick = () => showHand(k);
-    try { k.report = await ask<Report>({ kind: "review", save: k.save, seat: k.me }, (x) => { const b = document.querySelector<HTMLProgressElement>("#bar"); if (b) b.value = x; }); remember(k); }
+    try { k.report = await ask<Report>({ kind: "review", save: k.save, seat: k.me }, (x) => { const b = document.querySelector<HTMLProgressElement>("#bar"); if (b) b.value = x; }, (r) => { if (document.querySelector("#bar")) draw(r, true); }); remember(k); }
     catch (e) { page(`<p class="sp-bad" role="alert">L'analisi si è fermata: ${esc(String(e instanceof Error ? e.message : e))}</p>`); return; }
-    if (!document.querySelector("#bar")) return; // gone elsewhere in the meantime
+    if (!document.querySelector("#bar, #more")) return; // gone elsewhere in the meantime
   }
-  const { mistakes, choices } = k.report, pc = (x: number) => `${Math.round(100 * x)}%`, one = (m: Mistake, i: number) => `<li class="sp-card sp-miss"><p class="sp-turn">Turno ${m.turn}</p><div class="sp-swing" role="img" aria-label="Da ${pc(m.before)} a ${pc(m.after)}"><b>${pc(m.before)}</b><span class="sp-track"><i style="left:${100 * m.after}%;width:${100 * m.cost}%"></i></span><b>${pc(m.after)}</b></div><p><span class="sp-key">Hai scelto di</span> ${esc(m.played)}</p><p><span class="sp-key">Era meglio</span> ${esc(m.best)}</p><p>${esc(m.why)}</p><button type="button" data-retry="${m.index}">Riprova da qui</button></li>`;
-  page(`${mistakes.length ? `<h2>${mistakes.length === 1 ? "L'errore più costoso" : `I ${Math.min(3, mistakes.length)} errori più costosi`}</h2><p>Le percentuali sono le tue probabilità di vincere, stimate dal bot, prima e dopo la mossa.</p><ol class="sp-list">${mistakes.slice(0, 3).map(one).join("")}</ol>` : `<section class="sp-card"><h2>Nessun errore chiaro</h2><p>Dove il bot avrebbe scelto diversamente, la differenza è troppo piccola per esserne sicuri.</p></section>`}
-    ${mistakes.length > 3 ? `<details class="sp-card"><summary>Altre ${mistakes.length - 3} imprecisioni</summary><ul class="sp-games">${mistakes.slice(3).map((m) => `<li><span>Turno ${m.turn}</span><span>${esc(m.played)}: meglio ${esc(m.best)} <small>−${(100 * m.cost).toFixed(1).replace(".", ",")} punti</small></span><button type="button" data-retry="${m.index}">Riprova</button></li>`).join("")}</ul></details>` : ""}
-    <details class="sp-card"><summary>Tutte le tue decisioni (${choices.length})</summary><ul class="sp-games">${choices.map((c) => `<li><span>Turno ${c.turn}</span><span>${esc(c.text)}</span><button type="button" data-retry="${c.index}">Riprova</button></li>`).join("")}</ul></details><p><button type="button" id="hand">Guarda la mano del bot e le ricerche</button></p>`); $("#hand").onclick = () => showHand(k);
-  document.querySelectorAll<HTMLElement>("[data-retry]").forEach((b) => (b.onclick = () => retry(k, Number(b.dataset.retry))));
+  draw(k.report, false);
 }
 /** The match again from the other side: what the bot held each time it chose. Only for a finished match. */
 async function showHand(k: Kept) {
@@ -180,7 +184,7 @@ async function showHand(k: Kept) {
   const show = () => { const m = k.theirs!.mistakes; slips.innerHTML = `<h2>${m.length ? "Le mosse che il bot cambierebbe" : "Il bot rifarebbe tutto"}</h2><p>Lo giudica il bot stesso, ripensandoci più a lungo e senza vedere la tua mano. Quello che non sa valutare non lo trova: se una mossa ti sembra sbagliata e qui manca, segnatela.</p>${m.length ? `<ul class="sp-games">${m.slice(0, 6).map((x) => `<li><span>Turno ${x.turn}</span><span>${esc(x.played)}: meglio ${esc(x.best)} <small>da ${pc(x.before)} a ${pc(x.after)} di vittoria per il bot</small></span><button type="button" data-go="${x.index}">Vai</button></li>`).join("")}</ul>` : ""}`;
     slips.querySelectorAll<HTMLElement>("[data-go]").forEach((b) => (b.onclick = () => { const e = document.getElementById(`m${b.dataset.go}`)!; e.closest("details")!.open = true; document.querySelectorAll(".sp-at").forEach((x) => x.classList.remove("sp-at")); e.classList.add("sp-at"); e.scrollIntoView({ block: "center" }); })); };
   if (k.theirs) return show(); slips.innerHTML = `<h2>Ha sbagliato?</h2><p>Il bot può ripensare a ogni sua mossa, più a lungo che in partita. Ci mette un paio di minuti.</p><button type="button" id="judge">Cerca gli errori del bot</button>`;
-  $("#judge").onclick = async () => { slips.innerHTML = `<h2>Ripenso alle mosse del bot</h2><progress max="1" value="0"></progress>`; try { k.theirs = await ask<Report>({ kind: "review", save: k.save, seat, told: "across" }, (x) => { const b = slips.querySelector("progress"); if (b) b.value = x; }); remember(k); if (here()) show(); } catch (e) { slips.innerHTML = `<p class="sp-bad" role="alert">L'analisi si è fermata: ${esc(String(e instanceof Error ? e.message : e))}</p>`; } };
+  $("#judge").onclick = async () => { slips.innerHTML = `<h2>Ripenso alle mosse del bot</h2><progress max="1" value="0"></progress>`; try { k.theirs = await ask<Report>({ kind: "review", save: k.save, seat, told: "across" }, (x) => { const b = slips.querySelector("progress"); if (b) b.value = x; }, (r) => { k.theirs = r; if (here()) show(); }); remember(k); if (here()) show(); } catch (e) { slips.innerHTML = `<p class="sp-bad" role="alert">L'analisi si è fermata: ${esc(String(e instanceof Error ? e.message : e))}</p>`; } };
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && store.game && battleState.mainSelection) { if (battleState.targetMode) battleState.targetMode = null; else battle.clearSelection(); battle.render(); } });
 Object.assign(window, { sparring: { store, battle, games: () => games } }); /* for page-test.mjs */ loadBuiltInPrintedText();

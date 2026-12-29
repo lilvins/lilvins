@@ -55,8 +55,8 @@ function openHand(save: any, seat: PlayerId) {
 }
 async function judge(save: any, seat: PlayerId, id: number, told: Told) {
   const states = follow(save), mine = save.actions.map((played: string, index: number) => ({ index, state: states[index]!, played })).filter((x: any) => x.state.activePlayer === seat && getLegalActions(x.state, seat).length > 1);
-  const v = await review(net, mine, list(save.config, seat), `${save.config.seed}/review`, undefined, (done, of) => self.postMessage({ id, done, of }));
-  return { mistakes: v.map((x) => { const s = states[x.index]!; return { index: x.index, turn: x.turn, phase: s.phase, played: say(s, x.played.action, told), best: say(s, x.best.action, told), before: x.best.win, after: x.best.win - x.cost, cost: x.cost, margin: x.margin, why: why(s, x.played.action, x.best.action, x.played.after, x.best.after) }; }), choices: mine.map((x: any) => { const s: GameState = x.state, a = findOfferedAction(getLegalActions(s, seat), x.played)!; return { index: x.index, turn: s.turn, text: say(s, a, told) }; }) };
+  const report = (v: Awaited<ReturnType<typeof review>>) => ({ mistakes: v.map((x) => { const s = states[x.index]!; return { index: x.index, turn: x.turn, phase: s.phase, played: say(s, x.played.action, told), best: say(s, x.best.action, told), before: x.best.win, after: x.best.win - x.cost, cost: x.cost, margin: x.margin, why: why(s, x.played.action, x.best.action, x.played.after, x.best.after) }; }), choices: mine.map((x: any) => { const s: GameState = x.state, a = findOfferedAction(getLegalActions(s, seat), x.played)!; return { index: x.index, turn: s.turn, text: say(s, a, told) }; }) });
+  return report(await review(net, mine, list(save.config, seat), `${save.config.seed}/review`, undefined, (done, of) => self.postMessage({ id, done, of }), (v) => self.postMessage({ id, part: report(v) })));
 }
 async function answer(m: any) { const actionId = await move(m.save, m.level); return { id: m.id, actionId, told: publicly(follow(m.save).at(-1)!, actionId) }; }
 self.onmessage = async ({ data: m }: MessageEvent) => {
