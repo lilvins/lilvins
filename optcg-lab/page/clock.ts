@@ -1,11 +1,11 @@
 // What has already happened in the living world, and only that. The store (world/DATI.md) also holds the near future: every page asks here, and nothing leaves this file before its time. No page reads the raw documents.
 export type Cards = Record<string, number>;
-export interface Person { id: string; name: string; leader: string; style: string; level: string; role?: string; group?: string | null; bio?: string; goal?: string; hours?: string; elo: number; peak?: number; games: number; won: number; streak?: number; force?: number; off?: number; hist?: string; deck?: { key: string; name: string; cards: Cards }; decks?: OldDeck[]; foes?: string; plans?: string[]; last?: string[] }
-export interface OldDeck { key: string; name: string; from: number; to: number; games: number; won: number; why?: string }
+export interface Person { id: string; name: string; leader: string; style: string; level: string; role?: string; group?: string | null; bio?: string; goal?: string; hours?: string; elo: number; peak?: number; games: number; won: number; streak?: number; force?: number; off?: number; hist?: string; deck?: { key: string; name: string; cards: Cards }; decks?: OldDeck[]; foes?: string; plans?: string[]; last?: string | string[] }
+export interface OldDeck { key: string; name: string; from: number; to: number | null; games: number; won: number; why?: string; change?: Cards | null; test?: string; taught?: string }
 interface RawGame { id: string; kind: "ranked" | "test" | "cup"; start: number; end: number; pace: number; a: string; b: string; da?: number; db?: number; first: 0 | 1; won: 0 | 1; turns: number; la?: string; lb?: string; moves: string; tape: string; test?: string; cup?: string; round?: string }
 /** A match as it may be shown now. What only the end tells is there only when `over`. */
 export interface Game { id: string; kind: RawGame["kind"]; start: number; a: string; b: string; first: 0 | 1; cup?: string; round?: string; test?: string; la?: string; lb?: string; over: boolean; turn: number; life: [number, number]; board: [number, number]; end?: number; won?: 0 | 1; da?: number; db?: number; turns?: number }
-export interface Row extends Person { pos: number; day: number; now: Game | null; here: boolean }
+export interface Row extends Person { last: string[]; pos: number; day: number; now: Game | null; here: boolean }
 export interface Message { id: string; at: number; room: string; who: string; text: string; re?: string; ref?: Partial<Record<"match" | "test" | "deck" | "bot" | "cup", string>> }
 export interface Test { id: string; group: string; who: string[]; start: number; question: string; base?: string; tried?: string; change?: Cards | null; plan?: string | null; foes?: string[]; games: number; over: boolean; end?: number; diff?: number; low?: number; high?: number; verdict?: string; next?: string }
 export interface Cup { id: string; title: string; at: number; start: number; entries: { id: string; seed: number; deck?: string; prep?: string | null }[]; rounds: { name: string; start: number; games: string[] }[]; over: boolean; end?: number; champion?: string }
@@ -46,11 +46,13 @@ export class World {
     const t = this.now(), live = new Map<string, Game>(), since = new Map<string, RawGame[]>(), h = hourIn(t);
     for (const g of this.byId.values()) { if (g.start <= t && t < g.end) { const s = this.show(g)!; live.set(g.a, s); live.set(g.b, s); } else if (g.end <= t && g.kind === "ranked") for (const p of [g.a, g.b]) { if (!since.has(p)) since.set(p, []); since.get(p)!.push(g); } }
     const rows = [...this.people].flatMap(([n, all]) => all.map((p) => {
-      const at = this.stamp.get(n)!, hist = list<[number, number]>(p.hist).filter((x) => x[0] <= t), r = { ...p, hist: "" }; r.peak = Math.max(p.peak ?? p.elo, p.elo);
+      const at = this.stamp.get(n)!, hist = list<[number, number]>(p.hist).filter((x) => x[0] <= at), r = { ...p, hist: "", ...this.shelf(p, t), last: list<string | [number, string]>(p.last).filter((x) => typeof x === "string" || x[0] <= t).map((x) => (typeof x === "string" ? x : x[1])) }; r.peak = Math.max(p.peak ?? p.elo, p.elo);
       for (const g of (since.get(p.id) ?? []).filter((g) => g.end > at).sort((x, y) => x.end - y.end)) { const me = g.a === p.id ? 0 : 1, win = g.won === me; r.elo += (me ? g.db : g.da) ?? 0; r.games++; if (win) r.won++; r.streak = win ? Math.max(0, r.streak ?? 0) + 1 : Math.min(0, r.streak ?? 0) - 1; r.peak = Math.max(r.peak, r.elo); hist.push([g.end, r.elo]); }
       const before = hist.filter((x) => x[0] <= t - DAY).at(-1) ?? hist[0]; r.hist = JSON.stringify(hist); return { ...r, pos: 0, day: before ? Math.round(r.elo - before[1]) : 0, now: live.get(p.id) ?? null, here: live.has(p.id) || list<[number, number]>(p.hours).some(([a, b]) => (a <= b ? h >= a && h < b : h >= a || h < b)) };
     })).sort((x, y) => y.elo - x.elo || (x.id < y.id ? -1 : 1)); rows.forEach((r, i) => (r.pos = i + 1)); return rows;
   }
+  /** The deck a bot carries now and the ones before it. A change that has not come yet is not told. */
+  private shelf(p: Person, t: number) { const all = (p.decks ?? []).filter((d) => d.from <= t && clean(d.key)), old = all.filter((d) => d.to && d.to <= t), now = all.filter((d) => !d.to || d.to > t).at(-1); return { decks: old, deck: p.deck ?? (now && { key: now.key, name: now.name, cards: (this.decks.get(now.key)?.cards ?? {}) as Cards }) }; }
   messages(room?: string): Message[] { const t = this.now(); return [...this.talk.values()].flat().filter((m) => m.at <= t && (!room || m.room === room)).sort((x, y) => x.at - y.at); }
   private test(d: any): Test | null { const t = this.now(); if (d.start > t) return null; const { diff, low, high, verdict, next, end, ...open } = d; return t >= end ? { ...open, end, diff, low, high, verdict, next, over: true } : { ...open, over: false }; }
   tested(id: string): Test | null { const d = this.tests.get(id); return d ? this.test(d) : null; }
