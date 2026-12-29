@@ -2,6 +2,7 @@
   "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play.",
   "tactics": {
     "face": {
+      "it": "Attacca quasi sempre il Leader, non i Personaggi",
       "say": "Attack the Leader rather than the Characters",
       "source": "user",
       "lean": {
@@ -10,6 +11,7 @@
       }
     },
     "board": {
+      "it": "Pulisce prima il campo, poi va sul Leader",
       "say": "Clear the Characters before the Leader",
       "source": "user",
       "lean": {
@@ -18,6 +20,7 @@
       }
     },
     "starve": {
+      "it": "Starva: fino al turno 6 non attacca il Leader finché ha 3 o più Vite",
       "say": "Leave the opponent's Life alone early, so it gives no cards",
       "source": "user",
       "when": {
@@ -29,6 +32,7 @@
       }
     },
     "attack-first": {
+      "it": "Prima fa gli attacchi, poi gioca le carte",
       "say": "Attack first, play cards after",
       "source": "user",
       "when": {
@@ -39,6 +43,7 @@
       }
     },
     "take-life": {
+      "it": "Finché ha 3 o più Vite prende i colpi e tiene la mano",
       "say": "Take the first hits and keep the hand",
       "source": "standard",
       "when": {
@@ -49,6 +54,7 @@
       }
     },
     "guard-life": {
+      "it": "Difende le Vite fin dall'inizio con counter e bloccanti",
       "say": "Defend Life early with counters and blockers",
       "source": "standard",
       "when": {
@@ -59,6 +65,7 @@
       }
     },
     "hunt-luffy": {
+      "it": "Contro Buggy, da secondo, tiene solo mani con il Luffy da 4 o con chi lo cerca",
       "say": "Franky going second against Buggy: keep a hand only with the 4-cost Luffy or a card that finds it, take it from searches, play it on 4 DON!! so Buggy cannot use its Leader on 5",
       "source": "user; deck breakdown of the first OP18 Regional winner (video kQ0UGNFpmH0); deck guide VbLwfPzL4NU",
       "when": {
@@ -78,6 +85,7 @@
       }
     },
     "hunt-luffy-hard": {
+      "it": "Contro Buggy, da secondo, tiene solo mani con il Luffy da 4 e lo gioca a 4 DON!!",
       "say": "As hunt-luffy, but keep only a hand that already has the Luffy",
       "source": "user; deck breakdown of the first OP18 Regional winner (video kQ0UGNFpmH0); deck guide VbLwfPzL4NU",
       "when": {
@@ -95,6 +103,7 @@
       }
     },
     "play-luffy": {
+      "it": "Contro Buggy, da secondo, cerca e gioca il Luffy da 4",
       "say": "As hunt-luffy without touching the mulligan",
       "source": "to separate the two halves of hunt-luffy",
       "when": {
@@ -109,6 +118,7 @@
       }
     },
     "hunt-alvida": {
+      "it": "Tiene solo mani con l'Alvida da 9 o con chi la cerca",
       "say": "Buggy: the 9-cost Alvida on the first Leader effect is the game; keep a hand only with it or a card that finds it",
       "source": "Buggy breakdown (video GEr3ERbT2OY)",
       "when": {
@@ -123,6 +133,28 @@
       "lean": {
         "take:EB05-021": 9
       }
+    },
+    "buggy-second": {
+      "it": "Contro Franky sceglie di andare secondo",
+      "say": "Buggy against Franky: choose to go second, so the 4-cost Luffy cannot take away the 5th DON!!",
+      "source": "commentary of a final (video Luq8P-HwM_4); confirmed by world.ts, +11.0 points, 600 pairs",
+      "when": {
+        "leader": "OP09-042",
+        "foe": "OP18-021"
+      },
+      "start": "second",
+      "lean": {}
+    },
+    "franky-second": {
+      "it": "Contro Buggy sceglie di andare secondo",
+      "say": "Franky against Buggy: choose to go second, to have the 4-cost Luffy before Buggy's 5 DON!!",
+      "source": "videos kQ0UGNFpmH0 and aSST6jUrP_M",
+      "when": {
+        "leader": "OP18-021",
+        "foe": "OP09-042"
+      },
+      "start": "second",
+      "lean": {}
     }
   }
 }

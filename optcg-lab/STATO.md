@@ -154,3 +154,14 @@ Le strategie sono dati (`optcg-lab/tactics.json`): una voce nuova arriva a tutti
 **Buggy contro Franky, primo o secondo (29 dicembre 2026).** Esplorazione (120 partite per caso): 18,3% da primo, 35,0% da secondo. **Criterio, scritto prima della misura finale:** andare secondo è confermato, per la rete sola, se su 600 coppie nuove (stesse mescolate, liste da torneo miste) l'intervallo al 95% della differenza sta tutto sopra lo zero. Una sola misura.
 - **Misura finale (600 coppie nuove): criterio superato.** La nostra Buggy contro Franky vince il 23,7% da prima e il 34,7% da seconda: **+11,0 punti, da +6,3 a +15,8**. È la prima strategia confermata. Vale per la rete sola; al simulatore pubblico Buggy, contro tutti i mazzi insieme, va meglio da prima (56% contro 45%), quindi non va estesa agli altri matchup.
 - **Difetto trovato giocando:** l'analisi dopo la partita giudicava i mulligan guardando avanti un solo turno, quindi contava i Personaggi in campo e non la curva. Ora una mano iniziale si giudica giocando le partite fino in fondo (`review.ts`, `opening.ts`).
+
+## Mondo dei bot: popolazione e stili (29 dicembre 2026)
+
+`world/bots.json` descrive 24 bot, uno per riga: Leader, lista vera da torneo, stile, tattiche, livello. Usano tutti la stessa rete, quindi una rete o una tattica migliore arriva a tutti senza riallenare. `colony.ts` li fa giocare in coppe da 5 turni alla svizzera più finali a otto; `colony_pack.py` e `page/world-build.ts` ne fanno la pagina.
+
+**Criterio, scritto prima della misura** (`colony.ts check`, 40 partite per Leader, 10 Leader, seme estratto al momento, una volta sola): con le stesse mescolate, ogni stile sposta la sua abitudine nella direzione dichiarata rispetto allo stesso bot senza stile, con intervallo al 95% corretto per 5 prove (z = 2,58) che non tocca lo zero:
+- aggressivo: meno attacchi ai Personaggi; controllo: più attacchi ai Personaggi; paziente: meno attacchi al Leader entro il turno 6; incassatore: meno counter e blocchi con 3 o più Vite; muro: più counter e blocchi con 3 o più Vite.
+- livelli: il debole vince meno del forte e il medio sta in mezzo, con l'intervallo della differenza debole meno forte tutto sotto lo zero.
+- nessuno stile sopra un terzo della popolazione (oggi 4 bot su 24 ciascuno).
+
+Quanto distano fra loro i giocatori veri non l'ho ancora misurato: il confronto con la realtà resta aperto.
