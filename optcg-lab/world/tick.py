@@ -77,13 +77,16 @@ class World:
             a += r.uniform(-0.5, 0.5); z += r.uniform(-0.5, 0.5); z += 24 if z <= a else 0
             if a <= h < z or a <= h + 24 < z: return r.random() > 0.08 # now and then somebody skips a day
         return random.Random(f"{b['id']}/{int(t // (2 * HOUR))}").random() < 0.03
+    def listed(self, leader, cards):
+        """The shuffle starts from the cards in this order, so a list is always played in one order: the one it was first played in, the alphabet's if it is new."""
+        d = self.decks.get(key(leader, cards)); return d["cards"] if d else dict(sorted(cards.items()))
     def side(self, b, cards=None, plans=None):
-        s = dict(id=b["id"], leader=b["leader"], cards=cards or b["cards"], tactics=b["plans"] if plans is None else plans, level=b["level"])
+        s = dict(id=b["id"], leader=b["leader"], cards=self.listed(b["leader"], cards or b["cards"]), tactics=b["plans"] if plans is None else plans, level=b["level"])
         if "trust" in b: s["trust"] = b["trust"]
         return s
     def keep(self, b, cards=None):
         c = cards or b["cards"]; k = key(b["leader"], c)
-        if k not in self.decks: self.decks[k] = dict(leader=b["leader"], cards=c, by=b["id"], real=any(key(b["leader"], x[1]) == k for x in FIELD[b["leader"]]), **{"from": self.now})
+        if k not in self.decks: self.decks[k] = dict(leader=b["leader"], cards=self.listed(b["leader"], c), by=b["id"], real=any(key(b["leader"], x[1]) == k for x in FIELD[b["leader"]]), **{"from": self.now})
         self.decks[k]["seen"] = self.now
         return k
     def settle(self, now):
@@ -326,7 +329,7 @@ def write(W, out, now, keepdrop=False):
     for k in range(8): docs[f"w_people/{k}"] = dict(v=1, at=now, bots=[pub(b) for i, b in enumerate(W.bots) if i % 8 == k])
     old = now - KEEP; used = {d["key"] for b in W.bots for d in b["decks"]} | {x for d in W.tests.values() for x in (d["base"], d["tried"])}
     W.decks = {k: d for k, d in W.decks.items() if k in used or d["seen"] > old}
-    for k in range(8): docs[f"w_decks/{k}"] = dict(v=1, decks={h: {k_: v for k_, v in d.items() if k_ != "seen"} for h, d in W.decks.items() if int(h[0], 16) % 8 == k})
+    for k in range(8): docs[f"w_decks/{k}"] = dict(v=1, decks={h: dict({k_: v for k_, v in d.items() if k_ != "seen"}, **({} if list(d["cards"]) == sorted(d["cards"]) else dict(order=" ".join(d["cards"])))) for h, d in W.decks.items() if int(h[0], 16) % 8 == k})
     for q, g in W.plays.items(): docs[f"w_play/{q}"] = dict(v=1, games=sorted(g, key=lambda g: g["start"]))
     for t, d in W.tests.items():
         if d.get("new", True): docs[f"w_tests/{t}"] = {k: v for k, v in d.items() if k != "new"}

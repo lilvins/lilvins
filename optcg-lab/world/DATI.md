@@ -43,7 +43,7 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 Si tengono 5 giorni.
 
 ## `w_decks/N` (N da 0 a 7)
-`{ v:1, decks: { CHIAVE: { leader, cards: { NUMERO: copie }, by, from, real } } }`. `real`: `true` se è una lista da torneo, `false` se l'ha fatta un bot. Il N di una chiave è la prima cifra esadecimale della chiave % 8.
+`{ v:1, decks: { CHIAVE: { leader, cards: { NUMERO: copie }, by, from, real, order? } } }`. L'archivio restituisce le carte in ordine alfabetico, ma la mescolata parte dall'ordine della lista: `order` (numeri separati da spazio) c'è quando è diverso, e senza la partita non si rigioca uguale. `real`: `true` se è una lista da torneo, `false` se l'ha fatta un bot. Il N di una chiave è la prima cifra esadecimale della chiave % 8.
 
 ## `w_groups/all`
 `{ v:1, groups: [{ id, name, motto, color, members: [id], captain, born, focus, notes }] }`

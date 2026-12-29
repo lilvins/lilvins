@@ -23,6 +23,8 @@ export const grade = (elo: number) => GRADES.find((g) => elo >= g[0])![1];
 /** The hour of the day in Italy, with its fraction. */
 export const hourIn = (ms: number) => { const [h, m] = new Date(ms).toLocaleTimeString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).split(":").map(Number) as [number, number]; return h + m / 60; };
 const clean = (x: any) => typeof x === "string" && /^[\w:-]{1,48}$/.test(x);
+/** The store sorts the names in an object, and the shuffle starts from the cards in the order of the list: `order` says it when it is not the alphabet's. */
+export const inOrder = <T extends { cards: Cards; order?: string }>(d: T): T => (typeof d.order === "string" ? { ...d, cards: Object.fromEntries([...d.order.split(" ").filter((c) => c in d.cards), ...Object.keys(d.cards)].map((c) => [c, d.cards[c]!])) } : d);
 export class World {
   state: any = null; private people = new Map<number, Person[]>(); private lists = new WeakMap<Person, { hist: [number, number, number, number][]; last: Past[] }>(); private plays = new Map<number, RawGame[]>(); private byId = new Map<string, RawGame>(); private tapes = new Map<string, number[][]>(); private talk = new Map<number, Message[]>(); private tests = new Map<string, any>(); private cups = new Map<string, any>(); private groups: Group[] = []; private decks = new Map<string, any>(); private labDoc: any = null; private ideaDoc: any = null; private names = new Map<string, Person>();
   constructor(readonly now: () => number = () => Date.now()) {}
@@ -33,7 +35,7 @@ export class World {
     if (where === "w_people") { const all = (d.bots ?? []).filter((b: any) => clean(b.id) && clean(b.leader) && list(b.hist).length > 0); this.people.set(Number(id), all); this.names = new Map([...this.people.values()].flat().map((b) => [b.id, b])); }
     if (where === "w_play") { const q = Number(id), all = (d.games ?? []).filter((g: any) => clean(g.id) && clean(g.a) && clean(g.b) && g.end >= g.start); for (const g of this.plays.get(q) ?? []) { this.byId.delete(g.id); this.tapes.delete(g.id); } this.plays.set(q, all); for (const g of all) this.byId.set(g.id, g); }
     if (where === "w_talk") this.talk.set(Number(id), (d.msgs ?? []).filter((m: any) => clean(m.id) && clean(m.who) && typeof m.text === "string"));
-    if (where === "w_tests") this.tests.set(id, { ...d, id }); if (where === "w_cups") this.cups.set(id, { ...d, id }); if (where === "w_groups") this.groups = (d.groups ?? []).filter((g: any) => clean(g.id)); if (where === "w_decks") for (const [k, v] of Object.entries(d.decks ?? {})) this.decks.set(k, v); if (where === "w_lab") { if (id === "ideas") this.ideaDoc = d; else this.labDoc = d; }
+    if (where === "w_tests") this.tests.set(id, { ...d, id }); if (where === "w_cups") this.cups.set(id, { ...d, id }); if (where === "w_groups") this.groups = (d.groups ?? []).filter((g: any) => clean(g.id)); if (where === "w_decks") for (const [k, v] of Object.entries<any>(d.decks ?? {})) this.decks.set(k, inOrder(v)); if (where === "w_lab") { if (id === "ideas") this.ideaDoc = d; else this.labDoc = d; }
   }
   get ready() { return this.people.size > 0; } has(q: number) { return this.plays.has(q); } hasTalk(q: number) { return this.talk.has(q); }
   person(id: string) { return this.names.get(id); }
