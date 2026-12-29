@@ -23,7 +23,7 @@ const begins = (w: Side, o: Side): boolean => !waysOf(w.tactics).some((t) => t.s
 export async function bout(net: Net, a: Side, b: Side, id: string, starts?: Side) {
   const r = new Rng(id), who = { p1: a, p2: b } as Record<PlayerId, Side>, die: PlayerId = r.int(2) ? "p2" : "p1", other: PlayerId = die === "p1" ? "p2" : "p1", first = starts ? (starts === a ? "p1" : "p2") : begins(who[die], who[other]) ? die : other;
   const ways = { p1: waysOf(a.tactics), p2: waysOf(b.tactics) }, moves: (number | string)[] = [], tape: number[][] = [], slips: [number, string][] = [], c = { p1: did(), p2: did() };
-  const keen = new Map<string, boolean>(), now = (p: PlayerId, turn: number) => { const w = ways[p], k = `${p}${turn}`, t = who[p].trust; if (t === undefined) return w; if (!keen.has(k)) keen.set(k, new Rng(`${id}/${k}`).unit() < t); return keen.get(k) ? w : w.slice(1); };
+  const keen = new Map<string, boolean>(), now = (p: PlayerId, turn: number) => { const w = ways[p], k = `${p}${w[0]?.per === "match" ? "" : turn}`, t = who[p].trust; if (t === undefined) return w; if (!keen.has(k)) keen.set(k, new Rng(`${id}/${k}`).unit() < t); return keen.get(k) ? w : w.slice(1); };
   const clumsy = { p1: new Clumsy(id, a.faults ?? faultsFor(a.id, a.level), a.level), p2: new Clumsy(id, b.faults ?? faultsFor(b.id, b.level), b.level) };
   let s = createGame({ gameId: "g", p1: deck(a.leader, a.cards), p2: deck(b.leader, b.cards), seed: id, startingPlayer: first } as any) as GameState;
   const shot = () => { const { p1, p2 } = s.players, t = [moves.length, s.phase === "mulligan" ? 0 : s.turn, p1.life.length, p2.life.length, p1.board.length, p2.board.length], o = tape.at(-1); if (!o || t.slice(1).some((v, k) => v !== o[k + 1])) tape.push(t); }; shot();

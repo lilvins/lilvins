@@ -6,7 +6,11 @@
       "jobs": [
         {
           "title": "Motore di gioco",
-          "text": "10 Leader e 212 carte controllate una per una sui testi ufficiali. Le altre si giocano, ma sono meno verificate."
+          "text": "Tutte le 2.280 carte dello Standard e i 108 Leader giocabili. Un controllo a sorpresa su 120 carte ne ha trovate 14 sbagliate: corrette, insieme a una trentina con lo stesso difetto. Le altre si stanno controllando una per una sui testi ufficiali."
+        },
+        {
+          "title": "Ban di Bonney",
+          "text": "Bonney EB05-001 non può più stare con Luffy OP13-001 né con Law OP01-002. Il deck builder lo segnala e i mazzi del bot sono tutti in regola."
         },
         {
           "title": "Un sito solo",
@@ -52,6 +56,10 @@
         {
           "title": "Lista di Franky",
           "text": "La ricerca automatica ha provato circa 290 liste. Manca la misura finale delle migliori."
+        },
+        {
+          "title": "Controllo di tutte le carte",
+          "text": "333 carte ricontrollate finora, 40 con un difetto da correggere, quasi sempre in casi rari."
         }
       ]
     },

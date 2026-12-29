@@ -7,12 +7,14 @@
 **Attenzione, per tutti**
 - Il mondo è già nato nell'archivio: non rilanciare `tick.py born`, si va avanti con `next`.
 - Lo sparring online è ancora quello del commit 967321d: le modifiche al bot arrivate dopo sul ramo comune non sono nel sito.
-- Le coppe vecchie sono ora in `#archivio`.
 
 **Per "Replay chiari"**: `#watch-ID` oggi mostra solo Vite e turno, funzione `watch` in `page/mondo.ts`. È la vostra.
 
 **Rilettura del contesto** (un agente): nessun compito migliore. La ladder visibile è la prima richiesta dell'utente.
 
-**Provato col motore vero**, solo in locale: `tick.py born` con 2 giri di piazzamento e un `people.json` finto, 321 ranked in 72 minuti di mondo. Punti giusti e tutte le pagine a posto, a 1200 e 390 px. Chat, idee e passaggi non ancora provati con dati veri: in quel giro non ce n'erano.
+**Il mondo è online dalle 17:18 del 29 dicembre**, scritto fino alle 20:18 (ora italiana): 343 ranked, 12 prove di gruppo (1 tenuta, 5 scartate, 6 incerte), 62 messaggi, 1.620 piazzamenti. `born` 572 s. 1.380 liste in regola, 368 partite su 368 rigiocate uguali con le regole di allora.
+- È nato con le regole prima di 186ae61: era già in onda. Dal prossimo `next` valgono quelle nuove. Con le nuove 318 partite su 368 si rigiocano uguali; le altre 50 mostrano solo Vite e turni.
+- `tick.py talk` vuole la chat prima del caricamento: dopo, le versioni non tornano. Conviene scriverla prima.
+- Una prova sola a 240 partite segna un'idea come `buona` se l'intervallo sta sopra lo zero: con 12 prove per giro qualcuna passa per caso. Serve una conferma con mescolate nuove.
 
-**Non fatto**: il giro di ogni ora con la chat (GIRO.md).
+**Non fatto**: il giro di ogni ora. `next` non ancora misurato qui.
