@@ -193,3 +193,7 @@ Osservazione sulle partite della stagione 1 (`colony_key.ts`, 5 bot Buggy, tutti
 | da secondo | 70 | 91%, vince il 47% ±12 | 4% | 4% |
 
 Contro tutti i mazzi insieme da primo la gioca nel 76% delle partite. Quindi contro Franky, da primo, il problema non è trovarla ma avere i DON!! per giocarla.
+## Deck builder nella pagina (29 dicembre 2026)
+
+- "Modifica lista" accanto al mazzo: copie, ricerca, filtri, curva dei costi, counter, più liste con un nome, importa ed esporta come testo. Il bot non ne sa nulla: continua a dedurre la lista dalle carte giocate.
+- Si possono giocare tutte le carte legali del motore per i dieci Leader; fuori dalle 210 con i test dell'Arbitro (le 209 e Hope) la pagina avvisa che gli effetti sono meno verificati. Cinque carte promo (P-116, P-146, P-149, P-157, P-162) la rete non le ha mai viste: il bot gioca lo stesso.
