@@ -180,3 +180,16 @@ Quanto distano fra loro i giocatori veri non l'ho ancora misurato: il confronto 
 - **Livelli: criterio non superato.** Contro il forte, medio −2,2 (da −5,1 a +0,6) e debole −3,0 (da −7,1 a +1,1). La rete è troppo sicura: anche quando sceglie a caso fra le mosse plausibili ripete quasi sempre la preferita.
 
 **Livelli, secondo tentativo.** Quando sbaglia, il bot ora sceglie quasi alla pari fra tutte le mosse (probabilità elevate a 0,2). Prova esplorativa, 120 partite: errori nel 15% delle scelte −18,3 ±9,3, nel 30% −25,0 ±9,7. Scelti medio 6% e debole 15%. Stesso criterio di prima, 40 partite per Leader, seme nuovo, una volta sola: debole meno forte tutto sotto lo zero, medio in mezzo.
+
+**Risultato: superato** (400 partite, seme 7d7b0aba7753eb05). Contro il forte: medio −5,2 (da −9,4 a −1,1), debole −16,0 (da −20,7 a −11,3). Fase 2 superata per stili, livelli e diversità; il confronto con la distanza fra giocatori veri resta da fare.
+
+## Buggy trova la sua carta chiave ma non la gioca (29 dicembre 2026)
+
+Osservazione sulle partite della stagione 1 (`colony_key.ts`, 5 bot Buggy, tutti gli stili): EB05-021 al terzo turno, quando servono 5 DON!!. Non è un confronto a mescolate uguali: mostra dove guardare, non quanto vale.
+
+| Contro Franky | Partite | Giocata entro il terzo turno | In mano, non giocata | Mai trovata |
+|---|---|---|---|---|
+| da primo | 80 | 39%, vince il 29% ±16 | 49%, vince il 21% ±13 | 13%, non vince mai |
+| da secondo | 70 | 91%, vince il 47% ±12 | 4% | 4% |
+
+Contro tutti i mazzi insieme da primo la gioca nel 76% delle partite. Quindi contro Franky, da primo, il problema non è trovarla ma avere i DON!! per giocarla.
