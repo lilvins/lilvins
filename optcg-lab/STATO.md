@@ -230,6 +230,17 @@ Una partita che non si rompe non prova che l'effetto sia giusto. **Controllo, sc
 
 Nota, scritta a misura in corso (memoria del fondo): gira su una copia del codice del primo commit della memoria. Dopo sono arrivate due correzioni che lì mancano: le carte girate e messe sotto senza una scelta (mai viste nelle prove sui dieci Leader), e le copie uguali nella mano avversaria, che il bot distingueva dal numero di serie. La seconda riguardava anche il bot senza memoria. La misura non si rifà.
 
+**Risultato: la memoria peggiora il bot, e per il criterio si toglie.** Con la memoria vince il **46,4% ±2,7** contro lo stesso bot senza (720 partite, blocchi di 4): intervallo 43,7-49,0, tutto sotto il 50%.
+
+| Gruppo | Vittorie con la memoria | Seme |
+|---|---|---|
+| Franky, 240 | 47,1% ±5,0 | `m946e0d7608be80b6` |
+| Buggy, 240 | 47,5% ±4,5 | `mbb81a6af554d726c` |
+| Tutti i Leader, 240 | 44,6% ±4,4 | `mb60de1d8e275390b` |
+
+- **Cosa cambia:** `recall` parte da 0 per tutti i bot. `memory.ts` e i suoi test restano, si accende con `plan:recall=1`. Il bot torna quindi a rimescolare anche le carte messe sotto: il difetto segnalato dall'utente resta aperto.
+- **Perché peggiora non si sa.** Le carte ricordate sono giuste (`memory-test.ts` le confronta con quelle vere): l'errore, se c'è, sta in come il calcolo del turno le usa. Con un intervallo così vicino al 50% può esserci anche del caso. Una versione nuova va misurata su semi nuovi.
+
 Corretto anche il bot senza memoria, cioè quello online: una copia che esce vale come quella nota, e se una carta esce coperta dalla mano il bot dimentica quelle che conosceva. Un umano ne saprebbe un po' di più, ma così la regola 1 è rispettata. `memory-test.ts` ha due casi fissi: con il codice di prima falliscono entrambi.
 
 **Le due ricerche del turno 3 in cui è passato OP18-027** (`what-if.ts`, 1.500 posizioni immaginate per scelta, portate fino in fondo con la sola rete da entrambe le parti, senza calcolo; differenza rispetto alla carta presa in partita):
