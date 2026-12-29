@@ -75,6 +75,6 @@ for i in alive: y = got[i + 1] - got[0]; ok = np.isin(foes, reliable); res["list
 json.dump(res, open(out, "w"), indent=1)
 if C["final"]:
     assert C["seal"], "the final measure needs its own seeds"; i = alive[0]; P, L = play([base, swap(keep[i])], 0, C["final"], C["seal"]); y = P[1] - P[0]; ok = np.isin(L, reliable)
-    log(f"FINAL {leader} {json.dumps(keep[i])}: start {summary(P[0])}, changed {summary(P[1])}, difference {100*y.mean():+.1f} ±{196*pairs_se(y):.1f} over {len(y)} games each; against reliable opponents {100*y[ok].mean():+.1f} ({ok.sum()})")
-    res["final"] = dict(change=keep[i], gain=100 * y.mean(), pm=196 * pairs_se(y), games=len(y), start=100 * P[0].mean(), win=100 * P[1].mean()); json.dump(res, open(out, "w"), indent=1)
+    log(f"FINAL {leader} {json.dumps(keep[i])}: start {summary(P[0])}, changed {summary(P[1])}, difference {100*y.mean():+.1f} ±{196*pairs_se(y):.1f} over {len(y)} games each; against reliable opponents {100*y[ok].mean():+.1f} ±{196*pairs_se(y[ok]):.1f} ({ok.sum()})")
+    res["final"] = dict(change=keep[i], gain=100 * y.mean(), pm=196 * pairs_se(y), games=len(y), start=100 * P[0].mean(), win=100 * P[1].mean(), reliable=[100 * y[ok].mean(), 196 * pairs_se(y[ok]), int(ok.sum())]); json.dump(res, open(out, "w"), indent=1)
 for p in crew: p.stdin.close()

@@ -123,3 +123,12 @@ Misure lungo la strada, su semi di sviluppo (non sono la prova finale):
 La matrice dei matchup non è superata dopo più di tre metodi diversi di allenamento, quindi la fase 3 si ferma qui e decide chi ha chiesto il progetto. Su questa macchina (4 processori) il segnale utile in un giro da 65.000 decisioni è circa il 6% del totale, il resto è rumore: per andare oltre servono molte più partite per giro, cioè una macchina più grande, oppure le partite vere contro una persona per trovare gli errori.
 
 Se si passa alla fase 4, si parte da Franky: è il mazzo che il bot gioca più vicino ai giocatori veri, con 6 matchup su 9 entro 5 punti (Rocks, Buggy, Luffy ST10, Luffy OP13, Robin, Law), cioè il 78% del campo pesato sulle quote reali. Enel, Gunko, Spandam e Luffy ST10 vanno lasciati per ultimi: lì un risultato sul mazzo misurerebbe soprattutto gli errori del bot.
+
+## Fase 4: i mazzi (in corso, provvisoria)
+
+Avviata il 29 dicembre 2026 su scelta dell'utente anche se la fase 3 non è superata. Criterio fissato prima di vedere i risultati, a partire da Franky:
+
+- Si cambiano da 1 a 4 carte della lista da torneo, scelte tra le 75 già controllate dall'Arbitro. Ogni variante affronta lo stesso campo (liste da torneo, quote reali dei leader) con le stesse mescolate.
+- La lista finalista è una sola, scelta prima della misura finale: 10.000 partite per lei e 10.000 per la lista di partenza, su un seme mai usato, una volta sola.
+- Superato se la differenza contro i sei avversari affidabili (Rocks, Buggy, Luffy ST10, Luffy OP13, Robin, Law) ha l'intervallo al 95% tutto sopra lo zero. Riportiamo anche la differenza contro tutto il campo.
+- Pilota: la rete senza ricerca, da entrambe le parti. Un miglioramento vale per come gioca il bot; va confermato con partite vere.
