@@ -382,3 +382,14 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - Una strategia cambia il gioco solo se ha un guadagno misurato (`sure`). Tutto il resto è gusto: decide solo fra mosse vicine alla migliore (`NEAR`: 0,7 sulla rete sola, 1,5 sul punteggio del pianificatore, circa un punto di vittorie).
 - Le partite già scritte e non ancora viste si rigiocano (`tick.py cut`).
 - **Da misurare:** quanto costano i gusti (`world/taste.py`, criterio in MATCHUP.md). Fino ad allora non si può dire che non costano niente.
+
+## Mano e lista avversaria contro liste mai viste (29 dicembre 2026)
+
+**Domanda:** nel mondo il bot incontra liste che non sono in `field.json`. Quanto peggiora la stima della mano avversaria, e si può migliorare?
+
+**Misura (`guess-test.ts`):** la rete contro sé stessa; per ogni carta coperta davvero in mano, quanti bit le dà la mano immaginata (meno è meglio). Quattro gruppi: Leader fra i dieci o fuori, lista nota o cambiata di 4-8 carte.
+
+**Criterio, scritto prima di provare le correzioni.** Le correzioni si scelgono su semi di sviluppo. Una sola versione va poi alla prova finale, su semi estratti al momento e usati una volta:
+- **stima:** 800 partite, stesse posizioni per la versione vecchia e la nuova. Passa se il guadagno in bit per carta sulle liste cambiate ha l'intervallo al 95% tutto sopra zero e, sulle liste note, non perde più di 0,03 bit per carta;
+- **partite:** bot completo (`ways=16,second=3,third=6,worlds=4`) con e senza la stima nuova, 720 partite a blocchi di 4, avversari con liste cambiate di 4-8 carte, fra tutti i Leader. Guadagno visto se l'intervallo è tutto sopra il 50%; si toglie se è tutto sotto il 50%; altrimenti il guadagno è troppo piccolo per vederlo, e si tiene solo se la stima è passata;
+- `hidden-test.ts`, `imagine-test.ts` e `mind-test.ts` a zero.
