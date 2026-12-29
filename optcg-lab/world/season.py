@@ -36,18 +36,19 @@ def report(A, until, n, title):
         if g["won"] is None: continue
         w, l = (g["a"], g["b"]) if g["won"] == 0 else (g["b"], g["a"])
         if P[w]["leader"] != P[l]["leader"]: L[P[w]["leader"]][0] += 1; L[P[w]["leader"]][1] += 1; L[P[l]["leader"]][1] += 1
-        if was and (was[w][1] == "forte") != (was[l][1] == "forte"): weak[1] += 1; weak[0] += was[w][1] == "forte"
+        if was and g.get("bot") == "W" and (was[w][1] == "forte") != (was[l][1] == "forte"): weak[1] += 1; weak[0] += was[w][1] == "forte"
     leaders = sorted(([k, m, w, *(round(100 * x, 1) for x in wilson(w, m))] for k, (w, m) in L.items()), key=lambda r: (-r[2] / r[1], -r[1])); enough = [r for r in leaders if r[1] >= FLOOR]; up = [r for r in enough if r[3] > 50]; low = [r for r in enough if r[4] < 50]
     still = sum(r[2] == 0 for r in table); limits = []
     if was:
         bad = sum(x[1] != "forte" for x in was.values()); styled = sum(x[0] != "istintivo" for x in was.values()); cost = {p["id"]: p["diff"] for p in docs("w_lab")["now"]["plans"]}; dear = {"aggressivo": cost.get("face"), "controllo": cost.get("board")}; dear = {k: -v for k, v in dear.items() if v is not None and v < 0}
-        limits.append(f"Questa classifica non dice quali mazzi sono forti: {bad} bot su {len(was)} sbagliavano apposta e {styled} seguivano uno stile fisso." + (f" I due stili più rigidi, giocati da {sum(x[0] in dear for x in was.values())} bot, costano {' e '.join(dec(v) for v in dear.values())} punti percentuali di vittorie." if len(dear) == 2 else ""))
+        full = min((g["start"] for g in ranked if g.get("bot") != "W"), default=None); till = f", fino alle {time.strftime('%H:%M', time.gmtime(full / 1000 + 3600))} circa" if full else ""
+        limits.append(f"Questa classifica non dice quali mazzi sono forti: {bad} bot su {len(was)} sbagliavano apposta e {styled} seguivano uno stile fisso{till}." + (f" I due stili più rigidi, giocati da {sum(x[0] in dear for x in was.values())} bot, costano {' e '.join(dec(v) for v in dear.values())} punti percentuali di vittorie." if len(dear) == 2 else ""))
         if weak[1]: a, b = wilson(*weak); limits.append(f"Quando un bot senza errori voluti ha incontrato uno che sbagliava apposta, ha vinto {weak[0]} volte su {weak[1]} ({pct(weak[0] / weak[1])}, fra {pct(a)} e {pct(b)}).")
     limits.append(f"È stata corta: {many(len(ranked), 'ranked', 'ranked')} in {dec((until - start) / HOUR)} ore." + (f" {num(still)} bot su {len(P)} non ne hanno giocata nessuna: il loro punteggio viene solo dalle {num(state['placement'])} partite di piazzamento, giocate prima di aprire." if still else ""))
     S = []; top = table[0]; played = sum(r[2] > 0 for r in table[:10])
     S.append(dict(h="Chi ha chiuso davanti", text=[f"Primo {{b:{top[0]}}} con {{l:{P[top[0]]['leader']}}}: {num(top[1])} punti, " + (f"{many(top[3], 'vittoria', 'vittorie')} su {top[2]}." if top[2] else "tutti dal piazzamento, senza ranked.") + f" Dei primi dieci, {num(played)} {'ha' if played == 1 else 'hanno'} giocato almeno una ranked."], top=10))
     text = [f"Si contano solo i Leader con almeno {FLOOR} ranked, senza i mirror: sono {len(enough)} su {len(leaders)}."]
-    if up: text.append("Sopra il 50% anche nel caso peggiore: " + ", ".join(f"{{l:{r[0]}}}" for r in up) + ".")
+    if up: text.append("Sopra il 50% anche nel caso peggiore: " + ", ".join(f"{{l:{r[0]}}}" for r in up) + f". Fra {len(enough)} Leader guardati insieme uno così può uscire per fortuna.")
     if low: text.append("Sotto il 50% anche nel caso migliore: " + ", ".join(f"{{l:{r[0]}}}" for r in low) + ".")
     if not up and not low: text.append("Per nessuno si può dire se sta sopra o sotto il 50%: gli intervalli sono troppo larghi.")
     elif len(enough) > 9: text.append(f"Guardando {len(enough)} Leader insieme, uno su venti esce dall'intervallo anche solo per caso.")
@@ -71,7 +72,7 @@ def report(A, until, n, title):
     rules = collections.Counter(g["rules"] for g in games); gone = sum(g["id"] in lost for g in games); broke = []
     if len(rules) > 1: broke.append(f"Le regole del motore sono cambiate a season aperta: {' e '.join(num(x) for x in rules.values())} partite con versioni diverse." + (f" Di quelle vecchie, {num(gone)} con le regole nuove finirebbero in un altro modo: se ne vede l'andamento, non il tavolo." if gone else ""))
     elif gone: broke.append(f"Dopo una correzione alle regole, {num(gone)} partite su {num(len(games))} finirebbero in un altro modo: se ne vede l'andamento, non il tavolo.")
-    if n == 0: broke += ["Una parte delle prime partite non si rivedeva: l'archivio riordinava le carte delle liste, e con un altro ordine cambia la mescolata. Ora l'ordine è salvato a parte.", "I bot giocavano la mossa preferita dalla rete, senza pianificare il turno. Nella prossima season lo pianificano tutti, e nessuno sbaglia apposta."]
+    if n == 0: broke += ["Una parte delle prime partite non si rivedeva: l'archivio riordinava le carte delle liste, e con un altro ordine cambia la mescolata. Ora l'ordine è salvato a parte.", f"Quasi tutte le partite sono con la mossa preferita dalla rete, senza pianificare il turno: {sum(g.get('bot') == 'W' for g in ranked)} ranked su {len(ranked)}. Nella prossima season lo pianificano tutti, e nessuno sbaglia apposta."]
     if broke: S.append(dict(h="Che cosa si è rotto", text=broke))
     keep = [g for g, _ in show]; return dict(v=1, n=n, title=title, at=until, start=start, end=until, limits=limits, sections=S, table=table, leaders=leaders, games=keep, decks={k: decks[k] for g in keep for k in (g["la"], g["lb"]) if k in decks})
 

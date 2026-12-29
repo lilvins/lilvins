@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""indagine.py FILE.jsonl... [--z 1.96] [--by leader] [--show CLASS N] [--only CLASS,CLASS]: adds up the lines of `indagine.ts census`.
+"""indagine.py FILE.jsonl... [--z 1.96] [--fam] [--by leader] [--show CLASS N] [--only CLASS,CLASS]: adds up the lines of `indagine.ts census`.
 For each kind of mistake: how often per game (one player) the cheap look found a better move, and how many points of win chance the switch is worth,
 priced only on the positions kept for the price, played to the end of the game ("fine"); "3 turni" is the network's opinion three turns later (for `plan`: the cheap look itself, so it flatters).
 A choice that the cheap look did not flag counts zero: it is the gain of a player that follows the network except where the look says otherwise. Intervals over games (both players of a game together)."""
@@ -29,6 +29,14 @@ def kind(d):
     if y == "attach-don": return "carta o abilità invece di DON!!"
     if x == "play-card" and y == "play-card": return "quale carta giocare"
     return "carta o abilità: quale"
+
+FAMILY = {"A. ordine del turno": ("prepara invece di attaccare", "attacca prima di preparare", "attacco: con chi prima", "attacco: bersaglio"),
+          "B. DON!! o carte": ("DON!! invece di carta o abilità", "carta o abilità invece di DON!!", "DON!!: a chi"),
+          "C. quale carta, abilità o effetto": ("quale carta giocare", "carta o abilità: quale", "effetto: scelta"),
+          "E. fine turno": ("turno chiuso troppo presto", "mossa di troppo prima di chiudere"), "F. mano iniziale e Trigger": ("mulligan", "trigger")}
+def family(d):
+    """The six families of INDAGINE.md, fixed before the confirming run."""
+    k = kind(d); return "D. difesa" if k.startswith("difesa") else next(f for f, ks in FAMILY.items() if k in ks)
 
 def load(files):
     games, decs = {}, []
@@ -72,10 +80,12 @@ def show(rows):
 
 if __name__ == "__main__":
     a = sys.argv[1:]; opt = lambda n, d=None: (a.pop(a.index(n) + 1), a.remove(n))[0] if n in a else d
-    z = float(opt("--z", 1.96)); by = opt("--by"); only = opt("--only"); ex = None
+    fam = "--fam" in a; a[:] = [x for x in a if x != "--fam"]; z = float(opt("--z", 1.96)); by = opt("--by"); only = opt("--only"); ex = None
     if "--show" in a: i = a.index("--show"); ex = (a[i + 1], int(a[i + 2])); del a[i:i + 3]
     games, decs = load(a); G = len(games); print(f"{G} partite, {len(decs)} scelte provate, {sum(1 for d in decs if d.get('price') or d.get('far'))} con il prezzo; vince chi comincia nel {100 * sum(1 for g in games.values() if g['won'] == g['first']) / G:.1f}%")
     rows, tot = table(games, decs, z, only=set(only.split(",")) if only else None); show(rows + [tot])
+    if fam:
+        zf = 2.638; rows, tot = table(games, decs, zf, key=family); print(f"\nfamiglie, intervalli corretti per 6 prove (z = {zf}); il totale al 95%"); show(rows + [table(games, decs, 1.96, key=family)[1]])
     for name, test in (("scelte di cui la rete è sicura (97% o più)", lambda d: d.get("sure")), ("le altre", lambda d: not d.get("sure"))) if any("sure" in d for d in decs) else ():
         r, t = table(games, [d for d in decs if test(d)], z); print(name); show([t])
     if by:
