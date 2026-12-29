@@ -65,7 +65,8 @@ export function why(s: GameState, played: LegalAction, best: LegalAction, a: See
   else if (p === "attach-don" && q === "attach-don") out.push("Il DON!! rendeva di più su un'altra carta.");
   else if (p === "attach-don") out.push("Questo DON!! serviva per altro.");
   else if (p === "play-card" && q === "play-card") out.push("C'era una carta migliore da giocare.");
-  else if (p === "mulligan-decision") out.push(played.type === "mulligan-decision" && played.decision === "keep" ? "Mano da cambiare." : "Mano da tenere.");
+  else if (p === "mulligan-decision") out.push(played.type === "mulligan-decision" && played.decision === "keep" ? "Mano da cambiare: giocando le partite fino in fondo, con una mano nuova si vince di più." : "Mano da tenere: giocando le partite fino in fondo, si vince di più che con una nuova.");
+  if (p === "mulligan-decision") return out.join(" "); // the field at the end of a whole game says nothing about the hand
   const d = (k: keyof Seen) => b[k] - a[k], diff: [number, string][] = []; if (d("won") > 0.05) out.push(`In ${Math.round(50 * d("won"))} casi su 100 in più vinci subito.`);
   const add = (k: keyof Seen, w: number, [one, many]: [string, string], whose: string) => { const x = d(k), t = few(Math.abs(x)); if (Math.abs(x) >= 0.25) diff.push([Math.abs(x) * w, `${t} ${t === "1" ? one : many} in ${x > 0 ? "più" : "meno"} ${whose}`]); };
   const life: [string, string] = ["Vita", "Vite"], card: [string, string] = ["carta", "carte"], body: [string, string] = ["personaggio", "personaggi"];

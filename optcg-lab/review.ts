@@ -10,9 +10,11 @@ export interface Line { action: LegalAction; /** chance to win, 0 to 1 */ win: n
 export interface Verdict { index: number; turn: number; player: PlayerId; played: Line; best: Line; /** chance to win given away, and how sure that is (95%) */ cost: number; margin: number; worlds: number }
 
 const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length;
+/** An opening hand is worth its whole curve, not what is on the field a turn later: it is played to the end of the game, in more positions because whole games vary more. */
+const whole = (s: GameState) => s.phase === "mulligan";
 /** Tries the move played and the network's favourites in the same `worlds` imagined positions. Nothing when there was nothing to choose. */
 export async function judge(net: Player, s: GameState, played: string, own: List, seed: string, worlds: number, moves: number, turns = 1): Promise<Omit<Verdict, "index"> | undefined> {
-  const viewer = s.activePlayer, legal = getLegalActions(s, viewer), o = observe(s, viewer, undefined, legal), t = table(o, net.rows, own, legal), off = t.off; played = t.twin?.get(played) ?? played; let d = t.d;
+  let cap = 120; if (whole(s)) { turns = 999; cap = 1500; worlds *= 3; } const viewer = s.activePlayer, legal = getLegalActions(s, viewer), o = observe(s, viewer, undefined, legal), t = table(o, net.rows, own, legal), off = t.off; played = t.twin?.get(played) ?? played; let d = t.d;
   if (!off.some((a) => a.actionId === played)) { off.push(findOfferedAction(legal, played)!); d = look(o, off, net.rows, own); } if (!d) return; // a move the bot would not even consider
   const root = await net.score(d), at = off.findIndex((a) => a.actionId === played), order = off.map((_, i) => i).sort((a, b) => root.probs[b]! - root.probs[a]!);
   if (order[0] === at && root.probs[at]! > 0.97) return;
@@ -22,7 +24,7 @@ export async function judge(net: Player, s: GameState, played: string, own: List
   await Promise.all(Array.from({ length: worlds }, async (_, m) => {
     try {
       const z = imagine(s, viewer, legal, `${seed}/${s.revision}/${m}`, k, w, guess), here = getLegalActions(z, viewer), same = tried.map((i) => findOfferedAction(here, off[i]!.actionId)); if (same.some((a) => !a)) return;
-      const r = await Promise.all(same.map(async (a) => { const seen: Seen = {} as Seen; const v = await follow(net, z, a!, viewer, own, turns, 120, seen); return { v, z: seen }; })); tried.forEach((i, j) => got.get(i)!.push(r[j]!));
+      const r = await Promise.all(same.map(async (a) => { const seen: Seen = {} as Seen; const v = await follow(net, z, a!, viewer, own, turns, cap, seen); return { v, z: seen }; })); tried.forEach((i, j) => got.get(i)!.push(r[j]!));
     } catch { /* an imagined position the engine cannot play on */ }
   }));
   const n = got.get(at)!.length; if (n < 2) return;
