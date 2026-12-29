@@ -1,10 +1,10 @@
-// memory-test.ts games [seed]: what a player keeps in mind (memory.ts), in games played at random with lists that search a lot.
+// memory-test.ts games [seed]: what a player keeps in mind (memory.ts), in games played at random, two out of three with Franky or Buggy, who search a lot, against any Leader.
 // 1. It is true, and nothing a player put under the deck knowingly is missing. 2. Rule 1: from a position the player cannot tell apart, after a move that looks the same to them, they remember the same; also when the opponent put their cards away in another order.
 // 3. A shuffle leaves nothing. 4. The odds of a draw count only the cards that can still come.
 // memory-test.ts FILE.json MOVE CARD: a saved match; how often CARD is in the next 5 cards at that move, as imagined with and without memory.
 import { strict as assert } from "node:assert"; import { readFileSync } from "node:fs";
 import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core";
-import { resolveMatchDecks } from "@one-piece-sim/decks"; import type { LegalAction, PlayerId } from "@one-piece-sim/protocol"; import { LEADERS } from "./meta.js"; import { FIELD, Rng, imagine, knowledge, memories } from "./imagine.js"; import { advance, remember } from "./memory.js";
+import { resolveMatchDecks } from "@one-piece-sim/decks"; import type { LegalAction, PlayerId } from "@one-piece-sim/protocol"; import { FIELD, Rng, imagine, knowledge, memories } from "./imagine.js"; import { advance, remember } from "./memory.js";
 const [what = "40", b = "memory", card = ""] = process.argv.slice(2), sides = ["p1", "p2"] as const, step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
 /** How often one of `n` cards on top of the deck is `c`, in positions imagined for the player. */
 const odds = (s: GameState, v: PlayerId, c: string, n: number, recall: boolean, times: number) => { const L = getLegalActions(s, v), k = knowledge(s, v, L, recall); let hit = 0; for (let i = 0; i < times; i++) if (imagine(s, v, L, `odds${i}`, k).players[v].deck.slice(0, n).some((x) => x.cardNumber === c)) hit++; return hit / times; };
@@ -15,7 +15,7 @@ if (what.endsWith(".json")) {
   for (const id of actions.slice(0, Number(b))) s = advance(s, findOfferedAction(getLegalActions(s, s.activePlayer), id)!);
   const v = s.activePlayer, d = s.players[v].deck, m = memories.get(s)![v]!; console.log(JSON.stringify({ turn: s.turn, player: v, deck: d.length, life: s.players[v].life.length, placed: d.map((x) => (m.id.has(x.instanceId) ? m.id.get(x.instanceId) : "?")).join(" "), without: odds(s, v, card, 5, false, 4000), with: odds(s, v, card, 5, true, 4000), right: exact(s, v, card, 5) }, null, 1)); process.exit(0);
 }
-const n = { moves: 0, twins: 0, orders: 0, spied: 0, own: 0, ownKnown: 0, foePublic: 0, kept: 0, groups: 0, shuffles: 0, odds: 0 }, bad: Record<string, number> = {}, fail = (m: string) => { bad[m.slice(0, 220)] = (bad[m.slice(0, 220)] ?? 0) + 1; };
+const every = Object.keys(FIELD), n = { moves: 0, twins: 0, orders: 0, spied: 0, own: 0, ownKnown: 0, foePublic: 0, kept: 0, groups: 0, shuffles: 0, odds: 0 }, bad: Record<string, number> = {}, fail = (m: string) => { bad[m.slice(0, 220)] = (bad[m.slice(0, 220)] ?? 0) + 1; };
 const deck = (l: string, x: Record<string, number>) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) });
 const view = (s: GameState, v: PlayerId) => { const { stateHash, ...o } = observe(s, v, undefined, getLegalActions(s, v)) as any; return JSON.stringify(o); };
 /** What is remembered, by place and not by serial number. */
@@ -27,7 +27,7 @@ const told = (s: GameState, v: PlayerId) => { const at = new Map<string, string>
   if (Math.abs(w - 0.395) > 0.03 || Math.abs(o - 0.494) > 0.03) fail(`the case of the 11 cards: ${w} with memory, ${o} without`); console.log(`the 11 cards put under: ${(100 * w).toFixed(1)}% with memory (right: 39.5), ${(100 * o).toFixed(1)}% without (49.4)`);
 }
 for (let i = 0; i < Number(what); i++) {
-  const r = new Rng(`${b}${i}`), two = [i & 1 ? "OP18-021" : "OP09-042", LEADERS[i % LEADERS.length]!], lists = two.map((l) => FIELD[l]![r.int(FIELD[l]!.length)]![1]); let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]!), p2: deck(two[1]!, lists[1]!), seed: `${b}${i}`, startingPlayer: i & 2 ? "p2" : "p1" } as any);
+  const r = new Rng(`${b}${i}`), two = [[every[r.int(every.length)]!, "OP18-021", "OP09-042"][i % 3]!, every[r.int(every.length)]!], lists = two.map((l) => FIELD[l]![r.int(FIELD[l]!.length)]![1]); let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]!), p2: deck(two[1]!, lists[1]!), seed: `${b}${i}`, startingPlayer: i & 2 ? "p2" : "p1" } as any);
   for (let k = 0; s.phase !== "finished" && k < 1500; k++) {
     const p = s.activePlayer, L = getLegalActions(s, p), a = L[r.int(L.length)]!, t = advance(s, a); n.moves++;
     for (const v of sides) {

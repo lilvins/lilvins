@@ -30,18 +30,24 @@ function next(s: GameState, t: GameState, v: PlayerId): Memory {
   // Some searches take the cards they look at out of the deck until the choice is made.
   const e = s.pendingEffect as { playerId?: PlayerId; revealed?: { instanceId: string; cardNumber: string }[] } | undefined, held = new Map((e?.playerId === v ? e.revealed ?? [] : []).map((c) => [c.instanceId, c.cardNumber]));
   const seen = (x: string) => { const w = was.get(x); return w && !w.hidden ? w.card : held.get(x) ?? known().id.get(x); };
-  const lost = new Set<string>(), forget = (test: (x: string, w: Spot) => boolean) => { for (const [x, w] of was) if (test(x, w)) lost.add(x); };
+  const shown = new Map<string, string>(), lost = new Set<string>(), forget = (test: (x: string, w: Spot) => boolean) => { for (const [x, w] of was) if (test(x, w)) lost.add(x); };
   const ids = (z: GameState, p: PlayerId) => z.players[p].deck.map((c) => c.instanceId);
   for (const p of sides) {
     const a = ids(s, p), b = ids(t, p), moved = movedIn(a, b);
     // Nothing else in a game draws lots and changes the order of a deck. A few cards may come out of a shuffle as they were.
     if (JSON.stringify(s.rngState) !== JSON.stringify(t.rngState) && (moved.length || b.length < 9)) for (const x of [...a, ...b]) lost.add(x);
-    else if (foeActs) for (const x of moved) lost.add(x);
+    else if (moved.length) {
+      if (foeActs) for (const x of moved) lost.add(x);
+      // Turned over and put away in one go, without a choice: the log says which, from the top.
+      const top = s.players[p].deck.slice(0, moved.length), said = (t.events.slice(s.events.length) as any[]).filter((e) => e.type === "card-revealed" && e.playerId === p && (e.visibleTo === undefined || e.visibleTo === v)).map((e) => e.cardNumber);
+      if (top.every((c) => moved.includes(c.instanceId)) && said.some((_, i) => top.every((c, j) => said[i + j] === c.cardNumber))) for (const c of top) shown.set(c.instanceId, c.cardNumber);
+    }
   }
   // The opponent chose among cards the player could not see: any of them may be the one that went.
   if (foeActs && s.pendingEffect) { const about = named(s.pendingEffect), whole = [(s.pendingEffect as any).choice?.selector?.zone ?? []].flat() as string[]; forget((x, w) => w.hidden && (about.has(x) || whole.some((z) => w.at === `${foe} ${z}`))); }
   for (const [x, n] of now) { const w = was.get(x); if (w?.hidden && n.hidden && w.at === `${foe} hand` && n.at !== w.at) forget((_, y) => y.at === w.at); }
   const id = new Map<string, string>(), mixed: Memory["mixed"] = [], under = new Map<string, string[]>();
+  if (shown.size > 1 && foeActs) mixed.push({ ids: [...shown.keys()].sort(), cards: [...shown.values()].sort() }); else for (const [x, c] of shown) id.set(x, c);
   for (const [x, c] of old?.id ?? []) if (now.get(x)?.hidden && !lost.has(x)) id.set(x, c);
   for (const [x, n] of now) {
     if (!n.hidden || lost.has(x) || id.has(x)) continue; const w = was.get(x), came = w?.at !== n.at; if (!came && !s.pendingEffect) continue; if (n.at === `${foe} hand` && w?.hidden !== false) continue;
