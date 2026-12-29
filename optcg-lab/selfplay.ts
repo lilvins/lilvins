@@ -10,8 +10,10 @@ import { Net, table } from "./net.js";
 import { META, LEADERS } from "./meta.js";
 import { FIELD, Rng, imagine, knowledge, listWeights } from "./imagine.js";
 import { follow } from "./search.js";
+import { ALL } from "./leaders.js";
+import { pickLeader, pickList as worldList } from "./drawing.js";
 type List = Record<string, number>;
-const cfg = { par: 32, gamma: 0.995, lam: 0.5, turnlam: 0.95, vlam: 0.95, field: 0.5, twist: 0, leaders: LEADERS as string[], greedy: 0.5, ways: 1, side: 0.3, habit: 0, ponder: 0, tries: 4, soft: 0.03, trust: 0.6, ...JSON.parse(process.argv[2] ?? "{}") };
+const cfg = { par: 32, gamma: 0.995, lam: 0.5, turnlam: 0.95, vlam: 0.95, field: 0.5, twist: 0, leaders: LEADERS as string[], greedy: 0.5, ways: 1, side: 0.3, world: 0, habit: 0, ponder: 0, tries: 4, soft: 0.03, trust: 0.6, ...JSON.parse(process.argv[2] ?? "{}") };
 /** A decision in flat arrays: as nested lists, tens of thousands of them would fill the memory. */
 interface Flat { global: Float32Array; cards: Float32Array; options: Float32Array; nc: number; no: number }
 const flat = (d: CompactDecision): Flat => { const f = (x: readonly (readonly number[])[]) => { const w = x[0]?.length ?? 0, a = new Float32Array(x.length * w); x.forEach((r, i) => a.set(r, i * w)); return a; }; return { global: Float32Array.from(d.global), cards: f(d.cards), options: f(d.options), nc: d.cards.length, no: d.options.length }; };
@@ -22,8 +24,11 @@ const busy = new Map<Net, number>(), kept = new Map<string, Net>(), tally = { ga
 const held: { d: CompactDecision; ok: (s: any) => void }[] = [];
 const ask = (d: CompactDecision): Promise<{ probs: Float32Array; value: number }> => (open ? learner.score(d) : new Promise((ok) => held.push({ d, ok })));
 const deck = (l: string, x: List) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) });
+/** `world` > 0: that share of the seats go to the ten common Leaders and the rest to the other 98 (drawing.ts). */
+const pickTwo = (r: Rng) => (cfg.world ? [pickLeader(r, cfg.world), pickLeader(r, cfg.world)] : [cfg.leaders[r.int(cfg.leaders.length)]!, cfg.leaders[r.int(cfg.leaders.length)]!]);
 /** With chance `twist` a list has one to four cards changed for others of its leader's pool, so that the network also learns to play unusual lists. */
 function pickList(l: string, r: Rng): List {
+  if (cfg.world) return worldList(l, r, cfg.twist);
   const f = FIELD[l]!, x = { ...(r.unit() < cfg.field ? f[r.int(f.length)]![1] : META[l]!.list) };
   if (r.unit() < cfg.twist) for (let k = 1 + r.int(4); k--; ) { const out = Object.keys(x)[r.int(Object.keys(x).length)]!, into = META[l]!.pool[r.int(META[l]!.pool.length)]!; if (into !== out && (x[into] ?? 0) < 4) { if (!--x[out]!) delete x[out]; x[into] = (x[into] ?? 0) + 1; } }
   return x;
@@ -51,7 +56,7 @@ async function ponder(s: GameState, legal: LegalAction[], off: LegalAction[], pr
   const t = Float32Array.from(probs); tried.forEach((i, j) => (t[i] = (mass * w[j]!) / sum)); tally.lessons++; if (tried[w.indexOf(Math.max(...w))] !== order[0]) tally.changed++; return t;
 }
 async function game() {
-  const me = `${order.seed}/${id++}`, r = new Rng(me), two = [cfg.leaders[r.int(cfg.leaders.length)]!, cfg.leaders[r.int(cfg.leaders.length)]!], lists = two.map((l) => pickList(l, r));
+  const me = `${order.seed}/${id++}`, r = new Rng(me), two = pickTwo(r), lists = two.map((l) => pickList(l, r));
   let u = r.unit(), foe: (typeof league)[number] | undefined; for (const m of league) { if ((u -= m.share) < 0) { foe = m; break; } }
   const rulesSeat = !foe && u < (order.rules ?? 0), seat = r.int(2), greedy = r.unit() < cfg.greedy, bot = rulesSeat ? new RegistryRulesAgent(two[seat]!) : undefined; // `seat` is the opponent's, when there is one
   const habits = [0, 1].map((p) => (r.unit() < cfg.habit ? pickHabit(r, lists[p]!) : undefined));
@@ -70,7 +75,7 @@ async function game() {
         else if (other && greedy) q.probs.forEach((v, i) => { if (v > q.probs[pick]!) pick = i; }); else { let z = r.unit(); while (pick < off.length - 1 && (z -= q.probs[pick]!) > 0) pick++; }
         a = off[pick]!; const teach = !other && !habit && cfg.ponder && s.phase !== "mulligan" && r.unit() < cfg.ponder * (Math.max(...q.probs) > 0.97 ? 0.25 : 1) ? await ponder(s, legal, off, q.probs, lists[p]!, r) : undefined;
         const odds = Math.max(q.probs[pick]!, 1e-9), ratio = habit ? odds / chance : 1; // a move much likelier for the network than for the habit is left to the games without habits
-        if (!other) mine.push({ vw: 1, own: Math.min(1, ratio), use: ratio > 1.25 ? 0 : ratio, ...(teach ? { teach } : {}), d: flat(d), pick, logp: Math.log(odds), value: q.value, adv: 0, ret: 0, seat: p, lead: LEADERS.indexOf(two[p]!), foe: LEADERS.indexOf(two[1 - p]!) });
+        if (!other) mine.push({ vw: 1, own: Math.min(1, ratio), use: ratio > 1.25 ? 0 : ratio, ...(teach ? { teach } : {}), d: flat(d), pick, logp: Math.log(odds), value: q.value, adv: 0, ret: 0, seat: p, lead: ALL.indexOf(two[p]!), foe: ALL.indexOf(two[1 - p]!) });
       }
     }
     s = applyOfferedAction(s, toGameAction(a, s.revision), a).state;
@@ -88,7 +93,7 @@ async function game() {
 /** A game in which every turn is played in several ways from the same position (same decks in the same order), each until the turn ends. A way is judged by how much better its end looks than the ends of the others:
  * the luck they share (the draw, a bad forecast) cancels out, and that is most of the noise (vine-test.ts). The game goes on from one of the ways, taken by chance. */
 async function vine() {
-  const me = `${order.seed}/${id++}`, r = new Rng(me), two = [cfg.leaders[r.int(cfg.leaders.length)]!, cfg.leaders[r.int(cfg.leaders.length)]!], lists = two.map((l) => pickList(l, r)), at = two.map((l) => LEADERS.indexOf(l));
+  const me = `${order.seed}/${id++}`, r = new Rng(me), two = pickTwo(r), lists = two.map((l) => pickList(l, r)), at = two.map((l) => ALL.indexOf(l));
   let u = r.unit(), foe: (typeof league)[number] | undefined; for (const m of league) { if ((u -= m.share) < 0) { foe = m; break; } }
   const seat = r.int(2), greedy = r.unit() < cfg.greedy, habits = [0, 1].map((p) => (r.unit() < cfg.habit ? pickHabit(r, lists[p]!) : undefined)); if (foe) busy.set(foe.net, (busy.get(foe.net) ?? 0) + 1);
   let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]!), p2: deck(two[1]!, lists[1]!), seed: me, startingPlayer: r.int(2) ? "p2" : "p1" } as any); const path: Row[] = [], aside: Row[] = [];
