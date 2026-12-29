@@ -1187,7 +1187,7 @@ index 4219c22..6f83ab0 100644
 -  const openingStage = openingStageOf(deck.leader, instances, db);
 +  // The hand is drawn after the choice: see continueOpeningStages.
 +  const waits =
-+    askStage && db.facts(deck.leader).rules.openingStageType !== undefined;
++    askStage && db.facts(deck.leader).rules.openingStageType !== "";
 +  const openingStage = waits
 +    ? undefined
 +    : openingStageOf(deck.leader, instances, db);
