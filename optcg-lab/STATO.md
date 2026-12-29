@@ -318,6 +318,25 @@ Più tentativi, più severità: al tentativo k l'intervallo lascia fuori 0,05 ·
 - Se non passa, ai bot resta W e il risultato si scrive lo stesso.
 - Limite già noto: 7.006 lezioni non avevano dato guadagno, e imitare il pianificatore può insegnarne anche gli errori.
 
+**Le varianti, scritte il 29 dicembre alle 22:20 UTC, prima di allenare.** Lo studio parte appena le partite sono calcolate (scelta dell'utente), ma fino alla fine della maratona sul sito non si tocca niente dei bot. Controllo dei dati e domande dello studio in `misure/maratona.md`: 2.430 partite rigiocate uguali su 2.430, 441.352 scelte, 42.639 (9,7%) in cui la mossa giocata non è la preferita di W.
+
+Comune a tutte (`maratona.py`):
+- Si parte da W. Le righe sono le scelte delle partite non tenute fuori; la rete riceve quello che vedeva il giocatore in quel momento, e nient'altro.
+- *Righe che insegnano*: il bersaglio è 0,8 sulla mossa da imparare e 0,2 sulle probabilità di W. *Righe che tengono fermo*: tutte le altre, con bersaglio le probabilità di W. È il vincolo: dove non c'è niente da imparare la rete deve restare W. Ogni gruppo di 512 righe è per metà del primo tipo e per metà del secondo, quindi una riga che insegna pesa circa dieci volte una che tiene fermo.
+- Leader: le righe che insegnano si estraggono con probabilità inversa a quante ne ha quel Leader, fra un terzo e tre volte la mediana.
+- Valore: bersaglio l'esito della partita per chi muove (+1, −1), su tutte le righe, con peso un quarto di quello della mossa. La mossa non impara mai dall'esito.
+- Mulligan cambiati: li decide solo un gusto, quindi tengono fermo.
+- Passo 3e-5, gradiente tagliato a 0,5, si usa la media dei pesi lungo il percorso, come in `learn.py`. Ogni 100 passi si misura sulla parte tenuta fuori: errore sulle righe che insegnano, distanza da W sulle altre, errore del valore sull'esito. Ci si ferma quando l'errore sulle righe che insegnano non scende più per tre misure di fila, e si tiene la misura migliore. Al massimo 2.000 passi.
+- Prima: 200 scelte imparate a memoria in pochi minuti. Se non ci riesce, c'è un errore nel codice.
+
+Le varianti:
+- **A**: insegna ogni scelta in cui la mossa del pianificatore non è la preferita di W, tranne quelle che un gusto può aver deciso (il bot ha un gusto e il gusto preferisce la mossa giocata): quelle pesano zero.
+- **B**, la candidata principale: come A, ma insegna solo le scelte in cui la mossa del pianificatore resta migliore rivalutata su carte coperte nuove (`maratona.ts judge`: 4 distribuzioni nuove di ciò che il giocatore non vedeva, il turno come è stato giocato contro il turno come lo giocherebbe W dallo stesso punto, poi W per entrambi fino alla fine del turno avversario; differenza media sopra zero). Qui il gusto non serve escluderlo: lo giudica la rivalutazione. Le scelte che non reggono tengono fermo.
+- **C**: B più le lezioni di `lessons.ts` fatte con W su partite nuove; un quarto delle righe che insegnano in ogni gruppo viene da lì, con il bersaglio di `learn.py`.
+- **D**, solo se serve: media dei pesi fra W e la migliore delle tre.
+
+Giudizio, come scritto sopra: setaccio di 600 partite a variante contro W (`gate.py dev`, semi `sieve`), le due migliori alle 2.400 di sviluppo (semi `dev`, mai quelli dell'esame), e con almeno il 51,5% un solo esame. In più, prima di dare la rete ai bot: 200 partite con il pianificatore sopra la rete nuova contro il pianificatore sopra W, stesse liste e mescolate; l'intervallo al 95% non deve stare tutto sotto il 50% (con 200 partite il margine è di circa 7 punti: è un controllo contro un peggioramento grosso, non una prova di guadagno).
+
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
 Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
