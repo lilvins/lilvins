@@ -10,3 +10,4 @@
 - Migliorata = l'intervallo di conferma (livello 97%, `k` = 1) sta tutto sopra zero. Si riportano tutti e dieci, anche chi peggiora, e la media dei dieci.
 - Una lista tenuta si rimisura una volta, 1200 e 1200 partite nuove, contro quella di partenza: quel numero è il guadagno vero, perché chi passa la conferma di solito sembra un po' meglio di quello che è.
 - Se con dieci prove una sola passa di poco, può essere fortuna: a caso ne passa circa una ogni 65 prove.
+- Scritto prima di rigiocare: la prova è finita con le regole di prima di G32. Le cinque liste tenute si rimisurano una volta con il motore corretto e i bot di oggi, 1200 e 1200 partite nuove (`seed` = `dieci-regole`), livello 95%. Vale questo numero; chi non sta sopra zero torna alla lista di partenza.
