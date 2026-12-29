@@ -3,7 +3,7 @@
 **Fatto (29 dicembre, sera), da unire e pubblicare**, in `page/evento.ts`:
 - `#errori`: registro degli errori, dal Laboratorio; filtri per tipo, bot e stato. Ogni voce apre il replay su quella mossa (`#watch-ID:MOSSA`), che la segna in rosso con la mossa migliore. Gli errori di un bot stanno anche nel suo profilo.
 - `#season`: resoconto e classifiche passate, anche nei profili. Il testo lo conta `world/season.py`: nessun numero scritto a mano.
-- `#maratona`: conto alla rovescia, turno, partite in corso, classifica viva, regole. In prima pagina da 12 ore prima a 6 ore dopo.
+- `#maratona`: partita in evidenza, tutte quelle in corso, ricerca, classifica viva con posizioni prese e perse, bot da seguire (restano nel browser). La pagina di una partita dice turno, posizioni e punti in palio, e alla fine porta alla prossima. In prima pagina i primi tre.
 
 **Formati**: le pagine leggono quelli del motore (`w_events`, `w_seasons/rN`, `seasonStart`). Fino a 20 partite la forza non si mostra.
 
