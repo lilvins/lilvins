@@ -53,3 +53,14 @@ Una riga JSON per partita, compressa in `misure/matchup-<giro>-<pezzo>.jsonl.gz`
 `{"h": Leader di chi gioca, "f": avversario, "s": 1 se da primo, "w": 1|0|null, "t": turni, "l": [Vite mie, sue], "o": [mano iniziale tenuta], "p": {"starve-6": [w, turno in cui cambia], ...}}`. In `p` ci sono solo i modi che hanno cambiato almeno una mossa.
 
 `matchup.py` legge tutti i pezzi e scrive `world/plans.json`: `{"OP09-042": {"OP18-021": {...}}}`.
+
+## Come si lancia
+
+Aggiunto il 29 dicembre 2026, prima del giro largo. Il criterio qui sopra non è cambiato.
+
+- `matchup.ts` gioca, `modes.json` contiene i dieci modi. Seme del giro largo: `70e2863389c633b6`. Un terzo a testa, con SHARD 0/3, 1/3 e 2/3:
+  `NET=<rete> SHARD=0/3 AT_ONCE=20 nohup ./run.sh matchup.ts $PWD/misure largo 4 70e2863389c633b6 > <log> 2>&1 &`
+- Prima serve `./setup.sh`, che mette le regole di adesso. `misure/matchup-largo-<pezzo>.json` dice con quale rete, regole e modi si è giocato: i pezzi si sommano solo se coincidono. La rete ha sha256 che comincia per `4ecbf9c37dcc4de0`.
+- Lo stesso comando riprende da dove era rimasto. Un file nuovo ogni 12 minuti.
+- Costo misurato: circa 0,6 secondi a partita su 4 processori, con tutti i dieci modi. Un terzo del giro largo (15.552 partite) dura circa 3 ore.
+- `edge` conta corpi, mezza Vita e mezza carta in mano; "in vantaggio" vuol dire almeno 1. I modi 2, 3 e 5 smettono di trattenersi quando gli attaccanti pronti sono più delle Vite avversarie, cioè quando si può chiudere. Per `starve-big` la carta più cara è il Personaggio più caro che le liste di quel Leader giocano di solito, non la lista vera dell'avversario.
