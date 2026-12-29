@@ -139,3 +139,11 @@ Avviata il 29 dicembre 2026 su scelta dell'utente anche se la fase 3 non è supe
 - La pagina online mostra ogni mossa del bot con la carta e una frase, usa il tavolo con le animazioni e, a fine partita, tutte le carte viste in ogni ricerca (prese, prendibili, non valide). Le immagini si aggiungono solo in locale (`--art`) e non stanno nel repo.
 - Liste fisse: Franky 1º a Parigi (12 dicembre), Buggy Top 4 a un regional del 29 novembre. Hope (EB02-031) è coperta da tre test nuovi dell'Arbitro sul testo ufficiale, ma non è nel motore di controllo e la rete non si è allenata a giocarla.
 - Letale: il bot non ha ancora un controllo dedicato. Il pianificatore prova 16 modi di giocare il turno in poche mani immaginate, quindi può mancare una linea vincente. Studiato OPTCGLab (optcglab.com): prova ogni ordine di attacco contro ogni mano possibile contata per counter 0/1000/2000, con difesa ottima. Per sua stessa dichiarazione non modella eventi counter, effetti delle carte e contrattacco. Da riprendere: ordini di attacco completi e mani pesate; da aggiungere, con il nostro motore: eventi counter, blocker, Trigger ed effetti veri.
+
+## Mondo simulato: prima strategia da confermare (29 dicembre 2026)
+
+Le strategie sono dati (`optcg-lab/tactics.json`): una voce nuova arriva a tutti i bot senza riallenare la rete. `world.ts` gioca le stesse partite con e senza la strategia.
+
+- **Prova esplorativa** (rete sola, 48 coppie, Franky secondo contro Buggy): cercare il Luffy da 4 con il mulligan e tenere solo mani che lo hanno già: +20,8 ±12,9 punti. Tenere anche mani con una carta che lo cerca: +12,5 ±13,7. Senza toccare il mulligan: +6,2 ±6,8.
+- **Prova esplorativa, Buggy contro Franky** (72 coppie per strategia): starvare +1,4 ±11,9; attaccare prima di giocare −5,6 ±8,5; solo faccia −9,7 ±11,0; solo board −2,8 ±10,9. Nessuna decisa.
+- **Criterio, scritto prima della misura finale:** `hunt-luffy-hard` è confermata, per la rete sola, se su 800 coppie con un seme mai usato l'intervallo al 95% della differenza sta tutto sopra lo zero. Una sola misura, senza ripeterla.
