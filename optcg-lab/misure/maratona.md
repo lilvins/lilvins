@@ -20,7 +20,7 @@
 
 ## Le sei domande, scritte prima di guardare i numeri
 
-Scritte il 29 dicembre alle 22:10 UTC, quando di queste partite conoscevo solo i totali qui sopra. Gli intervalli sono al 95%; dove le scelte di una stessa partita non sono indipendenti l'unità è la partita. Dove si fanno molti confronti insieme (108 Leader) vale la correzione di Benjamini-Hochberg al 5%.
+Scritte il 29 dicembre alle 21:05 UTC, quando di queste partite conoscevo solo i totali qui sopra. Gli intervalli sono al 95%; dove le scelte di una stessa partita non sono indipendenti l'unità è la partita. Dove si fanno molti confronti insieme (108 Leader) vale la correzione di Benjamini-Hochberg al 5%.
 
 1. **Dove il pianificatore cambia più spesso la mossa della rete.** Quota di scelte in cui la mossa giocata non è la preferita di W, per tipo di scelta:
    - *mulligan*; qui il pianificatore non entra, quindi una differenza può venire solo da un gusto;
