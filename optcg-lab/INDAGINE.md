@@ -18,7 +18,7 @@ Il numero è quindi: quanti punti di vittoria guadagnerebbe a partita un giocato
 - E. *Fine turno*: chiuso troppo presto, o una mossa di troppo prima di chiudere.
 - F. *Mano iniziale* (giudicata direttamente a fine partita, 48 posizioni) e Trigger.
 
-**Misura.** Seme ``, estratto al momento, usato una volta sola. 120 partite, stesso procedimento dell'esplorazione. Intervalli sulle partite (i due giocatori di una partita insieme).
+**Misura.** Seme `831881df0778eb9d`, estratto al momento, usato una volta sola. 120 partite, stesso procedimento dell'esplorazione. Intervalli sulle partite (i due giocatori di una partita insieme).
 1. *Il bot regala punti con scelte singole*: confermato se il totale ha l'intervallo al 95% tutto sopra lo zero.
 2. *Dove*: una famiglia costa se il suo intervallo, corretto per 6 prove (z = 2,64), sta tutto sopra lo zero. L'ordine delle famiglie si legge solo dalla conferma. Si riportano tutte, anche quelle che non passano.
 3. L'esplorazione non entra nei numeri della risposta; la somma delle due si riporta a parte, dichiarata.
