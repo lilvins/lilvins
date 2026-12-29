@@ -7,7 +7,7 @@ import { WasmNet, flatten, rowsOf, scores, widths, type Pack, type Player, type 
 import { HandModel, Rng } from "../imagine.js";
 import { offers } from "../search.js";
 import { PLAN, Planner } from "../plan.js";
-import { review } from "../review.js";
+import { REVIEW, review, type Stage, type Verdict } from "../review.js";
 import { say, why, type Told } from "./say.js";
 import { lookAt, publicly } from "./seen.js";
 
@@ -55,10 +55,13 @@ function openHand(save: any, seat: PlayerId) {
 }
 async function judge(save: any, seat: PlayerId, id: number, told: Told) {
   const states = follow(save), mine = save.actions.map((played: string, index: number) => ({ index, state: states[index]!, played })).filter((x: any) => x.state.activePlayer === seat && getLegalActions(x.state, seat).length > 1);
-  const report = (v: Awaited<ReturnType<typeof review>>) => ({ mistakes: v.map((x) => { const s = states[x.index]!; return { index: x.index, turn: x.turn, phase: s.phase, played: say(s, x.played.action, told), best: say(s, x.best.action, told), before: x.best.win, after: x.best.win - x.cost, cost: x.cost, margin: x.margin, why: why(s, x.played.action, x.best.action, x.played.after, x.best.after) }; }), choices: mine.map((x: any) => { const s: GameState = x.state, a = findOfferedAction(getLegalActions(s, seat), x.played)!; return { index: x.index, turn: s.turn, text: say(s, a, told) }; }) });
-  return report(await review(net, mine, list(save.config, seat), `${save.config.seed}/review`, undefined, (done, of) => self.postMessage({ id, done, of }), (v) => self.postMessage({ id, part: report(v) })));
+  const report = (v: Verdict[], stage?: Stage) => ({ ...(stage ? { stage } : { v: REVIEW }), mistakes: v.map((x) => { const s = states[x.index]!; return { index: x.index, turn: x.turn, phase: s.phase, played: say(s, x.played.action, told), best: say(s, x.best.action, told), before: x.best.win, after: x.best.win - x.cost, cost: x.cost, margin: x.margin, why: why(s, x.played.action, x.best.action, x.played.after, x.best.after), ...(s.turnPlayerId === seat && s.phase !== "mulligan" ? { rest: x.best.rest } : {}), ...(x.far ? { far: x.far } : x.turns > 99 ? { far: { cost: x.cost, margin: x.margin, worlds: x.worlds } } : {}) }; }), choices: mine.map((x: any) => { const s: GameState = x.state, a = findOfferedAction(getLegalActions(s, seat), x.played)!; return { index: x.index, turn: s.turn, text: say(s, a, told) }; }) });
+  return report(await review(calm, mine, list(save.config, seat), `${save.config.seed}/review`, undefined, (done, of) => self.postMessage({ id, done, of }), (v, stage) => self.postMessage({ id, part: report(v, stage) })));
 }
-async function answer(m: any) { const actionId = await move(m.save, m.level); return { id: m.id, actionId, told: publicly(follow(m.save).at(-1)!, actionId) }; }
+/** The network for an analysis: it waits while the bot has a move to make in a match. */
+let moving: Promise<unknown> | undefined;
+const calm: Player = { get rows() { return net.rows; }, get hands() { return net.hands; }, async score(d) { while (moving) await moving; return net.score(d); } };
+async function answer(m: any) { const due = move(m.save, m.level), wait = (moving = due.catch(() => undefined)); let actionId: string; try { actionId = await due; } finally { if (moving === wait) moving = undefined; } return { id: m.id, actionId, told: publicly(follow(m.save).at(-1)!, actionId) }; }
 self.onmessage = async ({ data: m }: MessageEvent) => {
   if (m.kind === "helper") { const w = await WasmNet.load(m.wasm, m.pack, m.raw), port: MessagePort = m.port; port.onmessage = ({ data }) => port.postMessage(w.runBatch(data)); port.postMessage("ready"); return; }
   if (m.kind === "bot") { await Promise.all(m.ports.map((p: MessagePort) => new Promise<void>((ok) => (p.onmessage = () => ok())))); net = new PoolNet(m.ports, rowsOf(m.pack as Pack), widths(m.pack), m.hands ? new HandModel(m.hands) : undefined); self.postMessage({ ready: m.ports.length }); return; }
