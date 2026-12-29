@@ -18,7 +18,7 @@ export function lookAt(states: readonly GameState[], actions: readonly string[],
   return who === seat || took.length || can.size ? { source, cards, can: [...can.values()], took } : null;
 }
 const VERB: Record<string, string> = { tenere: "tiene", prendere: "prende", chiudere: "chiude", dare: "dà", restituire: "restituisce", mettere: "mette", scegliere: "sceglie" };
-const tells = (x: string) => x.replace(/^(non )?(\w+)/, (_, no = "", v: string) => no + (VERB[v] ?? v.replace(/re$/, "")));
+export const tells = (x: string) => x.replace(/^(non )?(\w+)/, (_, no = "", v: string) => no + (VERB[v] ?? v.replace(/re$/, "")));
 /** A move of the bot as the person across may be told it: only what the table shows. `card` is the picture to show, `size` how long it deserves. */
 export function publicly(s: GameState, id: string): { text: string; card: string | null; small: boolean } | null {
   const { a, events } = run(s, id), at = (n: string, small = false) => ({ text: tells(say(s, a, "across")), card: n, small }), me = s.players[s.activePlayer], held = (x: string) => [...me.board, ...(me.stage ? [me.stage] : []), ...me.hand].find((c) => c.instanceId === x)?.cardNumber ?? (x.endsWith("-leader") ? me.leaderCardNumber : null);

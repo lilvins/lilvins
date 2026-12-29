@@ -4,7 +4,7 @@ import type { GameState } from "@one-piece-sim/engine-core";
 import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
 export type Kind = "face" | "board" | "develop" | "guard";
 export interface When { /** my Leader */ leader?: string; /** the opponent's Leader */ foe?: string; /** the opponent has at least this much Life */ foeLife?: number; /** I have at least this much Life */ life?: number; turnMin?: number; turnMax?: number; /** I went second */ second?: boolean; /** I still have an attack to make */ canAttack?: boolean }
-export interface Tactic { say: string; source: string; when?: When; /** keep an opening hand only with one of these cards */ keep?: string[]; /** a Kind, or "play:CARD" (put it in play) and "take:CARD" (pick it when an effect offers cards) */ lean: Partial<Record<string, number>> }
+export interface Tactic { say: string; source: string; when?: When; /** the turn to choose after winning the die roll */ start?: "first" | "second"; /** keep an opening hand only with one of these cards */ keep?: string[]; /** a Kind, or "play:CARD" (put it in play) and "take:CARD" (pick it when an effect offers cards) */ lean: Partial<Record<string, number>> }
 export const read = (file: string): Record<string, Tactic> => JSON.parse(readFileSync(file, "utf8")).tactics;
 export function kind(a: LegalAction, me: PlayerId): Kind | undefined {
   if (a.type === "attack") return a.targetInstanceId.endsWith("-leader") ? "face" : "board"; if (a.type === "play-card" || a.type === "activate-main") return "develop"; if (a.type === "counter" || a.type === "block" || a.type === "activate-counter-event") return "guard"; return;

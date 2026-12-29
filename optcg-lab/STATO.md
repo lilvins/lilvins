@@ -155,6 +155,32 @@ Le strategie sono dati (`optcg-lab/tactics.json`): una voce nuova arriva a tutti
 - **Misura finale (600 coppie nuove): criterio superato.** La nostra Buggy contro Franky vince il 23,7% da prima e il 34,7% da seconda: **+11,0 punti, da +6,3 a +15,8**. È la prima strategia confermata. Vale per la rete sola; al simulatore pubblico Buggy, contro tutti i mazzi insieme, va meglio da prima (56% contro 45%), quindi non va estesa agli altri matchup.
 - **Difetto trovato giocando:** l'analisi dopo la partita giudicava i mulligan guardando avanti un solo turno, quindi contava i Personaggi in campo e non la curva. Ora una mano iniziale si giudica giocando le partite fino in fondo (`review.ts`, `opening.ts`).
 
+## Mondo dei bot: popolazione e stili (29 dicembre 2026)
+
+`world/bots.json` descrive 24 bot, uno per riga: Leader, lista vera da torneo, stile, tattiche, livello. Usano tutti la stessa rete, quindi una rete o una tattica migliore arriva a tutti senza riallenare. `colony.ts` li fa giocare in coppe da 5 turni alla svizzera più finali a otto; `colony_pack.py` e `page/world-build.ts` ne fanno la pagina.
+
+**Criterio, scritto prima della misura** (`colony.ts check`, 40 partite per Leader, 10 Leader, seme estratto al momento, una volta sola): con le stesse mescolate, ogni stile sposta la sua abitudine nella direzione dichiarata rispetto allo stesso bot senza stile, con intervallo al 95% corretto per 5 prove (z = 2,58) che non tocca lo zero:
+- aggressivo: meno attacchi ai Personaggi; controllo: più attacchi ai Personaggi; paziente: meno attacchi al Leader entro il turno 6; incassatore: meno counter e blocchi con 3 o più Vite; muro: più counter e blocchi con 3 o più Vite.
+- livelli: il debole vince meno del forte e il medio sta in mezzo, con l'intervallo della differenza debole meno forte tutto sotto lo zero.
+- nessuno stile sopra un terzo della popolazione (oggi 4 bot su 24 ciascuno).
+
+Quanto distano fra loro i giocatori veri non l'ho ancora misurato: il confronto con la realtà resta aperto.
+
+**Risultato** (400 partite per ogni riga, seme a02b768df42c943c):
+
+| Stile | Abitudine | Senza | Con | Differenza (99%) | | Vittorie con lo stile (95%) |
+|---|---|---|---|---|---|---|
+| aggressivo | attacchi ai Personaggi | 3,32 | 0,68 | da −3,12 a −2,16 | superato | −14,5 (da −19,2 a −9,8) |
+| controllo | attacchi ai Personaggi | 3,32 | 8,68 | da +4,78 a +5,94 | superato | −19,5 (da −24,2 a −14,8) |
+| paziente | attacchi al Leader entro il turno 6 | 2,46 | 0,00 | da −2,61 a −2,31 | superato | −14,2 (da −19,8 a −8,7) |
+| incassatore | difese con 3 o più Vite | 3,76 | 0,66 | da −3,54 a −2,66 | superato | −3,5 (da −7,5 a +0,5) |
+| muro | difese con 3 o più Vite | 3,76 | 6,90 | da +2,65 a +3,62 | superato | −2,2 (da −7,0 a +2,5) |
+
+- Gli stili si vedono dalle mosse. Portati all'estremo, tre su cinque costano molto contro tutti i mazzi: solo faccia, solo campo e starvare sempre. Non dice che siano sbagliati in un matchup preciso.
+- **Livelli: criterio non superato.** Contro il forte, medio −2,2 (da −5,1 a +0,6) e debole −3,0 (da −7,1 a +1,1). La rete è troppo sicura: anche quando sceglie a caso fra le mosse plausibili ripete quasi sempre la preferita.
+
+**Livelli, secondo tentativo.** Quando sbaglia, il bot ora sceglie quasi alla pari fra tutte le mosse (probabilità elevate a 0,2). Prova esplorativa, 120 partite: errori nel 15% delle scelte −18,3 ±9,3, nel 30% −25,0 ±9,7. Scelti medio 6% e debole 15%. Stesso criterio di prima, 40 partite per Leader, seme nuovo, una volta sola: debole meno forte tutto sotto lo zero, medio in mezzo.
+
 ## Deck builder nella pagina (29 dicembre 2026)
 
 - "Modifica lista" accanto al mazzo: copie, ricerca, filtri, curva dei costi, counter, più liste con un nome, importa ed esporta come testo. Il bot non ne sa nulla: continua a dedurre la lista dalle carte giocate.

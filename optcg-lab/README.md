@@ -83,6 +83,18 @@ Trovati confrontando i motori e con i test dell'Arbitro, poi controllati sui tes
 | OP15-071, OP15-070, P-084 | un Character annullato riprendeva l'effetto da un'altra copia, o ignorava un divieto imposto da un'altra carta |
 | OP15-058, OP15-118, OP15-032, OP18-021, OP18-060, OP18-059, OP18-072, OP18-078, ST31-005, OP09-078, OP13-001, OP13-076, OP04-016, OP15-074/075/076/078 | riscritte parola per parola: scelte che il motore faceva da solo |
 
+## Il mondo dei bot
+
+24 bot giocano coppe fra loro, ognuno con un mazzo, uno stile e un livello. La rete è una sola per tutti.
+
+- `world/bots.json`: la popolazione. Per cambiare un bot si cambia la sua riga.
+- `tactics.json`: le strategie, come dati: quando valgono e quanto pesano. Una nuova voce si può dare subito a qualunque bot.
+- `./run.sh colony.ts cups DA A SEME`: gioca le coppe (con `SHARD=0/4` … `3/4` in parallelo, 40 coppe in circa 8 minuti su 4 processori).
+- `python3 colony_pack.py CARTELLA COPPE.jsonl…`, poi `./run.sh page/world-build.ts CARTELLA`: la pagina con classifica, scheda di ogni bot e partite da rivedere. `node page/world-test.mjs CARTELLA PORTA` la prova e controlla che le partite rigiocate finiscano come registrate.
+- `./run.sh colony.ts check PARTITE 0 SEME` e `colony_check.py`: gli stili si vedono dalle mosse?
+
+La forza dei bot si calcola su tutte le partite insieme, quindi non dipende dall'ordine. Quello che succede nel mondo è un'ipotesi sul gioco vero, non una prova.
+
 ## Dove il testo lascia un dubbio
 
 Letture scelte da noi, da ricontrollare su OPlay nella fase 5:
