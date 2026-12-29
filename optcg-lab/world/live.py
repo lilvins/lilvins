@@ -2,7 +2,7 @@
 
   live.py serve ENGINE_DIR WORK --bots b02,b09 --minutes 60    the server: keeps the world, passes the messages, plays the trials
   live.py KEY COMMAND ...                                      what an agent calls; `live.py KEY help` says it all
-  live.py finish WORK OUT [ENGINE]                                puts what they did into the world's documents (as tick.py next does)
+  live.py finish WORK OUT ENGINE TALK                             puts what they did into the world's documents (as tick.py next does)
   live.py exam WORK [PAIRS]                                    each bot as it is now against itself as it was, new shuffles
 
 An agent has the key of one bot and sees what its player would: the public ladder, its own list and matches, the messages of the rooms it is in. Matches still to come are never told. Messages and trials bear the hour at which they really happen."""
@@ -237,14 +237,7 @@ def serve(a):
 def exam(work, pairs):
     """The bot of now against the same opponents as the bot of before, on shuffles nobody has seen."""
     X = tick.load(work + "/live.json"); W = tick.World(X["world"])
-    if engine: # the world went on, or was played again, while they were awake: only what they did is brought into it
-        N, was = tick.World(tick.engine(engine)), X["start"]; N.own.update(W.own); N.minds.update(W.minds)
-        for b, s in was.items():
-            x, y = W.by[b], N.by[b]
-            if x["plans"] != s["plans"]: y["plans"] = [p for p in y["plans"] if p not in s["plans"] or p in x["plans"]] + [p for p in x["plans"] if p not in s["plans"] and p not in y["plans"]]
-            assert x["cards"] == s["cards"], "a changed list has to be brought by hand"
-        assert {g["id"]: sorted(g["members"]) for g in W.groups} == {g["id"]: sorted(g["members"]) for g in N.groups}, "the groups changed: bring them by hand"; W = N
-     W.r = __import__("random").Random(secrets.token_hex(8)); W.bench = tick.Bench(); W.now = W.until; seed = secrets.token_hex(8); rows, all_ = {}, []
+    W.r = __import__("random").Random(secrets.token_hex(8)); W.bench = tick.Bench(); W.now = W.until; seed = secrets.token_hex(8); rows, all_ = {}, []
     for b in X["bots"]:
         x = W.by[b]; s = X["start"][b]
         if s["cards"] == x["cards"] and s["plans"] == x["plans"]: rows[b] = dict(same=True); all_.append([0.0] * pairs); continue
@@ -254,10 +247,21 @@ def exam(work, pairs):
     out = dict(seed=seed, pairs=pairs, bots=rows, mean=dict(diff=round(100 * m, 1), low=round(100 * (m - h), 1), high=round(100 * (m + h), 1))); json.dump(out, open(work + "/exam.json", "w"), indent=1); print(json.dumps(out, indent=1))
 
 
-def finish(work, out, engine=None):
+def finish(work, out, engine=None, talks=None):
     """Messages, trials, lists and groups go into the documents; the ladder already written stays as it is."""
-    X = tick.load(work + "/live.json"); W = tick.World(X["world"]); now = int(time.time() * 1000) // MIN * MIN; ids = {}
+    X = tick.load(work + "/live.json"); W = tick.World(X["world"])
+    if engine: # the world went on, or was played again, while they were awake: only what they did is brought into it
+        N, was = tick.World(tick.engine(engine)), X["start"]; N.own.update(W.own); N.minds.update(W.minds)
+        for b, s in was.items():
+            x, y = W.by[b], N.by[b]
+            if x["plans"] != s["plans"]: y["plans"] = [p for p in y["plans"] if p not in s["plans"] or p in x["plans"]] + [p for p in x["plans"] if p not in s["plans"] and p not in y["plans"]]
+            assert x["cards"] == s["cards"], "a changed list has to be brought by hand"
+        assert {g["id"]: sorted(g["members"]) for g in W.groups} == {g["id"]: sorted(g["members"]) for g in N.groups}, "the groups changed: bring them by hand"; W = N
+    now = int(time.time() * 1000) // MIN * MIN; ids = {}
     for a in ("r", "bench", "facts"): W.__dict__.pop(a, None)
+    said = {q: d["msgs"] for q, d, v in tick.rows(talks) if v == W.docs.get("w_talk/" + q) or sys.exit("the chat on the site has other versions: read again")} if talks else {}
+    for q in {str(m["at"] // tick.TALK) for m in X["msgs"]} - W.talk.keys(): # the engine forgets old rooms, but a document is always written whole
+        assert q in said or f"w_talk/{q}" not in W.docs, f"w_talk/{q} is on the site: give the db_list of w_talk, or its messages would be lost"; W.talk[q] = said.get(q, [])
     for k, m in enumerate(X["msgs"]): W.talk.setdefault(str(m["at"] // tick.TALK), []).append(dict(id=f"L{X['t0'] // 1000}-{k}", **m))
     for q in W.talk.values(): q.sort(key=lambda m: m["at"])
     for T, t in X["tests"].items():
@@ -271,7 +275,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "serve": serve(a[1:])
     elif a[0] == "exam": exam(a[1], int(a[2]) if len(a) > 2 else 240)
-    elif a[0] == "finish": finish(*a[1:4])
+    elif a[0] == "finish": finish(*a[1:5])
     else:
         for k in range(60):
             try: print(urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{PORT}", data=json.dumps(a if len(a) > 1 else a + ["help"]).encode()), timeout=170).read().decode()); break
