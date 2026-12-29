@@ -16,6 +16,8 @@ const use = process.env.LEADERS === "all" ? Object.keys(FIELD) : (process.env.LE
 type List = Record<string, number>;
 const nets = new Map<string, Net>(), load = async (d: string) => { if (!nets.has(d)) nets.set(d, await Net.load(d, 1, Number(process.env.BATCH ?? 32))); return nets.get(d)!; };
 type Bot = (s: GameState, legal: LegalAction[], own: List, rng: Rng, seed: string) => Promise<LegalAction>;
+/** An option the bot does not know is an error: ignored, it would make two equal bots play each other. */
+const option = (x: string, known: object): [string, number] => { const [k, v] = x.split("=") as [string, string]; if (!(k in known) || !Number.isFinite(Number(v))) throw new Error(`unknown option ${x}`); return [k, Number(v)]; };
 async function bot(spec: string): Promise<Bot> {
   const [head, dir = process.env.MODEL!] = spec.split("@") as [string, string?], [kind, rest] = [head.split(":")[0]!, head.split(":").slice(1).join(":")];
   if (kind === "random") return async (_s, legal, _o, rng) => legal[rng.int(legal.length)]!;
@@ -23,8 +25,8 @@ async function bot(spec: string): Promise<Bot> {
   const net = await load(rest && kind !== "search" && kind !== "plan" ? rest : dir);
   if (kind === "net") return async (s, legal, own) => (await choose(net, observe(s, s.activePlayer, undefined, legal), own)).action;
   if (kind === "dice") return async (s, legal, own, rng) => { const x = await choose(net, observe(s, s.activePlayer, undefined, legal), own); if (!x.score) return x.action; let z = rng.unit(), i = 0; while (i < x.offered.length - 1 && (z -= x.score.probs[i]!) > 0) i++; return x.offered[i]!; };
-  if (kind === "plan") { const o: PlanOptions = { ...PLAN, ...Object.fromEntries(rest.split(",").filter(Boolean).map((x) => { const [k, v] = x.split("="); return [k, Number(v)]; })) }, by = new Map<string, Planner>(); return async (s, legal, own, _r, seed) => { const id = `${seed}/${s.activePlayer}`; if (!by.has(id)) by.set(id, new Planner(net, own, o)); return by.get(id)!.choose(s, seed, undefined, legal); }; }
-  if (kind === "search") { const o: SearchOptions = { ...DEFAULTS, ...Object.fromEntries(rest.split(",").filter(Boolean).map((x) => { const [k, v] = x.split("="); return [k, Number(v)]; })) }; return async (s, legal, own, _r, seed) => (await think(net, s, own, seed, o, undefined, legal)).action; }
+  if (kind === "plan") { const o: PlanOptions = { ...PLAN, ...Object.fromEntries(rest.split(",").filter(Boolean).map((x) => option(x, PLAN))) }, by = new Map<string, Planner>(); return async (s, legal, own, _r, seed) => { const id = `${seed}/${s.activePlayer}`; if (!by.has(id)) by.set(id, new Planner(net, own, o)); return by.get(id)!.choose(s, seed, undefined, legal); }; }
+  if (kind === "search") { const o: SearchOptions = { ...DEFAULTS, ...Object.fromEntries(rest.split(",").filter(Boolean).map((x) => option(x, DEFAULTS))) }; return async (s, legal, own, _r, seed) => (await think(net, s, own, seed, o, undefined, legal)).action; }
   throw new Error(`unknown bot ${spec}`);
 }
 const bots = [await bot(A), await bot(B)] as const, deck = (l: string, x: List) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) });

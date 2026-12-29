@@ -6,7 +6,7 @@ import { Net } from "./net.js"; import { LEADERS } from "./meta.js"; import { FI
 const [games = "10", seed = "mind"] = process.argv.slice(2), net = await Net.load(process.env.NET ?? process.env.MODEL!, 1, 32); let checked = 0, moved = 0, broken = 0; const leaks: string[] = [];
 async function play(g: number) {
   const two = [LEADERS[g % LEADERS.length]!, LEADERS[(g * 3 + 1 + Math.floor(g / 10)) % LEADERS.length]!], r = new Rng(`${seed}-${g}`), lists = two.map((l) => FIELD[l]![r.int(FIELD[l]!.length)]![1]), deck = (l: string, x: any) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) });
-  const pair = () => lists.map((l) => new Planner(net, l, { ...PLAN, ways: 4, second: 1, third: 2 })), A = pair(), B = pair(); let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]), p2: deck(two[1]!, lists[1]), seed: `${seed}-${g}`, startingPlayer: g & 1 ? "p2" : "p1" } as any);
+  const pair = () => lists.map((l) => new Planner(net, l, { ...PLAN, brew: Number(process.env.BREW ?? PLAN.brew), ways: 4, second: 1, third: 2 })), A = pair(), B = pair(); let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]), p2: deck(two[1]!, lists[1]), seed: `${seed}-${g}`, startingPlayer: g & 1 ? "p2" : "p1" } as any);
   for (let k = 0; s.phase !== "finished" && k < 1500; k++) {
     const p = s.activePlayer, q = p === "p1" ? "p2" : "p1", at = p === "p1" ? 0 : 1, L = getLegalActions(s, p); let a = L[0]!;
     if (L.length > 1) {

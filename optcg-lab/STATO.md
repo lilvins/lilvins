@@ -422,3 +422,21 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 **Correzione (`rebuild` in `imagine.ts`, opzione `brew`):** la lista immaginata può contenere carte che le liste note non hanno, tante di più quante più carte mostrate sono state una sorpresa. Su semi di sviluppo (`dev1`, 240 partite) `brew=0.06` è il migliore di tre valori.
 
 **Prova finale, scritta prima di lanciarla:** `brew=0.06`; stima con 800 partite, seme `e2521c96c277f`; partite con 720 partite, seme `g958b28f97d5f`, `NEW=1 LEADERS=all LISTS=field`. La stima mette insieme i due gruppi con lista cambiata, e i due con lista nota.
+
+**Quella prova non vale, errore mio.** Girava su una copia dei file fatta in fretta, e `run.sh` copiava solo i file con la data più recente: nella cartella eseguita erano rimasti `plan.ts` e `search.ts` di prima, che ignoravano `brew`. Le 720 partite (50,4% ±2,3) erano fra due bot uguali, e la stima ha usato 0,12 invece di 0,06. Controllate le altre misure fatte su copie: la memoria e il controllo preliminare usavano i file giusti. Ora `run.sh` confronta il contenuto e `arena.ts` rifiuta le opzioni che non conosce.
+
+**Prova finale, rifatta da capo:** stesso criterio e stesse dimensioni, `brew=0.06`, semi nuovi: stima `e89beffad11e1`, partite `g26263e3d06b8`. Prima di lanciarla si controlla che i file eseguiti siano quelli del repo.
+
+**La prima mano era vuota: corretto** (stessa riga di `7949ace` su `claude/optcg-fondo-mazzo`, qui senza il resto di quel ramo). Da `247358f` 107 Leader su 108 decidevano il mulligan con zero carte; i bot cambiavano sempre, e dopo il cambio la mano era giusta.
+
+- Sulle 1.682 partite nel sito (`world-check.ts`): prima ne finivano come registrate 1.251, ora 1.368. Risanate 117, tutte precedenti all'errore; nessuna nuova rottura. Quelle della maratona pubblicate, 1.215, tornano tutte. Le 314 che restano sono di prima di altre correzioni alle regole.
+- Lo sparring online non ha mai avuto l'errore: è costruito da `192acc8`.
+- Nessun test lo vedeva perché l'Arbitro gioca con `ruleChecks.everyChoice` spento. Ora c'è `arbitro/H-mano.test.ts`, che lo accende.
+- Cambia la firma delle regole, da `dc7f66` a `3c2b58`: i risultati di una maratona giocati prima e dopo non si uniscono.
+- Aperti, con e senza questa correzione: 11 test dell'Arbitro falliti in G33, G34, G36 e G38.
+
+**Fine della maratona e finali.** L'utente ha saltato alla fine: ha vinto Tramontana (Buggy), 23 su 30, davanti a Bonaccia (Franky) e Attivo (Rocks); quattro Rocks nei primi otto. Le finali, al meglio delle tre con le regole corrette (`3c2b58`), sono 18 partite, `world/playoff-check.py` senza errori.
+
+- Il primo lancio è stato interrotto dal limite di tempo prima di scrivere: nessun risultato visto, rigiocato da capo con altri mescolamenti.
+- Mulligan: nella maratona 966 scelte su 972 (un pezzo) erano un cambio; nelle finali 27 su 36. Ora la scelta c'è, ma cambiare tre mani su quattro è molto: **da misurare** se è giusto.
+- Otto bot e tre partite a serie non dicono chi è più forte: è uno spettacolo, non una misura.
