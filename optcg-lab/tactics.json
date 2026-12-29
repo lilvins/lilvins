@@ -1,5 +1,5 @@
 {
-  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play.",
+  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play. 'off' marks a way to play that is only a style: carried to the extreme it costs games, so no bot proposes it as an idea.",
   "tactics": {
     "face": {
       "it": "Attacca quasi sempre il Leader, non i Personaggi",
@@ -8,7 +8,8 @@
       "lean": {
         "face": 6,
         "board": -6
-      }
+      },
+      "off": true
     },
     "board": {
       "it": "Pulisce prima il campo, poi va sul Leader",
@@ -17,7 +18,8 @@
       "lean": {
         "board": 6,
         "face": -6
-      }
+      },
+      "off": true
     },
     "starve": {
       "it": "Starva: fino al turno 6 non attacca il Leader finché ha 3 o più Vite",
@@ -29,7 +31,8 @@
       },
       "lean": {
         "face": -14
-      }
+      },
+      "off": true
     },
     "attack-first": {
       "it": "Prima fa gli attacchi, poi gioca le carte",
@@ -51,7 +54,8 @@
       },
       "lean": {
         "guard": -10
-      }
+      },
+      "off": true
     },
     "guard-life": {
       "it": "Difende le Vite fin dall'inizio con counter e bloccanti",
@@ -62,7 +66,8 @@
       },
       "lean": {
         "guard": 6
-      }
+      },
+      "off": true
     },
     "hunt-luffy": {
       "it": "Contro Buggy, da secondo, tiene solo mani con il Luffy da 4 o con chi lo cerca",

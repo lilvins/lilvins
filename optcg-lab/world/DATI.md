@@ -8,7 +8,7 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 - Gli elenchi annidati (`moves`, `tape`, `hist`) sono testo JSON.
 
 ## `w_now/state`
-`{ v:1, at, until, start, placement, bots, bot, season, seasonEnds, next: { title, at } | null }`
+`{ v:1, at, until, start, placement, bots, bot, rules, season, seasonEnds, next: { id, title, at } | null }`
 `at`: quando è stato scritto. `until`: fin dove il mondo è già scritto. `start`: quando il mondo è nato. `placement`: partite di piazzamento giocate tutte insieme prima di aprire. `bot`: versione della rete.
 
 ## `w_people/N` (N da 0 a 7, il bot numero k sta in k % 8)
@@ -28,13 +28,13 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 | `plans` | id delle strategie usate (`tactics.json`, campo `it` per il testo) |
 
 ## `w_play/Q` (Q = parte intera di ms / 900000: un quarto d'ora)
-`{ v:1, bot, games: [ ... ] }`, le partite che iniziano in quel quarto d'ora:
+`{ v:1, games: [ ... ] }`, le partite che iniziano in quel quarto d'ora:
 `{ id, kind: "ranked" | "test" | "cup", start, end, pace, a, b, da, db, first, won, turns, la, lb, moves, tape, test?, cup?, round? }`. `won` è `null` se la partita non ha un vincitore
 - `a` gioca come `p1`, `b` come `p2`. `first`, `won`: 0 per `a`, 1 per `b`. `da`, `db`: punti presi o persi (solo ranked).
 - `la`, `lb`: chiave della lista in `w_decks`. `seed` della partita = `id`.
 - `moves`: posto di ogni mossa tra quelle legali, o il suo id. `tape`: `[[mossa, turno, Vite a, Vite b, Personaggi a, Personaggi b], ...]`.
 - La mossa `i` si vede a `start + i * pace`. `end` arriva 15 secondi dopo l'ultima.
-- `bot` è anche la versione delle regole: se non è quella della pagina la partita può non rigiocarsi. Si mostra solo `tape`.
+- Ogni partita ha anche `bot` (versione della rete) e `rules` (versione delle regole). La pagina è costruita con `__RULES__`: se è diversa la partita può non rigiocarsi, e si mostra solo `tape`.
 
 Si tengono 5 giorni.
 
@@ -51,6 +51,9 @@ Una sessione di prova di un gruppo:
 - `games`: partite veloci, non mostrate, con le stesse mescolate con e senza l'idea. `diff, low, high`: punti percentuali e intervallo al 95%. `all`: tutte le prove di quell'idea messe insieme, anche di altri gruppi.
 - `shown`: le poche partite della sessione che si possono guardare. Sono in più, non entrano nel conto.
 - Si vede da `start`; numeri e verdetto solo da `end`.
+
+## `w_cups/ID`
+`{ v:1, title, start, end, entrants: [{ id, deck, pts, help, place }], rounds: [{ name, start, end, games: [id partita] }], champion }`. 32 iscritti: i primi 24 della ladder e 8 scelti dai gruppi. Cinque turni alla svizzera, poi `quarti`, `semifinale`, `finale`. Le partite stanno in `w_play` con `kind: "cup"`. Classifica, piazzamenti e campione si ricavano dalle partite già finite: `entrants` e `champion` valgono solo da `end`.
 
 ## `w_talk/Q6` (Q6 = parte intera di ms / 21600000: sei ore)
 `{ v:1, msgs: [{ id, at, room, who, text, re?, ref? }] }`
