@@ -1,9 +1,10 @@
-// maratona.ts '{"mode":"scan"|"judge","out":DIR,"dirs":[...],"shard":"0/4",...}': the matches of the marathon (world/evento/bN: part-*.jsonl with the lists, *.jsonl.gz with the results), played again move by move.
+// maratona.ts '{"mode":"scan"|"judge"|"die"|"test","out":DIR,"dirs":[...],"shard":"0/4",...}': the matches of the marathon (world/evento/bN: part-*.jsonl with the lists, *.jsonl.gz with the results), played again move by move.
 // scan: checks that every match ends as it was recorded, and at every choice asks the network (NET) what it would have played. Writes OUT/scan-I.jsonl, a line per match ({t:"g",...}) and one per choice (an array, see `line`),
 //   and OUT/rows-I-NNNN.{json,bin}: what the network saw at each choice, in the format of lessons.ts with the move made in `pick`, for maratona.py. The result of the match goes in `z` for the value only.
 // judge: every choice where the move made is not the network's favourite (mulligans apart) is tried again on `deals` new deals of what the player could not see: the turn as it was played from there on, against the network's own way
 //   from the same point, both then played on by the network until `turns` turns have ended. OUT/judge-I.jsonl: [match, move, deals, mean difference, spread, mean of the network's way]. Rule 1: nothing of the real hidden cards is used.
 // die: the choices absurd.ts calls "die" (the last blow let through with a Blocker that would have stopped it): the block played instead, on `deals` new deals, and then the network for both to the end of the match. OUT/die-I.jsonl: [match, move, deals, wins, W's forecast].
+// test: rule 1 for the judge and for what the network is shown, on `want` choices taken by chance (`share` of the changed ones): see `check`. Exit 1 if anything depends on a card the player could not see.
 // A tenth of the matches, chosen by id (`held`), is never trained on.
 import { gunzipSync } from "node:zlib"; import { createHash } from "node:crypto"; import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, writeFileSync, writeSync } from "node:fs";
 import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core";
@@ -13,7 +14,7 @@ import { Net, table } from "./net.js"; import { flatten } from "./net-core.js";
 import { deck, waysOf, type Side } from "./bout.js"; import { kind, liking } from "./tactics.js"; import { absurd } from "./absurd.js"; import { ALL } from "./leaders.js";
 import { imagine, knowledge, listWeights } from "./imagine.js"; import { offers } from "./search.js"; import { follows, nameOf } from "./lessons.js";
 
-const cfg = { mode: "scan", out: "", dirs: [] as string[], shard: "0/1", par: 12, chunk: 2048, /** judge */ deals: 4, turns: 2, lam: 0.7, only: 0, ...JSON.parse(process.argv[2] ?? "{}") };
+const cfg = { mode: "scan", out: "", dirs: [] as string[], shard: "0/1", par: 12, chunk: 2048, /** judge */ deals: 4, turns: 2, lam: 0.7, only: 0, /** test */ want: 300, share: 0.02, ...JSON.parse(process.argv[2] ?? "{}") };
 const [sh, of] = cfg.shard.split("/").map(Number) as [number, number]; mkdirSync(cfg.out, { recursive: true });
 export const codeOf = (id: string) => parseInt(createHash("sha256").update(id).digest("hex").slice(0, 7), 16), heldOut = (id: string) => codeOf(id) % 10 === 0;
 const TYPES = ["mulligan-decision", "play-card", "resolve-effect", "attach-don", "activate-main", "attack", "block", "counter", "activate-counter-event", "resolve-trigger", "pass"], PHASES = ["mulligan", "main", "block", "counter", "trigger", "finished"];
@@ -55,6 +56,25 @@ async function run(s: GameState, me: PlayerId, own: Record<string, number>, plan
     const r = await net.score(d), v = my ? r.value : -r.value; while (on.length < turns && s.turn > from + on.length) on.push(v); if (on.length >= turns) return sum(); if (n > 150 * turns) { on.push(v); return sum(); }
     let a = off[top(r.probs)]!; if (my && s.turn === from) { const f = follows(s, off, plan, left); if (f) a = f.a; } s = step(s, a);
   }
+}
+
+/** One choice in `deals` new deals of what `me` cannot see: the turn as it was played (`plan`) against the network's own way. [deals that worked, mean difference, spread, mean of the network's way]. */
+async function judge(s0: GameState, L: LegalAction[], me: PlayerId, own: Record<string, number>, feat: Float32Array | undefined, plan: readonly string[], id: string, deal: typeof imagine = imagine): Promise<[number, number, number, number] | undefined> {
+  const kn = knowledge(s0, me, L, true), w = listWeights(s0.players[me === "p1" ? "p2" : "p1"].leaderCardNumber, kn.seen), guess = feat ? net.hands?.guess(feat) : undefined, got: ([number, number] | undefined)[] = [];
+  await Promise.all(Array.from({ length: cfg.deals }, async (_, j) => { try { const z = deal(s0, me, L, `judge/${id}/${j}`, kn, w, guess), [a, b] = await Promise.all([run(z, me, own, plan, cfg.turns, cfg.lam), run(z, me, own, [], cfg.turns, cfg.lam)]); got[j] = [a - b, b]; } catch { counts.broken++; } }));
+  const ok = got.filter((x): x is [number, number] => !!x), ds = ok.map((x) => x[0]), base = ok.map((x) => x[1]); if (!ds.length) return undefined;
+  const md = ds.reduce((x, y) => x + y, 0) / ds.length, sd = ds.length > 1 ? Math.sqrt(ds.reduce((x, y) => x + (y - md) ** 2, 0) / (ds.length - 1)) : 0; return [ds.length, +md.toFixed(5), +sd.toFixed(5), +(base.reduce((x, y) => x + y, 0) / base.length).toFixed(5)];
+}
+// ---- test: rule 1 for what is learnt from these matches. The same choice from the true position and from one where every card its player cannot see has been dealt again, from another likely list too:
+// what the network sees, the moves offered and the judge's numbers must be the same to the last digit. Counter-proof: a judge that looks at the true cards instead of dealing again must be caught.
+const cheat: typeof imagine = (s, me, legal, seed) => ({ ...s, seed, rngState: imagine(s, me, legal, seed).rngState }), T = { checked: 0, moved: 0, cheats: 0, caught: 0, none: 0, leaks: [] as string[], leaders: new Set<string>() };
+async function check(g: Game, k: number, s0: GameState, L: LegalAction[], me: PlayerId, own: Record<string, number>, t: ReturnType<typeof table>, feat: Float32Array | undefined, plan: readonly string[]) {
+  if (T.checked >= cfg.want || codeOf(`${g.id}/${k}`) % 1000 >= 1000 * cfg.share) return; T.checked++;
+  const q: PlayerId = me === "p1" ? "p2" : "p1", id = `${g.id}/${k}`, z0 = imagine(s0, me, L, `test/${id}/other`), Lz = getLegalActions(z0, me), tz = table(observe(z0, me, undefined, Lz), net.rows, own, Lz), at = `match ${g.gid} move ${k} (${s0.phase})`;
+  const hid = (x: GameState) => [x.players[q].hand, x.players[me].deck, x.players[q].deck, x.players[q].life].flat().map((c) => c.cardNumber).join(); if (hid(s0) !== hid(z0)) T.moved++; T.leaders.add(g.a.leader); T.leaders.add(g.b.leader);
+  if (JSON.stringify(tz.d) !== JSON.stringify(t.d)) T.leaks.push(`${at}: what the network sees`); if (JSON.stringify(tz.off) !== JSON.stringify(t.off)) T.leaks.push(`${at}: the moves offered`);
+  const fz = tz.d ? (await net.score(tz.d)).feat : undefined, [a, b, c, e] = await Promise.all([judge(s0, L, me, own, feat, plan, id), judge(z0, Lz, me, own, fz, plan, id), judge(s0, L, me, own, feat, plan, id, cheat), judge(z0, Lz, me, own, fz, plan, id, cheat)]);
+  if (!a) T.none++; if (JSON.stringify(a) !== JSON.stringify(b)) T.leaks.push(`${at}: the judge, ${JSON.stringify(a)} and ${JSON.stringify(b)}`); if (c || e) { T.cheats++; if (JSON.stringify(c) !== JSON.stringify(e)) T.caught++; }
 }
 
 /** Plays `a` and then the network's favourite moves for both, to the end of the match: 1 if `me` wins. */
@@ -106,19 +126,18 @@ async function game(g: Game) {
   const won = s.winner === "p1" ? 0 : s.winner === "p2" ? 1 : null, same = ok && s.phase === "finished" && won === g.won && s.turn === g.turns && s.players.p1.life.length === g.life[0] && s.players.p2.life.length === g.life[1]; counts.games++; if (same) counts.same++;
   for (const [key, t] of seenTurn) { const i = key.startsWith("p1") ? 0 : 1; n.turnsOwn[i]!++; if (t.off) { n.offered[i]!++; if (t.hit) n.faceTurns[i]!++; } }
   if (cfg.mode === "scan") { put({ t: "g", id: g.id, gid: g.gid, held, same, a: g.a.id, b: g.b.id, la: g.a.leader, lb: g.b.leader, ta: g.a.taste ?? [], tb: g.b.taste ?? [], first: g.first, won: g.won, turns: g.turns, life: g.life, moves: g.moves.length, ...n }); for (const l of lines) put(l); return; }
-  if (!same || cfg.mode !== "judge") return;
+  if (!same || (cfg.mode !== "judge" && cfg.mode !== "test")) return;
   // judge: each choice that departs from the network's favourite, in new deals
   for (let k = 0; k < steps.length; k++) {
     const p = steps[k]!; if (!p.asked || p.s.phase === "mulligan") continue; const { s: s0, L, m, me } = p, own = who[me].cards, t = table(observe(s0, me, undefined, L), net.rows, own, L); if (!t.d) continue;
     const r = await net.score(t.d), fav = top(r.probs); let at = t.off.findIndex((a) => a.actionId === m.actionId); if (at < 0) { const tw = t.twin?.get(m.actionId); if (tw) at = t.off.findIndex((a) => a.actionId === tw); } if (at < 0 || at === fav) continue;
     // the turn as it went on from here: my own choices, by name
     const plan: string[] = []; if (s0.turnPlayerId === me) { for (let j = k; j < steps.length && steps[j]!.s.turn === s0.turn; j++) { const q = steps[j]!; if (q.me === me && q.asked) plan.push(nameOf(q.s, q.m)); } } else plan.push(nameOf(s0, t.off[at]!));
-    const kn = knowledge(s0, me, L, true), w = listWeights(s0.players[me === "p1" ? "p2" : "p1"].leaderCardNumber, kn.seen), guess = r.feat ? net.hands?.guess(r.feat) : undefined, ds: number[] = [], base: number[] = [];
-    await Promise.all(Array.from({ length: cfg.deals }, async (_, j) => { try { const z = imagine(s0, me, L, `judge/${g.id}/${k}/${j}`, kn, w, guess), [a, b] = await Promise.all([run(z, me, own, plan, cfg.turns, cfg.lam), run(z, me, own, [], cfg.turns, cfg.lam)]); ds.push(a - b); base.push(b); } catch { counts.broken++; } }));
-    if (!ds.length) continue; const md = ds.reduce((x, y) => x + y, 0) / ds.length, sd = ds.length > 1 ? Math.sqrt(ds.reduce((x, y) => x + (y - md) ** 2, 0) / (ds.length - 1)) : 0; counts.judged++;
-    put([g.gid, k, ds.length, +md.toFixed(5), +sd.toFixed(5), +(base.reduce((x, y) => x + y, 0) / base.length).toFixed(5)]);
+    if (cfg.mode === "test") { await check(g, k, s0, L, me, own, t, r.feat, plan); continue; }
+    const v = await judge(s0, L, me, own, r.feat, plan, `${g.id}/${k}`); if (!v) continue; counts.judged++; put([g.gid, k, ...v]);
   }
-  put({ t: "g", gid: g.gid, done: 1 });
+  if (cfg.mode === "judge") put({ t: "g", gid: g.gid, done: 1 });
 }
 await Promise.all(Array.from({ length: cfg.par }, async () => { while (next < mine.length) { const g = mine[next++]!; if (done.has(g.gid)) continue; try { await game(g); } catch (e) { console.error(g.id, String(e).slice(0, 300)); counts.broken++; } if (counts.games % 50 === 0) console.error(JSON.stringify({ ...counts, secs: Math.round((performance.now() - t0) / 1000) })); } }));
+if (cfg.mode === "test") { const ok = !T.leaks.length && T.checked > 0 && T.moved > T.checked * 0.9 && T.caught > T.cheats * 0.5; console.log(JSON.stringify({ checked: T.checked, leaders: T.leaders.size, hiddenCardsMoved: T.moved, withoutVerdict: T.none, leaks: T.leaks.length, examples: T.leaks.slice(0, 5), cheatingJudgeCaught: `${T.caught} of ${T.cheats}`, ok }, null, 1)); await new Promise((done) => process.stdout.write("", done)); process.exit(ok ? 0 : 1); }
 flush(); console.log(JSON.stringify({ shard: cfg.shard, ...counts, rows: written, secs: Math.round((performance.now() - t0) / 1000) })); await new Promise((ok) => process.stdout.write("", ok)); process.exit(0);

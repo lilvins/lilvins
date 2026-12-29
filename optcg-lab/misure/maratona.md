@@ -16,6 +16,8 @@
 | Scelte in cui la mossa giocata non è la preferita di W | 42.639, il 9,7% |
 | Mosse giocate che la rete non si vedeva offrire | 0 |
 
+**Regola 1 sui dati nuovi** (`maratona.ts` con `"mode":"test"`, 200 scelte cambiate prese a caso in 81 partite, 64 Leader). La stessa scelta dalla posizione vera e da una in cui ogni carta che il giocatore non vedeva è stata ridistribuita, anche da un'altra lista probabile: ciò che la rete vede, le mosse offerte e i numeri del giudice sono uguali all'ultima cifra in 200 casi su 200. Controprova: un giudice che guarda le carte vere invece di ridistribuire è stato scoperto in 199 casi su 200. Le lezioni della variante C vengono da `lessons.ts`, che ha già il suo test (`lessons-test.ts`).
+
 **Parte tenuta fuori.** Un decimo delle partite, scelto per id prima di ogni conto: quelle in cui le prime 7 cifre esadecimali di sha256(id), lette come numero, sono divisibili per 10. Non entrano mai nell'allenamento: servono solo a fermarlo.
 
 ## Le sei domande, scritte prima di guardare i numeri
