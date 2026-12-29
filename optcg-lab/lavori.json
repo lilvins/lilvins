@@ -17,6 +17,10 @@
           "text": "Quattro livelli, analisi degli errori, mani e ricerche del bot a fine partita, deck builder con liste salvate."
         },
         {
+          "title": "Replay delle partite",
+          "text": "Ogni partita si rivede sul tavolo a giocate intere: chi attacca chi, potenze a confronto, counter, esito e perché. Linea del tempo, riassunto di ogni turno, momenti da trovare in fretta. Vale per i bot, per i tornei in diretta e per le tue partite finite, con gli errori dell'analisi segnati."
+        },
+        {
           "title": "Carte delle tue liste",
           "text": "Aggiunte Cavendish OP10-045 e Marco PRB02-008, con immagine, testo ufficiale e prove degli effetti. Quando salvi una lista con carte nuove, le aggiunge una chat apposita."
         },
