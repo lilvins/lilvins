@@ -232,6 +232,12 @@ Nota, scritta a misura in corso (memoria del fondo): gira su una copia del codic
 
 Corretto anche il bot senza memoria, cioè quello online: una copia che esce vale come quella nota, e se una carta esce coperta dalla mano il bot dimentica quelle che conosceva. Un umano ne saprebbe un po' di più, ma così la regola 1 è rispettata. `memory-test.ts` ha due casi fissi: con il codice di prima falliscono entrambi.
 
+**Le due ricerche del turno 3 in cui è passato OP18-027** (`what-if.ts`, 1.500 posizioni immaginate per scelta, portate fino in fondo con la sola rete da entrambe le parti, senza calcolo; differenza rispetto alla carta presa in partita):
+- prima ricerca: preso OP18-076, 63,3%; OP18-027 +2,0 ±2,8, non deciso;
+- seconda ricerca: presa la carta scelta in partita, 63,7%; OP18-027 −5,4 ±2,7, quindi peggio.
+
+È una sola partita e vale per questo modo di giocare: chi pianifica meglio i turni da 5, 7 e 9 DON!! potrebbe ricavarne di più. Il modo di scegliere nelle ricerche non è stato toccato.
+
 ## Il mondo vivo (29 dicembre 2026)
 
 Non più stagioni fatte in anticipo: `world/tick.py` fa andare avanti una ladder un'ora alla volta, e il sito la mostra a orario. 162 bot, tutti i 108 Leader, 26 deck builder, 20 gruppi. Formati in `world/DATI.md`, giro in `world/GIRO.md`.
@@ -323,9 +329,3 @@ Difetto visto in partita: il bot dà DON!! a X, poi attacca prima con Y. L'avver
 - `both` è confermata se il suo intervallo al 95% sta tutto sopra lo zero, scartata se sta tutto sotto; altrimenti il guadagno non si vede e lo si dice.
 - `defer`, `idle` e `commit` si riportano con l'intervallo corretto per 3 prove (z = 2,39) e non decidono niente da sole.
 - Se passa, vale per la rete senza ricerca: sul bot dello sparring, che pianifica il turno, va rimisurata.
-
-**Le due ricerche del turno 3 in cui è passato OP18-027** (`what-if.ts`, 1.500 posizioni immaginate per scelta, portate fino in fondo con la sola rete da entrambe le parti, senza calcolo; differenza rispetto alla carta presa in partita):
-- prima ricerca: preso OP18-076, 63,3%; OP18-027 +2,0 ±2,8, non deciso;
-- seconda ricerca: presa la carta scelta in partita, 63,7%; OP18-027 −5,4 ±2,7, quindi peggio.
-
-È una sola partita e vale per questo modo di giocare: chi pianifica meglio i turni da 5, 7 e 9 DON!! potrebbe ricavarne di più. Il modo di scegliere nelle ricerche non è stato toccato.
