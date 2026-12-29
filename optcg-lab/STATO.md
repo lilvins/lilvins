@@ -221,3 +221,9 @@ Una partita che non si rompe non prova che l'effetto sia giusto. **Controllo, sc
 - altrimenti il guadagno è troppo piccolo per questa misura e la correzione resta, perché corregge un errore di logica.
 
 Nota, scritta a misura in corso (memoria del fondo): gira su una copia del codice del primo commit della memoria. Dopo sono arrivate due correzioni che lì mancano: le carte girate e messe sotto senza una scelta (mai viste nelle prove sui dieci Leader), e le copie uguali nella mano avversaria, che il bot distingueva dal numero di serie. La seconda riguardava anche il bot senza memoria. La misura non si rifà.
+
+**Le due ricerche del turno 3 in cui è passato OP18-027** (`what-if.ts`, 1.500 posizioni immaginate per scelta, portate fino in fondo con la sola rete da entrambe le parti, senza calcolo; differenza rispetto alla carta presa in partita):
+- prima ricerca: preso OP18-076, 63,3%; OP18-027 +2,0 ±2,8, non deciso;
+- seconda ricerca: presa la carta scelta in partita, 63,7%; OP18-027 −5,4 ±2,7, quindi peggio.
+
+È una sola partita e vale per questo modo di giocare: chi pianifica meglio i turni da 5, 7 e 9 DON!! potrebbe ricavarne di più. Il modo di scegliere nelle ricerche non è stato toccato.
