@@ -20,6 +20,6 @@ for (const g of docs("w_play").flatMap((d) => d.games)) {
     if (L.length > 1) { n[me]++; const k = absurd(s, me, L, m); if (k) found.push({ t: "e", match: g.id, move: i, turn: s.turn, side: me === "p1" ? 0 : 1, bot: me === "p1" ? g.a : g.b, leader: (me === "p1" ? a : b).leader, kind: k, did: say(s, m, "self"), better: better(s, me, L, k), life: [s.players[me].life.length, s.players[me === "p1" ? "p2" : "p1"].life.length], ...(slips.has(i) ? { fault: slips.get(i) } : {}), end: g.end }); }
     s = applyOfferedAction(s, toGameAction(m, s.revision), m).state; }); } catch { ok = false; }
   const won = s.winner === "p1" ? 0 : s.winner === "p2" ? 1 : null; ok &&= won === g.won && s.turn === g.turns;
-  put({ t: "g", id: g.id, kind: g.kind, end: g.end, pilot: g.bot, rules: g.rules, ...(g.event ? { event: g.event, round: g.round } : {}), a: g.a, b: g.b, leaders: [a.leader, b.leader], won: g.won, ok, choices: [n.p1, n.p2] }); if (ok) for (const e of found) put({ ...e, won: e.side === g.won ? 1 : 0 });
+  put({ t: "g", id: g.id, kind: g.kind, end: g.end, pilot: g.bot, rules: g.rules, ...(g.event ? { event: g.event, round: g.round } : {}), ...(g.cup ? { cup: g.cup, round: g.round } : {}), a: g.a, b: g.b, leaders: [a.leader, b.leader], won: g.won, ok, choices: [n.p1, n.p2] }); if (ok) for (const e of found) put({ ...e, won: e.side === g.won ? 1 : 0 });
 }
 process.exit(0);

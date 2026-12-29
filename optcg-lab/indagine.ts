@@ -132,7 +132,7 @@ if (mode === "errors") {
   const docs = (p: string) => readdirSync(dir).filter((f) => f.startsWith(p)).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, "utf8"))), games = new Map<string, any>(docs("w_play").flatMap((d) => d.games).map((g: any) => [g.id, g]));
   const lists = Object.fromEntries(docs("w_decks").flatMap((d) => Object.entries<any>(d.decks).map(([k, v]) => [k, inOrder({ ...v, cards: Object.fromEntries(Object.entries(v.cards).sort(([x], [y]) => (x < y ? -1 : 1))) })])));
   const R = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)), ok = new Map<string, any>(R.filter((r) => r.t === "g" && r.ok).map((r) => [r.id, r])), seen = new Set<string>();
-  let E = R.filter((r) => r.t === "e" && ok.has(r.match) && games.has(r.match) && (era === "maratona" ? !!ok.get(r.match).event : !ok.get(r.match).event && (ok.get(r.match).pilot === "W con i piani di turno") === (era === "dopo")) && !seen.has(`${r.match}|${r.bot}|${r.kind}`) && seen.add(`${r.match}|${r.bot}|${r.kind}`));
+  let E = R.filter((r) => r.t === "e" && ok.has(r.match) && games.has(r.match) && (era === "top8" ? !!ok.get(r.match).cup : era === "maratona" ? !!ok.get(r.match).event : !ok.get(r.match).cup && !ok.get(r.match).event && (ok.get(r.match).pilot === "W con i piani di turno") === (era === "dopo")) && !seen.has(`${r.match}|${r.bot}|${r.kind}`) && seen.add(`${r.match}|${r.bot}|${r.kind}`));
   E = E.map((e) => [new Rng(`errors/${e.match}:${e.move}`).unit(), e] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, Number(max ?? 1e9)).filter((_, j) => j % of === sh);
   for (const e of E) {
     const g = games.get(e.match), a = lists[g.la], b = lists[g.lb], me: PlayerId = e.side ? "p2" : "p1", own = (e.side ? b : a).cards as List, mine: { index: number; state: GameState; played: string }[] = [];
@@ -142,5 +142,22 @@ if (mode === "errors") {
     try { const v = await judge(net, mine, j, own, `errors/${e.match}:${e.move}`, { moves: 3, pick: 4, price: FAR, turns: Infinity });
       await put({ id: `${e.match}:${e.move}`, kind: e.kind, era, ...(v ? { cost: +v.cost.toFixed(4), margin: +v.margin.toFixed(4), worlds: v.worlds, best: say(mine[j]!.state, v.best.action, "self"), rest: [v.played.rest, v.best.rest] } : { none: 1 }), s: +((performance.now() - t0) / 1000).toFixed(1) }); } catch (x) { await put({ id: `${e.match}:${e.move}`, kind: e.kind, era, error: String(x).slice(0, 120) }); }
   }
+}
+if (mode === "hands") {
+  // indagine.ts hands DIR CUP WORLDS SEED: were the opening hands of a cup's matches worth keeping? As opening.ts does: keeping and changing are both played to the END of the game by the network on both sides,
+  // from the player's own knowledge (the rest of both decks dealt again for every trial). One line per hand: what the bot did, the mean of keep minus change in win chance, and its 95% margin.
+  const { follow } = await import("./search.js"), { readdirSync } = await import("node:fs"), { inOrder } = await import("./page/clock.js"), [dir, cup, worlds, seed] = arg as [string, string, string, string];
+  const docs = (p: string) => readdirSync(dir).filter((f) => f.startsWith(p)).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, "utf8")));
+  const lists = Object.fromEntries(docs("w_decks").flatMap((d) => Object.entries<any>(d.decks).map(([k, v]) => [k, inOrder({ ...v, cards: Object.fromEntries(Object.entries(v.cards).sort(([x], [y]) => (x < y ? -1 : 1))) })])));
+  const hands: { g: any; s: GameState; me: PlayerId; own: List; did: string }[] = [];
+  for (const g of docs("w_play").flatMap((d) => d.games).filter((g: any) => g.cup === cup).sort((x: any, y: any) => (x.id < y.id ? -1 : 1))) {
+    const a = lists[g.la], b = lists[g.lb]; let s = createGame({ gameId: "g", p1: deck(a.leader, a.cards), p2: deck(b.leader, b.cards), seed: g.id, startingPlayer: g.first ? "p2" : "p1" } as any) as GameState;
+    for (const x of JSON.parse(g.moves) as (number | string)[]) { if (s.phase !== "mulligan") break; const p = s.activePlayer, L = getLegalActions(s, p), m = typeof x === "number" ? L[x]! : L.find((y) => y.actionId === x)!; if (m.type === "mulligan-decision") hands.push({ g, s, me: p, own: (p === "p1" ? a : b).cards, did: (m as any).decision }); s = step(s, m); }
+  }
+  for (const [j, h] of hands.entries()) { if (j % of !== sh) continue; const { g, s, me, own } = h, legal = getLegalActions(s, me), keep = legal.find((x: any) => x.type === "mulligan-decision" && x.decision === "keep")!, change = legal.find((x: any) => x.type === "mulligan-decision" && x.decision !== "keep")!;
+    const k = knowledge(s, me, legal), w = listWeights(s.players[other(me)].leaderCardNumber, k.seen), d: number[] = [], jobs = Array.from({ length: Number(worlds) }, (_, i) => i); let kw = 0, cw = 0;
+    await Promise.all(Array.from({ length: 16 }, async () => { for (let i; (i = jobs.shift()) !== undefined; ) try { const z = imagine(s, me, legal, `${seed}/${g.id}/${me}/${i}`, k, w), [x, y] = await Promise.all([keep, change].map((q) => follow(net, z, q, me, own, 999, 1500))); kw += (x! + 1) / 2; cw += (y! + 1) / 2; d.push((x! - y!) / 2); } catch { /* a position the engine cannot play on */ } }));
+    const n = d.length, m = d.reduce((q, x) => q + x, 0) / n, sd = Math.sqrt(d.reduce((q, x) => q + (x - m) ** 2, 0) / Math.max(1, n - 1));
+    await put({ match: g.id, round: g.round, side: me === "p1" ? 0 : 1, bot: me === "p1" ? g.a : g.b, leader: s.players[me].leaderCardNumber, first: (g.first ? "p2" : "p1") === me, did: h.did, hand: s.players[me].hand.map((c) => c.cardNumber), n, keep: +(kw / n).toFixed(4), change: +(cw / n).toFixed(4), gain: +m.toFixed(4), margin: +((1.96 * sd) / Math.sqrt(n)).toFixed(4), won: (g.won === 0 ? "p1" : "p2") === me ? 1 : 0 }); }
 }
 process.exit(0);

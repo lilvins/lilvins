@@ -83,6 +83,14 @@ Per vederne altre: `python3 indagine.py misure/indagine/conferma.jsonl.gz --show
 Mosse che nessuno farebbe (`absurd.ts`) in tutte le partite del mondo: 0,33 a partita per giocatore prima (952 partite; 0,20 sui soli bot forti), **0,21 ±0,12 dopo** il passaggio ai piani (68 partite): non è cambiato. Dopo, metà sono DON!! dati a chi non può attaccare (0,10 contro 0,04).
 Ma col secondo passaggio (`indagine.ts errors`, 32 posizioni fino a fine partita): delle 16 mosse assurde del dopo che si possono prezzare, **12 costano zero esatto** (partita già decisa) e una sola ha l'intervallo sopra lo zero; media +1,4 punti a mossa. Prima, su un campione di 59: media +9,3, 12 certe. Quindi le mosse assurde del bot di adesso si vedono, ma quasi non costano: i punti si perdono nelle scelte "normali" qui sopra.
 
+**Giro finale (29 dicembre, 23:00 UTC), su tutto il mondo.** 2.865 partite rigiocate, 50 saltate. Mosse assurde a partita per giocatore: prima 0,35 ±0,06 (349 partite; i soli forti 0,21), dopo 0,21 ±0,12 (68), **maratona 0,19 ±0,02** (2.430), top 8 0,11 ±0,13 (18). Prezzate 194 mosse della maratona: 148 a zero esatto, una sola con l'intervallo sopra lo zero, media −0,3 punti. La conclusione resta quella.
+
+**Le prime mani della top 8** (`indagine.ts hands`, come `opening.ts`: tenere e cambiare giocati tutti e due fino a fine partita dalla rete, 200 posizioni per mano, carte coperte rimescolate; dati in `misure/registro/mani-top8.jsonl`). I bot hanno cambiato 27 mani su 36.
+- Le 27 cambiate: tenere meno cambiare = **−3,9 punti ±2,7**. In media cambiare era giusto.
+- Una per una: 10 hanno la stima dalla parte del tenere, ma solo 1 con l'intervallo sopra lo zero (+10,0 ±9,0, Rocks in semifinale), che su 27 prove è quanto dà il caso. 8 erano chiaramente da cambiare. Le altre 18 non si distinguono (margine di ogni mano: ±7-10).
+- Le 9 tenute: +5,9 ±4,7 a favore del tenere. Nessuna era chiaramente da cambiare.
+- Limiti: dopo la mano giocano le due reti senza piano; 17 delle 27 mani cambiate sono di Rocks.
+
 ## Limiti
 
 - Dopo il turno giudicato giocano le due reti senza piano: i punti valgono per quel seguito, non per il bot vero.

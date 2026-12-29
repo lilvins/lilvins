@@ -8,9 +8,9 @@
 - Da provare, in ordine: effetti guardati a 3 turni; ordine attacchi/DON!! guardato dopo la risposta avversaria; lasciare la preferita della rete solo dopo una seconda prova su posizioni nuove. Prima sulle stesse 621 posizioni (le partite si ripetono identiche), poi sfida con `arena.ts`: 1.200 partite per vedere 4 punti.
 - Enel fra pianificatori: 4 su 22. Ma i suoi errori di scelta non sono più degli altri. Fuori dai dieci Leader: non misurato.
 
-**Registro degli errori (osservatore), giro delle 22:16 UTC.** Formato in fondo a `world/DATI.md`.
-- File **da caricare dalla principale**: `misure/registro/w_errors_20816.json` → `w_errors/20816`, `misure/registro/w_errors_all.json` → `w_errors/all`. Ogni voce esiste in `w_play` di adesso ed è di una partita finita (controllato: 505 su 505).
-- 1.349 partite: prima 349 (0,35 ±0,06 mosse assurde a partita per giocatore; i soli forti 0,21), dopo 68 (0,21 ±0,12), maratona 932 fino a metà del turno 12 (0,21 ±0,03). Saltate 50.
-- Prezzate 139 voci fino a fine partita: nella maratona 98, di cui 75 a zero esatto e nessuna con l'intervallo sopra lo zero.
-- Per rifarlo: `./run.sh osserva.ts CARTELLA 0 ADESSO_MS > F.jsonl`; `./run.sh indagine.ts errors CARTELLA F.jsonl maratona 60 > C.jsonl`; `python3 osserva.py F.jsonl OUT --levels LIVELLI.json --costs C.jsonl`.
-- Non posso scrivere alla chat principale né creare appuntamenti: i giri successivi partono solo se questa sessione viene svegliata.
+**Registro degli errori (osservatore), giro finale delle 23:00 UTC.** Formato in fondo a `world/DATI.md` (ere `maratona` e `top8`, `margin`, `left`).
+- File **da caricare dalla principale**: `misure/registro/w_errors_20816.json`, `w_errors_20817.json`, `w_errors_all.json`. 714 voci, tutte di partite presenti in `w_play`; altre 266 non certe e non prezzate sono solo contate (`left`).
+- 2.865 partite: prima 349 (0,35 ±0,06 mosse assurde a partita per giocatore; i soli forti 0,21), dopo 68 (0,21 ±0,12), maratona 2.430 (0,19 ±0,02), top 8 18 (0,11 ±0,13). Saltate 50.
+- Prezzate 194 mosse della maratona: 148 a zero esatto, una sola sopra lo zero.
+- Prime mani della top 8: le 27 cambiate, tenere meno cambiare = −3,9 ±2,7 punti: cambiare era giusto in media; solo 1 su 27 sembra da tenere, quanto dà il caso. Dati: `misure/registro/mani-top8.jsonl`.
+- Per rifarlo: `osserva.ts`, poi `indagine.ts errors` e `osserva.py` (comandi in testa ai file); le mani con `indagine.ts hands CARTELLA COPPA 200 SEME`.
