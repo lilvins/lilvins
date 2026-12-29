@@ -263,6 +263,23 @@ Due difetti di `review.ts`: guardava solo fino alla fine del turno, e dopo la mo
 
 Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le parti, e la rete non ha un buon piano di curva. Usa anche la stessa idea della nuova analisi, il migliore di due seguiti, quindi non è un giudice del tutto indipendente. Delle partite vere, il turno 10 del 29 dicembre era già stato guardato in una prova con 40 posizioni prima di finire il codice; niente è stato scelto in base a quello.
 
+**Risultato della prima versione: superato** (seme e9bad995edaa46a5, 14 partite, 138 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 71 | 33 |
+| Nel riferimento non costano niente | 32 (45%) | 7 (21%) |
+| Di queste, con la mossa giocata sicuramente migliore | 3 | 0 |
+| Costo vero medio di una segnalazione | 2,4 ±0,6 punti | 8,1 ±1,0 |
+| Costo vero totale trovato | 170 | 268 |
+| Errori apposta che costano davvero (7) trovati | 6 | 6 |
+| Errori sicuri nel riferimento (31) trovati | 21 | 18 |
+
+- Solo sulle sei partite vere: senza costo 16 su 35 contro 4 su 12; errori sicuri (12) trovati 9 contro 7. La nuova segnala molto meno, e qualche errore vero lo perde.
+- **Turno 10 del 29 dicembre.** Costo nel riferimento: mossa 144 −2,0 ±8,3; mossa 158 −8,0 ±6,9; mossa 159 −1,5 ±7,1. Nessuna delle tre è un errore dimostrato, e alla 158 la mossa giocata è migliore dell'alternativa. La nuova analisi non ne segnala nessuna. Che il turno fosse il migliore in assoluto resta non dimostrato.
+
+**Seconda versione.** Guardando un errore apposta perso (18,5 punti) è emerso un difetto: l'alternativa si sceglieva guardando 2 turni e si misurava a 3, e così veniva scelta quella sbagliata. Ora si sceglie allo stesso orizzonte, in due giri. Il codice è cambiato, quindi si rimisura: **stesso criterio**, 8 partite simulate nuove, seme estratto al momento, una volta sola, sul ramo unito a quello comune.
+
 ## Il sistema che impara (29 dicembre 2026, in corso)
 
 **Punto di partenza, semi di sviluppo.** La rete W contro la rete originale vince il 75,2% ±4,4 sui dieci Leader principali (400 partite) e il 63,3% ±2,1 sugli altri 98 (1.200 partite): fuori dai dieci ha imparato molto meno. Misure fatte prima della correzione delle liste di OP13-001 e OP18-060.

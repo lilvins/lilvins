@@ -12,8 +12,8 @@ export interface Choice { index: number; state: GameState; played: string }
 export interface Line { action: LegalAction; /** chance to win, 0 to 1 */ win: number; /** what the position looks like on average at the end of the turn */ after: Seen; /** the network's own liking for the move */ prior: number; /** the turn that does best after it: the person's own, or the network's */ rest: "own" | "net" }
 export interface Verdict { index: number; turn: number; player: PlayerId; played: Line; best: Line; /** chance to win given away, and how sure that is (95%) */ cost: number; margin: number; worlds: number; /** how many turns were played out; Infinity = to the end of the game */ turns: number; /** which two turns were priced, for a second look at the same ones */ pair: readonly [number, number];
   /** the same two turns again to the end of the game: absent = not tried yet, or not among the costliest */ far?: { cost: number; margin: number; worlds: number } }
-/** How much is tried: alternatives, imagined positions to choose the best turn after each move, further ones to price the two that are left, turns played out before asking the network who is winning (`first`: while choosing, if fewer will do), milliseconds after which the positions finished so far decide. */
-export interface Depth { moves: number; pick: number; price: number; turns: number; first?: number; time?: number }
+/** How much is tried: alternatives, imagined positions to choose the best turn after each move (and as many again for the best of them), further ones to price the two that are left, turns played out before asking the network who is winning, milliseconds after which the positions finished so far decide. */
+export interface Depth { moves: number; pick: number; price: number; turns: number; /** turns played out while choosing, when pricing goes to the end of the game: whole games are too noisy to choose by */ first?: number; time?: number }
 
 const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length;
 /** An opening hand is worth its whole curve, not what is on the field a turn later: it is played to the end of the game. */
@@ -33,15 +33,17 @@ export async function judge(net: Player, mine: readonly Choice[], i: number, own
     const r = await Promise.all(js.map(async (j, x) => { const seen = {} as Seen, v = await playOn(net, z, same[x]!, viewer, own, theirs, turns, lines[j]!.rest, seen); return { v: v.at(-1)!, z: seen }; })); r.forEach((x, y) => got[js[y]!]!.set(m, x));
   } catch { /* an imagined position the engine cannot play on */ } })); };
   const worth = (j: number) => mean([...got[j]!.values()].map((x) => x.v)), top = (js: number[]) => js.reduce((a, b) => (worth(b) > worth(a) ? b : a));
-  if (!pair && lines.length > 2) { await run(all, 0, deep.pick, deep.first ?? deep.turns, Infinity); if (!got[0]!.size) return; pair = [top(all.filter((j) => lines[j]!.q === at)), top(all.filter((j) => lines[j]!.q !== at))]; got.forEach((g) => g.clear()); }
-  const [a, b] = pair ?? [0, 1]; await run([a, b], deep.pick, deep.pick + deep.price, deep.turns, end); const n = got[a]!.size; if (n < 4) return;
+  if (!pair && lines.length > 2) { const his = (j: number) => lines[j]!.q === at, best = (js: number[], n: number) => [...js].sort((x, y) => worth(y) - worth(x)).slice(0, n);
+    await run(all, 0, deep.pick, deep.first ?? deep.turns, Infinity); if (!got[0]!.size) return; const left = [...best(all.filter(his), 2), ...best(all.filter((j) => !his(j)), 3)]; // the ones that did best are tried as much again before one is chosen: the wrong one here hides the mistake
+    if (left.length > 2) await run(left, deep.pick, 2 * deep.pick, deep.first ?? deep.turns, Infinity); pair = [top(left.filter(his)), top(left.filter((j) => !his(j)))]; got.forEach((g) => g.clear()); }
+  const [a, b] = pair ?? [0, 1]; await run([a, b], 2 * deep.pick, 2 * deep.pick + deep.price, deep.turns, end); const n = got[a]!.size; if (n < 4) return;
   const diff = [...got[b]!].map(([m, x]) => (x.v - got[a]!.get(m)!.v) / 2), cost = mean(diff), sd = Math.sqrt(diff.reduce((q, x) => q + (x - cost) ** 2, 0) / Math.max(1, n - 1));
   const line = (j: number): Line => { const g = [...got[j]!.values()], keys = Object.keys(g[0]!.z) as (keyof Seen)[]; return { action: off[lines[j]!.q]!, win: (worth(j) + 1) / 2, after: Object.fromEntries(keys.map((q) => [q, mean(g.map((x) => x.z[q] ?? 0))])) as unknown as Seen, prior: root.probs[lines[j]!.q]!, rest: lines[j]!.rest ? "own" : "net" }; };
   return { index, turn: s.turn, player: viewer, played: line(a), best: line(b), cost, margin: (1.96 * sd) / Math.sqrt(n), worlds: n, turns: deep.turns, pair: [a, b] };
 }
 export interface Plan { /** every choice, to find the suspects */ quick: Depth; /** the suspects again: how many, how */ again: number; careful: Depth; /** the costliest to the end of the game: how many, how */ check: number; far: Depth; hands: Depth }
 /** `far`: 40 seconds at most for each, and the margin says how much it is worth. */
-export const PLAN: Plan = { quick: { moves: 4, pick: 3, price: 6, turns: 1 }, again: 12, careful: { moves: 4, pick: 10, price: 48, turns: 3, first: 2 }, check: 5, far: { moves: 4, pick: 0, price: 200, turns: Infinity, time: 40000 }, hands: { moves: 4, pick: 0, price: 192, turns: Infinity, time: 60000 } };
+export const PLAN: Plan = { quick: { moves: 4, pick: 2, price: 6, turns: 1 }, again: 12, careful: { moves: 4, pick: 10, price: 48, turns: 3 }, check: 5, far: { moves: 4, pick: 0, price: 200, turns: Infinity, time: 40000 }, hands: { moves: 4, pick: 0, price: 192, turns: Infinity, time: 60000 } };
 /** Which way of judging a report comes from; reports without it are from before the turn was judged as it was played. */
 export const REVIEW = 2;
 export type Stage = "careful" | "far" | "hands";
