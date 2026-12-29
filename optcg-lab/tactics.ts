@@ -28,8 +28,13 @@ export function holds(w: When | undefined, s: GameState, me: PlayerId, legal: re
   if (w.edge) { const e = edge(s, me, w.edge); if ((w.edge.max !== undefined && e > w.edge.max) || (w.edge.min !== undefined && e < w.edge.min)) return false; }
   return !(w.leader && w.leader !== p.leaderCardNumber) && !(w.foe && w.foe !== q.leaderCardNumber) && !(w.foeLife !== undefined && q.life.length < w.foeLife) && !(w.life !== undefined && p.life.length < w.life) && !(w.turnMin !== undefined && s.turn < w.turnMin) && !(w.turnMax !== undefined && s.turn > w.turnMax) && !(w.second !== undefined && w.second !== ((s.turnPlayerId === me) === (s.turn % 2 === 0))) && !(w.canAttack && !legal.some(strong));
 }
+/** How much the tactics that hold now like a move, in natural-log units; nothing if none holds. */
+export function liking(s: GameState, me: PlayerId, tactics: readonly Tactic[], legal: readonly LegalAction[]): ((a: LegalAction) => number) | undefined {
+  const on = tactics.filter((t) => holds(t.when, s, me, legal)); if (!on.length) return;
+  return (a) => { const k = kind(a, me), c = card(a, s, me); return on.reduce((x, t) => x + ((k && t.lean[k]) || 0) + ((c && t.lean[c]) || 0) + (a.type === "mulligan-decision" && t.keep ? (t.keep.some((y) => s.players[me].hand.some((h) => h.cardNumber === y)) === (a.decision === "keep") ? 9 : -9) : 0), 0); };
+}
 /** The network's liking for each move, leaned by the tactics that hold now. `probs` is not changed. */
 export function lean(probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId, tactics: readonly Tactic[], legal = off): number[] {
-  const on = tactics.filter((t) => holds(t.when, s, me, legal)); if (!on.length) return Array.from(probs);
-  const l = off.map((a, i) => { const k = kind(a, me), c = card(a, s, me); return Math.max(probs[i]!, 1e-6) * Math.exp(on.reduce((x, t) => x + ((k && t.lean[k]) || 0) + ((c && t.lean[c]) || 0) + (a.type === "mulligan-decision" && t.keep ? (t.keep.some((y) => s.players[me].hand.some((h) => h.cardNumber === y)) === (a.decision === "keep") ? 9 : -9) : 0), 0)); }), z = l.reduce((a, b) => a + b, 0); return l.map((x) => x / z);
+  const like = liking(s, me, tactics, legal); if (!like) return Array.from(probs);
+  const l = off.map((a, i) => Math.max(probs[i]!, 1e-6) * Math.exp(like(a))), z = l.reduce((a, b) => a + b, 0); return l.map((x) => x / z);
 }
