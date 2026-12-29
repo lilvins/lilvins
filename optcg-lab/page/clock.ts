@@ -36,7 +36,11 @@ export const inOrder = <T extends { cards: Cards; order?: string }>(d: T): T => 
 export class World {
   state: any = null; private people = new Map<number, Person[]>(); private lists = new WeakMap<Person, { hist: [number, number, number, number][]; last: Past[] }>(); private plays = new Map<number, RawGame[]>(); private byId = new Map<string, RawGame>(); private tapes = new Map<string, number[][]>(); private talk = new Map<number, Message[]>(); private tests = new Map<string, any>(); private cups = new Map<string, any>(); private groups: Group[] = []; private decks = new Map<string, any>(); private labDoc: any = null; private ideaDoc: any = null; private names = new Map<string, Person>();
   private olds = new Map<string, any>(); private kept = new Map<string, RawGame>(); private slips = new Map<string, any>(); private events = new Map<string, any>();
-  constructor(private readonly real: () => number = () => Date.now()) {}
+  constructor(private readonly clock: () => number = () => Date.now()) {}
+  /** The world's own time: ahead of the clock on the wall by a fixed stretch, once the reader has skipped to the end of a marathon (`ahead` of w_now/state). */
+  private real(): number { return this.clock() + (Number(this.state?.ahead) || 0); }
+  /** An hour of the world as the reader's clock had it: what was skipped falls on the moment of the skip. */
+  shown(ms: number): number { const a = Number(this.state?.ahead) || 0, cut = Number(this.state?.aheadFrom) - a; return a && ms > cut ? Math.max(cut, ms - a) : ms; }
   /** The reader's own choice, in ms: null follows the document. */
   private own: { id: string; ms: number; on?: number } | null = null; private race: any = null;
   /** The marathon is played before it is shown, and so is its playoff (`until`: when that ends), so the clock of the pages can run ahead of the real one, up to the last of the two. */

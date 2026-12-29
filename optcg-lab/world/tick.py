@@ -62,16 +62,17 @@ def changed(cards, delta):
     out = dict(cards)
     for c, k in delta.items(): out[c] = out.get(c, 0) + k
     return {c: k for c, k in out.items() if k > 0} if all(v >= 0 for v in out.values()) else None
+AHEAD = 0 # by how much the time of the world runs ahead of the real one, since the reader skipped to the end of a marathon: every hour written in the documents is the world's
 def rome(ms):
     """The hour of the day in Italy, with minutes, without needing the time zone files."""
-    t = time.gmtime(ms / 1000); y = t.tm_year
+    ms -= AHEAD; t = time.gmtime(ms / 1000); y = t.tm_year
     last = lambda month: next(d for d in range(31, 24, -1) if time.gmtime(__import__("calendar").timegm((y, month, d, 1, 0, 0))).tm_wday == 6)
     a, b = (__import__("calendar").timegm((y, m, last(m), 1, 0, 0)) * 1000 for m in (3, 10))
     return ((ms + (2 if a <= ms < b else 1) * HOUR) % DAY) / HOUR
 
 
 class World:
-    def __init__(self, s): self.own, self.minds, self.event, self.hold, self.fresh = {}, {}, None, [], {}; self.__dict__.update(s); self.by = {b["id"]: b for b in self.bots}; self.home = {m: g for g in self.groups for m in g["members"]}
+    def __init__(self, s): global AHEAD; AHEAD = s.get("ahead", 0); self.own, self.minds, self.event, self.hold, self.fresh = {}, {}, None, [], {}; self.__dict__.update(s); self.by = {b["id"]: b for b in self.bots}; self.home = {m: g for g in self.groups for m in g["members"]}
     rules = RULES; ver = os.environ.get("BOT", "W con i piani di turno")
     def state(self): return {k: v for k, v in self.__dict__.items() if k not in ("by", "home", "r", "bench", "facts")}
 
@@ -82,7 +83,7 @@ class World:
     # who is around
     def online(self, b, t):
         if self.event and self.event["start"] <= t < self.event["end"]: return True # a marathon: nobody misses it
-        r = random.Random(f"{b['id']}/{int((t + HOUR) // DAY)}"); h = rome(t)
+        r = random.Random(f"{b['id']}/{int((t - AHEAD + HOUR) // DAY)}"); h = rome(t)
         for a, z in b["hours"]:
             a += r.uniform(-0.5, 0.5); z += r.uniform(-0.5, 0.5); z += 24 if z <= a else 0
             if a <= h < z or a <= h + 24 < z: return r.random() > 0.08 # now and then somebody skips a day
@@ -372,7 +373,7 @@ def write(W, out, now, keepdrop=False):
     lab = load(HERE + "/lab.json"); lab.pop("about"); exams = load(LAB + "/versions.json")["versions"] if os.path.exists(LAB + "/versions.json") else []
     docs["w_lab/now"] = dict(lab, v=1, bot=W.ver, versions=lab["versions"] + [e for e in exams if e.get("games")])
     docs["w_groups/all"] = dict(v=1, groups=[{k: v for k, v in g.items() if k != "next"} for g in W.groups])
-    docs["w_now/state"] = dict(v=1, at=now, until=W.until, bot=W.ver, rules=W.rules, season=W.season, seasonEnds=W.seasonEnds, start=W.start, placement=W.start_games, next=W.next, bots=len(W.bots), seasonStart=W.__dict__.get("since", W.start), event=W.event and {k: W.event[k] for k in ("id", "title", "start", "end", "turns", "slot", "played")})
+    docs["w_now/state"] = dict(v=1, **({"ahead": AHEAD, "aheadFrom": W.aheadFrom} if AHEAD else {}), at=now, until=W.until, bot=W.ver, rules=W.rules, season=W.season, seasonEnds=W.seasonEnds, start=W.start, placement=W.start_games, next=W.next, bots=len(W.bots), seasonStart=W.__dict__.get("since", W.start), event=W.event and {k: W.event[k] for k in ("id", "title", "start", "end", "turns", "slot", "played")})
     docs["w_lab/ideas"] = dict(v=1, at=now, ideas=sorted(W.shown.values(), key=lambda i: -i["games"])[:200], moves=W.moves[-300:])
     docs.update(W.__dict__.pop("fresh", {})); W.fresh = {}
     for q, m in W.talk.items(): docs[f"w_talk/{q}"] = dict(v=1, msgs=m)
@@ -639,14 +640,18 @@ def main():
         need = {p.split("/")[0] for p in W.docs} | {"w_people", "w_decks", "w_play", "w_talk", "w_now"}; assert need <= {p.split("/")[0] for p in have}, f"a collection is missing: {need - {p.split('/')[0] for p in have}}"
         off = {p: (W.docs.get(p), have.get(p)) for p in W.docs.keys() | have.keys() if W.docs.get(p) != have.get(p)}; W.docs = have; os.makedirs(a[1], exist_ok=True); z = base64.b64encode(zlib.compress(dump(W.state()).encode(), 9)).decode(); open(a[1] + "/w_engine__0.json", "w").write(dump(dict(i=0, n=1, z=z))); print(len(off), "versions put right:", dict(sorted(off.items())[:12])); return
     if mode == "event": return event(a[0], a[1:], opt, now)
-    if mode == "season": W = World(engine(a[0])); season(W, now, opt("--name", "Season di prova")); return write(W, a[1], now)
+    if mode == "season": W = World(engine(a[0])); now += 0 if "--at" in a else AHEAD; season(W, now, opt("--name", "Season di prova")); return write(W, a[1], now)
     if mode == "cut":
         W = World(engine(a[0])); T = int(opt("--from", "0")) // MIN * MIN; assert now < T < W.until, "choose a moment between now and the end of what is written"; cut(W, a[1], a[2], T); os.makedirs(a[3], exist_ok=True)
         z = base64.b64encode(zlib.compress(dump(W.state()).encode(), 9)).decode(); open(a[3] + "/w_engine__0.json", "w").write(dump(dict(i=0, n=1, z=z))); return
     t0 = time.time()
     if mode == "born": out = a[0]; W, bench = born(now)
     else:
-        out = a[1]; W = World(engine(a[0])); assert not W.event or W.event["played"] == W.event["turns"], "a marathon is on: the ladder waits for its end"; bench = Bench()
+        out = a[1]; W = World(engine(a[0])); assert not W.event or W.event["played"] == W.event["turns"], "a marathon is on: the ladder waits for its end"
+        if "--ahead" in a: # once, after a marathon the reader has skipped: the world goes on from there, and what was promised for an hour of the clock keeps that hour
+            new = int(opt("--ahead", "0")) // MIN * MIN; more = new - W.__dict__.get("ahead", 0); globals().update(AHEAD=new); W.ahead, W.aheadFrom = new, W.event["end"] if W.event else W.until; W.seasonEnds += more
+            if W.next: W.next["at"] += more; c = W.cups.get(W.next["id"]); W.cups.update({W.next["id"]: dict(c, start=W.next["at"], new=True)} if c else {})
+        now += 0 if "--at" in a else AHEAD; bench = Bench()
         if W.until < now: print(f"the world stood still for {(now - W.until) // MIN} minutes"); W.until = now
     W.r, W.bench, W.facts, W.t0 = random.Random(secrets.token_hex(8)), bench, [], W.until; n0 = W.count; k0 = len(W.tests)
     W.recheck(); W.run(now + int(float(opt("--hours", "3")) * HOUR)); bench.close()
