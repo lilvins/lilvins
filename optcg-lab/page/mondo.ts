@@ -17,7 +17,7 @@ export function mondo(E: Env) {
   /** What every page needs: the matches on air and those just over, and the quarter of an hour to come. */
   const keep = () => { const t = w.now(); return quarters(t - 3 * 900_000, t + 900_000); }, talk = (back = 1) => { const q = six(w.now()); return Promise.all(Array.from({ length: back + 1 }, (_, i) => get(`w_talk/${q - i}`, i ? Infinity : 120_000))); };
   async function open(store: any): Promise<boolean> {
-    db = store; try { await get("w_now/state"); if (!w.state) return false; await people(); if (!w.ready) return false; await Promise.all([keep(), get("w_groups/all"), talk(0)]); } catch { return false; }
+    db = store; try { await get("w_now/state"); if (!w.state) return false; /* the clock of a marathon can run ahead: known before any page asks the time */ await all("w_events", "start", 3, 60_000); await people(); if (!w.ready) return false; await Promise.all([keep(), get("w_groups/all"), talk(0)]); } catch { return false; }
     let at = w.state.at, until = w.state.until; const look = async (d: any) => { w.put("w_now/state", d); if (d.at === at && d.until === until) return; at = d.at; until = d.until; const q = quarter(w.now()); for (let i = q; i < q + 3; i++) asked.delete(`w_play/${i}`); await Promise.all([keep(), people(1), get("w_groups/all", 1)]); };
     try { const d = db.doc("w_now/state"); if (d.onSnapshot) d.onSnapshot((s: any) => { if (s?.exists) void look(s.data()); }, () => undefined); else setInterval(() => void d.get().then((s: any) => s?.exists && look(s.data())).catch(() => undefined), 60_000); } catch { /* the next visit reads it */ }
     setInterval(() => void keep(), 20_000); return true;
