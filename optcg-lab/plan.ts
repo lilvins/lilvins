@@ -28,7 +28,7 @@ function table(s: GameState, viewer: PlayerId, off: readonly LegalAction[]): str
   return JSON.stringify([s.phase, s.turn, side("p1"), side("p2"), off.map((a) => keyOf(s, a))]);
 }
 export class Planner {
-  private plan: Point[] = [];
+  private plan: Point[] = []; /** a win already proven: its DON!! are given without working it out again, until the attack */ private march?: { on: March; turn: number } | undefined;
   /** what the last search for a win this turn found: odds by the powers, odds on the engine, thousands of counter it asks */ said: { powers: number; engine: number; asks: number } | undefined;
   constructor(readonly net: Player, readonly own: List, readonly opt: PlanOptions) {}
   /** Plays the turn to its end: along `plan` as long as it can be followed, then with the network's favourite moves, or by chance when `rng` is given. */
@@ -67,15 +67,16 @@ export class Planner {
   /** The same lines played for real on the engine, against hands and Life cards that may be there, Triggers and effects included: how often each one ends the game. */
   private async prove(tries: { action: LegalAction; before: boolean; line: Line }[], off: LegalAction[], viewer: PlayerId, world: (m: number) => { z: GameState; list: List } | undefined, n: number): Promise<{ first: number; line: Line; before: boolean; p: number } | undefined> {
     let left = tries.map((t) => ({ ...t, first: off.findIndex((a) => bare(a) === bare(t.action)), won: 0, of: 0 })).filter((t) => t.first >= 0), m = 0;
-    for (const [upTo, keep] of [[Math.ceil(n / 4), 3], [n, 1]] as const) {
+    for (const [part, keep] of [[0.25, 3], [1, 1]] as const) { const upTo = Math.ceil(n * part);
       await Promise.all(Array.from({ length: upTo - m }, async (_, i) => { const x = world(5000 + m + i); if (!x) return; await Promise.all(left.map(async (t) => { const r = await this.run(x.z, viewer, x.list, undefined, t.before ? off[t.first] : undefined, undefined, t.line).catch(() => undefined); if (r) { t.of++; if (r.now) t.won++; } })); })); m = upTo;
-      left.sort((a, b) => b.won / Math.max(1, b.of) - a.won / Math.max(1, a.of) || b.line.p - a.line.p); left = left.slice(0, keep);
+      left.sort((a, b) => b.won / Math.max(1, b.of) - a.won / Math.max(1, a.of) || b.line.p - a.line.p); left = left.slice(0, keep); if (left[0] && left[0].won === left[0].of && left[0].of >= 8) n = Math.min(n, 16);
     }
     const b = left[0]; return b && b.of ? { first: b.first, line: b.line, before: b.before, p: b.won / b.of } : undefined;
   }
   async choose(s: GameState, seed: string, guess?: HandGuess, legal: LegalAction[] = getLegalActions(s, s.activePlayer)): Promise<LegalAction> {
     const viewer = s.activePlayer, o = this.opt; if (s.turnPlayerId !== viewer || s.phase === "mulligan") { this.plan = []; return (await think(this.net, s, this.own, seed, o, guess, legal)).action; }
     const { d, off } = offers(s, this.net, this.own); if (!d) return off[0]!;
+    if (this.march) { const m = this.march, a = m.turn === s.turn && s.phase === "main" && !s.pendingEffect ? m.on.next(off, viewer) : undefined; if (a?.type !== "attach-don") this.march = undefined; if (a) return a; }
     if (this.plan.length) { const next = this.plan.shift()!; if (next.seen === table(s, viewer, off)) { const a = off.find((x) => keyOf(s, x) === next.key); if (a) { planned.followed++; return a; } } this.plan = []; }
     const root = await this.net.score(d), order = off.map((_, i) => i).sort((a, b) => root.probs[b]! - root.probs[a]!); const near = o.kill > 0 && s.phase === "main" && !s.pendingEffect && enough(front(s, viewer, off), 1);
     if (!near && root.probs[order[0]!]! >= o.sure) return off[order[0]!]!;
@@ -93,7 +94,7 @@ export class Planner {
     if (near) {
       const zs = Array.from({ length: o.kill }, (_, i) => { try { return imagine(s, viewer, legal, `${seed}/${s.revision}/kill/${i}`, k, w, guess); } catch { return; } }).filter((z) => z !== undefined), x = world(0); belief = Belief.from(zs, viewer);
       const tries = x ? (await this.strikes(x.z, viewer, x.list, belief, d, off).catch(() => [])).filter((t) => t.line.p > 0) : [], hit = tries.length ? await this.prove(tries, off, viewer, world, 32) : undefined; this.said = hit && { powers: tries[0]!.line.p, engine: hit.p, asks: hit.line.asks };
-      if (hit && hit.p >= o.force) { planned.strikes++; return off[hit.first]!; }
+      if (hit && hit.p >= o.force) { planned.strikes++; const a = off[hit.first]!; if (!hit.before && a.type === "attach-don") { const on = new March(hit.line); on.next(off, viewer); this.march = { on, turn: s.turn }; } return a; }
       if (hit && hit.p >= 0.05) { const g = await this.run(x!.z, viewer, x!.list, undefined, hit.before ? off[hit.first] : undefined, undefined, hit.line).catch(() => undefined); if (g?.points.length) { planned.kills++; ways.push({ points: g.points, v: [g.v], first: hit.first, kill: hit }); } }
       if (!ways.some((y) => y.kill) && root.probs[order[0]!]! >= o.sure) return off[order[0]!]!;
     }
