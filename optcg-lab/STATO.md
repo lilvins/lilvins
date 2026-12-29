@@ -288,6 +288,25 @@ Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le p
 - in nessuno dei due gruppi la stima è sotto il 49%;
 - con nessuno dei dieci Leader principali è peggiore in modo significativo (intervallo al 95% tutto sotto il 50%).
 
+Quando si dà l'esame: solo se un controllo di sviluppo da 2.400 partite (semi suoi, mai quelli dell'esame) dà almeno il 51,5% in totale. Regola fissata dopo i controlli dei giri 10 e 20.
+
+**Self-play sui 108 Leader partendo da W, controlli di sviluppo contro W** (2.400 partite l'uno, metà fra i dieci, metà fra gli altri 98):
+
+| giro | totale | dieci | altri 98 |
+|---|---|---|---|
+| 10 | 50,8% (49,6–52,0) | 50,9% | 50,7% |
+| 20 | 50,8% (49,4–52,2) | 50,8% | 50,9% |
+
+Miglioramento non dimostrato. Il self-play si ferma al giro 21 e si passa alle lezioni, dagli stessi pesi.
+
+**Due maestri a confronto, a parità di ore** (regola scritta prima). Entrambi rimescolano sempre ciò che il giocatore non vede.
+- *Una mossa*: prova fino a 6 mosse nella stessa posizione immaginata e guarda come sta la rete a fine turno.
+- *Turno intero* (`ponderTurn`): prova fino a 12 modi di giocare tutto il turno, sceglie il migliore in alcune posizioni e lo giudica in altre 6. Ogni scelta diversa da quella della rete è giudicata da sola. Per le risposte nel turno avversario resta il maestro di una mossa.
+
+Un'ora di 3 processori per ciascuno, 50 minuti di lezioni e il resto di allenamento, dai pesi del giro 21, con le stesse impostazioni. Poi 2.400 partite di sviluppo contro quei pesi, con gli stessi semi per i due. Si tiene quello che vince di più. Se distano meno di 1,5 punti decide il guadagno medio sulle lezioni tenute da parte, di entrambi i maestri. Termine di paragone: un'ora di self-play, cioè circa 20 giri, ha dato +0,8 ±1,4 contro W.
+
+`lessons-test.ts` con il maestro del turno intero: 60 decisioni e 27 turni, nessuna dipendenza dalle carte nascoste; chi bara è stato scoperto in 59 su 60 e in 22 su 22. Sono solo 9 Leader: va rifatto più largo.
+
 Più tentativi, più severità: al tentativo k l'intervallo lascia fuori 0,05 · 6 / (π² k²), quindi il primo è al 97%. Ogni tentativo, anche fallito, resta in `versions.json`. Un solo esame per candidata.
 
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
