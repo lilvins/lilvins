@@ -1,5 +1,5 @@
 """Bring the changes made to bots.json and people.json into a world already born: style, plans, trust, bio and goal.
-python3 world/restyle.py ENGINE OLD OUT: ENGINE is a db_list of w_engine, OLD the git revision the world was born from. A plan that a bot took up by itself since then stays.
+python3 world/restyle.py ENGINE OLD OUT: ENGINE is a db_list of w_engine with those of w_people and w_lab beside it (same name, "people" and "lab" for "engine"), OLD the git revision the world was born from. A plan that a bot took up by itself since then stays.
 Writes OUT/writes-0.json for db_write_files. The matches already written were played with the old plans; the new ones count from the next round."""
 import base64, json, os, subprocess, sys, zlib
 import tick
@@ -22,6 +22,8 @@ docs = {}
 for p, d in people.items():
     for b in d["bots"]:
         if b["id"] in changed: b.update({k: changed[b["id"]][k] for k in ("style", "plans", "bio", "goal")}); docs[p] = d
+for l in open(engine.replace("engine", "lab")): # the laboratory's strategies and running work
+    if '"running"' in l: lab = json.load(open(here + "/lab.json")); docs["w_lab/now"] = dict(json.loads(l[l.index("{"):])["data"], plans=lab["plans"], running=lab["running"])
 ver = {p: s["docs"][p] for p in docs}; n = sum(p.startswith("w_engine/") for p in s["docs"]); ver.update({f"w_engine/{i}": s["docs"][f"w_engine/{i}"] for i in range(n)})
 s["docs"].update({p: v + 1 for p, v in ver.items()}); z = base64.b64encode(zlib.compress(tick.dump(s).encode(), 9)).decode(); size = -(-len(z) // n)
 for i in range(n): docs[f"w_engine/{i}"] = dict(i=i, n=n, z=z[i * size:(i + 1) * size])
