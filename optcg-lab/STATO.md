@@ -309,6 +309,15 @@ Un'ora di 3 processori per ciascuno, 50 minuti di lezioni e il resto di allename
 
 Più tentativi, più severità: al tentativo k l'intervallo lascia fuori 0,05 · 6 / (π² k²), quindi il primo è al 97%. Ogni tentativo, anche fallito, resta in `versions.json`. Un solo esame per candidata.
 
+**Allenamento sulle partite della maratona** (chiesto dall'utente; scritto il 29 dicembre prima che la maratona cominci).
+- Quando: a maratona finita. I bot restano gli stessi fino all'ultima partita.
+- Dati: le scelte delle 2.430 partite, giocate dal bot che pianifica il turno. Le mosse decise da un gusto fra mosse quasi uguali pesano zero o si ricalcolano senza gusto. Un decimo delle partite, scelto prima per id, resta fuori: serve solo a fermare l'allenamento.
+- Si parte da W. Il maestro è la mossa del pianificatore, non chi ha vinto. Regola 1: la rete riceve solo ciò che vedeva il giocatore.
+- Prova a parte, a parità di tempo: le lezioni di `lessons.ts`. Le due strade non si mescolano finché non si sa quanto vale ognuna.
+- Giudizio: 2.400 partite di sviluppo contro W; con almeno il 51,5% un solo esame, con la regola qui sopra. Nessuna partita della maratona conta come prova di forza.
+- Se non passa, ai bot resta W e il risultato si scrive lo stesso.
+- Limite già noto: 7.006 lezioni non avevano dato guadagno, e imitare il pianificatore può insegnarne anche gli errori.
+
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
 Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
