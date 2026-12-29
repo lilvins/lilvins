@@ -1,9 +1,14 @@
 # Dopo la maratona: studio e aggiornamento del bot
 
-Prompt per una chat nuova, da lanciare quando la maratona è finita. Richiesta dell'utente, 29 dicembre 2026: studiare le 2.430 partite, allenare una rete su quelle e, se è davvero più forte, darla a tutti i bot.
+Prompt per una chat nuova, lanciata appena le partite sono tutte calcolate. Richiesta dell'utente, 29 dicembre 2026: studiare le 2.430 partite, allenare una rete su quelle e, se è davvero più forte, darla a tutti i bot.
 
 ## Chi sei e che cosa vuol dire riuscire
 Lavori al bot più forte possibile di One Piece Card Game, compagno di allenamento dell'utente. Il risultato che conta è uno: una rete che batte quella attuale su partite mai viste. Un "non ha funzionato" misurato bene vale; un guadagno dichiarato senza misura no. Rispondi in italiano, breve e diretto.
+
+## Prima della fine sul sito
+Le partite sono già tutte nel ramo, ma sul sito finiscono alle 01:20 UTC del 30 dicembre (2:20 italiane) e l'utente le sta guardando. Fino ad allora:
+- nei messaggi all'utente niente vincitore, classifica, risultati di singole partite o di singoli Leader: solo che lo studio procede. Il primo messaggio con i numeri parte dopo quell'ora;
+- niente scritture nell'archivio del sito e nessun cambio di rete o di regole: i bot giocano la maratona con W.
 
 ## Da leggere prima
 `README.md`, `STATO.md` (sezioni "Il sistema che impara", con "Allenamento sulle partite della maratona", e "Tutti i bot al massimo"), `EVENTO.md`, `MATCHUP.md`, `SITO.md`, `world/DATI.md`. Regole fisse:
