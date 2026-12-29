@@ -329,3 +329,15 @@ Difetto visto in partita: il bot dà DON!! a X, poi attacca prima con Y. L'avver
 - `both` è confermata se il suo intervallo al 95% sta tutto sopra lo zero, scartata se sta tutto sotto; altrimenti il guadagno non si vede e lo si dice.
 - `defer`, `idle` e `commit` si riportano con l'intervallo corretto per 3 prove (z = 2,39) e non decidono niente da sole.
 - Se passa, vale per la rete senza ricerca: sul bot dello sparring, che pianifica il turno, va rimisurata.
+
+**Risultato: criterio non superato** (6.000 partite, seme b9bd9c211d2fb174; `misure/don-finale.jsonl.gz`, conti con `don.py`).
+
+| Versione | Partite in cui cambia qualcosa | Differenza su tutte le partite |
+|---|---|---|
+| **`both`**, la modifica | 47% | **+0,1 [−0,2, +0,5]** |
+| `defer`, prima l'attacco già deciso | 31% | 0,0 [−0,4, +0,3] |
+| `idle`, niente DON!! a chi non può attaccare | 26% | +0,1 [−0,1, +0,4] |
+| `commit`, chi ha DON!! attacca per primo | 42% | −0,7 [−1,2, −0,1] |
+
+- Il difetto c'è (0,86 DON!! a partita, in un terzo delle partite) ma a questo livello non costa niente di misurabile: al massimo mezzo punto. La modifica non entra, e sul bot dello sparring non si prova.
+- Limite: anche chi difende è la rete, che forse non sfrutta il vedere i DON!! in anticipo. Una persona potrebbe farlo; qui non è misurato.

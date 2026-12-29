@@ -13,3 +13,13 @@ Otto bot di livello forte, collegati in quel momento, di Leader e fasce di punti
 
 - **Serve davvero** se, a fine sessione, gli otto bot come sono adesso contro gli stessi com'erano prima guadagnano in media, con l'intervallo al 95% tutto sopra lo zero (`live.py exam`: 240 coppie a testa, seme estratto al momento, una volta sola; chi non cambia niente vale zero).
 - Si riportano tutti e otto, anche chi peggiora, e quanto è costato.
+
+## Com'è andata
+
+**Prima parte, 18:37-18:50, interrotta dal limite di utilizzo**: otto agenti in 13 minuti hanno fatto 533 richieste, 66 messaggi (60 privati) e chiesto 24 prove; 23 giocate. Nessuno ha tenuto un'idea prima dello stop, quindi l'esame non si può fare: **il criterio non è superato né smentito**.
+- Confermato con partite nuove: SessantaSchede (Kalgara) senza "attacca sempre il Leader", +6,7 [+1,1, +12,3] su 480 partite.
+- Da confermare: Faro (Luffy ST10) senza "solo Personaggi", +9,2 [+1,8, +16,5] su 240.
+- Bocciato: attaccare prima e giocare dopo, su tre mazzi (−8,0, −9,0 e −23,0, tutti con l'intervallo sotto lo zero).
+- Stili e livelli stanno cambiando per tutti (richiesta dell'utente): questi numeri valgono per il gioco di prima.
+
+**Seconda parte**: quattro agenti, quelli con una prova da finire (b15, b72, b92, b161), 25 minuti. L'esame si fa su questi quattro, con lo stesso criterio.
