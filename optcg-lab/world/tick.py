@@ -379,7 +379,7 @@ def write(W, out, now, keepdrop=False):
     W.tests = {t: dict(d, new=False) for t, d in W.tests.items() if d["end"] > old or d["verdict"] == "tenuta"}
     # what is behind us and written does not need to stay in the engine
     keep, talk = W.plays, W.talk; W.plays = {q: g for q, g in keep.items() if (int(q) + 1) * QUARTER > W.until - 2 * QUARTER}; W.talk = {q: m for q, m in talk.items() if (int(q) + 1) * TALK > W.until - HOUR}
-    ver = {p: W.docs.get(p, 0) for p in docs}; W.docs = {**{p: v for p, v in W.docs.items() if p not in drop}, **{p: v + 1 for p, v in ver.items()}}
+    ver = {p: W.docs.get(p, 0) for p in docs}; old_ = W.docs; W.docs = {**{p: v for p, v in W.docs.items() if p not in drop}, **{p: v + 1 for p, v in ver.items()}}
     parts = max(1, -(-len(base64.b64encode(zlib.compress(dump(W.state()).encode(), 9))) // 230_000)); was = W.docs.copy()
     for i in range(parts): ver[f"w_engine/{i}"] = was.get(f"w_engine/{i}", 0); W.docs[f"w_engine/{i}"] = ver[f"w_engine/{i}"] + 1
     z = base64.b64encode(zlib.compress(dump(W.state()).encode(), 9)).decode(); size = -(-len(z) // parts)
@@ -391,7 +391,7 @@ def write(W, out, now, keepdrop=False):
         now_.append(dict(op="set", path=p, file_path=os.path.abspath(f), **({"ifVersion": ver[p]} if ver[p] else {}))); weight += n
     calls.append(now_)
     for i, c in enumerate(calls): json.dump(dict(slug=SLUG, files=c), open(f"{out}/writes-{i}.json", "w"), indent=0)
-    if drop: json.dump(dict(slug=SLUG, ops=[dict(op="delete", path=p, ifVersion=was[p]) for p in drop[:50]]), open(out + "/delete.json", "w"), indent=0)
+    if drop: json.dump(dict(slug=SLUG, ops=[dict(op="delete", path=p, ifVersion=old_[p]) for p in drop[:50]]), open(out + "/delete.json", "w"), indent=0)
     print(f"{len(docs)} documents, {sum(os.path.getsize(f) for f in glob.glob(out + '/w_*.json')) // 1000} kB, {len(calls)} calls, {len(drop)} to delete")
 
 

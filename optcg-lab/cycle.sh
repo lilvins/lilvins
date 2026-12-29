@@ -1,11 +1,12 @@
 #!/bin/bash
 # cycle.sh start | stop | status | round : the system that learns, for ever: self-play and lessons from a teacher that looks ahead, training, a cheap look at the progress, and the exam when it is worth taking.
 # Everything is kept in $LAB (never in the repo): champion.json, league.txt, train/ (the network being trained), play/, lessons/, cycle.log. A stop loses at most the current file of lessons or round of self-play; `start` goes on from there. An exam that has begun is always finished, because it counts as an attempt.
+# TEACHER: settings of lessons.ts as JSON, for example {"whole":0.6} for the teacher that plans whole turns.
 # Matches of the world (w_play and w_decks documents) put in $LAB/world are used as starting positions. CORES: the processors it may use, so that the rest of the machine stays free.
 # The engine is read again at every round, so corrected rules (LAB_WORK) are used from the next round on. $LAB/cycle.conf (shell variables) changes the settings below without touching this file.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); cd "$here"; : "${LAB:?set LAB to the folder of the cycle}" "${LAB_WORK:?}" "${MODEL:?}"; export LAB LAB_WORK MODEL LAB_HOME=$here OMP_NUM_THREADS=1 THREADS=3 JOBS=3
-CORES=0-2 WORKERS=3 TEACH_SECS=1200 PLAY_ROUNDS=4 WINDOW=250000 LEARN="lr=3e-5 epochs=2 tau=0.03" PLAY="" GAUGE_EVERY=4 GAUGE_GAMES=1200 EXAM_FROM=51.0 FIXES=$here/fixes
+CORES=0-2 WORKERS=3 TEACH_SECS=1200 PLAY_ROUNDS=4 WINDOW=250000 LEARN="lr=3e-5 epochs=2 tau=0.03" PLAY="" TEACHER='{}' GAUGE_EVERY=4 GAUGE_GAMES=2400 EXAM_FROM=51.5 FIXES=$here/fixes
 [ -f "$LAB/cycle.conf" ] && . "$LAB/cycle.conf"; mkdir -p "$LAB/lessons" "$LAB/fixes" "$LAB/train" "$LAB/world"; [ -n "$CORES" ] && taskset -cp "$CORES" $$ > /dev/null; log() { echo "$(date -u '+%d %H:%M:%S') $*" >> "$LAB/cycle.log"; }
 champion() { python3 -c "import json,os; print(json.load(open(os.environ['LAB']+'/champion.json'))['$1'])"; }
 current() { [ -s "$LAB/train/mean/scorer-model.json" ] && echo "$LAB/train/mean" || champion dir; }
@@ -13,8 +14,8 @@ fresh() { [ -s "$LAB/train/mean/scorer-model.json" ] && [ ! -s "$LAB/train/mean/
 play() { # self-play over the whole world (ppo.py), on the same weights: it brings the value of positions, which lessons cannot invent
   [ "$PLAY_ROUNDS" -gt 0 ] || return 0; python3 swap.py "$LAB" to-play || return 1; local n; n=$(python3 swap.py "$LAB" rounds); nice -n 10 python3 ppo.py "$LAB/play" init="$(champion dir)" iterations=$((n + PLAY_ROUNDS)) $PLAY >> "$LAB/play.txt" 2>&1 || { log "self-play failed, see play.txt"; return 1; }
   python3 swap.py "$LAB" to-learn; log "self-play: $(tail -1 "$LAB/play/log.txt" | cut -d'|' -f1-3 | cut -c1-220)"; }
-teach() { local i pids=(); for i in $(seq "$WORKERS"); do nice -n 10 ./run.sh lessons.ts "$(python3 - "$(current)" "$TEACH_SECS" <<'P'
-import json, os, sys; L = os.environ["LAB"]; f = L + "/league.txt"; print(json.dumps(dict(out=L + "/lessons", net=sys.argv[1], secs=int(sys.argv[2]), world=[L + "/world"], league=[x for x in open(f).read().split() if x][-3:] if os.path.exists(f) else [])))
+teach() { local i pids=(); for i in $(seq "$WORKERS"); do nice -n 10 ./run.sh lessons.ts "$(python3 - "$(current)" "$TEACH_SECS" "$TEACHER" <<'P'
+import json, os, sys; L = os.environ["LAB"]; f = L + "/league.txt"; print(json.dumps(dict(out=L + "/lessons", net=sys.argv[1], secs=int(sys.argv[2]), world=[L + "/world"], league=[x for x in open(f).read().split() if x][-3:] if os.path.exists(f) else []) | json.loads(sys.argv[3])))
 P
 )" > "$LAB/teach-$i.txt" 2>&1 & pids+=($!); done; wait "${pids[@]}"; log "lessons: $(for i in $(seq "$WORKERS"); do grep '^{' "$LAB/teach-$i.txt" | tail -1; done | python3 -c "
 import json,sys; r=[json.loads(l) for l in sys.stdin]; print(sum(x['made'] for x in r), 'made,', sum(x['hour'] for x in r), 'an hour,', round(sum(x['changed']*x['made'] for x in r)/max(1,sum(x['made'] for x in r)),3), 'with another move first')")"; }
@@ -36,5 +37,5 @@ case "${1:-}" in
   start) if [ -s "$LAB/pid" ] && kill -0 "$(cat "$LAB/pid")" 2>/dev/null; then echo "already on"; else setsid nohup "$here/cycle.sh" loop >> "$LAB/loop.txt" 2>&1 & echo $! > "$LAB/pid"; echo "on, log in $LAB/cycle.log"; fi;;
   stop) touch "$LAB/STOP"; p=$(cat "$LAB/pid" 2>/dev/null || true); if [ -e "$LAB/EXAM" ]; then echo "an exam is running: the cycle stops when it ends"; elif [ -n "$p" ]; then kill -TERM -- "-$p" 2>/dev/null; rm -f "$LAB/pid"; log "stopped"; echo "stopped"; else echo "not running"; fi;;
   status) tail -${2:-12} "$LAB/cycle.log";;
-  *) sed -n 2,6p "$0";;
+  *) sed -n 2,7p "$0";;
 esac
