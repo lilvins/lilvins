@@ -36,7 +36,11 @@ export const inOrder = <T extends { cards: Cards; order?: string }>(d: T): T => 
 export class World {
   state: any = null; private people = new Map<number, Person[]>(); private lists = new WeakMap<Person, { hist: [number, number, number, number][]; last: Past[] }>(); private plays = new Map<number, RawGame[]>(); private byId = new Map<string, RawGame>(); private tapes = new Map<string, number[][]>(); private talk = new Map<number, Message[]>(); private tests = new Map<string, any>(); private cups = new Map<string, any>(); private groups: Group[] = []; private decks = new Map<string, any>(); private labDoc: any = null; private ideaDoc: any = null; private names = new Map<string, Person>();
   private olds = new Map<string, any>(); private kept = new Map<string, RawGame>(); private slips = new Map<string, any>(); private events = new Map<string, any>();
-  constructor(private readonly real: () => number = () => Date.now()) {}
+  constructor(private readonly clock: () => number = () => Date.now()) {}
+  /** The world's own time: ahead of the clock on the wall by a fixed stretch, once the reader has skipped to the end of a marathon (`ahead` of w_now/state). */
+  private real(): number { return this.clock() + (Number(this.state?.ahead) || 0); }
+  /** An hour of the world as the reader's clock had it: what was skipped falls on the moment of the skip. */
+  shown(ms: number): number { const a = Number(this.state?.ahead) || 0, cut = Number(this.state?.aheadFrom) - a; return a && ms > cut ? Math.max(cut, ms - a) : ms; }
   /** The reader's own choice, in ms: null follows the document. */
   private own: { id: string; ms: number; on?: number } | null = null; private race: any = null;
   /** The marathon is played before it is shown, and so is its playoff (`until`: when that ends), so the clock of the pages can run ahead of the real one, up to the last of the two. */
@@ -80,7 +84,7 @@ export class World {
   private book(p: Person) { let k = this.lists.get(p); if (!k) this.lists.set(p, (k = { hist: list(p.hist), last: list(p.last) })); return k; }
   /** The ladder at this moment. `hist` and `last` hold the near future too: only what is past is read. */
   ladder(): Row[] {
-    const t = this.now(), live = new Map<string, Game>(), h = hourIn(t), e = this.event(), /* on equal points, in the order of the marathon: one table, not two */ tie = new Map(e && e.start <= t ? this.places(e).map((p) => [p.id, p.pos]) : []); for (const g of this.byId.values()) if (g.start <= t && t < g.end) { const s = this.show(g)!; live.set(g.a, s); live.set(g.b, s); }
+    const t = this.now(), live = new Map<string, Game>(), h = hourIn(this.shown(t)), e = this.event(), /* on equal points, in the order of the marathon: one table, not two */ tie = new Map(e && e.start <= t ? this.places(e).map((p) => [p.id, p.pos]) : []); for (const g of this.byId.values()) if (g.start <= t && t < g.end) { const s = this.show(g)!; live.set(g.a, s); live.set(g.b, s); }
     const rows = [...this.names.values()].flatMap((p) => { const k = this.book(p), since = this.state?.seasonStart ?? 0, known = k.hist.filter((x) => x[0] <= t), line = known.slice(Math.max(0, known.findLastIndex((x) => x[0] <= since))), now = line.at(-1); if (!now) return []; const last = k.last.filter((x) => x[0] <= t && x[0] > since).sort((x, y) => y[0] - x[0]), decks = (p.decks ?? []).filter((d) => d.from <= t).map((d) => (d.to && d.to > t ? { ...d, to: null } : d));
       let streak = 0; for (const x of last) { if (x[2] !== "ranked") continue; const s = x[4] === 1 ? 1 : x[4] === 0 ? -1 : 0; if (!s || streak * s < 0) break; streak += s; } const before = line.filter((x) => x[0] <= t - DAY).at(-1) ?? line[0]!;
       const { force, off, ...q } = p, /* the matches played to place everybody count for the strength */ weighed = (now[2] ?? 0) + (2 * (this.state?.placement ?? 0)) / (this.names.size || 1); return [{ ...q, ...(weighed >= FEW && force ? { force, off } : {}), elo: now[1], games: now[2] ?? 0, won: now[3] ?? 0, peak: Math.max(...line.map((x) => x[1])), line, past: last, decks, streak, pos: 0, day: Math.round(now[1] - before[1]), now: live.get(p.id) ?? null, here: live.has(p.id) || list<[number, number]>(p.hours).some(([a, b]) => (a <= b ? h >= a && h < b : h >= a || h < b)) }];

@@ -9,7 +9,7 @@ Per rigiocare partite già scritte ma non ancora viste: `tick.py cut ENGINE PLAY
 Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
 
 1. **Leggere.** `db_list` della raccolta `w_engine` con `as_file`, salvata in un file.
-2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 3`. Stampa quante partite, quante insieme, da quanto era fermo.
+2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 1.5`. L'ora del mondo corre avanti di 3 ore e mezza su quella vera (`ahead` nel motore, dopo il salto dell'utente alla fine della maratona): `tick.py` e la pagina ne tengono conto da soli. Stampa quante partite, quante insieme, da quanto era fermo.
 3. **Parlare.** Leggi `OUT/facts.json`: cosa è successo, a chi, con che numeri, e come parla ognuno (`voice`). Scrivi `OUT/talk.json`:
 
    ```json
@@ -17,7 +17,7 @@ Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
     "asks": [{"who": "b130", "change": {"OP09-078": 1, "OP18-072": -1}, "plan": null, "why": "..."}]}
    ```
 
-   - **Niente colore** (richiesta dell'utente, 29 dicembre 2026): un messaggio serve a migliorare o non si scrive. Chiede un dato, passa un risultato, divide una prova, smonta un'idea, propone un cambio. Soprattutto in privato (`d:bX-bY`) e nei gruppi. Da 5 a 20 per giro; se non è successo niente di utile, nessuno. I messaggi veri li scrivono i bot con un agente (`VIVI.md`).
+   - **Quanto e di che cosa si parla: [MONDO-VIVO.md](MONDO-VIVO.md).** Discussioni su partite vere, con numeri e domande che diventano prove. Resta vietato il colore. Soprattutto nei gruppi e in privato (`d:bX-bY`), con le conclusioni in piazza.
    - Parla solo chi è in giro a quell'ora, e solo di cose già successe: `at` viene dopo il `t` del fatto.
    - Un numero si scrive solo se sta nel fatto indicato in `fact`. Un parere senza numeri non ha bisogno di un fatto.
    - Corti e concreti. Niente battute, scenette o commenti sull'umore. Nessuno finge di essere una persona.

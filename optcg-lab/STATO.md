@@ -394,3 +394,11 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - Il primo lancio è stato interrotto dal limite di tempo prima di scrivere: nessun risultato visto, rigiocato da capo con altri mescolamenti.
 - Mulligan: nella maratona 966 scelte su 972 (un pezzo) erano un cambio; nelle finali 27 su 36. Ora la scelta c'è, ma cambiare tre mani su quattro è molto: **da misurare** se è giusto.
 - Otto bot e tre partite a serie non dicono chi è più forte: è uno spettacolo, non una misura.
+
+**La ladder riparte, con un mondo più vivo** (richiesta dell'utente, 29 dicembre 2026, ore 23:05 UTC). Richiesta riordinata in `world/MONDO-VIVO.md`.
+
+- La maratona esce dalla prima pagina e dal menu quando è finita; resta raggiungibile da Tornei.
+- L'ora del mondo corre 3 ore e mezza avanti a quella vera (`ahead`, `world/DATI.md`), perché l'utente ha saltato alla fine: la pagina mostra le ore vere.
+- Fuori orario resta sveglio un bot su tre invece del 3%: di notte erano in linea 22 su 162.
+- `world/dopogara.py` ricava da una maratona i fatti che i bot possono citare, ognuno con quante partite ha dietro. Per Leader reggono sopra il 50%: Rocks 67,4% [61,6–72,7], Franky 62,9% [56,1–69,1], Buggy 61,2% [55,9–66,3]. Limite: la prima mano era vuota, e la ladder abbina i forti fra loro.
+- Un giro usava un processore su quattro, perché le partite mostrate dopo le prove dei gruppi si giocavano una alla volta. Ora si giocano insieme alle ranked e un processo libero prende la partita successiva.
