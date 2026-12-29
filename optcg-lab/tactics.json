@@ -1,0 +1,62 @@
+{
+  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play.",
+  "tactics": {
+    "face": {
+      "say": "Attack the Leader rather than the Characters",
+      "source": "user",
+      "lean": {
+        "face": 6,
+        "board": -6
+      }
+    },
+    "board": {
+      "say": "Clear the Characters before the Leader",
+      "source": "user",
+      "lean": {
+        "board": 6,
+        "face": -6
+      }
+    },
+    "starve": {
+      "say": "Leave the opponent's Life alone early, so it gives no cards",
+      "source": "user",
+      "when": {
+        "foeLife": 3,
+        "turnMax": 6
+      },
+      "lean": {
+        "face": -14
+      }
+    },
+    "attack-first": {
+      "say": "Attack first, play cards after",
+      "source": "user",
+      "when": {
+        "canAttack": true
+      },
+      "lean": {
+        "develop": -10
+      }
+    },
+    "take-life": {
+      "say": "Take the first hits and keep the hand",
+      "source": "standard",
+      "when": {
+        "life": 3
+      },
+      "lean": {
+        "guard": -10
+      }
+    },
+    "guard-life": {
+      "say": "Defend Life early with counters and blockers",
+      "source": "standard",
+      "when": {
+        "life": 3
+      },
+      "lean": {
+        "guard": 6
+      }
+    }
+  }
+}
