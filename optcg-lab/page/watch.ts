@@ -16,9 +16,9 @@ export function film(box: HTMLElement, o: Film): () => void {
     box.className = "tape"; draw(); id = window.setInterval(draw, 1000);
   };
   const roll = () => {
-    if (gone) return; if (!a.deck || !b.deck) return plain("Manca la lista di uno dei due, quindi non si può rigiocare sul tavolo."); if (r.rules && r.rules !== __RULES__) return plain("Giocata con una versione precedente delle regole, quindi non si può rigiocare sul tavolo.");
+    if (gone) return; if (!a.deck || !b.deck) return plain("Manca la lista di uno dei due, quindi non si può rigiocare sul tavolo."); /* most matches never meet the rule that changed: those that still end as recorded are shown */ const other = !!r.rules && r.rules !== __RULES__;
     let t: Tale; const deck = (s: Seat) => ({ leader: s.deck!.leader, cards: Object.entries(s.deck!.cards).flatMap(([c, k]) => Array<string>(k).fill(c)) });
-    try { t = tale(rerun({ p1: deck(a), p2: deck(b), seed: r.id, startingPlayer: r.first ? "p2" : "p1" }, r.moves)); if (!r.fits(t.winner === null ? null : t.winner === "p2" ? 1 : 0, t.end.turn)) throw new Error("ends differently"); } catch { return plain("Rigiocata, non finisce come è stata salvata."); }
+    try { t = tale(rerun({ p1: deck(a), p2: deck(b), seed: r.id, startingPlayer: r.first ? "p2" : "p1" }, r.moves)); if (!r.fits(t.winner === null ? null : t.winner === "p2" ? 1 : 0, t.end.turn)) throw new Error("ends differently"); } catch { return plain(other ? "Giocata con una versione precedente delle regole, quindi non si può rigiocare sul tavolo." : "Rigiocata, non finisce come è stata salvata."); }
     const n = t.moves.length, seen = () => Math.min(n, r.shown()); let was = seen(), live = was < n; box.innerHTML = `<p class="edge"></p><div></div>`; const line = box.firstElementChild as HTMLElement;
     view = mountViewer(box.lastElementChild as HTMLElement, { tale: live ? upTo(t, was) : t, cast: { p1: { name: a.name }, p2: { name: b.name } }, low: "p1", art: o.art, open: o.open, live }); o.filming(view); Object.assign(window, { replay: { tale: t, view } }); // for the tests
     let said = ""; const beat = () => {

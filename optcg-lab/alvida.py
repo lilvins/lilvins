@@ -16,10 +16,14 @@ for key in sorted({(r.get("pilot", "cups"), r["first"]) for r in R}, key=str):
     print("  not played, on the board by its next turn:", wilson(sum(0 < r["onBoard"] <= (7 if r["first"] else 8) for r in Q if r["how"].startswith(("no", "could"))), held))
     if "copies" in Q[0]: print("  blocked by Luffy, by copies in Franky's list:", {c: wilson(sum(r["how"].startswith("no: Luffy") for r in Q if r["copies"] == c), sum(r["copies"] == c for r in Q)) for c in sorted({r["copies"] for r in Q})})
     if "level" in Q[0]: print("  could and did not, by bot:", {b: wilson(sum(r["how"].startswith("could") for r in Q if (r["bot"], r["level"]) == b), sum(r["how"].startswith("could") or r["how"] == "played" for r in Q if (r["bot"], r["level"]) == b)) for b in sorted({(r["bot"], r["level"]) for r in Q})})
-for pilot in sorted({r["pilot"] for r in R if "arms" in r}):
+for pilot in sorted({r["pilot"] for r in R if "bot" in r.get("arms", {})}):
     for first in (True, False, None):
         for kind, arms in (("could", ("force", "plan")), ("no: Luffy", ("free",))):
-            A = [r for r in R if "arms" in r and r["pilot"] == pilot and first in (None, r["first"]) and r["how"].startswith(kind)]
+            A = [r for r in R if "bot" in r.get("arms", {}) and r["pilot"] == pilot and first in (None, r["first"]) and r["how"].startswith(kind)]
             if not A or (kind != "could" and first is None): continue
             print(f"\n-- {pilot}, {'both' if first is None else 'first' if first else 'second'}, {kind}: {len(A)} positions, {len(A[0]['arms']['bot'])} endings each; bot wins {100*mean([mean(r['arms']['bot']) for r in A]):.1f}%")
             for a in arms: print(f"   {a:6} {100*mean([mean(r['arms'][a]) for r in A]):.1f}%  difference {boot([mean(r['arms'][a]) - mean(r['arms']['bot']) for r in A])}")
+# The control asked for with CHECK=1: the same positions, "force" against a well-played turn without the ability, and against the ability on another Character.
+A = [r for r in R if "without" in r.get("arms", {})]
+for x, y in (("force", "without"), ("force", "other")) if A else ():
+    Q = [r for r in A if y in r["arms"]]; print(f"\n-- control, {len(Q)} positions: {x} {100*mean([mean(r['arms'][x]) for r in Q]):.1f}%, {y} {100*mean([mean(r['arms'][y]) for r in Q]):.1f}%, difference {boot([mean(r['arms'][x]) - mean(r['arms'][y]) for r in Q])}")
