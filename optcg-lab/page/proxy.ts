@@ -26,5 +26,5 @@ ${c.power === null || c.power === undefined ? `<text x="476" y="84" font-size="4
 ${name.map((r, i) => `<text x="24" y="${178 + (i + 0.72) * big}" font-size="${big}" font-weight="800" fill="#fff">${esc(r.map((w) => w.t).join(" "))}</text>`).join("")}
 <text x="24" y="${top + 38}" font-size="${Math.min(22, 450 / Math.max(1, wide(kind + id) + 1.5))}" fill="#fff" fill-opacity=".62">${esc(kind)}</text><text x="476" y="${top + 38}" font-size="19" fill="#fff" fill-opacity=".62" text-anchor="end">${id}</text>
 ${rows.map((r, i) => say(r, top + 62 + (i + 0.9) * size * 1.24, size, "#f2efe8")).join("")}</svg>`;
-  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+  return `data:image/svg+xml;base64,${btoa(String.fromCharCode(...new TextEncoder().encode(svg)))}`;
 }

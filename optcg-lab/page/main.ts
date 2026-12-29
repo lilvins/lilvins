@@ -1,5 +1,5 @@
 // The sparring page: choose decks and level, play on open-optcg's own table, then see what went wrong and try again from there.
-import { parseDeckList, validateDeck, type DeckManifest } from "@one-piece-sim/decks";
+import type { DeckManifest } from "@one-piece-sim/decks";
 import type { PlayerId } from "@one-piece-sim/protocol";
 import { BrowserGameController, type MatchConfig, type SavedMatch } from "../../../packages/web/src/controller.js";
 import { createBattleScreen, type BattleContext } from "../../../packages/web/src/screens/battle.js";
@@ -9,17 +9,20 @@ import { assetUrl, loadBuiltInPrintedText } from "../../../packages/web/src/asse
 import { leaderColors } from "../../../packages/web/src/deck-labels.js";
 import { downloadText } from "../../../packages/web/src/dom.js";
 import * as skin from "../../../packages/web/src/board-skin.js";
-import { META, LEADERS } from "../meta.js";
+import { LEADERS } from "../meta.js";
 import { FIELD } from "../imagine.js";
 import { FIXED } from "./lists.js";
 import { Cloud, type State } from "./cloud.js";
 import { cardName } from "./say.js";
+import { Shelf, base, newId, problems, read, type MyDeck } from "./decks.js";
+import { edit, type Desk } from "./editor.js";
+import { proxy } from "./proxy.js";
 import type { Look } from "./seen.js";
 
 declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __ART_FILE__: boolean; declare const __BUILT_IN_CARD_ART__: Readonly<Record<string, string>>; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
 type Mistake = { index: number; turn: number; phase: string; played: string; best: string; before: number; after: number; cost: number; margin: number; why: string };
 type Report = { mistakes: Mistake[]; choices: { index: number; turn: number; text: string }[] };
-interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; report?: Report; theirs?: Report }
+interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; /** the name of the person's own list, when it was one; the bot is never told */ deck?: string; report?: Report; theirs?: Report }
 type Step = { index: number; turn: number; bot: boolean; text: string; hand: string[]; don: number; life: [number, number]; look: Look | null };
 const app = document.querySelector<HTMLDivElement>("#app")!, $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!, esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const LEVELS = ["Principiante", "Intermedio", "Forte", "Massimo"], TELL = ["Sbaglia spesso, per provare un mazzo nuovo.", "Gioca bene ma non sempre la mossa migliore.", "Gioca sempre la mossa che preferisce.", "Prova tanti modi di giocare il turno intero, poi sceglie. Pensa qualche secondo."];
@@ -28,6 +31,11 @@ let games: Kept[] = keep.get("games", []), now: Kept | undefined, note = "";
 const SAID: Record<State, string> = { none: "Le partite restano su questo dispositivo.", wait: "Salvo online…", ok: "Le partite sono salvate online: Claude può leggerle.", bad: "Non riesco a salvare online. Le partite restano su questo dispositivo e ci riprovo." };
 const cloud = new Cloud<Kept>((s) => { const e = document.querySelector("#cloud"); if (e) e.textContent = SAID[s]; });
 const choice = { mine: LEADERS[0]!, theirs: "meta", level: 3, first: "random", list: "", ...keep.get("choice", {}) } as { mine: string; theirs: string; level: number; first: string; list: string };
+const shelf = new Shelf(keep.get("lists", []), (all) => keep.set("lists", all));
+/** Pictures for the cards the page was not built with: drawn when first needed. */
+const art = (n: string): string => ((__BUILT_IN_CARD_ART__ as Record<string, string>)[n] ??= proxy(n)), drawn = (k: Kept) => { for (const c of [k.save.config.p1CustomDeck, k.save.config.p2CustomDeck]) if (c) [c.leader, ...Object.keys(c.cards)].forEach(art); };
+/** The one list pasted in the page as it was before lists had names. */
+if (choice.list) try { const id = newId(); shelf.put({ id, name: shelf.free("La mia lista"), ...read(choice.list), at: "" }); if (choice.mine === "own") choice.mine = id; choice.list = ""; keep.set("choice", choice); } catch { /* it stays in the box, to be corrected */ }
 
 // ---- the bot
 const text = (id: string) => document.getElementById(id)!.textContent!, bytes = (b64: string) => { const s = atob(b64.trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
@@ -83,7 +91,7 @@ const ctx: BattleContext = {
 const battle = createBattleScreen(battleState, ctx);
 function remember(k: Kept) { const i = games.findIndex((g) => g.id === k.id); if (i < 0) games.unshift(k); else games[i] = k; keep.set("games", games); cloud.save(k); }
 function sit(k: Kept, upTo = k.save.actions.length) {
-  const g = new BrowserGameController(k.save.config); for (const a of k.save.actions.slice(0, upTo)) g.act(a); now = k; store.game = g;
+  drawn(k); const g = new BrowserGameController(k.save.config); for (const a of k.save.actions.slice(0, upTo)) g.act(a); now = k; store.game = g;
   const fresh = initialBattleState(); Object.assign(battleState, fresh, { agentSession: battleState.agentSession + 1, workerSequence: battleState.workerSequence + 1, llmDebugRecords: battleState.llmDebugRecords }); detail.cardDetailCard = detail.cardDetailInstance = null; paint(); battle.render(); scrollTo(0, 0);
 }
 
@@ -91,33 +99,41 @@ function sit(k: Kept, upTo = k.save.actions.length) {
 const pickBy = (w: [string, number][]) => { let z = Math.random() * w.reduce((a, x) => a + x[1], 0); for (const [k, v] of w) if ((z -= v) <= 0) return k; return w[0]![0]; };
 const label = (l: string) => `${cardName(l)} · ${l}`;
 function start() {
-  let mine: DeckManifest; note = "";
-  try {
-    if (choice.mine === "own") { const d = parseDeckList(choice.list), v = validateDeck(d); if (!FIELD[d.leader]) throw new Error("Per ora il bot conosce solo i dieci Leader dell'elenco: il tuo mazzo deve usarne uno."); if (v.errors.length) throw new Error(v.errors.join(" ")); mine = { id: "CUSTOM-ME", leader: d.leader, cards: d.cards }; }
-    else mine = { id: "CUSTOM-ME", leader: choice.mine, cards: FIXED[choice.mine] ?? META[choice.mine]!.list };
-  } catch (e) { note = e instanceof Error ? e.message : String(e); return showHome(); }
+  const own = shelf.get(choice.mine), leader = own?.leader ?? choice.mine, mine: DeckManifest = { id: "CUSTOM-ME", leader, cards: { ...(own?.cards ?? base(leader)) } }, bad = problems(mine); note = bad.join(" "); if (bad.length) return showHome();
   const l = choice.theirs === "meta" ? pickBy(LEADERS.map((x) => [x, __SHARE__[x] ?? 0.02])) : choice.theirs, f = FIELD[l]!, at = Number(pickBy(f.map(([n], i) => [String(i), n])));
   const seed = [...crypto.getRandomValues(new Uint32Array(2))].map((x) => x.toString(16)).join(""), config: MatchConfig = { p1Deck: "CUSTOM-ME", p2Deck: "CUSTOM-BOT", p1CustomDeck: mine, p2CustomDeck: { id: "CUSTOM-BOT", leader: l, cards: FIXED[l] ?? f[at]![1] }, p1Controller: "human", p2Controller: "scorer", seed, startingPlayer: choice.first === "me" ? "p1" : choice.first === "bot" ? "p2" : Math.random() < 0.5 ? "p1" : "p2" };
-  keep.set("choice", choice); sit({ id: seed, at: new Date().toISOString(), save: { version: 1, config, actions: [] }, me: "p1", level: choice.level, bot: __BOT__.name, result: null });
+  keep.set("choice", choice); sit({ id: seed, at: new Date().toISOString(), save: { version: 1, config, actions: [] }, me: "p1", level: choice.level, bot: __BOT__.name, result: null, ...(own ? { deck: own.name } : {}) });
 }
 /** Share of wins with its 95% interval (Wilson). */
 function rate(w: number, n: number): string { if (!n) return "–"; const p = w / n, z = 1.96, d = 1 + (z * z) / n, c = (p + (z * z) / (2 * n)) / d, h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d; return `${Math.round(100 * p)}% <small>fra ${Math.round(100 * (c - h))} e ${Math.round(100 * (c + h))}</small>`; }
+/** The two decks of a match, with the name of the person's list. */
+const sides = (k: Kept) => `${esc(cardName(k.save.config.p1CustomDeck!.leader))}${k.deck ? ` <small>(${esc(k.deck)})</small>` : ""} contro ${esc(cardName(k.save.config.p2CustomDeck!.leader))}`;
+const desk: Desk = {
+  app, shelf, esc, art, draft: (d) => keep.set("draft", d), home: () => showHome(), dropped: (d) => { if (choice.mine === d.id) choice.mine = d.leader; keep.set("choice", choice); showHome(); },
+  saved: (d, play) => { choice.mine = d.id; keep.set("choice", choice); note = ""; if (play && ready) start(); else showHome(); },
+};
+function editChosen() { note = ""; const own = shelf.get(choice.mine); edit(desk, own ?? { id: newId(), name: shelf.free(`${cardName(choice.mine)} modificata`), leader: choice.mine, cards: base(choice.mine), at: "" }); }
 function showHome() {
+  if (!LEADERS.includes(choice.mine) && !shelf.get(choice.mine)) choice.mine = LEADERS[0]!; const draft = keep.get<MyDeck | null>("draft", null);
   document.querySelector("#said")?.remove(); store.game = null; now = undefined; const real = games.filter((g) => g.retry === undefined && g.result), open = games.filter((g) => !g.result && g.save.actions.length);
   const leaders = (id: string, on: string, extra: string) => `<select id="${id}">${extra}${LEADERS.map((l) => `<option value="${l}" ${l === on ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</select>`;
   app.innerHTML = `<main class="sp"><header><h1>Sparring</h1><p>Contro un bot che vede solo quello che vedresti tu al suo posto. Non conosce la tua lista: la deduce dalle carte che giochi.</p>${__ONLINE__ ? `<p id="cloud" role="status">${SAID[cloud.state]}</p>` : ""}</header>
   <form class="sp-card" id="setup">
-    <label>Il tuo mazzo ${leaders("mine", choice.mine, `<option value="own" ${choice.mine === "own" ? "selected" : ""}>Una mia lista…</option>`)}</label>
-    <label id="own" ${choice.mine === "own" ? "" : "hidden"}>La tua lista, una carta per riga, Leader compreso <textarea id="list" rows="8" spellcheck="false" placeholder="1xOP17-039&#10;4xOP17-040">${esc(choice.list)}</textarea></label>
+    <div class="sp-pick"><label>Il tuo mazzo <select id="mine">${shelf.lists.length ? `<optgroup label="Le mie liste">${shelf.lists.map((d) => `<option value="${d.id}" ${d.id === choice.mine ? "selected" : ""}>${esc(d.name)} · ${esc(cardName(d.leader))}</option>`).join("")}</optgroup>` : ""}<optgroup label="Liste da torneo">${LEADERS.map((l) => `<option value="${l}" ${l === choice.mine ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</optgroup></select></label><button type="button" id="edit">Modifica lista</button><button type="button" id="paste" aria-expanded="${!!choice.list}" aria-controls="own">Incolla una lista</button></div>
+    ${draft ? `<div class="sp-draft"><p>Hai una modifica non salvata: <b>${esc(draft.name || cardName(draft.leader))}</b>.</p><div class="sp-two"><button type="button" id="resume">Riprendi</button><button type="button" id="forget">Scarta</button></div></div>` : ""}
+    <div id="own" ${choice.list ? "" : "hidden"}><label>La tua lista, una carta per riga, Leader compreso <textarea id="list" rows="8" spellcheck="false" placeholder="1xOP09-042&#10;4xOP09-051">${esc(choice.list)}</textarea></label><button type="button" id="import">Importa</button></div>
     <label>Mazzo del bot ${leaders("theirs", choice.theirs, `<option value="meta" ${choice.theirs === "meta" ? "selected" : ""}>A sorpresa, come nei tornei</option>`)}</label>
     <fieldset><legend>Livello</legend><div class="sp-levels">${LEVELS.map((x, i) => `<label><input type="radio" name="level" value="${i + 1}" ${choice.level === i + 1 ? "checked" : ""}><span>${x}</span></label>`).join("")}</div><p id="tell">${TELL[choice.level - 1]} ${esc(__BOT__.levels[choice.level - 1] ?? "")}</p></fieldset>
     <label>Comincia <select id="first">${[["random", "A caso"], ["me", "Io"], ["bot", "Il bot"]].map(([v, t]) => `<option value="${v}" ${choice.first === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
     ${note ? `<p class="sp-bad" role="alert">${esc(note)}</p>` : ""}<button class="sp-go" id="go" ${ready ? "" : "disabled"}>${ready ? "Gioca" : note.startsWith("Il bot non si") ? "Il bot non si è caricato" : "Sveglio il bot…"}</button></form>
   ${real.length ? `<section class="sp-card"><h2>Come vai</h2><table><thead><tr><th>Livello</th><th>Partite</th><th>Vinte da te</th></tr></thead><tbody>${LEVELS.map((x, i) => { const g = real.filter((k) => k.level === i + 1); return g.length ? `<tr><td>${x}</td><td>${g.length}</td><td>${rate(g.filter((k) => k.result === "win").length, g.length)}</td></tr>` : ""; }).join("")}</tbody></table></section>` : ""}
-  ${games.length ? `<section class="sp-card"><h2>Partite</h2><ul class="sp-games">${[...open, ...games.filter((g) => g.result)].slice(0, 40).map((g) => { const c = g.save.config; return `<li><span class="sp-res ${g.result ?? "open"}">${g.result ? { win: "Vinta", loss: "Persa", draw: "Pari" }[g.result] : "In corso"}</span><span>${esc(cardName(c.p1CustomDeck!.leader))} contro ${esc(cardName(c.p2CustomDeck!.leader))} <small>${LEVELS[g.level - 1]}, ${new Date(g.at).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}${g.retry !== undefined ? ", ritentata" : ""}</small></span><span class="sp-two"><button type="button" data-open="${g.id}">${g.result ? "Analizza" : "Riprendi"}</button>${g.result ? `<button type="button" data-hand="${g.id}">Mani e ricerche</button>` : ""}</span></li>`; }).join("")}</ul>${__ONLINE__ ? "" : `<button type="button" id="save">Scarica tutte le partite</button>`}</section>` : ""}
+  ${games.length ? `<section class="sp-card"><h2>Partite</h2><ul class="sp-games">${[...open, ...games.filter((g) => g.result)].slice(0, 40).map((g) => { return `<li><span class="sp-res ${g.result ?? "open"}">${g.result ? { win: "Vinta", loss: "Persa", draw: "Pari" }[g.result] : "In corso"}</span><span>${sides(g)} <small>${LEVELS[g.level - 1]}, ${new Date(g.at).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}${g.retry !== undefined ? ", ritentata" : ""}</small></span><span class="sp-two"><button type="button" data-open="${g.id}">${g.result ? "Analizza" : "Riprendi"}</button>${g.result ? `<button type="button" data-hand="${g.id}">Mani e ricerche</button>` : ""}</span></li>`; }).join("")}</ul>${__ONLINE__ ? "" : `<button type="button" id="save">Scarica tutte le partite</button>`}</section>` : ""}
   <section class="sp-card"><h2>Hai partite salvate altrove?</h2><p>Carica il file scaricato da un'altra copia di questa pagina: le ritrovi nell'elenco, con la mano del bot.</p><input type="file" id="load" accept=".json,application/json" aria-label="File delle partite"></section>
   <footer>Motore e tavolo: open-optcg, © 2026 daavoo, licenza MIT, con le nostre correzioni alle regole.</footer></main>`;
-  $("#mine").onchange = (e) => { choice.mine = (e.target as HTMLSelectElement).value; $("#own").hidden = choice.mine !== "own"; }; $("#theirs").onchange = (e) => { choice.theirs = (e.target as HTMLSelectElement).value; }; $("#first").onchange = (e) => { choice.first = (e.target as HTMLSelectElement).value; }; $("#list").oninput = (e) => { choice.list = (e.target as HTMLTextAreaElement).value; };
+  $("#mine").onchange = (e) => { choice.mine = (e.target as HTMLSelectElement).value; }; $("#edit").onclick = editChosen; $("#paste").onclick = () => { const o = $("#own"); o.hidden = !o.hidden; $("#paste").setAttribute("aria-expanded", String(!o.hidden)); if (!o.hidden) $("#list").focus(); };
+  $("#import").onclick = () => { try { const x = read(choice.list), d = { id: newId(), name: shelf.free(`${cardName(x.leader)} importata`), ...x, at: "" }; choice.list = ""; note = ""; keep.set("choice", choice); keep.set("draft", d); edit(desk, d, true); } catch (e) { note = e instanceof Error ? e.message : String(e); showHome(); } };
+  if (draft) { $("#resume").onclick = () => edit(desk, draft, true); $("#forget").onclick = () => { keep.set("draft", null); showHome(); }; }
+  $("#theirs").onchange = (e) => { choice.theirs = (e.target as HTMLSelectElement).value; }; $("#first").onchange = (e) => { choice.first = (e.target as HTMLSelectElement).value; }; $("#list").oninput = (e) => { choice.list = (e.target as HTMLTextAreaElement).value; };
   document.querySelectorAll<HTMLInputElement>("[name=level]").forEach((r) => (r.onchange = () => { choice.level = Number(r.value); $("#tell").textContent = `${TELL[choice.level - 1]} ${__BOT__.levels[choice.level - 1] ?? ""}`; }));
   $("#setup").onsubmit = (e) => { e.preventDefault(); start(); }; document.querySelectorAll<HTMLElement>("[data-open]").forEach((b) => (b.onclick = () => { const g = games.find((x) => x.id === b.dataset.open)!; if (g.result) showReview(g); else sit(g); }));
   document.querySelectorAll<HTMLElement>("[data-hand]").forEach((b) => (b.onclick = () => showHand(games.find((x) => x.id === b.dataset.hand)!)));
@@ -129,9 +145,9 @@ function showHome() {
 }
 
 // ---- after the match
-function retry(k: Kept, index: number) { sit({ id: `${k.id}~${Date.now().toString(36)}`, at: new Date().toISOString(), save: k.save, me: k.me, level: k.level, bot: __BOT__.name, result: null, retry: index }, index); }
+function retry(k: Kept, index: number) { sit({ id: `${k.id}~${Date.now().toString(36)}`, at: new Date().toISOString(), save: k.save, me: k.me, level: k.level, bot: __BOT__.name, result: null, retry: index, ...(k.deck ? { deck: k.deck } : {}) }, index); }
 async function showReview(k: Kept) {
-  document.querySelector("#said")?.remove(); store.game = null; const head = `<header><h1>${{ win: "Hai vinto", loss: "Hai perso", draw: "Pari" }[k.result ?? "draw"]}</h1><p>${esc(cardName(k.save.config.p1CustomDeck!.leader))} contro ${esc(cardName(k.save.config.p2CustomDeck!.leader))}, livello ${LEVELS[k.level - 1]}.</p></header>`;
+  document.querySelector("#said")?.remove(); store.game = null; const head = `<header><h1>${{ win: "Hai vinto", loss: "Hai perso", draw: "Pari" }[k.result ?? "draw"]}</h1><p>${sides(k)}, livello ${LEVELS[k.level - 1]}.</p></header>`;
   const page = (x: string) => { app.innerHTML = `<main class="sp">${head}${x}<p><button type="button" id="home">Torna all'inizio</button></p></main>`; $("#home").onclick = showHome; scrollTo(0, 0); };
   if (!k.report) {
     page(`<section class="sp-card"><h2>Riguardo le tue scelte</h2><progress id="bar" max="1" value="0"></progress><p>Per ognuna provo le alternative in decine di situazioni possibili, sapendo solo quello che sapevi tu.</p></section><p><button type="button" id="hand">Guarda la mano del bot e le ricerche</button></p>`); $("#hand").onclick = () => showHand(k);
@@ -147,7 +163,7 @@ async function showReview(k: Kept) {
 }
 /** The match again from the other side: what the bot held each time it chose. Only for a finished match. */
 async function showHand(k: Kept) {
-  store.game = null; const seat: PlayerId = k.me === "p1" ? "p2" : "p1", c = k.save.config, theirs = c[`${seat}CustomDeck`]!.leader, page = (x: string) => { app.innerHTML = `<main class="sp"><header><h1>La mano del bot</h1><p>${esc(cardName(theirs))}, livello ${LEVELS[k.level - 1]}. Ogni scelta del bot con le carte che aveva in mano in quel momento. A ogni ricerca, tua o sua, vedi tutte le carte guardate. Tocca una carta per leggerla.</p></header>${x}<p><button type="button" id="home">Torna all'inizio</button></p><dialog id="big"><img alt=""><button type="button">Chiudi</button></dialog></main>`; $("#home").onclick = showHome; scrollTo(0, 0); };
+  drawn(k); store.game = null; const seat: PlayerId = k.me === "p1" ? "p2" : "p1", c = k.save.config, theirs = c[`${seat}CustomDeck`]!.leader, page = (x: string) => { app.innerHTML = `<main class="sp"><header><h1>La mano del bot</h1><p>${esc(cardName(theirs))}, livello ${LEVELS[k.level - 1]}. Ogni scelta del bot con le carte che aveva in mano in quel momento. A ogni ricerca, tua o sua, vedi tutte le carte guardate. Tocca una carta per leggerla.</p></header>${x}<p><button type="button" id="home">Torna all'inizio</button></p><dialog id="big"><img alt=""><button type="button">Chiudi</button></dialog></main>`; $("#home").onclick = showHome; scrollTo(0, 0); };
   let steps: Step[]; try { steps = await ask<Step[]>({ kind: "hands", save: k.save, seat }); } catch (e) { return page(`<p class="sp-bad" role="alert">Non riesco a ricostruire la partita: ${esc(String(e instanceof Error ? e.message : e))}</p>`); }
   const card = (n: string) => `<button type="button" class="sp-c" data-card="${n}" aria-label="${esc(cardName(n))}"><img src="${assetUrl(n) ?? ""}" alt="${esc(cardName(n))}"></button>`, turns = [...new Set(steps.map((s) => s.turn))]; let last = "";
   const search = (l: Look | null) => { if (!l) return ""; const can = [...l.can], took = [...l.took], use = (a: string[], n: string) => { const i = a.indexOf(n); if (i >= 0) a.splice(i, 1); return i >= 0; };
@@ -165,5 +181,5 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && store.ga
 Object.assign(window, { sparring: { store, battle, games: () => games } }); /* for page-test.mjs */ loadBuiltInPrintedText();
 if (__ART_FILE__) fetch("art.json").then((r) => r.json()).then((x) => { Object.assign(__BUILT_IN_CARD_ART__ as Record<string, string>, x); if (store.game) battle.render(); }).catch(() => undefined); /* without them the drawn cards stay */
 root.lang = "it"; paint(); showHome();
-if (__ONLINE__) { window.alert = (m?: unknown) => { const e = document.createElement("p"); e.className = "sp-toast"; e.role = "alert"; e.textContent = String(m); document.body.append(e); setTimeout(() => e.remove(), 8000); }; void cloud.open(() => games, (all) => { games = all; keep.set("games", games); if (!store.game && document.querySelector("#setup")) showHome(); }); }
+if (__ONLINE__) { window.alert = (m?: unknown) => { const e = document.createElement("p"); e.className = "sp-toast"; e.role = "alert"; e.textContent = String(m); document.body.append(e); setTimeout(() => e.remove(), 8000); }; void cloud.open(() => games, (all) => { games = all; keep.set("games", games); if (!store.game && document.querySelector("#setup")) showHome(); }); void shelf.open(() => { if (!store.game && document.querySelector("#setup")) showHome(); }); }
 setTimeout(() => wake().catch((e) => { const b = document.querySelector("#go"); if (b) b.textContent = "Il bot non si è caricato"; note = `Il bot non si è caricato: ${e instanceof Error ? e.message : String(e)}. Ricarica la pagina.`; if (!store.game) showHome(); }), 30);

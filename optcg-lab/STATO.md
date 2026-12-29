@@ -154,3 +154,8 @@ Le strategie sono dati (`optcg-lab/tactics.json`): una voce nuova arriva a tutti
 **Buggy contro Franky, primo o secondo (29 dicembre 2026).** Esplorazione (120 partite per caso): 18,3% da primo, 35,0% da secondo. **Criterio, scritto prima della misura finale:** andare secondo è confermato, per la rete sola, se su 600 coppie nuove (stesse mescolate, liste da torneo miste) l'intervallo al 95% della differenza sta tutto sopra lo zero. Una sola misura.
 - **Misura finale (600 coppie nuove): criterio superato.** La nostra Buggy contro Franky vince il 23,7% da prima e il 34,7% da seconda: **+11,0 punti, da +6,3 a +15,8**. È la prima strategia confermata. Vale per la rete sola; al simulatore pubblico Buggy, contro tutti i mazzi insieme, va meglio da prima (56% contro 45%), quindi non va estesa agli altri matchup.
 - **Difetto trovato giocando:** l'analisi dopo la partita giudicava i mulligan guardando avanti un solo turno, quindi contava i Personaggi in campo e non la curva. Ora una mano iniziale si giudica giocando le partite fino in fondo (`review.ts`, `opening.ts`).
+
+## Deck builder nella pagina (29 dicembre 2026)
+
+- "Modifica lista" accanto al mazzo: copie, ricerca, filtri, curva dei costi, counter, più liste con un nome, importa ed esporta come testo. Il bot non ne sa nulla: continua a dedurre la lista dalle carte giocate.
+- Si possono giocare tutte le carte legali del motore per i dieci Leader; fuori dalle 210 con i test dell'Arbitro (le 209 e Hope) la pagina avvisa che gli effetti sono meno verificati. Cinque carte promo (P-116, P-146, P-149, P-157, P-162) la rete non le ha mai viste: il bot gioca lo stesso.
