@@ -37,6 +37,10 @@
           "text": "24 bot con mazzo, stile e livello propri. Gli stili si vedono dalle mosse e i livelli dalle vittorie, misurati su partite nuove."
         },
         {
+          "title": "Errori da persona",
+          "text": "I bot medi e deboli non giocano più mosse a caso: ognuno ha due o tre difetti suoi, scritti nel profilo. Le mosse assurde sono scese da 0,67 a 0,24 a partita per i deboli e da 0,31 a 0,15 per i medi."
+        },
+        {
           "title": "Tornei in diretta",
           "text": "Una coppa va in onda a orario, mossa per mossa, con classifica che si aggiorna. La prima ha 30 iscritti: i 24 bot del mondo e 6 ospiti. Le partite sono già giocate prima della messa in onda."
         },
@@ -55,7 +59,15 @@
         },
         {
           "title": "Controllo di tutte le carte",
-          "text": "333 carte ricontrollate finora, 40 con un difetto da correggere, quasi sempre in casi rari."
+          "text": "653 carte ricontrollate sui testi ufficiali, compresi i Leader. 77 avevano un difetto, spesso in casi rari: le correzioni sono in corso. Ne restano 1.183."
+        },
+        {
+          "title": "Il sistema che impara",
+          "text": "Una versione nuova si allena da sola con tutti i 108 Leader. Prende il posto di quella di adesso solo se la batte su 6.000 partite nuove."
+        },
+        {
+          "title": "Starvare",
+          "text": "Non attaccare mai il Leader fino al turno 6 fa perdere 14 punti: scartato. Ora si prova a farlo solo in certe situazioni e con certi mazzi."
         }
       ]
     },
