@@ -147,14 +147,30 @@ class World:
     def rivals(self, n):
         """Opponents as the ladder has them: drawn from everybody, so the common Leaders come up as often as they are played."""
         return [self.r.choice(self.bots) for _ in range(n)]
-    def trial(self, b, new, n, name):
+    def trial(self, b, new, n, name, old=None):
         """The same matches with and without the idea: same opponent, same shuffles, half going first. Gives the differences."""
         jobs = []
         for i, f in enumerate(self.rivals(n)):
             if f["id"] == b["id"]: f = self.bots[(self.bots.index(f) + 1) % len(self.bots)]
-            for w, me in (("0", self.side(b)), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=i % 2, lean=True))
+            for w, me in (("0", old or self.side(b)), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=i % 2, lean=True))
         won = [0.5 if m["won"] is None else 1 - m["won"] for m in self.bench.play(jobs)]
         return [won[2 * i + 1] - won[2 * i] for i in range(n)]
+    CONFIRM = 240 # pairs of matches; fixed on 29 December 2026, before the first confirmation was played
+    def confirm(self, b, i, new, name, old=None):
+        """A first measure that looks good may be luck: with a dozen trials a round, some are. The idea is played again on new shuffles, which count alone from here on. It is good only if their whole 95% interval is above zero."""
+        d = self.trial(b, new, self.CONFIRM, name, old); i["n"], i["sum"], i["sq"] = len(d), sum(d), sum(x * x for x in d); m, low, high = self.span(i); i["looks"] = 1; i["sure"] = low > 0
+        i["state"] = "buona" if low > 0 else "smentita" if high < 0 else "aperta"; return d
+    def recheck(self):
+        """Ideas called good before there was a confirmation."""
+        for i in self.ideas:
+            if i["state"] != "buona" or i.get("sure"): continue
+            b = self.by[i["holders"][0] if i["holders"] else i["by"]]; has = b["id"] in i["holders"]; undo = {c: -k for c, k in (i["change"] or {}).items()}
+            base = changed(b["cards"], undo) if has and i["change"] else b["cards"]; new = b["cards"] if has else changed(b["cards"], i["change"]) if i["change"] else b["cards"]
+            if base is None or new is None: i["state"] = "aperta"; continue
+            plans = [p for p in b["plans"] if p != i["plan"]]; self.confirm(b, i, self.side(b, new, plans + [i["plan"]] if i["plan"] else b["plans"]), "k" + secrets.token_hex(4), self.side(b, base, plans)); m, low, high = self.span(i); T = self.until + MIN
+            data = dict(games=2 * i["n"], diff=round(100 * m, 1), low=round(100 * low, 1), high=round(100 * high, 1))
+            self.fact(T, "conferma", [b["id"]], "g:" + self.home[b["id"]]["id"] if b["id"] in self.home else "mercato", leader=i["leader"], change=i["change"], plan=i["plan"], state=i["state"], **data)
+            self.later.append([T, "idea", dict({k: i[k] for k in ("id", "leader", "change", "plan", "why", "source", "by", "state")}, last=T, **data)])
     def think(self, b):
         """What this bot would like to try: something asked in the chat, an idea of somebody else with the same Leader, a change seen in a real list, a plan."""
         r = self.r; mine = b["cards"]; seen = {i["id"] for i in self.ideas if b["id"] in i["tried"] and i["state"] != "aperta"}
@@ -198,6 +214,8 @@ class World:
         else: look = d
         sm = sum(look) / len(look); sh = 1.96 * float(np.std(look, ddof=1)) / math.sqrt(len(look)); looks = i["looks"] = i.get("looks", 0) + 1; z = {1: 1.0, 2: 1.15, 3: 1.25}.get(looks, 1.35) # looking again and again finds good news by chance: the bar rises
         half = (high - low) / 2; good = fresh and m - z * half > 0; bad = not fresh or (i["n"] >= 360 and high < 0.03) or high < 0
+        if good and not i.get("sure"):
+            look = self.confirm(b, i, self.side(b, cards, plans), f"{T}c"); m, low, high = self.span(i); sm = sum(look) / len(look); sh = 1.96 * float(np.std(look, ddof=1)) / math.sqrt(len(look)); good, bad = low > 0, high < 0
         verdict = "tenuta" if good else "scartata" if bad else "incerta"; i["state"] = "buona" if good else "smentita" if (fresh and high < 0) else i["state"] if fresh else "scartata"
         who = [b] + here[1:self.r.choice([2, 3, 4])]; start = t = max(t, *(x["busy"] for x in who)); names = []; at = t + self.r.randint(60, 180) * 1000
         for k in range(self.r.choice([1, 2, 2, 3])):
@@ -424,7 +442,7 @@ def main():
         out = a[1]; W = World(engine(a[0])); bench = Bench()
         if W.until < now: print(f"the world stood still for {(now - W.until) // MIN} minutes"); W.until = now
     W.r, W.bench, W.facts, W.t0 = random.Random(secrets.token_hex(8)), bench, [], W.until; n0 = W.count; k0 = len(W.tests)
-    W.run(now + int(float(opt("--hours", "3")) * HOUR)); bench.close()
+    W.recheck(); W.run(now + int(float(opt("--hours", "3")) * HOUR)); bench.close()
     ev = sorted([(g["start"], 1) for q in W.plays.values() for g in q if g["start"] >= W.t0] + [(g["end"], -1) for q in W.plays.values() for g in q if g["start"] >= W.t0]); live, best, low = 0, 0, 99
     for x, d in ev:
         live += d; best = max(best, live)
