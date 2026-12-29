@@ -380,3 +380,11 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - Una strategia cambia il gioco solo se ha un guadagno misurato (`sure`). Tutto il resto è gusto: decide solo fra mosse vicine alla migliore (`NEAR`: 0,7 sulla rete sola, 1,5 sul punteggio del pianificatore, circa un punto di vittorie).
 - Le partite già scritte e non ancora viste si rigiocano (`tick.py cut`).
 - **Da misurare:** quanto costano i gusti (`world/taste.py`, criterio in MATCHUP.md). Fino ad allora non si può dire che non costano niente.
+
+**La prima mano era vuota: corretto** (stessa riga di `7949ace` su `claude/optcg-fondo-mazzo`, qui senza il resto di quel ramo). Da `247358f` 107 Leader su 108 decidevano il mulligan con zero carte; i bot cambiavano sempre, e dopo il cambio la mano era giusta.
+
+- Sulle 1.682 partite nel sito (`world-check.ts`): prima ne finivano come registrate 1.251, ora 1.368. Risanate 117, tutte precedenti all'errore; nessuna nuova rottura. Quelle della maratona pubblicate, 1.215, tornano tutte. Le 314 che restano sono di prima di altre correzioni alle regole.
+- Lo sparring online non ha mai avuto l'errore: è costruito da `192acc8`.
+- Nessun test lo vedeva perché l'Arbitro gioca con `ruleChecks.everyChoice` spento. Ora c'è `arbitro/H-mano.test.ts`, che lo accende.
+- Cambia la firma delle regole, da `dc7f66` a `3c2b58`: i risultati di una maratona giocati prima e dopo non si uniscono.
+- Aperti, con e senza questa correzione: 11 test dell'Arbitro falliti in G33, G34, G36 e G38.
