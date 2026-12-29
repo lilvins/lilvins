@@ -11,7 +11,7 @@ KINDS = {"win": "Chiude il turno con l'avversario a 0 Vite e un attacco al Leade
          "hopeless": "Spende un counter che non basta, e con tutta la mano non può bastare", "side": "Con un effetto colpisce una propria carta, o rinforza una avversaria, quando poteva fare il contrario"}
 SURE = {"win", "die", "spare", "hopeless"}; PLANS = "W con i piani di turno"; DAY = 86_400_000; MOST = 230_000
 a = sys.argv[1:]; opt = lambda n, d=None: (a.pop(a.index(n) + 1), a.remove(n))[0] if n in a else d
-levels = json.load(open(opt("--levels"))) if "--levels" in a else {}; now = int(opt("--now", time.time() * 1000)); old = json.load(open(opt("--old"))) if "--old" in a else None; costs = {c["id"]: c for f in [opt("--costs")] if f for c in map(json.loads, open(f)) if "error" not in c}; lines, out = a
+levels = json.load(open(opt("--levels"))) if "--levels" in a else {}; now = int(opt("--now", time.time() * 1000)); old = json.load(open(opt("--old"))) if "--old" in a else None; costs = {c["id"]: c for f in [opt("--costs")] if f for c in map(json.loads, open(f)) if "cost" in c}; lines, out = a
 R = [json.loads(l) for l in open(lines)]; G = {r["id"]: r for r in R if r["t"] == "g" and r.get("ok")}; E = [r for r in R if r["t"] == "e" and r["match"] in G]
 era = lambda g: "dopo" if g.get("pilot") == PLANS else "prima"; strong = lambda b: levels.get(b, {}).get("level", "forte") == "forte"
 one = collections.OrderedDict()
