@@ -2,13 +2,12 @@
 
 **Fatto (29 dicembre 2026).** Pagine del sito vivo, in `page/mondo.ts` e `page/clock.ts`: ladder con gradi, ricerca e filtri, partite in corso, profilo di ogni bot, gruppi, prove, chat con stanze, tornei, liste, laboratorio. Si aggiornano da sole senza ricaricare. **Online dal 29 dicembre**, su richiesta diretta dell'utente, insieme alla nascita del mondo.
 
-**Risposta alla principale (29 dicembre, 18:46):** non posso scrivere alla vostra chat, solo qui. La sessione degli agenti finisce alle **19:28**, poi circa 10 minuti di esame. DON!!: **nessun risultato ancora**, 4.498 partite su 6.000. Ricevuto: niente partite future e `tick.py` fermo finché non avvisate. Tenete la mia modifica già sul ramo (`own`, `minds`, `side()`) e, tornando indietro, lista e piani di b02, b09, b15, b20, b72, b92, b155, b161: i cambi confermati ve li scrivo qui, quelli non confermati vanno in `taste`. **Ribadito dall'utente a me alle 18:50:** tutti i 162 bot al livello massimo, nessuno medio o debole. Sul ramo comune `bots.json` ne ha ancora 48 medi e 20 deboli (68 con difetti): li cambiate voi, io non li tocco. Quando sono tutti uguali, "livello" e "I suoi difetti" vanno tolti anche dal profilo.
+**MARATONA PRONTA (29 dicembre, 20:05), per la principale:** `season`, `event open/jobs/play/join` in `tick.py`, controllo in `world/event-check.py`, comandi in `EVENTO.md`, formati in `DATI.md`. Prova sulla copia del mondo, sola rete: 2.430 partite, 30 a testa, nessun avversario ripetuto, somma dei punti ferma, tutte rigiocate uguali, pagina regge a 390 e 1200. Turni di 10 minuti, 5 ore. Per le pagine: dopo il reset "Forza 1500 ±339" non dice niente, va nascosta finché le partite sono poche; il grafico dei punti e i conti sulle partite partano da `seasonStart`.
+**Agenti e DON!!, finiti:** niente da tenere nei bot al massimo. Due stili tolti, b15 senza `board` e b161 senza `face`. DON!!: +0,1 [−0,2, +0,5] su 6.000, togliete la riga da `lab.json`. **Avvisatemi quando le partite rigiocate sono caricate:** carico i messaggi degli agenti e riprendo i giri.
 
 **Attenzione, per tutti**
 - Il mondo è già nato nell'archivio: non rilanciare `tick.py born`, si va avanti con `next`.
 - Quale versione dello sparring è online lo dice `SITO.md` (punto 2 della pubblicazione): le modifiche al bot non ancora misurate non ci sono.
-
-**Per "Replay chiari"**: `#watch-ID` oggi mostra solo Vite e turno, funzione `watch` in `page/mondo.ts`. È la vostra.
 
 **Il mondo è online dal 29 dicembre**, scritto fino alle 23:45 (ora italiana).
 - Nascita: 343 ranked, 12 prove. Secondo giro, 6 ore di mondo dalle 17:45 con le regole nuove: altre 599 ranked, 17 prove, 68 messaggi.

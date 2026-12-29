@@ -361,6 +361,8 @@ def write(W, out, now, keepdrop=False):
     W.decks = {k: d for k, d in W.decks.items() if k in used or d["seen"] > old or d.get("hold")}
     for k in range(8): docs[f"w_decks/{k}"] = dict(v=1, decks={h: dict({k_: v for k_, v in d.items() if k_ not in ("seen", "hold")}, **({} if list(d["cards"]) == sorted(d["cards"]) else dict(order=" ".join(d["cards"])))) for h, d in W.decks.items() if int(h[0], 16) % 8 == k})
     for q, g in W.plays.items(): docs[f"w_play/{q}"] = dict(v=1, games=sorted(g, key=lambda g: g["start"]))
+    for q, d in docs.items(): # two turns of a marathon in the same quarter of an hour are close to what a document can hold: there the tape keeps only the moments when the turn or the Life change
+        if q.startswith("w_play/") and len(dump(d).encode()) > 235_000: d["games"] = [dict(g, tape=dump([x for i, x in enumerate(t) if i in (0, len(t) - 1) or x[1:4] != t[i - 1][1:4]])) for g in d["games"] for t in [json.loads(g["tape"])]]
     for t, d in W.tests.items():
         if d.get("new", True): docs[f"w_tests/{t}"] = {k: v for k, v in d.items() if k != "new"}
     for c, d in W.cups.items():
