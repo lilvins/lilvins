@@ -142,7 +142,7 @@ async function sparring() {
 const M = mondo({ app, esc, img, pic, bar, foot, built: BUILT, plan: (x) => __PLANS__[x], beat: tick, onAir: () => { if (!L) return null; const s = state(); return { title: L.title, text: s.text, past: s.over && clock() - legs.at(-1)!.to > 3 * 3600_000 }; } }); let waiting = false;
 async function wake() {
   const use = (window as any).claude?.use; if (!use) return; waiting = true; const late = new Promise<null>((ok) => setTimeout(() => ok(null), 12_000)); let db: any = null;
-  const all = (async () => { db = await use("db"); return !!db && (await M.open(db)); })().catch(() => false), show = () => { const was = waiting; waiting = false; document.querySelectorAll<HTMLElement>("nav [data-live]").forEach((a) => { a.hidden = !M.world.ready; }); if (was || M.world.ready) route(); };
+  const all = (async () => { db = await use("db"); return !!db && (await M.open(db)); })().catch(() => false), show = () => { const was = waiting; waiting = false; document.querySelectorAll<HTMLElement>("nav [data-live]").forEach((a) => { a.hidden = !M.world.ready; }); if (M.world.ready) document.querySelector("#first")!.textContent = "Ladder"; if (was || M.world.ready) route(); };
   void Promise.race([all, late]).then(async (ok) => { show(); if (ok === null && (await all)) show(); }); void all.then(() => listen(db)).catch(() => undefined);
 }
 const OLD = /^#(match|cup|live|archivio)\b/;
