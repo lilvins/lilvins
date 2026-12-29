@@ -1,5 +1,6 @@
 // The bot, off the page's own thread. The same file runs as the bot (which plays the engine) and as each of its helpers (which only run the network).
-import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { createGame, findOfferedAction, getLegalActions, type GameState } from "@one-piece-sim/engine-core";
+import { advance } from "../memory.js";
 import { resolveMatchDecks } from "@one-piece-sim/decks";
 import type { PlayerId } from "@one-piece-sim/protocol";
 import type { CompactDecision } from "../../../packages/agents/src/scorer/compact.js";
@@ -31,7 +32,7 @@ function follow(save: { config: any; actions: readonly string[] }): GameState[] 
   if (told?.key !== key) told = { key, actions: [], states: [createGame({ gameId: "g-1", ...resolveMatchDecks(config), seed: config.seed, startingPlayer: config.startingPlayer } as any)] };
   let same = 0; while (same < told.actions.length && same < save.actions.length && told.actions[same] === save.actions[same]) same++;
   told.actions.length = same; told.states.length = same + 1;
-  for (const id of save.actions.slice(same)) { const s = told.states.at(-1)!, a = findOfferedAction(getLegalActions(s, s.activePlayer), id); /* any order of the cards, not only the one offered */ if (!a) throw new Error(`mossa sconosciuta: ${id}`); told.states.push(applyOfferedAction(s, toGameAction(a, s.revision), a).state); told.actions.push(id); }
+  for (const id of save.actions.slice(same)) { const s = told.states.at(-1)!, a = findOfferedAction(getLegalActions(s, s.activePlayer), id); /* any order of the cards, not only the one offered */ if (!a) throw new Error(`mossa sconosciuta: ${id}`); told.states.push(advance(s, a)); told.actions.push(id); }
   return told.states;
 }
 const list = (config: any, p: PlayerId): Record<string, number> => config[p === "p1" ? "p1CustomDeck" : "p2CustomDeck"].cards;

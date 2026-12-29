@@ -1,7 +1,8 @@
 // imagine-test.ts games: rule 1 for the look-ahead. The real position is replaced by another one the player could not tell apart, with another opponent's list too:
 // what the bot imagines, and so what it plays, must be exactly the same. Also checks that every card it has been shown stays where it is.
 import { strict as assert } from "node:assert";
-import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { createGame, getLegalActions, observe, type GameState } from "@one-piece-sim/engine-core";
+import { advance } from "./memory.js";
 import { LEADERS, META } from "./meta.js";
 import { FIELD, imagine, knowledge, Rng } from "./imagine.js";
 import { compactDecision } from "../../packages/agents/src/scorer/compact.js";
@@ -25,7 +26,7 @@ for (let i = sh; i < n; i += of) {
       const a = all(s), b = all(z); for (const [id, c] of kn.id) if (b.has(id)) { known++; assert.equal(b.get(id), c); assert.equal(a.get(id), c); }
       const count = (x: GameState) => [...x.players[q].hand, ...x.players[q].deck, ...x.players[q].life].map((c) => c.cardNumber).sort().join(); if (count(s) !== count(z)) other++;
     }
-    const a = legal[r.int(legal.length)]!; s = applyOfferedAction(s, toGameAction(a, s.revision), a).state;
+    const a = legal[r.int(legal.length)]!; s = advance(s, a);
   }
 }
 console.log(JSON.stringify({ checked, withAnotherList: other, shownCardsKept: known, failed, seenDifferently: offers, bad }, null, 1)); process.exit(failed || offers ? 1 : 0);

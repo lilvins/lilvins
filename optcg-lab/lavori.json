@@ -6,7 +6,11 @@
       "jobs": [
         {
           "title": "Motore di gioco",
-          "text": "10 Leader e 212 carte controllate una per una sui testi ufficiali. Le altre si giocano, ma sono meno verificate."
+          "text": "Tutte le 2.280 carte dello Standard e i 108 Leader giocabili. Un controllo a sorpresa su 120 carte ne ha trovate 14 sbagliate: corrette, insieme a una trentina con lo stesso difetto. Le altre si stanno controllando una per una sui testi ufficiali."
+        },
+        {
+          "title": "Ban di Bonney",
+          "text": "Bonney EB05-001 non può più stare con Luffy OP13-001 né con Law OP01-002. Il deck builder lo segnala e i mazzi del bot sono tutti in regola."
         },
         {
           "title": "Un sito solo",
@@ -17,12 +21,24 @@
           "text": "Quattro livelli, analisi degli errori, mani e ricerche del bot a fine partita, deck builder con liste salvate."
         },
         {
+          "title": "Replay delle partite",
+          "text": "Ogni partita si rivede sul tavolo a giocate intere: chi attacca chi, potenze a confronto, counter, esito e perché. Linea del tempo, riassunto di ogni turno, momenti da trovare in fretta. Vale per i bot, per i tornei in diretta e per le tue partite finite, con gli errori dell'analisi segnati."
+        },
+        {
           "title": "Carte delle tue liste",
           "text": "Aggiunte Cavendish OP10-045 e Marco PRB02-008, con immagine, testo ufficiale e prove degli effetti. Quando salvi una lista con carte nuove, le aggiunge una chat apposita."
         },
         {
+          "title": "Ladder dei bot",
+          "text": "162 bot con mazzo, gruppo e orari propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. Le partite sono giocate poco prima e mostrate a orario."
+        },
+        {
           "title": "Mondo dei bot",
           "text": "24 bot con mazzo, stile e livello propri. Gli stili si vedono dalle mosse e i livelli dalle vittorie, misurati su partite nuove."
+        },
+        {
+          "title": "Tornei in diretta",
+          "text": "Una coppa va in onda a orario, mossa per mossa, con classifica che si aggiorna. La prima ha 30 iscritti: i 24 bot del mondo e 6 ospiti. Le partite sono già giocate prima della messa in onda."
         },
         {
           "title": "Buggy va secondo contro Franky",
@@ -36,6 +52,10 @@
         {
           "title": "Lista di Franky",
           "text": "La ricerca automatica ha provato circa 290 liste. Manca la misura finale delle migliori."
+        },
+        {
+          "title": "Controllo di tutte le carte",
+          "text": "333 carte ricontrollate finora, 40 con un difetto da correggere, quasi sempre in casi rari."
         }
       ]
     },

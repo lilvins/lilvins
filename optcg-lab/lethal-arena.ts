@@ -1,11 +1,12 @@
 // lethal-arena.ts positions seed BOT_A BOT_B: the same end-of-game turns played by two planners. SHARD=i/n plays a part; prints one JSON line per position.
 // Positions come from games between two copies of the network: the first turn that wins at once in at least 1 case in 10 by the sum in lethal.ts (one per game). The turn is played by the bot under test, against a defender who thinks ahead (search.ts);
 // if the game goes on, the network plays both sides to the end with the same shuffles. Bots: "way" options as in arena.ts, for example kill=48.
-import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { createGame, getLegalActions, observe, type GameState } from "@one-piece-sim/engine-core";
+import { advance } from "./memory.js";
 import { Net, choose } from "./net.js"; import { LEADERS } from "./meta.js"; import { FIELD, Rng, imagine } from "./imagine.js"; import { DEFAULTS, think } from "./search.js"; import { PLAN, Planner, planned } from "./plan.js"; import { Belief, enough, front, look } from "./lethal.js";
 const [n, seed, A, B] = process.argv.slice(2) as [string, string, string, string], [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number], net = await Net.load(process.env.NET!, 1, 32);
 const opt = (x: string) => ({ ...PLAN, ways: 16, second: 3, third: 6, worlds: 4, ...Object.fromEntries(x.split(",").filter((y) => y.includes("=")).map((y) => { const [k, v] = y.split("="); return [k, Number(v)]; })) });
-type List = Record<string, number>; const deck = (l: string, x: List) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) }), act = (s: GameState, a: any) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
+type List = Record<string, number>; const deck = (l: string, x: List) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) }), act = (s: GameState, a: any) => advance(s, a);
 const nets = async (s: GameState, own: List) => { const L = getLegalActions(s, s.activePlayer); return L.length < 2 ? L[0]! : (await choose(net, observe(s, s.activePlayer, undefined, L), own)).action; };
 async function one(i: number) {
   const r = new Rng(`${seed}#${i}`), two = [LEADERS[r.int(10)]!, LEADERS[r.int(10)]!], lists = two.map((l) => { let z = r.int(FIELD[l]!.reduce((a, x) => a + x[0], 0)); return FIELD[l]!.find(([k]) => (z -= k) < 0)![1]; }), own = (s: GameState) => lists[s.activePlayer === "p1" ? 0 : 1]!;
