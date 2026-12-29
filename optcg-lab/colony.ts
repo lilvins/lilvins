@@ -1,4 +1,4 @@
-// colony.ts cups FROM TO seed [BOTS.json]: the bots of world/bots.json play whole tournaments among themselves: five Swiss rounds, then the best eight knock each other out. SHARD=i/n plays a part of the cups. One JSON line per cup.
+// colony.ts cups FROM TO seed [BOTS.json]: the bots of world/bots.json play whole tournaments among themselves: five Swiss rounds (seven with more than 64 bots), then the best eight knock each other out. SHARD=i/n plays a part of the cups. One JSON line per cup.
 // Every bot is the same network with its own list, its own tactics (tactics.json) and its own strength, so an idea or a better network reaches all of them at once. Nobody sees hidden cards: each choice is made from observe() and from the public table.
 // colony.ts check GAMES 0 seed: every leader plays the same shuffles as itself, with each style and with each strength, against a plain strong bot of another leader; one JSON line per game.
 // A match is kept as the place of each move among the legal ones: the page plays it again on the engine.
@@ -28,10 +28,11 @@ async function match(a: Bot, b: Bot, id: string, turnOf?: Bot) {
   return { id, a: a.id, b: b.id, first: who[first].id, won: s.winner ? who[s.winner].id : null, turns: s.turn, life: [s.players.p1.life.length, s.players.p2.life.length], did: [c.p1, c.p2], moves };
 }
 type Match = Awaited<ReturnType<typeof match>> & { round: string };
+const ROUNDS = bots.length > 64 ? 7 : 5;
 async function cup(n: number) {
   const id = `${seed}-${n}`, r = new Rng(id), pts = new Map(bots.map((b) => [b.id, 0])), met = new Set<string>(), all: Match[] = [], foes = new Map(bots.map((b) => [b.id, [] as string[]]));
   const beat = (m: Match) => (m.won ?? (r.int(2) ? m.a : m.b)); // an unfinished match goes to the coin
-  for (let round = 1; round <= 5; round++) {
+  for (let round = 1; round <= ROUNDS; round++) {
     const line = r.shuffle([...bots]).sort((x, y) => pts.get(y.id)! - pts.get(x.id)!), pairs: [Bot, Bot][] = []; while (line.length > 1) { const x = line.shift()!, i = Math.max(0, line.findIndex((y) => !met.has([x.id, y.id].sort().join()))); pairs.push([x, line.splice(i, 1)[0]!]); }
     const got = await Promise.all(pairs.map(async ([x, y], i) => ({ ...(await match(x, y, `${id}/${round}/${i}`)), round: `${round}` }))); for (const m of got) { all.push(m); met.add([m.a, m.b].sort().join()); foes.get(m.a)!.push(m.b); foes.get(m.b)!.push(m.a); const w = beat(m); pts.set(w, pts.get(w)! + 1); }
   }

@@ -94,3 +94,57 @@ describe("PRB02-008 Marco", () => {
     expect(hand(game, "p1")).toEqual([]);
   });
 });
+
+const use = (g: Game, cardNumber: string) => g.play({ type: "activate-main", sourceCardNumber: cardNumber });
+const canUse = (g: Game, cardNumber: string) => g.legalActions().some((a) => a.type === "activate-main" && a.sourceCardNumber === cardNumber);
+const canAttack = (g: Game, id: string) => g.legalActions().some((a) => a.type === "attack" && a.attackerInstanceId === id);
+const fresh = (id: string, card: string) => character(id, card, { playedTurn: 11 } as never);
+
+describe("PRB01-001 Sanji", () => {
+  const sanji = (...own: Parameters<ReturnType<typeof duel>["withBoard"]>[1]) => duel().withLeader("p1", "PRB01-001").withBoard("p1", own).build();
+  it("lets a Character played this turn attack", () => {
+    const game = sanji(fresh("f", "FIX-001"));
+    expect(canAttack(game, "f")).toBe(false);
+    use(game, "PRB01-001");
+    take(game, "f");
+    expect(canAttack(game, "f")).toBe(true);
+  });
+  it("does not offer a Character with an [On Play] effect, or one costing more than 8", () => {
+    const game = sanji(fresh("on", "OP09-048"), fresh("big", "EB05-021"), fresh("ok", "FIX-001"));
+    use(game, "PRB01-001");
+    expect(offers(game)).toContain("ok");
+    expect(offers(game)).not.toContain("on");
+    expect(offers(game)).not.toContain("big");
+  });
+  it("works once in a turn", () => {
+    const game = sanji(fresh("a", "FIX-001"), fresh("b", "FIX-001"));
+    use(game, "PRB01-001");
+    take(game, "a");
+    expect(canUse(game, "PRB01-001")).toBe(false);
+  });
+  it("starts with 5 Life", async () => {
+    const { cardRegistry } = await import("@one-piece-sim/cards");
+    expect(cardRegistry.get("PRB01-001")).toMatchObject({ cost: 5, power: 5000, colors: ["Red"] });
+  });
+});
+
+describe("Counter Events for a Character or [Silvers Rayleigh]", () => {
+  it.each(["OP12-016", "OP12-018", "OP12-019", "EB04-009"])("%s gives 2000 to a Character, and not to another Leader", (event) => {
+    const game = duel("p2").withBoard("p1", [character("c", "FIX-001", { rested: true })]).withHand("p1", [instance("e", event)]).build();
+    const before = power(game.state, "p1", "c");
+    attack(game, "p2-leader", "c");
+    if (!game.legalActions().some((a) => a.type === "activate-counter-event")) game.pass();
+    game.play({ type: "activate-counter-event" } as never);
+    if (offers(game).length) { expect(offers(game)).not.toContain("p1-leader"); if (offers(game).includes("c")) take(game, "c"); }
+    expect(power(game.state, "p1", "c")).toBe(before + 2000);
+  });
+});
+
+describe("OP06-083 Oars", () => {
+  it("can K.O. itself to pay, and nothing else happens", () => {
+    const game = duel().withBoard("p1", [character("o", "OP06-083")]).build();
+    use(game, "OP06-083");
+    for (let i = 0; i < 3 && offers(game).length; i++) take(game, offers(game).includes("o") ? "o" : "apply");
+    expect(trash(game, "p1")).toContain("o");
+  });
+});

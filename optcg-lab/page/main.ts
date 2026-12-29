@@ -9,7 +9,7 @@ import { assetUrl, loadBuiltInPrintedText } from "../../../packages/web/src/asse
 import { leaderColors } from "../../../packages/web/src/deck-labels.js";
 import { downloadText } from "../../../packages/web/src/dom.js";
 import * as skin from "../../../packages/web/src/board-skin.js";
-import { LEADERS } from "../meta.js";
+import { LEADERS } from "../meta.js"; import { ALL, BUILT } from "../leaders.js"; import { pictures } from "./pictures.js";
 import { FIELD } from "../imagine.js";
 import { FIXED } from "./lists.js";
 import { Cloud, type State } from "./cloud.js";
@@ -21,7 +21,7 @@ import type { Look } from "./seen.js";
 import { resolveMatchDecks } from "@one-piece-sim/decks";
 import { rerun, tale, type Tale } from "./tale.js"; import { mountViewer, type Mark, type Viewer } from "./viewer.js";
 
-declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __ART_FILE__: number; declare const __BUILT_IN_CARD_ART__: Readonly<Record<string, string>>; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
+declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __ART_FILES__: string[]; declare const __BUILT_IN_PRINTED_TEXT__: Record<string, { effect: string; trigger: string }> | null; declare const __BUILT_IN_CARD_ART__: Readonly<Record<string, string>>; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
 type Mistake = { index: number; turn: number; phase: string; played: string; best: string; before: number; after: number; cost: number; margin: number; why: string };
 type Report = { mistakes: Mistake[]; choices: { index: number; turn: number; text: string }[] };
 interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; /** called off: no longer listed, but it can be put back */ off?: boolean; /** the name of the person's own list, when it was one; the bot is never told */ deck?: string; report?: Report; theirs?: Report }
@@ -36,8 +36,8 @@ const SAID: Record<State, string> = { none: "Le partite restano su questo dispos
 const cloud = new Cloud<Kept>((s) => { const e = document.querySelector("#cloud"); if (e) e.textContent = SAID[s]; });
 const choice = { mine: LEADERS[0]!, theirs: "meta", level: 3, first: "random", list: "", ...keep.get("choice", {}) } as { mine: string; theirs: string; level: number; first: string; list: string };
 const shelf = new Shelf(keep.get("lists", []), (all) => keep.set("lists", all));
-/** Pictures for the cards the page was not built with: drawn when first needed. */
-const art = (n: string): string => ((__BUILT_IN_CARD_ART__ as Record<string, string>)[n] ??= proxy(n)), drawn = (k: Kept) => { for (const c of [k.save.config.p1CustomDeck, k.save.config.p2CustomDeck]) if (c) [c.leader, ...Object.keys(c.cards)].forEach(art); };
+/** The picture of a card, fetched when first needed; drawn until then. */
+const art = pictures(__ART_FILES__, __BUILT_IN_CARD_ART__ as Record<string, string>, (fresh) => { watched?.view.refresh(); if (store.game) battle.render(); else for (const i of document.querySelectorAll<HTMLImageElement>("img[data-n]")) if (fresh[i.dataset.n!]) i.src = fresh[i.dataset.n!]!; }, __BUILT_IN_PRINTED_TEXT__ ?? {}), drawn = (k: Kept) => { for (const c of [k.save.config.p1CustomDeck, k.save.config.p2CustomDeck]) if (c) [c.leader, ...Object.keys(c.cards)].forEach(art); };
 /** The one list pasted in the page as it was before lists had names. */
 if (choice.list) try { const id = newId(); shelf.put({ id, name: shelf.free("La mia lista"), ...read(choice.list), at: "" }); if (choice.mine === "own") choice.mine = id; choice.list = ""; keep.set("choice", choice); } catch { /* it stays in the box, to be corrected */ }
 
@@ -64,10 +64,10 @@ bot.onmessage = (e) => {
 /** The bot's moves one at a time, each with its card and a line saying what it is, so they can be followed. */
 let free = 0; const PACE = { immersive: 1400, reduced: 800, competitive: 0 };
 function tellMove(e: MessageEvent) {
-  const m = e.data.told as { text: string; card: string | null; small: boolean } | null | undefined, wait = Math.max(0, free - performance.now()), hold = PACE[looks.anim];
+  const m = e.data.told as { text: string; card: string | null; small: boolean; also?: string[] } | null | undefined, wait = Math.max(0, free - performance.now()), hold = PACE[looks.anim];
   setTimeout(() => {
     ears.forEach((f) => f(e)); if (!m || !store.game || over()) return; free = performance.now() + (m.small ? hold / 2 : hold);
-    const b = document.querySelector("#said") ?? document.body.appendChild(Object.assign(document.createElement("div"), { id: "said", role: "status" })); b.innerHTML = `${m.card ? `<img src="${assetUrl(m.card) ?? ""}" alt="">` : ""}<p><b>Il bot${/^effetto/.test(m.text) ? ":" : ""}</b> ${esc(m.text)}</p>`; b.className = ""; void (b as HTMLElement).offsetWidth; b.className = "on";
+    const b = document.querySelector("#said") ?? document.body.appendChild(Object.assign(document.createElement("div"), { id: "said", role: "status" })); b.innerHTML = `${(m.card ? [m.card, ...(m.also ?? [])] : []).map((n) => `<img src="${assetUrl(n) ?? ""}" alt="">`).join("")}<p><b>Il bot${/^effetto/.test(m.text) ? ":" : ""}</b> ${esc(m.text)}</p>`; b.className = ""; void (b as HTMLElement).offsetWidth; b.className = "on";
   }, wait);
 }
 const ask = <T>(m: Record<string, unknown>, told: (x: number) => void = () => undefined, part: (r: T) => void = () => undefined) => new Promise<T>((ok, bad) => { const id = -++asked; waiting.set(id, { ok, bad, told, part }); bot.postMessage({ ...m, id }); });
@@ -118,12 +118,14 @@ const desk: Desk = {
 };
 function editChosen() { note = ""; const own = shelf.get(choice.mine); edit(desk, own ?? { id: newId(), name: shelf.free(`${cardName(choice.mine)} modificata`), leader: choice.mine, cards: base(choice.mine), at: "" }); }
 function showHome() {
-  if (!LEADERS.includes(choice.mine) && !shelf.get(choice.mine)) choice.mine = LEADERS[0]!; const draft = keep.get<MyDeck | null>("draft", null);
+  if (!ALL.includes(choice.mine) && !shelf.get(choice.mine)) choice.mine = LEADERS[0]!; const draft = keep.get<MyDeck | null>("draft", null);
   document.querySelector("#said")?.remove(); store.game = null; now = undefined; const real = games.filter((g) => g.retry === undefined && g.result), open = games.filter((g) => !g.result && !g.off && g.save.actions.length);
-  const leaders = (id: string, on: string, extra: string) => `<select id="${id}">${extra}${LEADERS.map((l) => `<option value="${l}" ${l === on ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</select>`;
+  const named = (ls: string[]) => ls.map((l) => [label(l), l] as const).sort((a, b) => a[0].localeCompare(b[0], "it")).map(([, l]) => l), rest = ALL.filter((l) => !LEADERS.includes(l));
+  const groups = (on: string) => ([["I più giocati nei tornei", LEADERS], ["Tutti gli altri Leader", named(rest.filter((l) => !BUILT.has(l)))], ["Senza liste da torneo: mazzo provvisorio", named(rest.filter((l) => BUILT.has(l)))]] as const).map(([t, ls]) => `<optgroup label="${t}">${ls.map((l) => `<option value="${l}" ${l === on ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</optgroup>`).join("");
+  const leaders = (id: string, on: string, extra: string) => `<select id="${id}">${extra}${groups(on)}</select>`;
   app.innerHTML = `<main class="sp">${PART ? `<p><a class="sp-home" href="#">Torna al Mondo dei bot</a></p>` : ""}<header><h1>Sparring</h1><p>Contro un bot che vede solo quello che vedresti tu al suo posto. Non conosce la tua lista: la deduce dalle carte che giochi.</p>${__ONLINE__ ? `<p id="cloud" role="status">${SAID[cloud.state]}</p>` : ""}</header>
   <form class="sp-card" id="setup">
-    <div class="sp-pick"><label>Il tuo mazzo <select id="mine">${shelf.lists.length ? `<optgroup label="Le mie liste">${shelf.lists.map((d) => `<option value="${d.id}" ${d.id === choice.mine ? "selected" : ""}>${esc(d.name)} · ${esc(cardName(d.leader))}</option>`).join("")}</optgroup>` : ""}<optgroup label="Liste da torneo">${LEADERS.map((l) => `<option value="${l}" ${l === choice.mine ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</optgroup></select></label><button type="button" id="edit">Modifica lista</button><button type="button" id="paste" aria-expanded="${!!choice.list}" aria-controls="own">Incolla una lista</button></div>
+    <div class="sp-pick"><label>Il tuo mazzo <select id="mine">${shelf.lists.length ? `<optgroup label="Le mie liste">${shelf.lists.map((d) => `<option value="${d.id}" ${d.id === choice.mine ? "selected" : ""}>${esc(d.name)} · ${esc(cardName(d.leader))}</option>`).join("")}</optgroup>` : ""}${groups(choice.mine)}</select></label><button type="button" id="edit">Modifica lista</button><button type="button" id="paste" aria-expanded="${!!choice.list}" aria-controls="own">Incolla una lista</button></div>
     ${draft ? `<div class="sp-draft"><p>Hai una modifica non salvata: <b>${esc(draft.name || cardName(draft.leader))}</b>.</p><div class="sp-two"><button type="button" id="resume">Riprendi</button><button type="button" id="forget">Scarta</button></div></div>` : ""}
     <div id="own" ${choice.list ? "" : "hidden"}><label>La tua lista, una carta per riga, Leader compreso <textarea id="list" rows="8" spellcheck="false" placeholder="1xOP09-042&#10;4xOP09-051">${esc(choice.list)}</textarea></label><button type="button" id="import">Importa</button></div>
     <label>Mazzo del bot ${leaders("theirs", choice.theirs, `<option value="meta" ${choice.theirs === "meta" ? "selected" : ""}>A sorpresa, come nei tornei</option>`)}</label>
@@ -206,7 +208,6 @@ async function showHand(k: Kept) {
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && store.game && battleState.mainSelection) { if (battleState.targetMode) battleState.targetMode = null; else battle.clearSelection(); battle.render(); } });
 Object.assign(window, { sparring: { store, battle, games: () => games } }); /* for page-test.mjs */ loadBuiltInPrintedText();
-if (__ART_FILE__) for (let i = 0; i < __ART_FILE__; i++) fetch(`art/${i}.json`).then((r) => r.json()).then((x) => { Object.assign(__BUILT_IN_CARD_ART__ as Record<string, string>, x); if (store.game) battle.render(); watched?.view.refresh(); }).catch(() => undefined); /* without them the drawn cards stay */
 root.lang = "it"; paint(); showHome();
 if (__ONLINE__) { window.alert = (m?: unknown) => { const e = document.createElement("p"); e.className = "sp-toast"; e.role = "alert"; e.textContent = String(m); document.body.append(e); setTimeout(() => e.remove(), 8000); }; void cloud.open(() => games, (all) => { games = all; keep.set("games", games); if (!store.game && document.querySelector("#setup")) showHome(); }); void shelf.open(() => { if (!store.game && document.querySelector("#setup")) showHome(); }); }
 setTimeout(() => wake().catch((e) => { const b = document.querySelector("#go"); if (b) b.textContent = "Il bot non si è caricato"; note = `Il bot non si è caricato: ${e instanceof Error ? e.message : String(e)}. Ricarica la pagina.`; if (!store.game) showHome(); }), 30);
