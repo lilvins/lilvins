@@ -59,6 +59,17 @@
    "verdict": "incerta"
   },
   {
+   "id": "starve-behind",
+   "leader": null,
+   "foe": null,
+   "text": "Starvare solo quando si è sotto all'inizio, con sei mazzi control",
+   "diff": -0.2,
+   "low": -0.5,
+   "high": 0.0,
+   "games": 12000,
+   "verdict": "scartata"
+  },
+  {
    "id": "starve",
    "leader": null,
    "foe": null,
@@ -130,8 +141,8 @@
    "since": 1798556400000
   },
   {
-   "what": "Starvare solo quando conviene: un piano con condizioni, non una regola fissa",
-   "since": 1798558500000
+   "what": "Dare i DON!! solo a chi attacca subito dopo: 6.000 partite di prova",
+   "since": 1798564872000
   }
  ]
 }

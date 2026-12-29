@@ -47,6 +47,10 @@
         {
           "title": "Buggy va secondo contro Franky",
           "text": "Prima strategia confermata: dal 23,7% al 34,7% di vittorie, su 600 coppie di partite."
+        },
+        {
+          "title": "Starvare: misurato",
+          "text": "Farlo sempre fino al turno 6 fa perdere 14 punti. Farlo solo quando si è sotto, con sei mazzi control, non cambia niente: −0,2 punti su 12.000 partite. Nel mondo lo prova un solo bot, Levante con Nami, in una partita su tre."
         }
       ]
     },
@@ -59,15 +63,19 @@
         },
         {
           "title": "Controllo di tutte le carte",
-          "text": "653 carte ricontrollate sui testi ufficiali, compresi i Leader. 77 avevano un difetto, spesso in casi rari: le correzioni sono in corso. Ne restano 1.183."
+          "text": "1.013 carte ricontrollate sui testi ufficiali, compresi i Leader. 111 avevano un difetto, spesso in casi rari: le correzioni sono in corso. Ne restano 823."
         },
         {
           "title": "Il sistema che impara",
           "text": "Una versione nuova si allena da sola con tutti i 108 Leader. Prende il posto di quella di adesso solo se la batte su 6.000 partite nuove."
         },
         {
-          "title": "Starvare",
-          "text": "Non attaccare mai il Leader fino al turno 6 fa perdere 14 punti: scartato. Ora si prova a farlo solo in certe situazioni e con certi mazzi."
+          "title": "DON!! dati troppo presto",
+          "text": "Il bot dà DON!! a un Personaggio e poi attacca prima con un altro: succede in 27 partite su 100. La correzione si sta provando su 6.000 partite."
+        },
+        {
+          "title": "Liste per dieci Leader",
+          "text": "Una ricerca automatica cambia le carte e tiene solo quello che regge su 1.200 partite. Il primo, OP06-021, guadagna 14,3 punti (da 12,0 a 16,6) su partite nuove. OP08-098 non ha trovato niente di meglio. Mancano otto Leader."
         }
       ]
     },
@@ -77,10 +85,6 @@
         {
           "title": "Buggy da primo contro Franky",
           "text": "Trova Alvida quasi sempre, ma in metà delle partite al terzo turno ce l'ha in mano e non la gioca. Servono un piano e una prova."
-        },
-        {
-          "title": "DON!! dati troppo presto",
-          "text": "Il bot dà DON!! a un Personaggio e poi attacca prima con un altro. Da provare: darli solo a chi attacca subito dopo."
         },
         {
           "title": "DON!! a un Personaggio congelato",

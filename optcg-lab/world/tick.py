@@ -64,7 +64,7 @@ def rome(ms):
 
 
 class World:
-    def __init__(self, s): self.__dict__.update(s); self.by = {b["id"]: b for b in self.bots}; self.home = {m: g for g in self.groups for m in g["members"]}
+    def __init__(self, s): self.own, self.minds = {}, {}; self.__dict__.update(s); self.by = {b["id"]: b for b in self.bots}; self.home = {m: g for g in self.groups for m in g["members"]}
     rules = RULES; ver = os.environ.get("BOT", "W")
     def state(self): return {k: v for k, v in self.__dict__.items() if k not in ("by", "home", "r", "bench", "facts")}
 
@@ -83,7 +83,7 @@ class World:
         """The shuffle starts from the cards in this order, so a list is always played in one order: the one it was first played in, the alphabet's if it is new."""
         d = self.decks.get(key(leader, cards)); return d["cards"] if d else dict(sorted(cards.items()))
     def side(self, b, cards=None, plans=None):
-        s = dict(id=b["id"], leader=b["leader"], cards=self.listed(b["leader"], cards or b["cards"]), tactics=b["plans"] if plans is None else plans, level=b["level"])
+        s = dict(id=b["id"], leader=b["leader"], cards=self.listed(b["leader"], cards or b["cards"]), tactics=[self.own.get(p, p) for p in (b["plans"] if plans is None else plans)], level=b["level"])
         if "trust" in b: s["trust"] = b["trust"]
         if faulty(b): s["faults"] = faulty(b)
         return s
