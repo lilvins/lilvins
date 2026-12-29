@@ -305,6 +305,24 @@ Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le p
 
 - Zero su 20 non vuol dire mai: con 20 casi la quota vera può arrivare a circa il 14%. E qui gli errori sono grossi, messi apposta: nelle partite vere sono più piccoli e più difficili da vedere. La seconda versione non è stata rimisurata sulle partite vere.
 
+**Tempi nel browser** (stesse pagine, stesse regole, 4 processori; "uno solo" imita un telefono lento, un telefono vero non è stato provato).
+
+| Partita | | Vecchia | Nuova |
+|---|---|---|---|
+| Normale, 225 mosse | primo risultato / fine | 163 / 163 s | 456 / 581 s |
+| Lunga, 371 mosse | primo risultato / fine | 422 / 493 s | 278 / 1343 s |
+| Normale, un processore solo | primo risultato / fine | 452 / 452 s | 1334 / 1745 s |
+
+- Le verifiche a fine partita hanno un tempo massimo, quindi un apparecchio lento prova meno posizioni: nella partita normale un errore da 1,3 punti (110) è segnalato con 4 processori e non con uno. Sugli errori piccoli il verdetto può cambiare da un apparecchio all'altro.
+- **Turno 10 con la seconda versione:** 144, 158 e 159 non segnalate. In tutta la partita: 298, 46, 51 e 208, contro 11 della vecchia.
+
+**Il cacciatore di errori** (`hunt.ts`, primo giro sulla maratona, blocco 1, seme caccia-c506a067). 19 partite in 49 minuti su 3 processori, 225 scelte sospette guardate a 3 turni, 42 rigiudicate a fine partita in 256 posizioni nuove.
+- 7 errori con l'intervallo tutto sopra lo zero, da 3 a 39 punti; 5 volte il bot aveva ragione a non giocare la preferita della rete. Circa 9 errori e 6 conferme l'ora con 3 processori.
+- Per tipo, errori e conferme insieme: 6 difese, 2 giocate, 1 effetto, 1 attacco, 1 ordine, 1 fine turno. Troppo pochi per dire che uno si ripete: nessuna regola scritta.
+- Con 42 prove e intervalli al 95%, circa una delle 12 può essere fortuna. Le continuazioni le gioca la rete, che non ha un piano di curva: stesso limite dell'analisi.
+- Mulligan esclusi: nella maratona la mano era vuota. Le 135 partite della parte 1 si rigiocano uguali con le regole `3c2b58`.
+- Le correzioni sono in `fixes/`, `fixes.ts` le rigioca tutte (12 su 12). Le partite `held` (15%, scelte per nome) servono solo a misurare.
+
 ## Il sistema che impara (29 dicembre 2026, in corso)
 
 **Punto di partenza, semi di sviluppo.** La rete W contro la rete originale vince il 75,2% ±4,4 sui dieci Leader principali (400 partite) e il 63,3% ±2,1 sugli altri 98 (1.200 partite): fuori dai dieci ha imparato molto meno. Misure fatte prima della correzione delle liste di OP13-001 e OP18-060.
