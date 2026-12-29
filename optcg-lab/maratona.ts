@@ -3,6 +3,7 @@
 //   and OUT/rows-I-NNNN.{json,bin}: what the network saw at each choice, in the format of lessons.ts with the move made in `pick`, for maratona.py. The result of the match goes in `z` for the value only.
 // judge: every choice where the move made is not the network's favourite (mulligans apart) is tried again on `deals` new deals of what the player could not see: the turn as it was played from there on, against the network's own way
 //   from the same point, both then played on by the network until `turns` turns have ended. OUT/judge-I.jsonl: [match, move, deals, mean difference, spread, mean of the network's way]. Rule 1: nothing of the real hidden cards is used.
+// die: the choices absurd.ts calls "die" (the last blow let through with a Blocker that would have stopped it): the block played instead, on `deals` new deals, and then the network for both to the end of the match. OUT/die-I.jsonl: [match, move, deals, wins, W's forecast].
 // A tenth of the matches, chosen by id (`held`), is never trained on.
 import { gunzipSync } from "node:zlib"; import { createHash } from "node:crypto"; import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, writeFileSync, writeSync } from "node:fs";
 import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core";
@@ -56,6 +57,12 @@ async function run(s: GameState, me: PlayerId, own: Record<string, number>, plan
   }
 }
 
+/** Plays `a` and then the network's favourite moves for both, to the end of the match: 1 if `me` wins. */
+async function toEnd(s: GameState, a: LegalAction, me: PlayerId, own: Record<string, number>): Promise<number> {
+  const theirs = listIn(s, me === "p1" ? "p2" : "p1"); s = step(s, a);
+  for (let n = 0; n < 4000 && s.phase !== "finished"; n++) { const my = s.activePlayer === me, { d, off } = offers(s, net, my ? own : theirs); s = step(s, d ? off[top((await net.score(d)).probs)]! : off[0]!); }
+  return s.winner === me ? 1 : 0;
+}
 const counts = { games: 0, same: 0, moves: 0, choices: 0, asked: 0, changed: 0, outside: 0, judged: 0, broken: 0 }, t0 = performance.now(); let next = 0;
 async function game(g: Game) {
   const who = { p1: g.a, p2: g.b } as Record<PlayerId, Side>, tastes = { p1: waysOf(g.a.taste ?? []), p2: waysOf(g.b.taste ?? []) }, held = heldOut(g.id), code = codeOf(g.id);
@@ -69,7 +76,7 @@ async function game(g: Game) {
       if (face(m) === 1) n.face[i]!++; if (face(m) === 2) n.board[i]!++;
       if (L.length > 1) {
         n.dec[i]!++; counts.choices++; const t = table(observe(s, me, undefined, L), net.rows, who[me].cards, L);
-        if (t.d) {
+        if (t.d && cfg.mode !== "die") {
           const r = await net.score(t.d), fav = top(r.probs); let at = t.off.findIndex((a) => a.actionId === m.actionId); if (at < 0) { const tw = t.twin?.get(m.actionId); if (tw) at = t.off.findIndex((a) => a.actionId === tw); }
           if (at < 0) counts.outside++;
           else {
@@ -84,13 +91,22 @@ async function game(g: Game) {
           }
         } else if (cfg.mode === "scan") { let ab: string | undefined; try { ab = absurd(s, me, L, m); } catch { /* not judged */ } if (ab) lines.push([g.gid, k, s.turn, i, PHASES.indexOf(s.phase), s.pendingEffect ? 1 : 0, own ? 1 : 0, TYPES.indexOf(m.type), -1, 0, 1, 1, 0, 1, null, null, s.players[me].life.length, s.players[foe].life.length, face(m), 0, ab]); }
       }
+      if (cfg.mode === "die" && L.length > 1 && s.phase === "block" && m.type === "pass") {
+        let ab: string | undefined; try { ab = absurd(s, me, L, m); } catch { /* not judged */ }
+        if (ab === "die") {
+          const own = who[me].cards, t = table(observe(s, me, undefined, L), net.rows, own, L), r = t.d ? await net.score(t.d) : undefined, kn = knowledge(s, me, L, true), w = listWeights(s.players[me === "p1" ? "p2" : "p1"].leaderCardNumber, kn.seen), guess = r?.feat ? net.hands?.guess(r.feat) : undefined; let wins = 0, of = 0;
+          const blocks = t.off.map((a, j) => [a, r ? r.probs[j]! : 0] as const).filter(([a]) => a.type === "block").sort((x, y) => y[1] - x[1]);
+          if (blocks.length) await Promise.all(Array.from({ length: cfg.deals }, async (_, j) => { try { const z = imagine(s, me, L, `die/${g.id}/${k}/${j}`, kn, w, guess), a = getLegalActions(z, me).find((y) => y.actionId === blocks[0]![0].actionId); if (!a) return; wins += await toEnd(z, a, me, own); of++; } catch { counts.broken++; } }));
+          put([g.gid, k, of, wins, r ? +r.value.toFixed(4) : null]); counts.judged++;
+        }
+      }
       steps.push({ s, L, m, me, asked }); s = step(s, m); counts.moves++;
     }
   } catch (e) { ok = false; if (process.env.STRICT) throw e; }
   const won = s.winner === "p1" ? 0 : s.winner === "p2" ? 1 : null, same = ok && s.phase === "finished" && won === g.won && s.turn === g.turns && s.players.p1.life.length === g.life[0] && s.players.p2.life.length === g.life[1]; counts.games++; if (same) counts.same++;
   for (const [key, t] of seenTurn) { const i = key.startsWith("p1") ? 0 : 1; n.turnsOwn[i]!++; if (t.off) { n.offered[i]!++; if (t.hit) n.faceTurns[i]!++; } }
   if (cfg.mode === "scan") { put({ t: "g", id: g.id, gid: g.gid, held, same, a: g.a.id, b: g.b.id, la: g.a.leader, lb: g.b.leader, ta: g.a.taste ?? [], tb: g.b.taste ?? [], first: g.first, won: g.won, turns: g.turns, life: g.life, moves: g.moves.length, ...n }); for (const l of lines) put(l); return; }
-  if (!same) return;
+  if (!same || cfg.mode !== "judge") return;
   // judge: each choice that departs from the network's favourite, in new deals
   for (let k = 0; k < steps.length; k++) {
     const p = steps[k]!; if (!p.asked || p.s.phase === "mulligan") continue; const { s: s0, L, m, me } = p, own = who[me].cards, t = table(observe(s0, me, undefined, L), net.rows, own, L); if (!t.d) continue;
