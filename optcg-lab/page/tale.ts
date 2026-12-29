@@ -13,14 +13,17 @@ export interface Ref { id: string; card: string; seat: Seat; leader: boolean }
 export type Zone = "deck" | "hand" | "life" | "board" | "stage" | "trash" | /** a Life card turned up, while its Trigger is being settled */ "reveal";
 /** A card that changed place, whatever moved it. */
 export interface Shift { id: string; card: string; seat: Seat; from: Zone; to: Zone }
-/** A search or a look at hidden cards: what was seen, what could be taken, what was taken (card numbers). Nothing in `can`: the cards were only looked at, or put in order. */
-export interface Look { source: string; seat: Seat; cards: string[]; can: string[]; took: string[] }
+/** A search or a look at hidden cards: what was seen, what could be taken, what was taken (card numbers). `pick`: the card lets its player take something, even if nothing fitted (`can` empty); without it the cards were only seen, put in order or drawn. */
+export interface Look { source: string; seat: Seat; cards: string[]; can: string[]; took: string[]; pick: boolean }
+/** A card in hand that could be used as a counter, and what it would give to the card attacked. */
+export interface Counter { id: string; card: string; power: number; event: boolean }
 export interface Battle {
   attacker: Ref; /** as declared */ aimed: Ref; blocker: Ref | null; /** who was hit in the end: the blocker, or the target after a redirection */ target: Ref;
   /** the attacker's power when declared, and at the end */ declared: number; attack: number;
   /** the target's power at the end without any counter, and with them: bare + the counters' power = defense */ bare: number; defense: number;
   /** what each one really gave to the card attacked: 0 for an event that does something else, or helps another card */ counters: { card: string; power: number; event: boolean }[];
-  /** counter power printed in the defender's hand when it first had to answer, and how many cards carry it: both hands are open to who watches */ held: number; holding: number;
+  /** the cards that could really counter when the defender first had to answer: printed or given by an effect, and events its active DON!! could pay, each on its own */ pool: Counter[]; /** their power added up, and how many */ held: number; holding: number;
+  /** the most they could give together, the active DON!! and the cards from hand that events ask for being spent once */ reach: number;
   /** saved: it hit, but something took the place of the K.O. or of the damage; void: the attacker or the target left before the end */ outcome: "stopped" | "ko" | "saved" | "life" | "win" | "void";
   /** Life cards lost to the damage, in order; where each went first; whether its Trigger could be used, and was */ lives: { card: string; to: Zone; offered: boolean; trigger: boolean }[];
 }
@@ -34,7 +37,7 @@ export interface Play {
   battle: Battle | null; looks: Look[]; shifts: Shift[]; beats: Beat[]; /** the table before and after */ from: GameState; to: GameState;
   /** Characters K.O.'d, in order (even if they came back) */ ko: Ref[]; /** cards drawn, the turn's own included: not those taken by a search */ drew: Record<Seat, number>;
 }
-export interface Turn { turn: number; who: Seat; /** indices in plays, inclusive */ first: number; last: number; /** when it began and when it ended: what happens while closing a turn still belongs to it */ life: Record<Seat, [before: number, after: number]> }
+export interface Turn { turn: number; who: Seat; /** the same player's turn came just before */ extra: boolean; /** indices in plays, inclusive */ first: number; last: number; /** when it began and when it ended: what happens while closing a turn still belongs to it */ life: Record<Seat, [before: number, after: number]> }
 export interface Tale { moves: Move[]; plays: Play[]; turns: Turn[]; winner: Seat | null; end: GameState }
 export interface Setup { p1: { leader: string; cards: readonly string[] }; p2: { leader: string; cards: readonly string[] }; seed: string; startingPlayer: Seat; gameId?: string }
 
@@ -65,8 +68,13 @@ const free = (m: Move) => m.before.phase === "main" && !m.before.pendingEffect &
 
 const SEATS = ["p1", "p2"] as const, eventsOf = <T extends PublicEvent["type"]>(m: Move, type: T) => m.events.filter((e) => e.type === type) as Extract<PublicEvent, { type: T }>[];
 const touched = (m: Move): string[] => { const a = m.action as any; return [a.attackerInstanceId, a.targetInstanceId, a.cardInstanceId, a.blockerInstanceId, a.sourceInstanceId, a.eventInstanceId, a.option?.card?.instanceId].filter(Boolean); };
+/** The cards an old kind of search holds aside: the engine shows them in its question, with no event. */
+const aside = (s: GameState) => { const e = s.pendingEffect; return e && (e.kind === "search-top-five" || e.kind === "navy-search") ? { source: e.sourceCardNumber, seat: e.playerId, id: e.sourceInstanceId, cards: e.revealed.map((c) => c.cardNumber) } : null; };
 /** Hidden cards shown to one player; not the Life card whose Trigger is being offered. */
-const shown = (m: Move) => { const es = eventsOf(m, "card-revealed").filter((e) => e.visibleTo), t = m.after.pendingTrigger?.card; if (t && t.instanceId !== m.before.pendingTrigger?.card.instanceId) { const i = es.findLastIndex((e) => e.cardNumber === t.cardNumber && e.sourceCardNumber === t.cardNumber); if (i >= 0) es.splice(i, 1); } return es; };
+const shown = (m: Move): { source: string; seat: Seat; card: string }[] => {
+  const es = eventsOf(m, "card-revealed").filter((e) => e.visibleTo), t = m.after.pendingTrigger?.card; if (t && t.instanceId !== m.before.pendingTrigger?.card.instanceId) { const i = es.findLastIndex((e) => e.cardNumber === t.cardNumber && e.sourceCardNumber === t.cardNumber); if (i >= 0) es.splice(i, 1); }
+  const h = aside(m.after), fresh = h && aside(m.before)?.id !== h.id ? h : null; return [...es.map((e) => ({ source: e.sourceCardNumber, seat: e.visibleTo!, card: e.cardNumber })), ...(fresh ? fresh.cards.map((card) => ({ source: fresh.source, seat: fresh.seat, card })) : [])];
+};
 /** The card drawn to begin a turn: the engine has no event for it. */
 const turnDraw = (m: Move, q: Seat) => (q === m.after.turnPlayerId && (m.after.turn > m.before.turn || m.before.startOfTurnSuspended) && !m.after.startOfTurnSuspended && m.before.players[q].deck.length ? 1 : 0);
 /** What a reader sees change on the table with this move, in kinds: cards from one place to another, DON!!, rested, powers, words given to a card. Empty for an order, a "no more", a yes. */
@@ -102,26 +110,51 @@ function cut(ms: Move[], at: Places[], name: (m: Move) => { kind: BeatKind; hot:
   }
   return out.map((c) => { const a = c.ms[0]!, b = c.ms.at(-1)!, power = clash(b.after); return { kind: c.kind, first: a.index, last: b.index, moves: c.ms, state: b.after, shifts: moved(at[a.index]!, at[b.index + 1]!), events: c.ms.flatMap((m) => [...m.events]), hot: [...c.hot], ...(power ? { power } : {}) }; });
 }
-const fromDeck = (a: LegalAction) => (a.type === "resolve-effect" && a.option.kind === "card" && a.option.zone === "deck" ? a.option.card : null);
+const fromDeck = (a: LegalAction) => (a.type === "resolve-effect" && a.option.kind === "card" && (a.option.zone === "deck" || a.option.zone === "revealed") ? a.option.card : null);
 /** The looks at hidden cards made in these moves (the same reading as page/seen.ts, which works on saved ids), each with its move. */
 function looksOf(ms: Move[]): { look: Look; at: number }[] {
   const out: { look: Look; at: number }[] = [];
   ms.forEach((m, i) => {
     const all = shown(m), last = all.at(-1); if (!last) return;
-    for (const source of new Set(all.map((e) => e.sourceCardNumber))) {
-      const mine = all.filter((e) => e.sourceCardNumber === source), seat = mine[0]!.visibleTo!, can = new Map<string, string>(), took: string[] = [];
-      if (source === last.sourceCardNumber) for (const n of ms.slice(i + 1)) { if (n.who !== seat || !n.before.pendingEffect || shown(n).length) break; const of = getLegalActions(n.before, seat).filter((a) => a.type === "resolve-effect" && a.sourceCardNumber === source); if (!of.length) break; for (const a of of) { const c = fromDeck(a); if (c) can.set(c.instanceId, c.cardNumber); } const c = fromDeck(n.action); if (c) took.push(c.cardNumber); else if (can.size) break; }
-      out.push({ at: m.index, look: { source, seat, cards: mine.map((e) => e.cardNumber), can: [...can.values()], took } });
+    for (const source of new Set(all.map((e) => e.source))) {
+      const mine = all.filter((e) => e.source === source), seat = mine[0]!.seat, can = new Map<string, string>(), took: string[] = [];
+      if (source === last.source) for (const n of ms.slice(i + 1)) { if (n.who !== seat || !n.before.pendingEffect || shown(n).length) break; const of = getLegalActions(n.before, seat).filter((a) => a.type === "resolve-effect" && a.sourceCardNumber === source); if (!of.length) break; for (const a of of) { const c = fromDeck(a); if (c) can.set(c.instanceId, c.cardNumber); } const c = fromDeck(n.action); if (c) took.push(c.cardNumber); else if (can.size) break; }
+      const e = m.after.pendingEffect, none = e?.kind === "mechanic-choice" && e.sourceCardNumber === source && Object.values((e.choice as any).execution?.bindings ?? {}).some((b: any) => !b.length), over = e?.sourceCardNumber !== source && !eventsOf(m, "cards-drawn").some((e) => e.sourceCardNumber === source); // nothing fitted: the engine says so in its question, or asks nothing at all
+      out.push({ at: m.index, look: { source, seat, cards: mine.map((e) => e.card), can: [...can.values()], took, pick: can.size > 0 || none || over || aside(m.after)?.source === source } });
     }
   });
   return out;
 }
+/** An event used now, its choices made to help the card attacked: what it gives, the active DON!! and the cards from hand it takes. */
+function tryEvent(s: GameState, seat: Seat, a: LegalAction): { power: number; don: number; cards: number } {
+  const target = s.activeAttack!.targetInstanceId, id = (a as any).eventInstanceId as string, was = clash(s)?.defense ?? 0, next = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a), count = (s: GameState) => s.players[seat].hand.length; let r = next(s, a), power = 0, cards = 0;
+  for (let k = 0; ; k++) {
+    for (const e of r.events) if (e.type === "power-changed" && e.targetInstanceId === target && e.sourceInstanceId === id) power += e.amount;
+    if (power || k > 12 || r.state.pendingEffect?.playerId !== seat || r.state.pendingEffect.sourceInstanceId !== id || r.state.activePlayer !== seat) break;
+    const ways = getLegalActions(r.state, seat).filter((a) => a.type === "resolve-effect"), o = (a: LegalAction) => (a as any).option, worth = (a: LegalAction) => { const x = o(a); return x.kind === "skip" || (x.kind === "confirm" && x.choice === "done") ? 9e6 : x.card?.instanceId === target ? -1 : x.kind === "don-return" ? (x.pool === "rested" ? 0 : x.pool === "attached" ? 1 : 2) : x.card ? (printed(x.card.cardNumber) + 1) : 0; };
+    const best = ways.sort((a, b) => worth(a) - worth(b))[0]; if (!best) break; const had = count(r.state); r = next(r.state, best); if (o(best).kind === "card" && o(best).zone === "hand" && count(r.state) < had) cards++; // the cheapest card for what it asks
+  }
+  return { power: power || ((a as any).counterPower ? Math.max(0, (clash(r.state)?.defense ?? was) - was) : 0), don: Math.max(0, s.players[seat].activeDon.length - r.state.players[seat].activeDon.length), cards };
+}
+const printed = (n: string) => cards.get(n)?.counter ?? 0;
+/** The counters in the hand of `seat`, as the engine would offer them in its Counter Step. */
+function pool(s: GameState, seat: Seat): { cards: Counter[]; reach: number } {
+  if (!s.activeAttack) return { cards: [], reach: 0 };
+  const at = { ...s, phase: "counter", activePlayer: seat, pendingEffect: null, pendingTrigger: null } as GameState, hand = s.players[seat].hand, card = (id: string) => hand.find((c) => c.instanceId === id)!.cardNumber, out: Counter[] = [], tried = new Map<string, ReturnType<typeof tryEvent>>(), events: { id: string; power: number; don: number; cards: number }[] = [];
+  for (const a of getLegalActions(at, seat)) {
+    if (a.type === "counter" && !a.targetInstanceId && a.counterPower) out.push({ id: a.cardInstanceId, card: card(a.cardInstanceId), power: a.counterPower, event: false });
+    else if (a.type === "activate-counter-event" && a.counterPower !== 0) { const x = tried.get(a.sourceCardNumber) ?? tryEvent(at, seat, a); tried.set(a.sourceCardNumber, x); if (x.power > 0) { out.push({ id: a.eventInstanceId, card: a.sourceCardNumber, power: x.power, event: true }); events.push({ id: a.eventInstanceId, ...x }); } }
+  }
+  let reach = 0; const don = s.players[seat].activeDon.length, plain = new Map(out.filter((c) => !c.event).map((c) => [c.id, c.power]));
+  for (let set = 0; set < 1 << Math.min(events.length, 10); set++) { const on = events.filter((_, k) => set & (1 << k)), pay = on.reduce((n, e) => n + e.cards, 0); if (on.reduce((n, e) => n + e.don, 0) > don) continue; const left = hand.filter((c) => !on.some((e) => e.id === c.instanceId)).map((c) => plain.get(c.instanceId) ?? 0).sort((x, y) => x - y); if (left.length >= pay) reach = Math.max(reach, on.reduce((n, e) => n + e.power, 0) + left.slice(pay).reduce((n, x) => n + x, 0)); }
+  return { cards: out, reach };
+}
 /** An attack from its declaration on: `ms` starts with the DON!! given to the attacker, `d` is the declaration. */
 function fight(ms: Move[], d: Move, places: Places[]): { battle: Battle; beats: Beat[] } {
   const a = d.action as Extract<LegalAction, { type: "attack" }>, seat = across(d.who), attacker = refOf(d.before, a.attackerInstanceId)!, aimed = refOf(d.before, a.targetInstanceId)!, rest = ms.slice(ms.indexOf(d) + 1), open = clash(d.after), declared = eventsOf(d, "attack-declared")[0]!.power;
-  const b: Battle = { attacker, aimed, blocker: null, target: aimed, declared, attack: open?.attack ?? declared, bare: 0, defense: open?.defense ?? powerOf(d.before, aimed), counters: [], held: 0, holding: 0, outcome: "void", lives: [] };
+  const b: Battle = { attacker, aimed, blocker: null, target: aimed, declared, attack: open?.attack ?? declared, bare: 0, defense: open?.defense ?? powerOf(d.before, aimed), counters: [], pool: [], held: 0, holding: 0, reach: 0, outcome: "void", lives: [] };
   const given: { id: string; to: string; of: Battle["counters"][number] }[] = [], hit = ms.find((m) => eventsOf(m, "battle-resolved").length), closing = hit ?? rest.find((m) => m.before.activeAttack && !m.after.activeAttack), lost: { id: string; index: number }[] = []; let end: { attack: number; defense: number } | null = null, asked = false;
-  const hand = (s: GameState) => { for (const c of s.players[seat].hand) { const w = cards.get(c.cardNumber)?.counter ?? 0; if (w) { b.held += w; b.holding++; } } };
+  const hand = (s: GameState) => { const p = pool(s, seat); b.pool = p.cards; b.reach = p.reach; b.holding = p.cards.length; b.held = p.cards.reduce((n, c) => n + c.power, 0); };
   for (const m of [d, ...rest]) {
     const now = closing && m.index > closing.index ? null : m.before.activeAttack, before = clash(m.before), over = eventsOf(m, "battle-resolved")[0], x = m.action, target = (m.after.activeAttack ?? now)?.targetInstanceId;
     if (now && !asked && m.who === seat && (m.before.phase === "block" || m.before.phase === "counter")) { asked = true; hand(m.before); }
@@ -175,7 +208,7 @@ export function tale(moves: Move[]): Tale {
   }
   const turns: Turn[] = [], n = (s: GameState, q: Seat) => s.players[q].life.length;
   for (const p of plays) {
-    const t = turns.at(-1); if (p.kind === "turn") { const s = moves.slice(p.first, p.last + 1).find((m) => m.after.turn > m.before.turn)?.after ?? p.from; if (t) for (const q of SEATS) t.life[q][1] = n(s, q); turns.push({ turn: p.turn, who: p.who, first: p.n, last: p.n, life: { p1: [n(s, "p1"), n(p.to, "p1")], p2: [n(s, "p2"), n(p.to, "p2")] } }); }
+    const t = turns.at(-1); if (p.kind === "turn") { const s = moves.slice(p.first, p.last + 1).find((m) => m.after.turn > m.before.turn)?.after ?? p.from; if (t) for (const q of SEATS) t.life[q][1] = n(s, q); turns.push({ turn: p.turn, who: p.who, extra: t?.who === p.who, first: p.n, last: p.n, life: { p1: [n(s, "p1"), n(p.to, "p1")], p2: [n(s, "p2"), n(p.to, "p2")] } }); }
     else if (t) { t.last = p.n; for (const q of SEATS) t.life[q][1] = n(p.to, q); }
   }
   const end = moves.at(-1)!.after; return { moves, plays, turns, winner: end.winner, end };

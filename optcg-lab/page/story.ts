@@ -6,12 +6,12 @@ import { across, powerOf, refOf, type Battle, type Beat, type Move, type Play, t
 export interface Who { name: string; you?: boolean }
 export type Cast = Record<Seat, Who>;
 export type Tone = "good" | "bad" | "flat"; // for the one who makes the play
-export interface Moment { play: number; kind: "life" | "ko" | "big" | "search" | "trigger" | "end" | "turn"; label: string }
+export interface Moment { play: number; kind: "life" | "ko" | "big" | "search" | "trigger" | "end" | "turn" | "extra" | "decisive"; label: string }
 
 // ---- Italian
 /** Every word that may stand in braces, with its second person (page/story-test.ts checks that none is missing). */
 export const TU: Record<string, string> = {
-  aggiunge: "aggiungi", annulla: "annulli", apre: "apri", attacca: "attacchi", attiva: "attivi", blocca: "blocchi", cambia: "cambi", cerca: "cerchi", chiude: "chiudi", cambierà: "cambierai", dà: "dai", era: "eri", aveva: "avevi", gioca: "giochi", gira: "giri", guarda: "guardi", ha: "hai", inizia: "inizi", manda: "mandi", mette: "metti", passa: "passi", perde: "perdi", pesca: "peschi", porta: "porti", prende: "prendi", prepara: "prepari", paga: "paghi", può: "puoi", resta: "resti", restituisce: "restituisci", riattiva: "riattivi", rimanda: "rimandi", rimette: "rimetti", riposa: "riposi", riprende: "riprendi", risolve: "risolvi", risponde: "rispondi", scarta: "scarti", sceglie: "scegli", tiene: "tieni", toglie: "togli", usa: "usi", vince: "vinci", è: "sei", suo: "tuo", il_suo: "il tuo",
+  aggiunge: "aggiungi", annulla: "annulli", apre: "apri", attacca: "attacchi", attiva: "attivi", blocca: "blocchi", cambia: "cambi", cerca: "cerchi", chiude: "chiudi", cambierà: "cambierai", dà: "dai", era: "eri", aveva: "avevi", gioca: "giochi", gira: "giri", guarda: "guardi", ha: "hai", inizia: "inizi", manda: "mandi", mette: "metti", mostra: "mostri", passa: "passi", permette: "permetti", perde: "perdi", pesca: "peschi", porta: "porti", prende: "prendi", prepara: "prepari", paga: "paghi", può: "puoi", resta: "resti", restituisce: "restituisci", riattiva: "riattivi", rimanda: "rimandi", rimette: "rimetti", riposa: "riposi", riprende: "riprendi", risolve: "risolvi", risponde: "rispondi", scarta: "scarti", sceglie: "scegli", tiene: "tieni", toglie: "togli", usa: "usi", vince: "vinci", è: "sei", suo: "tuo", il_suo: "il tuo",
 };
 const tell = (w: Who, x: string) => x.replace(/\{([^}]+)\}/g, (_, v: string) => (w.you ? TU[v] ?? v : v).replace("_", " "));
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -56,6 +56,7 @@ function raws(p: Play, b: Beat): Raw[] {
     else if (p.battle?.outcome === "life" && b.kind === "result" && x.from === "life" && x.seat !== p.who) add(`hit>${x.to}`, x.seat, t);
     else add(way, x.seat, t);
   }
+  for (const m of b.moves) { const o = m.action.type === "resolve-effect" ? m.action.option : null; if (o?.kind === "card" && o.zone === "hand" && o.owner === "self" && [b.state, p.to].every((s) => s.players[m.who].hand.some((x) => x.instanceId === o.card.instanceId))) add("show", m.who, { card: o.card.cardNumber, seat: m.who, leader: false }); } // cards shown to pay for an effect: they never leave the hand
   const given = new Map<string, number>();
   for (const e of es) switch (e.type) {
     case "don-attached": given.set(e.targetInstanceId, (given.get(e.targetInstanceId) ?? 0) + e.count); break;
@@ -88,7 +89,7 @@ function raws(p: Play, b: Beat): Raw[] {
   for (const [id, n] of given) { const t = at(id); if (t) out.push({ key: `give:${id}`, seat: t.seat, things: [t], n }); }
   return out;
 }
-const KEYWORD: Record<string, string> = { Rush: "Rush", "Rush: Character": "Rush contro i Personaggi", Blocker: "Blocker", "Double Attack": "Doppio Attacco", Banish: "Banish", Unblockable: "Imbloccabile" };
+const KEYWORD: Record<string, string> = { Rush: "Rush", "Rush: Character": "Rush solo contro i Personaggi", Blocker: "Blocker", "Double Attack": "Doppio Attacco", Banish: "Banish", Unblockable: "Imbloccabile" };
 const LIMIT: Record<string, string> = { "cannot-play-characters": "non {può} giocare altri Personaggi", "cannot-draw-by-effect": "non {può} pescare con gli effetti", "cannot-play-from-hand": "non {può} giocare carte dalla mano", "cannot-activate-don-by-character": "non {può} riattivare DON!! con i Personaggi", "on-play-negated": "non {può} usare effetti all'entrata in campo", "leader-cannot-attack-characters": "non {può} attaccare i Personaggi con il Leader", "cannot-attack-leaders": "non {può} attaccare i Leader", "cannot-life-to-hand": "non {può} prendere Vite in mano" };
 function word(r: Raw, c: Cast, who: Seat): Fact | null {
   const mine = r.seat === who, ns = r.things.map((t) => (t.leader ? the(c, t, null) : cardName(t.card))), names = row(ns), n = r.things.length || r.n, many = n > 1, [key, arg = ""] = r.key.split(/:(.*)/s) as [string, string?], num = Number(arg);
@@ -97,6 +98,7 @@ function word(r: Raw, c: Cast, who: Seat): Fact | null {
   const spots: Record<string, string> = { hand: "dalla mano", deck: "dal mazzo", trash: "dagli scarti", life: "dalle Vite", reveal: "dalle Vite" }, [from, into] = r.key.split(">");
   switch (key) {
     case "look": return self(`{guarda} ${cardsOf(r.n)}`, 1);
+    case "show": return self(`{mostra} ${cardsOf(n)} dalla mano`, 1);
     case "draw": return self(`{pesca} ${n > 4 ? cardsOf(n) : names}`, 5, `{pesca} ${n === 1 ? names : cardsOf(n)}`);
     case "take": return self(`{prende} ${names}`, 7);
     case "ko": return plain(`${names} ${many ? "vanno" : "va"} K.O.`, 10, foe(`{manda} K.O. ${names}`));
@@ -133,7 +135,7 @@ function word(r: Raw, c: Cast, who: Seat): Fact | null {
     case "no-ready": return plain(`${names} non si ${many ? "riattivano" : "riattiva"}`, mine ? 1 : 6, foe(`{tiene} a riposo ${heads()}`));
     case "no-rest": return plain(`${names} non ${many ? "possono" : "può"} andare a riposo`, 5);
     case "mute": return plain(`effetti di ${names.replace(/^il /, "")} annullati`, mine ? 1 : 6, foe(`{annulla} gli effetti di ${names.replace(/^il /, "")}`));
-    case "keyword": return plain(`${names} ${many ? "ottengono" : "ottiene"} ${KEYWORD[arg] ?? arg}`, 4, `{dà} ${KEYWORD[arg] ?? arg} ${dat(who)}`);
+    case "keyword": if (arg === "Rush: Character") return plain(`${names} ${many ? "possono" : "può"} attaccare subito i Personaggi`, 4, `{permette} ${dat(who)} di attaccare subito i Personaggi`); return plain(`${names} ${many ? "ottengono" : "ottiene"} ${KEYWORD[arg] ?? arg}`, 4, `{dà} ${KEYWORD[arg] ?? arg} ${dat(who)}`);
     case "on-active": return plain(`${names} ${many ? "possono" : "può"} attaccare Personaggi attivi`, 3);
     case "redirect": return plain(`l'attacco passa su ${names}`, 6);
     case "limit": return LIMIT[arg] ? self(LIMIT[arg]!, mine ? 0 : 5, "") : null;
@@ -143,6 +145,8 @@ function word(r: Raw, c: Cast, who: Seat): Fact | null {
   }
   return ["board", "stage"].includes(into!) && spots[from!] ? self(`{mette} in campo ${names} ${spots[from!]}`, 8, `{mette} in campo ${names}`) : null; // what is left has no name in the game: a card waiting to be settled
 }
+/** An effect used that leaves nothing to see: only what it cost, if anything. */
+const idle = (p: Play) => p.kind === "ability" && !p.to.winner && !p.looks.length && p.beats.every((b) => raws(p, b).every((r) => ["pay", "don-"].includes(r.key))) , NOTHING = ", senza risultato visibile";
 const facts = (p: Play, b: Beat, c: Cast) => raws(p, b).map((r) => word(r, c, p.who)).filter((x) => x !== null);
 /** Facts in one sentence; those with the same subject share it. */
 function join(fs: Fact[], c: Cast, first = false): string { const out: { seat: Seat | null; xs: string[] }[] = []; for (const f of fs) { const l = out.at(-1); if (l && f.seat && l.seat === f.seat) l.xs.push(tell(c[f.seat], f.say)); else out.push({ seat: f.seat, xs: [f.seat ? tell(c[f.seat], f.say) : f.say] }); } return out.map((o, i) => { const x = and(o.xs); return !o.seat ? x : c[o.seat].you ? (i || !first ? x : cap(x)) : `${c[o.seat].name} ${x}`; }).join("; "); }
@@ -154,7 +158,8 @@ function together(p: Play, c: Cast): Fact[] { const all: Raw[] = []; for (const 
 const LONG = 70;
 /** The play in one line, without its subject's name: the page shows who beside it. */
 export function headline(p: Play, c: Cast): string {
-  const w = c[p.who], m = p.main, name = m ? cardName(m.card) : "", fit = (base: string) => { const s = together(p, c).filter((f) => f.head && f.w > 1).sort((a, b) => b.w - a.w); let out = tell(w, base), k = 0; for (const f of s) { const x = `${out} ${k ? "e" : /[.!?…]$/.test(name) && out.endsWith(name) ? "e" : "e"} ${tell(w, f.head)}`; if (k < 1 && x.length <= LONG) { out = x; k++; } } return out; };
+  const w = c[p.who], m = p.main, name = m ? cardName(m.card) : "", fit = (base: string) => { const s = together(p, c).filter((f) => f.head && f.w > 1).sort((a, b) => b.w - a.w); const out = tell(w, base), own = (h: string) => h === `{permette} ${to(name)} di attaccare subito i Personaggi`;
+    for (const f of s) { const x = own(f.head) ? `${out}: può attaccare subito i Personaggi` : `${out} e ${tell(w, f.head)}`; if (x.length <= LONG) return x; } if (p.kind === "ability" && !isEvent(p) && s[0]) { const x = `con ${m!.leader ? "il Leader" : name} ${tell(w, s[0].head)}`; if (x.length <= LONG) return x; } return idle(p) ? out + NOTHING : out; };
   switch (p.kind) {
     case "start": return tell(w, "{inizia} la partita");
     case "mulligan": return tell(w, p.beats[0]!.events.some((e) => e.type === "mulligan-decided" && e.decision === "mulligan") ? "{cambia} la mano" : "{tiene} la mano");
@@ -162,7 +167,7 @@ export function headline(p: Play, c: Cast): string {
     case "don": return tell(w, `{dà} ${p.don} DON!! ${toThe(c, m!, p.who)}`);
     case "card": return fit(`{gioca} ${name}`);
     case "ability": { const on = together(p, c).some((f) => f.head && f.w > 1) ? null : aimedAt(p.beats.flatMap((b) => b.moves)); return fit(isEvent(p) ? `{gioca} ${name}` : m!.leader ? `{usa} l'effetto del {suo} Leader${on ? ` su ${the(c, on, p.who)}` : ""}` : `{usa} l'effetto di ${name}${on ? ` su ${the(c, on, p.who)}` : ""}`); }
-    case "attack": { const b = p.battle!, at = the(c, b.aimed, p.who), power = b.declared, short = tell(w, `{attacca} ${at} con ${m!.leader ? "{il_suo}" : name}${m!.leader && !b.aimed.leader ? " Leader" : ""}, ${power}`), long = tell(w, `{dà} ${p.don} DON!! ${toThe(c, m!, p.who)} e {attacca} ${at}, ${power}`); return p.don && long.length <= LONG ? long : short; }
+    case "attack": { const b = p.battle!, at = the(c, b.aimed, p.who) + (m!.leader && b.aimed.leader && !c[b.aimed.seat].you ? " avversario" : ""), power = b.declared, short = tell(w, `{attacca} ${at} con ${m!.leader ? "{il_suo} Leader" : name}, ${power}`), long = tell(w, `{dà} ${p.don} DON!! ${toThe(c, m!, p.who)} e {attacca} ${at}, ${power}`); return p.don && long.length <= LONG ? long : short; }
     case "end": return tell(w, "{chiude} il turno");
   }
 }
@@ -184,13 +189,15 @@ export function outcome(p: Play, c: Cast): { text: string; tone: Tone } | null {
   const down = rs.filter((r) => r.seat === foe && r.key.startsWith("power:-")).map((r) => Number(r.key.slice(6))); if (down.length) return good(`${more(Math.min(...down))} di potenza`);
   const took = n(me, "take", "trash>hand"); if (took) return good(took > 1 ? `${took} carte prese` : "1 carta presa"); const drew = n(me, "draw"); if (drew) return good(drew > 1 ? `${drew} carte pescate` : "1 carta pescata");
   const put = rs.filter((r) => r.seat === me && />(board|stage)$/.test(r.key)).reduce((a, r) => a + r.n, 0); if (put) return good(`+${cardsOf(put)} in campo`); const rest = n(foe, "rest"); if (rest) return good(`${rest} a riposo`); const don = n(me, "don+", "don+rested") - n(me, "don-"); if (don > 0) return good(`+${don} DON!!`);
-  if (p.looks.some((l) => l.cards.length > 2 && !l.took.length)) return { text: "Nessuna presa", tone: "bad" };
+  if (p.looks.some((l) => l.pick && !l.took.length)) return { text: "Nessuna presa", tone: "bad" };
   return null;
 }
 const clash = (x: { attack: number; defense: number }) => `${pw(x.attack)} contro ${pw(x.defense)}`;
-/** The line under the table while a beat is on. */
-export function beatLine(p: Play, b: Beat, c: Cast): string {
-  const was = prior(p, b), k = p.battle, foe = across(p.who), name = p.main ? cardName(p.main.card) : "", fs = facts(p, b, c), tail = (x: string, s: Seat | null = null, ys = fs) => { const own = ys.filter((f) => s && f.seat === s), rest = ys.filter((f) => !own.includes(f)), a = own.map((f) => tell(c[s!], f.say)); return `${x}${a.length ? `, ${a.join(", ")}` : ""}${rest.length ? `; ${join(rest, c)}` : ""}`; }, before = p.beats[p.beats.indexOf(b) - 1]?.power;
+/** The line under the table while a beat is on: three things at most, the rest is in the details. */
+export const beatLine = (p: Play, b: Beat, c: Cast): string => line(p, b, c, 3);
+const top = (fs: Fact[], n: number) => { const best = [...fs].sort((x, y) => y.w - x.w).slice(0, n); return fs.filter((f) => best.includes(f)); };
+function line(p: Play, b: Beat, c: Cast, max: number): string {
+  const was = prior(p, b), k = p.battle, foe = across(p.who), name = p.main ? cardName(p.main.card) : "", every = facts(p, b, c), lean = (every.length > 1 || b.kind === "do") && max < 9 && gist(p, b, c)?.includes("DON!!") ? every.filter((f) => !f.say.startsWith("{restituisce}")) : every, fs = top(lean, b.kind === "effect" ? max : max - 1), tail = (x: string, s: Seat | null = null, ys = fs) => { const own = ys.filter((f) => s && f.seat === s), rest = ys.filter((f) => !own.includes(f)), a = own.map((f) => tell(c[s!], f.say)); return `${x}${a.length ? `, ${a.join(", ")}` : ""}${rest.length ? `; ${join(rest, c)}` : ""}`; }, before = p.beats[p.beats.indexOf(b) - 1]?.power;
   const swing = b.power && before ? (b.power.defense !== before.defense ? `: difesa ${b.power.defense} contro ${b.power.attack}` : b.power.attack !== before.attack ? `: attacco ${clash(b.power)}` : "") : "";
   switch (b.kind) {
     case "open": {
@@ -200,7 +207,7 @@ export function beatLine(p: Play, b: Beat, c: Cast): string {
     case "do": {
       if (p.kind === "end") return tail(by(c, p.who, "{chiude} il turno"), p.who) + (p.to.winner ? `: ${ending(p.to, c)}` : ""); if (p.kind === "mulligan") return by(c, p.who, headline(p, { p1: { name: "" }, p2: { name: "" } }).replace(/^\S+/, (v) => `{${v}}`));
       if (p.kind === "don" || p.kind === "attack") return `${by(c, p.who, `{dà} ${attached(b)} DON!! ${toThe(c, p.main!, p.who)}`)}: ora ${powerOf(b.state, p.main!)}`;
-      const n = p.kind === "card" || isEvent(p) ? paid(p) : 0, on = !fs.length ? aimedAt(b.moves) : null; return tail(by(c, p.who, p.kind === "card" || isEvent(p) ? `{gioca} ${name}${n ? ` per ${n} DON!!` : ""}` : p.main!.leader ? "{usa} l'effetto del {suo} Leader" : `{usa} l'effetto di ${name}`) + (on ? ` su ${the(c, on, null)}` : ""), p.who) + (b.state.winner ? `: ${ending(b.state, c)}` : "");
+      const n = p.kind === "card" || isEvent(p) ? paid(p) : 0, on = !fs.length ? aimedAt(b.moves) : null; return tail(by(c, p.who, p.kind === "card" || isEvent(p) ? `{gioca} ${name}${n ? ` per ${n} DON!!` : ""}` : p.main!.leader ? "{usa} l'effetto del {suo} Leader" : `{usa} l'effetto di ${name}`) + (on ? ` su ${the(c, on, null)}` : ""), p.who) + (idle(p) ? NOTHING : "") + (b.state.winner ? `: ${ending(b.state, c)}` : "");
     }
     case "declare": return tail(`${by(c, p.who, `{attacca} ${k!.aimed.leader ? `il ${leader(c, foe, null)}` : cardName(k!.aimed.card)} con ${p.main!.leader ? "{il_suo} Leader" : name}`)}: ${k!.declared} contro ${b.power?.defense ?? k!.bare}`);
     case "block": { const x = k!.blocker!; return tail(`${by(c, foe, `{blocca} con ${x.leader ? "{il_suo} Leader" : cardName(x.card)}`)}${b.power ? `: ${clash(b.power)}` : ""}`); }
@@ -216,17 +223,44 @@ export function beatLine(p: Play, b: Beat, c: Cast): string {
     }
     case "trigger": {
       const card = was.pendingTrigger?.card.cardNumber, seat = was.pendingTrigger?.playerId ?? foe, used = !b.moves.some((m) => m.action.type === "resolve-trigger" && m.action.optionId === "skip"), kept = fs.filter((f) => !(card && !used && f.say.includes("in mano"))); if (!card) return tail("Trigger");
-      return used ? tail(by(c, seat, `{attiva} il Trigger di ${cardName(card)}`), seat) + swing : tail(by(c, seat, `non {usa} il Trigger e {prende} ${cardName(card)} in mano`), seat, kept);
+      return used ? tail(by(c, seat, `{attiva} il Trigger di ${cardName(card)}`), seat) + (swing || (!fs.length && b === p.beats.at(-1) && !b.state.winner ? NOTHING : "")) : tail(by(c, seat, `non {usa} il Trigger e {prende} ${cardName(card)} in mano`), seat, kept);
     }
     case "effect": {
       const first = b.moves[0]!, last = b.moves.at(-1)!.action, asked = b.moves.find((m) => m.before.pendingEffect) ?? first, from: string | undefined = (asked.action as any).sourceCardNumber ?? asked.before.pendingEffect?.sourceCardNumber, seat = asked.who, end = b.state.winner ? `: ${ending(b.state, c)}` : "", src = from ? cardName(from) : "", more = attached(b);
       if (first.action.type === "attach-don") return `Altri ${more} DON!! ${toThe(c, p.main!, null)}: ora ${powerOf(b.state, p.main!)}`.replace(/^Altri 1 /, "Un altro ");
       if (fs.length) return `${src ? `${src}: ` : ""}${join(fs, c)}${swing}${end}`; const of = src ? ` l'effetto di ${src}` : " l'effetto", o = last.type === "resolve-effect" ? last.option : null;
       if (swing || end) return `${src || "Effetto"}${swing}${end}`; const one = o?.kind === "card" ? refOf(b.state, o.card.instanceId) ?? refOf(was, o.card.instanceId) : null; if (one) return by(c, seat, `{sceglie} ${the(c, one, null)}${src ? ` per${of}` : ""}`);
-      if (o?.kind === "don-return" || o?.kind === "don-return-count" || (o?.kind === "mode" && o.mode.startsWith("return-don"))) return by(c, seat, `{sceglie} i DON!! da restituire${src ? ` per${of}` : ""}`);
       return by(c, seat, `${o?.kind === "skip" ? "non {usa}" : "{usa}"}${of}`);
     }
   }
+}
+/** What a beat visibly does, in one to five words, for the band on the table: "Pesca 2, scarta 1". Null when another beat says it, or there is nothing to say. */
+export function gist(p: Play, b: Beat, c: Cast): string | null {
+  if (!["do", "effect", "trigger"].includes(b.kind)) return null; const first = b.moves[0], asked = b.moves.find((m) => m.before.pendingEffect) ?? first, n = attached(b); if (!first || p.kind === "end" || p.kind === "mulligan") return null; if (first.action.type === "attach-don") return `+${n} DON!!`;
+  const src = asked!.before.pendingEffect?.sourceInstanceId, owner = b.kind === "do" ? p.who : b.kind === "trigger" ? first.before.pendingTrigger?.playerId ?? first.who : (src && refOf(asked!.before, src)?.seat) || asked!.who, rs: Raw[] = [];
+  for (const r of raws(p, b)) { const kind = (k: string) => k.replace("+rested", "+").replace(/^give:.*/, "give"), x = /^(don\+|give:)/.test(r.key) ? rs.find((y) => kind(y.key) === kind(r.key) && y.seat === r.seat) : undefined; if (x) { x.n += r.n; x.things.push(...r.things); } else rs.push({ ...r, things: [...r.things] }); } // DON!! are counted together
+  const said = rs.map((r) => ({ x: short(r, c, owner), w: r.key === "don-" ? 3.5 : word(r, c, p.who)?.w ?? 0 })).filter((y): y is { x: string; w: number } => y.x !== null).sort((x, y) => y.w - x.w);
+  if (said.length) { const [x, y] = said, two = y ? `${x!.x}, ${/^(K\.O\.|DON)/.test(y.x) || c[across(owner)].name && y.x.startsWith(c[across(owner)].name) ? y.x : /^(Pesc|Scart|Riattiv|Riprend|Prend|Mostr|Guard|Pag|Effetti)/.test(y.x) ? y.x.charAt(0).toLowerCase() + y.x.slice(1) : y.x}` : ""; return y && y.w > 0 && two.split(" ").length <= 5 && two.length <= 34 ? two : x!.x; }
+  if (rs.some((r) => word(r, c, p.who))) return null; if (b.kind === "do" && idle(p)) return "Nessun effetto visibile"; const last = b.moves.at(-1)!.action, o = last.type === "resolve-effect" ? last.option : null;
+  if (o?.kind === "card") { const one = refOf(b.state, o.card.instanceId) ?? refOf(prior(p, b), o.card.instanceId); if (one) return cap(tell(c[asked!.who], `{sceglie} ${one.leader ? "il Leader" : clip(cardName(one.card))}`)); }
+  if (b.kind === "effect" && o?.kind === "skip") return "Effetto non usato"; if (b.kind === "trigger" && first.action.type === "resolve-trigger" && first.action.optionId === "skip") return "Trigger non usato";
+  return (b.kind !== "do" && p.beats.slice(p.beats.indexOf(b) + 1).every((x) => !["effect", "result"].includes(x.kind)) && b === p.beats.at(-1)) ? "Nessun effetto visibile" : null;
+}
+/** A name in two words at most. */
+const clip = (full: string) => { const n = full.replace(/\(.*\)$/, "").replace(/ & /g, "\u00a0&\u00a0"), xs = n.split(" "), x = xs.slice(0, 2).join(" "); return x.length > 20 ? `${n.slice(0, 18).trim()}…` : xs.length > 2 ? `${x.replace(/[\s,.&]+$/, "")}…` : x; };
+function short(r: Raw, c: Cast, owner: Seat): string | null {
+  const n = r.things.length || r.n, one = r.things[0], many = n > 1, nm = !one || many ? `${n} carte` : one.leader ? "Leader" : clip(cardName(one.card)), dat = many ? `a ${nm}` : one?.leader ? "al Leader" : to(nm), [key, arg = ""] = r.key.split(/:(.*)/s) as [string, string?], num = Number(arg), into = r.key.split(">")[1];
+  const does = (x: string) => (r.seat === owner ? cap(tell(c[r.seat], x)) : by(c, r.seat, x)), has = (x: string) => (r.seat === owner ? x : `${c[r.seat].you ? "Tu" : c[r.seat].name} ${x}`);
+  switch (key) {
+    case "look": return does(`{guarda} ${cardsOf(r.n)}`); case "show": return does(`{mostra} ${cardsOf(n)}`); case "draw": return does(`{pesca} ${n}`); case "take": return does(`{prende} ${nm}`); case "trash>hand": return does(`{riprende} ${nm}`); case "hand>trash": return does(`{scarta} ${n}`);
+    case "ko": return many ? `${n} K.O.` : `K.O. di ${nm}`; case "board>trash": case "stage>trash": return `${nm} negli scarti`; case "board>hand": return `${nm} ${many ? "tornano" : "torna"} in mano`; case "board>deck": case "stage>deck": return `${nm} nel mazzo`; case "board>life": return `${nm} tra le Vite`;
+    case "hand>deck": case "trash>deck": return `${cardsOf(n)} nel mazzo`; case "deck>trash": return `${cardsOf(n)} dal mazzo agli scarti`; case "hand>life": case "deck>life": case "trash>life": return has(`+${lives(n)}`); case "life>hand": case "life>trash": case "life>deck": return has(`−${lives(n)}`);
+    case "give": return many ? `+${r.n} DON!!` : `+${r.n} DON!! ${dat}`; case "don^": return does(`{riattiva} ${r.n} DON!!`); case "don+": case "don+rested": return has(`+${r.n} DON!!`); case "don-": return has(`−${r.n} DON!!`); case "pay": return does(`{paga} ${r.n} DON!!`);
+    case "power": return `${more(num)} ${dat}`; case "base": return `${nm} a ${num} di base`; case "cost": return `${more(num)} al costo`; case "rest": return `${nm} a riposo`; case "ready": return does(`{riattiva} ${one?.leader && !many ? "il Leader" : nm}`);
+    case "no-attack": return `${nm} non ${many ? "possono" : "può"} attaccare`; case "no-rest": return `${nm} non ${many ? "vanno" : "va"} a riposo`; case "no-ready": return `${nm} non si ${many ? "riattivano" : "riattiva"}`; case "mute": return `Effetti di ${nm} annullati`; case "keyword": return arg === "Rush: Character" ? "Può attaccare subito Personaggi" : `${KEYWORD[arg] ?? arg} ${dat}`; case "on-active": return "Può attaccare Personaggi attivi";
+    case "redirect": return "Cambia il bersaglio"; case "extra": return "Turno extra";
+  }
+  return ["board", "stage"].includes(into!) ? `In campo: ${nm}` : null;
 }
 /** DON!! given by hand in this beat. */
 const attached = (b: Beat) => b.moves.filter((m) => m.action.type === "attach-don").length;
@@ -234,10 +268,10 @@ const attached = (b: Beat) => b.moves.filter((m) => m.action.type === "attach-do
 function ending(s: GameState, c: Cast): string { const w = s.winner!, l = across(w), wins = c[w].you ? "vinci" : `vince ${c[w].name}`; if (s.resultReason === "deck-exhaustion") { const dry = (["p1", "p2"] as const).filter((q) => !s.players[q].deck.length); return `mazzo finito${dry.length === 1 && !c[dry[0]!].you ? ` per ${c[dry[0]!].name}` : ""}, ${wins}`; } if (s.resultReason === "life") return `${c[l].you ? "eri" : `${c[l].name} era`} a 0 Vite, ${wins}`; return wins; }
 /** Everything that happened inside the play, one short line each, in order (on request). */
 export function details(p: Play, c: Cast): string[] {
-  const out: string[] = [], put = (x: string) => { if (x && !out.includes(x)) out.push(x); }, seen = p.looks.filter((l) => l.cards.length > 1).map((l) => { const got = l.took.length ? ` e {prende} ${row(l.took.map(cardName))}` : l.can.length ? " e non {prende} nulla" : ""; return { l, say: `${by(c, l.seat, `{guarda} ${cardsOf(l.cards.length)}`)}: ${row(l.cards.map(cardName), 9)}`, got: got ? by(c, l.seat, got.slice(3)) : "" }; });
+  const out: string[] = [], put = (x: string) => { if (x && !out.includes(x)) out.push(x); }, seen = p.looks.filter((l) => l.cards.length > 1).map((l) => { const got = l.took.length ? ` e {prende} ${row(l.took.map(cardName))}` : l.pick ? " e non {prende} nulla" : ""; return { l, say: `${by(c, l.seat, `{guarda} ${cardsOf(l.cards.length)}`)}: ${row(l.cards.map(cardName), 9)}`, got: got ? by(c, l.seat, got.slice(3)) : "" }; });
   if (p.kind === "mulligan") { put(`Nuova mano: ${row(p.to.players[p.who].hand.map((x) => cardName(x.cardNumber)), 9)}`); if (!p.shifts.some((x) => x.seat === p.who && x.from === "hand")) out[0] = out[0]!.replace("Nuova mano", "Mano"); return out; }
   const looked = () => { for (const x of seen) { put(x.say); if (!x.l.took.length) put(x.got); } };
-  if (p.battle) for (const b of p.beats) { if (b.kind === "effect") for (const f of facts(p, b, c)) { if (!f.say.startsWith("{guarda}")) put(alone(f, c)); } else if (b.kind === "declare" || b.kind === "result") { const [a, ...rest] = beatLine(p, b, c).split("; "); put(a!); for (const x of rest) put(cap(x)); } else put(beatLine(p, b, c)); }
+  if (p.battle) for (const b of p.beats) { if (b.kind === "effect") for (const f of facts(p, b, c)) { if (!f.say.startsWith("{guarda}")) put(alone(f, c)); } else if (b.kind === "declare" || b.kind === "result") { const [a, ...rest] = line(p, b, c, 99).split("; "); put(a!); for (const x of rest) put(cap(x)); } else put(line(p, b, c, 99)); }
   else { if ((p.kind === "card" || isEvent(p)) && paid(p)) put(`Costa ${paid(p)} DON!!`); looked(); for (const f of together(p, c)) if (!f.say.startsWith("{guarda}")) put(alone(f, c)); }
   if (p.battle) looked(); for (const l of p.battle?.lives ?? []) if (l.offered && !l.trigger) put(`Trigger di ${cardName(l.card)} non usato`);
   if (!p.battle && p.to.winner) put(cap(ending(p.to, c)));
@@ -251,23 +285,32 @@ const shields = (p: Play) => [...new Set(p.beats.flatMap((b, i) => { const x = p
 export const needs = (attack: number, defense: number) => (attack < defense ? 0 : (Math.floor((attack - defense) / 1000) + 1) * 1000);
 const attackers = (s: GameState, who: Seat, onLeader = false) => { if (s.winner || s.phase !== "main" || s.pendingEffect || s.activePlayer !== who || s.turnPlayerId !== who) return new Set<string>(); const foe = `${across(who)}-leader`; return new Set(getLegalActions(s, who).flatMap((a) => (a.type === "attack" && (!onLeader || (a.targetInstanceId === foe && (a.attackPower ?? 0) >= (a.effectiveTargetPower ?? a.targetPower ?? 0))) ? [a.attackerInstanceId] : []))); };
 const blocker = (s: GameState, r: Pick<Ref, "seat" | "id">) => s.players[r.seat].board.some((x) => x.instanceId === r.id) && hasKeyword(s, r.seat, r.id, "Blocker");
+/** Cards that still stand and could hit something, their power being enough. */
+const standing = (s: GameState, who: Seat): string[] => { if (s.winner || s.phase !== "main" || s.pendingEffect || s.activePlayer !== who || s.turnPlayerId !== who) return []; return [...new Set(getLegalActions(s, who).flatMap((a) => (a.type === "attack" && (a.attackPower ?? 0) >= (a.effectiveTargetPower ?? a.targetPower ?? 0) ? [a.attackerInstanceId] : [])))]; };
+/** What the attack itself sets off for the one who attacks, before any answer: "Shiki: pesca 2, scarta 1". */
+function sparks(p: Play, c: Cast): string { const from = p.beats.findIndex((b) => b.kind === "declare"), out: string[] = []; for (const b of p.beats.slice(from + 1)) { if (b.kind !== "effect") break; const m = b.moves.find((m) => m.before.pendingEffect), e = m?.before.pendingEffect, seat = e && refOf(m!.before, e.sourceInstanceId)?.seat; if (seat !== p.who) continue; const xs = raws(p, b).map((r) => short(r, c, p.who)).filter((x) => x !== null).slice(0, 3); if (xs.length) out.push(`${cardName(e!.sourceCardNumber)}: ${xs.map((x) => x.replace(/^(Pesc|Scart|Riattiv|Riprend|Prend|Mostr|Guard|Pag|Effetti)/, (v) => v.toLowerCase())).join(", ")}`); } return out.slice(0, 2).join("; "); }
 const turnOf = (t: Tale, p: Play) => t.turns.find((x) => x.first <= p.n && p.n <= x.last);
 /** Why the play makes sense, or what it cost: only facts that can be checked on the table, with both hands open. Often empty. */
 export function why(p: Play, t: Tale, c: Cast): string[] {
   const out: string[] = [], me = p.who, foe = across(me), F = c[foe], turn = turnOf(t, p), later = turn ? t.plays.slice(p.n + 1, turn.last + 1) : [], hits = later.filter((x) => x.kind === "attack"), life = p.from.players[foe].life.length, were = (n: number) => by(c, foe, `{era} a ${lives(n)}`);
   if (p.battle) {
-    const k = p.battle, start = p.beats.find((b) => b.kind === "declare")?.power?.defense ?? k.bare, bare = k.bare, spent = k.counters.filter((x) => !x.event), events = k.counters.filter((x) => x.event), stopped = k.outcome === "stopped", onLeader = k.target.leader, hand = p.from.players[foe].hand, base = powerOf(p.from, k.attacker);
+    const k = p.battle, start = p.beats.find((b) => b.kind === "declare")?.power?.defense ?? k.bare, bare = k.bare, stopped = k.outcome === "stopped", onLeader = k.target.leader, hand = p.from.players[foe].hand, base = powerOf(p.from, k.attacker), fired = sparks(p, c);
+    if (!k.aimed.leader && life === 0) { // the Leader could have been hit instead
+      const s = t.moves.slice(p.first, p.last + 1).find((m) => m.action.type === "attack")!.before, a = getLegalActions(s, me).find((a) => a.type === "attack" && a.attackerInstanceId === k.attacker.id && a.targetInstanceId === `${foe}-leader`), hits = a?.type === "attack" ? a.attackPower ?? k.declared : 0, wall = a?.type === "attack" ? a.effectiveTargetPower ?? a.targetPower ?? 0 : 0, walls = s.players[foe].board.filter((y) => !y.rested && blocker(s, { seat: foe, id: y.instanceId })).length;
+      if (a && hits >= wall) out.push(`${were(0)}: sul Leader erano ${hits} contro ${wall}, con ${k.reach ? `${k.reach} di counter in mano` : "nessun counter in mano"}${walls ? ` e ${walls > 1 ? `${walls} blocker attivi` : "un blocker attivo"}` : ""}`.replace("con nessun counter", "senza counter"));
+    }
     if (onLeader && life === 0 && k.outcome !== "win") out.push(`${were(0)}: se passava, la partita era finita`); if (k.outcome === "win") out.push(`${were(0)}: bastava un colpo a segno`);
     if (!stopped && k.outcome !== "void") {
-      const n = needs(k.attack, bare), gap = k.attack - bare, ask = gap ? `${pw(k.attack)} contro ${pw(bare)}: serviva un counter da oltre ${gap}, cioè almeno ${n}` : `${k.attack} contro ${bare}: a parità passa l'attacco, bastava un counter da 1000`, had = F.you ? "ne avevi" : `${F.name} ne aveva`, event = hand.some((x) => printed.get(x.cardNumber)?.rules.hasCounterEvent);
+      const n = needs(k.attack, bare), gap = k.attack - bare, ask = gap ? `${pw(k.attack)} contro ${pw(bare)}: serviva un counter da oltre ${gap}, cioè almeno ${n}` : `${k.attack} contro ${bare}: a parità passa l'attacco, bastava un counter da 1000`, had = F.you ? "ne avevi" : `${F.name} ne aveva`, after = new Set(later.flatMap((x) => t.moves.slice(x.first, x.last + 1)).flatMap((m) => (m.who !== foe ? [] : m.action.type === "counter" ? [m.action.cardInstanceId] : m.action.type === "activate-counter-event" ? [m.action.eventInstanceId] : []))), // a lack is said only when nothing in that hand could have helped, nor does later in the turn
+        event = hand.some((x) => !k.pool.some((y) => y.id === x.instanceId) && (after.has(x.instanceId) || printed.get(x.cardNumber)?.rules.hasCounterEvent));
       const stopper = t.moves.slice(p.first, p.last + 1).find((m) => m.before.phase === "block" && m.action.type === "pass"), able = stopper ? [...new Set(getLegalActions(stopper.before, stopper.who).flatMap((a) => (a.type === "block" ? [refOf(stopper.before, a.blockerInstanceId)!] : [])))] : [];
-      if (n > 0) out.push(k.counters.length ? k.defense <= bare ? ask : `${ask}; ${F.you ? "ne hai" : `${F.name} ne ha`} messi ${k.defense - bare}` : k.held >= n ? `${ask}; ${had} ${k.held} in mano e non li ${F.you ? "hai" : "ha"} usati` : event ? ask : `${ask}; ${k.held ? `${had} solo ${k.held} in mano` : `${F.you ? "non ne avevi" : `${F.name} non ne aveva`} in mano`}`);
+      if (n > 0) out.push(k.counters.length ? k.defense <= bare ? ask : `${ask}; ${F.you ? "ne hai" : `${F.name} ne ha`} messi ${k.defense - bare}` : k.reach >= n ? `${ask}; ${had} ${k.reach} in mano e non li ${F.you ? "hai" : "ha"} usati` : event ? ask : `${ask}; ${k.reach ? `${had} solo ${k.reach} in mano` : `${F.you ? "non ne avevi" : `${F.name} non ne aveva`} in mano`}`);
       if (able.length) out.push(`${by(c, foe, `{aveva} ${able.length > 1 ? `${able.length} blocker attivi` : "un blocker attivo"}`)} (${row(able.map((r) => (r.leader ? "il Leader" : cardName(r.card))))}) e non ${F.you ? "hai" : "ha"} bloccato`);
     } else if (stopped) {
-      const n = needs(k.attack, bare), all = k.defense - bare; if (k.counters.length && n && all > 0) out.push(`Servivano ${n} di counter: ${F.you ? "ne usi" : `${F.name} ne usa`} ${all} con ${cardsOf(k.counters.length)}`);
+      const n = needs(k.attack, bare), all = k.defense - bare; if (k.counters.length && n && all > 0) out.push(`Servivano ${n} di counter: ${F.you ? "ne usi" : `${F.name} ne usa`} ${all} con ${cardsOf(k.counters.filter((x) => x.power > 0).length)}`);
       else if (k.counters.length) { /* the counters were not what stopped it */ }
       else if (k.blocker) out.push(`Il blocco basta da solo: ${k.defense} contro ${k.attack}, nessun counter speso`);
-      else if (k.declared < start) out.push(`L'attacco partiva già sotto: ${k.declared} contro ${start}`);
+      else if (k.declared < start) out.push(`L'attacco partiva già sotto: ${k.declared} contro ${start}${fired ? `, ma fa scattare ${fired}` : ""}`);
       else { const src = shields(p); if (src.length || k.defense > start || k.attack < k.declared) out.push(`Da ${pw(k.declared)} contro ${pw(start)} a ${clash(k)}${src.length ? ` con ${and(src)}` : " con gli effetti"}, senza counter`); }
     }
     if (!k.target.leader && k.target.id === k.aimed.id) {
@@ -288,7 +331,7 @@ export function why(p: Play, t: Tale, c: Cast): string[] {
   if (p.kind === "card" && !p.to.winner) {
     const m = p.main!, on = p.to.players[me].board.find((x) => x.instanceId === m.id), full = p.beats.flatMap((b) => b.events).find((e) => e.type === "character-trashed" && e.playerId === me), spend = paid(p), mine = p.to.players[me].life.length, next = hits.find((x) => x.main?.id === m.id);
     if (full && full.type === "character-trashed") out.push(`Campo pieno: per fare posto va via ${cardName(full.cardNumber)}`);
-    if (on && next) out.push(`Attacca nello stesso turno: ${the(c, next.battle!.aimed, me)}, a ${next.battle!.declared}`);
+    if (on && next) out.push(`Nello stesso turno ${tell(c[me], "{attacca}") === "attacchi" ? "ci attacchi" : "attacca"} ${the(c, next.battle!.aimed, me)}, a ${next.battle!.declared}`);
     if (on && !on.rested && mine <= 2 && blocker(p.to, { seat: me, id: m.id })) out.push(`${by(c, me, `{è} a ${lives(mine)}`)}: ${cardName(m.card)} è un blocker`);
     if (spend >= 5 && p.from.players[me].activeDon.length === spend) out.push(`Costa ${spend} DON!!: tutti quelli attivi`);
   }
@@ -297,35 +340,59 @@ export function why(p: Play, t: Tale, c: Cast): string[] {
 }
 
 // ---- the turn
-/** A turn in short: a title, two to four lines, and what the turn was about. */
+/** What the turn got or prevented, read from the table as it ends: cards that cannot attack next, cards left standing, a hand too short for what is coming. */
+function gained(x: Turn, t: Tale, c: Cast): string {
+  const me = x.who, foe = across(me), i = t.turns.indexOf(x), next = t.turns[i + 1], last = t.plays[x.last]!, s = last.to, out: string[] = [], es = t.plays.slice(x.first + 1, x.last + 1).flatMap((p) => p.beats.flatMap((b) => b.events)); if (s.winner) return "";
+  const name = (id: string) => { const r = refOf(s, id)!; return r.leader ? `il ${leader(c, r.seat, null)}` : cardName(r.card); }, his = c[foe].you ? "nel tuo turno" : `nel turno di ${c[foe].name}`, there = (type: string) => [...new Set(es.flatMap((e) => (e.type === type && "expiresAtTurn" in e && "targetInstanceId" in e && e.playerId === foe && Number(e.expiresAtTurn) > x.turn ? [e.targetInstanceId as string] : [])))].filter((id) => refOf(s, id) && (id.endsWith("-leader") || s.players[foe].board.some((y) => y.instanceId === id)));
+  if (next?.who === me) out.push(by(c, me, "{ha} un altro turno")); else {
+    const ban = there("attack-prevented"), stuck = there("refresh-prevented").filter((id) => !ban.includes(id) && (s.players[foe].board.find((y) => y.instanceId === id)?.rested ?? (id === `${foe}-leader` && s.players[foe].leaderRested)));
+    if (ban.length) out.push(`${row(ban.map(name), 4)} non ${ban.length > 1 ? "possono" : "può"} attaccare ${his}`); if (stuck.length) out.push(`${row(stuck.map(name), 4)} non si ${stuck.length > 1 ? "riattivano" : "riattiva"} ${his}`);
+  }
+  const held = s.players[me].board.filter((y) => !y.rested && (y.cannotAttackUntilTurn ?? -1) >= s.turn && (y.playedTurn ?? 0) < s.turn).map((y) => cardName(y.cardNumber)); if (held.length && s.turn > 2) out.push(by(c, me, `{chiude} senza attaccare con ${row(held, 4)}: un effetto lo impediva`));
+  const up = standing(s, me); if (up.length) out.push(`${up.length > 1 ? "restano" : "resta"} in piedi ${row(up.map(name), 4)}: ${up.length > 1 ? "potevano" : "poteva"} attaccare`);
+  const reply = next && next.who === foe ? t.plays.slice(next.first, next.last + 1) : [], b = reply.find((p) => p.battle && p.battle.aimed.seat === me), from = b ? attackers(reply[0]!.to, foe).size : 0; // the counters are those of the first answer: the hand must be the same
+  if (b && s.players[me].life.length <= 2 && b.battle!.holding < from && s.players[me].hand.length === b.from.players[me].hand.length && s.players[me].hand.every((y, j) => y.instanceId === b.from.players[me].hand[j]!.instanceId)) out.push(by(c, me, `{resta} ${b.battle!.holding ? `con ${b.battle!.holding} counter in mano` : "senza counter in mano"} contro ${from > 1 ? `${from} attaccanti` : "1 attaccante"}`));
+  const [a, z] = out, mine = c[me].you ? "" : `${c[me].name} `; return !z ? cap(a ?? "") : cap(`${a}; ${mine && a!.startsWith(mine) && z.startsWith(mine) ? z.slice(mine.length) : c[me].you ? z.charAt(0).toLowerCase() + z.slice(1) : z}`);
+}
+/** A turn in short: a title, two to five lines, and what the turn was about. */
 export function turnStory(x: Turn, t: Tale, c: Cast): { title: string; lines: string[] } {
   const me = x.who, foe = across(me), w = c[me], open = t.plays[x.first]!, ps = t.plays.slice(x.first + 1, x.last + 1), last = t.plays[x.last]!, fights = ps.filter((p) => p.battle), ks = fights.map((p) => p.battle!), won = last.to.winner, lines: string[] = [];
-  const rs = ps.flatMap((p) => p.beats.flatMap((b) => raws(p, b))), ko = rs.filter((r) => r.key === "ko" && r.seat === foe).flatMap((r) => r.things.map((y) => cardName(y.card))), took = ks.reduce((a, k) => a + k.lives.length, 0), hit = ks.filter((k) => ["life", "ko", "win", "saved"].includes(k.outcome)), stopped = ks.filter((k) => k.outcome === "stopped");
+  const rs = ps.flatMap((p) => p.beats.flatMap((b) => raws(p, b))), ko = rs.filter((r) => r.key === "ko" && r.seat === foe).flatMap((r) => r.things.map((y) => cardName(y.card))), moved = (q: Seat, d: "from" | "to") => ps.reduce((a, p) => a + p.beats.reduce((n, b) => n + b.shifts.filter((y) => y.seat === q && y[d] === "life" && y[d === "from" ? "to" : "from"] !== "life").length, 0), 0), lost = moved(foe, "from"), took = x.life[foe][0] - x.life[foe][1], hit = ks.filter((k) => ["life", "ko", "win", "saved"].includes(k.outcome)), stopped = ks.filter((k) => k.outcome === "stopped");
   const inField = ps.flatMap((p) => p.beats.flatMap((b) => b.events)).flatMap((e) => ((e.type === "card-played" || e.type === "stage-played") && e.playerId === me ? [cardName(e.cardNumber)] : [])), events = ps.filter((p) => p.kind === "ability" && isEvent(p)).map((p) => cardName(p.main!.card));
-  const gains = [took ? lives(took) : "", ko.length ? `${ko.length} K.O.` : ""].filter(Boolean).join(" e "), n = ks.length;
-  const title = won === me ? (n ? `${attacks(n)} e vittoria` : "Vittoria") : won ? "Fine della partita" : n ? `${attacks(n)}, ${gains || (stopped.length === n ? (n > 1 ? "tutti fermati" : "fermato") : "nessun danno")}` : ko.length ? `${ko.length} K.O. senza attaccare` : inField.length ? tell(w, "{prepara} il campo") : ps.length && ps.every((p) => p.kind === "don") ? tell(w, `{dà} ${ps.reduce((a, p) => a + p.don, 0)} DON!! e {passa}`) : events.length || ps.length ? "Solo effetti, nessun attacco" : tell(w, "{passa} il turno");
-  const did = [inField.length ? `{mette} in campo ${row(inField, 5)}` : "", events.length ? `{gioca} ${row(events, 4)}` : ""].filter(Boolean); if (did.length) lines.push(cap(tell(w, did.join("; ")))); else if (!n && !ps.length) lines.push(cap(tell(w, "non {gioca} e non {attacca}"))); else if (!did.length) lines.push(cap(tell(w, "non {mette} nulla in campo")));
+  const gains = [took > 0 ? lives(took) : "", ko.length ? `${ko.length} K.O.` : ""].filter(Boolean).join(" e "), n = ks.length;
+  const plainTitle = won === me ? (n ? `${attacks(n)} e vittoria` : "Vittoria") : won ? "Fine della partita" : n ? `${attacks(n)}, ${gains || (lost ? `${lives(lost)} ${lost > 1 ? "tolte" : "tolta"} ma ${lost > 1 ? "recuperate" : "recuperata"}` : stopped.length === n ? (n > 1 ? "tutti fermati" : "fermato") : "nessun danno")}` : ko.length ? `${ko.length} K.O. senza attaccare` : inField.length ? tell(w, "{prepara} il campo") : ps.length && ps.every((p) => p.kind === "don") ? tell(w, `{dà} ${ps.reduce((a, p) => a + p.don, 0)} DON!! e {passa}`) : events.length || ps.length ? "Solo effetti, nessun attacco" : tell(w, "{passa} il turno");
+  const did = [inField.length ? `{mette} in campo ${row(inField, 5)}` : "", events.length ? `{gioca} ${row(events, 4)}` : ""].filter(Boolean); if (did.length) lines.push(cap(tell(w, did.join("; ")))); else if (!n && !ps.length) lines.push(cap(tell(w, "non {gioca} e non {attacca}"))); else if (!n) lines.push(cap(tell(w, "non {mette} nulla in campo")));
+  const bySide = ps.flatMap((p) => { const k = p.battle ? 0 : p.beats.reduce((a, b) => a + b.shifts.filter((y) => y.seat === foe && y.from === "life" && y.to !== "life").length, 0); return k && p.main ? [`${lives(k)} ${k > 1 ? "tolte" : "tolta"} ${p.main.leader ? "dall'effetto del Leader" : `da ${cardName(p.main.card)}`}`] : []; });
   if (n) {
     const L = ks.filter((k) => k.aimed.leader).length, who = (k: Battle) => `${k.attacker.leader ? "il Leader" : cardName(k.attacker.card)} (${k.attack})`, where = L === n ? " sul Leader" : L ? `, ${L} sul Leader` : n > 1 ? " sui Personaggi" : ` su ${cardName(ks[0]!.aimed.card)}`;
     const res = [hit.length ? hit.length > 4 ? `ne passano ${hit.length}` : `${hit.length > 1 ? "passano" : "passa"} ${and(hit.map(who))}` : "", stopped.length ? (hit.length ? `${stopped.length} ${stopped.length > 1 ? "fermati" : "fermato"}` : n > 1 ? "tutti fermati" : `fermato ${who(ks[0]!)}`) : ""].filter(Boolean).join(", ");
-    lines.push(`${n === 1 ? "1 attacco" : `${n} attacchi`}${where}${res ? `: ${res}` : ""}${ko.length ? `; K.O. di ${row(ko, 4)}` : ""}`);
+    lines.push(`${n === 1 ? "1 attacco" : `${n} attacchi`}${where}${res ? `: ${res}` : ""}${ko.length ? `; K.O. di ${row(ko, 4)}` : ""}${bySide.length ? `; ${bySide.join(", ")}` : ""}`);
     const cs = ks.flatMap((k) => k.counters), plain = cs.filter((y) => !y.event), evs = cs.filter((y) => y.event).map((y) => cardName(y.card)), walls = ks.flatMap((k) => (k.blocker ? [k.blocker.leader ? "il Leader" : cardName(k.blocker.card)] : [])), parts = [plain.length ? `{usa} ${plain.length} counter per ${plain.reduce((a, y) => a + y.power, 0)}` : "", evs.length ? `{gioca} ${row(evs, 3)}` : "", walls.length ? `{blocca} con ${row(walls, 3)}` : ""].filter(Boolean), held = last.to.players[foe].hand.length, helped = [...new Set(fights.flatMap(shields))]; if (helped.length) parts.push(`{usa} l'effetto di ${row(helped, 3)}`);
-    if (won === me) lines.push(parts.length ? by(c, foe, `${and(parts)}, ma non basta`) : by(c, foe, "non {risponde}")); else lines.push(by(c, foe, parts.length ? `${and(parts)}, {resta} con ${held ? cardsOf(held) : "zero carte"} in mano` : hit.length && ks.some((k) => k.held) ? `non {usa} counter: ne {aveva} ${ks.find((k) => k.held)!.held} in mano` : "non {risponde}"));
-  } else if (ko.length) lines.push(`K.O. di ${row(ko, 4)}`);
-  const don = open.to.players[me].activeDon.length, left = last.to.players[me].activeDon.length, L = (q: Seat) => { const [a, b] = x.life[q], nm = c[q].you ? "tu" : c[q].name; return a === b ? `${nm} ${a}` : `${nm} da ${a} a ${b}`; };
+    if (won === me) lines.push(parts.length ? by(c, foe, `${and(parts)}, ma non basta`) : by(c, foe, "non {risponde}")); else lines.push(by(c, foe, parts.length ? `${and(parts)}, {resta} con ${held ? cardsOf(held) : "zero carte"} in mano` : hit.length && ks.some((k) => k.reach) ? `non {usa} counter: ne {aveva} ${ks.find((k) => k.reach)!.reach} in mano` : "non {risponde}"));
+  } else if (ko.length || bySide.length) lines.push(cap([ko.length ? `K.O. di ${row(ko, 4)}` : "", ...bySide].filter(Boolean).join("; ")));
+  const got = gained(x, t, c); if (got) lines.push(got);
+  const don = open.to.players[me].activeDon.length, left = last.to.players[me].activeDon.length, L = (q: Seat) => { const [a, b] = x.life[q], nm = c[q].you ? "tu" : c[q].name; const off = moved(q, "from"), on = moved(q, "to"); return a === b ? `${nm} ${a}${off && off === on ? ` (${off} ${off > 1 ? "perse" : "persa"} e ${on} ${on > 1 ? "aggiunte" : "aggiunta"})` : ""}` : `${nm} da ${a} a ${b}`; };
   const used = `${don} DON!!${won ? "" : left ? `, ${left === don ? (don > 1 ? "nessuno usato" : "non usato") : left > 1 ? `${left} non usati` : "1 non usato"}` : don > 1 ? ", tutti usati" : ", usato"}`, now = x.life[foe][1];
   lines.push(won ? `${used}; ${ending(last.to, c)}` : `${used}; Vite: ${L(foe)}, ${L(me)}${x.life[foe][0] > now && now === 0 ? `. Al prossimo colpo a segno ${c[foe].you ? "perdi" : `${c[foe].name} perde`}` : ""}`);
-  return { title: cap(title), lines: lines.slice(0, 4) };
+  return { title: x.extra ? `Turno extra: ${plainTitle.charAt(0).toLowerCase()}${plainTitle.slice(1)}` : cap(plainTitle), lines: lines.slice(0, 5) };
 }
 
 // ---- the moments
 const brief = (n: string, max = 26) => { if (n.length <= max) return n; const cut = n.slice(0, max - 1), at = cut.lastIndexOf(" "); return `${(at > 8 ? cut.slice(0, at) : cut).replace(/[\s,.&]+$/, "")}…`; };
+/** The last turning point, one for a match, by two plain rules; none if neither holds. (1) The last turn is an extra one, and wins: the play that gave it. (2) The match ends by damage: the play that left the loser at 0 Life for good, if the winner was never at 0 from there on. */
+function turning(t: Tale): { play: Play; extra: boolean } | null {
+  const w = t.winner, x = t.turns.at(-1); if (!w || !x) return null; const l = across(w);
+  if (x.extra && x.who === w) { const p = t.plays.findLast((p) => p.n < x.first && p.beats.some((b) => b.events.some((e) => e.type === "extra-turn-granted" && e.playerId === w))); if (p) return { play: p, extra: true }; }
+  if (t.end.resultReason !== "life") return null; const p = t.plays.findLast((p) => p.from.players[l].life.length > 0 && p.to.players[l].life.length === 0); return p && !p.to.winner && t.plays.slice(p.n).every((q) => q.to.players[w].life.length > 0) ? { play: p, extra: false } : null;
+}
+/** How it ended: "vince Randa con Nami (9000)". */
+const finish = (p: Play, c: Cast) => { const w = p.to.winner!, how = p.to.resultReason, wins = c[w].you ? "vinci" : `vince ${c[w].name}`, k = p.battle; return how === "deck-exhaustion" ? `mazzo finito, ${wins}` : how === "time" ? `tempo scaduto, ${wins}` : k?.outcome === "win" ? `${wins} con ${k.attacker.leader ? "il Leader" : brief(cardName(k.attacker.card), 20)} (${k.attack})` : p.main && p.who === w ? `${wins} con ${p.main.leader ? "il Leader" : brief(cardName(p.main.card), 20)}` : wins; };
 /** Where a reader would want to jump. */
 export function moments(t: Tale, c: Cast): Moment[] {
   const all: (Moment & { w: number; lost?: Seat })[] = [], saved = new Map<number, number>(), add = (p: Play, kind: Moment["kind"], label: string, w: number, lost?: Seat) => { const o = all.find((x) => x.play === p.n); if (!o) all.push({ play: p.n, kind, label, w, ...(lost ? { lost } : {}) }); else if (w > o.w) Object.assign(o, { kind, label, w, lost }); };
   const of = (s: Seat, x: string) => cap(`${c[s].you ? "" : `${c[s].name} `}${tell(c[s], x)}`), first = new Set<Seat>();
   for (const p of t.plays) {
-    if (p.kind === "start" || p.kind === "mulligan") continue; if (p.to.winner) { add(p, "end", cap(`fine: ${c[p.to.winner].you ? "vinci" : `vince ${c[p.to.winner].name}`}`), 100); continue; }
+    if (p.kind === "start" || p.kind === "mulligan") continue; if (p.to.winner) { add(p, "end", `Fine: ${finish(p, c)}`, 100); continue; }
     for (const s of ["p1", "p2"] as const) { const a = p.from.players[s].life.length, b = p.to.players[s].life.length; if (b >= a) { if (b > a) add(p, "life", of(s, `{aggiunge} ${lives(b - a)}`), 34 + (a === 0 ? 20 : 0)); continue; } const lost = p.battle?.outcome === "life" && p.battle.target.seat === s; if (!first.has(s) && lost) { first.add(s); add(p, "life", c[s].you ? "Perdi la prima Vita" : `Prima Vita persa da ${c[s].name}`, 80, s); } else if (b === 0) add(p, "life", of(s, "{resta} a 0 Vite"), 90, s); else if (lost && a - b > 1) add(p, "life", of(s, `{perde} ${lives(a - b)}`), 60, s); else if (lost) add(p, "life", `${of(s, "{resta}")} a ${lives(b)}`, 20 + 10 / b, s); }
     for (const l of p.battle?.lives ?? []) if (l.trigger) add(p, "trigger", `Trigger: ${brief(cardName(l.card))}`, 55);
     const dead = p.beats.flatMap((b) => raws(p, b)).filter((r) => r.key === "ko").flatMap((r) => r.things); if (dead.length) { const top = dead.sort((a, b) => cost(b.card) - cost(a.card))[0]!; add(p, "ko", dead.length > 1 ? `${dead.length} K.O.: ${brief(cardName(top.card), 20)}${dead.length > 2 ? " e altri" : " e un altro"}` : `K.O. di ${brief(cardName(top.card))}`, 16 + cost(top.card) * 5 + dead.length * 6); }
@@ -333,6 +400,8 @@ export function moments(t: Tale, c: Cast): Moment[] {
     const got = p.looks.flatMap((l) => l.took); if (got.length && p.kind !== "attack") add(p, "search", of(p.who, `{cerca} ${brief(cardName(got[0]!))}`), 8 + got.length);
     const k = p.battle; if (k && k.outcome === "stopped" && k.target.leader && p.from.players[k.target.seat].life.length === 0) { const i = all.findIndex((x) => x.play === saved.get(p.turn) && x.w === 62); if (i >= 0) all.splice(i, 1); saved.set(p.turn, p.n); add(p, "turn", c[k.target.seat].you ? "Ti salvi a 0 Vite" : `${c[k.target.seat].name} si salva a 0 Vite`, 62); }
   }
+  const key = turning(t); if (key) { const l = across(t.winner!); add(key.play, "decisive", key.extra ? `Svolta: ${c[t.winner!].you ? "hai" : `${c[t.winner!].name} ha`} un turno extra` : `Svolta: ${tell(c[l], c[l].you ? "resti" : `${c[l].name} resta`)} a 0 Vite`, 99, key.extra ? undefined : l); }
+  for (const x of t.turns) if (x.extra) add(t.plays[x.first]!, "extra", c[x.who].you ? "Il tuo turno extra" : `Turno extra di ${c[x.who].name}`, 88);
   for (const x of t.turns) { const p = t.plays[x.first]!, f = across(x.who), d = x.life[f][0] - x.life[f][1]; if (d < 2) continue; // the same Life cards are told once: by the attack that stands out, or else by the turn
     const told = all.filter((m) => m.lost === f && m.play >= x.first && m.play <= x.last); if (told.some((m) => m.w >= 60)) continue; for (const m of told) all.splice(all.indexOf(m), 1); add(p, "turn", `Turno ${x.turn}: ${c[f].you ? "perdi" : `${c[f].name} perde`} ${lives(d)}`, 40 + d * 6); }
   for (const x of t.turns) { const p = t.plays[x.first]!; add(p, "turn", `Turno ${x.turn} ${c[x.who].you ? "tuo" : `di ${c[x.who].name}`}`, x.turn / 100); } // only when little else happened
