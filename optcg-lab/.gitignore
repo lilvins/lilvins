@@ -1,5 +1,6 @@
 .work/
 .work-dev/
+.work-live/
 __pycache__/
 control/target/
 fastnet/*.node

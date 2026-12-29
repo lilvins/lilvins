@@ -1,0 +1,382 @@
+"""The living world: ranked ladder, testing groups, ideas that pass from bot to bot. Formats in DATI.md, how to run a round in GIRO.md.
+
+  tick.py born  OUT [--at MS]           a new world: placement matches, then the first documents
+  tick.py next  ENGINE OUT [--hours H]  goes on from ENGINE (the w_engine documents, as db_list saves them) until now + H hours
+  tick.py talk  OUT TALK.json           checks the chat written from OUT/facts.json and adds it to the documents
+  tick.py show  ENGINE                  a summary, for whoever looks after the world
+
+Matches are played here, a little before they are shown. OUT/writes-N.json holds the arguments of db_write_files; OUT/delete.json those of db_write."""
+import base64, collections, glob, hashlib, json, math, os, random, re, secrets, subprocess, sys, time, zlib
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__)); LAB = os.path.dirname(HERE)
+MIN, HOUR, DAY = 60_000, 3_600_000, 86_400_000
+QUARTER, TALK, KEEP = 900_000, 21_600_000, 5 * DAY
+SLUG = "591e8563-4c0c-43da-8c0b-8496b0867b6a"
+load = lambda p: json.load(open(p))
+dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
+FIELD = load(LAB + "/field.json"); BOOK = load(LAB + "/tactics.json")["tactics"]
+GRADES = [(-9999, "Mozzo"), (1350, "Pirata"), (1450, "Supernova"), (1550, "Flotta"), (1650, "Imperatore"), (1750, "Re dei Pirati")]
+grade = lambda e: [g for m, g in GRADES if e >= m][-1]
+
+
+class Bench:
+    """Four workers that play matches on order (bench.ts)."""
+    def __init__(self, n=int(os.environ.get("JOBS", "4"))):
+        self.w = [subprocess.Popen([LAB + "/run.sh", "bench.ts"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1) for _ in range(n)]
+        for w in self.w: assert w.stdout.readline().strip() == "ready"
+        self.played = 0
+    def play(self, jobs):
+        """Plays them all and gives the results in the same order."""
+        import threading
+        got, share = {}, [jobs[i::len(self.w)] for i in range(len(self.w))]
+        def go(w, js):
+            for j in js: w.stdin.write(dump(j) + "\n")
+            w.stdin.flush()
+            for _ in js: x = json.loads(w.stdout.readline()); got[x["id"]] = x
+        t = [threading.Thread(target=go, args=a) for a in zip(self.w, share) if a[1]]
+        [x.start() for x in t]; [x.join() for x in t]; self.played += len(jobs)
+        bad = [x for x in got.values() if "error" in x]
+        if bad: raise SystemExit(f"{len(bad)} of {len(jobs)} matches broke: {bad[:3]}")
+        return [got[j["id"]] for j in jobs]
+    def legal(self, leader, cards):
+        return self.play([dict(id="check" + secrets.token_hex(4), check=dict(leader=leader, cards=cards))])[0]["why"]
+    def close(self):
+        for w in self.w: w.stdin.close(); w.wait()
+
+
+def key(leader, cards): return hashlib.sha1((leader + dump(sorted((c, k) for c, k in cards.items() if k))).encode()).hexdigest()[:10]
+def changed(cards, delta):
+    out = dict(cards)
+    for c, k in delta.items(): out[c] = out.get(c, 0) + k
+    return {c: k for c, k in out.items() if k > 0} if all(v >= 0 for v in out.values()) else None
+def rome(ms):
+    """The hour of the day in Italy, with minutes, without needing the time zone files."""
+    t = time.gmtime(ms / 1000); y = t.tm_year
+    last = lambda month: next(d for d in range(31, 24, -1) if time.gmtime(__import__("calendar").timegm((y, month, d, 1, 0, 0))).tm_wday == 6)
+    a, b = (__import__("calendar").timegm((y, m, last(m), 1, 0, 0)) * 1000 for m in (3, 10))
+    return ((ms + (2 if a <= ms < b else 1) * HOUR) % DAY) / HOUR
+
+
+class World:
+    def __init__(self, s): self.__dict__.update(s); self.by = {b["id"]: b for b in self.bots}; self.home = {m: g for g in self.groups for m in g["members"]}
+    def state(self): return {k: v for k, v in self.__dict__.items() if k not in ("by", "home", "r", "bench", "facts")}
+
+    # who is around
+    def online(self, b, t):
+        r = random.Random(f"{b['id']}/{int((t + HOUR) // DAY)}"); h = rome(t)
+        for a, z in b["hours"]:
+            a += r.uniform(-0.5, 0.5); z += r.uniform(-0.5, 0.5); z += 24 if z <= a else 0
+            if a <= h < z or a <= h + 24 < z: return r.random() > 0.08 # now and then somebody skips a day
+        return random.Random(f"{b['id']}/{int(t // (2 * HOUR))}").random() < 0.03
+    def side(self, b, cards=None, plans=None):
+        s = dict(id=b["id"], leader=b["leader"], cards=cards or b["cards"], tactics=b["plans"] if plans is None else plans, level=b["level"])
+        if "trust" in b: s["trust"] = b["trust"]
+        return s
+    def keep(self, b, cards=None):
+        c = cards or b["cards"]; k = key(b["leader"], c)
+        if k not in self.decks: self.decks[k] = dict(leader=b["leader"], cards=c, by=b["id"], real=any(key(b["leader"], x[1]) == k for x in FIELD[b["leader"]]), **{"from": self.now})
+        self.decks[k]["seen"] = self.now
+        return k
+    def settle(self, now):
+        """What the documents tell at once must already have happened: records and ideas wait here for their moment."""
+        wait = []
+        for x in self.later:
+            t, what, data = x
+            if t > now: wait.append(x)
+            elif what == "idea": self.shown[data["id"]] = data
+            else:
+                b = self.by[data["who"]]; f = b["foes"].setdefault(data["foe"], [0, 0]); f[0] += data["won"]; f[1] += 1
+                for d in b["decks"]:
+                    if d["key"] == data["deck"] and d["from"] <= t: use = d
+                use["games"] += 1; use["won"] += data["won"]
+        self.later = wait
+
+    # the ladder
+    def pairs(self, t):
+        r = self.r; free = [b for b in self.bots if b["busy"] <= t and self.online(b, t)]; self.around.append(len(free))
+        for b in free:
+            if b["queue"] is None and r.random() < 0.45: b["queue"] = t
+        q = sorted((b for b in free if b["queue"] is not None), key=lambda b: b["queue"]); out = []
+        while len(q) > 1:
+            a = q.pop(0); wait = (t - a["queue"]) / MIN
+            def far(b): return abs(a["elo"] - b["elo"]) + (400 if t - a["met"].get(b["id"], 0) < 3 * HOUR else 0)
+            b = min(q, key=far)
+            if far(b) < 90 + 45 * wait: q.remove(b); out.append((a, b) if r.random() < 0.5 else (b, a)); a["queue"] = b["queue"] = None
+        return out
+    def show(self, t, a, b, m, kind, **more):
+        """A match that has been played gets its place in time."""
+        pace = round((a["speed"] + b["speed"]) / 2 * self.r.uniform(0.9, 1.1)); end = t + pace * len(m["moves"]) + 15_000
+        g = dict(id=m["id"], kind=kind, start=t, end=end, pace=pace, a=a["id"], b=b["id"], da=0, db=0, first=m["first"], won=m["won"], turns=m["turns"], la=self.keep(a, more.pop("ca", None)), lb=self.keep(b, more.pop("cb", None)), moves=dump(m["moves"]), tape=dump(m["tape"]), **more)
+        self.plays.setdefault(str(t // QUARTER), []).append(g)
+        for x in (a, b): x["busy"] = max(x["busy"], end + self.r.randint(20, 240) * 1000)
+        return g
+    def lately(self, g):
+        for x, y, won in ((g["a"], g["b"], 0), (g["b"], g["a"], 1)): b = self.by[x]; b["last"] = [[g["end"], g["id"], g["kind"], y, -1 if g["won"] is None else int(g["won"] == won)]] + b["last"][:29]
+    def fact(self, t, what, who, room="piazza", **data): self.facts.append(dict(id=f"f{len(self.facts)}", t=t, what=what, room=room, who=who, **data))
+    def ranked(self, t, a, b, m):
+        g = self.show(t, a, b, m, "ranked"); self.lately(g); s = 0.5 if m["won"] is None else 1 - m["won"]; end = g["end"]; e = 1 / (1 + 10 ** ((b["elo"] - a["elo"]) / 400))
+        for x, y, r, sign in ((a, b, s, 1), (b, a, 1 - s, -1)):
+            d = round((32 if x["games"] < 30 else 20) * (r - (e if sign > 0 else 1 - e))); g["da" if sign > 0 else "db"] = d; old = x["elo"]
+            x["elo"] += d; x["games"] += 1; x["won"] += r == 1; x["met"][y["id"]] = t; x["met"] = dict(sorted(x["met"].items(), key=lambda i: -i[1])[:12])
+            x["hist"].append([end, x["elo"], x["games"], x["won"]]); x["streak"] = (max(x["streak"], 0) + 1 if r == 1 else min(x["streak"], 0) - 1) if r != 0.5 else 0
+            self.later.append([end, "game", dict(who=x["id"], foe=y["leader"], won=int(r == 1), deck=x["decks"][-1]["key"])]); f = x["sofar"].setdefault(y["leader"], [0, 0]); f[0] += r == 1; f[1] += 1
+            if len(x["hist"]) > 200: x["hist"] = x["hist"][:1] + x["hist"][1:-100:2] + x["hist"][-100:]
+            info = dict(match=g["id"], leader=x["leader"], foe=y["leader"], elo=x["elo"], delta=d, turns=m["turns"], life=m["life"])
+            if x["elo"] > x["peak"]:
+                if grade(x["elo"]) != grade(x["peak"]): self.fact(end, "promosso", [x["id"], y["id"]], grade=grade(x["elo"]), **info)
+                x["peak"] = x["elo"]
+            if r == 1 and y["elo"] - d - old > 180: self.fact(end, "sorpresa", [x["id"], y["id"]], gap=y["elo"] + d - old, **info)
+            if abs(x["streak"]) in (5, 8, 12): self.fact(end, "striscia", [x["id"], y["id"]], streak=x["streak"], **info)
+            if f[1] >= 6 and f[0] / f[1] <= 0.2 and r == 0: self.fact(end, "incrocio nero", [x["id"], y["id"]], record=f[:], **info)
+        if m["won"] is not None and m["life"][m["won"]] == 0 and self.r.random() < 0.15: self.fact(end, "vinta a zero Vite", [(a, b)[m["won"]]["id"], (a, b)[1 - m["won"]]["id"]], match=g["id"], turns=m["turns"])
+
+    # ideas and tests
+    def rivals(self, n):
+        """Opponents as the ladder has them: drawn from everybody, so the common Leaders come up as often as they are played."""
+        return [self.r.choice(self.bots) for _ in range(n)]
+    def trial(self, b, new, n, name):
+        """The same matches with and without the idea: same opponent, same shuffles, half going first. Gives the differences."""
+        jobs = []
+        for i, f in enumerate(self.rivals(n)):
+            if f["id"] == b["id"]: f = self.bots[(self.bots.index(f) + 1) % len(self.bots)]
+            for w, me in (("0", self.side(b)), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=i % 2, lean=True))
+        won = [0.5 if m["won"] is None else 1 - m["won"] for m in self.bench.play(jobs)]
+        return [won[2 * i + 1] - won[2 * i] for i in range(n)]
+    def think(self, b):
+        """What this bot would like to try: something asked in the chat, an idea of somebody else with the same Leader, a change seen in a real list, a plan."""
+        r = self.r; mine = b["cards"]; seen = {i["id"] for i in self.ideas if b["id"] in i["tried"] and i["state"] != "aperta"}
+        for a in self.asks:
+            if a["who"] == b["id"]: self.asks.remove(a); return self.idea(b, a.get("change"), a.get("plan"), a.get("why"), "chiesto in chat")
+        for i in sorted(self.ideas, key=lambda i: -i["sum"]):
+            if i["leader"] == b["leader"] and i["id"] not in seen and i["state"] in ("aperta", "buona") and i["n"] and b["id"] not in i["holders"] and (i["change"] is None or changed(mine, i["change"])) and (i["plan"] is None or i["plan"] not in b["plans"]) and r.random() < 0.6: return i
+        plans = [k for k, t in BOOK.items() if k not in b["plans"] and (t.get("when") or {}).get("leader") in (None, b["leader"]) and not t.get("off")]
+        if plans and r.random() < 0.25: return self.idea(b, None, r.choice(plans), None, "piano")
+        others = [x[1] for x in FIELD[b["leader"]]] + [d["cards"] for d in self.decks.values() if d["leader"] == b["leader"]]; r.shuffle(others)
+        for o in others:
+            more, less = [c for c in o if o[c] > mine.get(c, 0)], [c for c in mine if mine[c] > o.get(c, 0)]
+            if not more or not less: continue
+            up, down = {}, {}; n = r.choice([1, 2, 2, 3, 4])
+            for _ in range(n):
+                x = [c for c in more if o[c] - mine.get(c, 0) > up.get(c, 0)]; y = [c for c in less if mine[c] - o.get(c, 0) > -down.get(c, 0)]
+                if x and y: c, d = (list(up) or [r.choice(x)])[0] if list(up)[:1] and list(up)[0] in x else r.choice(x), r.choice(y); up[c] = up.get(c, 0) + 1; down[d] = down.get(d, 0) - 1
+            if up: return self.idea(b, {**up, **down}, None, None, "vista in un'altra lista")
+        return None
+    def idea(self, b, change, plan, why, source):
+        i = next((i for i in self.ideas if i["leader"] == b["leader"] and i["change"] == change and i["plan"] == plan), None)
+        if not i: i = dict(id="i" + secrets.token_hex(3), leader=b["leader"], change=change, plan=plan, why=why, source=source, by=b["id"], born=self.now, n=0, sum=0.0, sq=0.0, state="aperta", tried=[], holders=[]); self.ideas.append(i)
+        return i
+    @staticmethod
+    def span(i):
+        if i["n"] < 2: return 0.0, -1.0, 1.0
+        m = i["sum"] / i["n"]; h = 1.96 * math.sqrt(max(i["sq"] / i["n"] - m * m, 0) / (i["n"] - 1)); return m, m - h, m + h
+    def session(self, t, g):
+        """Some members of a group meet, try one idea with many quick matches and show a few of them."""
+        here = [self.by[m] for m in g["members"] if self.by[m]["busy"] <= t and self.online(self.by[m], t)]
+        if len(here) < 2: return False
+        here.sort(key=lambda b: (b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0]; i = self.think(b)
+        if not i: return False
+        cards = changed(b["cards"], i["change"]) if i["change"] else b["cards"]; plans = b["plans"] + [i["plan"]] if i["plan"] else b["plans"]
+        if cards is None or (i["change"] and self.bench.legal(b["leader"], cards)): i["state"] = "impossibile"; return False
+        T = "t" + secrets.token_hex(4); d = self.trial(b, self.side(b, cards, plans), 30, f"{T}a"); quick = sum(d) / len(d); fresh = []
+        # the first look only decides whether it is worth going on; what counts is measured on new shuffles
+        if quick > -0.05 or i["n"]: fresh = self.trial(b, self.side(b, cards, plans), 120, f"{T}b")
+        i["n"] += len(fresh); i["sum"] += sum(fresh); i["sq"] += sum(x * x for x in fresh); i["tried"].append(b["id"]); m, low, high = self.span(i)
+        if fresh: look = fresh
+        else: look = d
+        sm = sum(look) / len(look); sh = 1.96 * float(np.std(look, ddof=1)) / math.sqrt(len(look)); looks = i["looks"] = i.get("looks", 0) + 1; z = {1: 1.0, 2: 1.15, 3: 1.25}.get(looks, 1.35) # looking again and again finds good news by chance: the bar rises
+        half = (high - low) / 2; good = fresh and m - z * half > 0; bad = not fresh or (i["n"] >= 360 and high < 0.03) or high < 0
+        verdict = "tenuta" if good else "scartata" if bad else "incerta"; i["state"] = "buona" if good else "smentita" if (fresh and high < 0) else i["state"] if fresh else "scartata"
+        who = [b] + here[1:self.r.choice([2, 3, 4])]; start = t; shown = self.r.choice([1, 2, 2, 3]); names = [f"{T}-{k}" for k in range(shown)]
+        real = self.bench.play([dict(id=n, a=self.side(b, cards, plans), b=self.side(who[1 + k % (len(who) - 1)])) for k, n in enumerate(names)])
+        at = t + self.r.randint(60, 180) * 1000
+        for k, x in enumerate(real): p = who[1 + k % (len(who) - 1)]; s = self.show(at, b, p, x, "test", ca=cards, test=T); self.lately(s); at = s["end"] + 45_000
+        for x in who: x["busy"] = max(x["busy"], at); x["queue"] = None; x["tests"] += 1
+        base = b["decks"][-1]["key"]; new = self.keep(b, cards)
+        self.tests[T] = dict(v=1, group=g["id"], who=[x["id"] for x in who], start=start, end=at, idea=i["id"], question=i["why"] or "", source=i["source"], base=base, tried=new, change=i["change"], plan=i["plan"], leader=b["leader"], games=2 * len(look), diff=round(100 * sm, 1), low=round(100 * (sm - sh), 1), high=round(100 * (sm + sh), 1), verdict=verdict, all=dict(games=2 * i["n"], diff=round(100 * m, 1), low=round(100 * low, 1), high=round(100 * high, 1)) if fresh else None, shown=names)
+        self.fact(start, "si comincia a provare", [x["id"] for x in who], "g:" + g["id"], test=T, leader=b["leader"], change=i["change"], plan=i["plan"], source=i["source"], why=i["why"], first=i["by"])
+        self.fact(at, "esito della prova", [x["id"] for x in who], "g:" + g["id"], test=T, leader=b["leader"], change=i["change"], plan=i["plan"], verdict=verdict, games=2 * len(look), diff=round(100 * sm, 1), low=round(100 * (sm - sh), 1), high=round(100 * (sm + sh), 1), all=self.tests[T]["all"])
+        self.later.append([at, "idea", dict({k: i[k] for k in ("id", "leader", "change", "plan", "why", "source", "by", "state")}, games=2 * i["n"], diff=round(100 * m, 1), low=round(100 * low, 1), high=round(100 * high, 1), last=at)])
+        if verdict == "tenuta" or (verdict == "incerta" and m > 0.02 and b["role"] == "deckbuilder"): self.adopt(at, b, i, cards, plans, T, None)
+        g["next"] = t + self.r.randint(150, 330) * MIN; return True
+    def adopt(self, t, b, i, cards, plans, test, taught):
+        if b["id"] in i["holders"]: return
+        i["holders"].append(b["id"]); old = b["decks"][-1]
+        if i["change"]: old["to"] = t; b["cards"] = cards; b["decks"].append(dict(key=self.keep(b), name=f"{b['name']} v{len(b['decks']) + 1}", **{"from": t}, to=None, games=0, won=0, change=i["change"], test=test, taught=taught)); b["decks"] = b["decks"][-12:]
+        else: b["plans"] = plans
+        self.moves.append(dict(t=t, idea=i["id"], who=b["id"], taught=taught, test=test)); self.fact(t + MIN, "adotta", [b["id"]] + ([taught] if taught else []), "g:" + self.home[b["id"]]["id"] if b["id"] in self.home else "mercato", leader=b["leader"], change=i["change"], plan=i["plan"], test=test, taught=taught, sure=i["state"] == "buona")
+    def spread(self, t):
+        """A good idea reaches those who play the same Leader: friends first, then whoever reads the market. Each of them checks that it fits the deck they have."""
+        for i in self.ideas:
+            if i["state"] != "buona": continue
+            for b in self.bots:
+                if b["leader"] != i["leader"] or b["id"] in i["holders"] or b["busy"] > t or not self.online(b, t): continue
+                near = self.home.get(b["id"]) is not None and any(h in self.home[b["id"]]["members"] for h in i["holders"]);
+                if self.r.random() > (0.2 if near else 0.03): continue
+                cards = changed(b["cards"], i["change"]) if i["change"] else b["cards"]
+                if cards is None or (i["change"] and self.bench.legal(b["leader"], cards)): i["holders"].append(b["id"]); continue
+                self.adopt(t, b, i, cards, b["plans"] + [i["plan"]] if i["plan"] else b["plans"], None, i["holders"][-1])
+
+    def run(self, end):
+        """Minute by minute: finished players rest, meet a group or look for a ranked match."""
+        t = self.until; self.around = []; ahead = 4 # no match is shorter than this many minutes, so those that start within it can be played together
+        while t < end:
+            todo = []
+            for m in range(t, min(t + ahead * MIN, end), MIN):
+                self.now = m; ready = [g for g in self.groups if g["next"] <= m]; self.r.shuffle(ready)
+                for g in ready[:1]:
+                    if not self.session(m, g): g["next"] = m + 20 * MIN
+                if m % (10 * MIN) < MIN: self.spread(m)
+                for a, b in self.pairs(m): a["busy"] = b["busy"] = m + ahead * MIN; todo.append((m, a, b)) # until the match says how long it lasts
+            jobs = [dict(id=f"{self.salt}{self.count + k:x}", a=self.side(a), b=self.side(b)) for k, (_, a, b) in enumerate(todo)]; self.count += len(jobs)
+            for (m, a, b), x in zip(todo, self.bench.play(jobs) if jobs else []): self.ranked(m + self.r.randint(0, 50) * 1000, a, b, x)
+            t += ahead * MIN
+        self.until = end
+
+
+def strength(ids, games):
+    """Every bot's strength on the Elo scale (average 1500) that best explains the placement matches."""
+    n = len(ids); at = {x: i for i, x in enumerate(ids)}; met, won, x, U = np.zeros((n, n)), np.zeros(n), np.full(n, 1500.0), 400 / math.log(10)
+    for a, b, s in games: i, j = at[a], at[b]; met[i, j] += 1; met[j, i] += 1; won[i] += s; won[j] += 1 - s
+    for _ in range(60):
+        p = 1 / (1 + np.exp((x[None, :] - x[:, None]) / U)); q = 1 / (1 + np.exp((1500 - x) / U)); g = won + 2 - (met * p).sum(1) - 4 * q; v = met * p * (1 - p); H = np.diag(v.sum(1) + 4 * q * (1 - q)) - v; d = U * np.linalg.solve(H, g); x += np.clip(d, -200, 200)
+        if abs(d).max() < 0.01: break
+    return dict(zip(ids, (x - x.mean() + 1500).round().astype(int).tolist()))
+
+
+def born(at):
+    people = load(HERE + "/people.json"); bots = load(HERE + "/bots.json")["bots"]; r = random.Random(secrets.token_hex(8)); bench = Bench()
+    W = World(dict(v=1, bots=bots, groups=people["groups"], until=at, now=at, start=at, salt=secrets.token_hex(3) + "-", count=0, plays={}, decks={}, ideas=[], tests={}, asks=[], moves=[], docs={}, talk={}, later=[], shown={}, ver=os.environ.get("BOT", "W"), season=1, seasonEnds=at + 28 * DAY, next=None, versions=[], start_games=0, around=[]))
+    for b in bots:
+        p = people["people"][b["id"]]; l = FIELD[b["leader"]]
+        b.update(bio=p["bio"], goal=p["goal"], voice=p["voice"], hours=p["hours"], cards=l[b.pop("list") % len(l)][1], plans=b.pop("tactics"), games=0, won=0, streak=0, foes={}, sofar={}, last=[], busy=at, queue=None, met={}, tests=0, speed=r.randint(1100, 2300))
+        b["decks"] = [dict(key=W.keep(b), name="Lista di partenza", **{"from": at}, to=None, games=0, won=0)]
+    rows, had = [], set()
+    for _ in range(int(os.environ.get("PLACE", "20"))):
+        line = bots[:]; r.shuffle(line); ps = []
+        while len(line) > 1:
+            a = line.pop(); b = next((x for x in line if (a["id"], x["id"]) not in had), line[0]); line.remove(b); had |= {(a["id"], b["id"]), (b["id"], a["id"])}; ps.append((a, b))
+        for (a, b), m in zip(ps, bench.play([dict(id=secrets.token_hex(8), a=W.side(a), b=W.side(b), lean=True) for a, b in ps])): rows.append((a["id"], b["id"], 0.5 if m["won"] is None else 1 - m["won"]))
+    e = strength([b["id"] for b in bots], rows); W.start_games = len(rows)
+    for b in bots: b["elo"] = b["peak"] = e[b["id"]]; b["hist"] = [[at, b["elo"], 0, 0]]
+    for k, g in enumerate(W.groups): g["born"] = at; g["next"] = at + r.randint(5, 120) * MIN; g["notes"] = ""
+    return W, bench
+
+
+def engine(path):
+    """The engine's state out of the w_engine documents: a file of db_list (one JSON object per line) or a folder of documents."""
+    text = [open(p).read() for p in (sorted(glob.glob(path + "/w_engine__*.json")) if os.path.isdir(path) else [path])]; parts = {}
+    for t in text:
+        for l in (t.splitlines() if "\n{" in t.strip() else [t]):
+            if '"z"' not in l: continue
+            d = json.loads(l[l.index("{"):]); d = d.get("data", d); parts[d["i"]] = d
+    n = next(iter(parts.values()))["n"]; assert len(parts) >= n, f"{len(parts)} of {n} parts"
+    return json.loads(zlib.decompress(base64.b64decode("".join(parts[i]["z"] for i in range(n)))))
+
+
+def write(W, out, now, keepdrop=False):
+    """The documents that changed, with the versions the site has, in calls of at most 45 files and 800 kB."""
+    os.makedirs(out, exist_ok=True); [os.remove(f) for f in glob.glob(out + "/*.json") if not f.endswith("talk.json") and not (keepdrop and f.endswith("delete.json"))]; docs = {}; W.settle(now)
+    pub = lambda b: dict({k: b[k] for k in ("id", "name", "leader", "style", "level", "role", "bio", "goal", "plans")}, group=W.home[b["id"]]["id"] if b["id"] in W.home else None, hours=dump(b["hours"]), hist=dump(b["hist"]), foes=dump(b["foes"]), last=dump(b["last"]), decks=b["decks"])
+    for k in range(8): docs[f"w_people/{k}"] = dict(v=1, at=now, bots=[pub(b) for i, b in enumerate(W.bots) if i % 8 == k])
+    old = now - KEEP; used = {d["key"] for b in W.bots for d in b["decks"]} | {x for d in W.tests.values() for x in (d["base"], d["tried"])}
+    W.decks = {k: d for k, d in W.decks.items() if k in used or d["seen"] > old}
+    for k in range(8): docs[f"w_decks/{k}"] = dict(v=1, decks={h: {k_: v for k_, v in d.items() if k_ != "seen"} for h, d in W.decks.items() if int(h[0], 16) % 8 == k})
+    for q, g in W.plays.items(): docs[f"w_play/{q}"] = dict(v=1, bot=W.ver, games=sorted(g, key=lambda g: g["start"]))
+    for t, d in W.tests.items():
+        if d.get("new", True): docs[f"w_tests/{t}"] = {k: v for k, v in d.items() if k != "new"}
+    docs["w_groups/all"] = dict(v=1, groups=[{k: v for k, v in g.items() if k != "next"} for g in W.groups])
+    docs["w_now/state"] = dict(v=1, at=now, until=W.until, bot=W.ver, season=W.season, seasonEnds=W.seasonEnds, start=W.start, placement=W.start_games, next=W.next, bots=len(W.bots))
+    docs["w_lab/ideas"] = dict(v=1, at=now, ideas=sorted(W.shown.values(), key=lambda i: -i["games"])[:200], moves=W.moves[-300:])
+    for q, m in W.talk.items(): docs[f"w_talk/{q}"] = dict(v=1, msgs=m)
+    drop = [p for p in W.docs if p not in docs and ((p.startswith("w_play/") and int(p[7:]) * QUARTER < old) or (p.startswith("w_talk/") and int(p[7:]) * TALK < old))]
+    W.tests = {t: dict(d, new=False) for t, d in W.tests.items() if d["end"] > old or d["verdict"] == "tenuta"}
+    # what is behind us and written does not need to stay in the engine
+    keep, talk = W.plays, W.talk; W.plays = {q: g for q, g in keep.items() if (int(q) + 1) * QUARTER > W.until - 2 * QUARTER}; W.talk = {q: m for q, m in talk.items() if (int(q) + 1) * TALK > W.until - HOUR}
+    ver = {p: W.docs.get(p, 0) for p in docs}; W.docs = {**{p: v for p, v in W.docs.items() if p not in drop}, **{p: v + 1 for p, v in ver.items()}}
+    parts = max(1, -(-len(base64.b64encode(zlib.compress(dump(W.state()).encode(), 9))) // 230_000)); was = W.docs.copy()
+    for i in range(parts): ver[f"w_engine/{i}"] = was.get(f"w_engine/{i}", 0); W.docs[f"w_engine/{i}"] = ver[f"w_engine/{i}"] + 1
+    z = base64.b64encode(zlib.compress(dump(W.state()).encode(), 9)).decode(); size = -(-len(z) // parts)
+    for i in range(parts): docs[f"w_engine/{i}"] = dict(i=i, n=parts, z=z[i * size:(i + 1) * size])
+    calls, now_, weight = [], [], 0
+    for p, d in docs.items():
+        text = dump(d); n = len(text.encode()); assert n < 255_000, f"{p} is {n} bytes"; f = f"{out}/{p.replace('/', '__')}.json"; open(f, "w").write(text)
+        if len(now_) == 45 or weight + n > 800_000: calls.append(now_); now_, weight = [], 0
+        now_.append(dict(op="set", path=p, file_path=os.path.abspath(f), **({"ifVersion": ver[p]} if ver[p] else {}))); weight += n
+    calls.append(now_)
+    for i, c in enumerate(calls): json.dump(dict(slug=SLUG, files=c), open(f"{out}/writes-{i}.json", "w"), indent=0)
+    if drop: json.dump(dict(slug=SLUG, ops=[dict(op="delete", path=p, ifVersion=was[p]) for p in drop[:50]]), open(out + "/delete.json", "w"), indent=0)
+    print(f"{len(docs)} documents, {sum(os.path.getsize(f) for f in glob.glob(out + '/w_*.json')) // 1000} kB, {len(calls)} calls, {len(drop)} to delete")
+
+
+def facts(W, out):
+    """What happened, for whoever writes the chat: names, voices and numbers, so that nothing has to be invented."""
+    on = {str(h): [b["id"] for b in W.bots if W.online(b, h)] for h in range(W.t0, W.until, HOUR // 2)}
+    json.dump(dict(from_=W.t0, to=W.until, on=on, people={b["id"]: dict(name=b["name"], voice=b["voice"], leader=b["leader"], level=b["level"], elo=b["elo"], group=W.home.get(b["id"], {}).get("id"), role=b["role"]) for b in W.bots}, groups={g["id"]: dict(name=g["name"], focus=g["focus"], captain=g["captain"]) for g in W.groups}, facts=sorted(W.facts, key=lambda f: f["t"])), open(out + "/facts.json", "w"), ensure_ascii=False, indent=0)
+
+
+def talk(out, file):
+    """Every message must come from somebody who is on, about something that already happened, with only true numbers."""
+    W = World(engine(out)); F = load(out + "/facts.json"); by = {f["id"]: f for f in F["facts"]}; got = load(file); bad, ok = [], []; rooms = {"piazza", "mercato", "tornei"} | {"g:" + g["id"] for g in W.groups}
+    for k, m in enumerate(got["msgs"]):
+        f = by.get(m.get("fact")); why = None; nums = set(re.findall(r"\d+(?:[.,]\d+)?", re.sub(r"\b[A-Z]{1,4}\d{0,2}-\d{3}\b", "", m["text"])))
+        if m["who"] not in W.by: why = "nobody by that id"
+        elif not (m["room"] in rooms or re.fullmatch(r"d:b\d+-b\d+", m["room"])): why = "no such room"
+        elif m["room"].startswith("g:") and W.home.get(m["who"], {}).get("id") != m["room"][2:]: why = "not in that group"
+        elif not (F["from_"] <= m["at"] <= F["to"]): why = "out of time"
+        elif f and m["at"] < f["t"]: why = "speaks before it happens"
+        elif len(m["text"]) > 280: why = "too long"
+        elif not (W.online(W.by[m["who"]], m["at"]) or (f and m["who"] in f["who"] and m["at"] - f["t"] < HOUR)): why = "is not around at that time"
+        elif nums:
+            true = {str(x).replace(".", ",").lstrip("-") for x in re.findall(r"-?\d+(?:\.\d+)?", dump(f or {}))}; true |= {x.split(",")[0] for x in true}
+            if not f: why = f"numbers without a fact: {sorted(nums)}"
+            elif any(n.replace(".", ",") not in true for n in nums if len(n) > 1): why = f"numbers that are not in the fact: {sorted(nums)}"
+        (bad if why else ok).append((k, why, m))
+    for k, why, m in bad: print(f"message {k}: {why} | {m['text'][:80]}")
+    if bad: raise SystemExit(f"{len(bad)} of {len(got['msgs'])} messages to put right; nothing written")
+    ref = lambda f: next(({x: f[x]} for x in ("test", "match", "cup") if f and f.get(x)), None)
+    for k, _, m in ok:
+        q = str(m["at"] // TALK); x = dict(id=f"m{W.count}-{k}", at=m["at"], room=m["room"], who=m["who"], text=m["text"]); re_ = m.get("re")
+        if re_ is not None: x["re"] = f"m{W.count}-{re_}"
+        if ref(by.get(m.get("fact"))): x["ref"] = ref(by[m["fact"]])
+        W.talk.setdefault(q, []).append(x)
+    for q in W.talk.values(): q.sort(key=lambda m: m["at"])
+    # the ideas written in the chat are tried in the next round
+    B = None
+    for a in got.get("asks", []):
+        b = W.by[a["who"]]; B = B or Bench(1)
+        if a.get("change") and (changed(b["cards"], a["change"]) is None or B.legal(b["leader"], changed(b["cards"], a["change"]))): print("not a legal change:", a["who"], a["change"]); continue
+        if a.get("plan") and a["plan"] not in BOOK: print("no such plan:", a["plan"]); continue
+        W.asks.append({k: a.get(k) for k in ("who", "change", "plan", "why")})
+    if B: B.close()
+    W.docs = {p: v - 1 for p, v in W.docs.items() if v > 0 and os.path.exists(f"{out}/{p.replace('/', '__')}.json")} | {p: v for p, v in W.docs.items() if not os.path.exists(f"{out}/{p.replace('/', '__')}.json")}
+    return W, got
+
+
+def main():
+    mode, a = sys.argv[1], sys.argv[2:]; opt = lambda n, d: a[a.index(n) + 1] if n in a else d; now = int(opt("--at", time.time() * 1000)) // MIN * MIN
+    if mode == "show":
+        W = World(engine(a[0])); top = sorted(W.bots, key=lambda b: -b["elo"])
+        print(f"until {time.strftime('%d/%m %H:%M', time.gmtime(W.until / 1000))} UTC, {W.count} ranked, {len(W.tests)} tests, {sum(len(m) for m in W.talk.values())} messages kept, {len(W.moves)} adoptions, {sum(1 for m in W.moves if m['taught'])} taught")
+        for b in top[:10] + top[-3:]: print(b["elo"], b["name"], b["leader"], b["level"], f"{b['won']}/{b['games']}")
+        return
+    if mode == "talk":
+        out = a[0]; W, got = talk(out, a[1]); now = load(out + "/w_now__state.json")["at"]; plays = {f[len(out) + 9:-5]: load(f)["games"] for f in glob.glob(out + "/w_play__*.json")}; W.plays = {**plays, **W.plays}
+        for t in glob.glob(out + "/w_tests__*.json"): W.tests[t[len(out) + 10:-5]] = dict(load(t), new=True)
+        keep = open(out + "/facts.json").read(); write(W, out, now, True); open(out + "/facts.json", "w").write(keep); print(len(got["msgs"]), "messages,", len(W.asks), "ideas to try"); return
+    t0 = time.time()
+    if mode == "born": out = a[0]; W, bench = born(now)
+    else:
+        out = a[1]; W = World(engine(a[0])); bench = Bench()
+        if W.until < now: print(f"the world stood still for {(now - W.until) // MIN} minutes"); W.until = now
+    W.r, W.bench, W.facts, W.t0 = random.Random(secrets.token_hex(8)), bench, [], W.until; n0 = W.count; k0 = len(W.tests)
+    W.run(now + int(float(opt("--hours", "3")) * HOUR)); bench.close()
+    ev = sorted([(g["start"], 1) for q in W.plays.values() for g in q if g["start"] >= W.t0] + [(g["end"], -1) for q in W.plays.values() for g in q if g["start"] >= W.t0]); live, best, low = 0, 0, 99
+    for x, d in ev:
+        live += d; best = max(best, live)
+        if W.t0 + 15 * MIN < x < W.until - 5 * MIN: low = min(low, live)
+    print(f"{W.count - n0} ranked, {len(W.tests) - k0} tests, {bench.played} matches played in {time.time() - t0:.0f} s; on at once {low} to {best}; {len(W.facts)} facts; elo {min(b['elo'] for b in W.bots)} to {max(b['elo'] for b in W.bots)}")
+    f, u = W.facts, W.t0; del W.r, W.bench; write(W, out, now); W.facts, W.t0 = f, u; facts(W, out)
+
+
+if __name__ == "__main__": main()
