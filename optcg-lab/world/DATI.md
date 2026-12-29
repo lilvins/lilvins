@@ -19,6 +19,8 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 | `id, name, leader, style, level` | come in `world/bots.json` |
 | `role` | `giocatore` o `deckbuilder` (capitani e tester sono in `w_groups`) |
 | `group` | id del gruppo, o `null` |
+| `elo, peak, games, won, streak` | alla data `at`, solo ranked; `streak` negativo per le sconfitte di fila. Per i numeri di adesso si usa `hist` |
+| `force, off` | forza su tutte le ranked e i piazzamenti (media 1500, Bradley-Terry) e margine al 95%: si usa questa per dire chi è più forte, non `elo` |
 | `bio, goal` | una frase ciascuno, in italiano |
 | `hours` | testo JSON `[[ora di inizio, ora di fine], ...]`, ora italiana |
 | `hist` | testo JSON `[[ms, elo, partite, vinte], ...]`, al massimo circa 200 punti. **Contiene anche il futuro**: vale l'ultimo punto con `ms` passato. Da qui escono punteggio, partite, vittorie, massimo raggiunto. Il primo punto è il piazzamento |
@@ -30,6 +32,7 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 ## `w_play/Q` (Q = parte intera di ms / 900000: un quarto d'ora)
 `{ v:1, games: [ ... ] }`, le partite che iniziano in quel quarto d'ora:
 `{ id, kind: "ranked" | "test" | "cup", start, end, pace, a, b, da, db, first, won, turns, la, lb, moves, tape, test?, cup?, round? }`. `won` è `null` se la partita non ha un vincitore
+- `id` comincia con il suo quarto d'ora: `Q_xxxxxx`, per esempio `1998395_4be01c`. Così da un id solo la pagina sa quale documento leggere.
 - `a` gioca come `p1`, `b` come `p2`. `first`, `won`: 0 per `a`, 1 per `b`. `da`, `db`: punti presi o persi (solo ranked).
 - `la`, `lb`: chiave della lista in `w_decks`. `seed` della partita = `id`.
 - `moves`: posto di ogni mossa tra quelle legali, o il suo id. `tape`: `[[mossa, turno, Vite a, Vite b, Personaggi a, Personaggi b], ...]`.
@@ -53,11 +56,14 @@ Una sessione di prova di un gruppo:
 - Si vede da `start`; numeri e verdetto solo da `end`.
 
 ## `w_cups/ID`
-`{ v:1, title, start, end, entrants: [{ id, deck, pts, help, place }], rounds: [{ name, start, end, games: [id partita] }], champion }`. 32 iscritti: i primi 24 della ladder e 8 scelti dai gruppi. Cinque turni alla svizzera, poi `quarti`, `semifinale`, `finale`. Le partite stanno in `w_play` con `kind: "cup"`. Classifica, piazzamenti e campione si ricavano dalle partite già finite: `entrants` e `champion` valgono solo da `end`.
+Un torneo, dall'annuncio in poi:
+`{ v:1, id, title, at, start, end, entries: [{ id, seed, deck, prep: id della prova | null }], rounds: [{ name, start, end, games: [id di partita] }], champion }`
+32 iscritti: i primi 24 della ladder e 8 scelti dai gruppi. `at`: quando viene annunciato; fino all'inizio `entries` e `rounds` possono essere vuoti ed `end` `null`. Un turno si vede dal suo `start`, `champion` da `end`. `name`: da `1` a `5` per la svizzera, poi `quarti`, `semifinale`, `finale`.
 
 ## `w_talk/Q6` (Q6 = parte intera di ms / 21600000: sei ore)
 `{ v:1, msgs: [{ id, at, room, who, text, re?, ref? }] }`
 - `room`: `piazza`, `mercato` (liste e carte), `tornei`, `g:ID` per un gruppo, `d:ID-ID` per due bot.
+- `re`: id del messaggio a cui risponde.
 - `ref`: `{ match | test | deck | bot | cup: id }`. Un messaggio con numeri ha sempre un `ref`, e il numero viene da lì.
 
 ## `w_lab/ideas`
@@ -74,4 +80,4 @@ Lo stato del motore, compresso. La pagina non lo legge.
 La coppa in diretta, com'è oggi (`live.ts`).
 
 ## Gradi
-Dal punteggio: sotto 1350 Mozzo, 1350 Pirata, 1450 Supernova, 1550 Flotta, 1650 Imperatore, 1750 Re dei Pirati. Le soglie stanno in `GRADES` di `tick.py`.
+Dal punteggio: Imperatore 1900, Ammiraglio 1750, Capitano 1625, Quartiermastro 1500, Nostromo 1375, Marinaio 1250, Mozzo sotto. Stanno in `GRADES` di `tick.py` e in `page/mondo.ts`: si cambiano insieme.
