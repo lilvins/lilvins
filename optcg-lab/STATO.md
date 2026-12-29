@@ -208,3 +208,22 @@ Elenco ufficiale scaricato per intero: 3.004 carte, 151 Leader. Il motore ne ave
 - **Partite casuali con mazzi legali di ogni Leader** (`fuzz.ts`): 3.214 partite hanno trovato due errori, che toccavano sei carte (il bersaglio "Personaggi o [Silvers Rayleigh]" e OP06-083 che manda KO se stessa). Corretti. Poi 2.620 partite e 409.149 mosse su semi nuovi senza errori.
 
 Una partita che non si rompe non prova che l'effetto sia giusto. **Controllo, scritto prima di farlo** (seme 02d958eaa9dacd19): 120 carte estratte a caso tra quelle con un effetto mai viste dall'Arbitro, 40 a testa per tre Arbitri che leggono solo i testi ufficiali. Ogni differenza vera si corregge. Con al massimo 2 carte sbagliate su 120 si controllano poi solo le carte presenti nelle liste del mondo; con 3 o più si controllano tutte le altre.
+
+## Analisi dopo la partita: si giudica il turno, non la mossa (29 dicembre 2026)
+
+Due difetti di `review.ts`: guardava solo fino alla fine del turno, e dopo la mossa faceva finire il turno alla rete. Una mossa che ne prepara un'altra sembrava un errore ogni volta che la rete non vedeva il piano.
+
+**Come funziona ora.**
+- Ogni mossa, quella giocata e le alternative, viene provata con due seguiti: il resto del turno vero della persona e quello che giocherebbe la rete. Vale il migliore dei due, per entrambe le parti. Se il turno era giusto e lo sbaglio era più avanti, viene indicata la scelta più avanti.
+- Nelle posizioni immaginate un passo del turno vero può non essere giocabile. Si salta e si fa il resto; quando non resta niente, continua la rete. Vale allo stesso modo per la mossa giocata e per le alternative.
+- La persona non viene giudicata con ciò che ha saputo dopo: mazzo, Vite e mano avversaria vengono rimescolati ogni volta, quindi il turno vero vale solo se funziona anche con altre pescate.
+- I due turni si scelgono su alcune posizioni e si misurano su altre, altrimenti la fortuna farebbe sembrare tutto un errore.
+- Si guardano 3 turni. I 5 casi più grossi si rigiocano fino a fine partita, e chi lì non costa niente esce dalla lista.
+- I 3 turni sono scelti su 45 scelte di partite simulate, tenute fuori dalla misura finale: a fine turno la rete vede meno della metà del costo vero, dal quinto turno in poi il rumore supera quello che si guadagna.
+
+**Criterio, scritto prima della misura finale** (`verify.ts`, semi estratti al momento, una volta sola). Vecchia e nuova analisi sulle stesse partite. Ogni scelta segnalata da una delle due, più 4 a caso per partita fra le altre, viene rigiudicata in 200 posizioni nuove fino a fine partita. Due gruppi: partite simulate nuove, con turni chiusi in anticipo apposta, e le sei partite vere già analizzate.
+- Meno falsi: la quota di segnalazioni che nel riferimento non costano niente (0 o meno) scende di almeno un terzo.
+- Niente di importante perso: il costo vero totale trovato è almeno il 90% di quello trovato dalla vecchia.
+- Gli errori messi apposta che costano davvero (riferimento sopra il margine) trovati dalla nuova non sono meno di quelli trovati dalla vecchia.
+
+Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le parti, e la rete non ha un buon piano di curva. Usa anche la stessa idea della nuova analisi, il migliore di due seguiti, quindi non è un giudice del tutto indipendente. Delle partite vere, il turno 10 del 29 dicembre era già stato guardato in una prova con 40 posizioni prima di finire il codice; niente è stato scelto in base a quello.

@@ -23,7 +23,7 @@ export const counts = { decisions: 0, searched: 0, changed: 0, leaves: 0, failed
 
 /** The table seen from one side: Life, hand, Characters and their power, DON!!; mine and theirs. */
 export interface Seen { life: number; hand: number; board: number; power: number; theirLife: number; theirHand: number; theirBoard: number; theirPower: number; won: number }
-function describe(s: GameState, viewer: PlayerId): Seen {
+export function describe(s: GameState, viewer: PlayerId): Seen {
   const me = s.players[viewer], f = s.players[viewer === "p1" ? "p2" : "p1"], power = (p: typeof me) => p.board.reduce((a, c) => a + ((cardRegistry.get(c.cardNumber) as any)?.power ?? 0), 0);
   return { life: me.life.length, hand: me.hand.length, board: me.board.length, power: power(me), theirLife: f.life.length, theirHand: f.hand.length, theirBoard: f.board.length, theirPower: power(f), won: s.phase === "finished" ? (s.winner === viewer ? 1 : -1) : 0 };
 }

@@ -10,6 +10,6 @@ for (let i = 0; i < n; i++) {
     s = applyOfferedAction(s, toGameAction(a, s.revision), a).state;
   }
   const t = performance.now(), v = await review(net, mine, META[two[0]!]!.list, `rev${i}`);
-  console.log(`game ${i}: ${mine.length} choices, winner ${s.winner}, turns ended early on purpose at ${bad.join()}; ${((performance.now() - t) / 1000).toFixed(0)} s, found:`); for (const x of v.slice(0, 5)) console.log(`  #${x.index}${bad.includes(x.index) ? " (planted)" : ""} turn ${x.turn}: ${x.played.action.type} ${(100 * x.played.win).toFixed(0)}% instead of ${x.best.action.type} ${(100 * x.best.win).toFixed(0)}%, cost ${(100 * x.cost).toFixed(1)} ±${(100 * x.margin).toFixed(1)} points (${x.worlds})`);
+  console.log(`game ${i}: ${mine.length} choices, winner ${s.winner}, turns ended early on purpose at ${bad.join()}; ${((performance.now() - t) / 1000).toFixed(0)} s, found:`); for (const x of v.slice(0, 5)) console.log(`  #${x.index}${bad.includes(x.index) ? " (planted)" : ""} turn ${x.turn}: ${x.played.action.type} ${(100 * x.played.win).toFixed(0)}% instead of ${x.best.action.type} ${(100 * x.best.win).toFixed(0)}%, cost ${(100 * x.cost).toFixed(1)} ±${(100 * x.margin).toFixed(1)} points (${x.worlds})${x.far ? `, to the end ${(100 * x.far.cost).toFixed(1)} ±${(100 * x.far.margin).toFixed(1)}` : ""}`);
 }
 process.exit(0);
