@@ -592,9 +592,31 @@ def event(what, a, opt, now):
             foes = collections.defaultdict(list); [foes[p].append(q) for p, q in E["had"]]; opp = {b["id"]: round(sum(W.by[x]["elo"] for x in foes[b["id"]]) / E["turns"], 1) for b in W.bots}
             E["final"] = [[b["id"], b["elo"], b["won"], opp[b["id"]]] for b in sorted(W.bots, key=lambda b: (-b["elo"], -b["won"], -opp[b["id"]]))]; [g.update(next=W.until + random.randint(5, 120) * MIN) for g in W.groups]
         if W.next and W.next["at"] < E["end"]: W.next = dict(W.plan_cup(E["end"], len(W.cups) + 1), id=W.next["id"], title=W.next["title"]) # no cup while it lasts
-    else: raise SystemExit("event open, jobs, play or join")
-    W.hold = [h for h in W.hold if h[0] != E.get("held")] + [[E["times"][0] // QUARTER, E["end"] // QUARTER]]; E["held"] = E["times"][0] // QUARTER
-    W.fresh[f"w_events/{E['id']}"] = dict(v=1, **{k: E[k] for k in ("id", "title", "start", "end", "turns", "block", "slot", "played")}, rounds=[dict(n=i + 1, start=E["times"][i], end=E["times"][i] + E["slot"], games=E["games"][i] if i < len(E["games"]) else []) for i in range(E["turns"])], final=E.get("final"))
+    elif what == "playoff":
+        # The best eight of a marathon that is over knock each other out, best of `--best` matches, with the lists and plans of the marathon. The first shuffles drawn are those that count.
+        assert E and E.get("final") and not any(c.get("event") == E["id"] for c in W.cups.values()), "the marathon must be over, and its playoff not played yet"
+        best, gap = int(opt("--best", "3")), MIN; t = E["end"] + int(opt("--after", "4")) * MIN; into = [W.by[x[0]] for x in E["final"][:8]]; C = "p" + secrets.token_hex(3); title = opt("--name", "Top 8 della maratona"); rounds, B = [], Bench()
+        starts = lambda x, y: not any(k.get("start") == "second" and (k.get("when") or {}).get("foe", y["leader"]) == y["leader"] and (k.get("when") or {}).get("leader", x["leader"]) == x["leader"] for p in E["sides"][x["id"]]["tactics"] for k in [BOOK[p] if isinstance(p, str) else p])
+        left = [into[i] for i in (0, 7, 3, 4, 1, 6, 2, 5)]
+        for name in ("quarti", "semifinale", "finale"):
+            on = [dict(p=p, at=t, won=[0, 0], games=[], lost=None) for p in zip(left[::2], left[1::2])]
+            while (go := [s for s in on if max(s["won"]) <= best // 2]):
+                assert all(len(s["games"]) < 9 for s in go), "too many draws"; jobs = []
+                for s in go: # who lost the last one says who begins; before that, and after a draw, the die does
+                    x = s["lost"]; jobs.append(dict(id=W.seed(s["at"]), a=E["sides"][s["p"][0]["id"]], b=E["sides"][s["p"][1]["id"]], pilot=PILOT, **({} if x is None else dict(first=x if starts(s["p"][x], s["p"][1 - x]) else 1 - x))))
+                for s, m in zip(go, B.play(jobs)):
+                    g = W.show(s["at"], *s["p"], m, "cup", cup=C, round=name, fit=int(opt("--fit", "6")) * MIN); W.lately(g); s["games"].append(g); s["at"] = g["end"] + gap
+                    if m["won"] is not None: s["won"][m["won"]] += 1; s["lost"] = 1 - m["won"]
+            left = []
+            for s in on:
+                k = int(s["won"][1] > s["won"][0]); w, l = s["p"][k], s["p"][1 - k]; left.append(w)
+                if name != "quarti": W.fact(s["games"][-1]["end"], "vince la coppa" if name == "finale" else "va in finale", [w["id"], l["id"]], "tornei", cup=C, title=title, match=s["games"][-1]["id"], leader=w["leader"], foe=l["leader"], turns=s["games"][-1]["turns"])
+            rounds.append(dict(name=name, start=t, end=max(s["games"][-1]["end"] for s in on), games=[g["id"] for s in on for g in s["games"]])); t = rounds[-1]["end"] + 2 * MIN
+        B.close(); W.cups[C] = dict(v=1, id=C, title=title, at=E["end"], start=rounds[0]["start"], end=rounds[-1]["end"], best=best, event=E["id"], entries=[dict(id=b["id"], seed=k + 1, deck=b["decks"][-1]["key"], prep=None) for k, b in enumerate(into)], rounds=rounds, champion=left[0]["id"])
+        E["until"] = W.until = rounds[-1]["end"]; W.t0 = rounds[0]["start"]; print(C, sum(len(r["games"]) for r in rounds), "matches,", (rounds[-1]["end"] - rounds[0]["start"]) // MIN, "minutes")
+    else: raise SystemExit("event open, jobs, play, join or playoff")
+    W.hold = [h for h in W.hold if h[0] != E.get("held")] + [[E["times"][0] // QUARTER, E.get("until", E["end"]) // QUARTER]]; E["held"] = E["times"][0] // QUARTER
+    W.fresh[f"w_events/{E['id']}"] = dict(v=1, **{k: E[k] for k in ("id", "title", "start", "end", "turns", "block", "slot", "played")}, rounds=[dict(n=i + 1, start=E["times"][i], end=E["times"][i] + E["slot"], games=E["games"][i] if i < len(E["games"]) else []) for i in range(E["turns"])], final=E.get("final"), **({"until": E["until"], "ahead": int(opt("--ahead", "0"))} if E.get("until") else {}))
     f, u = W.facts, W.__dict__.get("t0", W.until); W.__dict__.pop("t0", None); del W.r; write(W, out, now); W.facts, W.t0 = f, u; facts(W, out)
 
 
