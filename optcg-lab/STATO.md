@@ -197,3 +197,14 @@ Contro tutti i mazzi insieme da primo la gioca nel 76% delle partite. Quindi con
 
 - "Modifica lista" accanto al mazzo: copie, ricerca, filtri, curva dei costi, counter, più liste con un nome, importa ed esporta come testo. Il bot non ne sa nulla: continua a dedurre la lista dalle carte giocate.
 - Si possono giocare tutte le carte legali del motore per i dieci Leader; fuori dalle 210 con i test dell'Arbitro (le 209 e Hope) la pagina avvisa che gli effetti sono meno verificati. Cinque carte promo (P-116, P-146, P-149, P-157, P-162) la rete non le ha mai viste: il bot gioca lo stesso.
+
+## Il bot ricorda il fondo del mazzo (29 dicembre 2026)
+
+- **Difetto, trovato in una partita dell'utente:** quando immagina la posizione, il bot rimescolava tutto il proprio mazzo, anche le carte che aveva messo sotto lui. In quella posizione (31 carte nel mazzo, le ultime 11 messe da lui) dava il 49,4% a un OP18-027 nelle prossime 5 carte; il valore giusto è 39,5%.
+- **Correzione (`memory.ts`):** ogni giocatore ricorda le carte che ha messo sotto, o guardato e lasciato lì, con la loro posizione, e quelle dell'avversario finite sotto a carte scoperte. Un mescolamento cancella tutto; dove l'avversario sposta carte coperte, chi guarda dimentica.
+- **Prova:** `memory-test.ts`. `plan:recall=0` è il bot senza memoria.
+
+**Criterio, scritto prima della misura finale:** bot completo del sito (`ways=16,second=3,third=6,worlds=4`) con memoria contro lo stesso senza, stesse liste da torneo e stesse mescolate a blocchi di 4 partite: 240 partite con Franky da una parte, 240 con Buggy da una parte, 240 fra tutti i Leader. Semi estratti al momento, una volta sola, conta il totale delle 720.
+- guadagno visto: intervallo al 95% tutto sopra il 50%;
+- la correzione si toglie se l'intervallo è tutto sotto il 50%;
+- altrimenti il guadagno è troppo piccolo per questa misura e la correzione resta, perché corregge un errore di logica.
