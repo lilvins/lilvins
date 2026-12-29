@@ -27,28 +27,29 @@ def study(D, tau, trust=1.0, noise=None):
         diff = q - base[D["row"]]; t2 = max(float((diff[two] ** 2 - s2 / D["seen"][two]).mean()), 1e-5); noise = (s2, t2)
     s2, t2 = noise; own = np.where(two, (s2 * 4 + D["sd"] ** 2 * (D["seen"] - 1)) / (4 + np.maximum(D["seen"] - 1, 0)), s2); trustful = t2 / (t2 + own / np.maximum(D["seen"], 1)); D["adv"] = (a * trustful).astype(np.float32)
     w = (p ** trust + np.where(D["why"][D["row"]] == 3, 0.1, 0.003)) * np.exp(np.clip(D["adv"] / tau, -6, 6)); w = np.where(ok, w, 0); D["tgt"] = np.where(ok, w / np.maximum(per(D, w), 1e-30)[D["row"]] * mass[D["row"]], D["prior"]).astype(np.float32); D["taught"] = some
+    top = lambda x: (lambda o: o[np.unique(D["row"][o], return_index=True)[1]])(np.lexsort((-x, D["row"]))); D["turned"] = some & (top(D["tgt"] * ok) != top(D["prior"] * ok)) # the teacher, once its luck is taken off, would play something else
     # The odds of the tried moves are shared out again; those of the rest stay. A little is added to each, more for a verified correction: it must be able to win over a move the network is sure of.
     s = per(D, D["tgt"]); D["tgt"] = (D["tgt"] / s[D["row"]]).astype(np.float32); return noise
 def gather(D, ix, C):
     ro, rc = (np.concatenate([np.arange(D[a][i], D[a][i] + D[b][i]) for i in ix]) for a, b in (("o0", "no"), ("c0", "nc"))); m = len(ix); z = np.zeros(m, np.float32); f = lambda a: np.ascontiguousarray(a.astype(np.float32))
     far = np.isfinite(D["far"][ix]); v = np.where(np.isfinite(D["v"][ix]), D["v"][ix], 0); goal = np.where(far, (1 - C["far"]) * v + C["far"] * np.nan_to_num(D["far"][ix]), v)
-    wv = np.where(far, C["value_far"], np.isfinite(D["v"][ix])) * C["value"]; wt = np.where(D["taught"][ix], np.where(D["why"][ix] == 3, C["fix"], 1.0), C["hold"])
+    wv = np.where(far, C["value_far"], np.isfinite(D["v"][ix])) * C["value"]; wt = np.where(D["taught"][ix], np.where(D["why"][ix] == 3, C["fix"], np.where(D["turned"][ix], C["turned"], 1.0)), C["hold"])
     return dict(glob=f(D["glob"][ix]), nc=np.ascontiguousarray(D["nc"][ix]), ci=np.ascontiguousarray(D["ci"][rc]), cn=f(D["cn"][rc]), no=np.ascontiguousarray(D["no"][ix]), oi=np.ascontiguousarray(D["oi"][ro]), on=f(D["on"][ro]), pick=np.zeros(m, np.int32), old=z, adv=z, ret=f(goal), wp=z, wv=f(wv), wt=f(wt), teach=f(D["tgt"][ro]))
 def batches(D, ix, C, micro=64): ix = ix[np.argsort((D["nc"] + D["no"])[ix], kind="stable")]; return [gather(D, ix[b:b + micro], C) for b in range(0, len(ix), micro)], ix
 def marks(tr, D, C, ten=10):
-    """How the network does on lessons it has not seen. `gain`: points of win rate per decision that its odds are worth more than those of the network the lesson was made with, judged by deals that had no say in either (so luck cannot flatter it)."""
+    """How the network does on lessons it has not seen. `gain`: points of win rate per decision that its odds are worth more than those of the network the lesson was made with, judged by deals that had no say in either (so luck cannot flatter it). `calm`: the same with no move counted as more than 10 points better or worse than the rest, because a few lessons with huge differences make `gain` jump about."""
     B, ix = batches(D, np.arange(len(D["nc"])), C, 128); out = tr.eval(B); lp = np.zeros(len(D["prior"]), np.float64); val = np.zeros(len(ix)); at = 0
     for (l, v), b in zip(out, B): i = ix[at:at + len(v)]; at += len(v); val[i] = v; lp[np.concatenate([np.arange(D["o0"][j], D["o0"][j] + D["no"][j]) for j in i])] = l
     top = np.full(len(ix), -1e30); np.maximum.at(top, D["row"], lp); e = np.exp(lp - top[D["row"]]); pi = e / per(D, e)[D["row"]]; ok = np.isfinite(D["q"]) & (D["seen"] > 0); q = np.where(ok, D["q"], 0); T = D["taught"]
     def worth(p): p = p * ok; m = np.maximum(per(D, p), 1e-12); return per(D, p * q) / m
     def best(p): o = np.lexsort((-(p * ok + ok * 1e-9), D["row"])); return o[np.unique(D["row"][o], return_index=True)[1]]
-    b0, b1, bt = best(D["prior"]), best(pi), best(np.where(ok, np.exp(np.clip(D["adv"] * 50, -20, 20)), 0)); soft, hard, r = 50 * (worth(pi) - worth(D["prior"])), 50 * (q[b1] - q[b0]), {}
+    b0, b1, bt = best(D["prior"]), best(pi), best(np.where(ok, np.exp(np.clip(D["adv"] * 50, -20, 20)), 0)); soft, hard, r = 50 * (worth(pi) - worth(D["prior"])), 50 * (q[b1] - q[b0]), {}; q = np.clip(q - worth(D["prior"])[D["row"]], -0.2, 0.2); calm = 50 * (worth(pi) - worth(D["prior"]))
     far = np.isfinite(D["far"]); hold = ~T; kl = per(D, np.where(D["prior"] > 1e-9, D["prior"] * (np.log(np.maximum(D["prior"], 1e-9)) - np.log(np.maximum(pi, 1e-9))), 0))
     for name, w in (("all", T), ("ten", T & (D["lead"] < ten)), ("others", T & (D["lead"] >= ten))):
-        if w.sum() > 20: k = w.sum() ** .5; r[name] = dict(n=int(w.sum()), gain=round(float(soft[w].mean()), 3), pm=round(float(1.96 * soft[w].std() / k), 3), first=round(float(hard[w].mean()), 3), first_pm=round(float(1.96 * hard[w].std() / k), 3), agrees=round(float((b1 == bt)[w].mean()), 4), changed=round(float((b1 != b0)[w].mean()), 4), value=round(float(np.sqrt(np.nanmean((val - D["v"])[w] ** 2))), 4), value_far=round(float(np.sqrt(np.mean((val - D["far"])[w & far] ** 2))), 4) if (w & far).any() else None)
+        if w.sum() > 20: k = w.sum() ** .5; r[name] = dict(n=int(w.sum()), gain=round(float(soft[w].mean()), 3), pm=round(float(1.96 * soft[w].std() / k), 3), calm=round(float(calm[w].mean()), 3), calm_pm=round(float(1.96 * calm[w].std() / k), 3), first=round(float(hard[w].mean()), 3), first_pm=round(float(1.96 * hard[w].std() / k), 3), agrees=round(float((b1 == bt)[w].mean()), 4), changed=round(float((b1 != b0)[w].mean()), 4), value=round(float(np.sqrt(np.nanmean((val - D["v"])[w] ** 2))), 4), value_far=round(float(np.sqrt(np.mean((val - D["far"])[w & far] ** 2))), 4) if (w & far).any() else None)
     r["moved"] = round(float(kl[hold].mean()), 5) if hold.any() else None; return r
 if __name__ == "__main__":
-    out = os.path.abspath(sys.argv[1]); C = dict(init=os.environ.get("NET", ""), lessons="", minibatch=512, micro=64, lr=3e-5, epochs=1.0, tau=0.03, trust=1.0, value=1.0, value_far=2.0, far=0.5, fix=2.0, hold=1.0, anchor=0.0, max_grad=0.5, slow=0.01, test=0.12, window=200000, threads=3, marks=1, note="", mark_every=0)
+    out = os.path.abspath(sys.argv[1]); C = dict(init=os.environ.get("NET", ""), lessons="", minibatch=512, micro=64, lr=3e-5, epochs=1.0, tau=0.03, trust=1.0, value=1.0, value_far=2.0, far=0.5, fix=2.0, turned=2.0, hold=1.0, anchor=0.0, max_grad=0.5, slow=0.01, test=0.12, window=200000, threads=3, marks=1, note="", mark_every=0)
     for a in sys.argv[2:]: k, v = a.split("=", 1); assert k in C, k; C[k] = type(C[k])(v)
     os.makedirs(out, exist_ok=True); state = out + "/state.npz"; log = lambda x: (print(x, flush=True), open(out + "/log.txt", "a").write(x + "\n"))
     # `init` is the champion: where the training starts, and what `anchor` pulls towards.
