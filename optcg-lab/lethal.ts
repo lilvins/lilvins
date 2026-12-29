@@ -1,7 +1,7 @@
 // Can this turn win? Attacks, their order and the DON!! behind them, against the best defence of every hand the opponent may hold.
 // The sum is done on powers alone, many times a second; the line it finds is then played on the real engine by plan.ts, next to the others, so effects, Triggers and what happens if it fails still count.
 import { cardRegistry } from "@one-piece-sim/cards";
-import { currentPower, getLegalActions, hasKeyword, type GameState } from "@one-piece-sim/engine-core";
+import { applyOfferedAction, battleAttackPower, currentPower, getLegalActions, hasKeyword, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
 import { canBlock, counterEventForecastPower } from "../../packages/engine-core/src/board.js";
 import { getCounterEventProgram } from "../../packages/engine-core/src/card-mechanics.js";
@@ -11,27 +11,72 @@ import { Rng } from "./imagine.js";
 /** One card as a defence: thousands of counter from the hand, and an Event's thousands with its cost. */
 interface Guard { plain: number; event: number; cost: number }
 /** An attacker: thousands above the Leader's power (0 = just hits), Life it takes, whether it can be blocked, whether the Life goes to the trash. */
-export interface Swing { id: string; over: number; double: boolean; sure: boolean; banish: boolean }
+export interface Swing { id: string; over: number; double: boolean; sure: boolean; banish: boolean; /** what stands this attacker up again: the move to make once it has attacked */ again?: string }
 export interface Front { swings: Swing[]; don: number; life: number; blockers: number; theirDon: number }
 /** A hand and the Life cards under it, top first. */
 export interface Hold { hand: Guard[]; life: Guard[] }
 const other = (p: PlayerId): PlayerId => (p === "p1" ? "p2" : "p1");
 
+const step = (s: GameState, a: LegalAction): GameState => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
+/** Every way the open questions of an effect can end, a few dozen at most. */
+function ends(s: GameState, most = 60): GameState[] {
+  const out: GameState[] = []; let n = 0; const go = (z: GameState) => { if (!z.pendingEffect || n > most) { if (!z.pendingEffect) out.push(z); return; } for (const a of getLegalActions(z, z.activePlayer)) { if (n++ > most) return; try { go(step(z, a)); } catch { /* not a way */ } } }; go(s); return out;
+}
+/** Thousands by which the attack in progress beats the opponent's Leader (0 = just hits). */
+const gap = (z: GameState, foe: PlayerId) => (z.activeAttack ? Math.floor((battleAttackPower(z) - currentPower(z, foe, `${foe}-leader`, false) - z.activeAttack.counterPower) / 1000) : -99);
+/** What effects do in a battle, tried on the engine in an imagined position: powers alone miss "on your opponent's attack", "when attacking" and Events that work out their power as they resolve. */
+export class Probe {
+  /** Events met so far, by card number */ readonly events = new Map<string, Guard>(); /** thousands an attacker gains by attacking */ readonly mine = new Map<string, number>(); /** attackers an effect can stand up again, with that move and the DON!! it takes */ readonly again: { id: string; key: string; don: number }[] = [];
+  private battle?: GameState;
+  constructor(z: GameState, readonly me: PlayerId) {
+    const foe = other(me), legal = getLegalActions(z, me).filter((a) => a.type === "attack" && a.targetInstanceId === `${foe}-leader`) as (LegalAction & { attackerInstanceId: string })[], wall = currentPower(z, foe, `${foe}-leader`, false);
+    for (const a of legal) try {
+      const flat = Math.floor((currentPower(z, me, a.attackerInstanceId, true) - wall) / 1000); let s = step(z, a), best = -99; if (s.pendingEffect && s.activePlayer === me) for (const e of ends(s, 30)) { const g = gap(e, foe); if (g > best && e.activeAttack) { best = g; s = e; } } const got = gap(s, foe);
+      if (s.activeAttack && s.activePlayer === foe && !s.pendingEffect && got > flat) this.mine.set(a.attackerInstanceId, got - flat); if (s.activeAttack && (!this.battle || got > gap(this.battle, foe))) this.battle = s;
+    } catch { /* leave it as printed */ }
+    // Everyone rested: which effects stand one up?
+    const tired = { ...z, players: { ...z.players, [me]: { ...z.players[me], board: z.players[me].board.map((c) => ({ ...c, rested: true })) } } } as GameState;
+    if (legal.length) for (const a of getLegalActions(tired, me).filter((x) => x.type === "activate-main")) try { for (const e of ends(step(tired, a), 40)) for (const c of e.players[me].board) if (!c.rested && legal.some((l) => l.attackerInstanceId === c.instanceId) && !this.again.some((x) => x.id === c.instanceId && x.key === a.actionId.replace(/^r\d+:/, ""))) this.again.push({ id: c.instanceId, key: a.actionId.replace(/^r\d+:/, ""), don: Math.max(0, z.players[me].activeDon.length - e.players[me].activeDon.length) }); } catch { /* not an effect to count on */ }
+  }
+  /** What the opponent's cards on the table can answer an attack with. */
+  answers(z: GameState, a: LegalAction | undefined): Guard[] {
+    const foe = other(this.me); if (!a) return []; try {
+      let s = step(z, a); if (s.pendingEffect && s.activePlayer === this.me) s = ends(s, 20)[0] ?? s; if (!s.pendingEffect || s.activePlayer !== foe) return []; const g0 = Math.max(...ends(s, 60).map((e) => gap(e, foe))), best = new Map<number, number>();
+      for (const e of ends(s, 60)) { const gain = e.activeAttack ? g0 - gap(e, foe) : 5, d = Math.max(0, z.players[foe].activeDon.length - e.players[foe].activeDon.length); if (gain > (best.get(d) ?? 0)) best.set(d, gain); }
+      const out: Guard[] = []; let had = 0, paid = 0; for (const [d, gain] of [...best].sort((x, y) => x[0] - y[0])) if (gain > had) { out.push({ plain: 0, event: gain - had, cost: d - paid }); had = gain; paid = d; } return out;
+    } catch { return []; }
+  }
+  event(n: string): Guard | undefined {
+    const had = this.events.get(n); if (had) return had; if (!this.battle) return; const foe = other(this.me), f = this.battle.players[foe], mine = { instanceId: "probe-card", cardNumber: n } as (typeof f.hand)[number];
+    try {
+      let s = { ...this.battle, players: { ...this.battle.players, [foe]: { ...f, hand: [mine, ...f.hand.slice(0, 4)] } } } as GameState; if (s.pendingEffect) s = ends(s, 40).sort((a, b) => gap(b, foe) - gap(a, foe))[0] ?? s;
+      for (let k = 0; k < 2 && !getLegalActions(s, foe).some((x) => x.type === "counter" || x.type === "activate-counter-event"); k++) { const p = getLegalActions(s, foe).find((x) => x.type === "pass"); if (!p) break; s = step(s, p); if (!s.activeAttack) return; }
+      const from = gap(s, foe); let g: Guard = { plain: 0, event: 0, cost: getCounterEventProgram(n)?.cost ?? (cardRegistry.get(n) as any)?.cost ?? 0 }, any = false;
+      for (const a of getLegalActions(s, foe)) if (a.type === "activate-counter-event" && JSON.stringify(a).includes("probe-card")) { any = true; for (const e of ends(step(s, a), 60)) { const gain = e.activeAttack ? from - gap(e, foe) : 5; if (gain > g.event) g = { ...g, event: gain, cost: Math.max(0, s.players[foe].activeDon.length - e.players[foe].activeDon.length) }; } }
+      if (!any) return; this.events.set(n, g); return g;
+    } catch { return; }
+  }
+}
+
+const bare = (a: LegalAction) => a.actionId.replace(/^r\d+:/, "");
+/** An attacker that has already attacked and could be stood up. */
+const back = (s: GameState, me: PlayerId, id: string, wall: number): Swing | undefined => (s.players[me].board.some((c) => c.instanceId === id) ? { id, over: Math.floor((currentPower(s, me, id, true) - wall) / 1000), double: hasKeyword(s, me, id, "Double Attack"), sure: hasKeyword(s, me, id, "Unblockable"), banish: hasKeyword(s, me, id, "Banish") } : undefined);
 /** What is on the table, as far as ending the game goes. */
-export function front(s: GameState, me: PlayerId, legal: readonly LegalAction[]): Front {
+export function front(s: GameState, me: PlayerId, legal: readonly LegalAction[], probe?: Probe): Front {
   const foe = other(me), f = s.players[foe], goal = `${foe}-leader`, wall = currentPower(s, foe, goal, false), swings: Swing[] = [];
   for (const a of legal) if (a.type === "attack" && a.targetInstanceId === goal && !swings.some((x) => x.id === a.attackerInstanceId)) {
     const id = a.attackerInstanceId, has = (k: "Double Attack" | "Unblockable" | "Banish") => hasKeyword(s, me, id, k);
-    swings.push({ id, over: Math.floor((currentPower(s, me, id, true) - wall) / 1000), double: has("Double Attack"), sure: has("Unblockable"), banish: has("Banish") });
+    swings.push({ id, over: Math.floor((currentPower(s, me, id, true) - wall) / 1000) + (probe?.mine.get(id) ?? 0), double: has("Double Attack"), sure: has("Unblockable"), banish: has("Banish") });
   }
+  for (const x of probe?.again ?? []) { const y = swings.find((z) => z.id === x.id && !z.again) ?? back(s, me, x.id, wall); if (y && !swings.some((z) => z.again === x.key) && legal.some((a) => bare(a) === x.key)) swings.push({ ...y, again: x.key }); }
   return { swings, don: s.players[me].activeDon.length, life: f.life.length, blockers: f.board.filter((c) => canBlock(s, foe, c)).length, theirDon: f.activeDon.length };
 }
 /** What each card is worth as a defence for the opponent in this position. */
-export function guards(s: GameState, me: PlayerId): (card: string) => Guard {
+export function guards(s: GameState, me: PlayerId, probe?: Probe): (card: string) => Guard {
   const foe = other(me), known = new Map<string, Guard>(), z = { ...s, activeAttack: { attackerPlayerId: me, defenderPlayerId: foe, attackerInstanceId: `${me}-leader`, targetInstanceId: `${foe}-leader`, battleAttackBonus: 0, counterPower: 0 } } as GameState;
   return (n) => {
-    let g = known.get(n); if (g) return g; const c = cardRegistry.get(n) as any; let event = 0, cost = 0;
-    if (c?.category === "event") { try { event = Math.floor((counterEventForecastPower(z, foe, n) ?? 0) / 1000); } catch { event = 0; } cost = getCounterEventProgram(n)?.cost ?? c.cost ?? 0; }
+    let g = known.get(n); if (g) return g; const c = cardRegistry.get(n) as any; let event = 0, cost = 0; const tried = c?.category === "event" ? probe?.event(n) : undefined;
+    if (c?.category === "event") { try { event = Math.floor((counterEventForecastPower(z, foe, n) ?? 0) / 1000); } catch { event = 0; } cost = getCounterEventProgram(n)?.cost ?? c.cost ?? 0; if (tried) { event = tried.event; cost = tried.cost; } }
     g = { plain: Math.floor(((c?.counter ?? 0) + handCounterPower(z, foe, n)) / 1000), event: Math.max(0, event), cost }; known.set(n, g); return g;
   };
 }
@@ -72,7 +117,7 @@ export function solve(f: Front, holds: readonly Hold[]): Line | undefined {
   const add = (g: number[]) => {
     const all = sw.map((x, i) => ({ x: { ...x, over: x.over + g[i]! }, g: g[i]! })).filter((y) => y.x.over >= 0); if (!all.length) return;
     const up = [...all].sort((a, b) => a.x.over - b.x.over), down = [...up].reverse(), twice = [...down].sort((a, b) => Number(b.x.double) - Number(a.x.double)), last = [...down].sort((a, b) => Number(a.x.sure) - Number(b.x.sure));
-    for (const o of [up, down, twice, last]) { const k = o.map((y) => `${y.x.over}${y.x.double ? "d" : ""}${y.x.sure ? "u" : ""}${y.x.banish ? "b" : ""}`).join(); if (!seen.has(k)) { seen.add(k); lines.push({ order: o.map((y) => y.x), give: o.map((y) => y.g), won: 0 }); } }
+    for (const o of [up, down, twice, last]) { o.sort((a, b) => Number(!!a.x.again) - Number(!!b.x.again)); const k = o.map((y) => `${y.x.over}${y.x.double ? "d" : ""}${y.x.sure ? "u" : ""}${y.x.banish ? "b" : ""}`).join(); if (!seen.has(k)) { seen.add(k); lines.push({ order: o.map((y) => y.x), give: o.map((y) => y.g), won: 0 }); } }
   };
   const share = (i: number, left: number, g: number[]) => { if (seen.size > 6000) return; if (i === n - 1) return add([...g, left]); for (let k = 0; k <= left; k++) share(i + 1, left - k, [...g, k]); }; share(0, f.don, []);
   let from = 0; for (const [upTo, keep] of [[Math.min(4, holds.length), 60], [Math.min(16, holds.length), 8], [holds.length, 1]] as const) {
@@ -84,15 +129,15 @@ export function solve(f: Front, holds: readonly Hold[]): Line | undefined {
 }
 /** The next move of a line: the DON!! its first attacker still needs, or the attack. */
 export function firstMove(l: Line, legal: readonly LegalAction[], me: PlayerId): LegalAction | undefined {
-  const id = l.order[0]!.id; return l.give[0]! > 0 ? legal.find((a) => a.type === "attach-don" && a.targetInstanceId === id) : legal.find((a) => a.type === "attack" && a.attackerInstanceId === id && a.targetInstanceId === `${other(me)}-leader`);
+  const id = l.order[0]!.id, up = l.order[0]!.again; if (up && !legal.some((a) => a.type === "attack" && a.attackerInstanceId === id)) return legal.find((a) => bare(a) === up); return l.give[0]! > 0 ? legal.find((a) => a.type === "attach-don" && a.targetInstanceId === id) : legal.find((a) => a.type === "attack" && a.attackerInstanceId === id && a.targetInstanceId === `${other(me)}-leader`);
 }
 /** The hands the player thinks possible, as card numbers; later in the turn the same ones, cut or filled to the size the hand has now. */
 export class Belief {
-  constructor(readonly deals: { hand: string[]; life: string[]; deck: string[] }[]) {}
-  static from(worlds: readonly GameState[], me: PlayerId): Belief { return new Belief(worlds.map((z) => { const f = z.players[other(me)], n = (cs: readonly { cardNumber: string }[]) => cs.map((c) => c.cardNumber); return { hand: n(f.hand), life: n(f.life), deck: n(f.deck) }; })); }
-  holds(s: GameState, me: PlayerId, most = 64): Hold[] {
-    const f = s.players[other(me)], g = guards(s, me); return this.deals.slice(0, most).map((d, i) => { const h = d.hand.length === f.hand.length ? d.hand : new Rng(`belief/${i}/${f.hand.length}/${f.life.length}`).shuffle([...d.hand, ...d.deck.slice(0, Math.max(0, f.hand.length - d.hand.length))]).slice(0, f.hand.length); return { hand: h.map(g), life: d.life.slice(-f.life.length || d.life.length).map(g) }; });
+  constructor(readonly deals: { hand: string[]; life: string[]; deck: string[] }[], readonly probe?: Probe) {}
+  static from(worlds: readonly GameState[], me: PlayerId): Belief { return new Belief(worlds.map((z) => { const f = z.players[other(me)], n = (cs: readonly { cardNumber: string }[]) => cs.map((c) => c.cardNumber); return { hand: n(f.hand), life: n(f.life), deck: n(f.deck) }; }), worlds[0] && new Probe(worlds[0], me)); }
+  holds(s: GameState, me: PlayerId, most = 64, answers: readonly Guard[] = []): Hold[] {
+    const f = s.players[other(me)], g = guards(s, me, this.probe); return this.deals.slice(0, most).map((d, i) => { const h = d.hand.length === f.hand.length ? d.hand : new Rng(`belief/${i}/${f.hand.length}/${f.life.length}`).shuffle([...d.hand, ...d.deck.slice(0, Math.max(0, f.hand.length - d.hand.length))]).slice(0, f.hand.length); return { hand: [...h.map(g), ...answers], life: d.life.slice(-f.life.length || d.life.length).map(g) }; });
   }
 }
 /** The best line from here and its odds. */
-export const look = (s: GameState, me: PlayerId, b: Belief, most?: number, legal = getLegalActions(s, me)) => { const f = front(s, me, legal); return enough(f) ? solve(f, b.holds(s, me, most)) : undefined; };
+export const look = (s: GameState, me: PlayerId, b: Belief, most?: number, legal = getLegalActions(s, me)) => { const f = front(s, me, legal, b.probe); if (!enough(f)) return; const top = f.swings.filter((x) => !x.again).sort((x, y) => y.over - x.over)[0]; return solve(f, b.holds(s, me, most, top && b.probe?.answers(s, legal.find((a) => a.type === "attack" && a.attackerInstanceId === top.id && a.targetInstanceId === `${other(me)}-leader`)))); };

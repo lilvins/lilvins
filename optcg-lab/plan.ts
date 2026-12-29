@@ -9,9 +9,9 @@ import { Belief, enough, firstMove, front, look } from "./lethal.js";
 export interface PlanOptions extends SearchOptions {
   /** ways drawn by chance from the network's odds, beyond its favourite one after each of the likeliest first moves */ ways: number;
   /** further imagined positions for the better half, then for the best quarter */ second: number; third: number;
-  /** hands to work out a win this turn against (lethal.ts); 0 = never look for one */ kill: number;
+  /** hands to work out a win this turn against (lethal.ts); 0 = never look for one */ kill: number; /** a win this likely is played without asking the network */ force: number;
 }
-export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0 };
+export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2 };
 type List = Record<string, number>;
 /** A choice of the player in a way to play the turn: what the table looked like, and which option was taken. */
 interface Point { seen: string; key: string }
@@ -57,7 +57,7 @@ export class Planner {
   }
   /** The move that gives the best odds of winning this turn: the attacks as they stand, or first a card or an effect that improves them. */
   private async strike(s: GameState, viewer: PlayerId, theirs: List, b: Belief, d: any, off: LegalAction[]): Promise<{ action: LegalAction; p: number } | undefined> {
-    if (!enough(front(s, viewer, off), 1)) return undefined; const now = look(s, viewer, b, undefined, off), a = now && firstMove(now, off, viewer); let best = a && now.p > 0 ? { action: a, p: now.p } : undefined; if (best && best.p >= 0.98) return best;
+    if (!enough(front(s, viewer, off, b.probe), 1)) return undefined; const now = look(s, viewer, b, undefined, off), a = now && firstMove(now, off, viewer); let best = a && now.p > 0 ? { action: a, p: now.p } : undefined; if (best && best.p >= 0.98) return best;
     const probs = (await this.net.score(d)).probs, ready = off.map((x, i) => [x, probs[i]!] as const).filter(([x]) => x.type === "play-card" || x.type === "activate-main").sort((x, y) => y[1] - x[1]).slice(0, 6);
     const after = await Promise.all(ready.map(async ([x]) => { try { const t = await this.settle(step(s, x), viewer, theirs); return t.phase === "finished" ? (t.winner === viewer ? 1 : 0) : t.turnPlayerId === viewer && t.turn === s.turn ? look(t, viewer, b, 16)?.p ?? 0 : 0; } catch { return 0; } }));
     after.forEach((p, i) => { if (p > (best?.p ?? 0) + 0.08) best = { action: ready[i]![0], p }; });
@@ -83,6 +83,7 @@ export class Planner {
     if (near) {
       const zs = Array.from({ length: o.kill }, (_, i) => { try { return imagine(s, viewer, legal, `${seed}/${s.revision}/kill/${i}`, k, w, guess); } catch { return; } }).filter((z) => z !== undefined), x = world(0); belief = Belief.from(zs, viewer);
       const hit = x && (await this.strike(x.z, viewer, x.list, belief, d, off).catch(() => undefined));
+      if (hit && hit.p >= o.force) { const a = off.find((y) => bare(y) === bare(hit.action)); if (a) { planned.strikes++; return a; } }
       if (hit && hit.p >= 0.05) { const first = off.findIndex((a) => bare(a) === bare(hit.action)), g = first < 0 ? undefined : await this.run(x.z, viewer, x.list, undefined, off[first], undefined, belief).catch(() => undefined); if (g?.points.length) { planned.kills++; ways.push({ points: g.points, v: [g.v], first, kill: true }); } }
       if (!ways.some((y) => y.kill) && root.probs[order[0]!]! >= o.sure) return off[order[0]!]!;
     }
