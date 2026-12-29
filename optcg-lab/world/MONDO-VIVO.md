@@ -24,7 +24,6 @@ Richiesta dell'utente (29 dicembre 2026, sera), riordinata: "finita la maratona 
 - Un'idea entra in una lista solo dopo prova e conferma su mescolate nuove. Parlarne non la rende vera.
 - Nessun bot sa partite, prove o liste che un giocatore al suo posto non vedrebbe.
 - Nella maratona del 29 dicembre 107 Leader su 108 hanno cambiato la prima mano senza vederla: niente conclusioni sui mulligan, e la forza dei Leader vale con quel limite.
-- Le note dell'utente sui piani di Franky e Buggy non si passano ai bot.
 - Un'ora di mondo costa circa mezz'ora su 4 processori. Le partite vengono prima delle prove, le prove prima degli agenti.
 
 ## È riuscito se
