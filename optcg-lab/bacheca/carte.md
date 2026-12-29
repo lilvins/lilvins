@@ -1,10 +1,10 @@
 # Carte nuove: controllo del pool contro i testi ufficiali
-Ramo `claude/optcg-carte`. 2 Arbitri alla volta, solo testi, FAQ e regole. Ordine: 93 Leader, carte più presenti in `field.json`, resto. In tutto 47 lotti: tolte le carte già coperte da E1-E3, dopo G27 ne restano 783.
+Ramo `claude/optcg-carte`. 2 Arbitri alla volta, solo testi, FAQ e regole. Ordine: 93 Leader, carte più presenti in `field.json`, resto. In tutto 47 lotti: tolte le carte già coperte da E1-E3, dopo G28 ne restano 743.
 
 | Lotto | Carte | Test | Falliti | Carte con difetti |
 |---|---|---|---|---|
 | G01-G03 | 93 Leader | 482 | 21 | 15 |
-| G04-G27 | 960 più giocate | 4016 | 125 | 99 |
+| G04-G28 | 1000 più giocate | 4170 | 125 | 99 |
 
 **I falliti sono contati sul motore di quando è stato scritto il lotto. Unite le correzioni E/F, ne restano una sessantina: un agente correttore ci sta lavorando su una copia separata. La patch nuova arriva tutta insieme.** Test adattati: OP05-059 sostituita in G01 e G09, `give-N` in G05 e G07.
 - OP16-001: gli 8000 di potere valgono anche per Luffy (testo inglese; pagina giapponese ufficiale non raggiungibile da qui). ST38-001: non accetta i tipi "Former". OP13-002: niente scelta del bersaglio, il −2000 non cambia il potere vero. OP14-041: la Vita non si può rifiutare. EB03-001: conta un effetto annullato. OP17-020, ST38-001: offerti senza poter pagare.
