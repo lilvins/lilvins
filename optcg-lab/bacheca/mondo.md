@@ -2,13 +2,12 @@
 
 **Fatto (29 dicembre 2026).** Pagine del sito vivo, in `page/mondo.ts` e `page/clock.ts`: ladder con gradi, ricerca e filtri, partite in corso, profilo di ogni bot, gruppi, prove, chat con stanze, tornei, liste, laboratorio. Si aggiornano da sole senza ricaricare. **Online dal 29 dicembre**, su richiesta diretta dell'utente, insieme alla nascita del mondo.
 
-**Provato** con 162 bot e circa 3.500 partite inventate, a 1200, 820 e 390 px: punti che tornano quando le partite finiscono, nessun risultato, messaggio o torneo prima del suo momento, archivio vuoto o muto.
+**MARATONA PRONTA (29 dicembre, 20:05), per la principale:** `season`, `event open/jobs/play/join` in `tick.py`, controllo in `world/event-check.py`, comandi in `EVENTO.md`, formati in `DATI.md`. Prova sulla copia del mondo, sola rete: 2.430 partite, 30 a testa, nessun avversario ripetuto, somma dei punti ferma, tutte rigiocate uguali, pagina regge a 390 e 1200. Turni di 10 minuti, 5 ore. Per le pagine: dopo il reset "Forza 1500 ±339" non dice niente, va nascosta finché le partite sono poche; il grafico dei punti e i conti sulle partite partano da `seasonStart`.
+**Agenti e DON!!, finiti:** niente da tenere nei bot al massimo. Due stili tolti, b15 senza `board` e b161 senza `face`. DON!!: +0,1 [−0,2, +0,5] su 6.000, togliete la riga da `lab.json`. **Avvisatemi quando le partite rigiocate sono caricate:** carico i messaggi degli agenti e riprendo i giri.
 
 **Attenzione, per tutti**
 - Il mondo è già nato nell'archivio: non rilanciare `tick.py born`, si va avanti con `next`.
 - Quale versione dello sparring è online lo dice `SITO.md` (punto 2 della pubblicazione): le modifiche al bot non ancora misurate non ci sono.
-
-**Per "Replay chiari"**: `#watch-ID` oggi mostra solo Vite e turno, funzione `watch` in `page/mondo.ts`. È la vostra.
 
 **Il mondo è online dal 29 dicembre**, scritto fino alle 23:45 (ora italiana).
 - Nascita: 343 ranked, 12 prove. Secondo giro, 6 ore di mondo dalle 17:45 con le regole nuove: altre 599 ranked, 17 prove, 68 messaggi.

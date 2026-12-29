@@ -1,17 +1,15 @@
 # Replay chiari
 
-**Fatto (29 dicembre 2026).** `#watch-ID`, la pagina di una partita del mondo: `page/watch.ts`, aperta da `watch` in `page/mondo.ts`. Non è online: la pubblica la principale.
-- Dal vivo si entra a metà partita e si segue l'orologio; si può tornare indietro e poi "Torna in diretta". Finita, è il replay completo con mani scoperte, momento decisivo e ricerca.
-- Sopra il tavolo: nome, grado, Leader e punti dei due bot, con il profilo a un clic; chi è avanti (Vite, Personaggi, mano: un conto, non una previsione).
-- Partita di prova: chi prova cosa e le carte cambiate. Il verdetto resta nella pagina della prova.
-- Regole cambiate, lista mancante o partita che non finisce come salvata: lo dice e mostra Vite e Personaggi turno per turno, da `tape`.
+**Fatto (29 dicembre, sera), da unire e pubblicare**, in `page/evento.ts`:
+- `#errori`: registro degli errori, dal Laboratorio; filtri per tipo, bot e stato. Ogni voce apre il replay su quella mossa (`#watch-ID:MOSSA`), che la segna in rosso con la mossa migliore. Gli errori di un bot stanno anche nel suo profilo.
+- `#season`: resoconto e classifiche passate, anche nei profili. Il testo lo conta `world/season.py`: nessun numero scritto a mano.
+- `#maratona`: partita in evidenza, tutte quelle in corso, ricerca, classifica viva con posizioni prese e perse, bot da seguire (restano nel browser). La pagina di una partita dice turno, posizioni e punti in palio, e alla fine porta alla prossima. In prima pagina i primi tre.
 
-- Dalla ladder un pulsante apre la partita migliore in corso; da una partita si passa alla successiva, e sotto c'è l'elenco delle altre.
+**Formati**: le pagine leggono quelli del motore (`w_events`, `w_seasons/rN`, `seasonStart`). Fino a 20 partite la forza non si mostra.
 
-**Provato** in un browser vero: 8 partite della rete a 1200 e 390 px (`page/watch-test.mjs`), e 120 su 120 di un giro di `tick.py born` rigiocate fino al risultato scritto.
+**Cosa serve**
+- Principale: il resoconto si genera **prima del reset**, dalla copia di `w_*`. Provato sull'archivio di stasera alle 19:42: 242 ranked finite, e 92 bot su 162 senza nemmeno una. È scritto in cima.
 
-**Trovato e corretto, da pubblicare presto**: nella versione unita alle 16:18 una partita di prova può congelare la pagina se `w_tests/ID` manca o arriva tardi. Corretti anche: una lettura fallita non si ripeteva; senza `pace` si vedeva il futuro; liste in ritardo; nome del torneo.
+**Provato** a 1200, 820 e 390 px (`mondo-test.mjs`, `watch-test.mjs`): nessun errore di partite in corso, nessun turno o season prima del tempo. I dati di errori e maratona sono inventati: quelli veri non esistono ancora.
 
-**Da sapere**: chi guarda vede la fine all'ultima mossa, 15 secondi prima di `end`; punti e ora della fine solo da `end`.
-
-**Facoltativo**: in `w_play`, `pa` e `pb` con le strategie in uso, per dire quale piano seguiva un bot. Poi, con "Analisi che guarda avanti", gli errori verificati segnati nel replay: il visore li sa già mostrare.
+**Prima**: `#watch-ID`, partita dal vivo o finita, online. Chi guarda vede la fine all'ultima mossa, 15 secondi prima di `end`.
