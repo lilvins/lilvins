@@ -16,6 +16,7 @@ const draw = <T>(r: Rng, xs: readonly T[], w: (x: T) => number) => { let u = r.u
 async function game(o: any, me: Net, foe: Net, list: string[], own: List, i: number): Promise<[number, number]> {
   const r = new Rng(`${o.prefix}#${i >> 1}`), bot = o.field === "world" ? r.int(world().length) : -1, lead = bot < 0 ? draw(r, LEADERS, (l) => SHARE[l] ?? 0) : world()[bot]!.leader, F = FIELD[lead]!, theirs = bot < 0 ? draw(r, F, (x) => x[0])[1] : F[world()[bot]!.list % F.length]![1];
   let s: GameState = createGame({ gameId: "g", p1: { leader: o.leader, cards: list }, p2: { leader: lead, cards: spread(theirs) }, seed: `${o.prefix}-${i >> 1}`, startingPlayer: i & 1 ? "p2" : "p1" } as any);
+  if (!s.pendingEffect) for (const p of ["p1", "p2"] as const) if (s.players[p].hand.length !== 5) throw new Error(`${p} starts with ${s.players[p].hand.length} cards in hand`); // happened once, and the results looked plausible
   for (let k = 0; s.phase !== "finished" && k < 3000; k++) {
     const p = s.activePlayer, legal = getLegalActions(s, p), a = legal.length === 1 ? legal[0]! : (await choose(p === "p1" ? me : foe, observe(s, p, undefined, legal), p === "p1" ? own : theirs)).action, m = legal.find((x) => x.actionId === a.actionId)!;
     s = applyOfferedAction(s, toGameAction(m, s.revision), m).state;
