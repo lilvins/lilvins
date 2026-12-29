@@ -219,10 +219,10 @@ index 0000000..2d3a03e
 +  },
 +] satisfies readonly CardRecord[];
 diff --git a/packages/engine-core/src/ability-availability.ts b/packages/engine-core/src/ability-availability.ts
-index 063275b..8515f23 100644
+index 063275b..a6d96fb 100644
 --- a/packages/engine-core/src/ability-availability.ts
 +++ b/packages/engine-core/src/ability-availability.ts
-@@ -9,11 +9,14 @@ import { fieldDonCount } from "./don.js";
+@@ -9,11 +9,17 @@ import { fieldDonCount } from "./don.js";
  import { leaderInstanceId, restLocked } from "./board.js";
  import {
    SOURCE_BINDING,
@@ -233,11 +233,14 @@ index 063275b..8515f23 100644
    type MechanicCondition,
  } from "./mechanics.js";
 +import { ruleChecks } from "./rule-checks.js";
-+import { WORTHWHILE_WITHOUT_DON } from "./mechanics/printed-text-cards.js";
++import {
++  WORTHWHILE_WITHOUT_CARDS,
++  WORTHWHILE_WITHOUT_DON,
++} from "./mechanics/printed-text-cards.js";
  import type { ActivateMainProgram } from "./mechanics/types.js";
  import type { CardInstance, GameState } from "./model.js";
  
-@@ -66,7 +69,11 @@ function unmetRequirement(
+@@ -66,17 +72,27 @@ function unmetRequirement(
        ? ((source as { attachedDon?: readonly string[] }).attachedDon?.length ??
          0)
        : 0);
@@ -249,8 +252,14 @@ index 063275b..8515f23 100644
 +  ) {
      return count(requires.restedDon, "rested DON!! card");
    }
++  const worthwhileWithoutCards =
++    ruleChecks.everyChoice && WORTHWHILE_WITHOUT_CARDS.has(source.cardNumber);
    if (
-@@ -77,6 +84,9 @@ function unmetRequirement(
+     requires.lifeCards !== undefined &&
++    !worthwhileWithoutCards &&
+     player.life.length < requires.lifeCards
+   ) {
+     return count(requires.lifeCards, "Life card");
    }
    if (
      requires.givenDon !== undefined &&
@@ -260,7 +269,15 @@ index 063275b..8515f23 100644
      player.leaderAttachedDon.length +
        player.board.reduce(
          (total, card) => total + (card.attachedDon?.length ?? 0),
-@@ -203,6 +213,24 @@ function oncePerTurnSpent(
+@@ -105,6 +121,7 @@ function unmetRequirement(
+   }
+   if (
+     requires.handCardsMatching !== undefined &&
++    !worthwhileWithoutCards &&
+     selectCards(
+       state,
+       { sourcePlayerId: playerId, source },
+@@ -203,6 +220,24 @@ function oncePerTurnSpent(
    );
  }
  
@@ -285,7 +302,7 @@ index 063275b..8515f23 100644
  export function activateMainAvailable(
    state: GameState,
    playerId: PlayerId,
-@@ -216,7 +244,9 @@ export function activateMainAvailable(
+@@ -216,7 +251,9 @@ export function activateMainAvailable(
    }
    const gate = bareGateCondition(program.program);
    return (
@@ -296,7 +313,7 @@ index 063275b..8515f23 100644
    );
  }
  
-@@ -241,9 +271,16 @@ export function dormantActivation(
+@@ -241,9 +278,16 @@ export function dormantActivation(
    );
    if (requirement) return { clause, reason: `needs ${requirement}` };
    const gate = bareGateCondition(program.program);
@@ -415,16 +432,17 @@ index 150aec8..cd1bdf0 100644
    } else {
      state.pendingEffect = {
 diff --git a/packages/engine-core/src/actions/activate-main.ts b/packages/engine-core/src/actions/activate-main.ts
-index 025252f..4d7b7cf 100644
+index 025252f..708e126 100644
 --- a/packages/engine-core/src/actions/activate-main.ts
 +++ b/packages/engine-core/src/actions/activate-main.ts
-@@ -1,3 +1,5 @@
+@@ -1,3 +1,6 @@
++import { markCost } from "../mechanic-exec/cost-marks.js";
 +import { eventMainAsPrinted } from "../every-choice.js";
 +import { ruleChecks } from "../rule-checks.js";
  import {
    dispatchMechanicInvocations,
    getActivateMainProgram,
-@@ -138,28 +140,34 @@ export function applyActivateMain({
+@@ -138,28 +141,34 @@ export function applyActivateMain({
        playerId: activePlayer,
        cardNumber: eventCard.cardNumber,
      });
@@ -471,7 +489,7 @@ index 025252f..4d7b7cf 100644
          },
          ...donReactions,
        ],
-@@ -170,7 +178,7 @@ export function applyActivateMain({
+@@ -170,7 +179,7 @@ export function applyActivateMain({
        ? mechanicPendingEffect(
            {
              context: { sourcePlayerId: activePlayer, source: eventCard },
@@ -480,6 +498,26 @@ index 025252f..4d7b7cf 100644
            },
            dispatched.pending,
            dispatched.continuations,
+@@ -189,12 +198,16 @@ function alreadyOptedIn(program: MechanicProgram): MechanicProgram {
+ 
+ function optedIn(effect: MechanicEffect): MechanicEffect {
+   if (effect.kind === "optional") {
+-    return (effect.chooser ?? "self") === "self" ? effect.effect : effect;
++    return (effect.chooser ?? "self") === "self"
++      ? markCost(effect.effect)
++      : effect;
+   }
+   if (effect.kind === "if") return { ...effect, then: optedIn(effect.then) };
+   if (effect.kind === "sequence" && effect.effects.length > 0) {
+     const [first, ...rest] = effect.effects;
+-    return { ...effect, effects: [optedIn(first!), ...rest] };
++    if (first!.kind === "optional" || first!.kind === "if") {
++      return { ...effect, effects: [optedIn(first!), ...rest] };
++    }
+   }
+-  return effect;
++  return markCost(effect);
+ }
 diff --git a/packages/engine-core/src/actions/attack.ts b/packages/engine-core/src/actions/attack.ts
 index 13ce706..e50e1f7 100644
 --- a/packages/engine-core/src/actions/attack.ts
@@ -618,7 +656,7 @@ index 1e4fdae..8ab7005 100644
    return hasKeyword(state, playerId, leaderInstanceId(playerId), "Blocker", db);
  }
 diff --git a/packages/engine-core/src/card-mechanics.ts b/packages/engine-core/src/card-mechanics.ts
-index f9fef27..b796833 100644
+index f9fef27..a2ca002 100644
 --- a/packages/engine-core/src/card-mechanics.ts
 +++ b/packages/engine-core/src/card-mechanics.ts
 @@ -22,6 +22,8 @@ import {
@@ -792,7 +830,7 @@ index f9fef27..b796833 100644
  }
  
  export function getOnKoMechanicProgram(
-@@ -369,7 +440,8 @@ export function getOnKoMechanicProgram(
+@@ -369,9 +440,11 @@ export function getOnKoMechanicProgram(
    cause: "battle" | "effect" = "effect",
    byOwnEffect = false,
  ): MechanicProgram | undefined {
@@ -801,8 +839,11 @@ index f9fef27..b796833 100644
 +    everyChoiceProgram("onKo", cardNumber) ?? onKoPrograms.get(cardNumber);
    if (!entry) return undefined;
    if (!("opponentEffectOnly" in entry)) return entry;
++  if (entry.effectOnly && cause === "battle") return undefined;
    return entry.opponentEffectOnly && (cause === "battle" || byOwnEffect)
-@@ -401,7 +473,9 @@ export function mechanicProgramEffects<K extends MechanicEffect["kind"]>(
+     ? undefined
+     : entry.program;
+@@ -401,7 +474,9 @@ export function mechanicProgramEffects<K extends MechanicEffect["kind"]>(
  export function getTriggerMechanicProgram(
    cardNumber: string,
  ): MechanicProgram | undefined {
@@ -813,7 +854,7 @@ index f9fef27..b796833 100644
    return program === undefined ? undefined : asActivatedTrigger(program);
  }
  
-@@ -540,7 +614,8 @@ export function getMechanicSignalInvocations(
+@@ -540,7 +615,8 @@ export function getMechanicSignalInvocations(
        includeOnKo &&
        signal.kind === "card-moved" &&
        signal.from === "board" &&
@@ -823,7 +864,16 @@ index f9fef27..b796833 100644
      ) {
        const program = getOnKoMechanicProgram(
          signal.card.cardNumber,
-@@ -562,6 +637,7 @@ export function getMechanicSignalInvocations(
+@@ -552,6 +628,8 @@ export function getMechanicSignalInvocations(
+           context: { sourcePlayerId: signal.ownerId, source: signal.card },
+           program,
+           automatic: true,
++          // Its own K.O. is what sets it off, whatever else the card watches for.
++          answersOwnExit: true,
+         });
+       }
+     }
+@@ -562,6 +640,7 @@ export function getMechanicSignalInvocations(
    for (const signal of signals) {
      for (const playerId of ["p1", "p2"] as const) {
        for (const rule of REACTION_RULES) {
@@ -831,7 +881,7 @@ index f9fef27..b796833 100644
          const sources: CardInstance[] =
            rule.controller === "leader"
              ? state.players[playerId].leaderCardNumber === rule.cardNumber
-@@ -668,7 +744,13 @@ export function getMechanicSignalInvocations(
+@@ -668,7 +747,13 @@ export function getMechanicSignalInvocations(
                  rule.signal.movedAttribute,
                )) ||
              (rule.signal.movedLacksKeyword !== undefined &&
@@ -846,7 +896,7 @@ index f9fef27..b796833 100644
              (rule.signal.sourceType !== undefined &&
                (signal.sourceCardNumber === undefined ||
                  !hasCardType(
-@@ -738,6 +820,12 @@ export function getMechanicSignalInvocations(
+@@ -738,6 +823,12 @@ export function getMechanicSignalInvocations(
            rule.signal.kind === "don-returned"
          ) {
            if (signal.playerId !== playerId) continue;
@@ -859,7 +909,7 @@ index f9fef27..b796833 100644
            if (signal.count < (rule.signal.minCount ?? 1)) continue;
          } else if (
            signal.kind === "card-drawn" &&
-@@ -915,6 +1003,19 @@ export function dispatchMechanicInvocations(
+@@ -915,6 +1006,19 @@ export function dispatchMechanicInvocations(
    queued: readonly MechanicInvocation[],
    db: CardDatabase = defaultCardDatabase,
  ): MechanicDispatchResult {
@@ -1132,7 +1182,7 @@ index a2da64d..938e3f4 100644
    const held = state.pendingDamageReactions;
    if (!held) return;
 diff --git a/packages/engine-core/src/engine.ts b/packages/engine-core/src/engine.ts
-index 4219c22..6f83ab0 100644
+index 4219c22..a9b259a 100644
 --- a/packages/engine-core/src/engine.ts
 +++ b/packages/engine-core/src/engine.ts
 @@ -1,3 +1,4 @@
@@ -1246,7 +1296,7 @@ index 4219c22..6f83ab0 100644
    return state;
  }
  
-+// "At the start of the game, play up to 1 {...} type Stage card from your deck": before the opening hand is drawn.
++// The Stage a Leader brings from the deck comes before the opening hand is drawn.
 +function continueOpeningStages(
 +  state: GameState,
 +  events: PublicEvent[],
@@ -1481,6 +1531,121 @@ index 0000000..660aacc
 +  if (event.donMinus) effect = donMinus(event.donMinus, effect);
 +  return { ...event.program, effect };
 +}
+diff --git a/packages/engine-core/src/hand-price.ts b/packages/engine-core/src/hand-price.ts
+index 1aba01f..c3f07a7 100644
+--- a/packages/engine-core/src/hand-price.ts
++++ b/packages/engine-core/src/hand-price.ts
+@@ -1,81 +1,10 @@
+-import {
+-  cards,
+-  hasCardName,
+-  hasCardTypeIncluding,
+-  type CardDatabase,
+-} from "@one-piece-sim/cards";
++import { cards, hasCardName, type CardDatabase } from "@one-piece-sim/cards";
+ import type { PlayerId } from "@one-piece-sim/protocol";
+-import type { BoardCard, GameState } from "./model.js";
+-import { fieldDonCount } from "./don.js";
++import type { GameState } from "./model.js";
+ import {
+-  boardCardPower,
+   staticHandCostDelta,
+   staticHandPlayDiscount,
+ } from "./static-abilities.js";
+-import { donPowerApplies } from "./queries.js";
+-
+-function boardPower(
+-  state: GameState,
+-  playerId: PlayerId,
+-  card: BoardCard,
+-  db: CardDatabase,
+-): number {
+-  return boardCardPower(
+-    state,
+-    playerId,
+-    card,
+-    donPowerApplies(state, playerId),
+-    db,
+-  );
+-}
+-
+-// Unconsumed hand-only discounts; never convert to plain field cost layers, which would also reduce cost against removal on the board.
+-const STATIC_HAND_DISCOUNTS: readonly {
+-  cardNumber: string;
+-  amount: number;
+-  when: (state: GameState, playerId: PlayerId, db: CardDatabase) => boolean;
+-}[] = [
+-  {
+-    cardNumber: "OP17-005",
+-    amount: 4,
+-    when: opponentHasHighPowerCharacter,
+-  },
+-  {
+-    cardNumber: "OP17-013",
+-    amount: 2,
+-    when: opponentHasHighPowerCharacter,
+-  },
+-  {
+-    cardNumber: "OP16-005",
+-    amount: 3,
+-    when: (state, playerId, db) =>
+-      state.players[playerId].board.some(
+-        (card) =>
+-          hasCardTypeIncluding(card.cardNumber, "Whitebeard Pirates") &&
+-          boardPower(state, playerId, card, db) >= 8000,
+-      ),
+-  },
+-  // Uses substring .includes('Ace') deliberately instead of hasCardName (exact equality) to match Leaders like Portgas.D.Ace.
+-  {
+-    cardNumber: "OP16-015",
+-    amount: 2,
+-    when: (state, playerId, db) =>
+-      db
+-        .require(state.players[playerId].leaderCardNumber)
+-        .name.includes("Ace") && fieldDonCount(state, playerId) >= 6,
+-  },
+-];
+-
+-function opponentHasHighPowerCharacter(
+-  state: GameState,
+-  playerId: PlayerId,
+-  db: CardDatabase,
+-): boolean {
+-  const opponentId = playerId === "p1" ? "p2" : "p1";
+-  return state.players[opponentId].board.some(
+-    (card) => boardPower(state, opponentId, card, db) >= 10_000,
+-  );
+-}
+ 
+ function staticHandDiscount(
+   state: GameState,
+@@ -83,13 +12,10 @@ function staticHandDiscount(
+   cardNumber: string,
+   db: CardDatabase,
+ ): number {
+-  const entry = STATIC_HAND_DISCOUNTS.find(
+-    (candidate) => candidate.cardNumber === cardNumber,
++  return (
++    staticHandPlayDiscount(state, playerId, cardNumber, db) -
++    staticHandCostDelta(state, playerId, cardNumber, db)
+   );
+-  const own =
+-    (entry && entry.when(state, playerId, db) ? entry.amount : 0) -
+-    staticHandCostDelta(state, playerId, cardNumber, db);
+-  return own + staticHandPlayDiscount(state, playerId, cardNumber, db);
+ }
+ 
+ export function playCostFromHand(
+@@ -106,7 +32,8 @@ export function playCostFromHand(
+   if (
+     !discount ||
+     discount.turn !== state.turn ||
+-    printedCost < discount.minCost ||
++    printedCost + staticHandCostDelta(state, playerId, cardNumber, db) <
++      discount.minCost ||
+     !hasCardName(cardNumber, discount.name)
+   ) {
+     return Math.max(0, printedCost - staticDiscount);
 diff --git a/packages/engine-core/src/index.ts b/packages/engine-core/src/index.ts
 index 2a46570..d486dbf 100644
 --- a/packages/engine-core/src/index.ts
@@ -1736,7 +1901,7 @@ index ceb6a94..5b846ec 100644
      (trigger.card.cardNumber === "ST36-002" && attackerLife <= 3) ||
      (trigger.card.cardNumber === "P-088" &&
 diff --git a/packages/engine-core/src/mechanic-choices.ts b/packages/engine-core/src/mechanic-choices.ts
-index f8efb98..57c6cf6 100644
+index f8efb98..9a44ab5 100644
 --- a/packages/engine-core/src/mechanic-choices.ts
 +++ b/packages/engine-core/src/mechanic-choices.ts
 @@ -5,12 +5,13 @@ import {
@@ -1772,7 +1937,15 @@ index f8efb98..57c6cf6 100644
    );
    if (
      pending.distinctNames ||
-@@ -521,6 +523,27 @@ export function resolveMechanicChoice(
+@@ -452,6 +454,7 @@ export function resolveMechanicChoice(
+         kind: "move",
+         binding: pending.binding,
+         to: pending.to,
++        ...(pending.cost ? { cost: true as const } : {}),
+       });
+     }
+     return continueExecution(state, execution, db);
+@@ -521,6 +524,27 @@ export function resolveMechanicChoice(
        if (!gift) throw new Error(`INVALID_MECHANIC_OPTION: ${optionId}`);
        const ownerId = giftOwner(state, pending, gift.recipient);
        const player = state.players[ownerId];
@@ -1801,7 +1974,7 @@ index f8efb98..57c6cf6 100644
        for (const pool of giftPools(state, pending, ownerId)) {
          if (moved.length >= gift.count) break;
 diff --git a/packages/engine-core/src/mechanic-conditions.ts b/packages/engine-core/src/mechanic-conditions.ts
-index fc99201..0ce211d 100644
+index fc99201..33704e3 100644
 --- a/packages/engine-core/src/mechanic-conditions.ts
 +++ b/packages/engine-core/src/mechanic-conditions.ts
 @@ -25,10 +25,12 @@ import {
@@ -1898,6 +2071,15 @@ index fc99201..0ce211d 100644
    if (selector.includeActiveDon === true) {
      const excluded = new Set(
        selector.excludeBinding === undefined
+@@ -529,7 +551,7 @@ export function currentPowerOfBoardCard(
+   const card = state.players[playerId].board.find(
+     (candidate) => candidate.instanceId === instanceId,
+   );
+-  return card ? boardCardPower(state, playerId, card, true, db) : 0;
++  return card ? boardCardPower(state, playerId, card, undefined, db) : 0;
+ }
+ 
+ export function conditionMatches(
 @@ -726,6 +748,18 @@ export function conditionMatches(
      if (condition.operator === "lte") return total <= condition.value;
      return total >= condition.value;
@@ -1931,7 +2113,7 @@ index fc99201..0ce211d 100644
        return (
          effect.binding === SOURCE_BINDING &&
 diff --git a/packages/engine-core/src/mechanic-dsl.ts b/packages/engine-core/src/mechanic-dsl.ts
-index aaa3ada..74e246b 100644
+index aaa3ada..a1cfeb7 100644
 --- a/packages/engine-core/src/mechanic-dsl.ts
 +++ b/packages/engine-core/src/mechanic-dsl.ts
 @@ -9,7 +9,7 @@ import type {
@@ -1975,7 +2157,27 @@ index aaa3ada..74e246b 100644
        effect: MechanicEffect;
      }
    | {
-@@ -434,9 +445,15 @@ export type MechanicEffect =
+@@ -396,8 +407,19 @@ export type MechanicEffect =
+       skipReplacements?: true;
+       // Multi-target removal is one event: protectors declined on one target stay excluded for the remaining targets in this node.
+       excludeProtectors?: readonly string[];
++      openProtectors?: readonly string[];
++      // Internal, for cards that go together: those already decided, all those that were on the field, and that this is not the first pass.
++      settled?: readonly string[];
++      fromField?: readonly string[];
++      remainder?: true;
++      // The price of what follows: with a card that stays, what follows does not happen.
++      cost?: true;
++      // Internal: some card of that price has already stayed.
++      unpaid?: true;
+       // Attributes a replacement-cost move to the protector card (via binding) rather than the removing program's source.
+       sourceBinding?: string;
++      // Other bindings whose cards go in the same moment.
++      also?: readonly string[];
+     }
+   | {
+       kind: "play";
+@@ -434,9 +456,15 @@ export type MechanicEffect =
        kind: "modify-power";
        binding: string;
        amount: number;
@@ -1991,7 +2193,7 @@ index aaa3ada..74e246b 100644
        perCards?: { binding: string; each: number };
        perCostOf?: string;
      }
-@@ -444,6 +461,10 @@ export type MechanicEffect =
+@@ -444,6 +472,10 @@ export type MechanicEffect =
        kind: "battle-power";
        player: PlayerRef;
        amount: number;
@@ -2002,7 +2204,7 @@ index aaa3ada..74e246b 100644
        target?: BattleTargetFilter;
        perCard?: string;
      }
-@@ -459,6 +480,12 @@ export type MechanicEffect =
+@@ -459,6 +491,12 @@ export type MechanicEffect =
        // "given" takes from own board (Characters before Leader, excluding target); "cost-area" takes from opponent's cost area, active first.
        from: "active" | "rested" | "given" | "cost-area";
        count: number;
@@ -2015,16 +2217,36 @@ index aaa3ada..74e246b 100644
        target: "leader" | { binding: string; each?: true };
      }
    | {
-@@ -529,6 +556,8 @@ export type MechanicEffect =
+@@ -469,6 +507,8 @@ export type MechanicEffect =
+       alternate?: MoveDestination;
+       byOwner?: true;
+       also?: readonly string[];
++      // The price of what follows, as in "move".
++      cost?: true;
+     }
+   | {
+       kind: "rest-opponent-cards";
+@@ -529,8 +569,18 @@ export type MechanicEffect =
        // Internal: set only on the replacement prompt's accept branch so answering does not re-trigger the prompt.
        skipReplacements?: true;
        excludeProtectors?: readonly string[];
+-      // Internal: skips off-field targets instead of failing, since an earlier replacement may move later targets.
 +      // Internal: a [Once Per Turn] protector already used in this very removal, which can still save the others.
 +      openProtectors?: readonly string[];
-       // Internal: skips off-field targets instead of failing, since an earlier replacement may move later targets.
++      // Other bindings whose cards are K.O.'d in the same moment.
++      also?: readonly string[];
++      // Internal, for cards that go together: those already decided, all those that were on the field, and that this is not the first pass.
++      settled?: readonly string[];
++      fromField?: readonly string[];
        remainder?: true;
++      // The price of what follows: with a card that stays, what follows does not happen.
++      cost?: true;
++      // Internal: some card of that price has already stayed.
++      unpaid?: true;
      }
-@@ -553,6 +582,8 @@ export type MechanicEffect =
+   | { kind: "rest"; binding: string }
+   | {
+@@ -553,6 +603,8 @@ export type MechanicEffect =
        count: number;
        from?: "active";
      }
@@ -2033,7 +2255,7 @@ index aaa3ada..74e246b 100644
    | {
        kind: "return-don-choice";
        player: PlayerRef;
-@@ -565,16 +596,28 @@ export type MechanicEffect =
+@@ -565,16 +617,28 @@ export type MechanicEffect =
        count: number;
        binding?: string;
      }
@@ -2066,7 +2288,7 @@ index aaa3ada..74e246b 100644
    | { kind: "equalize-don-at-end-of-turn"; player: PlayerRef }
    | {
        kind: "deck-top-to-life-at-end-of-turn";
-@@ -586,6 +629,7 @@ export type MechanicEffect =
+@@ -586,6 +650,7 @@ export type MechanicEffect =
        player: PlayerRef;
        count: number;
        rested: boolean;
@@ -2074,7 +2296,7 @@ index aaa3ada..74e246b 100644
      }
    | {
        kind: "grant-keyword";
-@@ -640,7 +684,8 @@ export type MechanicEffect =
+@@ -640,7 +705,8 @@ export type MechanicEffect =
      }
    | { kind: "remember-target"; binding: string }
    // Must be the last effect in its program: if the Event suspends on a choice, the outer program cannot resume.
@@ -2084,7 +2306,15 @@ index aaa3ada..74e246b 100644
    | {
        kind: "install-replacement";
        player: PlayerRef;
-@@ -823,6 +868,8 @@ export type MechanicSignal =
+@@ -750,6 +816,7 @@ export type MechanicPendingChoice =
+       binding: string;
+       to: MoveDestination;
+       alternate?: MoveDestination;
++      cost?: true;
+       instanceIds: string[];
+       chooserPlayerId?: PlayerId;
+     }
+@@ -823,6 +890,8 @@ export type MechanicSignal =
        kind: "don-returned";
        playerId: PlayerId;
        count: number;
@@ -2094,7 +2324,7 @@ index aaa3ada..74e246b 100644
    | { kind: "trigger-activated"; playerId: PlayerId }
    | { kind: "event-activated"; playerId: PlayerId }
 diff --git a/packages/engine-core/src/mechanic-exec/control.ts b/packages/engine-core/src/mechanic-exec/control.ts
-index 9d442fc..af3a16e 100644
+index 9d442fc..d236706 100644
 --- a/packages/engine-core/src/mechanic-exec/control.ts
 +++ b/packages/engine-core/src/mechanic-exec/control.ts
 @@ -7,9 +7,19 @@ import {
@@ -2133,10 +2363,12 @@ index 9d442fc..af3a16e 100644
    getEventMainProgram,
    getTriggerProgram,
    opponentOf,
-@@ -30,6 +42,172 @@ import {
+@@ -29,6 +41,180 @@ import {
+   zoneCards,
    type EffectStepHandler,
  } from "./helpers.js";
- 
++import { markCost } from "./cost-marks.js";
++
 +const COST_STEPS = new Set([
 +  "choose",
 +  "move",
@@ -2155,6 +2387,13 @@ index 9d442fc..af3a16e 100644
 +  db: CardDatabase,
 +  optional: boolean,
 +): boolean {
++  if (effect.kind === "choice" && optional && ruleChecks.everyChoice) {
++    return effect.branches.some(
++      (branch) =>
++        !branch.effect ||
++        leadingCostPayable(state, execution, branch.effect, db, optional),
++    );
++  }
 +  const steps =
 +    effect.kind === "sequence"
 +      ? effect.effects.slice(
@@ -2302,11 +2541,10 @@ index 9d442fc..af3a16e 100644
 +  }
 +  return true;
 +}
-+
+ 
  export const controlHandlers: {
    [
-     K in
-@@ -82,7 +260,14 @@ export const controlHandlers: {
+@@ -82,7 +268,14 @@ export const controlHandlers: {
      return null;
    },
    optional: (effect, ctx) => {
@@ -2322,16 +2560,35 @@ index 9d442fc..af3a16e 100644
  
      const chooserPlayerId =
        effect.chooser === undefined || effect.chooser === "self"
-@@ -91,7 +276,7 @@ export const controlHandlers: {
+@@ -91,7 +284,7 @@ export const controlHandlers: {
      return {
        kind: "optional",
        execution,
 -      effect: effect.effect,
-+      effect: upTo ? (inner as MechanicEffect) : effect.effect,
++      effect: upTo ? (inner as MechanicEffect) : markCost(effect.effect),
        ...(chooserPlayerId ? { chooserPlayerId } : {}),
      };
  
-@@ -116,6 +301,30 @@ export const controlHandlers: {
+@@ -100,6 +293,18 @@ export const controlHandlers: {
+   choice: (effect, ctx) => {
+     const { execution } = ctx;
+ 
++    // Every branch is about a card that was not chosen: there is nothing left to ask.
++    if (
++      ruleChecks.everyChoice &&
++      effect.branches.every(
++        ({ effect: branch }) =>
++          branch !== undefined &&
++          (branch.kind === "move" || branch.kind === "play") &&
++          execution.bindings[branch.binding]?.length === 0,
++      )
++    ) {
++      return null;
++    }
+     const chooserPlayerId =
+       effect.chooser === undefined || effect.chooser === "self"
+         ? undefined
+@@ -116,6 +321,30 @@ export const controlHandlers: {
    select: (effect, ctx) => {
      const { state, execution, db } = ctx;
  
@@ -2362,7 +2619,23 @@ index 9d442fc..af3a16e 100644
      const eligible = selectCards(
        state,
        execution.context,
-@@ -637,8 +846,28 @@ export const controlHandlers: {
+@@ -444,6 +673,7 @@ export const controlHandlers: {
+         kind: "move",
+         binding: effect.binding,
+         to: effect.to,
++        ...(effect.cost ? { cost: true as const } : {}),
+       });
+     };
+     if (instanceIds.length <= 1 && !effect.alternate) {
+@@ -469,6 +699,7 @@ export const controlHandlers: {
+       binding: effect.binding,
+       to: effect.to,
+       ...(effect.alternate ? { alternate: effect.alternate } : {}),
++      ...(effect.cost ? { cost: true as const } : {}),
+       instanceIds: [...instanceIds],
+       ...(owner !== execution.context.sourcePlayerId
+         ? { chooserPlayerId: owner }
+@@ -637,8 +868,28 @@ export const controlHandlers: {
        ...(effect.mainOnly === true ? { mainOnly: true as const } : {}),
      });
      if (!entry) return null;
@@ -2392,6 +2665,61 @@ index 9d442fc..af3a16e 100644
      }
      if (entry.restDon) {
        player.restedDon.push(...player.activeDon.splice(0, entry.restDon));
+diff --git a/packages/engine-core/src/mechanic-exec/cost-marks.ts b/packages/engine-core/src/mechanic-exec/cost-marks.ts
+new file mode 100644
+index 0000000..ae9c158
+--- /dev/null
++++ b/packages/engine-core/src/mechanic-exec/cost-marks.ts
+@@ -0,0 +1,49 @@
++import type { MechanicEffect } from "../mechanic-dsl.js";
++import { SOURCE_BINDING } from "./helpers.js";
++
++const PAID_FIRST = new Set<MechanicEffect["kind"]>([
++  "spend-once-per-turn",
++  "rest",
++  "rest-don",
++  "return-don",
++  "trash-top",
++  "order-to-bottom",
++  "move",
++  "knock-out",
++]);
++
++// Marks the removals of the player's own cards that are the price of what follows: if one of the cards stays, nothing follows (CR 8-3-1-7).
++export function markCost(
++  effect: MechanicEffect,
++  paying: readonly string[] = [SOURCE_BINDING],
++): MechanicEffect {
++  switch (effect.kind) {
++    case "move":
++    case "knock-out":
++    case "order-to-bottom":
++      return paying.includes(effect.binding)
++        ? { ...effect, cost: true }
++        : effect;
++    case "choose": {
++      const ownCards =
++        effect.selector.player === "self" &&
++        effect.selector.zone === "board" &&
++        (effect.chooser ?? "self") === "self" &&
++        effect.min > 0 &&
++        effect.min === effect.max;
++      return ownCards
++        ? { ...effect, effect: markCost(effect.effect, [effect.bind]) }
++        : effect;
++    }
++    case "sequence": {
++      const steps = [...effect.effects];
++      for (const [index, step] of steps.entries()) {
++        steps[index] = markCost(step, paying);
++        if (!PAID_FIRST.has(step.kind)) break;
++      }
++      return { ...effect, effects: steps };
++    }
++    default:
++      return effect;
++  }
++}
 diff --git a/packages/engine-core/src/mechanic-exec/don.ts b/packages/engine-core/src/mechanic-exec/don.ts
 index 05ee063..1b2b39d 100644
 --- a/packages/engine-core/src/mechanic-exec/don.ts
@@ -2834,7 +3162,7 @@ index 05ee063..1b2b39d 100644
      state.endOfTurnDonActivation = [
        ...(state.endOfTurnDonActivation ?? []),
 diff --git a/packages/engine-core/src/mechanic-exec/helpers.ts b/packages/engine-core/src/mechanic-exec/helpers.ts
-index 88924e6..da7adba 100644
+index 88924e6..5774f79 100644
 --- a/packages/engine-core/src/mechanic-exec/helpers.ts
 +++ b/packages/engine-core/src/mechanic-exec/helpers.ts
 @@ -1,3 +1,5 @@
@@ -2902,6 +3230,38 @@ index 88924e6..da7adba 100644
  }
  
  export const REMOVABLE_ZONES = [
+@@ -291,7 +310,30 @@ export function effectPlayableCandidates<T extends CardInstance>(
+ ): T[] {
+   if (!playsBinding(effect, bind)) return candidates;
+   return candidates.filter(
+-    (card) => !effectPlayBarredFromHand(state, card.instanceId, db),
++    (card) =>
++      !effectPlayBarredFromHand(state, card.instanceId, db) &&
++      !cannotBePlayed(state, card.instanceId, db),
++  );
++}
++
++// An Event is activated, never played; and "you cannot play Character cards (with a base cost of N or more)" leaves such a card out of the choice.
++function cannotBePlayed(
++  state: GameState,
++  instanceId: string,
++  db: CardDatabase,
++): boolean {
++  const located = findCardZone(state, instanceId);
++  if (!located) return false;
++  const player = state.players[located.playerId];
++  const card = zoneCards(state, located.playerId, located.zone).find(
++    (candidate) => candidate.instanceId === instanceId,
++  );
++  const definition = card && db.require(card.cardNumber);
++  if (definition?.category === "event") return true;
++  return (
++    (player.cannotPlayCharactersUntilTurn ?? -1) >= state.turn &&
++    definition?.category === "character" &&
++    (definition.cost ?? 0) >= (player.cannotPlayCharactersMinCost ?? 0)
+   );
+ }
+ 
 diff --git a/packages/engine-core/src/mechanic-exec/modifiers.ts b/packages/engine-core/src/mechanic-exec/modifiers.ts
 index a335693..5e18261 100644
 --- a/packages/engine-core/src/mechanic-exec/modifiers.ts
@@ -3363,21 +3723,307 @@ index a335693..5e18261 100644
        if (effect.faceUp !== undefined) {
          const owner = (["p1", "p2"] as const).find((candidate) =>
            state.players[candidate].life.some(
+diff --git a/packages/engine-core/src/mechanic-exec/removal-together.ts b/packages/engine-core/src/mechanic-exec/removal-together.ts
+new file mode 100644
+index 0000000..2220c82
+--- /dev/null
++++ b/packages/engine-core/src/mechanic-exec/removal-together.ts
+@@ -0,0 +1,283 @@
++import type { CardDatabase } from "@one-piece-sim/cards";
++import type { PlayerId } from "@one-piece-sim/protocol";
++import type { ReplacementProgram } from "../mechanics/types.js";
++import {
++  boardCardNames,
++  eligibleReplacements,
++  replacementCoveredTargets,
++  replacementCostEffect,
++} from "../replacement-eligibility.js";
++import type { BoardCard, GameState } from "../model.js";
++import { ruleChecks } from "../rule-checks.js";
++import { isRemovalImmune } from "../static-abilities.js";
++import type { MechanicEffect, MechanicPendingChoice } from "../mechanic-dsl.js";
++import { koProtectorsKey, type ExecStepContext } from "./helpers.js";
++
++export type Removal = Extract<MechanicEffect, { kind: "move" | "knock-out" }>;
++
++export interface SettledRemoval {
++  kind: "settled";
++  // The cards that really go, all at the same time.
++  leaving: readonly string[];
++  // A cost of which some card stayed where it was, so that it was not paid (CR 8-3-1-7).
++  unpaid: boolean;
++}
++
++function onField(
++  state: GameState,
++  instanceId: string,
++): { ownerId: PlayerId; card: BoardCard } | undefined {
++  for (const ownerId of ["p1", "p2"] as const) {
++    const card = state.players[ownerId].board.find(
++      (candidate) => candidate.instanceId === instanceId,
++    );
++    if (card) return { ownerId, card };
++  }
++  return undefined;
++}
++
++// Cards removed by one effect go together: who is protected and who replaces is settled while all of them are still on the field.
++export function settleRemoval(
++  effect: Removal,
++  { state, execution, db }: ExecStepContext,
++): MechanicPendingChoice | SettledRemoval {
++  const removalKind = effect.kind === "knock-out" ? "ko" : "off-field";
++  const { sourcePlayerId, source } = execution.context;
++  const bound = execution.bindings[effect.binding] ?? [];
++  const immune = (instanceId: string): boolean => {
++    const found = onField(state, instanceId);
++    return (
++      found !== undefined &&
++      isRemovalImmune(
++        state,
++        found.ownerId,
++        found.card,
++        sourcePlayerId,
++        source.cardNumber,
++        db,
++        removalKind,
++        source.instanceId,
++      )
++    );
++  };
++  if (effect.skipReplacements) {
++    return {
++      kind: "settled",
++      leaving:
++        removalKind === "ko" ? bound.filter((card) => !immune(card)) : bound,
++      unpaid: false,
++    };
++  }
++
++  const eligibleFor = (instanceId: string) => {
++    const found = onField(state, instanceId);
++    return found
++      ? eligibleReplacements(
++          state,
++          sourcePlayerId,
++          found.ownerId,
++          found.card,
++          db,
++          "effect",
++          removalKind,
++          effect.openProtectors,
++        )
++      : [];
++  };
++
++  let going = bound;
++  let unpaid = effect.unpaid === true;
++  if (!effect.remainder) {
++    going = bound.filter((instanceId) => !immune(instanceId));
++    unpaid ||= going.length < bound.length;
++    if (removalKind === "ko") {
++      for (const instanceId of going) {
++        execution.bindings[koProtectorsKey(instanceId)] = eligibleFor(
++          instanceId,
++        ).map(({ protector }) => protector.instanceId);
++      }
++    }
++  }
++  const fromField =
++    effect.fromField ??
++    going.filter((instanceId) => onField(state, instanceId) !== undefined);
++  going = going.filter(
++    (instanceId) =>
++      !fromField.includes(instanceId) ||
++      onField(state, instanceId) !== undefined,
++  );
++
++  const settled = effect.settled ?? [];
++  const excluded = effect.excludeProtectors ?? [];
++  for (const instanceId of going) {
++    if (settled.includes(instanceId)) continue;
++    const found = onField(state, instanceId);
++    if (!found) continue;
++    const known =
++      removalKind === "ko"
++        ? execution.bindings[koProtectorsKey(instanceId)]
++        : undefined;
++    const eligible = eligibleFor(instanceId).filter(
++      ({ protector }) =>
++        (known?.includes(protector.instanceId) ?? true) &&
++        !excluded.includes(protector.instanceId),
++    );
++    if (eligible.length === 0) continue;
++    return askReplacement({
++      effect,
++      state,
++      execution,
++      db,
++      ownerId: found.ownerId,
++      instanceId,
++      eligible,
++      going,
++      settled,
++      excluded,
++      fromField,
++      unpaid,
++      removalKind,
++    });
++  }
++  return { kind: "settled", leaving: going, unpaid };
++}
++
++function askReplacement({
++  effect,
++  state,
++  execution,
++  db,
++  ownerId,
++  instanceId,
++  eligible,
++  going,
++  settled,
++  excluded,
++  fromField,
++  unpaid,
++  removalKind,
++}: {
++  effect: Removal;
++  state: GameState;
++  execution: ExecStepContext["execution"];
++  db: CardDatabase;
++  ownerId: PlayerId;
++  instanceId: string;
++  eligible: ReturnType<typeof eligibleReplacements>;
++  going: readonly string[];
++  settled: readonly string[];
++  excluded: readonly string[];
++  fromField: readonly string[];
++  unpaid: boolean;
++  removalKind: "ko" | "off-field";
++}): MechanicPendingChoice {
++  const { sourcePlayerId } = execution.context;
++  const undecided = going.filter(
++    (other) => other !== instanceId && !settled.includes(other),
++  );
++  // FAQ OP05-001: "that Character" is saved one at a time, so its player may save only some of them.
++  const oneByOne = (entry: ReplacementProgram): boolean =>
++    removalKind === "ko" &&
++    ruleChecks.everyChoice &&
++    entry.cost.kind === "power-penalty";
++  const coveredBy = ({
++    protector,
++    entry,
++  }: (typeof eligible)[number]): string[] =>
++    oneByOne(entry)
++      ? []
++      : replacementCoveredTargets(
++          state,
++          sourcePlayerId,
++          ownerId,
++          { protector, entry },
++          undecided,
++          db,
++          removalKind,
++        );
++  const names = (instanceIds: readonly string[]): string =>
++    boardCardNames(state, ownerId, [...new Set(instanceIds)], db);
++  const goingOn = (
++    binding: string,
++    rest: readonly string[],
++    more: Partial<Removal>,
++  ): MechanicEffect => {
++    execution.bindings[binding] = [...rest];
++    return {
++      ...effect,
++      binding,
++      remainder: true,
++      fromField,
++      settled,
++      excludeProtectors: excluded,
++      ...(unpaid ? { unpaid: true as const } : {}),
++      ...more,
++    } as MechanicEffect;
++  };
++  const verb = removalKind === "ko" ? "ko" : "remove";
++  const removed = names([instanceId, ...eligible.flatMap(coveredBy)]);
++  return {
++    kind: "choice",
++    execution,
++    chooserPlayerId: ownerId,
++    branches: [
++      ...(eligible.some(({ entry }) => entry.mandatory)
++        ? []
++        : [
++            {
++              id: `${verb}:${instanceId}`,
++              label:
++                removalKind === "ko"
++                  ? `K.O. ${removed}`
++                  : `Remove ${removed} from the field`,
++              effect: goingOn(`${effect.binding}-after-replacement`, going, {
++                settled: [...settled, instanceId],
++                excludeProtectors: [
++                  ...excluded,
++                  ...eligible
++                    .filter(({ entry }) => !oneByOne(entry))
++                    .map(({ protector }) => protector.instanceId),
++                ],
++              }),
++            },
++          ]),
++      ...eligible.map(({ protector, entry }) => {
++        const bind = `${effect.binding}-replace-${protector.instanceId}`;
++        execution.bindings[bind] = [protector.instanceId];
++        const saved = [instanceId, ...coveredBy({ protector, entry })];
++        // OP05-001 Q&A 3: bind all targets spared by this replacement so an "instead" penalty applies to each of them.
++        execution.bindings[`${bind}-threatened`] = saved;
++        const rest = going.filter((other) => !saved.includes(other));
++        const instead = replacementCostEffect(
++          { protector, entry },
++          ownerId === sourcePlayerId,
++          bind,
++        );
++        return {
++          id: `replace:${protector.instanceId}`,
++          label: `${entry.label} to save ${names(saved)}`,
++          effect:
++            rest.length === 0 && !effect.cost
++              ? instead
++              : {
++                  kind: "sequence" as const,
++                  effects: [
++                    instead,
++                    goingOn(`${bind}-after-replacement`, rest, {
++                      ...(effect.cost ? { unpaid: true as const } : {}),
++                      ...(oneByOne(entry)
++                        ? {
++                            openProtectors: [
++                              ...(effect.openProtectors ?? []),
++                              protector.instanceId,
++                            ],
++                          }
++                        : {}),
++                    }),
++                  ],
++                },
++        };
++      }),
++    ],
++  };
++}
 diff --git a/packages/engine-core/src/mechanic-exec/zones.ts b/packages/engine-core/src/mechanic-exec/zones.ts
-index ce3f8be..ca360a0 100644
+index ce3f8be..760ea46 100644
 --- a/packages/engine-core/src/mechanic-exec/zones.ts
 +++ b/packages/engine-core/src/mechanic-exec/zones.ts
-@@ -1,10 +1,16 @@
-+import { ruleChecks } from "../rule-checks.js";
-+import type { ReplacementProgram } from "../mechanics/types.js";
+@@ -1,26 +1,25 @@
  import {
-   boardCardNames,
-   eligibleReplacements,
-   replacementCoveredTargets,
-   replacementCostEffect,
- } from "../replacement-eligibility.js";
+-  boardCardNames,
+-  eligibleReplacements,
+-  replacementCoveredTargets,
+-  replacementCostEffect,
+-} from "../replacement-eligibility.js";
 -import { type CardInstance, forgetOncePerTurnUses } from "../model.js";
-+import {
 +  type CardInstance,
 +  forgetOncePerTurnUses,
 +  noteHandTrashedByEffect,
@@ -3385,7 +4031,46 @@ index ce3f8be..ca360a0 100644
  import { searchRevealIsPublic } from "../queries.js";
  import { knockOut } from "../removal.js";
  import {
-@@ -58,7 +64,7 @@ export const zonesHandlers: {
+   charactersArriveRested,
+   faceUpLifeBanksToDeck,
+-  isRemovalImmune,
+ } from "../static-abilities.js";
+ 
+-import { type MechanicEffect } from "../mechanic-dsl.js";
++import {
++  type MechanicEffect,
++  type MechanicExecution,
++} from "../mechanic-dsl.js";
+ import { eventPlay, stagePlay } from "../mechanic-conditions.js";
+ 
+ import {
+   effectPlayBarredFromHand,
+   findCardZone,
+   insertCard,
+-  koProtectorsKey,
+   movePosition,
+   moveSource,
+   orderedZonePositionOf,
+@@ -32,6 +31,18 @@ import {
+   zoneCards,
+   type EffectStepHandler,
+ } from "./helpers.js";
++import { settleRemoval, type Removal } from "./removal-together.js";
++
++function withAlso(
++  { also = [], ...effect }: Removal,
++  execution: MechanicExecution,
++): MechanicEffect {
++  const binding = [effect.binding, ...also].join("+");
++  execution.bindings[binding] = [effect.binding, ...also].flatMap(
++    (bind) => execution.bindings[bind] ?? [],
++  );
++  return { ...effect, binding } as MechanicEffect;
++}
+ 
+ export const zonesHandlers: {
+   [K in "play" | "move" | "knock-out"]: EffectStepHandler<K>;
+@@ -58,7 +69,7 @@ export const zonesHandlers: {
      ) {
        return null;
      }
@@ -3394,7 +4079,7 @@ index ce3f8be..ca360a0 100644
        if (effectPlayBarredFromHand(state, instanceId, db)) continue;
        if (eventPlay(state, instanceId, db)) continue;
        if (stagePlay(state, instanceId, execution.context, db)) {
-@@ -113,6 +119,13 @@ export const zonesHandlers: {
+@@ -113,6 +124,13 @@ export const zonesHandlers: {
          const ownTrigger =
            !located && instanceId === execution.context.source.instanceId;
          if (!located && !ownTrigger) break;
@@ -3408,7 +4093,182 @@ index ce3f8be..ca360a0 100644
          return {
            kind: "area-replacement",
            execution,
-@@ -379,10 +392,7 @@ export const zonesHandlers: {
+@@ -143,6 +161,10 @@ export const zonesHandlers: {
+   },
+   move: (effect, ctx) => {
+     const { state, execution, events, signals, db } = ctx;
++    if (effect.also) {
++      execution.queue.unshift(withAlso(effect, execution));
++      return null;
++    }
+     const instanceIds = execution.bindings[effect.binding] ?? [];
+ 
+     const destination = effect.to.player;
+@@ -162,7 +184,9 @@ export const zonesHandlers: {
+         return null;
+       }
+     }
+-    for (const [index, instanceId] of instanceIds.entries()) {
++    const settled = settleRemoval(effect, ctx);
++    if (settled.kind !== "settled") return settled;
++    for (const instanceId of settled.leaving) {
+       if (
+         instanceId === execution.context.source.instanceId &&
+         findCardZone(state, instanceId) === undefined
+@@ -193,152 +217,6 @@ export const zonesHandlers: {
+         });
+         continue;
+       }
+-      if (!effect.skipReplacements) {
+-        const boardOwner = (["p1", "p2"] as const).find((candidate) =>
+-          state.players[candidate].board.some(
+-            (card) => card.instanceId === instanceId,
+-          ),
+-        );
+-        const threatened = boardOwner
+-          ? state.players[boardOwner].board.find(
+-              (card) => card.instanceId === instanceId,
+-            )
+-          : undefined;
+-        if (
+-          boardOwner &&
+-          threatened &&
+-          isRemovalImmune(
+-            state,
+-            boardOwner,
+-            threatened,
+-            execution.context.sourcePlayerId,
+-            execution.context.source.cardNumber,
+-            db,
+-            "off-field",
+-            execution.context.source.instanceId,
+-          )
+-        ) {
+-          continue;
+-        }
+-        const excluded = effect.excludeProtectors ?? [];
+-        const eligible =
+-          boardOwner && threatened
+-            ? eligibleReplacements(
+-                state,
+-                execution.context.sourcePlayerId,
+-                boardOwner,
+-                threatened,
+-                db,
+-                "effect",
+-                "off-field",
+-              ).filter(
+-                ({ protector }) => !excluded.includes(protector.instanceId),
+-              )
+-            : [];
+-        if (boardOwner && threatened && eligible.length > 0) {
+-          const remaining = instanceIds.slice(index + 1);
+-          const thenRest = (
+-            effectNow: MechanicEffect,
+-            restBind: string,
+-            rest: readonly string[],
+-            restExcluded?: readonly string[],
+-          ): MechanicEffect => {
+-            if (rest.length === 0) return effectNow;
+-            execution.bindings[restBind] = [...rest];
+-            return {
+-              kind: "sequence",
+-              effects: [
+-                effectNow,
+-                {
+-                  ...effect,
+-                  binding: restBind,
+-                  ...(restExcluded === undefined
+-                    ? {}
+-                    : { excludeProtectors: restExcluded }),
+-                },
+-              ],
+-            };
+-          };
+-          const moveBind = `${effect.binding}-move-${instanceId}`;
+-          execution.bindings[moveBind] = [instanceId];
+-          const declinedNames = boardCardNames(
+-            state,
+-            boardOwner,
+-            [
+-              ...new Set([
+-                instanceId,
+-                ...eligible.flatMap(({ protector, entry }) =>
+-                  replacementCoveredTargets(
+-                    state,
+-                    execution.context.sourcePlayerId,
+-                    boardOwner,
+-                    { protector, entry },
+-                    remaining,
+-                    db,
+-                    "off-field",
+-                  ),
+-                ),
+-              ]),
+-            ],
+-            db,
+-          );
+-          return {
+-            kind: "choice",
+-            execution,
+-            chooserPlayerId: boardOwner,
+-            branches: [
+-              {
+-                id: `remove:${instanceId}`,
+-                label: `Remove ${declinedNames} from the field`,
+-                effect: thenRest(
+-                  {
+-                    ...effect,
+-                    binding: moveBind,
+-                    skipReplacements: true,
+-                  },
+-                  `${effect.binding}-after-replacement`,
+-                  remaining,
+-                  [
+-                    ...excluded,
+-                    ...eligible.map(({ protector }) => protector.instanceId),
+-                  ],
+-                ),
+-              },
+-              ...eligible.map(({ protector, entry }) => {
+-                const bind = `${effect.binding}-replace-${protector.instanceId}`;
+-                execution.bindings[bind] = [protector.instanceId];
+-                const covered = replacementCoveredTargets(
+-                  state,
+-                  execution.context.sourcePlayerId,
+-                  boardOwner,
+-                  { protector, entry },
+-                  remaining,
+-                  db,
+-                  "off-field",
+-                );
+-                // Bandai OP05-001 Q&A 3: when one replacement saves multiple targets, a penalty on "that Character" applies to all covered cards.
+-                execution.bindings[`${bind}-threatened`] = [
+-                  instanceId,
+-                  ...covered,
+-                ];
+-                return {
+-                  id: `replace:${protector.instanceId}`,
+-                  label: `${entry.label} to save ${boardCardNames(state, boardOwner, [instanceId, ...covered], db)}`,
+-                  effect: thenRest(
+-                    replacementCostEffect(
+-                      { protector, entry },
+-                      boardOwner === execution.context.sourcePlayerId,
+-                      bind,
+-                    ),
+-                    `${bind}-after-replacement`,
+-                    remaining.filter((rest) => !covered.includes(rest)),
+-                  ),
+-                };
+-              }),
+-            ],
+-          };
+-        }
+-      }
+       const originPosition = orderedZonePositionOf(state, instanceId);
+       const {
+         card,
+@@ -379,10 +257,7 @@ export const zonesHandlers: {
        };
        insertCard(state, playerId, toZone, moved, toPosition ?? "bottom");
        if (from === "hand" && toZone === "trash") {
@@ -3420,78 +4280,245 @@ index ce3f8be..ca360a0 100644
        }
        signals.push({
          kind: "card-moved",
-@@ -467,6 +477,9 @@ export const zonesHandlers: {
-             ownerId,
-             threatened,
-             db,
-+            "effect",
-+            "ko",
-+            effect.openProtectors,
-           ).length > 0
-         );
-       });
-@@ -515,6 +528,9 @@ export const zonesHandlers: {
-                 ownerId,
-                 threatened,
-                 db,
-+                "effect",
-+                "ko",
-+                effect.openProtectors,
-               ).filter(
-                 ({ protector }) =>
-                   (protectorsBefore === undefined ||
-@@ -528,6 +544,7 @@ export const zonesHandlers: {
-             restBind: string,
-             rest: readonly string[],
-             restExcluded?: readonly string[],
-+            openProtectors?: readonly string[],
-           ): MechanicEffect => {
-             if (rest.length === 0) return effectNow;
-             execution.bindings[restBind] = [...rest];
-@@ -542,10 +559,16 @@ export const zonesHandlers: {
-                   ...(restExcluded === undefined
-                     ? {}
-                     : { excludeProtectors: restExcluded }),
-+                  ...(openProtectors === undefined ? {} : { openProtectors }),
-                 },
-               ],
-             };
-           };
-+          // FAQ OP05-001: "that Character" is saved one at a time, so its player may save only some of them.
-+          const oneByOne = (entry: ReplacementProgram): boolean =>
-+            ruleChecks.everyChoice && entry.cost.kind === "power-penalty";
-+          const coveredBy: typeof replacementCoveredTargets = (...args) =>
-+            oneByOne(args[3].entry) ? [] : replacementCoveredTargets(...args);
-           const koBind = `${effect.binding}-ko-${instanceId}`;
-           execution.bindings[koBind] = [instanceId];
-           const declinedNames = boardCardNames(
-@@ -555,7 +578,7 @@ export const zonesHandlers: {
-               ...new Set([
-                 instanceId,
-                 ...eligible.flatMap(({ protector, entry }) =>
+@@ -416,222 +291,24 @@ export const zonesHandlers: {
+         });
+       }
+     }
++    if (effect.cost && settled.unpaid) execution.queue.length = 0;
+     return null;
+   },
+   "knock-out": (effect, ctx) => {
+-    const { state, execution, events, signals, db } = ctx;
+-    const instanceIds = execution.bindings[effect.binding] ?? [];
+-    if (!effect.remainder && !effect.skipReplacements) {
+-      for (const instanceId of instanceIds) {
+-        const ownerId = (["p1", "p2"] as const).find((candidate) =>
+-          state.players[candidate].board.some(
+-            (card) => card.instanceId === instanceId,
+-          ),
+-        );
+-        const threatened = ownerId
+-          ? state.players[ownerId].board.find(
+-              (card) => card.instanceId === instanceId,
+-            )
+-          : undefined;
+-        execution.bindings[koProtectorsKey(instanceId)] =
+-          ownerId && threatened
+-            ? eligibleReplacements(
+-                state,
+-                execution.context.sourcePlayerId,
+-                ownerId,
+-                threatened,
+-                db,
+-              ).map(({ protector }) => protector.instanceId)
+-            : [];
+-      }
++    const { state, execution, events, signals } = ctx;
++    if (effect.also) {
++      execution.queue.unshift(withAlso(effect, execution));
++      return null;
+     }
+-    const koOrder = (() => {
+-      if (effect.skipReplacements || instanceIds.length < 2) return instanceIds;
+-      const offered = instanceIds.filter((instanceId) => {
+-        const ownerId = (["p1", "p2"] as const).find((candidate) =>
+-          state.players[candidate].board.some(
+-            (card) => card.instanceId === instanceId,
+-          ),
+-        );
+-        const threatened = ownerId
+-          ? state.players[ownerId].board.find(
+-              (card) => card.instanceId === instanceId,
+-            )
+-          : undefined;
+-        return (
+-          ownerId !== undefined &&
+-          threatened !== undefined &&
+-          eligibleReplacements(
+-            state,
+-            execution.context.sourcePlayerId,
+-            ownerId,
+-            threatened,
+-            db,
+-          ).length > 0
+-        );
+-      });
+-      return [
+-        ...offered,
+-        ...instanceIds.filter((instanceId) => !offered.includes(instanceId)),
+-      ];
+-    })();
+-    for (const [index, instanceId] of koOrder.entries()) {
++    const settled = settleRemoval(effect, ctx);
++    if (settled.kind !== "settled") return settled;
++    for (const instanceId of settled.leaving) {
+       const ownerId = (["p1", "p2"] as const).find((candidate) =>
+         state.players[candidate].board.some(
+           (card) => card.instanceId === instanceId,
+         ),
+       );
+       if (ownerId) {
+-        const immuneTarget = state.players[ownerId].board.find(
+-          (card) => card.instanceId === instanceId,
+-        );
+-        if (
+-          immuneTarget &&
+-          isRemovalImmune(
+-            state,
+-            ownerId,
+-            immuneTarget,
+-            execution.context.sourcePlayerId,
+-            execution.context.source.cardNumber,
+-            db,
+-            "ko",
+-            execution.context.source.instanceId,
+-          )
+-        ) {
+-          continue;
+-        }
+-        const threatened = state.players[ownerId].board.find(
+-          (card) => card.instanceId === instanceId,
+-        );
+-        const protectorsBefore =
+-          execution.bindings[koProtectorsKey(instanceId)];
+-        const excluded = effect.excludeProtectors ?? [];
+-        const eligible =
+-          effect.skipReplacements || !threatened
+-            ? []
+-            : eligibleReplacements(
+-                state,
+-                execution.context.sourcePlayerId,
+-                ownerId,
+-                threatened,
+-                db,
+-              ).filter(
+-                ({ protector }) =>
+-                  (protectorsBefore === undefined ||
+-                    protectorsBefore.includes(protector.instanceId)) &&
+-                  !excluded.includes(protector.instanceId),
+-              );
+-        if (eligible.length > 0 && threatened) {
+-          const remaining = koOrder.slice(index + 1);
+-          const thenRest = (
+-            effectNow: MechanicEffect,
+-            restBind: string,
+-            rest: readonly string[],
+-            restExcluded?: readonly string[],
+-          ): MechanicEffect => {
+-            if (rest.length === 0) return effectNow;
+-            execution.bindings[restBind] = [...rest];
+-            return {
+-              kind: "sequence",
+-              effects: [
+-                effectNow,
+-                {
+-                  kind: "knock-out",
+-                  binding: restBind,
+-                  remainder: true,
+-                  ...(restExcluded === undefined
+-                    ? {}
+-                    : { excludeProtectors: restExcluded }),
+-                },
+-              ],
+-            };
+-          };
+-          const koBind = `${effect.binding}-ko-${instanceId}`;
+-          execution.bindings[koBind] = [instanceId];
+-          const declinedNames = boardCardNames(
+-            state,
+-            ownerId,
+-            [
+-              ...new Set([
+-                instanceId,
+-                ...eligible.flatMap(({ protector, entry }) =>
 -                  replacementCoveredTargets(
-+                  coveredBy(
-                     state,
-                     execution.context.sourcePlayerId,
-                     ownerId,
-@@ -601,7 +624,7 @@ export const zonesHandlers: {
-               ...eligible.map(({ protector, entry }) => {
-                 const bind = `${effect.binding}-replace-${protector.instanceId}`;
-                 execution.bindings[bind] = [protector.instanceId];
+-                    state,
+-                    execution.context.sourcePlayerId,
+-                    ownerId,
+-                    { protector, entry },
+-                    remaining,
+-                    db,
+-                    "ko",
+-                  ),
+-                ),
+-              ]),
+-            ],
+-            db,
+-          );
+-          const prevented = eligible.some(({ entry }) => entry.mandatory);
+-          return {
+-            kind: "choice",
+-            execution,
+-            chooserPlayerId: ownerId,
+-            branches: [
+-              ...(prevented
+-                ? []
+-                : [
+-                    {
+-                      id: `ko:${instanceId}`,
+-                      label: `K.O. ${declinedNames}`,
+-                      effect: thenRest(
+-                        {
+-                          kind: "knock-out",
+-                          binding: koBind,
+-                          skipReplacements: true,
+-                        },
+-                        `${effect.binding}-after-replacement`,
+-                        remaining,
+-                        [
+-                          ...excluded,
+-                          ...eligible.map(
+-                            ({ protector }) => protector.instanceId,
+-                          ),
+-                        ],
+-                      ),
+-                    },
+-                  ]),
+-              ...eligible.map(({ protector, entry }) => {
+-                const bind = `${effect.binding}-replace-${protector.instanceId}`;
+-                execution.bindings[bind] = [protector.instanceId];
 -                const covered = replacementCoveredTargets(
-+                const covered = coveredBy(
-                   state,
-                   execution.context.sourcePlayerId,
-                   ownerId,
-@@ -626,6 +649,8 @@ export const zonesHandlers: {
-                     ),
-                     `${bind}-after-replacement`,
-                     remaining.filter((rest) => !covered.includes(rest)),
-+                    undefined,
-+                    oneByOne(entry) ? [protector.instanceId] : undefined,
-                   ),
-                 };
-               }),
+-                  state,
+-                  execution.context.sourcePlayerId,
+-                  ownerId,
+-                  { protector, entry },
+-                  remaining,
+-                  db,
+-                  "ko",
+-                );
+-                // OP05-001 Q&A 3: bind all targets spared by this replacement so an "instead" penalty applies to each of them.
+-                execution.bindings[`${bind}-threatened`] = [
+-                  instanceId,
+-                  ...covered,
+-                ];
+-                return {
+-                  id: `replace:${protector.instanceId}`,
+-                  label: `${entry.label} to save ${boardCardNames(state, ownerId, [instanceId, ...covered], db)}`,
+-                  effect: thenRest(
+-                    replacementCostEffect(
+-                      { protector, entry },
+-                      ownerId === execution.context.sourcePlayerId,
+-                      bind,
+-                    ),
+-                    `${bind}-after-replacement`,
+-                    remaining.filter((rest) => !covered.includes(rest)),
+-                  ),
+-                };
+-              }),
+-            ],
+-          };
+-        }
+         const removed = knockOut(
+           state,
+           ownerId,
+@@ -684,6 +361,7 @@ export const zonesHandlers: {
+         sourceCardNumber: execution.context.source.cardNumber,
+       });
+     }
++    if (effect.cost && settled.unpaid) execution.queue.length = 0;
+     return null;
+   },
+ };
 diff --git a/packages/engine-core/src/mechanics.ts b/packages/engine-core/src/mechanics.ts
 index ea0d150..92cb56b 100644
 --- a/packages/engine-core/src/mechanics.ts
@@ -3667,10 +4694,18 @@ index d1e406d..7ab8c43 100644
          },
        },
 diff --git a/packages/engine-core/src/mechanics/eb03-main.ts b/packages/engine-core/src/mechanics/eb03-main.ts
-index 4ccaa29..7565fca 100644
+index 4ccaa29..e12900f 100644
 --- a/packages/engine-core/src/mechanics/eb03-main.ts
 +++ b/packages/engine-core/src/mechanics/eb03-main.ts
-@@ -306,7 +306,6 @@ export const eb03MainMechanics: SetMechanics = {
+@@ -273,6 +273,7 @@ export const eb03MainMechanics: SetMechanics = {
+       "EB03-016",
+       {
+         oncePerTurn: false,
++
+         requires: { restedDon: 1 },
+         program: {
+           effect: {
+@@ -306,7 +307,6 @@ export const eb03MainMechanics: SetMechanics = {
        "EB03-026",
        {
          oncePerTurn: true,
@@ -3678,7 +4713,7 @@ index 4ccaa29..7565fca 100644
          program: {
            effect: {
              kind: "choose",
-@@ -327,6 +326,7 @@ export const eb03MainMechanics: SetMechanics = {
+@@ -327,6 +327,7 @@ export const eb03MainMechanics: SetMechanics = {
                    player: "self",
                    from: "rested",
                    count: 1,
@@ -3686,7 +4721,7 @@ index 4ccaa29..7565fca 100644
                    target: "leader",
                  },
                  {
-@@ -400,7 +400,7 @@ export const eb03MainMechanics: SetMechanics = {
+@@ -400,7 +401,7 @@ export const eb03MainMechanics: SetMechanics = {
                  kind: "sequence",
                  effects: [
                    trashSelf,
@@ -3696,12 +4731,18 @@ index 4ccaa29..7565fca 100644
                      kind: "select",
                      selector: {
 diff --git a/packages/engine-core/src/mechanics/eb03-on-play.ts b/packages/engine-core/src/mechanics/eb03-on-play.ts
-index 1b73e09..5dabfc5 100644
+index 1b73e09..a6beb34 100644
 --- a/packages/engine-core/src/mechanics/eb03-on-play.ts
 +++ b/packages/engine-core/src/mechanics/eb03-on-play.ts
-@@ -1,12 +1,13 @@
+@@ -1,12 +1,18 @@
  import { type SetMechanics } from "./registry.js";
- import { donMinus, lookAndAdd, playVanillaBody } from "./shared.js";
+-import { donMinus, lookAndAdd, playVanillaBody } from "./shared.js";
++import {
++  bothTogether,
++  donMinus,
++  lookAndAdd,
++  playVanillaBody,
++} from "./shared.js";
  
 -export const bankDeckTopOnLife = (bind: string) =>
 +export const bankDeckTopOnLife = (bind: string, upTo = true) =>
@@ -3714,7 +4755,82 @@ index 1b73e09..5dabfc5 100644
      effect: {
        kind: "move",
        binding: bind,
-@@ -435,27 +436,36 @@ export const eb03OnPlayMechanics: SetMechanics = {
+@@ -193,40 +199,42 @@ export const eb03OnPlayMechanics: SetMechanics = {
+                   binding: "eb03-alvida-cost",
+                   to: { player: "self", zone: "trash" },
+                 },
+-                {
+-                  kind: "choose",
+-                  selector: {
+-                    player: "opponent",
+-                    zone: "board",
+-                    category: "character",
+-                    maxPower: 4_000,
++                bothTogether(
++                  {
++                    kind: "choose",
++                    selector: {
++                      player: "opponent",
++                      zone: "board",
++                      category: "character",
++                      maxPower: 4_000,
++                    },
++                    bind: "eb03-alvida-small",
++                    min: 0,
++                    max: 1,
++                    effect: {
++                      kind: "move",
++                      binding: "eb03-alvida-small",
++                      to: { player: "owner", zone: "deck", position: "bottom" },
++                    },
+                   },
+-                  bind: "eb03-alvida-small",
+-                  min: 0,
+-                  max: 1,
+-                  effect: {
+-                    kind: "move",
+-                    binding: "eb03-alvida-small",
+-                    to: { player: "owner", zone: "deck", position: "bottom" },
+-                  },
+-                },
+-                {
+-                  kind: "choose",
+-                  selector: {
+-                    player: "either",
+-                    zone: "board",
+-                    category: "character",
+-                    maxBaseCost: 3,
+-                  },
+-                  bind: "eb03-alvida-cheap",
+-                  min: 0,
+-                  max: 1,
+-                  effect: {
+-                    kind: "move",
+-                    binding: "eb03-alvida-cheap",
+-                    to: { player: "owner", zone: "deck", position: "bottom" },
++                  {
++                    kind: "choose",
++                    selector: {
++                      player: "either",
++                      zone: "board",
++                      category: "character",
++                      maxBaseCost: 3,
++                    },
++                    bind: "eb03-alvida-cheap",
++                    min: 0,
++                    max: 1,
++                    effect: {
++                      kind: "move",
++                      binding: "eb03-alvida-cheap",
++                      to: { player: "owner", zone: "deck", position: "bottom" },
++                    },
+                   },
+-                },
++                ),
+               ],
+             },
+           },
+@@ -435,27 +443,36 @@ export const eb03OnPlayMechanics: SetMechanics = {
      [
        "EB03-031",
        {
@@ -3768,7 +4884,7 @@ index 1b73e09..5dabfc5 100644
        },
      ],
      [
-@@ -835,7 +845,7 @@ export const eb03OnPlayMechanics: SetMechanics = {
+@@ -835,7 +852,7 @@ export const eb03OnPlayMechanics: SetMechanics = {
            kind: "optional",
            effect: {
              kind: "choose",
@@ -3777,7 +4893,7 @@ index 1b73e09..5dabfc5 100644
              bind: "eb03-robin-cost",
              min: 1,
              max: 1,
-@@ -864,7 +874,7 @@ export const eb03OnPlayMechanics: SetMechanics = {
+@@ -864,7 +881,7 @@ export const eb03OnPlayMechanics: SetMechanics = {
              selector: {
                player: "self",
                zone: "life",
@@ -3883,6 +4999,54 @@ index 036dcfd..2f7c141 100644
    effect: {
      kind: "move",
      binding: bind,
+diff --git a/packages/engine-core/src/mechanics/eb04-main.ts b/packages/engine-core/src/mechanics/eb04-main.ts
+index 2f10014..23d5e8d 100644
+--- a/packages/engine-core/src/mechanics/eb04-main.ts
++++ b/packages/engine-core/src/mechanics/eb04-main.ts
+@@ -342,19 +342,19 @@ export const eb04MainMechanics: SetMechanics = {
+         trashFromHand: 1,
+         program: {
+           effect: {
+-            kind: "if",
+-            condition: {
+-              kind: "leader-has-type",
+-              player: "self",
+-              type: "Navy",
+-            },
+-            then: {
+-              kind: "optional",
+-              effect: payFromHand(
+-                { player: "self", zone: "hand" },
+-                "eb04-ice-time-cost",
+-                1,
+-                {
++            kind: "optional",
++            effect: payFromHand(
++              { player: "self", zone: "hand" },
++              "eb04-ice-time-cost",
++              1,
++              {
++                kind: "if",
++                condition: {
++                  kind: "leader-has-type",
++                  player: "self",
++                  type: "Navy",
++                },
++                then: {
+                   kind: "choose",
+                   selector: {
+                     player: "opponent",
+@@ -372,8 +372,8 @@ export const eb04MainMechanics: SetMechanics = {
+                     expiresAfterTurns: 1,
+                   },
+                 },
+-              ),
+-            },
++              },
++            ),
+           },
+         },
+       },
 diff --git a/packages/engine-core/src/mechanics/eb04-on-play.ts b/packages/engine-core/src/mechanics/eb04-on-play.ts
 index 9a476d7..66041c2 100644
 --- a/packages/engine-core/src/mechanics/eb04-on-play.ts
@@ -3937,6 +5101,117 @@ index 8cf87e3..183034a 100644
          ),
        ),
    },
+diff --git a/packages/engine-core/src/mechanics/eb05-battle.ts b/packages/engine-core/src/mechanics/eb05-battle.ts
+index b3a1d8f..c7cc5a0 100644
+--- a/packages/engine-core/src/mechanics/eb05-battle.ts
++++ b/packages/engine-core/src/mechanics/eb05-battle.ts
+@@ -1,11 +1,30 @@
+-import { SOURCE_BINDING } from "../mechanics.js";
++import { SOURCE_BINDING, type MechanicEffect } from "../mechanics.js";
+ import { type SetMechanics } from "./registry.js";
+ import { restOwnCardCost } from "./eb04-main.js";
+-import { fishManOrMerfolkLeader } from "./eb05-shared.js";
+ import { koThrillerBarkFor } from "./eb05-main.js";
+ import { turnLifeFaceUp } from "./op11-shared.js";
+ import { payFromHand } from "./shared.js";
+ 
++// The price can be paid under any Leader; only one of those types gains.
++const fishFolkLeaderGains = (amount: number, bind: string): MechanicEffect => ({
++  kind: "select",
++  selector: {
++    player: "self",
++    zone: [],
++    includeLeader: true,
++    anyOf: [{ type: "Fish-Man" }, { type: "Merfolk" }],
++  },
++  bind,
++  count: "all",
++  effect: {
++    kind: "modify-power",
++    binding: bind,
++    amount,
++    expiresAfterTurns: 0,
++    battleScoped: true,
++  },
++});
++
+ export const eb05BattleMechanics: SetMechanics = {
+   counterEvent: [
+     [
+@@ -116,12 +135,7 @@ export const eb05BattleMechanics: SetMechanics = {
+               kind: "sequence",
+               effects: [
+                 { kind: "rest-don", player: "self", count: 1 },
+-                {
+-                  kind: "battle-power",
+-                  player: "self",
+-                  amount: 2000,
+-                  target: fishManOrMerfolkLeader,
+-                },
++                fishFolkLeaderGains(2000, "eb05-013-leader"),
+               ],
+             },
+           },
+@@ -145,12 +159,7 @@ export const eb05BattleMechanics: SetMechanics = {
+                   binding: SOURCE_BINDING,
+                   to: { player: "self", zone: "trash" },
+                 },
+-                {
+-                  kind: "battle-power",
+-                  player: "self",
+-                  amount: 4000,
+-                  target: fishManOrMerfolkLeader,
+-                },
++                fishFolkLeaderGains(4000, "eb05-017-leader"),
+               ],
+             },
+           },
+diff --git a/packages/engine-core/src/mechanics/eb05-main.ts b/packages/engine-core/src/mechanics/eb05-main.ts
+index 189e449..d29ed89 100644
+--- a/packages/engine-core/src/mechanics/eb05-main.ts
++++ b/packages/engine-core/src/mechanics/eb05-main.ts
+@@ -276,20 +276,10 @@ export const eb05MainMechanics: SetMechanics = {
+           effect: {
+             kind: "if",
+             condition: {
+-              kind: "all-of",
+-              conditions: [
+-                {
+-                  kind: "leader-has-type",
+-                  player: "self",
+-                  type: "Donquixote Pirates",
+-                },
+-                {
+-                  kind: "active-don",
+-                  player: "self",
+-                  operator: "gte",
+-                  value: 1,
+-                },
+-              ],
++              kind: "active-don",
++              player: "self",
++              operator: "gte",
++              value: 1,
+             },
+             then: {
+               kind: "optional",
+@@ -302,7 +292,15 @@ export const eb05MainMechanics: SetMechanics = {
+                     count: 1,
+                     from: "active",
+                   },
+-                  drawAndDiscard(3, 1, "eb05-040-trash"),
++                  {
++                    kind: "if",
++                    condition: {
++                      kind: "leader-has-type",
++                      player: "self",
++                      type: "Donquixote Pirates",
++                    },
++                    then: drawAndDiscard(3, 1, "eb05-040-trash"),
++                  },
+                 ],
+               },
+             },
 diff --git a/packages/engine-core/src/mechanics/eb05-reactions.ts b/packages/engine-core/src/mechanics/eb05-reactions.ts
 index 177c5bd..39e8a79 100644
 --- a/packages/engine-core/src/mechanics/eb05-reactions.ts
@@ -3952,7 +5227,7 @@ index 177c5bd..39e8a79 100644
      signal: {
 diff --git a/packages/engine-core/src/mechanics/every-choice-printed.ts b/packages/engine-core/src/mechanics/every-choice-printed.ts
 new file mode 100644
-index 0000000..fac320d
+index 0000000..5d9388e
 --- /dev/null
 +++ b/packages/engine-core/src/mechanics/every-choice-printed.ts
 @@ -0,0 +1,877 @@
@@ -4041,7 +5316,7 @@ index 0000000..fac320d
 +  },
 +});
 +
-+/** "This Character's base power becomes the same as your opponent's Leader's power during this turn." */
++/** For the turn, copies the opposing Leader's power as its own base power. */
 +const takeLeaderPower = (bind: string): MechanicEffect => ({
 +  kind: "select",
 +  selector: { player: "opponent", zone: [], includeLeader: true },
@@ -5863,7 +7138,7 @@ index 904d768..0841e94 100644
                then: {
                  kind: "grant-keyword",
 diff --git a/packages/engine-core/src/mechanics/op05-battle.ts b/packages/engine-core/src/mechanics/op05-battle.ts
-index 20efcae..901ce7b 100644
+index 20efcae..e0ece82 100644
 --- a/packages/engine-core/src/mechanics/op05-battle.ts
 +++ b/packages/engine-core/src/mechanics/op05-battle.ts
 @@ -142,7 +142,12 @@ export const op05BattleMechanics: SetMechanics = {
@@ -5880,7 +7155,22 @@ index 20efcae..901ce7b 100644
            },
          },
        },
-@@ -512,7 +517,12 @@ export const op05BattleMechanics: SetMechanics = {
+@@ -377,7 +382,13 @@ export const op05BattleMechanics: SetMechanics = {
+                       keyword: "Double Attack",
+                       expiresAfterTurns: 0,
+                     },
+-                    { kind: "battle-power", player: "self", amount: 10_000 },
++                    {
++                      kind: "modify-power",
++                      binding: SOURCE_BINDING,
++                      amount: 10_000,
++                      expiresAfterTurns: 0,
++                      battleScoped: true,
++                    },
+                   ],
+                 },
+               },
+@@ -512,7 +523,12 @@ export const op05BattleMechanics: SetMechanics = {
                kind: "sequence",
                effects: [
                  { kind: "draw", player: "self", count: 1 },
@@ -5895,7 +7185,7 @@ index 20efcae..901ce7b 100644
              },
            },
 diff --git a/packages/engine-core/src/mechanics/op05-main.ts b/packages/engine-core/src/mechanics/op05-main.ts
-index 99ad323..94c4a98 100644
+index 99ad323..cd91320 100644
 --- a/packages/engine-core/src/mechanics/op05-main.ts
 +++ b/packages/engine-core/src/mechanics/op05-main.ts
 @@ -142,15 +142,15 @@ export const op05MainMechanics: SetMechanics = {
@@ -5923,6 +7213,99 @@ index 99ad323..94c4a98 100644
            },
          },
        },
+@@ -566,16 +566,11 @@ export const op05MainMechanics: SetMechanics = {
+         oncePerTurn: false,
+         requires: { activeDon: 1, sourceActive: true },
+         program: {
+-          effect: {
+-            kind: "sequence",
+-            effects: [
+-              { kind: "rest-don", player: "self", count: 1 },
+-              restAndBuryTwoFromTrash(
+-                "op05-mansherry-cost",
+-                blackCharacterFromTrash(3, 5, "op05-mansherry-recover"),
+-              ),
+-            ],
+-          },
++          effect: restAndBuryTwoFromTrash(
++            "op05-mansherry-cost",
++            blackCharacterFromTrash(3, 5, "op05-mansherry-recover"),
++            { kind: "rest-don", player: "self", count: 1 },
++          ),
+         },
+       },
+     ],
+diff --git a/packages/engine-core/src/mechanics/op05-on-play.ts b/packages/engine-core/src/mechanics/op05-on-play.ts
+index 5ba9425..9b29b88 100644
+--- a/packages/engine-core/src/mechanics/op05-on-play.ts
++++ b/packages/engine-core/src/mechanics/op05-on-play.ts
+@@ -1,6 +1,12 @@
+ import { type MechanicEffect } from "../mechanics.js";
+ import { type SetMechanics } from "./registry.js";
+-import { donMinus, haveNamed, lookAndAdd, payFromHand } from "./shared.js";
++import {
++  bothTogether,
++  donMinus,
++  haveNamed,
++  lookAndAdd,
++  payFromHand,
++} from "./shared.js";
+ import { koCostAtMost, playFromHand, powerDebuff } from "./op08-shared.js";
+ import { buryCostAtMost, payFromTrash } from "./op07-shared.js";
+ import {
+@@ -409,13 +415,14 @@ export const op05OnPlayMechanics: SetMechanics = {
+     [
+       "OP05-093",
+       {
+-        effect: payFromTrash(3, "op05-lucci-cost", {
+-          kind: "sequence",
+-          effects: [
++        effect: payFromTrash(
++          3,
++          "op05-lucci-cost",
++          bothTogether(
+             koCostAtMost(2, "op05-lucci-ko-two"),
+             koCostAtMost(1, "op05-lucci-ko-one"),
+-          ],
+-        }),
++          ),
++        ),
+       },
+     ],
+     [
+diff --git a/packages/engine-core/src/mechanics/op05-shared.ts b/packages/engine-core/src/mechanics/op05-shared.ts
+index 6ddcaec..6d4b996 100644
+--- a/packages/engine-core/src/mechanics/op05-shared.ts
++++ b/packages/engine-core/src/mechanics/op05-shared.ts
+@@ -169,6 +169,7 @@ export const opponentCharacterToLife = (
+ export const restAndBuryTwoFromTrash = (
+   bind: string,
+   effect: MechanicEffect,
++  ...paidFirst: readonly MechanicEffect[]
+ ): MechanicEffect => ({
+   kind: "if",
+   condition: {
+@@ -181,6 +182,7 @@ export const restAndBuryTwoFromTrash = (
+   then: {
+     kind: "sequence",
+     effects: [
++      ...paidFirst,
+       { kind: "rest", binding: SOURCE_BINDING },
+       {
+         kind: "choose",
+diff --git a/packages/engine-core/src/mechanics/op05-static.ts b/packages/engine-core/src/mechanics/op05-static.ts
+index 29b5e73..de47482 100644
+--- a/packages/engine-core/src/mechanics/op05-static.ts
++++ b/packages/engine-core/src/mechanics/op05-static.ts
+@@ -52,7 +52,7 @@ export const op05StaticAbilities: readonly StaticAbility[] = [
+               context.state,
+               context.playerId,
+               card,
+-              true,
++              undefined,
+               context.db,
+             ) >= 7000,
+         ),
 diff --git a/packages/engine-core/src/mechanics/op05-triggers.ts b/packages/engine-core/src/mechanics/op05-triggers.ts
 index 3a5cd22..02c0e4d 100644
 --- a/packages/engine-core/src/mechanics/op05-triggers.ts
@@ -5935,8 +7318,73 @@ index 3a5cd22..02c0e4d 100644
                effect: {
                  kind: "move",
                  binding: "op05-amaru-life",
+diff --git a/packages/engine-core/src/mechanics/op06-main.ts b/packages/engine-core/src/mechanics/op06-main.ts
+index 8e7d875..a0d6ec8 100644
+--- a/packages/engine-core/src/mechanics/op06-main.ts
++++ b/packages/engine-core/src/mechanics/op06-main.ts
+@@ -1,6 +1,7 @@
+ import { SOURCE_BINDING, type MechanicEffect } from "../mechanics.js";
+ import { type SetMechanics } from "./registry.js";
+ import {
++  countingThoseIn,
+   lookAndAdd,
+   paidToHand,
+   payFromHand,
+@@ -60,10 +61,15 @@ const shadowsAsgard: MechanicEffect = {
+         kind: "sequence",
+         effects: [
+           { kind: "knock-out", binding: "op06-asgard-fodder" },
+-          buffOwnLeader(1_000, "op06-asgard-bonus", {
+-            binding: "op06-asgard-fodder",
+-            each: 1,
+-          }),
++          countingThoseIn(
++            "trash",
++            "op06-asgard-fodder",
++            "op06-asgard-gone",
++            buffOwnLeader(1_000, "op06-asgard-bonus", {
++              binding: "op06-asgard-gone",
++              each: 1,
++            }),
++          ),
+         ],
+       },
+     },
+diff --git a/packages/engine-core/src/mechanics/op06-on-play.ts b/packages/engine-core/src/mechanics/op06-on-play.ts
+index 98808e2..cff9b77 100644
+--- a/packages/engine-core/src/mechanics/op06-on-play.ts
++++ b/packages/engine-core/src/mechanics/op06-on-play.ts
+@@ -721,7 +721,6 @@ export const op06OnPlayMechanics: SetMechanics = {
+       },
+     ],
+     [
+-      // Omits order-to-bottom because it asks the controller, whereas OP06-092 lets the opponent order; needs chooser support on order-to-bottom.
+       "OP06-092",
+       {
+         effect: {
+@@ -752,13 +751,17 @@ export const op06OnPlayMechanics: SetMechanics = {
+               id: "bury-trash",
+               label: "Your opponent buries 3 cards from their trash",
+               effect: {
+-                kind: "select",
++                kind: "choose",
+                 selector: { player: "opponent", zone: "trash" },
+                 bind: "op06-brook-bury",
+-                count: 3,
++                min: 0,
++                max: 3,
++                exhaustive: true,
++                chooser: "opponent",
+                 effect: {
+-                  kind: "move",
++                  kind: "order-to-bottom",
+                   binding: "op06-brook-bury",
++                  byOwner: true,
+                   to: { player: "owner", zone: "deck", position: "bottom" },
+                 },
+               },
 diff --git a/packages/engine-core/src/mechanics/op06-static.ts b/packages/engine-core/src/mechanics/op06-static.ts
-index 3dcc142..7b6e378 100644
+index 3dcc142..9c557b0 100644
 --- a/packages/engine-core/src/mechanics/op06-static.ts
 +++ b/packages/engine-core/src/mechanics/op06-static.ts
 @@ -1,8 +1,8 @@
@@ -5949,6 +7397,15 @@ index 3dcc142..7b6e378 100644
    type StaticAbility,
    boardCardPower,
    opponentOf,
+@@ -32,7 +32,7 @@ export const op06StaticAbilities: readonly StaticAbility[] = [
+           context.state,
+           context.playerId,
+           context.card as BoardCard,
+-          true,
++          undefined,
+           context.db,
+         ) >= 7_000,
+     },
 @@ -53,15 +53,20 @@ export const op06StaticAbilities: readonly StaticAbility[] = [
        const opponentId = opponentOf(context.playerId);
        const opponent = context.state.players[opponentId];
@@ -6008,11 +7465,37 @@ index dd344b1..0f9bdb9 100644
            },
          },
        },
+diff --git a/packages/engine-core/src/mechanics/op07-main.ts b/packages/engine-core/src/mechanics/op07-main.ts
+index f8bae8c..54918ec 100644
+--- a/packages/engine-core/src/mechanics/op07-main.ts
++++ b/packages/engine-core/src/mechanics/op07-main.ts
+@@ -480,7 +480,7 @@ export const op07MainMechanics: SetMechanics = {
+       "OP07-073",
+       {
+         oncePerTurn: true,
+-        requires: { fieldDon: 3, sourceRested: true },
++        requires: { fieldDon: 3 },
+         program: {
+           effect: {
+             kind: "if",
 diff --git a/packages/engine-core/src/mechanics/op07-on-play.ts b/packages/engine-core/src/mechanics/op07-on-play.ts
-index 0eb0479..f2a190c 100644
+index 0eb0479..abac9ab 100644
 --- a/packages/engine-core/src/mechanics/op07-on-play.ts
 +++ b/packages/engine-core/src/mechanics/op07-on-play.ts
-@@ -65,9 +65,10 @@ export const op07OnPlayMechanics: SetMechanics = {
+@@ -1,6 +1,11 @@
+ import { SOURCE_BINDING, type MechanicEffect } from "../mechanics.js";
+ import { type SetMechanics } from "./registry.js";
+-import { lifeToHandCost, lookAndAdd, payFromHand } from "./shared.js";
++import {
++  bothTogether,
++  lifeToHandCost,
++  lookAndAdd,
++  payFromHand,
++} from "./shared.js";
+ import { koCostAtMost, playFromHand, powerDebuff } from "./op08-shared.js";
+ import {
+   addDonActive,
+@@ -65,9 +70,10 @@ export const op07OnPlayMechanics: SetMechanics = {
            min: 0,
            max: 1,
            effect: {
@@ -6025,7 +7508,7 @@ index 0eb0479..f2a190c 100644
              expiresAfterTurns: 0,
            },
          },
-@@ -226,6 +227,7 @@ export const op07OnPlayMechanics: SetMechanics = {
+@@ -226,6 +232,7 @@ export const op07OnPlayMechanics: SetMechanics = {
                    kind: "hold-don-from-refresh",
                    player: "opponent",
                    count: 1,
@@ -6033,7 +7516,72 @@ index 0eb0479..f2a190c 100644
                  },
                },
              },
-@@ -794,6 +796,7 @@ export const op07OnPlayMechanics: SetMechanics = {
+@@ -745,38 +752,34 @@ export const op07OnPlayMechanics: SetMechanics = {
+             { player: "self", zone: "hand" },
+             "op07-sabo-cost",
+             1,
+-            {
+-              kind: "sequence",
+-              effects: [
+-                {
+-                  kind: "choose",
+-                  selector: {
+-                    player: "opponent",
+-                    zone: "board",
+-                    category: "character",
+-                    maxCost: 5,
+-                  },
+-                  bind: "op07-sabo-ko-five",
+-                  min: 0,
+-                  max: 1,
+-                  effect: { kind: "knock-out", binding: "op07-sabo-ko-five" },
++            bothTogether(
++              {
++                kind: "choose",
++                selector: {
++                  player: "opponent",
++                  zone: "board",
++                  category: "character",
++                  maxCost: 5,
+                 },
+-                {
+-                  kind: "choose",
+-                  selector: {
+-                    player: "opponent",
+-                    zone: "board",
+-                    category: "character",
+-                    maxCost: 3,
+-                    excludeBinding: "op07-sabo-ko-five",
+-                  },
+-                  bind: "op07-sabo-ko-three",
+-                  min: 0,
+-                  max: 1,
+-                  effect: { kind: "knock-out", binding: "op07-sabo-ko-three" },
++                bind: "op07-sabo-ko-five",
++                min: 0,
++                max: 1,
++                effect: { kind: "knock-out", binding: "op07-sabo-ko-five" },
++              },
++              {
++                kind: "choose",
++                selector: {
++                  player: "opponent",
++                  zone: "board",
++                  category: "character",
++                  maxCost: 3,
+                 },
+-              ],
+-            },
++                bind: "op07-sabo-ko-three",
++                min: 0,
++                max: 1,
++                effect: { kind: "knock-out", binding: "op07-sabo-ko-three" },
++              },
++            ),
+           ),
+         },
+       },
+@@ -794,6 +797,7 @@ export const op07OnPlayMechanics: SetMechanics = {
                  selector: { player: "self", zone: "deck", position: "top" },
                  bind: "op07-ace-life",
                  count: 1,
@@ -6240,6 +7788,44 @@ index d946ed4..2ef80d2 100644
                expiresAfterTurns: 1,
              },
            },
+diff --git a/packages/engine-core/src/mechanics/op09-reactions.ts b/packages/engine-core/src/mechanics/op09-reactions.ts
+index 320601e..ae48928 100644
+--- a/packages/engine-core/src/mechanics/op09-reactions.ts
++++ b/packages/engine-core/src/mechanics/op09-reactions.ts
+@@ -48,6 +48,7 @@ export const op09ReactionRules: readonly ReactionRule[] = [
+       from: "board",
+       movedType: "Straw Hat Crew",
+       movedOwner: "self",
++      bySource: "opponent",
+     },
+     ownTurn: false,
+     opponentTurn: true,
+diff --git a/packages/engine-core/src/mechanics/op09-static.ts b/packages/engine-core/src/mechanics/op09-static.ts
+index c1f749c..f3845bb 100644
+--- a/packages/engine-core/src/mechanics/op09-static.ts
++++ b/packages/engine-core/src/mechanics/op09-static.ts
+@@ -3,11 +3,7 @@ import {
+   type StaticAbility,
+   type RemovalImmunity,
+ } from "../static-abilities.js";
+-import {
+-  attachedDon,
+-  currentLeaderPower,
+-  leaderHasType,
+-} from "./static-shared.js";
++import { attachedDon, ownLeaderPower, leaderHasType } from "./static-shared.js";
+ 
+ export const op09StaticAbilities: readonly StaticAbility[] = [
+   {
+@@ -31,7 +27,7 @@ export const op09StaticAbilities: readonly StaticAbility[] = [
+         !context.isLeader &&
+         attachedDon(context) >= 1 &&
+         leaderHasType(context, "Kid Pirates") &&
+-        currentLeaderPower(context) >= 7000,
++        ownLeaderPower(context) >= 7000,
+     },
+   },
+   {
 diff --git a/packages/engine-core/src/mechanics/op09-triggers.ts b/packages/engine-core/src/mechanics/op09-triggers.ts
 index ee411b3..83550d2 100644
 --- a/packages/engine-core/src/mechanics/op09-triggers.ts
@@ -6253,10 +7839,45 @@ index ee411b3..83550d2 100644
                    kind: "move",
                    binding: "op09-sanji-life",
 diff --git a/packages/engine-core/src/mechanics/op10-main.ts b/packages/engine-core/src/mechanics/op10-main.ts
-index 571ff9e..93be98c 100644
+index 571ff9e..43ae906 100644
 --- a/packages/engine-core/src/mechanics/op10-main.ts
 +++ b/packages/engine-core/src/mechanics/op10-main.ts
-@@ -947,6 +947,11 @@ export const op10MainMechanics: SetMechanics = {
+@@ -9,7 +9,7 @@ import {
+   opponentDiscardsAtFive,
+   restSelfAndDressrosaLeaderOrStage,
+ } from "./op10-shared.js";
+-import { lookAndAdd, peekLife } from "./shared.js";
++import { bothTogether, lookAndAdd, peekLife } from "./shared.js";
+ 
+ const ownLeaderOrCharacter = {
+   player: "self",
+@@ -295,12 +295,6 @@ export const op10MainMechanics: SetMechanics = {
+       "OP10-026",
+       {
+         oncePerTurn: false,
+-        requires: {
+-          handCardsMatching: {
+-            match: { name: "Kin'emon", minBaseCost: 6, maxBaseCost: 6 },
+-            count: 1,
+-          },
+-        },
+         program: kinemonAssembly(0, "op10-kinemon-026"),
+       },
+     ],
+@@ -308,12 +302,6 @@ export const op10MainMechanics: SetMechanics = {
+       "OP10-027",
+       {
+         oncePerTurn: false,
+-        requires: {
+-          handCardsMatching: {
+-            match: { name: "Kin'emon", minBaseCost: 6, maxBaseCost: 6 },
+-            count: 1,
+-          },
+-        },
+         program: kinemonAssembly(1_000, "op10-kinemon-027"),
+       },
+     ],
+@@ -947,6 +935,11 @@ export const op10MainMechanics: SetMechanics = {
                      label: "Look at the top card of your opponent's Life cards",
                      effect: peekLife("opponent", "op10-damned-theirs"),
                    },
@@ -6268,6 +7889,125 @@ index 571ff9e..93be98c 100644
                  ],
                },
                {
+@@ -980,43 +973,40 @@ export const op10MainMechanics: SetMechanics = {
+               operator: "lt",
+               by: 2,
+             },
+-            then: {
+-              kind: "sequence",
+-              effects: [
+-                {
+-                  kind: "choose",
+-                  selector: {
+-                    player: "opponent",
+-                    zone: "board",
+-                    category: "character",
+-                    maxBaseCost: 6,
+-                  },
+-                  bind: "op10-liberation-ko-six",
+-                  min: 0,
+-                  max: 1,
+-                  effect: {
+-                    kind: "knock-out",
+-                    binding: "op10-liberation-ko-six",
+-                  },
++            then: bothTogether(
++              {
++                kind: "choose",
++                selector: {
++                  player: "opponent",
++                  zone: "board",
++                  category: "character",
++                  maxBaseCost: 6,
+                 },
+-                {
+-                  kind: "choose",
+-                  selector: {
+-                    player: "opponent",
+-                    zone: "board",
+-                    category: "character",
+-                    maxBaseCost: 4,
+-                  },
+-                  bind: "op10-liberation-ko-four",
+-                  min: 0,
+-                  max: 1,
+-                  effect: {
+-                    kind: "knock-out",
+-                    binding: "op10-liberation-ko-four",
+-                  },
++                bind: "op10-liberation-ko-six",
++                min: 0,
++                max: 1,
++                effect: {
++                  kind: "knock-out",
++                  binding: "op10-liberation-ko-six",
+                 },
+-              ],
+-            },
++              },
++              {
++                kind: "choose",
++                selector: {
++                  player: "opponent",
++                  zone: "board",
++                  category: "character",
++                  maxBaseCost: 4,
++                },
++                bind: "op10-liberation-ko-four",
++                min: 0,
++                max: 1,
++                effect: {
++                  kind: "knock-out",
++                  binding: "op10-liberation-ko-four",
++                },
++              },
++            ),
+           },
+         },
+       },
+@@ -1047,13 +1037,10 @@ function kinemonAssembly(
+           kind: "sequence",
+           effects: [
+             {
+-              kind: "move",
+-              binding: SOURCE_BINDING,
+-              to: { player: "self", zone: "deck", position: "bottom" },
+-            },
+-            {
+-              kind: "move",
++              kind: "order-to-bottom",
+               binding: bind,
++              also: [SOURCE_BINDING],
++              cost: true,
+               to: { player: "self", zone: "deck", position: "bottom" },
+             },
+             {
+@@ -1062,8 +1049,8 @@ function kinemonAssembly(
+                 player: "self",
+                 zone: "hand",
+                 name: "Kin'emon",
+-                minBaseCost: 6,
+-                maxBaseCost: 6,
++                minCost: 6,
++                maxCost: 6,
+               },
+               bind: `${bind}-play`,
+               min: 0,
+diff --git a/packages/engine-core/src/mechanics/op10-on-play.ts b/packages/engine-core/src/mechanics/op10-on-play.ts
+index 4d512b8..02ad124 100644
+--- a/packages/engine-core/src/mechanics/op10-on-play.ts
++++ b/packages/engine-core/src/mechanics/op10-on-play.ts
+@@ -717,8 +717,8 @@ export const op10OnPlayMechanics: SetMechanics = {
+           zone: "hand",
+           category: "character",
+           type: "Supernovas",
+-          minBaseCost: 5,
+-          maxBaseCost: 5,
++          minCost: 5,
++          maxCost: 5,
+         },
+         bind: "op10-bonney-bank",
+         min: 0,
 diff --git a/packages/engine-core/src/mechanics/op10-reactions.ts b/packages/engine-core/src/mechanics/op10-reactions.ts
 index 1363119..bc9fd5c 100644
 --- a/packages/engine-core/src/mechanics/op10-reactions.ts
@@ -6299,7 +8039,7 @@ index b532930..a7995b1 100644
      kind: "move",
      binding: bind,
 diff --git a/packages/engine-core/src/mechanics/op11-battle.ts b/packages/engine-core/src/mechanics/op11-battle.ts
-index 1fdf173..bdcc29c 100644
+index 1fdf173..c24b777 100644
 --- a/packages/engine-core/src/mechanics/op11-battle.ts
 +++ b/packages/engine-core/src/mechanics/op11-battle.ts
 @@ -349,6 +349,7 @@ export const op11BattleMechanics: SetMechanics = {
@@ -6310,21 +8050,22 @@ index 1fdf173..bdcc29c 100644
                selector: { player: "self", zone: [], includeLeader: true },
                bind: "op11-linlin-leader",
                count: "all",
-@@ -373,7 +374,12 @@ export const op11BattleMechanics: SetMechanics = {
+@@ -373,7 +374,13 @@ export const op11BattleMechanics: SetMechanics = {
          program: {
            effect: {
              kind: "optional",
 -            effect: { kind: "battle-power", player: "self", amount: 5_000 },
 +            effect: {
-+              kind: "battle-power",
-+              exact: true,
-+              player: "self",
++              kind: "modify-power",
++              binding: SOURCE_BINDING,
 +              amount: 5_000,
++              expiresAfterTurns: 0,
++              battleScoped: true,
 +            },
            },
          },
        },
-@@ -436,7 +442,12 @@ export const op11BattleMechanics: SetMechanics = {
+@@ -436,7 +443,12 @@ export const op11BattleMechanics: SetMechanics = {
                operator: "lte",
                value: 4,
              },
@@ -6383,6 +8124,83 @@ index 2f1b051..18b8ea5 100644
            );
          }),
      },
+diff --git a/packages/engine-core/src/mechanics/op12-battle.ts b/packages/engine-core/src/mechanics/op12-battle.ts
+index b45cb3e..762bd2c 100644
+--- a/packages/engine-core/src/mechanics/op12-battle.ts
++++ b/packages/engine-core/src/mechanics/op12-battle.ts
+@@ -194,7 +194,7 @@ export const op12BattleMechanics: SetMechanics = {
+       "OP12-069",
+       {
+         oncePerTurn: true,
+-        requires: { fieldDon: 1, leaderTypeIncluding: "Baroque Works" },
++        requires: { fieldDon: 1 },
+         program: {
+           effect: donMinus(1, {
+             kind: "if",
+diff --git a/packages/engine-core/src/mechanics/op12-main.ts b/packages/engine-core/src/mechanics/op12-main.ts
+index d04ff37..30fb959 100644
+--- a/packages/engine-core/src/mechanics/op12-main.ts
++++ b/packages/engine-core/src/mechanics/op12-main.ts
+@@ -550,37 +550,29 @@ export const op12MainMechanics: SetMechanics = {
+         requires: { sourceActive: true },
+         program: {
+           effect: {
+-            kind: "if",
+-            condition: {
+-              kind: "leader-has-type",
+-              player: "self",
+-              type: "Supernovas",
+-            },
+-            then: {
+-              kind: "optional",
+-              effect: {
+-                kind: "sequence",
+-                effects: [
+-                  { kind: "rest", binding: SOURCE_BINDING },
+-                  {
+-                    kind: "select",
+-                    selector: {
+-                      player: "self",
+-                      zone: [],
+-                      includeLeader: true,
+-                      type: "Supernovas",
+-                    },
+-                    bind: "op12-bonney-leader",
+-                    count: "all",
+-                    effect: {
+-                      kind: "modify-power",
+-                      binding: "op12-bonney-leader",
+-                      amount: 1_000,
+-                      expiresAfterTurns: 1,
+-                    },
++            kind: "optional",
++            effect: {
++              kind: "sequence",
++              effects: [
++                { kind: "rest", binding: SOURCE_BINDING },
++                {
++                  kind: "select",
++                  selector: {
++                    player: "self",
++                    zone: [],
++                    includeLeader: true,
++                    type: "Supernovas",
+                   },
+-                ],
+-              },
++                  bind: "op12-bonney-leader",
++                  count: "all",
++                  effect: {
++                    kind: "modify-power",
++                    binding: "op12-bonney-leader",
++                    amount: 1_000,
++                    expiresAfterTurns: 1,
++                  },
++                },
++              ],
+             },
+           },
+         },
 diff --git a/packages/engine-core/src/mechanics/op12-on-play.ts b/packages/engine-core/src/mechanics/op12-on-play.ts
 index 5b49cbd..56e83da 100644
 --- a/packages/engine-core/src/mechanics/op12-on-play.ts
@@ -6396,9 +8214,18 @@ index 5b49cbd..56e83da 100644
                      kind: "move",
                      binding: "op12-kuma-life",
 diff --git a/packages/engine-core/src/mechanics/op12-rosinante.ts b/packages/engine-core/src/mechanics/op12-rosinante.ts
-index 897f321..6661ced 100644
+index 897f321..5899ea5 100644
 --- a/packages/engine-core/src/mechanics/op12-rosinante.ts
 +++ b/packages/engine-core/src/mechanics/op12-rosinante.ts
+@@ -15,7 +15,7 @@ export const op12RosinanteMechanics: SetMechanics = {
+             selector: {
+               player: "self",
+               zone: "board",
+-              category: "character",
++              includeLeader: true,
+               name: "Trafalgar Law",
+             },
+             bind: "silencing-target",
 @@ -206,6 +206,7 @@ export const op12RosinanteMechanics: SetMechanics = {
                  selector: { player: "self", zone: "deck", position: "top" },
                  bind: "law-life",
@@ -6431,6 +8258,45 @@ index 67b0005..663ab5b 100644
    effect: {
      kind: "move",
      binding: bind,
+diff --git a/packages/engine-core/src/mechanics/op13-main.ts b/packages/engine-core/src/mechanics/op13-main.ts
+index 478bc62..be1366b 100644
+--- a/packages/engine-core/src/mechanics/op13-main.ts
++++ b/packages/engine-core/src/mechanics/op13-main.ts
+@@ -6,7 +6,7 @@ import {
+ import { type SetMechanics } from "./registry.js";
+ import { anyGivenDon, addRestedDon, trashAtLeast } from "./op13-shared.js";
+ import { turnLifeFaceUp } from "./op11-shared.js";
+-import { lookAndAdd, lookAndAddOrTrash } from "./shared.js";
++import { bothTogether, lookAndAdd, lookAndAddOrTrash } from "./shared.js";
+ 
+ const imuLeader = {
+   kind: "leader-has-name",
+@@ -64,6 +64,7 @@ export const op13MainMechanics: SetMechanics = {
+       "OP13-081",
+       {
+         oncePerTurn: true,
++
+         requires: { restedDon: 1 },
+         program: {
+           effect: {
+@@ -645,13 +646,10 @@ export const op13MainMechanics: SetMechanics = {
+           effect: {
+             kind: "if",
+             condition: anyGivenDon,
+-            then: {
+-              kind: "sequence",
+-              effects: [
+-                koOpponentMaxPower(4_000, "op13-top-ko-four"),
+-                koOpponentMaxPower(3_000, "op13-top-ko-three"),
+-              ],
+-            },
++            then: bothTogether(
++              koOpponentMaxPower(4_000, "op13-top-ko-four"),
++              koOpponentMaxPower(3_000, "op13-top-ko-three"),
++            ),
+           },
+         },
+       },
 diff --git a/packages/engine-core/src/mechanics/op13-on-play.ts b/packages/engine-core/src/mechanics/op13-on-play.ts
 index f086c55..0f276ff 100644
 --- a/packages/engine-core/src/mechanics/op13-on-play.ts
@@ -6583,11 +8449,68 @@ index f606441..3b442bf 100644
            context.db,
          ) >= 5000,
      },
+diff --git a/packages/engine-core/src/mechanics/op14-triggers.ts b/packages/engine-core/src/mechanics/op14-triggers.ts
+index 528bd56..f6b0933 100644
+--- a/packages/engine-core/src/mechanics/op14-triggers.ts
++++ b/packages/engine-core/src/mechanics/op14-triggers.ts
+@@ -8,6 +8,7 @@ import {
+   donMinus,
+   lookAndAdd,
+   payFromHand,
++  playSmallThrillerBarkFromTrashRested,
+   playThrillerBarkFromTrashRested,
+ } from "./shared.js";
+ import {
+@@ -154,7 +155,7 @@ export const op14TriggerMechanics: SetMechanics = {
+         },
+       },
+     ],
+-    ["OP14-082", playThrillerBarkFromTrashRested],
++    ["OP14-082", playSmallThrillerBarkFromTrashRested],
+     ["OP14-089", playThrillerBarkFromTrashRested],
+     ["OP14-100", playThrillerBarkFromTrashRested],
+     ["OP14-109", playThrillerBarkFromTrashRested],
+diff --git a/packages/engine-core/src/mechanics/op15-battle.ts b/packages/engine-core/src/mechanics/op15-battle.ts
+index cf9b18a..eb49f52 100644
+--- a/packages/engine-core/src/mechanics/op15-battle.ts
++++ b/packages/engine-core/src/mechanics/op15-battle.ts
+@@ -134,6 +134,7 @@ export const op15BattleMechanics: SetMechanics = {
+                           kind: "return-don",
+                           player: "opponent",
+                           count: 1,
++                          from: "active",
+                         },
+                       },
+                       {
 diff --git a/packages/engine-core/src/mechanics/op15-main.ts b/packages/engine-core/src/mechanics/op15-main.ts
-index 865f00e..38456ae 100644
+index 865f00e..75f5c6c 100644
 --- a/packages/engine-core/src/mechanics/op15-main.ts
 +++ b/packages/engine-core/src/mechanics/op15-main.ts
-@@ -1278,7 +1278,7 @@ export const op15MainMechanics: SetMechanics = {
+@@ -185,7 +185,6 @@ export const op15MainMechanics: SetMechanics = {
+       "OP15-093",
+       {
+         oncePerTurn: false,
+-        requires: { sourceActive: true },
+         program: {
+           effect: {
+             kind: "optional",
+@@ -547,7 +546,6 @@ export const op15MainMechanics: SetMechanics = {
+       "OP15-026",
+       {
+         oncePerTurn: false,
+-        requires: { sourceActive: true },
+         program: {
+           effect: {
+             kind: "optional",
+@@ -719,7 +717,6 @@ export const op15MainMechanics: SetMechanics = {
+       "OP15-083",
+       {
+         oncePerTurn: false,
+-        requires: { sourceActive: true },
+         program: {
+           effect: {
+             kind: "optional",
+@@ -1278,7 +1275,7 @@ export const op15MainMechanics: SetMechanics = {
                impactDialKo,
                {
                  kind: "choose",
@@ -6628,10 +8551,40 @@ index 0d07dd7..f594e56 100644
              bind: "op15-sabo-event",
              min: 0,
 diff --git a/packages/engine-core/src/mechanics/op15-static.ts b/packages/engine-core/src/mechanics/op15-static.ts
-index 00785a4..7ebfd76 100644
+index 00785a4..3ddb80e 100644
 --- a/packages/engine-core/src/mechanics/op15-static.ts
 +++ b/packages/engine-core/src/mechanics/op15-static.ts
-@@ -146,6 +146,7 @@ export const op15StaticAbilities: readonly StaticAbility[] = [
+@@ -59,17 +59,23 @@ export const op15StaticAbilities: readonly StaticAbility[] = [
+       kind: "add",
+       value: (context) => {
+         const board = context.state.players[context.playerId].board;
++        const leader = context.state.players[context.playerId].leaderCardNumber;
++        const moriaLeads =
++          hasCardName(leader, "Gecko Moria") &&
++          ownLeaderPower(context) >= 10_000;
+         const moria = board.some(
+           (card) =>
+             hasCardName(card.cardNumber, "Gecko Moria") &&
+             boardCardPower(context.state, context.playerId, card) >= 10_000,
+         );
+-        const otherOars = board.some(
+-          (card) =>
+-            card.instanceId !== context.card.instanceId &&
+-            hasCardName(card.cardNumber, "Oars"),
+-        );
+-        return moria && !otherOars ? 7000 : 0;
++        const otherOars =
++          hasCardName(leader, "Oars") ||
++          board.some(
++            (card) =>
++              card.instanceId !== context.card.instanceId &&
++              hasCardName(card.cardNumber, "Oars"),
++          );
++        return (moriaLeads || moria) && !otherOars ? 7000 : 0;
+       },
+     },
+   },
+@@ -146,6 +152,7 @@ export const op15StaticAbilities: readonly StaticAbility[] = [
        when: (context) => turnPlayer(context) !== context.playerId,
      },
      restImmune: (context) => turnPlayer(context) !== context.playerId,
@@ -6672,10 +8625,24 @@ index e8c3e17..0f2f499 100644
                  {
                    kind: "move",
 diff --git a/packages/engine-core/src/mechanics/op16-main.ts b/packages/engine-core/src/mechanics/op16-main.ts
-index 0e846d8..1d05066 100644
+index 0e846d8..8786c9c 100644
 --- a/packages/engine-core/src/mechanics/op16-main.ts
 +++ b/packages/engine-core/src/mechanics/op16-main.ts
-@@ -633,17 +633,17 @@ export const op16MainMechanics: SetMechanics = {
+@@ -138,7 +138,12 @@ export const op16MainMechanics: SetMechanics = {
+             effect: {
+               kind: "sequence",
+               effects: [
+-                { kind: "return-don", player: "self", count: 8 },
++                {
++                  kind: "return-don",
++                  player: "self",
++                  count: 8,
++                  from: "active",
++                },
+                 {
+                   kind: "choose",
+                   selector: {
+@@ -633,17 +638,17 @@ export const op16MainMechanics: SetMechanics = {
          cost: 8,
          program: {
            effect: {
@@ -6704,7 +8671,7 @@ index 0e846d8..1d05066 100644
                    kind: "choose",
                    selector: {
                      player: "self",
-@@ -656,24 +656,24 @@ export const op16MainMechanics: SetMechanics = {
+@@ -656,24 +661,24 @@ export const op16MainMechanics: SetMechanics = {
                    max: 1,
                    effect: { kind: "play", binding: "op16-zehaha-play" },
                  },
@@ -6874,16 +8841,25 @@ index 45931e0..303013a 100644
                kind: "move",
                binding: "new-life",
 diff --git a/packages/engine-core/src/mechanics/op16-static.ts b/packages/engine-core/src/mechanics/op16-static.ts
-index 8e48c65..7475ff0 100644
+index 8e48c65..1eaab36 100644
 --- a/packages/engine-core/src/mechanics/op16-static.ts
 +++ b/packages/engine-core/src/mechanics/op16-static.ts
-@@ -1,4 +1,5 @@
+@@ -1,7 +1,13 @@
  import { hasCardType, hasCardTypeIncluding } from "@one-piece-sim/cards";
+-import { type StaticAbility, costOf } from "../static-abilities.js";
 +import { ruleChecks } from "../rule-checks.js";
- import { type StaticAbility, costOf } from "../static-abilities.js";
++import {
++  type StaticAbility,
++  boardCardPower,
++  costOf,
++} from "../static-abilities.js";
  import {
    attachedDon,
-@@ -115,8 +116,9 @@ export const op16StaticAbilities: readonly StaticAbility[] = [
++  fieldDon,
+   opposingLeaderPower,
+   turnPlayer,
+ } from "./static-shared.js";
+@@ -115,8 +121,9 @@ export const op16StaticAbilities: readonly StaticAbility[] = [
      power: {
        kind: "set-base",
        value: (context) =>
@@ -6894,7 +8870,7 @@ index 8e48c65..7475ff0 100644
            ? opposingLeaderPower(context)
            : undefined,
      },
-@@ -128,6 +130,7 @@ export const op16StaticAbilities: readonly StaticAbility[] = [
+@@ -128,6 +135,7 @@ export const op16StaticAbilities: readonly StaticAbility[] = [
      power: {
        kind: "set-base",
        value: (context) =>
@@ -6902,11 +8878,61 @@ index 8e48c65..7475ff0 100644
          attachedDon(context) >= 1 &&
          context.state.activeAttack?.attackerInstanceId ===
            context.card.instanceId
+@@ -135,4 +143,35 @@ export const op16StaticAbilities: readonly StaticAbility[] = [
+           : undefined,
+     },
+   },
++  {
++    cardNumber: "OP16-005",
++    scope: "self",
++    costZone: "hand",
++    cost: (context) =>
++      context.state.players[context.playerId].board.some(
++        (card) =>
++          hasCardTypeIncluding(card.cardNumber, "Whitebeard Pirates") &&
++          boardCardPower(
++            context.state,
++            context.playerId,
++            card,
++            undefined,
++            context.db,
++          ) >= 8000,
++      )
++        ? -3
++        : 0,
++  },
++  // Part of the name, not the whole of it: Portgas.D.Ace is one.
++  {
++    cardNumber: "OP16-015",
++    scope: "self",
++    costZone: "hand",
++    cost: (context) =>
++      context.db
++        .require(context.state.players[context.playerId].leaderCardNumber)
++        .name.includes("Ace") && fieldDon(context) >= 6
++        ? -2
++        : 0,
++  },
+ ];
 diff --git a/packages/engine-core/src/mechanics/op16-teach.ts b/packages/engine-core/src/mechanics/op16-teach.ts
-index c098288..642ae28 100644
+index c098288..6e089a8 100644
 --- a/packages/engine-core/src/mechanics/op16-teach.ts
 +++ b/packages/engine-core/src/mechanics/op16-teach.ts
-@@ -78,18 +78,6 @@ export const op16TeachMechanics: SetMechanics = {
+@@ -4,7 +4,12 @@ import {
+   type MechanicProgram,
+ } from "../mechanics.js";
+ import { type SetMechanics } from "./registry.js";
+-import { lookAndAdd, lookAndAddOrTrash, payFromHand } from "./shared.js";
++import {
++  bothTogether,
++  lookAndAdd,
++  lookAndAddOrTrash,
++  payFromHand,
++} from "./shared.js";
+ 
+ const myEraBegins: MechanicProgram = lookAndAddOrTrash(3, "op09-my-era", {
+   type: "Blackbeard Pirates",
+@@ -78,18 +83,6 @@ export const op16TeachMechanics: SetMechanics = {
                    max: 1,
                    effect: switchOffCharacter("op09-teach-character"),
                  },
@@ -6925,6 +8951,82 @@ index c098288..642ae28 100644
                ],
              },
            },
+@@ -150,43 +143,40 @@ export const op16TeachMechanics: SetMechanics = {
+                       player: "self",
+                       operator: "lt",
+                     },
+-                    then: {
+-                      kind: "sequence",
+-                      effects: [
+-                        {
+-                          kind: "choose",
+-                          selector: {
+-                            player: "opponent",
+-                            zone: "board",
+-                            category: "character",
+-                            maxCost: 6,
+-                          },
+-                          bind: "eb04-twister-six",
+-                          min: 0,
+-                          max: 1,
+-                          effect: {
+-                            kind: "knock-out",
+-                            binding: "eb04-twister-six",
+-                          },
++                    then: bothTogether(
++                      {
++                        kind: "choose",
++                        selector: {
++                          player: "opponent",
++                          zone: "board",
++                          category: "character",
++                          maxCost: 6,
+                         },
+-                        {
+-                          kind: "choose",
+-                          selector: {
+-                            player: "opponent",
+-                            zone: "board",
+-                            category: "character",
+-                            maxCost: 5,
+-                          },
+-                          bind: "eb04-twister-five",
+-                          min: 0,
+-                          max: 1,
+-                          effect: {
+-                            kind: "knock-out",
+-                            binding: "eb04-twister-five",
+-                          },
++                        bind: "eb04-twister-six",
++                        min: 0,
++                        max: 1,
++                        effect: {
++                          kind: "knock-out",
++                          binding: "eb04-twister-six",
+                         },
+-                      ],
+-                    },
++                      },
++                      {
++                        kind: "choose",
++                        selector: {
++                          player: "opponent",
++                          zone: "board",
++                          category: "character",
++                          maxCost: 5,
++                        },
++                        bind: "eb04-twister-five",
++                        min: 0,
++                        max: 1,
++                        effect: {
++                          kind: "knock-out",
++                          binding: "eb04-twister-five",
++                        },
++                      },
++                    ),
+                   },
+                 ],
+               },
 diff --git a/packages/engine-core/src/mechanics/op17-battle.ts b/packages/engine-core/src/mechanics/op17-battle.ts
 index 7ba85b6..abe23b4 100644
 --- a/packages/engine-core/src/mechanics/op17-battle.ts
@@ -7108,7 +9210,7 @@ index 3274f48..a2a7ab8 100644
          },
        },
 diff --git a/packages/engine-core/src/mechanics/op17-on-play.ts b/packages/engine-core/src/mechanics/op17-on-play.ts
-index 6b3c980..69f0c19 100644
+index 6b3c980..4958caa 100644
 --- a/packages/engine-core/src/mechanics/op17-on-play.ts
 +++ b/packages/engine-core/src/mechanics/op17-on-play.ts
 @@ -780,6 +780,7 @@ export const op17OnPlayMechanics: SetMechanics = {
@@ -7180,6 +9282,15 @@ index 6b3c980..69f0c19 100644
          },
        },
      ],
+@@ -1507,7 +1503,7 @@ export const op17OnPlayMechanics: SetMechanics = {
+                   zone: "hand",
+                   category: "character",
+                   type: "Big Mom Pirates",
+-                  maxBaseCost: 6,
++                  maxCost: 6,
+                 },
+                 bind: "op17-perospero-play",
+                 min: 0,
 @@ -1615,11 +1611,11 @@ export const op17OnPlayMechanics: SetMechanics = {
              { kind: "draw", player: "self", count: 1 },
              {
@@ -7195,20 +9306,39 @@ index 6b3c980..69f0c19 100644
                },
                bind: "op17-xebec-play",
 diff --git a/packages/engine-core/src/mechanics/op17-static.ts b/packages/engine-core/src/mechanics/op17-static.ts
-index 517311d..230559f 100644
+index 517311d..c0d1f1d 100644
 --- a/packages/engine-core/src/mechanics/op17-static.ts
 +++ b/packages/engine-core/src/mechanics/op17-static.ts
-@@ -1,4 +1,8 @@
+@@ -1,4 +1,11 @@
 -import { type StaticAbility, costOf } from "../static-abilities.js";
 +import {
++  type AbilityContext,
 +  type StaticAbility,
++  boardCardPower,
 +  costOf,
 +  effectsNegated,
++  opponentOf,
 +} from "../static-abilities.js";
  import {
    always,
    anyCharacterWithCost,
-@@ -143,6 +147,9 @@ export const op17StaticAbilities: readonly StaticAbility[] = [
+@@ -7,6 +14,15 @@ import {
+   turnPlayer,
+ } from "./static-shared.js";
+ 
++const facesTenThousand = (context: AbilityContext): boolean => {
++  const opponent = opponentOf(context.playerId);
++  return context.state.players[opponent].board.some(
++    (card) =>
++      boardCardPower(context.state, opponent, card, undefined, context.db) >=
++      10_000,
++  );
++};
++
+ export const op17StaticAbilities: readonly StaticAbility[] = [
+   {
+     cardNumber: "OP17-002",
+@@ -143,6 +159,9 @@ export const op17StaticAbilities: readonly StaticAbility[] = [
          if (turnPlayer(context) !== context.playerId) return undefined;
          const definition = context.db.require(context.card.cardNumber);
          if (!definition.rules.hasTrigger) return undefined;
@@ -7218,8 +9348,25 @@ index 517311d..230559f 100644
          if ((definition.power ?? 0) !== 4000) return undefined;
          return 8000;
        },
+@@ -168,4 +187,16 @@ export const op17StaticAbilities: readonly StaticAbility[] = [
+     scope: "self",
+     keyword: { keyword: "Rush: Character", when: always },
+   },
++  {
++    cardNumber: "OP17-005",
++    scope: "self",
++    costZone: "hand",
++    cost: (context) => (facesTenThousand(context) ? -4 : 0),
++  },
++  {
++    cardNumber: "OP17-013",
++    scope: "self",
++    costZone: "hand",
++    cost: (context) => (facesTenThousand(context) ? -2 : 0),
++  },
+ ];
 diff --git a/packages/engine-core/src/mechanics/op18-blue.ts b/packages/engine-core/src/mechanics/op18-blue.ts
-index ef6ec6e..88f75d7 100644
+index ef6ec6e..f720e6b 100644
 --- a/packages/engine-core/src/mechanics/op18-blue.ts
 +++ b/packages/engine-core/src/mechanics/op18-blue.ts
 @@ -73,6 +73,7 @@ const giveRestedDon = (
@@ -7230,12 +9377,56 @@ index ef6ec6e..88f75d7 100644
    target,
  });
  
+@@ -381,7 +382,7 @@ export const op18BlueMechanics: SetMechanics = {
+       "OP18-046",
+       {
+         oncePerTurn: false,
+-        requires: { handCards: 1, leaderTypeIncluding: BAROQUE_WORKS },
++        requires: { handCards: 1 },
+         program: {
+           effect: {
+             kind: "optional",
+@@ -390,10 +391,18 @@ export const op18BlueMechanics: SetMechanics = {
+               "op18-046-cost",
+               1,
+               {
+-                kind: "set-leader-base-power",
+-                player: "self",
+-                value: 7_000,
+-                expiresAfterTurns: 0,
++                kind: "if",
++                condition: {
++                  kind: "leader-type-including",
++                  player: "self",
++                  text: BAROQUE_WORKS,
++                },
++                then: {
++                  kind: "set-leader-base-power",
++                  player: "self",
++                  value: 7_000,
++                  expiresAfterTurns: 0,
++                },
+               },
+             ),
+           },
+diff --git a/packages/engine-core/src/mechanics/op18-red.ts b/packages/engine-core/src/mechanics/op18-red.ts
+index f252781..76bc20f 100644
+--- a/packages/engine-core/src/mechanics/op18-red.ts
++++ b/packages/engine-core/src/mechanics/op18-red.ts
+@@ -210,7 +210,6 @@ export const op18RedMechanics: SetMechanics = {
+       "OP18-015",
+       {
+         oncePerTurn: false,
+-        requires: { leaderTypeIncluding: "Alabasta" },
+         program: {
+           effect: {
+             kind: "optional",
 diff --git a/packages/engine-core/src/mechanics/printed-text-cards.ts b/packages/engine-core/src/mechanics/printed-text-cards.ts
 new file mode 100644
-index 0000000..85e421b
+index 0000000..01949ef
 --- /dev/null
 +++ b/packages/engine-core/src/mechanics/printed-text-cards.ts
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,58 @@
 +// Card lists the rules kernel reads. No imports: the kernel loads this before the set registries.
 +
 +// The cost can be paid, or the rest of the text followed, with no rested (or given) DON!! to give or set active: "up to N" may be 0 (CR 8-4-4-1; FAQ EB03-061).
@@ -7255,6 +9446,16 @@ index 0000000..85e421b
 +  "ST22-007",
 +  "ST29-014",
 +  "ST36-005",
++]);
++
++// The same for the cards that the effect, not the price, looks for in the hand or in the Life area.
++export const WORTHWHILE_WITHOUT_CARDS: ReadonlySet<string> = new Set([
++  "OP07-097",
++  "OP12-041",
++  "OP12-061",
++  "ST13-007",
++  "ST13-010",
++  "ST13-014",
 +]);
 +
 +// "[Activate: Main] cost: If X, A": the cost can be paid when X is false (CR 8-3-1-4; FAQ OP08-079, ST33-002, OP02-066).
@@ -7285,9 +9486,18 @@ index 0000000..85e421b
 +/** Oden: his Land of Wano Characters without a Counter have one of 1000. */
 +export const GIVES_LAND_OF_WANO_COUNTER = "EB01-001";
 diff --git a/packages/engine-core/src/mechanics/promo-battle.ts b/packages/engine-core/src/mechanics/promo-battle.ts
-index d87ce09..b101c9f 100644
+index d87ce09..b20960c 100644
 --- a/packages/engine-core/src/mechanics/promo-battle.ts
 +++ b/packages/engine-core/src/mechanics/promo-battle.ts
+@@ -1,7 +1,7 @@
+ import { SOURCE_BINDING, type MechanicEffect } from "../mechanics.js";
+ import { type SetMechanics } from "./registry.js";
+ import { costDebuff, powerDebuff } from "./op08-shared.js";
+-import { paidToHand, payFromHand } from "./shared.js";
++import { countingThoseIn, paidToHand, payFromHand } from "./shared.js";
+ import { silenceBlockers } from "./promo-shared.js";
+ 
+ const withDon = (count: number, then: MechanicEffect): MechanicEffect => ({
 @@ -250,6 +250,7 @@ export const promoBattleMechanics: SetMechanics = {
                    },
                    {
@@ -7296,8 +9506,24 @@ index d87ce09..b101c9f 100644
                      player: "self",
                      amount: 1_000,
                      perCard: "p051-fuel",
+@@ -435,12 +436,12 @@ export const promoBattleMechanics: SetMechanics = {
+                       binding: "p059-return",
+                       to: { player: "owner", zone: "hand" },
+                     },
+-                    {
++                    countingThoseIn("hand", "p059-return", "p059-returned", {
+                       kind: "battle-power",
+                       player: "self",
+                       amount: 2_000,
+-                      perCard: "p059-return",
+-                    },
++                      perCard: "p059-returned",
++                    }),
+                   ],
+                 },
+               },
 diff --git a/packages/engine-core/src/mechanics/promo-main.ts b/packages/engine-core/src/mechanics/promo-main.ts
-index 8976d4a..a2199c1 100644
+index 8976d4a..8534eb3 100644
 --- a/packages/engine-core/src/mechanics/promo-main.ts
 +++ b/packages/engine-core/src/mechanics/promo-main.ts
 @@ -1,4 +1,8 @@
@@ -7310,8 +9536,16 @@ index 8976d4a..a2199c1 100644
  import { type SetMechanics } from "./registry.js";
  import { costDebuff, powerDebuff, restLock } from "./op08-shared.js";
  import { lifeToHandCost, lookAndReplace, payFromHand } from "./shared.js";
+@@ -219,7 +223,6 @@ export const promoMainMechanics: SetMechanics = {
+       "P-062",
+       {
+         oncePerTurn: true,
+-        requires: { lifeCards: 1 },
+         program: {
+           effect: {
+             kind: "sequence",
 diff --git a/packages/engine-core/src/mechanics/promo-on-play.ts b/packages/engine-core/src/mechanics/promo-on-play.ts
-index 2b84172..b183ec3 100644
+index 2b84172..15ae4f5 100644
 --- a/packages/engine-core/src/mechanics/promo-on-play.ts
 +++ b/packages/engine-core/src/mechanics/promo-on-play.ts
 @@ -204,36 +204,40 @@ export const promoOnPlayMechanics: SetMechanics = {
@@ -7383,7 +9617,63 @@ index 2b84172..b183ec3 100644
              },
            },
          },
-@@ -540,20 +544,25 @@ export const promoOnPlayMechanics: SetMechanics = {
+@@ -499,15 +503,10 @@ export const promoOnPlayMechanics: SetMechanics = {
+         effect: {
+           kind: "if",
+           condition: {
+-            kind: "all-of",
+-            conditions: [
+-              {
+-                kind: "leader-has-name",
+-                player: "self",
+-                name: "Portgas.D.Ace",
+-              },
+-              { kind: "active-don", player: "self", operator: "gte", value: 3 },
+-            ],
++            kind: "active-don",
++            player: "self",
++            operator: "gte",
++            value: 3,
+           },
+           then: {
+             kind: "optional",
+@@ -516,18 +515,26 @@ export const promoOnPlayMechanics: SetMechanics = {
+               effects: [
+                 { kind: "rest-don", player: "self", count: 3 },
+                 {
+-                  kind: "choose",
+-                  selector: {
++                  kind: "if",
++                  condition: {
++                    kind: "leader-has-name",
+                     player: "self",
+-                    zone: "hand",
+-                    category: "character",
+                     name: "Portgas.D.Ace",
+-                    maxPower: 8000,
+                   },
+-                  bind: "p154-play",
+-                  min: 0,
+-                  max: 1,
+-                  effect: { kind: "play", binding: "p154-play" },
++                  then: {
++                    kind: "choose",
++                    selector: {
++                      player: "self",
++                      zone: "hand",
++                      category: "character",
++                      name: "Portgas.D.Ace",
++                      maxPower: 8000,
++                    },
++                    bind: "p154-play",
++                    min: 0,
++                    max: 1,
++                    effect: { kind: "play", binding: "p154-play" },
++                  },
+                 },
+               ],
+             },
+@@ -540,20 +547,25 @@ export const promoOnPlayMechanics: SetMechanics = {
        {
          effect: {
            kind: "optional",
@@ -7449,10 +9739,34 @@ index 91ba352..680ebb6 100644
            : 0,
      },
 diff --git a/packages/engine-core/src/mechanics/shared.ts b/packages/engine-core/src/mechanics/shared.ts
-index 31c5ab1..9f54022 100644
+index 31c5ab1..364d1c4 100644
 --- a/packages/engine-core/src/mechanics/shared.ts
 +++ b/packages/engine-core/src/mechanics/shared.ts
-@@ -132,6 +132,22 @@ export const trashFromOpponentHandBlind = (
+@@ -80,16 +80,20 @@ export const thrillerBarkInTrash: CardSelector = {
+   excludeSource: true,
+ };
+ 
+-export const playThrillerBarkFromTrashRested: MechanicProgram = {
++const thrillerBarkFromTrashRested = (maxCost: number): MechanicProgram => ({
+   effect: {
+     kind: "choose",
+-    selector: thrillerBarkInTrash,
++    selector: { ...thrillerBarkInTrash, maxCost },
+     bind: "free-play",
+     min: 0,
+     max: 1,
+     effect: { kind: "play", binding: "free-play", rested: true },
+   },
+-};
++});
++
++export const playThrillerBarkFromTrashRested = thrillerBarkFromTrashRested(4);
++export const playSmallThrillerBarkFromTrashRested =
++  thrillerBarkFromTrashRested(2);
+ 
+ export const ownCostTenBody: MechanicCondition = {
+   kind: "selector-count",
+@@ -132,6 +136,22 @@ export const trashFromOpponentHandBlind = (
    return effect!;
  };
  
@@ -7475,7 +9789,7 @@ index 31c5ab1..9f54022 100644
  export const elbaphGiantOut: MechanicCondition = {
    kind: "selector-count",
    player: "either",
-@@ -300,6 +316,30 @@ export const trashForBattlePower = (
+@@ -300,6 +320,30 @@ export const trashForBattlePower = (
    },
  });
  
@@ -7506,6 +9820,45 @@ index 31c5ab1..9f54022 100644
  export const drawAndDiscard = (
    draw: number,
    discard: number,
+@@ -666,3 +710,38 @@ export const koRestedCostAtMost = (
+   max: 1,
+   effect: { kind: "knock-out", binding: bind },
+ });
++
++type ChooseOne = Extract<MechanicEffect, { kind: "choose" }>;
++
++// "... up to 1 of these and up to 1 of those": both are chosen first, and they leave the field in the same moment.
++export const bothTogether = (
++  first: MechanicEffect,
++  second: MechanicEffect,
++): MechanicEffect => {
++  const [one, other] = [first as ChooseOne, second as ChooseOne];
++  if (one.effect.kind !== "knock-out" && one.effect.kind !== "move") {
++    throw new Error("BOTH_TOGETHER_NEEDS_A_REMOVAL");
++  }
++  return {
++    ...one,
++    effect: {
++      ...other,
++      selector: { ...other.selector, excludeBinding: one.bind },
++      effect: { ...one.effect, also: [other.bind] },
++    },
++  };
++};
++
++// "For every card returned / K.O.'d": one that stayed on the field does not count.
++export const countingThoseIn = (
++  zone: "hand" | "trash",
++  chosen: string,
++  gone: string,
++  effect: MechanicEffect,
++): MechanicEffect => ({
++  kind: "select",
++  selector: { player: "self", zone, binding: chosen },
++  bind: gone,
++  count: "all",
++  effect,
++});
 diff --git a/packages/engine-core/src/mechanics/st-main.ts b/packages/engine-core/src/mechanics/st-main.ts
 index bb8fedb..dd70d31 100644
 --- a/packages/engine-core/src/mechanics/st-main.ts
@@ -7562,6 +9915,77 @@ index 9d57f33..15fd530 100644
      },
    },
  ];
+diff --git a/packages/engine-core/src/mechanics/st15.ts b/packages/engine-core/src/mechanics/st15.ts
+index 6bcf18e..e07c9b5 100644
+--- a/packages/engine-core/src/mechanics/st15.ts
++++ b/packages/engine-core/src/mechanics/st15.ts
+@@ -122,19 +122,24 @@ export const st15Mechanics: SetMechanics = {
+     [
+       "ST15-003",
+       {
+-        opponentEffectOnly: true,
++        opponentEffectOnly: false,
++        effectOnly: true,
+         program: {
+           effect: {
+-            kind: "choose",
+-            selector: { player: "self", zone: [], includeLeader: true },
+-            bind: "st15-kingdew-buff",
+-            min: 0,
+-            max: 1,
+-            effect: {
+-              kind: "modify-power",
+-              binding: "st15-kingdew-buff",
+-              amount: 2_000,
+-              expiresAfterTurns: 0,
++            kind: "if",
++            condition: { kind: "turn-player", player: "opponent" },
++            then: {
++              kind: "choose",
++              selector: { player: "self", zone: [], includeLeader: true },
++              bind: "st15-kingdew-buff",
++              min: 0,
++              max: 1,
++              effect: {
++                kind: "modify-power",
++                binding: "st15-kingdew-buff",
++                amount: 2_000,
++                expiresAfterTurns: 0,
++              },
+             },
+           },
+         },
+diff --git a/packages/engine-core/src/mechanics/st16-static.ts b/packages/engine-core/src/mechanics/st16-static.ts
+index 30f4aab..47ae119 100644
+--- a/packages/engine-core/src/mechanics/st16-static.ts
++++ b/packages/engine-core/src/mechanics/st16-static.ts
+@@ -1,7 +1,14 @@
+ import { hasCardName } from "@one-piece-sim/cards";
+ import { leaderHasType, restedCardCount } from "./static-shared.js";
++import type { PlayerState } from "../model.js";
+ import type { StaticAbility } from "../static-abilities.js";
+ 
++const restedUta = (player: PlayerState): boolean =>
++  (player.leaderRested && hasCardName(player.leaderCardNumber, "Uta")) ||
++  player.board.some(
++    (card) => card.rested && hasCardName(card.cardNumber, "Uta"),
++  );
++
+ export const st16StaticAbilities: readonly StaticAbility[] = [
+   {
+     cardNumber: "ST16-003",
+@@ -22,10 +29,7 @@ export const st16StaticAbilities: readonly StaticAbility[] = [
+     power: {
+       kind: "add",
+       value: (context) =>
+-        !context.isLeader &&
+-        context.state.players[context.playerId].board.some(
+-          (card) => card.rested && hasCardName(card.cardNumber, "Uta"),
+-        )
++        !context.isLeader && restedUta(context.state.players[context.playerId])
+           ? 1000
+           : 0,
+     },
 diff --git a/packages/engine-core/src/mechanics/st20.ts b/packages/engine-core/src/mechanics/st20.ts
 index ace198e..6e996cb 100644
 --- a/packages/engine-core/src/mechanics/st20.ts
@@ -7753,6 +10177,35 @@ index 66b8709..98c8fce 100644
            ? 1000
            : 0,
      },
+diff --git a/packages/engine-core/src/mechanics/st37-battle.ts b/packages/engine-core/src/mechanics/st37-battle.ts
+index 22ad71e..1c91d41 100644
+--- a/packages/engine-core/src/mechanics/st37-battle.ts
++++ b/packages/engine-core/src/mechanics/st37-battle.ts
+@@ -32,7 +32,6 @@ export const st37BattleMechanics: SetMechanics = {
+         oncePerTurn: true,
+         requires: {
+           handCards: 1,
+-          leaderTypeIncluding: "Alabasta",
+         },
+         program: {
+           effect: {
+@@ -41,7 +40,15 @@ export const st37BattleMechanics: SetMechanics = {
+               { player: "self", zone: "hand" },
+               "st37-012-cost",
+               1,
+-              { kind: "redirect-attack", binding: SOURCE_BINDING },
++              {
++                kind: "if",
++                condition: {
++                  kind: "leader-has-type",
++                  player: "self",
++                  type: "Alabasta",
++                },
++                then: { kind: "redirect-attack", binding: SOURCE_BINDING },
++              },
+             ),
+           },
+         },
 diff --git a/packages/engine-core/src/mechanics/st37-triggers.ts b/packages/engine-core/src/mechanics/st37-triggers.ts
 index c3c678e..56448b5 100644
 --- a/packages/engine-core/src/mechanics/st37-triggers.ts
@@ -7841,7 +10294,7 @@ index 35b0223..c2922d7 100644
        bind: "st38-017-self",
        min: 0,
 diff --git a/packages/engine-core/src/mechanics/static-shared.ts b/packages/engine-core/src/mechanics/static-shared.ts
-index c8cf2a1..a8602a5 100644
+index c8cf2a1..05e79c3 100644
 --- a/packages/engine-core/src/mechanics/static-shared.ts
 +++ b/packages/engine-core/src/mechanics/static-shared.ts
 @@ -5,12 +5,14 @@ import {
@@ -7859,7 +10312,32 @@ index c8cf2a1..a8602a5 100644
    leaderEffectsNegated,
    opponentOf,
    staticPower,
-@@ -98,7 +100,9 @@ export const isNamedOrSelf = (
+@@ -36,23 +38,11 @@ export const attachedDon = (context: AbilityContext): number =>
+ export const leaderHasType = (context: AbilityContext, type: string): boolean =>
+   hasCardType(context.state.players[context.playerId].leaderCardNumber, type);
+ 
+-// Duplicates currentPower to avoid a queries.ts cycle and omits static power layers so keyword predicates cannot recurse.
+-export const currentLeaderPower = (context: AbilityContext): number => {
+-  const player = context.state.players[context.playerId];
+-  const override = storedBasePower(player.leaderBasePowers, context.state.turn);
+-  const base =
+-    override ?? context.db.require(player.leaderCardNumber).power ?? 0;
+-  const modifiers = player.leaderPowerModifiers
+-    .filter((modifier) => modifier.expiresAtTurn >= context.state.turn)
+-    .reduce((total, modifier) => total + modifier.amount, 0);
+-  return base + modifiers + player.leaderAttachedDon.length * 1000;
+-};
+-
+ // Folds static layers (safe here because Leader layers only read their own board) and counts DON!! only on that Leader's turn.
+ export const opposingLeaderPower = (context: AbilityContext): number =>
+   leaderPowerWithLayers(context, opponentOf(context.playerId));
+ 
+-// Safe to fold static layers here because only hand-cost layers read this, and no Leader power layer reads hand cost.
++// Safe inside keyword and hand-cost layers: no power layer of a Leader reads a keyword or the cost of a hand card.
+ export const ownLeaderPower = (context: AbilityContext): number =>
+   leaderPowerWithLayers(context, context.playerId);
+ 
+@@ -98,7 +88,9 @@ export const isNamedOrSelf = (
    self: string,
  ): boolean =>
    hasCardName(context.card.cardNumber, name) ||
@@ -7870,7 +10348,7 @@ index c8cf2a1..a8602a5 100644
  
  export const always = (): boolean => true;
  
-@@ -184,10 +188,17 @@ export const anyCharacterAtZeroCost = (context: AbilityContext): boolean =>
+@@ -184,10 +176,17 @@ export const anyCharacterAtZeroCost = (context: AbilityContext): boolean =>
      ),
    );
  
@@ -7889,8 +10367,21 @@ index c8cf2a1..a8602a5 100644
  export const trashHasName = (context: AbilityContext, name: string): boolean =>
    context.state.players[context.playerId].trash.some((card) =>
      hasCardName(card.cardNumber, name),
+diff --git a/packages/engine-core/src/mechanics/types.ts b/packages/engine-core/src/mechanics/types.ts
+index 2aaf74b..ae0190f 100644
+--- a/packages/engine-core/src/mechanics/types.ts
++++ b/packages/engine-core/src/mechanics/types.ts
+@@ -62,6 +62,8 @@ export interface LeaderWatcherProgram {
+ // opponentEffectOnly gates on effect-vs-battle cause only; createOnKoResult does not know which player's effect ran it.
+ export interface OnKoProgram {
+   opponentEffectOnly: boolean;
++  // K.O.'d "by an effect", whoever's effect it is.
++  effectOnly?: true;
+   program: MechanicProgram;
+ }
+ 
 diff --git a/packages/engine-core/src/model.ts b/packages/engine-core/src/model.ts
-index 60fd4c8..8c9c897 100644
+index 60fd4c8..61359a7 100644
 --- a/packages/engine-core/src/model.ts
 +++ b/packages/engine-core/src/model.ts
 @@ -1,3 +1,4 @@
@@ -7911,7 +10402,7 @@ index 60fd4c8..8c9c897 100644
 +  cannotRefreshUntilTurn?: number;
 +}
 +
-+// "When a card is trashed from your hand by an effect": only the Characters on the field at that moment see it.
++// Discards by an effect: only the Characters on the field at that moment see them.
 +export function noteHandTrashedByEffect(
 +  state: GameState,
 +  playerId: PlayerId,
@@ -8220,7 +10711,7 @@ index a111fe2..e793462 100644
      if (eligibleInstanceIds.length > 0) {
        state.pendingEffect = {
 diff --git a/packages/engine-core/src/resolve-effect/deck.ts b/packages/engine-core/src/resolve-effect/deck.ts
-index 7be1ee8..727a157 100644
+index 7be1ee8..f5647e2 100644
 --- a/packages/engine-core/src/resolve-effect/deck.ts
 +++ b/packages/engine-core/src/resolve-effect/deck.ts
 @@ -1,9 +1,66 @@
@@ -8240,7 +10731,7 @@ index 7be1ee8..727a157 100644
 +
 +const EMPORIO_IVANKOV = "OP16-026";
 +
-+// "Then, place the rest at the bottom of your deck in any order": asks the order, then goes on with what the card says next.
++// Leftovers under the deck: asks the order, then goes on with what the card says next.
 +function placeRest(
 +  state: GameState,
 +  effect: {
@@ -8558,7 +11049,7 @@ index 0000000..e3a484c
 +  everyChoice: true,
 +};
 diff --git a/packages/engine-core/src/static-abilities.ts b/packages/engine-core/src/static-abilities.ts
-index d33652d..885176b 100644
+index d33652d..669e9c3 100644
 --- a/packages/engine-core/src/static-abilities.ts
 +++ b/packages/engine-core/src/static-abilities.ts
 @@ -1,9 +1,15 @@
@@ -8658,7 +11149,7 @@ index d33652d..885176b 100644
    );
  }
  
-@@ -275,30 +314,33 @@ export function isRemovalImmune(
+@@ -275,32 +314,39 @@ export function isRemovalImmune(
    ) {
      return true;
    }
@@ -8703,9 +11194,30 @@ index d33652d..885176b 100644
 +  // Checked before effectsNegated: a teammate's aura isn't the target's own text, so negating the target doesn't strip it.
 +  if (auraCovers("opponent")) return true;
    if (effectsNegated(state, card.instanceId)) return false;
-   if (card.cardNumber === "OP14-003" && sourceCardNumber !== undefined) {
+-  if (card.cardNumber === "OP14-003" && sourceCardNumber !== undefined) {
++  if (
++    card.cardNumber === "OP14-003" &&
++    removalKind === "ko" &&
++    sourceCardNumber !== undefined
++  ) {
      const source = db.get(sourceCardNumber);
-@@ -667,6 +709,27 @@ export function cardBasePower(
+     const sourceOnBoard =
+       sourceInstanceId === undefined
+@@ -600,11 +646,12 @@ function highestStaticSetBase(
+   return highest;
+ }
+ 
++// Given DON!! count only in their owner's turn (CR 6-5-5-2).
+ export function boardCardPower(
+   state: GameState,
+   playerId: PlayerId,
+   card: BoardCard,
+-  includeAttachedDon = true,
++  includeAttachedDon = state.turnPlayerId === playerId,
+   db: CardDatabase = cards,
+ ): number {
+   const override = storedBasePower(card.basePowerOverrides, state.turn);
+@@ -667,6 +714,27 @@ export function cardBasePower(
  }
  
  // Bandai OP14-053 Q&A: K.O. triggers check the base power the Character had on the field, not its printed power in trash.
@@ -8733,7 +11245,7 @@ index d33652d..885176b 100644
  export function departedCardBasePower(
    state: GameState,
    playerId: PlayerId,
-@@ -767,7 +830,7 @@ function characterHandCounterPower(
+@@ -767,7 +835,7 @@ function characterHandCounterPower(
    const definition = db.require(cardNumber);
    const board = state.players[playerId].board;
    if (
@@ -8742,7 +11254,7 @@ index d33652d..885176b 100644
      board.some(
        (card) =>
          card.cardNumber === "OP16-118" &&
-@@ -777,6 +840,14 @@ function characterHandCounterPower(
+@@ -777,6 +845,14 @@ function characterHandCounterPower(
      return 2000 - (definition.counter ?? 0);
    }
    if ((definition.counter ?? 0) > 0) return 0;
@@ -8757,7 +11269,7 @@ index d33652d..885176b 100644
    let bonus = 0;
    if (
      board.some(
-@@ -809,7 +880,6 @@ export function attacksActiveCharacters(
+@@ -809,7 +885,6 @@ export function attacksActiveCharacters(
    card: CardInstance,
    db: CardDatabase = cards,
  ): boolean {
@@ -8765,7 +11277,7 @@ index d33652d..885176b 100644
    const context: AbilityContext = {
      state,
      playerId,
-@@ -828,7 +898,7 @@ export function attackBannedByOwnText(
+@@ -828,7 +903,7 @@ export function attackBannedByOwnText(
    card: CardInstance,
    db: CardDatabase = cards,
  ): boolean {
@@ -8937,6 +11449,102 @@ index 2077bf1..b72a2c8 100644
    "ST34-002",
    "ST34-003",
    "ST34-004",
+diff --git a/test/eb05-a.test.ts b/test/eb05-a.test.ts
+index 2d48c06..07ca340 100644
+--- a/test/eb05-a.test.ts
++++ b/test/eb05-a.test.ts
+@@ -999,7 +999,7 @@ describe("EB05-013 Shirley", () => {
+     pick(game, "apply");
+     settle(game);
+ 
+-    expect(game.state.activeAttack?.counterPower).toBe(2000);
++    expect(currentPower(game.state, "p1", "p1-leader")).toBe(7000);
+     expect(game.state.players.p1.activeDon).toHaveLength(activeBefore - 1);
+ 
+     declineDefence(game);
+@@ -1011,17 +1011,19 @@ describe("EB05-013 Shirley", () => {
+     expect(effectOptions(game.state)).not.toContain("apply");
+   });
+ 
+-  it("is not offered behind a Leader of another type", () => {
++  it("gives nothing behind a Leader of another type, once paid", () => {
+     const game = defending("eb05-013-leader")
+       .withBoard("p1", [character("shirley", "EB05-013")])
+       .withBoard("p2", [character("attacker", "ST31-002", { playedTurn: 1 })])
+       .build();
+ 
+     attackLeader(game);
+-    expect(effectOptions(game.state)).not.toContain("apply");
++    pick(game, "apply");
++    settle(game);
++    expect(currentPower(game.state, "p1", "p1-leader")).toBe(5000);
+   });
+ 
+-  it("is not offered while a Character is the one being attacked", () => {
++  it("gives the Leader its power also while a Character is the one being attacked", () => {
+     const game = defending("eb05-013-character")
+       .withLeader("p1", "OP06-020")
+       .withBoard("p1", [
+@@ -1036,7 +1038,11 @@ describe("EB05-013 Shirley", () => {
+       attackerInstanceId: "attacker",
+       targetInstanceId: "body",
+     });
+-    expect(effectOptions(game.state)).not.toContain("apply");
++    const before = currentPower(game.state, "p1", "p1-leader");
++    pick(game, "apply");
++    settle(game);
++    expect(currentPower(game.state, "p1", "p1-leader")).toBe(before + 2000);
++    expect(game.state.activeAttack?.counterPower).toBe(0);
+   });
+ });
+ 
+@@ -1055,7 +1061,7 @@ describe("EB05-017 Mermaid Cafe Dancers", () => {
+     pick(game, "apply");
+     settle(game);
+ 
+-    expect(game.state.activeAttack?.counterPower).toBe(4000);
++    expect(currentPower(game.state, "p1", "p1-leader")).toBe(9000);
+     expect(trashIds(game)).toContain("dancers");
+     expect(game.state.players.p1.activeDon).toHaveLength(activeBefore - 1);
+   });
+@@ -1075,14 +1081,16 @@ describe("EB05-017 Mermaid Cafe Dancers", () => {
+     expect(boardIds(game)).toContain("dancers");
+   });
+ 
+-  it("is not offered behind a Leader of another type", () => {
++  it("gives nothing behind a Leader of another type, once paid", () => {
+     const game = defending("eb05-017-leader")
+       .withBoard("p1", [character("dancers", "EB05-017")])
+       .withBoard("p2", [character("attacker", "ST31-002", { playedTurn: 1 })])
+       .build();
+ 
+     attackLeader(game);
+-    expect(effectOptions(game.state)).not.toContain("apply");
++    pick(game, "apply");
++    settle(game);
++    expect(currentPower(game.state, "p1", "p1-leader")).toBe(5000);
+   });
+ });
+ 
+diff --git a/test/eb05-b.test.ts b/test/eb05-b.test.ts
+index 64a8ae9..c4a4655 100644
+--- a/test/eb05-b.test.ts
++++ b/test/eb05-b.test.ts
+@@ -1209,12 +1209,12 @@ describe("EB05-040 You Need Me, Don't You?!", () => {
+     expect(eventOffered(game, "EB05-040")).toBe(false);
+   });
+ 
+-  it("is not offered behind any other Leader", () => {
++  it("can be paid for nothing behind any other Leader", () => {
+     const game = table("eb05-040-wrong-leader")
+       .withHand("p1", [instance("event", "EB05-040")])
+       .build();
+ 
+-    expect(eventOffered(game, "EB05-040")).toBe(false);
++    expect(eventOffered(game, "EB05-040")).toBe(true);
+   });
+ 
+   it("keeps the DON!! when the cost is declined", () => {
 diff --git a/test/faq-op07-08.test.ts b/test/faq-op07-08.test.ts
 index f73863c..d34bcc8 100644
 --- a/test/faq-op07-08.test.ts
@@ -9021,11 +11629,39 @@ index f73863c..d34bcc8 100644
    });
  
    describe("[Your Turn] [On Play] +2000 bodies", () => {
+diff --git a/test/faq-op10.test.ts b/test/faq-op10.test.ts
+index 731d80b..09beed2 100644
+--- a/test/faq-op10.test.ts
++++ b/test/faq-op10.test.ts
+@@ -337,7 +337,11 @@ describe("OP10-026 and OP10-027 Kin'emon", () => {
+     answer(game, "big");
+ 
+     expect(ids(game.state.players.p1.trash)).toEqual(["trash-2"]);
+-    expect(ids(game.state.players.p1.deck)).toEqual(["kinemon", "trash-1"]);
++    // The player chooses the order of the two.
++    expect(ids(game.state.players.p1.deck).sort()).toEqual([
++      "kinemon",
++      "trash-1",
++    ]);
+     expect(ids(game.state.players.p1.board)).toEqual(["big"]);
+   };
+ 
 diff --git a/test/faq-op13.test.ts b/test/faq-op13.test.ts
-index a83d7a9..a7ed3f0 100644
+index a83d7a9..f0e18c5 100644
 --- a/test/faq-op13.test.ts
 +++ b/test/faq-op13.test.ts
-@@ -461,8 +461,9 @@ describe("FAQ OP-13 blue", () => {
+@@ -276,7 +276,9 @@ describe("FAQ OP-13 green", () => {
+     expect(ids(game.state.players.p1.trash)).toContain("uta");
+ 
+     expect(game.state.pendingEffect?.playerId).toBe("p1");
+-    game.play({ type: "resolve-effect", optionId: "koby" });
++    const offered = effectOptions(game);
++    expect(offered).toContain("brook");
++    expect(offered).not.toContain("koby");
+     settle(game);
+ 
+     expect(ids(game.state.players.p1.board)).not.toContain("koby");
+@@ -461,8 +463,9 @@ describe("FAQ OP-13 blue", () => {
  
      it("OP13-042#1: 2 rested DON!! to the Leader and 2 to one Character", () => {
        const game = newgate("faq-op13-042-1");
@@ -9036,7 +11672,7 @@ index a83d7a9..a7ed3f0 100644
        settle(game);
  
        expect(game.state.players.p1.leaderAttachedDon).toHaveLength(2);
-@@ -473,6 +474,7 @@ describe("FAQ OP-13 blue", () => {
+@@ -473,6 +476,7 @@ describe("FAQ OP-13 blue", () => {
        const game = newgate("faq-op13-042-2");
        game.play({ type: "resolve-effect", optionId: "skip" });
        game.play({ type: "resolve-effect", optionId: "haruta" });
@@ -9065,6 +11701,18 @@ index ca6a43d..a275205 100644
          instance("small", "OP17-045"),
        ])
        .build();
+diff --git a/test/kernel-card-literals.test.ts b/test/kernel-card-literals.test.ts
+index 39ef0aa..7970ec0 100644
+--- a/test/kernel-card-literals.test.ts
++++ b/test/kernel-card-literals.test.ts
+@@ -12,7 +12,6 @@ const BUDGET: Readonly<Record<string, number>> = {
+   "actions/activate-counter-event.ts": 9,
+   "actions/attack.ts": 9,
+   "effect-factories.ts": 8,
+-  "hand-price.ts": 4,
+   "static-abilities.ts": 7,
+   "don.ts": 6,
+   "battle.ts": 4,
 diff --git a/test/lab-choices.test.ts b/test/lab-choices.test.ts
 new file mode 100644
 index 0000000..d2d5610
@@ -9579,6 +12227,37 @@ index 0000000..72bb232
 +    ).toBe(false);
 +  });
 +});
+diff --git a/test/op07.test.ts b/test/op07.test.ts
+index fbed8ae..f2188aa 100644
+--- a/test/op07.test.ts
++++ b/test/op07.test.ts
+@@ -1617,6 +1617,8 @@ describe("OP07-042 Gecko Moria", () => {
+     applyOptional(game);
+     game.play({ type: "resolve-effect", optionId: "fodder" });
+     game.play({ type: "resolve-effect", optionId: "moria" });
++    // Both targets are chosen before either is K.O.'d.
++    game.play({ type: "resolve-effect", optionId: "done" });
+     game.play({ type: "resolve-effect", optionId: "replace:moria" });
+     game.play({ type: "resolve-effect", optionId: "teammate" });
+     settleDeclining(game);
+@@ -2658,7 +2660,7 @@ describe("OP07-073 Monkey.D.Luffy", () => {
+     ).toBe(false);
+   });
+ 
+-  it("is not offered while it is already active", () => {
++  it("can be used while it is already active", () => {
+     const game = table("op07-073-active")
+       .bareTable()
+       .withBoard("p1", [character("luffy", "OP07-073")])
+@@ -2677,7 +2679,7 @@ describe("OP07-073 Monkey.D.Luffy", () => {
+             action.type === "activate-main" &&
+             action.summary.includes("OP07-073"),
+         ),
+-    ).toBe(false);
++    ).toBe(true);
+   });
+ });
+ 
 diff --git a/test/op08.test.ts b/test/op08.test.ts
 index 60f1970..80fa389 100644
 --- a/test/op08.test.ts
@@ -9607,6 +12286,93 @@ index dc8cf50..b4a8f66 100644
        ),
      ).toBe(true);
    });
+diff --git a/test/op10a-sweep.test.ts b/test/op10a-sweep.test.ts
+index f1a4425..742325a 100644
+--- a/test/op10a-sweep.test.ts
++++ b/test/op10a-sweep.test.ts
+@@ -567,6 +567,8 @@ describe("OP10-026 Kin'emon", () => {
+ 
+     game.play({ type: "activate-main", sourceInstanceId: "source" });
+     game.play({ type: "resolve-effect", optionId: "trash-kin" });
++    // The order of the two at the bottom of the deck.
++    game.play({ type: "resolve-effect" });
+     game.play({ type: "resolve-effect", optionId: "big" });
+     answer(game);
+ 
+@@ -600,6 +602,8 @@ describe("OP10-027 Kin'emon", () => {
+ 
+     game.play({ type: "activate-main", sourceInstanceId: "source" });
+     game.play({ type: "resolve-effect", optionId: "trash-kin" });
++    // The order of the two at the bottom of the deck.
++    game.play({ type: "resolve-effect" });
+     game.play({ type: "resolve-effect", optionId: "big" });
+     answer(game);
+ 
+diff --git a/test/op11.test.ts b/test/op11.test.ts
+index c43985e..7e70702 100644
+--- a/test/op11.test.ts
++++ b/test/op11.test.ts
+@@ -367,10 +367,12 @@ describe("OP11-088 Shu", () => {
+ 
+   it("answers a <Slash> Character with +5000", () => {
+     const game = attackedBy("op11-088", "ST32-005");
++    const before = currentPower(game.state, "p1", "shu");
+ 
+     expect(effectOptions(game.state)).toContain("apply");
+     game.play({ type: "resolve-effect", optionId: "apply" });
+-    expect(game.state.activeAttack?.counterPower).toBe(5_000);
++    expect(game.state.activeAttack?.counterPower).toBe(0);
++    expect(currentPower(game.state, "p1", "shu") - before).toBe(5_000);
+   });
+ 
+   it("is not offered against an attacker of another attribute", () => {
+diff --git a/test/op12-sweep.test.ts b/test/op12-sweep.test.ts
+index ba86bc6..21e6241 100644
+--- a/test/op12-sweep.test.ts
++++ b/test/op12-sweep.test.ts
+@@ -540,7 +540,7 @@ describe("OP12-069 Crocodile", () => {
+     expect(game.state.pendingEffect).toBeNull();
+   });
+ 
+-  it("is not offered behind a Leader whose type does not include Baroque Works", () => {
++  it("can be paid, for nothing, behind a Leader whose type does not include Baroque Works", () => {
+     const game = defending("op12-069-off")
+       .withLeader("p1", "OP06-080")
+       .withBoard("p1", [character("crocodile", "OP12-069")])
+@@ -548,8 +548,12 @@ describe("OP12-069 Crocodile", () => {
+       .build();
+ 
+     attack(game, "attacker", "p1-leader");
+-    expect(game.state.pendingEffect).toBeNull();
+-    expect(game.state.players.p1.donDeck).toHaveLength(0);
++    const hand = game.state.players.p1.hand.length;
++    game.play({ type: "resolve-effect", optionId: "apply" });
++    resolveAll(game);
++    expect(game.state.players.p1.donDeck).toHaveLength(1);
++    expect(game.state.players.p1.hand).toHaveLength(hand);
++    expect(game.state.activeAttack?.counterPower).toBe(0);
+   });
+ 
+   it("can be declined, keeping the DON!!", () => {
+@@ -679,12 +683,16 @@ describe("OP12-101 Jewelry Bonney", () => {
+     expect(currentPower(game.state, "p1", "p1-leader")).toBe(5_000);
+   });
+ 
+-  it("is not offered behind a Leader without the type, nor once rested", () => {
++  it("gives nothing to a Leader without the type, and is not offered once rested", () => {
+     const off = table("op12-101-off")
+       .withLeader("p1", "OP12-040")
+       .withBoard("p1", [character("bonney", "OP12-101")])
+       .build();
+-    expect(activations(off)).not.toContain("OP12-101");
++    const before = currentPower(off.state, "p1", "p1-leader");
++    off.play({ type: "activate-main", summary: "Jewelry Bonney" });
++    resolveAll(off);
++    expect(boardCard(off, "p1", "bonney")?.rested).toBe(true);
++    expect(currentPower(off.state, "p1", "p1-leader")).toBe(before);
+ 
+     const rested = table("op12-101-rested")
+       .withLeader("p1", "OP12-020")
 diff --git a/test/op14.test.ts b/test/op14.test.ts
 index 5fdf06f..9b90618 100644
 --- a/test/op14.test.ts
@@ -9950,6 +12716,54 @@ index 95ea555..342495f 100644
      state.players.p2.hand = [{ instanceId: "oppcard", cardNumber: "FIX-002" }];
  
      let played = submit(
+diff --git a/test/op18-blue.test.ts b/test/op18-blue.test.ts
+index c64fea7..4f1ff90 100644
+--- a/test/op18-blue.test.ts
++++ b/test/op18-blue.test.ts
+@@ -368,12 +368,16 @@ describe("OP18-046 Mr.0 & Ms. All Sunday", () => {
+     expect(currentPower(game.state, "p1", "p1-leader")).toBe(5000);
+   });
+ 
+-  it("is not offered behind a Leader with no Baroque Works type", () => {
++  it("trashes a card for nothing behind a Leader with no Baroque Works type", () => {
+     const game = mr0Defends("op18-046-other-leader").build();
+ 
+     attack(game, "attacker", "p1-leader");
++    pick(game, "apply");
++    pick(game, "fodder");
++    settle(game);
+ 
+-    expect(game.state.pendingEffect).toBeNull();
++    expect(ids(game.state.players.p1.trash)).toEqual(["fodder"]);
++    expect(currentPower(game.state, "p1", "p1-leader")).toBe(5000);
+   });
+ 
+   it("is not offered with an empty hand", () => {
+diff --git a/test/op18-red.test.ts b/test/op18-red.test.ts
+index 36ac313..9e2b20a 100644
+--- a/test/op18-red.test.ts
++++ b/test/op18-red.test.ts
+@@ -773,15 +773,17 @@ describe("OP18-015 Eyelashes' [On Your Opponent's Attack]", () => {
+     expect(power(game, "p2", "attacker")).toBe(6000);
+   });
+ 
+-  it("is not offered behind a Leader without the {Alabasta} type", () => {
++  it("gives nothing behind a Leader without the {Alabasta} type, though it can be trashed", () => {
+     const game = defending("op18-015-gate")
+       .withBoard("p1", [character("eyelashes", "OP18-015")])
+       .withBoard("p2", [character("attacker", "ST31-002")])
+       .build();
+ 
+     attack(game, "attacker", "p1-leader");
+-    expect(effectOptions(game.state)).not.toContain("apply");
+-    expect(boardIds(game)).toEqual(["eyelashes"]);
++    const before = currentPower(game.state, "p2", "attacker");
++    pick(game, "apply");
++    expect(boardIds(game)).toEqual([]);
++    expect(currentPower(game.state, "p2", "attacker")).toBe(before);
+   });
+ });
+ 
 diff --git a/test/optcgsim-fixes.test.ts b/test/optcgsim-fixes.test.ts
 index e704dd2..bf801d7 100644
 --- a/test/optcgsim-fixes.test.ts
@@ -9981,6 +12795,29 @@ index e704dd2..bf801d7 100644
    });
  
    covers("OP17-038", "[Main]");
+diff --git a/test/promo-other-products.test.ts b/test/promo-other-products.test.ts
+index 758190d..669b834 100644
+--- a/test/promo-other-products.test.ts
++++ b/test/promo-other-products.test.ts
+@@ -360,15 +360,16 @@ describe("P-154 Monkey.D.Luffy", () => {
+     );
+   });
+ 
+-  it("[On Play] is not offered under another Leader", () => {
++  it("[On Play] brings nobody under another Leader, though the DON!! can be paid", () => {
+     covers("P-154", "[On Play]");
+     const game = luffy("p154-other-leader", "OP09-042");
+     const activeBefore = game.state.players.p1.activeDon.length;
+ 
+     game.play({ type: "play-card", cardNumber: "P-154" });
++    pick(game, "apply");
+     settle(game);
+ 
+     expect(ids(game.state.players.p1.hand)).toContain("small-ace");
+-    expect(game.state.players.p1.activeDon.length).toBe(activeBefore - 6);
++    expect(game.state.players.p1.activeDon.length).toBe(activeBefore - 6 - 3);
+   });
+ });
 diff --git a/test/st22.test.ts b/test/st22.test.ts
 index 0d57b3c..cbb2a48 100644
 --- a/test/st22.test.ts
