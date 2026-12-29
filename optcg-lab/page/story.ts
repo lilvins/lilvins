@@ -5,7 +5,7 @@ import { across, powerOf, refOf, type Battle, type Beat, type Move, type Play, t
 /** `you` is the person reading: "attacchi", not "attacca". */
 export interface Who { name: string; you?: boolean }
 export type Cast = Record<Seat, Who>;
-export type Tone = "good" | "bad" | "flat"; // for the one who makes the play
+export type Tone = "hit" | "stop" | "win" | "flat"; // the colours of the table: a loss for who defends, an attack that comes to nothing, the victory, the rest
 export interface Moment { play: number; kind: "life" | "ko" | "big" | "search" | "trigger" | "end" | "turn" | "extra" | "decisive"; label: string }
 
 // ---- Italian
@@ -126,7 +126,7 @@ function word(r: Raw, c: Cast, who: Seat): Fact | null {
     case "don+rested": return self(`{aggiunge} ${r.n} DON!! ${r.n > 1 ? "riposati" : "riposato"}`, 5, `{aggiunge} ${r.n} DON!!`);
     case "don-": return self(`{restituisce} ${r.n} DON!!`, 1);
     case "power": return plain(`${more(num)} ${dat(null)}`, mine === num > 0 ? 6 : 1, num > 0 ? `{dà} ${more(num)} ${dat(who)}` : `{toglie} ${-num} ${dat(who)}`);
-    case "base": return plain(`${names}: potenza base ${num}`, 4, `{porta} ${heads()} a ${num} di base`);
+    case "base": return plain(`${names} ${many ? "hanno" : "ha"} potenza base ${num}`, 4, `{porta} ${heads()} a ${num} di base`);
     case "rest": return plain(`${names} ${many ? "vanno" : "va"} a riposo`, mine ? 1 : 6, `{mette} a riposo ${heads()}`);
     case "pay": return self(`{paga} ${r.n} DON!!`, 0);
     case "cost": return plain(`${more(num)} al costo di ${names.replace(/^il /, "")}`, 3, `{dà} ${more(num)} al costo di ${names.replace(/^il /, "")}`);
@@ -145,8 +145,10 @@ function word(r: Raw, c: Cast, who: Seat): Fact | null {
   }
   return ["board", "stage"].includes(into!) && spots[from!] ? self(`{mette} in campo ${names} ${spots[from!]}`, 8, `{mette} in campo ${names}`) : null; // what is left has no name in the game: a card waiting to be settled
 }
+/** The card an effect comes from; its Leader is told from a Character of the same name on the table. */
+const origin = (s: GameState, n: string, id: string | undefined) => (id?.endsWith("-leader") && (["p1", "p2"] as const).some((q) => s.players[q].board.some((x) => cardName(x.cardNumber) === cardName(n))) ? `Leader ${cardName(n)}` : cardName(n));
 /** An effect used that leaves nothing to see: only what it cost, if anything. */
-const idle = (p: Play) => p.kind === "ability" && !p.to.winner && !p.looks.length && p.beats.every((b) => raws(p, b).every((r) => ["pay", "don-"].includes(r.key))) , NOTHING = ", senza risultato visibile";
+const idle = (p: Play) => p.kind === "ability" && !p.to.winner && !p.looks.length && p.beats.every((b) => raws(p, b).every((r) => r.seat === p.who && ["pay", "don-", "hand>trash", "show"].includes(r.key))), NOTHING = ", senza effetto visibile";
 const facts = (p: Play, b: Beat, c: Cast) => raws(p, b).map((r) => word(r, c, p.who)).filter((x) => x !== null);
 /** Facts in one sentence; those with the same subject share it. */
 function join(fs: Fact[], c: Cast, first = false): string { const out: { seat: Seat | null; xs: string[] }[] = []; for (const f of fs) { const l = out.at(-1); if (l && f.seat && l.seat === f.seat) l.xs.push(tell(c[f.seat], f.say)); else out.push({ seat: f.seat, xs: [f.seat ? tell(c[f.seat], f.say) : f.say] }); } return out.map((o, i) => { const x = and(o.xs); return !o.seat ? x : c[o.seat].you ? (i || !first ? x : cap(x)) : `${c[o.seat].name} ${x}`; }).join("; "); }
@@ -158,8 +160,8 @@ function together(p: Play, c: Cast): Fact[] { const all: Raw[] = []; for (const 
 const LONG = 70;
 /** The play in one line, without its subject's name: the page shows who beside it. */
 export function headline(p: Play, c: Cast): string {
-  const w = c[p.who], m = p.main, name = m ? cardName(m.card) : "", fit = (base: string) => { const s = together(p, c).filter((f) => f.head && f.w > 1).sort((a, b) => b.w - a.w); const out = tell(w, base), own = (h: string) => h === `{permette} ${to(name)} di attaccare subito i Personaggi`;
-    for (const f of s) { const x = own(f.head) ? `${out}: può attaccare subito i Personaggi` : `${out} e ${tell(w, f.head)}`; if (x.length <= LONG) return x; } if (p.kind === "ability" && !isEvent(p) && s[0]) { const x = `con ${m!.leader ? "il Leader" : name} ${tell(w, s[0].head)}`; if (x.length <= LONG) return x; } return idle(p) ? out + NOTHING : out; };
+  const w = c[p.who], m = p.main, name = m ? cardName(m.card) : "", fit = (base: string) => { const s = together(p, c).filter((f) => f.head && f.w > 1).sort((a, b) => b.w - a.w); const out = tell(w, base); if (idle(p)) return out + NOTHING; const own = (h: string) => h === `{permette} ${to(name)} di attaccare subito i Personaggi`;
+    for (const f of s) { const x = own(f.head) ? `${out}: può attaccare subito i Personaggi` : `${out} e ${tell(w, f.head)}`; if (x.length <= LONG) return x; } if (p.kind === "ability" && !isEvent(p) && s[0]) { const x = `con ${m!.leader ? "il Leader" : name} ${tell(w, s[0].head)}`; if (x.length <= LONG) return x; } return out; };
   switch (p.kind) {
     case "start": return tell(w, "{inizia} la partita");
     case "mulligan": return tell(w, p.beats[0]!.events.some((e) => e.type === "mulligan-decided" && e.decision === "mulligan") ? "{cambia} la mano" : "{tiene} la mano");
@@ -171,25 +173,26 @@ export function headline(p: Play, c: Cast): string {
     case "end": return tell(w, "{chiude} il turno");
   }
 }
-/** What came of it, in two or three words, for a badge: "−1 Vita", "Fermato", "K.O.". Null when there is nothing to say. */
-export function outcome(p: Play, c: Cast): { text: string; tone: Tone } | null {
-  if (p.to.winner && p.kind !== "start") return p.to.winner === p.who ? { text: "Vittoria", tone: "good" } : { text: "Sconfitta", tone: "bad" };
-  if (p.battle) { const b = p.battle; switch (b.outcome) {
-    case "stopped": return { text: b.blocker ? "Bloccato" : "Fermato", tone: "bad" };
-    case "ko": return { text: b.blocker ? "K.O. al blocker" : "K.O.", tone: "good" };
-    case "life": return b.lives.length ? { text: `−${lives(b.lives.length)}`, tone: "good" } : { text: "A segno", tone: "good" };
-    case "saved": return { text: "Resta in campo", tone: "flat" };
-    case "void": return { text: "Annullato", tone: "flat" };
-    case "win": return { text: "Vittoria", tone: "good" };
+/** What came of it, in two or three words, for a badge: "−1 Vita a Randa", "Fermato", "K.O.". Null when there is nothing to say. With a beat, only what that beat did. */
+export function outcome(p: Play, c: Cast, only?: Beat): { text: string; tone: Tone } | null {
+  if (p.to.winner && p.kind !== "start" && (!only || only.state.winner)) return p.to.winner === p.who ? { text: "Vittoria", tone: "win" } : { text: "Sconfitta", tone: "hit" };
+  const lost = (n: number, s: Seat) => ({ text: `−${lives(n)} ${c[s].you ? "a te" : to(c[s].name)}`, tone: "hit" as const });
+  if (p.battle && only && only.kind !== "result") return null; if (p.battle) { const b = p.battle; switch (b.outcome) {
+    case "stopped": return { text: b.blocker ? "Bloccato" : "Fermato", tone: "stop" };
+    case "ko": return { text: b.blocker ? "K.O. al blocker" : "K.O.", tone: "hit" };
+    case "life": return b.lives.length ? lost(b.lives.length, b.target.seat) : { text: "A segno", tone: "hit" };
+    case "saved": return { text: "Resta in campo", tone: "stop" };
+    case "void": return { text: "Annullato", tone: "stop" };
+    case "win": return { text: "Vittoria", tone: "win" };
   } }
   if (p.kind !== "card" && p.kind !== "ability") return null;
-  const rs = p.beats.flatMap((b) => raws(p, b)), n = (seat: Seat, ...ks: string[]) => rs.filter((r) => r.seat === seat && ks.includes(r.key)).reduce((a, r) => a + r.n, 0), me = p.who, foe = across(me), good = (text: string) => ({ text, tone: "good" as const });
-  const ko = n(foe, "ko"); if (ko) return good(ko > 1 ? `${ko} K.O.` : "K.O."); const hit = n(foe, "life>trash", "life>hand"); if (hit) return good(`−${lives(hit)}`); const heal = n(me, "deck>life", "hand>life", "trash>life"); if (heal) return good(`+${lives(heal)}`);
-  const gone = n(foe, "board>trash", "board>hand", "board>deck", "board>life"); if (gone) return good(`Via ${gone > 1 ? `${gone} carte` : "1 carta"}`);
+  const rs = (only ? [only] : p.beats).flatMap((b) => raws(p, b)), n = (seat: Seat, ...ks: string[]) => rs.filter((r) => r.seat === seat && ks.includes(r.key)).reduce((a, r) => a + r.n, 0), me = p.who, foe = across(me), good = (text: string) => ({ text, tone: "flat" as const }), hits = (text: string) => ({ text, tone: "hit" as const });
+  const ko = n(foe, "ko"); if (ko) return hits(ko > 1 ? `${ko} K.O.` : "K.O."); const hit = n(foe, "life>trash", "life>hand"); if (hit) return lost(hit, foe); const heal = n(me, "deck>life", "hand>life", "trash>life"); if (heal) return good(`+${lives(heal)}`);
+  const gone = n(foe, "board>trash", "board>hand", "board>deck", "board>life"); if (gone) return hits(`Via ${gone > 1 ? `${gone} carte` : "1 carta"}`);
   const down = rs.filter((r) => r.seat === foe && r.key.startsWith("power:-")).map((r) => Number(r.key.slice(6))); if (down.length) return good(`${more(Math.min(...down))} di potenza`);
   const took = n(me, "take", "trash>hand"); if (took) return good(took > 1 ? `${took} carte prese` : "1 carta presa"); const drew = n(me, "draw"); if (drew) return good(drew > 1 ? `${drew} carte pescate` : "1 carta pescata");
   const put = rs.filter((r) => r.seat === me && />(board|stage)$/.test(r.key)).reduce((a, r) => a + r.n, 0); if (put) return good(`+${cardsOf(put)} in campo`); const rest = n(foe, "rest"); if (rest) return good(`${rest} a riposo`); const don = n(me, "don+", "don+rested") - n(me, "don-"); if (don > 0) return good(`+${don} DON!!`);
-  if (p.looks.some((l) => l.pick && !l.took.length)) return { text: "Nessuna presa", tone: "bad" };
+  if ((only ? (only === p.beats.at(-1) || only.look ? p.looks : []) : p.looks).some((l) => l.pick && !l.took.length)) return { text: "Nessuna presa", tone: "flat" };
   return null;
 }
 const clash = (x: { attack: number; defense: number }) => `${pw(x.attack)} contro ${pw(x.defense)}`;
@@ -226,7 +229,7 @@ function line(p: Play, b: Beat, c: Cast, max: number): string {
       return used ? tail(by(c, seat, `{attiva} il Trigger di ${cardName(card)}`), seat) + (swing || (!fs.length && b === p.beats.at(-1) && !b.state.winner ? NOTHING : "")) : tail(by(c, seat, `non {usa} il Trigger e {prende} ${cardName(card)} in mano`), seat, kept);
     }
     case "effect": {
-      const first = b.moves[0]!, last = b.moves.at(-1)!.action, asked = b.moves.find((m) => m.before.pendingEffect) ?? first, from: string | undefined = (asked.action as any).sourceCardNumber ?? asked.before.pendingEffect?.sourceCardNumber, seat = asked.who, end = b.state.winner ? `: ${ending(b.state, c)}` : "", src = from ? cardName(from) : "", more = attached(b);
+      const first = b.moves[0]!, last = b.moves.at(-1)!.action, asked = b.moves.find((m) => m.before.pendingEffect) ?? first, from: string | undefined = (asked.action as any).sourceCardNumber ?? asked.before.pendingEffect?.sourceCardNumber, seat = asked.who, end = b.state.winner ? `: ${ending(b.state, c)}` : "", src = from ? origin(asked.before, from, (asked.action as any).sourceInstanceId ?? asked.before.pendingEffect?.sourceInstanceId) : "", more = attached(b);
       if (first.action.type === "attach-don") return `Altri ${more} DON!! ${toThe(c, p.main!, null)}: ora ${powerOf(b.state, p.main!)}`.replace(/^Altri 1 /, "Un altro ");
       if (fs.length) return `${src ? `${src}: ` : ""}${join(fs, c)}${swing}${end}`; const of = src ? ` l'effetto di ${src}` : " l'effetto", o = last.type === "resolve-effect" ? last.option : null;
       if (swing || end) return `${src || "Effetto"}${swing}${end}`; const one = o?.kind === "card" ? refOf(b.state, o.card.instanceId) ?? refOf(was, o.card.instanceId) : null; if (one) return by(c, seat, `{sceglie} ${the(c, one, null)}${src ? ` per${of}` : ""}`);
@@ -240,7 +243,7 @@ export function gist(p: Play, b: Beat, c: Cast): string | null {
   const src = asked!.before.pendingEffect?.sourceInstanceId, owner = b.kind === "do" ? p.who : b.kind === "trigger" ? first.before.pendingTrigger?.playerId ?? first.who : (src && refOf(asked!.before, src)?.seat) || asked!.who, rs: Raw[] = [];
   for (const r of raws(p, b)) { const kind = (k: string) => k.replace("+rested", "+").replace(/^give:.*/, "give"), x = /^(don\+|give:)/.test(r.key) ? rs.find((y) => kind(y.key) === kind(r.key) && y.seat === r.seat) : undefined; if (x) { x.n += r.n; x.things.push(...r.things); } else rs.push({ ...r, things: [...r.things] }); } // DON!! are counted together
   const said = rs.map((r) => ({ x: short(r, c, owner), w: r.key === "don-" ? 3.5 : word(r, c, p.who)?.w ?? 0 })).filter((y): y is { x: string; w: number } => y.x !== null).sort((x, y) => y.w - x.w);
-  if (said.length) { const [x, y] = said, two = y ? `${x!.x}, ${/^(K\.O\.|DON)/.test(y.x) || c[across(owner)].name && y.x.startsWith(c[across(owner)].name) ? y.x : /^(Pesc|Scart|Riattiv|Riprend|Prend|Mostr|Guard|Pag|Effetti)/.test(y.x) ? y.x.charAt(0).toLowerCase() + y.x.slice(1) : y.x}` : ""; return y && y.w > 0 && two.split(" ").length <= 5 && two.length <= 34 ? two : x!.x; }
+  if (said.length && b.kind === "do" && idle(p)) return `${said[0]!.x}, nessun effetto`; if (said.length) { const [x, y] = said, two = y ? `${x!.x}, ${/^(K\.O\.|DON)/.test(y.x) || c[across(owner)].name && y.x.startsWith(c[across(owner)].name) ? y.x : /^(Pesc|Scart|Riattiv|Riprend|Prend|Mostr|Guard|Pag|Effetti)/.test(y.x) ? y.x.charAt(0).toLowerCase() + y.x.slice(1) : y.x}` : ""; return y && y.w > 0 && two.split(" ").length <= 5 && two.length <= 34 ? two : x!.x; }
   if (rs.some((r) => word(r, c, p.who))) return null; if (b.kind === "do" && idle(p)) return "Nessun effetto visibile"; const last = b.moves.at(-1)!.action, o = last.type === "resolve-effect" ? last.option : null;
   if (o?.kind === "card") { const one = refOf(b.state, o.card.instanceId) ?? refOf(prior(p, b), o.card.instanceId); if (one) return cap(tell(c[asked!.who], `{sceglie} ${one.leader ? "il Leader" : clip(cardName(one.card))}`)); }
   if (b.kind === "effect" && o?.kind === "skip") return "Effetto non usato"; if (b.kind === "trigger" && first.action.type === "resolve-trigger" && first.action.optionId === "skip") return "Trigger non usato";
@@ -288,7 +291,7 @@ const blocker = (s: GameState, r: Pick<Ref, "seat" | "id">) => s.players[r.seat]
 /** Cards that still stand and could hit something, their power being enough. */
 const standing = (s: GameState, who: Seat): string[] => { if (s.winner || s.phase !== "main" || s.pendingEffect || s.activePlayer !== who || s.turnPlayerId !== who) return []; return [...new Set(getLegalActions(s, who).flatMap((a) => (a.type === "attack" && (a.attackPower ?? 0) >= (a.effectiveTargetPower ?? a.targetPower ?? 0) ? [a.attackerInstanceId] : [])))]; };
 /** What the attack itself sets off for the one who attacks, before any answer: "Shiki: pesca 2, scarta 1". */
-function sparks(p: Play, c: Cast): string { const from = p.beats.findIndex((b) => b.kind === "declare"), out: string[] = []; for (const b of p.beats.slice(from + 1)) { if (b.kind !== "effect") break; const m = b.moves.find((m) => m.before.pendingEffect), e = m?.before.pendingEffect, seat = e && refOf(m!.before, e.sourceInstanceId)?.seat; if (seat !== p.who) continue; const xs = raws(p, b).map((r) => short(r, c, p.who)).filter((x) => x !== null).slice(0, 3); if (xs.length) out.push(`${cardName(e!.sourceCardNumber)}: ${xs.map((x) => x.replace(/^(Pesc|Scart|Riattiv|Riprend|Prend|Mostr|Guard|Pag|Effetti)/, (v) => v.toLowerCase())).join(", ")}`); } return out.slice(0, 2).join("; "); }
+function sparks(p: Play, c: Cast): string { const from = p.beats.findIndex((b) => b.kind === "declare"), out: string[] = []; for (const b of p.beats.slice(from + 1)) { if (b.kind !== "effect") break; const m = b.moves.find((m) => m.before.pendingEffect), e = m?.before.pendingEffect, seat = e && refOf(m!.before, e.sourceInstanceId)?.seat; if (seat !== p.who) continue; const xs = raws(p, b).map((r) => short(r, c, p.who)).filter((x) => x !== null).slice(0, 3); if (xs.length) out.push(`${origin(m!.before, e!.sourceCardNumber, e!.sourceInstanceId)}: ${xs.map((x) => x.replace(/^(Pesc|Scart|Riattiv|Riprend|Prend|Mostr|Guard|Pag|Effetti)/, (v) => v.toLowerCase())).join(", ")}`); } return out.slice(0, 2).join("; "); }
 const turnOf = (t: Tale, p: Play) => t.turns.find((x) => x.first <= p.n && p.n <= x.last);
 /** Why the play makes sense, or what it cost: only facts that can be checked on the table, with both hands open. Often empty. */
 export function why(p: Play, t: Tale, c: Cast): string[] {
@@ -301,7 +304,7 @@ export function why(p: Play, t: Tale, c: Cast): string[] {
     }
     if (onLeader && life === 0 && k.outcome !== "win") out.push(`${were(0)}: se passava, la partita era finita`); if (k.outcome === "win") out.push(`${were(0)}: bastava un colpo a segno`);
     if (!stopped && k.outcome !== "void") {
-      const n = needs(k.attack, bare), gap = k.attack - bare, ask = gap ? `${pw(k.attack)} contro ${pw(bare)}: serviva un counter da oltre ${gap}, cioè almeno ${n}` : `${k.attack} contro ${bare}: a parità passa l'attacco, bastava un counter da 1000`, had = F.you ? "ne avevi" : `${F.name} ne aveva`, after = new Set(later.flatMap((x) => t.moves.slice(x.first, x.last + 1)).flatMap((m) => (m.who !== foe ? [] : m.action.type === "counter" ? [m.action.cardInstanceId] : m.action.type === "activate-counter-event" ? [m.action.eventInstanceId] : []))), // a lack is said only when nothing in that hand could have helped, nor does later in the turn
+      const n = needs(k.attack, bare), ask = k.counters.length ? `Servivano almeno ${n} di counter` : k.attack > bare ? `Serviva un counter da almeno ${n}` : "A parità passa l'attacco: bastava un counter da 1000", had = F.you ? "ne avevi" : `${F.name} ne aveva`, after = new Set(later.flatMap((x) => t.moves.slice(x.first, x.last + 1)).flatMap((m) => (m.who !== foe ? [] : m.action.type === "counter" ? [m.action.cardInstanceId] : m.action.type === "activate-counter-event" ? [m.action.eventInstanceId] : []))), // a lack is said only when nothing in that hand could have helped, nor does later in the turn
         event = hand.some((x) => !k.pool.some((y) => y.id === x.instanceId) && (after.has(x.instanceId) || printed.get(x.cardNumber)?.rules.hasCounterEvent));
       const stopper = t.moves.slice(p.first, p.last + 1).find((m) => m.before.phase === "block" && m.action.type === "pass"), able = stopper ? [...new Set(getLegalActions(stopper.before, stopper.who).flatMap((a) => (a.type === "block" ? [refOf(stopper.before, a.blockerInstanceId)!] : [])))] : [];
       if (n > 0) out.push(k.counters.length ? k.defense <= bare ? ask : `${ask}; ${F.you ? "ne hai" : `${F.name} ne ha`} messi ${k.defense - bare}` : k.reach >= n ? `${ask}; ${had} ${k.reach} in mano e non li ${F.you ? "hai" : "ha"} usati` : event ? ask : `${ask}; ${k.reach ? `${had} solo ${k.reach} in mano` : `${F.you ? "non ne avevi" : `${F.name} non ne aveva`} in mano`}`);
@@ -310,7 +313,7 @@ export function why(p: Play, t: Tale, c: Cast): string[] {
       const n = needs(k.attack, bare), all = k.defense - bare; if (k.counters.length && n && all > 0) out.push(`Servivano ${n} di counter: ${F.you ? "ne usi" : `${F.name} ne usa`} ${all} con ${cardsOf(k.counters.filter((x) => x.power > 0).length)}`);
       else if (k.counters.length) { /* the counters were not what stopped it */ }
       else if (k.blocker) out.push(`Il blocco basta da solo: ${k.defense} contro ${k.attack}, nessun counter speso`);
-      else if (k.declared < start) out.push(`L'attacco partiva già sotto: ${k.declared} contro ${start}${fired ? `, ma fa scattare ${fired}` : ""}`);
+      else if (k.declared < start) out.push(`L'attacco partiva già sotto: ${k.declared} contro ${start}${fired ? `, ma fa scattare ${fired.replace(/^Leader /, "il Leader ")}` : ""}`);
       else { const src = shields(p); if (src.length || k.defense > start || k.attack < k.declared) out.push(`Da ${pw(k.declared)} contro ${pw(start)} a ${clash(k)}${src.length ? ` con ${and(src)}` : " con gli effetti"}, senza counter`); }
     }
     if (!k.target.leader && k.target.id === k.aimed.id) {
@@ -338,6 +341,26 @@ export function why(p: Play, t: Tale, c: Cast): string[] {
   const n = p.to.players[me].deck.length; if (n <= 5 && p.from.players[me].deck.length > n && !p.to.winner) out.push(n === 1 ? "Resta 1 carta nel mazzo" : n ? `Restano ${n} carte nel mazzo` : "Non restano carte nel mazzo");
   return out.slice(0, 3);
 }
+
+/** The reasons that belong to one stop: of a battle at its result, of a card what it cost as it is played, the rest at the end. */
+export function whyAt(p: Play, b: Beat, t: Tale, c: Cast): string[] {
+  const result = p.beats.find((x) => x.kind === "result"), last = b === p.beats.at(-1); if (p.battle) return (result ? b === result : last) ? why(p, t, c) : [];
+  const first = b === p.beats.find((x) => x.kind === "do"); return !first && !last ? [] : why(p, t, c).filter((x) => (/^(Costa |Campo pieno)/.test(x) ? first : last));
+}
+/** The one thing to know of a battle when there is room for a line only: what the defender could have answered with. */
+export const note = (p: Play, c: Cast): string | null => { const k = p.battle, f = k && c[k.target.seat]; return k && f && ["life", "ko", "win"].includes(k.outcome) && !k.counters.length && k.reach >= needs(k.attack, k.bare) && k.reach ? `${f.you ? "Avevi" : `${f.name} aveva`} ${k.reach} di counter in mano` : null; };
+/** Who was K.O.'d in a play, and by what. */
+export function fallen(p: Play, c: Cast): string {
+  const k = p.battle, of = new Map<string, string[]>(), es = p.beats.flatMap((b) => b.events);
+  for (const x of p.ko) {
+    const e = es.find((e) => e.type === "character-ko" && e.cardInstanceId === x.id), src = e?.type === "character-ko" ? e.sourceCardNumber : undefined, own = x.seat === p.who ? ` ${c[x.seat].you ? "tuo" : `di ${c[x.seat].name}`}` : "";
+    const how = k?.outcome === "ko" && k.target.id === x.id ? (k.blocker?.id === x.id ? `, che blocca ${k.attacker.leader ? "il Leader" : cardName(k.attacker.card)}` : ` in attacco con ${k.attacker.leader ? "il Leader" : cardName(k.attacker.card)}`) : src ? ` con l'effetto di ${cardName(src)}` : " con un effetto";
+    of.set(how, [...(of.get(how) ?? []), cardName(x.card) + own]);
+  }
+  return [...of].map(([how, ns]) => `K.O. di ${row(ns, 4)}${how}`).join("; ");
+}
+/** What a search took, and with which card. */
+export function searched(p: Play, c: Cast): string { return cap(p.looks.filter((l) => l.pick).map((l) => tell(c[l.seat], l.took.length ? `{prende} ${row(l.took.map(cardName))} con ${cardName(l.source)}` : `non {prende} nulla con ${cardName(l.source)}`)).join("; ")); }
 
 // ---- the turn
 /** What the turn got or prevented, read from the table as it ends: cards that cannot attack next, cards left standing, a hand too short for what is coming. */
@@ -405,5 +428,9 @@ export function moments(t: Tale, c: Cast): Moment[] {
   for (const x of t.turns) { const p = t.plays[x.first]!, f = across(x.who), d = x.life[f][0] - x.life[f][1]; if (d < 2) continue; // the same Life cards are told once: by the attack that stands out, or else by the turn
     const told = all.filter((m) => m.lost === f && m.play >= x.first && m.play <= x.last); if (told.some((m) => m.w >= 60)) continue; for (const m of told) all.splice(all.indexOf(m), 1); add(p, "turn", `Turno ${x.turn}: ${c[f].you ? "perdi" : `${c[f].name} perde`} ${lives(d)}`, 40 + d * 6); }
   for (const x of t.turns) { const p = t.plays[x.first]!; add(p, "turn", `Turno ${x.turn} ${c[x.who].you ? "tuo" : `di ${c[x.who].name}`}`, x.turn / 100); } // only when little else happened
+  for (const m of [...all].sort((a, b) => a.play - b.play)) { // the same label twice in a turn is one moment; in a later turn it says so
+    const same = all.filter((x) => x.label === m.label).sort((a, b) => a.play - b.play); if (same.length < 2 || m !== same[0]) continue; const by = new Map<number, typeof same>(); for (const x of same) { const n = t.plays[x.play]!.turn; by.set(n, [...(by.get(n) ?? []), x]); }
+    let again = 0; for (const xs of by.values()) { again++; for (const x of xs.slice(1)) all.splice(all.indexOf(x), 1); xs[0]!.label += `${xs.length > 1 ? `, ${xs.length} volte` : ""}${again > 2 ? `, per la ${again}ª volta` : again > 1 ? ", di nuovo" : ""}`; }
+  }
   const max = Math.min(15, Math.max(8, all.filter((m) => m.w >= 30).length)); return all.sort((a, b) => b.w - a.w || a.play - b.play).slice(0, max).sort((a, b) => a.play - b.play).map(({ play, kind, label }) => ({ play, kind, label }));
 }
