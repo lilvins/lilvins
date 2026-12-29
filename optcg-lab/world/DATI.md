@@ -29,7 +29,8 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 | `force, off` | *(proposta, facoltativi)* forza su tutte le partite, media 1500, Bradley-Terry, e margine al 95%. Serve a dire chi è più forte: il punteggio premia chi ha vinto da poco |
 | `foes` | testo JSON `{ LEADER: [vinte, giocate] }`, fermo ad `at` |
 | `plans` | id delle strategie usate (`tactics.json`, campo `it` per il testo) |
-| `faults` | id dei difetti del bot (`faults.json`, campo `it` per il testo): 2 per il medio, 3 per il debole, nessuno per il forte |
+| `faults` | sempre vuoto dal 29 dicembre 2026 sera: nessun bot sbaglia apposta |
+| `sure` | quali dei suoi `plans` hanno un guadagno misurato e quindi cambiano il gioco; gli altri sono gusti e contano solo fra mosse che per il bot valgono quasi uguale |
 
 ## `w_play/Q` (Q = parte intera di ms / 900000: un quarto d'ora)
 `{ v:1, games: [ ... ] }`, le partite che iniziano in quel quarto d'ora:

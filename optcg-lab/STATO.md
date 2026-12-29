@@ -305,7 +305,7 @@ Miglioramento non dimostrato. Il self-play si ferma al giro 21 e si passa alle l
 
 Un'ora di 3 processori per ciascuno, 50 minuti di lezioni e il resto di allenamento, dai pesi del giro 21, con le stesse impostazioni. Poi 2.400 partite di sviluppo contro quei pesi, con gli stessi semi per i due. Si tiene quello che vince di più. Se distano meno di 1,5 punti decide il guadagno medio sulle lezioni tenute da parte, di entrambi i maestri. Termine di paragone: un'ora di self-play, cioè circa 20 giri, ha dato +0,8 ±1,4 contro W.
 
-`lessons-test.ts` con il maestro del turno intero: 60 decisioni e 27 turni, nessuna dipendenza dalle carte nascoste; chi bara è stato scoperto in 59 su 60 e in 22 su 22. Sono solo 9 Leader: va rifatto più largo.
+`lessons-test.ts` con tutti e due i maestri: 300 decisioni e 109 turni interi, 68 Leader, nessuna dipendenza dalle carte nascoste. Chi bara è stato scoperto in 272 decisioni su 300 e in 90 turni su 90.
 
 Più tentativi, più severità: al tentativo k l'intervallo lascia fuori 0,05 · 6 / (π² k²), quindi il primo è al 97%. Ogni tentativo, anche fallito, resta in `versions.json`. Un solo esame per candidata.
 
@@ -348,3 +348,14 @@ Difetto visto in partita: il bot dà DON!! a X, poi attacca prima con Y. L'avver
 - `both` è confermata se il suo intervallo al 95% sta tutto sopra lo zero, scartata se sta tutto sotto; altrimenti il guadagno non si vede e lo si dice.
 - `defer`, `idle` e `commit` si riportano con l'intervallo corretto per 3 prove (z = 2,39) e non decidono niente da sole.
 - Se passa, vale per la rete senza ricerca: sul bot dello sparring, che pianifica il turno, va rimisurata.
+
+## Tutti i bot al massimo (29 dicembre 2026, sera)
+
+L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti voluti o tollerati: 68 bot su 162 avevano difetti apposta; 114 avevano uno stile che forzava le mosse (attaccare quasi solo il Leader costa 14,5 punti, pulire sempre il campo 19,5); e tutti giocavano la mossa preferita dalla rete, senza pianificare il turno.
+
+- Difetti tolti, tutti "forte". `faults.ts` resta per lo sparring e per rifare le misure vecchie.
+- Le partite che si vedono sul sito le gioca il pianificatore di turno (`plan.ts`, 8 modi), che batteva la rete da sola nel 59,6% ±5,6 con 16 modi. Con 8 modi non è misurato.
+- Costo, 16 partite su 4 processori: 173 s con 8 modi, 311 s con 16. Il mondo mostra circa 170 partite l'ora, quindi 8.
+- Una strategia cambia il gioco solo se ha un guadagno misurato (`sure`). Tutto il resto è gusto: decide solo fra mosse vicine alla migliore (`NEAR`: 0,7 sulla rete sola, 1,5 sul punteggio del pianificatore, circa un punto di vittorie).
+- Le partite già scritte e non ancora viste si rigiocano (`tick.py cut`).
+- **Da misurare:** quanto costano i gusti (`world/taste.py`, criterio in MATCHUP.md). Fino ad allora non si può dire che non costano niente.
