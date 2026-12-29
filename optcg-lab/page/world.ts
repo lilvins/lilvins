@@ -1,8 +1,8 @@
 // The page of the world of bots: the ranking, one bot at a time, and every match played again on the engine with both hands open. Reads world.json and cups/N.json, written by colony_pack.py.
 import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
-import { cardName, say } from "./say.js"; import { tells } from "./seen.js"; import { orderOf } from "./live-order.js";
-import { pictures } from "./pictures.js"; import { BUILT } from "../built.js"; declare const __ART_FILES__: string[];
+import { cardName, say } from "./say.js"; import { tells } from "./seen.js"; import { orderOf } from "./live-order.js"; import { mondo } from "./mondo.js";
+import { pictures } from "./pictures.js"; import { BUILT } from "../built.js"; declare const __ART_FILES__: string[]; declare const __PLANS__: Record<string, string>;
 type List = Record<string, number>; type Row = [cup: number, k: number, round: string, a: string, b: string, first: 0 | 1, won: -1 | 0 | 1, turns: number, lifeA: number, lifeB: number];
 interface Bot { id: string; name: string; leader: string; style: string; level: string; trust?: number; says: string[]; deck: List; elo: number; off: number; hist: number[]; w: number; n: number; titles: number; finals: number; start: { first: [number, number]; second: [number, number] }; foes: Record<string, [number, number]>; did: Record<string, number>; curve: Record<string, [string, number][]> }
 interface World { bots: Bot[]; mean: Record<string, number>; cups: [number, string, string[]][]; matches: Row[] }
@@ -21,7 +21,7 @@ const link = (b: Bot) => `<a href="#bot-${b.id}">${esc(b.name)}</a>`, leaders = 
 
 function home() {
   const gap = Math.round(1.41 * [...W.bots].sort((a, b) => a.off - b.off)[W.bots.length >> 1]!.off), top = W.bots[0]!, last = W.cups.at(-1)!, tot = W.matches.length;
-  app.innerHTML = `<aside id="strip" hidden></aside><header class="sea"><div class="in hero"><div><h1>Il mondo dei bot</h1><p class="big">${W.bots.length} bot, ${W.cups.length} coppe, ${tot.toLocaleString("it")} partite. In testa c'è <b>${esc(top.name)}</b> con ${esc(deckName(top.leader))}.</p>
+  app.innerHTML = `<aside id="strip" hidden></aside><header class="sea"><div class="in hero"><div><h1>${M.world.ready ? "Archivio delle coppe" : "Il mondo dei bot"}</h1><p class="big">${W.bots.length} bot, ${W.cups.length} coppe, ${tot.toLocaleString("it")} partite. In testa c'è <b>${esc(top.name)}</b> con ${esc(deckName(top.leader))}.</p>
     <dl><div><dt>Vittorie di ${esc(top.name)}</dt><dd>${pc(top.w, top.n)}</dd></div><div><dt>Coppe vinte</dt><dd>${top.titles}</dd></div><div><dt>Ultima coppa</dt><dd class="word">${esc(by.get(last[1])!.name)}</dd></div></dl><p><a class="go" href="#sparring">Gioca contro il bot</a> <a class="go two" href="#bot-${top.id}">Apri ${esc(top.name)}</a> <a class="go two" href="#cup-${last[0]}">Guarda l'ultima coppa</a></p></div>${pic(top.leader, "", "lead")}</div></header>
   <section class="in"><h2>Classifica</h2><div class="tools"><label>Mazzo <select id="lead"><option value="">Tutti</option>${leaders().map((l) => `<option value="${l}">${esc(deckName(l))}</option>`).join("")}</select></label><label>Stile <select id="style"><option value="">Tutti</option>${[...new Set(W.bots.map((b) => b.style))].sort().map((x) => `<option value="${x}">${cap(x)}</option>`).join("")}</select></label></div><ol class="rank" id="rank"></ol><p class="lvl">La forza tiene conto di chi hai battuto, su tutte le partite: 100 punti in più vogliono dire vincere circa 64 partite su 100. Fra due bot a meno di ${gap} punti l'uno dall'altro non si può dire chi sia più forte.</p></section>
   <section class="in"><h2>Come vanno i mazzi</h2><p>Vittorie di tutti i bot che giocano quel Leader, contro tutti gli altri. La linea nera segna il 50%.</p><div class="bars">${leaders().map((l) => { const x = W.bots.filter((b) => b.leader === l); return [l, x.reduce((a, b) => a + b.w, 0), x.reduce((a, b) => a + b.n, 0), x.length] as const; }).sort((a, b) => b[1] / b[2] - a[1] / a[2]).map(([l, w, n, k]) => bar(`${esc(deckName(l))} <small>${k} bot</small>`, w, n)).join("")}</div></section>
@@ -111,7 +111,7 @@ function take(x: any): boolean {
 const shown = (l: Leg, g: OnAir) => Math.floor((clock() - l.from) / l.pace), done = (l: Leg, g: OnAir) => shown(l, g) >= g.n, wait = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); return s >= 5400 ? `${Math.round(s / 3600)} ore` : s >= 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s` : `${s} s`; };
 /** Where the tournament is now, in words. */
 function state() { const t = clock(), end = legs.at(-1)!, now = legs.find((l) => t >= l.from && t < l.to), next = legs.find((l) => l.from > t), on = now ? now.games.filter((g) => !done(now, g)).length : 0; return { now, next, over: t >= end.to, text: t >= end.to ? `Finito. Ha vinto ${who(end.games[0]!.m.won ? end.games[0]!.m.b : end.games[0]!.m.a).name}.` : now ? `${stage(now.name)}${ROUND[now.name] ? "" : " di 5"}: ${on === 1 ? "una partita" : `${on} partite`} in corso.` : `${stage(next!.name)} fra ${wait(next!.from - t)}.` }; }
-const tick = (f: () => void) => { f(); const id = window.setInterval(f, 500); stop = () => clearInterval(id); };
+const tick = (f: () => void, ms = 500) => { f(); const id = window.setInterval(f, ms); stop = () => clearInterval(id); };
 function set(q: string, h: string) { const e = app.querySelector<HTMLElement & { was?: string }>(q); if (e && e.was !== h) { e.was = h; e.innerHTML = h; } }
 function onair() {
   if (!L) { app.innerHTML = `<div class="in"><h1>Torneo in diretta</h1><p id="none">Cerco il torneo…</p><p><a href="#">Torna alla classifica</a></p></div>`; const id = window.setTimeout(() => set("#none", "Nessun torneo in programma."), 10000); stop = () => clearTimeout(id); return; }
@@ -134,8 +134,8 @@ function liveMatch(k: number) {
 }
 /** The strip on the front page. */
 function strip() { const e = app.querySelector<HTMLElement>("#strip"); if (!e) return; const f = () => { e.hidden = !L; if (L) set("#strip", `<div class="in"><p><b>${esc(L.title)}</b> <span>${esc(state().text)}</span></p><a class="go" href="#live">${state().over ? "Rivedilo" : "Guarda la diretta"}</a></div>`); }; tick(f); }
-async function listen() {
-  const db = await (window as any).claude?.use?.("db"); if (!db) return; const got = (s: any) => { if (s?.exists && take(s.data())) { const h = location.hash; if (h.startsWith("#live") || app.querySelector("#strip")) route(); } };
+async function listen(db: any) {
+  if (!db) return; const got = (s: any) => { if (s?.exists && take(s.data())) { const h = location.hash; if (h.startsWith("#live") || app.querySelector("#strip")) route(); } };
   try { const d = db.doc("live/now"); if (d.onSnapshot) d.onSnapshot(got, () => undefined); else got(await d.get()); } catch { /* the rest of the site works without it */ }
 }
 const big = document.querySelector<HTMLDialogElement>("#big")!; big.onclick = () => big.close();
@@ -161,10 +161,18 @@ async function sparring() {
     table = "here"; if (location.hash !== "#sparring") part("world");
   } catch (e) { table = "no"; for (const s of theirs) s.remove(); theirs = []; part("world"); if (location.hash === "#sparring") app.innerHTML = `<p class="in">Non riesco ad aprire lo sparring: ${esc(e instanceof Error ? e.message : String(e))}. Ricarica la pagina.</p>`; }
 }
+// ---- the living world, when the store holds one; until then the first page is the archive of the old cups
+const M = mondo({ app, esc, img, pic, bar, foot, built: BUILT, plan: (x) => __PLANS__[x], beat: tick, onAir: () => { if (!L) return null; const s = state(); return { title: L.title, text: s.text, past: s.over && clock() - legs.at(-1)!.to > 3 * 3600_000 }; } }); let waiting = false;
+async function wake() {
+  const use = (window as any).claude?.use; if (!use) return; waiting = true; const late = new Promise<null>((ok) => setTimeout(() => ok(null), 12_000)); let db: any = null;
+  const all = (async () => { db = await use("db"); return !!db && (await M.open(db)); })().catch(() => false), show = () => { const was = waiting; waiting = false; document.querySelectorAll<HTMLElement>("nav [data-live]").forEach((a) => { a.hidden = !M.world.ready; }); if (was || M.world.ready) route(); };
+  void Promise.race([all, late]).then(async (ok) => { show(); if (ok === null && (await all)) show(); }); void all.then(() => listen(db)).catch(() => undefined);
+}
+const OLD = /^#(match|cup|live|archivio)\b/;
 function route() {
-  stop(); stop = () => {}; if (location.hash === "#sparring") return void sparring(); part("world"); if (location.hash === "#lavori") { scrollTo(0, 0); return void jobs(); } const [k, x, y, z] = location.hash.slice(1).split("-"), b = by.get(x ?? ""), m = W.matches.find((r) => r[0] === Number(x) && r[1] === Number(y)); scrollTo(0, 0);
+  stop(); stop = () => {}; M.leave(); if (location.hash === "#sparring") return void sparring(); part("world"); if (location.hash === "#lavori") { scrollTo(0, 0); return void jobs(); } if (!OLD.test(location.hash) && (waiting || M.world.ready)) { scrollTo(0, 0); if (waiting) { app.innerHTML = `<p class="in" role="status">Carico la ladder…</p>`; return; } if (M.go(location.hash)) return; } const [k, x, y, z] = location.hash.slice(1).split("-"), b = by.get(x ?? ""), m = W.matches.find((r) => r[0] === Number(x) && r[1] === Number(y)); scrollTo(0, 0);
   if (k === "live") { if (x) liveMatch(Number(x)); else onair(); } else if (k === "bot" && b) bot(b); else if (k === "cup" && W.cups.some((c) => c[0] === Number(x))) cup(Number(x)); else if (k === "match" && m) void match(m, z ?? ""); else home();
 }
 try {
-  const r = await fetch("world.json"); if (!r.ok) throw new Error(`dati non trovati (${r.status})`); W = await r.json(); by = new Map(W.bots.map((b) => [b.id, b])); addEventListener("hashchange", route); route(); void listen().catch(() => undefined);
+  const r = await fetch("world.json"); if (!r.ok) throw new Error(`dati non trovati (${r.status})`); W = await r.json(); by = new Map(W.bots.map((b) => [b.id, b])); addEventListener("hashchange", route); void wake(); route();
 } catch (e) { app.innerHTML = `<p class="in">Non riesco a caricare il mondo: ${esc(e instanceof Error ? e.message : String(e))}. Ricarica la pagina.</p>`; }
