@@ -17,7 +17,7 @@ export interface Group { id: string; name: string; motto?: string; color?: strin
 export interface Season { n: number; title: string; at: number; start: number; end: number; limits: string[]; sections: { h: string; text: string[]; top?: number; leaders?: string[]; games?: { id: string; why: string }[]; tests?: { id: string; leader: string; diff: number; low: number; high: number; games: number; verdict: string }[] }[]; table: [id: string, elo: number, games: number, won: number, began: number][]; leaders: [leader: string, games: number, won: number, low: number, high: number][] }
 export interface Slip { id: string; match: string; move: number; turn?: number; bot: string; leader?: string; kind: string; did: string; better: string; why?: string; cost?: number | null; low?: number | null; high?: number | null; sure: boolean; end: number; at: number }
 /** A marathon. `rounds`: the turns begun by now whose matches are written; `late`: a turn that should have begun and has no matches yet; `end`: when it should end. */
-export interface Event { id: string; title: string; start: number; end: number; count: number; bots: number; rounds: { n: number; start: number; end: number }[]; late: number | null; over: boolean; final: [id: string, elo: number, won: number, foes: number][] | null }
+export interface Event { id: string; title: string; start: number; end: number; count: number; bots: number; rounds: { n: number; start: number; end: number }[]; late: number | null; /** the turn to come */ next: { n: number; start: number } | null; over: boolean; final: [id: string, elo: number, won: number, foes: number][] | null }
 export interface Place { id: string; elo: number; games: number; won: number; foes: number; pos: number }
 export const QUARTER = 900_000, SIX = 21_600_000, DAY = 86_400_000, quarter = (ms: number) => Math.floor(ms / QUARTER), six = (ms: number) => Math.floor(ms / SIX);
 /** The quarter of an hour a match belongs to, from its id. */
@@ -63,13 +63,14 @@ export class World {
   }
   /** Every match begun by now among those loaded, the latest first. */
   games(): Game[] { return [...this.byId.values()].map((g) => this.show(g)).filter((g): g is Game => !!g).sort((x, y) => y.start - x.start || (x.id < y.id ? 1 : -1)); }
+  private book(p: Person) { let k = this.lists.get(p); if (!k) this.lists.set(p, (k = { hist: list(p.hist), last: list(p.last) })); return k; }
   /** The ladder at this moment. `hist` and `last` hold the near future too: only what is past is read. */
   ladder(): Row[] {
-    const t = this.now(), live = new Map<string, Game>(), h = hourIn(t); for (const g of this.byId.values()) if (g.start <= t && t < g.end) { const s = this.show(g)!; live.set(g.a, s); live.set(g.b, s); }
-    const rows = [...this.names.values()].flatMap((p) => { let k = this.lists.get(p); if (!k) this.lists.set(p, (k = { hist: list(p.hist), last: list(p.last) })); const since = this.state?.seasonStart ?? 0, known = k.hist.filter((x) => x[0] <= t), line = known.slice(Math.max(0, known.findLastIndex((x) => x[0] <= since))), now = line.at(-1); if (!now) return []; const last = k.last.filter((x) => x[0] <= t && x[0] > since).sort((x, y) => y[0] - x[0]), decks = (p.decks ?? []).filter((d) => d.from <= t).map((d) => (d.to && d.to > t ? { ...d, to: null } : d));
+    const t = this.now(), live = new Map<string, Game>(), h = hourIn(t), e = this.event(), /* on equal points, in the order of the marathon: one table, not two */ tie = new Map(e && e.start <= t ? this.places(e).map((p) => [p.id, p.pos]) : []); for (const g of this.byId.values()) if (g.start <= t && t < g.end) { const s = this.show(g)!; live.set(g.a, s); live.set(g.b, s); }
+    const rows = [...this.names.values()].flatMap((p) => { const k = this.book(p), since = this.state?.seasonStart ?? 0, known = k.hist.filter((x) => x[0] <= t), line = known.slice(Math.max(0, known.findLastIndex((x) => x[0] <= since))), now = line.at(-1); if (!now) return []; const last = k.last.filter((x) => x[0] <= t && x[0] > since).sort((x, y) => y[0] - x[0]), decks = (p.decks ?? []).filter((d) => d.from <= t).map((d) => (d.to && d.to > t ? { ...d, to: null } : d));
       let streak = 0; for (const x of last) { if (x[2] !== "ranked") continue; const s = x[4] === 1 ? 1 : x[4] === 0 ? -1 : 0; if (!s || streak * s < 0) break; streak += s; } const before = line.filter((x) => x[0] <= t - DAY).at(-1) ?? line[0]!;
       const { force, off, ...q } = p, /* the matches played to place everybody count for the strength */ weighed = (now[2] ?? 0) + (2 * (this.state?.placement ?? 0)) / (this.names.size || 1); return [{ ...q, ...(weighed >= FEW && force ? { force, off } : {}), elo: now[1], games: now[2] ?? 0, won: now[3] ?? 0, peak: Math.max(...line.map((x) => x[1])), line, past: last, decks, streak, pos: 0, day: Math.round(now[1] - before[1]), now: live.get(p.id) ?? null, here: live.has(p.id) || list<[number, number]>(p.hours).some(([a, b]) => (a <= b ? h >= a && h < b : h >= a || h < b)) }];
-    }).sort((x, y) => y.elo - x.elo || (x.id < y.id ? -1 : 1)); rows.forEach((r, i) => (r.pos = i + 1)); return rows;
+    }).sort((x, y) => y.elo - x.elo || (tie.get(x.id) ?? 0) - (tie.get(y.id) ?? 0) || (x.id < y.id ? -1 : 1)); rows.forEach((r, i) => (r.pos = i + 1)); return rows;
   }
   messages(room?: string): Message[] { const t = this.now(); return [...this.talk.values()].flat().filter((m) => m.at <= t && (!room || m.room === room)).sort((x, y) => x.at - y.at); }
   private test(d: any): Test | null { const t = this.now(); if (d.start > t) return null; const { diff, low, high, verdict, next, end, all, ...open } = d; return t >= end ? { ...open, end, diff, low, high, verdict, next, all, over: true } : { ...open, over: false }; }
@@ -89,13 +90,13 @@ export class World {
   event(): Event | null {
     const t = this.now(), l = [...this.events.values()].sort((x, y) => y.start - x.start), s = this.state?.event, d = s && !this.events.has(s.id) ? s : l[0]; if (!d) return null;
     const begun = (d.rounds ?? []).filter((r: any) => r.start <= t), there = begun.filter((r: any) => r.games?.length), over = t >= d.end && Array.isArray(d.final);
-    return { id: d.id, title: d.title, start: d.start, end: d.end, count: d.turns, bots: this.state?.bots ?? this.names.size, rounds: there.map(({ n, start, end }: any) => ({ n, start, end })), late: begun.length > there.length ? begun[there.length].n : null, over, final: over ? d.final : null };
+    return { id: d.id, title: d.title, start: d.start, end: d.end, count: d.turns, bots: this.state?.bots ?? this.names.size, rounds: there.map(({ n, start, end }: any) => ({ n, start, end })), late: begun.length > there.length ? begun[there.length].n : null, over, next: (({ n, start }: any = {}) => (n ? { n, start } : null))((d.rounds ?? []).find((r: any) => r.start > t)), final: over ? d.final : null };
   }
   /** The table of a marathon at this moment: ladder points, then wins, then the points of the opponents met. Once it is over, the one that was written. */
-  places(e: Event): Place[] {
+  places(e: Event, at = this.now()): Place[] {
     if (e.final) return e.final.filter((x) => this.names.has(x[0])).map(([id, elo, won, foes], i) => ({ id, elo, won, foes, games: e.count, pos: i + 1 }));
-    const to = Math.min(this.now(), e.end), l = [...this.names.values()].flatMap((p) => { const h = list<[number, number, number, number]>(p.hist).filter((x) => x[0] <= to), a = h.filter((x) => x[0] <= e.start).at(-1) ?? h[0], z = h.at(-1); return a && z ? [{ id: p.id, elo: z[1], games: (z[2] ?? 0) - (a[2] ?? 0), won: (z[3] ?? 0) - (a[3] ?? 0), foes: 0, pos: 0 }] : []; }), of = new Map(l.map((x) => [x.id, x.elo]));
-    for (const x of l) { const met = list<Past>(this.names.get(x.id)!.last).filter((g) => g[2] === "ranked" && g[0] > e.start && g[0] <= to).map((g) => of.get(g[3])).filter((n): n is number => n !== undefined); x.foes = met.length ? met.reduce((a, b) => a + b, 0) / met.length : 0; }
+    const to = Math.min(at, this.now(), e.end), l = [...this.names.values()].flatMap((p) => { const h = this.book(p).hist.filter((x) => x[0] <= to), a = h.filter((x) => x[0] <= e.start).at(-1) ?? h[0], z = h.at(-1); return a && z ? [{ id: p.id, elo: z[1], games: (z[2] ?? 0) - (a[2] ?? 0), won: (z[3] ?? 0) - (a[3] ?? 0), foes: 0, pos: 0 }] : []; }), of = new Map(l.map((x) => [x.id, x.elo]));
+    for (const x of l) { const met = this.book(this.names.get(x.id)!).last.filter((g) => g[2] === "ranked" && g[0] > e.start && g[0] <= to).map((g) => of.get(g[3])).filter((n): n is number => n !== undefined); x.foes = met.length ? met.reduce((a, b) => a + b, 0) / met.length : 0; }
     l.sort((x, y) => y.elo - x.elo || y.won - x.won || y.foes - x.foes || (x.id < y.id ? -1 : 1)); l.forEach((x, i) => (x.pos = i + 1)); return l;
   }
   teams(): Group[] { return this.groups.filter((g) => (g.born ?? 0) <= this.now()); }
