@@ -26,6 +26,7 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 | `hist` | testo JSON `[[ms, elo, partite, vinte], ...]`, al massimo circa 200 punti. **Contiene anche il futuro**: vale l'ultimo punto con `ms` passato. Da qui escono punteggio, partite, vittorie, massimo raggiunto. Il primo punto è il piazzamento |
 | `last` | testo JSON `[[fine, id partita, kind, avversario, esito], ...]`, le ultime 30, `esito`: 1 vinta, 0 persa, -1 senza vincitore. Contiene anche il futuro: si filtra su `fine` |
 | `decks` | le versioni del mazzo, la più recente per ultima: `[{ key, name, from, to, games, won, change?, test?, taught? }]`, al massimo 12. Il mazzo di adesso è l'ultimo con `from` passato; le carte sono in `w_decks`. `taught`: chi gli ha insegnato il cambio |
+| `force, off` | *(proposta, facoltativi)* forza su tutte le partite, media 1500, Bradley-Terry, e margine al 95%. Serve a dire chi è più forte: il punteggio premia chi ha vinto da poco |
 | `foes` | testo JSON `{ LEADER: [vinte, giocate] }`, fermo ad `at` |
 | `plans` | id delle strategie usate (`tactics.json`, campo `it` per il testo) |
 

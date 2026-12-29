@@ -181,7 +181,7 @@ class World:
         m = i["sum"] / i["n"]; h = 1.96 * math.sqrt(max(i["sq"] / i["n"] - m * m, 0) / (i["n"] - 1)); return m, m - h, m + h
     def session(self, t, g):
         """Some members of a group meet, try one idea with many quick matches and show a few of them."""
-        here = [self.by[m] for m in g["members"] if self.by[m]["busy"] <= t and self.online(self.by[m], t)]
+        here = [self.by[m] for m in g["members"] if self.by[m]["busy"] <= t + 8 * MIN and self.online(self.by[m], t)] # those who are about to finish a match are waited for
         if len(here) < 2: return False
         here.sort(key=lambda b: (b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0]; i = self.think(b)
         if not i: return False
@@ -196,7 +196,7 @@ class World:
         sm = sum(look) / len(look); sh = 1.96 * float(np.std(look, ddof=1)) / math.sqrt(len(look)); looks = i["looks"] = i.get("looks", 0) + 1; z = {1: 1.0, 2: 1.15, 3: 1.25}.get(looks, 1.35) # looking again and again finds good news by chance: the bar rises
         half = (high - low) / 2; good = fresh and m - z * half > 0; bad = not fresh or (i["n"] >= 360 and high < 0.03) or high < 0
         verdict = "tenuta" if good else "scartata" if bad else "incerta"; i["state"] = "buona" if good else "smentita" if (fresh and high < 0) else i["state"] if fresh else "scartata"
-        who = [b] + here[1:self.r.choice([2, 3, 4])]; start = t; names = []; at = t + self.r.randint(60, 180) * 1000
+        who = [b] + here[1:self.r.choice([2, 3, 4])]; start = t = max(t, *(x["busy"] for x in who)); names = []; at = t + self.r.randint(60, 180) * 1000
         for k in range(self.r.choice([1, 2, 2, 3])):
             p = who[1 + k % (len(who) - 1)]; x = self.bench.play([dict(id=self.seed(at), a=self.side(b, cards, plans), b=self.side(p))])[0]
             s = self.show(at, b, p, x, "test", ca=cards, test=T); self.lately(s); names.append(s["id"]); at = s["end"] + 45_000
@@ -333,7 +333,8 @@ def write(W, out, now, keepdrop=False):
     for c, d in W.cups.items():
         if d.get("new", True): docs[f"w_cups/{c}"] = {k: v for k, v in d.items() if k != "new"}
     W.cups = {c: dict(d, new=False) for c, d in W.cups.items()}
-    if os.path.exists(HERE + "/lab.json"): docs["w_lab/now"] = dict(load(HERE + "/lab.json"), v=1, bot=W.ver)
+    lab = load(HERE + "/lab.json"); lab.pop("about"); exams = load(LAB + "/versions.json")["versions"] if os.path.exists(LAB + "/versions.json") else []
+    docs["w_lab/now"] = dict(lab, v=1, bot=W.ver, versions=lab["versions"] + [e for e in exams if e.get("games")])
     docs["w_groups/all"] = dict(v=1, groups=[{k: v for k, v in g.items() if k != "next"} for g in W.groups])
     docs["w_now/state"] = dict(v=1, at=now, until=W.until, bot=W.ver, rules=W.rules, season=W.season, seasonEnds=W.seasonEnds, start=W.start, placement=W.start_games, next=W.next, bots=len(W.bots))
     docs["w_lab/ideas"] = dict(v=1, at=now, ideas=sorted(W.shown.values(), key=lambda i: -i["games"])[:200], moves=W.moves[-300:])

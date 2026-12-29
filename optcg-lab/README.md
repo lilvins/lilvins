@@ -17,6 +17,7 @@ python3 twin.py 1000 seme random       # stesse partite su open-optcg e sul cont
 ./tests.sh                             # test dell'Arbitro, poi quelli di open-optcg e i nostri (lungo; ONLY_REFEREE=1 per i soli test dell'Arbitro)
 ./run.sh hidden-test.ts 40             # il bot vede solo ciò che vedrebbe un giocatore? (esce con errore se no)
 ./run.sh mind-test.ts 10               # e il giocatore che pianifica i turni?
+./run.sh memory-test.ts 40             # cosa ricorda il bot delle carte finite sotto il mazzo, e solo ciò che un giocatore ricorderebbe
 ./run.sh imagine-test.ts 40            # e la ricerca in avanti? Le posizioni immaginate non devono dipendere dalle carte nascoste vere
 python3 arena.py net rules 400 seme    # bot contro bot sui 10 leader: random, rules (regole di open-optcg), net (la rete), search:worlds=4,... (rete e ricerca)
 ./run.sh parity.ts 100                 # la rete in ONNX sceglie come l'originale
@@ -37,6 +38,8 @@ In `twin.py`, una partita che differisce viene rigiocata con una ricerca più la
 - `rust.ts`: fa giocare un bot di `optcg-engine` sul tavolo di open-optcg.
 - `net.ts`, `export_onnx.py`, `parity.ts`: la rete `model-v71-ppo` di open-optcg in ONNX. I pesi non sono nel repo. `model.py`: la stessa rete in PyTorch, per allenarla.
 - `imagine.ts`, `imagine-test.ts`: posizioni possibili dal punto di vista di un giocatore, con una lista avversaria probabile. `search.ts`: la ricerca in avanti. `arena.ts`, `arena.py`: le partite tra bot.
+- `memory.ts`, `memory-test.ts`: le carte messe in fondo al mazzo, o guardate e lasciate lì, restano note con la loro posizione finché il mazzo non viene mescolato. Si aggiorna con `advance` a ogni mossa di una partita vera; chi fa giocare un bot che immagina deve usarla al posto di `applyOfferedAction`. `plan:recall=0` la spegne.
+- `what-if.ts`: una scelta di una partita salvata, ogni alternativa giocata fino in fondo dalle stesse posizioni immaginate.
 - `fastnet/`: la stessa rete scritta in C per i processori Intel con AMX: 0,7-0,9 ms a decisione contro 4-5 di ONNX. `core.h` è il calcolo, `fastnet.c` lo collega a Node, `train.c` aggiunge il gradiente per l'allenamento. Senza AMX, o con `SLOWNET=1`, si usa ONNX.
 - `selfplay.ts`, `ppo.py`, `fast.py`: l'allenamento per self-play contro una lega di versioni passate. `grad_test.py` controlla il gradiente contro PyTorch. Tre cose che contano: la versione salvata è la media dei pesi lungo il percorso (`slow`), parte delle partite segue per qualche turno abitudini casuali (`habit`: "gioca spesso questa carta", "non restituire mai DON!!") per scoprire strategie rare, e le liste sono variate di 1-4 carte (`twist`). `average.py` fa la media di più reti.
 - `ways` in `selfplay.ts`: ogni turno viene giocato in quattro modi dalla stessa posizione e i risultati si confrontano tra loro, così fortuna di pescata e stime sbagliate si annullano (`vine-test.ts` misura quanto).
