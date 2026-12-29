@@ -133,3 +133,9 @@ Avviata il 29 dicembre 2026 su scelta dell'utente anche se la fase 3 non è supe
 - Superato se la differenza contro i sei avversari affidabili (Rocks, Buggy, Luffy ST10, Luffy OP13, Robin, Law) ha l'intervallo al 95% tutto sopra lo zero. Riportiamo anche la differenza contro tutto il campo.
 - Pilota: la rete senza ricerca, da entrambe le parti. Un miglioramento vale per come gioca il bot; va confermato con partite vere.
 - Dopo circa un'ora, prima di qualunque misura finale, la ricerca è ripartita: la lista di partenza è ora quella del 1º posto al regional di Parigi (12 dicembre 2026), che differisce per una sola carta dalla precedente. Criterio invariato, seme finale nuovo.
+
+## Pagina di sparring e letale (29 dicembre 2026)
+
+- La pagina online mostra ogni mossa del bot con la carta e una frase, usa il tavolo con le animazioni e, a fine partita, tutte le carte viste in ogni ricerca (prese, prendibili, non valide). Le immagini si aggiungono solo in locale (`--art`) e non stanno nel repo.
+- Liste fisse: Franky 1º a Parigi (12 dicembre), Buggy Top 4 a un regional del 29 novembre. Hope (EB02-031) è coperta da tre test nuovi dell'Arbitro sul testo ufficiale, ma non è nel motore di controllo e la rete non si è allenata a giocarla.
+- Letale: il bot non ha ancora un controllo dedicato. Il pianificatore prova 16 modi di giocare il turno in poche mani immaginate, quindi può mancare una linea vincente. Studiato OPTCGLab (optcglab.com): prova ogni ordine di attacco contro ogni mano possibile contata per counter 0/1000/2000, con difesa ottima. Per sua stessa dichiarazione non modella eventi counter, effetti delle carte e contrattacco. Da riprendere: ordini di attacco completi e mani pesate; da aggiungere, con il nostro motore: eventi counter, blocker, Trigger ed effetti veri.

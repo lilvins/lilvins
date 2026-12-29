@@ -39,3 +39,11 @@ form.sp-card{display:grid;gap:1.1rem}
 .sp input[type=file]{color:var(--soft);font:inherit;max-width:100%}
 @media (max-width:34rem){.sp-games li .sp-two{grid-column:2}}
 .sp-toast{position:fixed;inset:auto 1rem 1rem;z-index:9999;margin:0 auto;max-width:36rem;padding:.8rem 1rem;border-radius:8px;background:#e4694f;color:#1c0a06;font:600 1rem/1.4 "Instrument Sans",system-ui,sans-serif}
+/* What the bot has just done, over the table. */
+#said{position:fixed;top:.75rem;left:50%;z-index:900;display:flex;align-items:center;gap:.8rem;max-width:min(30rem,calc(100vw - 1.5rem));padding:.5rem .9rem .5rem .5rem;border-radius:10px;background:#0f1312f2;border:1px solid #e3a72f;color:#eef0ea;font:500 1rem/1.35 "Instrument Sans",system-ui,sans-serif;pointer-events:none;opacity:0}
+#said p{margin:0 0 0 .4rem}#said b{color:#e3a72f}#said img{width:4.6rem;border-radius:4px;display:block}#said.on{animation:said 5s ease-out forwards}
+@keyframes said{0%{opacity:0;transform:translate(-50%,-1rem) scale(.96)}6%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){@keyframes said{0%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}}
+/* The cards a search looked at. */
+.sp-look{margin:.5rem 0;padding:.6rem .7rem;border-radius:7px;background:var(--sea);color:var(--ink)}.sp-look p{margin:0;font-weight:600}.sp-look figure{margin:0;width:5.2rem}.sp-look figcaption{font-size:.82rem;text-align:center;color:var(--soft);margin-top:.2rem}
+.sp-look .took .sp-c{outline:3px solid var(--ok)}.sp-look .took figcaption{color:var(--ok);font-weight:650}.sp-look .can figcaption{color:var(--ink)}.sp-look .not .sp-c{opacity:.45}

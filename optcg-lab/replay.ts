@@ -5,6 +5,7 @@ import { resolveMatchDecks } from "@one-piece-sim/decks";
 import type { PlayerId } from "@one-piece-sim/protocol";
 import { cardRegistry } from "@one-piece-sim/cards";
 import { say } from "./page/say.js";
+import { lookAt } from "./page/seen.js";
 const [file, nth = "0"] = process.argv.slice(2).filter((x) => !x.startsWith("--")) as [string, string?], k = JSON.parse(readFileSync(file, "utf8")).games[Number(nth)], { config, actions } = k.save;
 let s: GameState = createGame({ gameId: "g-1", ...resolveMatchDecks(config), seed: config.seed, startingPlayer: config.startingPlayer } as any), turn = -1; const nm = (c: string) => { const x = cardRegistry.get(c) as any; return `${x?.name ?? c}[${x?.cost ?? "L"}${x?.counter ? "+" + x.counter / 1000 : ""}|${c}]`; };
 const side = (p: PlayerId) => { const x = s.players[p]; return `${p === k.me ? "TU " : "BOT"} vite ${x.life.length} don ${x.activeDon.length}a/${x.restedDon.length}r leader${x.leaderRested ? "(rip)" : ""}+${x.leaderAttachedDon.length} mazzo ${x.deck.length}\n     campo: ${x.board.map((c) => nm(c.cardNumber) + (c.rested ? "(rip)" : "") + (c.attachedDon?.length ? `+${c.attachedDon.length}don` : "")).join(", ") || "-"} | stage: ${x.stage ? nm(x.stage.cardNumber) + ((x.stage as any).rested ? "(rip)" : "") : "-"}\n     mano ${x.hand.length}: ${x.hand.map((c) => nm(c.cardNumber)).join(", ")}`; };
@@ -16,6 +17,7 @@ for (const [i, id] of (actions as string[]).entries()) {
   if (process.env.HANDS && before.activePlayer !== k.me && legal.length > 1) console.log(`      mano bot: ${before.players[before.activePlayer].hand.map((c) => nm(c.cardNumber)).join(", ")} | don ${before.players[before.activePlayer].activeDon.length}a`);
   for (const p of ["p1", "p2"] as PlayerId[]) { const d = s.players[p].life.length - before.players[p].life.length; if (d) console.log(`      -> ${p === k.me ? "TU" : "BOT"} vite ${s.players[p].life.length}`); }
 }
+console.log("\nRICERCHE (carte guardate; * presa, . poteva essere presa)"); for (const i of (actions as string[]).keys()) { const l = lookAt(states, actions, i); if (!l) continue; const can = [...l.can], took = [...l.took], use = (a: string[], n: string) => { const j = a.indexOf(n); if (j >= 0) a.splice(j, 1); return j >= 0; }; console.log(`  mossa ${i}, turno ${states[i]!.turn}, ${states[i]!.activePlayer === k.me ? "TU " : "BOT"} ${nm(l.source)}: ${l.cards.map((n) => { const t = use(took, n), c = use(can, n) || t; return (t ? "*" : c ? "." : "") + nm(n); }).join(", ")}`); }
 console.log(`\nFINE: ${s.phase}, vince ${s.winner === k.me ? "la persona" : "il bot"}\n  ${side("p1")}\n  ${side("p2")}`);
 const net = process.argv.find((x) => x.startsWith("--review="))?.slice(9);
 if (net) {

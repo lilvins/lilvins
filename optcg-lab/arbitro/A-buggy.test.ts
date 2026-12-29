@@ -1037,3 +1037,58 @@ describe("ST25-005 Mohji", () => {
     expect(hand(game, "p1")).toEqual(["p1-deck-1"]);
   });
 });
+
+describe("EB02-031 Hope", () => {
+  // Costs 4, 9, 2 and 1, then a fifth card that must stay unseen.
+  const top = () => [
+    instance("four", "OP16-056"),
+    instance("nine", "EB05-021"),
+    instance("two", "OP18-047"),
+    instance("one", "OP09-056"),
+    instance("fifth", "EB05-021"),
+  ];
+
+  it("looks at four cards and takes one with a cost of 4 or more", () => {
+    const game = duel()
+      .withHand("p1", [instance("e", "EB02-031")])
+      .withDeckTop("p1", top())
+      .build();
+    use(game, "EB02-031");
+    expect(targets(game)).toEqual(["four", "nine"]);
+    take(game, "nine");
+    arrange(game, ["one", "four", "two"]);
+    expect(hand(game, "p1")).toEqual(["nine"]);
+    expect(deckBottom(game, "p1", 3)).toEqual(["one", "four", "two"]);
+    expect(deckTop(game, "p1", 1)).toEqual(["fifth"]);
+    expect(trash(game, "p1")).toEqual(["e"]);
+    expect(game.state.players.p1.activeDon).toHaveLength(8);
+  });
+
+  it("may take nothing", () => {
+    const game = duel()
+      .withHand("p1", [instance("e", "EB02-031")])
+      .withDeckTop("p1", top())
+      .build();
+    use(game, "EB02-031");
+    take(game, "done");
+    anyOrder(game);
+    expect(hand(game, "p1")).toEqual([]);
+  });
+
+  it("does the same as a trigger, for free", () => {
+    const game = duel("p2")
+      .withLife("p1", [instance("l1", "EB02-031"), fix("l2")])
+      .withDeckTop("p1", top())
+      .build();
+    attack(game, "p2-leader", "p1-leader");
+    game.pass();
+    game.pass();
+    game.play({ type: "resolve-trigger", optionId: "activate" });
+    expect(targets(game)).toEqual(["four", "nine"]);
+    take(game, "four");
+    anyOrder(game);
+    expect(hand(game, "p1")).toEqual(["four"]);
+    expect(trash(game, "p1")).toEqual(["l1"]);
+    expect(game.state.players.p1.activeDon).toHaveLength(10);
+  });
+});
