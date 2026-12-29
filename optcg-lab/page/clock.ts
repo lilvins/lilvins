@@ -18,7 +18,7 @@ export const QUARTER = 900_000, SIX = 21_600_000, DAY = 86_400_000, quarter = (m
 export const quarterOf = (id: string): number | null => { const m = /^(\d{7})_/.exec(id); return m ? Number(m[1]) : null; };
 export const list = <T>(x: unknown): T[] => { if (Array.isArray(x)) return x as T[]; try { const y = JSON.parse(x as string); return Array.isArray(y) ? y : []; } catch { return []; } };
 /** The same as GRADES in world/tick.py. */
-export const GRADES: [number, string][] = [[1750, "Re dei Pirati"], [1650, "Imperatore"], [1550, "Flotta"], [1450, "Supernova"], [1350, "Pirata"], [-1e9, "Mozzo"]];
+export const GRADES: [number, string][] = [[1900, "Imperatore"], [1750, "Ammiraglio"], [1625, "Capitano"], [1500, "Quartiermastro"], [1375, "Nostromo"], [1250, "Marinaio"], [-1e9, "Mozzo"]];
 export const grade = (elo: number) => GRADES.find((g) => elo >= g[0])![1];
 /** The hour of the day in Italy, with its fraction. */
 export const hourIn = (ms: number) => { const [h, m] = new Date(ms).toLocaleTimeString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" }).split(":").map(Number) as [number, number]; return h + m / 60; };
