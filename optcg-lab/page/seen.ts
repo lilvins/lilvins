@@ -20,7 +20,7 @@ export function lookAt(states: readonly GameState[], actions: readonly string[],
 const VERB: Record<string, string> = { tenere: "tiene", prendere: "prende", chiudere: "chiude", dare: "dà", restituire: "restituisce", mettere: "mette", scegliere: "sceglie" };
 export const tells = (x: string) => x.replace(/^(non )?(\w+)/, (_, no = "", v: string) => no + (VERB[v] ?? v.replace(/re$/, "")));
 /** A move of the bot as the person across may be told it: only what the table shows. `card` is the picture to show, `size` how long it deserves. */
-export function publicly(s: GameState, id: string): { text: string; card: string | null; small: boolean } | null {
+export function publicly(s: GameState, id: string): { text: string; card: string | null; small: boolean; also?: string[] } | null {
   const { a, events } = run(s, id), at = (n: string, small = false) => ({ text: tells(say(s, a, "across")), card: n, small }), me = s.players[s.activePlayer], held = (x: string) => [...me.board, ...(me.stage ? [me.stage] : []), ...me.hand].find((c) => c.instanceId === x)?.cardNumber ?? (x.endsWith("-leader") ? me.leaderCardNumber : null);
   switch (a.type) {
     case "mulligan-decision": case "pass": return s.phase === "main" && a.type === "pass" ? null : { text: tells(say(s, a, "across")), card: null, small: true };
@@ -30,8 +30,8 @@ export function publicly(s: GameState, id: string): { text: string; card: string
     case "attach-don": return at(held(a.targetInstanceId)!, true);
     case "activate-main": case "activate-counter-event": case "resolve-trigger": return at(a.sourceCardNumber);
     case "resolve-effect": {
-      const put = events.find((e) => e.type === "card-played" && e.playerId === s.activePlayer), open = events.find((e) => e.type === "card-revealed" && !e.visibleTo), by = `effetto di ${cardName(a.sourceCardNumber)}: `;
-      if (put) return { text: `${by}mette in campo ${cardName(put.cardNumber)}`, card: put.cardNumber, small: false }; if (open) return { text: `${by}mostra ${cardName(open.cardNumber)} e la prende`, card: open.cardNumber, small: false };
+      const put = events.find((e) => e.type === "card-played" && e.playerId === s.activePlayer), [open, ...rest] = events.filter((e) => e.type === "card-revealed" && !e.visibleTo).map((e) => e.cardNumber as string), by = `effetto di ${cardName(a.sourceCardNumber)}: `;
+      if (put) return { text: `${by}mette in campo ${cardName(put.cardNumber)}`, card: put.cardNumber, small: false }; if (open) return { text: `${by}mostra ${[open, ...rest].map(cardName).join(" e ")} e ${rest.length ? "le" : "la"} prende`, card: open, small: false, also: rest };
       const o = a.option; if (o.kind === "card" && ["board", "leader", "stage"].includes(o.zone)) return { text: by + tells(say(s, a, "across").slice(by.length)), card: o.card.cardNumber, small: false };
       return null; // hidden cards, or nothing worth a stop
     }

@@ -62,10 +62,10 @@ bot.onmessage = (e) => {
 /** The bot's moves one at a time, each with its card and a line saying what it is, so they can be followed. */
 let free = 0; const PACE = { immersive: 1400, reduced: 800, competitive: 0 };
 function tellMove(e: MessageEvent) {
-  const m = e.data.told as { text: string; card: string | null; small: boolean } | null | undefined, wait = Math.max(0, free - performance.now()), hold = PACE[looks.anim];
+  const m = e.data.told as { text: string; card: string | null; small: boolean; also?: string[] } | null | undefined, wait = Math.max(0, free - performance.now()), hold = PACE[looks.anim];
   setTimeout(() => {
     ears.forEach((f) => f(e)); if (!m || !store.game || over()) return; free = performance.now() + (m.small ? hold / 2 : hold);
-    const b = document.querySelector("#said") ?? document.body.appendChild(Object.assign(document.createElement("div"), { id: "said", role: "status" })); b.innerHTML = `${m.card ? `<img src="${assetUrl(m.card) ?? ""}" alt="">` : ""}<p><b>Il bot${/^effetto/.test(m.text) ? ":" : ""}</b> ${esc(m.text)}</p>`; b.className = ""; void (b as HTMLElement).offsetWidth; b.className = "on";
+    const b = document.querySelector("#said") ?? document.body.appendChild(Object.assign(document.createElement("div"), { id: "said", role: "status" })); b.innerHTML = `${(m.card ? [m.card, ...(m.also ?? [])] : []).map((n) => `<img src="${assetUrl(n) ?? ""}" alt="">`).join("")}<p><b>Il bot${/^effetto/.test(m.text) ? ":" : ""}</b> ${esc(m.text)}</p>`; b.className = ""; void (b as HTMLElement).offsetWidth; b.className = "on";
   }, wait);
 }
 const ask = <T>(m: Record<string, unknown>, told: (x: number) => void = () => undefined, part: (r: T) => void = () => undefined) => new Promise<T>((ok, bad) => { const id = -++asked; waiting.set(id, { ok, bad, told, part }); bot.postMessage({ ...m, id }); });

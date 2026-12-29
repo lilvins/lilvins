@@ -87,7 +87,7 @@ async function match(m: Row, side: string) {
   $("#log").onclick = (e) => { const li = (e.target as HTMLElement).closest<HTMLElement>("[data-i]"); if (li) { pause(); go(Number(li.dataset.i)); } }; show(); Object.assign(window, { world: { steps, go } }); // for world-test.mjs
 }
 const big = document.querySelector<HTMLDialogElement>("#big")!; big.onclick = () => big.close();
-document.addEventListener("click", (e) => { const c = (e.target as HTMLElement).closest<HTMLElement>("[data-card]"); if (!c) return; const n = c.dataset.card!; big.innerHTML = `${img(n)}<button type="button">Chiudi</button>`; big.showModal(); });
+document.addEventListener("click", (e) => { if (document.body.dataset.part === "sparring") return; /* at the table a card is played, and a dialog opened in the hidden world would block the page */ const c = (e.target as HTMLElement).closest<HTMLElement>("[data-card]"); if (!c) return; const n = c.dataset.card!; big.innerHTML = `${img(n)}<button type="button">Chiudi</button>`; big.showModal(); });
 // ---- the other parts of the site
 interface Job { title: string; text: string } type Jobs = { updated: string; groups: { name: string; jobs: Job[] }[] };
 async function jobs() {
