@@ -335,7 +335,7 @@ Le varianti:
 - **C**: B più le lezioni di `lessons.ts` fatte con W su partite nuove; un quarto delle righe che insegnano in ogni gruppo viene da lì, con il bersaglio di `learn.py`.
 - **D**, solo se serve: media dei pesi fra W e la migliore delle tre.
 
-Giudizio, come scritto sopra: setaccio di 600 partite a variante contro W (`gate.py dev`, semi `sieve`), le due migliori alle 2.400 di sviluppo (semi `dev`, mai quelli dell'esame), e con almeno il 51,5% un solo esame. In più, prima di dare la rete ai bot: 200 partite con il pianificatore sopra la rete nuova contro il pianificatore sopra W, stesse liste e mescolate; l'intervallo al 95% non deve stare tutto sotto il 50% (con 200 partite il margine è di circa 7 punti: è un controllo contro un peggioramento grosso, non una prova di guadagno).
+Giudizio, come scritto sopra: setaccio di 600 partite a variante contro W (`gate.py dev`, seme `setaccio-m`), le due migliori alle 2.400 di sviluppo (seme `sviluppo-m`, mai quelli dell'esame), e con almeno il 51,5% un solo esame. In più, prima di dare la rete ai bot: 200 partite con il pianificatore sopra la rete nuova contro il pianificatore sopra W, stesse liste e mescolate; l'intervallo al 95% non deve stare tutto sotto il 50% (con 200 partite il margine è di circa 7 punti: è un controllo contro un peggioramento grosso, non una prova di guadagno).
 
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 

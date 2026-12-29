@@ -84,9 +84,10 @@ print(f"  {len(ab)} absurd moves, {len(ab) / tot_sides:.3f} per player per match
 q4 = []
 for kd, n in kinds.most_common():
     ss = [(g, i) for (g, i), v in sides.items() if kd in v]; lo = sum(lost(G[g], i) for g, i in ss); q4.append([kd, n, len(ss), *wilson(lo, len(ss))]); print(f"    {kd:9s} {n:5d} moves in {len(ss):4d} players' matches; those lost {fmt(wilson(lo, len(ss)))}")
+abc = sum(1 for r in ab if r[9] == 1); nchg = int(chg.sum()); print(f"  where the planner changed W's move: {abc} absurd in {nchg} choices, {100 * abc / nchg:.2f}%; where it did not: {len(ab) - abc} in {len(R) - nchg}, {100 * (len(ab) - abc) / (len(R) - nchg):.3f}%"); print("   ", {kd: sum(1 for r in ab if r[20] == kd and r[9] == 1) for kd in kinds})
 byL = collections.Counter(); [byL.__setitem__(G[r[0]]["la" if r[3] == 0 else "lb"], byL[G[r[0]]["la" if r[3] == 0 else "lb"]] + 1) for r in ab]; rows = sorted(([l, byL[l], P[l], round(byL[l] / P[l], 3)] for l in L), key=lambda r: -r[3])
 for r in rows[:10]: print(f"    {r[0]:10s} {r[1]:4d} in {r[2]:4d} matches, {r[3]:.2f} a match")
-res["q4"] = dict(moves=len(ab), per=len(ab) / tot_sides, sides=len(sides), lost=100 * sum(lost(G[g], i) for g, i in sides) / max(1, len(sides)), lost_others=100 * base, kinds=q4, leaders=rows[:20])
+res["q4"] = dict(changed=[abc, nchg, len(ab) - abc, len(R) - nchg], by_kind_changed={kd: sum(1 for r in ab if r[20] == kd and r[9] == 1) for kd in kinds}, moves=len(ab), per=len(ab) / tot_sides, sides=len(sides), lost=100 * sum(lost(G[g], i) for g, i in sides) / max(1, len(sides)), lost_others=100 * base, kinds=q4, leaders=rows[:20])
 
 # ---- 5. where the network is furthest from the planner
 print("\n5. Leaders the network plays worst, next to the planner")
