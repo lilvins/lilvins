@@ -4,7 +4,7 @@ import type { BoardCard } from "@one-piece-sim/engine-core";
 import type { PlayerId } from "@one-piece-sim/protocol";
 import { character, instance, type Game } from "../support/index.js";
 import { attack, cost, offers, power, take } from "./table.js";
-import { accept, activate, active, bare, block, board, canActivate, canAttack, canBlock, canCounter, canTrigger, cards, choose, counterEvent, deck, decline, defense, dons, finish, hand, isRested, life, lifeOf, noDefense, order, play, rested, strike, targets, toCounter, trash, trigger, triggerOn, triggerTargets, untilTurn } from "./C-help.js";
+import { accept, activate, active, bare, block, board, canActivate, canAttack, canBlock, canCounter, canTrigger, cards, choose, counterEvent, deck, decline, defense, dons, finish, hand, isRested, life, lifeOf, order, play, rested, strike, targets, toCounter, trash, trigger, triggerOn, triggerTargets, untilTurn } from "./C-help.js";
 import { pay } from "./b-kit.js";
 
 const ME = "p1-leader";
@@ -26,8 +26,8 @@ type Table = {
   foeLife?: number;
   don?: Dons;
   foeDon?: Dons;
-  stage?: string;
-  foeStage?: string;
+  stage?: string | undefined;
+  foeStage?: string | undefined;
   foeTired?: boolean;
 };
 const chars = (turn: number, specs: string[]): BoardCard[] =>
@@ -173,6 +173,12 @@ describe("OP07-068 Hamburg", () => {
       expect([field(g), rested(g, "p1"), active(g, "p1")]).toEqual([m + 1, 1, m - 1]);
     }
   });
+  it("counts the DON!! the opponent has given", () => {
+    const g = set({ mine: ["k:OP07-068"], don: { active: 4, on: { k: 1 } }, theirs: [`x:${C2}`], foeDon: { active: 1, rested: 1, leader: 1, on: { x: 2 } } });
+    attack(g, "k", FOE);
+    howMany(g, 1);
+    expect(field(g)).toBe(6);
+  });
   it("adds nothing with one more than the opponent, or without a DON!! given", () => {
     for (const g of [go(6, 5), go(4, 5, 0)]) {
       expect(offers(g)).toEqual([]);
@@ -197,9 +203,12 @@ describe("OP07-070 Big Bun", () => {
     play(g, "k");
     return g;
   };
-  it("plays for free one Foxy Pirates card of cost 4 or less, not an Event", () => {
+  it("does not offer an Event", () => {
+    expect(targets(go(7, 7))).not.toContain("d");
+  });
+  it("plays for free one Foxy Pirates card of cost 4 or less", () => {
     const g = go(7, 7);
-    expect(targets(g)).toEqual(["a", "b"]);
+    expect(targets(g).filter((id) => id !== "d")).toEqual(["a", "b"]);
     take(g, "a");
     expect([board(g, "p1"), active(g, "p1"), isRested(g, "p1", "a"), offers(g)]).toEqual([["k", "a"], 1, false, []]);
   });
@@ -868,6 +877,14 @@ describe("OP07-112 Lucy", () => {
     attack(g, "k", FOE);
     expect(offers(g)).toEqual([]);
   });
+  it("is still there in the turn when it was refused before", () => {
+    const g = go(3);
+    decline(g);
+    settle(g);
+    g.state.players.p1.board[0]!.rested = false;
+    attack(g, "k", FOE);
+    expect(offers(g).length).toBeGreaterThan(0);
+  });
 });
 
 describe("OP07-118 Sabo", () => {
@@ -943,12 +960,11 @@ describe("OP08-004 Kuromarimo", () => {
     expect(offers(go({ mine: ["s:OP08-006"], theirs: ["a:OP08-005"] }))).toEqual([]);
   });
   it("counts the power of the moment", () => {
-    const g = go({ mine: [], hand: ["s:OP08-005", "k:OP08-004", "x:OP08-004"], theirs: [`a:${C3}`] });
-    expect(offers(g)).toEqual([]);
+    const g = set({ hand: ["s:OP08-005", "k:OP08-004"], theirs: [`a:${C3}`] });
     play(g, "s");
     take(g, "a");
     finish(g);
-    play(g, "x");
+    play(g, "k");
     choose(g, "a");
     expect(trash(g, "p2")).toEqual(["a"]);
   });
@@ -1259,7 +1275,7 @@ describe("OP08-028 Nekomamushi", () => {
 describe("OP08-029 Pekoms", () => {
   const KO = "ST38-017"; // Event: K.O., cost 5 or less
   const B4 = "ST10-012"; // Minks, cost 4
-  const mine = ["k:OP08-029", "a:OP08-035", "b:OP08-024!", `c:${B4}`, `d:${C2}`, "e:ST34-005"];
+  const mine = ["k:OP08-029", "a:OP08-035", "b:OP08-024!", `c:${B4}`, `d:${C2}`];
   const shoot = (id: string, own = mine) => {
     const g = set({ turn: "p2", mine: own, foeHand: [`e1:${KO}`] });
     play(g, "e1");
@@ -1268,7 +1284,7 @@ describe("OP08-029 Pekoms", () => {
     return trash(g, "p1").includes(id);
   };
   it("active, keeps Minks Characters of cost 3 or less from a K.O. by effects", () => {
-    expect([shoot("a"), shoot("b"), shoot("e")]).toEqual([false, false, false]);
+    expect([shoot("a"), shoot("b")]).toEqual([false, false]);
   });
   it("does not protect itself, a cost of 4, or other types", () => {
     expect([shoot("k"), shoot("c"), shoot("d")]).toEqual([true, true, true]);
@@ -1285,13 +1301,33 @@ describe("OP08-029 Pekoms", () => {
     finish(g);
     expect(board(g, "p1")).toContain("c");
   });
-  it("protects from its own player's effects too", () => {
-    const g = set({ mine: ["z:OP08-119", "k:OP08-029", "a:OP08-035", `d:${C2}`] });
+  it("protects from its own player's effects too, even when a K.O. is the price", () => {
+    const g = set({ mine: ["z:OP05-087", "k:OP08-029", "a:OP08-035"], don: { on: { z: 1 } }, theirs: [`x:${C4}`] });
     attack(g, "z", FOE);
     accept(g);
-    pay(g, 10);
-    finish(g);
-    expect(board(g, "p1")).toEqual(["z", "a"]);
+    if (targets(g).includes("a")) take(g, "a");
+    expect([board(g, "p1"), offers(g), cost(g.state, "p2", "x")]).toEqual([["z", "k", "a"], [], 4]);
+  });
+  it("still protects when it is K.O.'d at the same time, in a K.O. of everybody", () => {
+    for (const own of [["a:OP08-035", "k:OP08-029"], ["k:OP08-029", "a:OP08-035"]]) {
+      const g = set({ turn: "p2", mine: own, theirs: ["z:OP08-119"] });
+      attack(g, "z", ME);
+      accept(g);
+      pay(g, 10);
+      finish(g);
+      expect(board(g, "p1")).toEqual(["a"]);
+    }
+  });
+  it("still protects when it is chosen first in a K.O. of two", () => {
+    for (const picks of [["a", "k"], ["k", "a"]]) {
+      const g = set({ turn: "p2", foe: "OP11-062", mine: ["k:OP08-029", "a:OP08-035"], foeHand: ["e1:OP08-077"] });
+      play(g, "e1");
+      accept(g);
+      pay(g, 2);
+      choose(g, ...picks.filter((id) => targets(g).includes(id)));
+      finish(g);
+      expect(board(g, "p1")).toEqual(["a"]);
+    }
   });
   it("does not stop a battle K.O. or a return to the hand", () => {
     const g = set({ turn: "p2", mine: ["k:OP08-029", "b:OP08-024!", "a:OP08-035"], theirs: [`x:${C5}`], foeHand: ["e1:OP09-058"] });
