@@ -97,6 +97,7 @@ Trovati confrontando i motori e con i test dell'Arbitro, poi controllati sui tes
 - `python3 colony_pack.py CARTELLA COPPE.jsonl…`, poi `./run.sh page/world-build.ts CARTELLA`: la pagina con classifica, scheda di ogni bot e partite da rivedere. `node page/world-test.mjs CARTELLA PORTA` la prova e controlla che le partite rigiocate finiscano come registrate.
 - `./run.sh colony.ts check PARTITE 0 SEME` e `colony_check.py`: gli stili si vedono dalle mosse?
 
+- Mondo vivo (`page/mondo.ts`): ladder, partite, profili, gruppi, prove, chat, tornei, laboratorio, letti dalle raccolte `w_*` ([world/DATI.md](world/DATI.md)). `page/clock.ts` è l'unico punto da cui passano i dati e trattiene tutto ciò che non è ancora successo. Senza raccolte `w_*` il sito mostra la pagina di prima. Prova: `node page/mondo-test.mjs OUT PORTA [FOTO]`, su dati inventati da `page/fake-world.mjs`, che non vanno mai caricati nel sito.
 - Torneo in diretta: `world/guests.json` ha gli ospiti. Si gioca una coppa con `colony.ts cups 0 1 SEME BOT.json`, poi `./run.sh live.ts COPPA.jsonl BOT.json LIVE.json INIZIO_MS "TITOLO"` prepara il documento `live/now` del database del sito (`db_write_files`), che la pagina mostra a orario senza ricaricarsi. Prova: `node page/live-test.mjs OUT PORTA LIVE.json`.
 
 La forza dei bot si calcola su tutte le partite insieme, quindi non dipende dall'ordine. Quello che succede nel mondo è un'ipotesi sul gioco vero, non una prova.
