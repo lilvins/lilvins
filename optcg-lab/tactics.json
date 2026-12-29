@@ -1,5 +1,5 @@
 {
-  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play. 'off' marks a way to play that is only a style: carried to the extreme it costs games, so no bot proposes it as an idea.",
+  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play. 'off' marks a way to play that is only a style: carried to the extreme it costs games, so no bot proposes it as an idea. 'sure' marks a measured gain: in the world only those change how a bot plays; all the others are a taste, which settles choices the bot finds about as good as each other.",
   "tactics": {
     "face": {
       "it": "Attacca quasi sempre il Leader, non i Personaggi",
@@ -149,6 +149,7 @@
       }
     },
     "buggy-second": {
+      "sure": true,
       "it": "Contro Franky sceglie di andare secondo",
       "say": "Buggy against Franky: choose to go second, so the 4-cost Luffy cannot take away the 5th DON!!",
       "source": "commentary of a final (video Luq8P-HwM_4); confirmed by world.ts, +11.0 points, 600 pairs",

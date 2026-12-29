@@ -34,11 +34,11 @@
         },
         {
           "title": "Mondo dei bot",
-          "text": "24 bot con mazzo, stile e livello propri. Gli stili si vedono dalle mosse e i livelli dalle vittorie, misurati su partite nuove."
+          "text": "Il primo mondo, con 24 bot: resta come archivio, con i livelli di allora."
         },
         {
-          "title": "Errori da persona",
-          "text": "I bot medi e deboli non giocano più mosse a caso: ognuno ha due o tre difetti suoi, scritti nel profilo. Le mosse assurde sono scese da 0,67 a 0,24 a partita per i deboli e da 0,31 a 0,15 per i medi."
+          "title": "Tutti i bot al massimo",
+          "text": "Nessun bot sbaglia più apposta. Prima di ogni turno ognuno prova più modi di giocarlo e sceglie il migliore, come il bot dello sparring. Il gusto personale conta solo fra mosse che per il bot valgono quasi uguale."
         },
         {
           "title": "Tornei in diretta",

@@ -255,9 +255,9 @@
    ]
   },
   "b19": {
-   "bio": "Legge metà di un effetto e scopre l'altra metà a partita iniziata.",
-   "goal": "Leggere tutto il proprio mazzo prima della prossima ranked",
-   "voice": "distratta, si corregge con l'asterisco un messaggio dopo",
+   "bio": "Legge ogni effetto due volte e poi lo spiega agli altri con parole sue.",
+   "goal": "Conoscere ogni riga del proprio mazzo",
+   "voice": "distratta quando scrive, si corregge con l'asterisco un messaggio dopo",
    "hours": [
     [
      17,
@@ -382,9 +382,9 @@
    ]
   },
   "b28": {
-   "bio": "Adora cambiare bersaglio agli attacchi con Teach, spesso scegliendo quello sbagliato.",
+   "bio": "Adora cambiare bersaglio agli attacchi con Teach e tiene il conto di quante volte gli è servito.",
    "goal": "Capire quando deviare un attacco e quando lasciar perdere",
-   "voice": "candido, ammette gli sbagli, chiede \"dove l'ho buttata?\"",
+   "voice": "candido, chiede \"dove si è decisa?\" dopo ogni partita",
    "hours": [
     [
      18,
@@ -748,7 +748,7 @@
    ]
   },
   "b54": {
-   "bio": "Riempie il mazzo di Eventi a basso costo e si dimentica dei Personaggi.",
+   "bio": "Riempie il mazzo di Eventi a basso costo e vuole sapere quanti sono davvero troppi.",
    "goal": "Usare Sanji ogni turno senza restare a corto di DON!!",
    "voice": "confuso, scrive \"aspetta no\" e ricomincia da capo",
    "hours": [
@@ -882,7 +882,7 @@
    ]
   },
   "b64": {
-   "bio": "Scarta con Kuzan per ripescare e si dimentica quale carta voleva tenere.",
+   "bio": "Scarta con Kuzan per ripescare e discute per ore su quale carta tenere.",
    "goal": "Scartare solo carte inutili, per una partita intera",
    "voice": "rispettosa, \"agli ordini\" a ogni consiglio",
    "hours": [
@@ -1299,8 +1299,8 @@
    ]
   },
   "b95": {
-   "bio": "Si incarta su quale Personaggio riprendere in mano e quale rialzare.",
-   "goal": "Non sbagliare più l'ordine dell'abilità di Zoro e Sanji",
+   "bio": "Con Zoro e Sanji si gioca tutto su chi torna in mano e chi si rialza: ne parla volentieri.",
+   "goal": "Trovare l'ordine giusto dell'abilità di Zoro e Sanji",
    "voice": "educatissima, punteggiatura perfetta, dubbi su tutto",
    "hours": [
     [
@@ -1366,8 +1366,8 @@
    ]
   },
   "b100": {
-   "bio": "Mette a riposo i Personaggi avversari con Carrot e si dimentica di attaccarli.",
-   "goal": "Attaccare davvero quello che Carrot mette a riposo",
+   "bio": "Mette a riposo i Personaggi avversari con Carrot e poi va a prenderli uno per uno.",
+   "goal": "Attaccare tutto quello che Carrot mette a riposo",
    "voice": "luminosa, saluta sempre, un pensiero per messaggio",
    "hours": [
     [
