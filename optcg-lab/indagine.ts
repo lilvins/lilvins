@@ -125,4 +125,22 @@ if (mode === "plan") {
   }
   const jobs = Array.from({ length: Number(games) }, (_, i) => i).filter((i) => i % of === sh && !had.has(i)); await Promise.all(Array.from({ length: Number(process.env.PAR ?? 2) }, async () => { for (let i; (i = jobs.shift()) !== undefined; ) await one(i).catch((e) => put({ t: "e", i, error: String(e?.stack ?? e).slice(0, 300) })); }));
 }
+if (mode === "errors") {
+  // indagine.ts errors DIR LINES.jsonl prima|dopo [MAX]: the register's second pass. The moves osserva.ts found (LINES, its output; the first of each match, bot and kind) are judged with review.ts: the move played against the network's favourites,
+  // in imagined positions (hidden cards dealt again), the pair chosen on 4 of them and priced on FAR others to the END of the game. One line per move: cost and margin in win chance, or none where the network would not consider anything else.
+  const { judge } = await import("./review.js"), { readdirSync } = await import("node:fs"), { inOrder } = await import("./page/clock.js"), [dir, file, era, max] = arg as [string, string, string, string?], FAR = Number(process.env.FAR ?? 32);
+  const docs = (p: string) => readdirSync(dir).filter((f) => f.startsWith(p)).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, "utf8"))), games = new Map<string, any>(docs("w_play").flatMap((d) => d.games).map((g: any) => [g.id, g]));
+  const lists = Object.fromEntries(docs("w_decks").flatMap((d) => Object.entries<any>(d.decks).map(([k, v]) => [k, inOrder({ ...v, cards: Object.fromEntries(Object.entries(v.cards).sort(([x], [y]) => (x < y ? -1 : 1))) })])));
+  const R = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)), ok = new Map<string, any>(R.filter((r) => r.t === "g" && r.ok).map((r) => [r.id, r])), seen = new Set<string>();
+  let E = R.filter((r) => r.t === "e" && ok.has(r.match) && games.has(r.match) && ((ok.get(r.match).pilot === "W con i piani di turno") === (era === "dopo")) && !seen.has(`${r.match}|${r.bot}|${r.kind}`) && seen.add(`${r.match}|${r.bot}|${r.kind}`));
+  E = E.map((e) => [new Rng(`errors/${e.match}:${e.move}`).unit(), e] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, Number(max ?? 1e9)).filter((_, j) => j % of === sh);
+  for (const e of E) {
+    const g = games.get(e.match), a = lists[g.la], b = lists[g.lb], me: PlayerId = e.side ? "p2" : "p1", own = (e.side ? b : a).cards as List, mine: { index: number; state: GameState; played: string }[] = [];
+    let s = createGame({ gameId: "g", p1: deck(a.leader, a.cards), p2: deck(b.leader, b.cards), seed: g.id, startingPlayer: g.first ? "p2" : "p1" } as any) as GameState;
+    try { (JSON.parse(g.moves) as (number | string)[]).forEach((x, i) => { const p = s.activePlayer, L = getLegalActions(s, p), m = typeof x === "number" ? L[x]! : L.find((y) => y.actionId === x)!; if (L.length > 1 && p === me) mine.push({ index: i, state: s, played: m.actionId }); s = step(s, m); }); } catch { /* osserva.ts has already played it to the end */ }
+    const j = mine.findIndex((c) => c.index === e.move), t0 = performance.now(); if (j < 0) continue;
+    try { const v = await judge(net, mine, j, own, `errors/${e.match}:${e.move}`, { moves: 3, pick: 4, price: FAR, turns: Infinity });
+      await put({ id: `${e.match}:${e.move}`, kind: e.kind, era, ...(v ? { cost: +v.cost.toFixed(4), margin: +v.margin.toFixed(4), worlds: v.worlds, best: say(mine[j]!.state, v.best.action, "self"), rest: [v.played.rest, v.best.rest] } : { none: 1 }), s: +((performance.now() - t0) / 1000).toFixed(1) }); } catch (x) { await put({ id: `${e.match}:${e.move}`, kind: e.kind, era, error: String(x).slice(0, 120) }); }
+  }
+}
 process.exit(0);
