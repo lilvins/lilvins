@@ -1,6 +1,6 @@
 // What has already happened in the living world, and only that. The store (world/DATI.md) also holds the near future: every page asks here, and nothing leaves this file before its time. No page reads the raw documents.
 export type Cards = Record<string, number>;
-export interface Person { id: string; name: string; leader: string; style: string; level: string; role?: string; group?: string | null; bio?: string; goal?: string; hours?: string; hist: string; last?: string; force?: number; off?: number; decks?: Deck[]; foes?: string; plans?: string[] }
+export interface Person { id: string; name: string; leader: string; style: string; level: string; role?: string; group?: string | null; bio?: string; goal?: string; hours?: string; hist: string; last?: string; force?: number; off?: number; decks?: Deck[]; foes?: string; plans?: string[]; /** the mistakes it usually makes, faults.json */ faults?: string[] }
 export interface Deck { key: string; name: string; from: number; to: number | null; games: number; won: number; change?: Cards | null; test?: string | null; taught?: string | null }
 export type Past = [end: number, id: string, kind: string, foe: string, won: -1 | 0 | 1];
 interface RawGame { id: string; kind: "ranked" | "test" | "cup"; start: number; end: number; pace: number; a: string; b: string; da?: number; db?: number; first: 0 | 1; won: 0 | 1 | null; turns: number; la?: string; lb?: string; moves: string; tape: string; test?: string; cup?: string; round?: string; rules?: string }

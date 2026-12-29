@@ -283,3 +283,28 @@ Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le p
 - con nessuno dei dieci Leader principali è peggiore in modo significativo (intervallo al 95% tutto sotto il 50%).
 
 Più tentativi, più severità: al tentativo k l'intervallo lascia fuori 0,05 · 6 / (π² k²), quindi il primo è al 97%. Ogni tentativo, anche fallito, resta in `versions.json`. Un solo esame per candidata.
+
+## Errori da persona per i bot medi e deboli (29 dicembre 2026)
+
+Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
+
+**Criterio, scritto prima della misura finale** (`levels.ts`, 1.600 partite con seme estratto al momento, una volta sola, Leader e liste presi dai bot del mondo, metà da primo, stesse mescolate per tutti; intervalli al 95%, le due partite con le stesse mescolate contano come una):
+1. forte meno medio e medio meno debole hanno entrambi l'intervallo tutto sopra lo zero;
+2. le mosse assurde a partita (`absurd.ts`, scritto da un agente che non conosceva i difetti) sono meno di quelle del vecchio sistema, sia per il medio sia per il debole, con l'intervallo della differenza tutto sotto lo zero.
+
+**Risultato: superati tutti e due** (seme 55c36f0d5e4e2203, 1.600 partite per riga; il forte vince il 49,5%).
+
+| | Vittorie rispetto al forte | Mosse assurde a partita |
+|---|---|---|
+| forte | – | 0,10 |
+| medio, a caso (prima) | −5,1 (±1,8) | 0,31 |
+| medio, con difetti | −4,9 (±1,7) | 0,15 |
+| debole, a caso (prima) | −10,6 (±2,2) | 0,67 |
+| debole, con difetti | −15,1 (±2,3) | 0,24 |
+
+- Medio meno debole: 10,2 punti (da 8,1 a 12,3). Assurde, nuovo meno vecchio: medio −0,15 (da −0,19 a −0,11), debole −0,43 (da −0,48 a −0,37).
+- Il debole è più debole di prima (−4,5 punti, da −6,9 a −2,1); il medio è uguale (+0,1, da −2,0 a +2,3).
+- Restano 5 casi, fra forte, medio e debole, di turno chiuso con l'avversario a 0 Vite e un attacco possibile: li ho guardati, sono scelte della rete e non difetti.
+- Limiti: gioca la sola rete, senza stili; i difetti rari (mano tenuta, counter sprecato, letale non visto) scattano in media meno di 0,25 volte a partita sul totale dei deboli, perché li ha solo una parte dei bot e ci vuole l'occasione. La misura è stata fatta con le liste di prima dell'unione, che comprendevano poche liste ora vietate.
+- **Un lettore alla cieca non li distingue ancora:** su 8 partite di bot deboli ha riconosciuto il sistema (difetti o caso) in 5. Troppo poche per dire qualcosa. "Sembrano persone" resta un'opinione, "fanno meno assurdità" è misurato.
+- Provati e scartati: "usa i counter troppo presto" da solo non cambiava quasi nulla (0,3 volte a partita), perché la rete difende già presto di suo; ora sta insieme a "scarta il counter più grosso".

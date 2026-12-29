@@ -37,6 +37,10 @@
           "text": "24 bot con mazzo, stile e livello propri. Gli stili si vedono dalle mosse e i livelli dalle vittorie, misurati su partite nuove."
         },
         {
+          "title": "Errori da persona",
+          "text": "I bot medi e deboli non giocano più mosse a caso: ognuno ha due o tre difetti suoi, scritti nel profilo. Le mosse assurde sono scese da 0,67 a 0,24 a partita per i deboli e da 0,31 a 0,15 per i medi."
+        },
+        {
           "title": "Tornei in diretta",
           "text": "Una coppa va in onda a orario, mossa per mossa, con classifica che si aggiorna. La prima ha 30 iscritti: i 24 bot del mondo e 6 ospiti. Le partite sono già giocate prima della messa in onda."
         },

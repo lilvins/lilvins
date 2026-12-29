@@ -16,6 +16,8 @@ SLUG = "591e8563-4c0c-43da-8c0b-8496b0867b6a"
 load = lambda p: json.load(open(p))
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 FIELD = load(LAB + "/field.json"); BOOK = load(LAB + "/tactics.json")["tactics"]
+OWN = {b["id"]: b["faults"] for b in load(HERE + "/bots.json")["bots"] if "faults" in b} # a world born before the faults finds them here
+faulty = lambda b: b.get("faults", OWN.get(b["id"], []))
 GRADES = [(-9999, "Mozzo"), (1250, "Marinaio"), (1375, "Nostromo"), (1500, "Quartiermastro"), (1625, "Capitano"), (1750, "Ammiraglio"), (1900, "Imperatore")] # as in page/mondo.ts
 grade = lambda e: [g for m, g in GRADES if e >= m][-1]
 
@@ -83,6 +85,7 @@ class World:
     def side(self, b, cards=None, plans=None):
         s = dict(id=b["id"], leader=b["leader"], cards=self.listed(b["leader"], cards or b["cards"]), tactics=b["plans"] if plans is None else plans, level=b["level"])
         if "trust" in b: s["trust"] = b["trust"]
+        if faulty(b): s["faults"] = faulty(b)
         return s
     def keep(self, b, cards=None):
         c = cards or b["cards"]; k = key(b["leader"], c)
@@ -119,7 +122,7 @@ class World:
     def show(self, t, a, b, m, kind, **more):
         """A match that has been played gets its place in time."""
         pace = round((a["speed"] + b["speed"]) / 2 * self.r.uniform(0.9, 1.1)); end = t + pace * len(m["moves"]) + 15_000
-        g = dict(id=m["id"], kind=kind, start=t, end=end, pace=pace, a=a["id"], b=b["id"], da=0, db=0, first=m["first"], won=m["won"], turns=m["turns"], la=self.keep(a, more.pop("ca", None)), lb=self.keep(b, more.pop("cb", None)), moves=dump(m["moves"]), tape=dump(m["tape"]), rules=self.rules, bot=self.ver, **more)
+        g = dict(id=m["id"], kind=kind, start=t, end=end, pace=pace, a=a["id"], b=b["id"], da=0, db=0, first=m["first"], won=m["won"], turns=m["turns"], la=self.keep(a, more.pop("ca", None)), lb=self.keep(b, more.pop("cb", None)), moves=dump(m["moves"]), tape=dump(m["tape"]), slips=dump(m["slips"]), rules=self.rules, bot=self.ver, **more)
         self.plays.setdefault(str(t // QUARTER), []).append(g)
         for x in (a, b): x["busy"] = max(x["busy"], end + self.r.randint(20, 240) * 1000)
         return g
@@ -325,7 +328,7 @@ def write(W, out, now, keepdrop=False):
     """The documents that changed, with the versions the site has, in calls of at most 45 files and 800 kB."""
     os.makedirs(out, exist_ok=True); [os.remove(f) for f in glob.glob(out + "/*.json") if not f.endswith("talk.json") and not (keepdrop and f.endswith("delete.json"))]; docs = {}; W.settle(now)
     how = strength([b["id"] for b in W.bots], W.duels, True)
-    pub = lambda b: dict(dict(zip(("elo", "peak", "games", "won", "streak"), b["now"])), force=how[b["id"]][0], off=how[b["id"]][1], **{k: b[k] for k in ("id", "name", "leader", "style", "level", "role", "bio", "goal", "plans")}, group=W.home[b["id"]]["id"] if b["id"] in W.home else None, hours=dump(b["hours"]), hist=dump(b["hist"]), foes=dump(b["foes"]), last=dump(b["last"]), decks=b["decks"])
+    pub = lambda b: dict(dict(zip(("elo", "peak", "games", "won", "streak"), b["now"])), force=how[b["id"]][0], off=how[b["id"]][1], **{k: b[k] for k in ("id", "name", "leader", "style", "level", "role", "bio", "goal", "plans")}, faults=faulty(b), group=W.home[b["id"]]["id"] if b["id"] in W.home else None, hours=dump(b["hours"]), hist=dump(b["hist"]), foes=dump(b["foes"]), last=dump(b["last"]), decks=b["decks"])
     for k in range(8): docs[f"w_people/{k}"] = dict(v=1, at=now, bots=[pub(b) for i, b in enumerate(W.bots) if i % 8 == k])
     old = now - KEEP; used = {d["key"] for b in W.bots for d in b["decks"]} | {x for d in W.tests.values() for x in (d["base"], d["tried"])}
     W.decks = {k: d for k, d in W.decks.items() if k in used or d["seen"] > old}
