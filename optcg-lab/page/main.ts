@@ -12,9 +12,10 @@ import * as skin from "../../../packages/web/src/board-skin.js";
 import { META, LEADERS } from "../meta.js";
 import { FIELD } from "../imagine.js";
 import { FIXED } from "./lists.js";
+import { Cloud, type State } from "./cloud.js";
 import { cardName } from "./say.js";
 
-declare const __BOT_SOURCE__: string; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
+declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
 type Mistake = { index: number; turn: number; phase: string; played: string; best: string; before: number; after: number; cost: number; margin: number; why: string };
 type Report = { mistakes: Mistake[]; choices: { index: number; turn: number; text: string }[] };
 interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; report?: Report; theirs?: Report }
@@ -23,14 +24,22 @@ const app = document.querySelector<HTMLDivElement>("#app")!, $ = <T extends HTML
 const LEVELS = ["Principiante", "Intermedio", "Forte", "Massimo"], TELL = ["Sbaglia spesso, per provare un mazzo nuovo.", "Gioca bene ma non sempre la mossa migliore.", "Gioca sempre la mossa che preferisce.", "Prova tanti modi di giocare il turno intero, poi sceglie. Pensa qualche secondo."];
 const keep = { get<T>(k: string, d: T): T { try { return JSON.parse(localStorage.getItem(`sparring.${k}`) ?? "null") ?? d; } catch { return d; } }, set(k: string, v: unknown) { try { localStorage.setItem(`sparring.${k}`, JSON.stringify(v)); } catch { /* full: the match goes on in memory */ } } };
 let games: Kept[] = keep.get("games", []), now: Kept | undefined, note = "";
+const SAID: Record<State, string> = { none: "Le partite restano su questo dispositivo.", wait: "Salvo online…", ok: "Le partite sono salvate online: Claude può leggerle.", bad: "Non riesco a salvare online. Le partite restano su questo dispositivo e ci riprovo." };
+const cloud = new Cloud<Kept>((s) => { const e = document.querySelector("#cloud"); if (e) e.textContent = SAID[s]; });
 const choice = { mine: LEADERS[0]!, theirs: "meta", level: 3, first: "random", list: "", ...keep.get("choice", {}) } as { mine: string; theirs: string; level: number; first: string; list: string };
 
 // ---- the bot
 const text = (id: string) => document.getElementById(id)!.textContent!, bytes = (b64: string) => { const s = atob(b64.trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
 const src = URL.createObjectURL(new Blob([__BOT_SOURCE__], { type: "text/javascript" })), bot = new Worker(src); let ready = false, asked = 0;
 const waiting = new Map<number, { ok: (r: any) => void; bad: (e: Error) => void; told: (x: number) => void }>(), ears = new Set<(e: MessageEvent) => void>();
-function wake() {
-  const pack = JSON.parse(text("bot-pack")), raw = bytes(text("bot-weights")), wasm = bytes(text("bot-code")), hands = JSON.parse(text("bot-hands") || "null"), n = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1)), ports: MessagePort[] = [];
+/** The network's numbers: in the page, or in a file beside it when the page is online. */
+async function weights(): Promise<Uint8Array> {
+  if (!__ONLINE__) return bytes(text("bot-weights")); const r = await fetch("weights.bin"), all = Number(text("bot-size")), out = new Uint8Array(all); if (!r.ok || !r.body) throw new Error(`rete non trovata (${r.status})`); let n = 0;
+  for (const s = r.body.getReader(); ; ) { const { done, value } = await s.read(); if (done) break; if (n + value.length > all) throw new Error("file della rete non valido"); out.set(value, n); n += value.length; const b = document.querySelector("#go"); if (b) b.textContent = `Scarico il bot… ${Math.floor((100 * n) / all)}%`; }
+  if (n !== all) throw new Error("scaricamento interrotto"); return out;
+}
+async function wake() {
+  const pack = JSON.parse(text("bot-pack")), raw = await weights(), wasm = bytes(text("bot-code")), hands = JSON.parse(text("bot-hands") || "null"), n = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1)), ports: MessagePort[] = [];
   for (let i = 0; i < n; i++) { const c = new MessageChannel(); new Worker(src).postMessage({ kind: "helper", wasm, pack, raw, port: c.port1 }, [c.port1]); ports.push(c.port2); }
   bot.postMessage({ kind: "bot", pack: { cards: pack.cards, tensors: pack.tensors, config: pack.config }, ports, hands }, ports);
 }
@@ -62,7 +71,7 @@ const ctx: BattleContext = {
   renderCardDetailDialog: (p) => renderCardDetailDialog(detail, p), bindCardDetailDialog: (r) => bindCardDetailDialog(detail, r),
 };
 const battle = createBattleScreen(battleState, ctx);
-function remember(k: Kept) { const i = games.findIndex((g) => g.id === k.id); if (i < 0) games.unshift(k); else games[i] = k; keep.set("games", games); }
+function remember(k: Kept) { const i = games.findIndex((g) => g.id === k.id); if (i < 0) games.unshift(k); else games[i] = k; keep.set("games", games); cloud.save(k); }
 function sit(k: Kept, upTo = k.save.actions.length) {
   const g = new BrowserGameController(k.save.config); for (const a of k.save.actions.slice(0, upTo)) g.act(a); now = k; store.game = g;
   const fresh = initialBattleState(); Object.assign(battleState, fresh, { agentSession: battleState.agentSession + 1, workerSequence: battleState.workerSequence + 1, llmDebugRecords: battleState.llmDebugRecords }); detail.cardDetailCard = detail.cardDetailInstance = null; paint(); battle.render(); scrollTo(0, 0);
@@ -86,16 +95,16 @@ function rate(w: number, n: number): string { if (!n) return "–"; const p = w 
 function showHome() {
   store.game = null; now = undefined; const real = games.filter((g) => g.retry === undefined && g.result), open = games.filter((g) => !g.result && g.save.actions.length);
   const leaders = (id: string, on: string, extra: string) => `<select id="${id}">${extra}${LEADERS.map((l) => `<option value="${l}" ${l === on ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</select>`;
-  app.innerHTML = `<main class="sp"><header><h1>Sparring</h1><p>Contro un bot che vede solo quello che vedresti tu al suo posto. Non conosce la tua lista: la deduce dalle carte che giochi.</p></header>
+  app.innerHTML = `<main class="sp"><header><h1>Sparring</h1><p>Contro un bot che vede solo quello che vedresti tu al suo posto. Non conosce la tua lista: la deduce dalle carte che giochi.</p>${__ONLINE__ ? `<p id="cloud" role="status">${SAID[cloud.state]}</p>` : ""}</header>
   <form class="sp-card" id="setup">
     <label>Il tuo mazzo ${leaders("mine", choice.mine, `<option value="own" ${choice.mine === "own" ? "selected" : ""}>Una mia lista…</option>`)}</label>
     <label id="own" ${choice.mine === "own" ? "" : "hidden"}>La tua lista, una carta per riga, Leader compreso <textarea id="list" rows="8" spellcheck="false" placeholder="1xOP17-039&#10;4xOP17-040">${esc(choice.list)}</textarea></label>
     <label>Mazzo del bot ${leaders("theirs", choice.theirs, `<option value="meta" ${choice.theirs === "meta" ? "selected" : ""}>A sorpresa, come nei tornei</option>`)}</label>
     <fieldset><legend>Livello</legend><div class="sp-levels">${LEVELS.map((x, i) => `<label><input type="radio" name="level" value="${i + 1}" ${choice.level === i + 1 ? "checked" : ""}><span>${x}</span></label>`).join("")}</div><p id="tell">${TELL[choice.level - 1]} ${esc(__BOT__.levels[choice.level - 1] ?? "")}</p></fieldset>
     <label>Comincia <select id="first">${[["random", "A caso"], ["me", "Io"], ["bot", "Il bot"]].map(([v, t]) => `<option value="${v}" ${choice.first === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
-    ${note ? `<p class="sp-bad" role="alert">${esc(note)}</p>` : ""}<button class="sp-go" id="go" ${ready ? "" : "disabled"}>${ready ? "Gioca" : "Sveglio il bot…"}</button></form>
+    ${note ? `<p class="sp-bad" role="alert">${esc(note)}</p>` : ""}<button class="sp-go" id="go" ${ready ? "" : "disabled"}>${ready ? "Gioca" : note.startsWith("Il bot non si") ? "Il bot non si è caricato" : "Sveglio il bot…"}</button></form>
   ${real.length ? `<section class="sp-card"><h2>Come vai</h2><table><thead><tr><th>Livello</th><th>Partite</th><th>Vinte da te</th></tr></thead><tbody>${LEVELS.map((x, i) => { const g = real.filter((k) => k.level === i + 1); return g.length ? `<tr><td>${x}</td><td>${g.length}</td><td>${rate(g.filter((k) => k.result === "win").length, g.length)}</td></tr>` : ""; }).join("")}</tbody></table></section>` : ""}
-  ${games.length ? `<section class="sp-card"><h2>Partite</h2><ul class="sp-games">${[...open, ...games.filter((g) => g.result)].slice(0, 40).map((g) => { const c = g.save.config; return `<li><span class="sp-res ${g.result ?? "open"}">${g.result ? { win: "Vinta", loss: "Persa", draw: "Pari" }[g.result] : "In corso"}</span><span>${esc(cardName(c.p1CustomDeck!.leader))} contro ${esc(cardName(c.p2CustomDeck!.leader))} <small>${LEVELS[g.level - 1]}, ${new Date(g.at).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}${g.retry !== undefined ? ", ritentata" : ""}</small></span><span class="sp-two"><button type="button" data-open="${g.id}">${g.result ? "Analizza" : "Riprendi"}</button>${g.result ? `<button type="button" data-hand="${g.id}">Mano del bot</button>` : ""}</span></li>`; }).join("")}</ul><button type="button" id="save">Scarica tutte le partite</button></section>` : ""}
+  ${games.length ? `<section class="sp-card"><h2>Partite</h2><ul class="sp-games">${[...open, ...games.filter((g) => g.result)].slice(0, 40).map((g) => { const c = g.save.config; return `<li><span class="sp-res ${g.result ?? "open"}">${g.result ? { win: "Vinta", loss: "Persa", draw: "Pari" }[g.result] : "In corso"}</span><span>${esc(cardName(c.p1CustomDeck!.leader))} contro ${esc(cardName(c.p2CustomDeck!.leader))} <small>${LEVELS[g.level - 1]}, ${new Date(g.at).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}${g.retry !== undefined ? ", ritentata" : ""}</small></span><span class="sp-two"><button type="button" data-open="${g.id}">${g.result ? "Analizza" : "Riprendi"}</button>${g.result ? `<button type="button" data-hand="${g.id}">Mano del bot</button>` : ""}</span></li>`; }).join("")}</ul>${__ONLINE__ ? "" : `<button type="button" id="save">Scarica tutte le partite</button>`}</section>` : ""}
   <section class="sp-card"><h2>Hai partite salvate altrove?</h2><p>Carica il file scaricato da un'altra copia di questa pagina: le ritrovi nell'elenco, con la mano del bot.</p><input type="file" id="load" accept=".json,application/json" aria-label="File delle partite"></section>
   <footer>Motore e tavolo: open-optcg, © 2026 daavoo, licenza MIT, con le nostre correzioni alle regole.</footer></main>`;
   $("#mine").onchange = (e) => { choice.mine = (e.target as HTMLSelectElement).value; $("#own").hidden = choice.mine !== "own"; }; $("#theirs").onchange = (e) => { choice.theirs = (e.target as HTMLSelectElement).value; }; $("#first").onchange = (e) => { choice.first = (e.target as HTMLSelectElement).value; }; $("#list").oninput = (e) => { choice.list = (e.target as HTMLTextAreaElement).value; };
@@ -103,7 +112,7 @@ function showHome() {
   $("#setup").onsubmit = (e) => { e.preventDefault(); start(); }; document.querySelectorAll<HTMLElement>("[data-open]").forEach((b) => (b.onclick = () => { const g = games.find((x) => x.id === b.dataset.open)!; if (g.result) showReview(g); else sit(g); }));
   document.querySelectorAll<HTMLElement>("[data-hand]").forEach((b) => (b.onclick = () => showHand(games.find((x) => x.id === b.dataset.hand)!)));
   $("#load").onchange = async (e) => {
-    try { const f = (e.target as HTMLInputElement).files![0]!, d = JSON.parse(await f.text()); if (d.kind !== "optcg-lab sparring" || !Array.isArray(d.games)) throw new Error("questo file non contiene partite di sparring"); const known = new Set(games.map((g) => g.id)); games = [...games, ...(d.games as Kept[]).filter((g) => !known.has(g.id))].sort((a, b) => (a.at < b.at ? 1 : -1)); keep.set("games", games); note = ""; }
+    try { const f = (e.target as HTMLInputElement).files![0]!, d = JSON.parse(await f.text()); if (d.kind !== "optcg-lab sparring" || !Array.isArray(d.games)) throw new Error("questo file non contiene partite di sparring"); const known = new Set(games.map((g) => g.id)); games = [...games, ...(d.games as Kept[]).filter((g) => !known.has(g.id))].sort((a, b) => (a.at < b.at ? 1 : -1)); keep.set("games", games); games.forEach((g) => cloud.save(g, true)); note = ""; }
     catch (x) { note = `Non riesco a leggere il file: ${x instanceof Error ? x.message : String(x)}`; } showHome();
   };
   const s = document.querySelector<HTMLElement>("#save"); if (s) s.onclick = () => downloadText(`sparring-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ kind: "optcg-lab sparring", version: 1, games }));
@@ -141,4 +150,6 @@ async function showHand(k: Kept) {
   $("#judge").onclick = async () => { slips.innerHTML = `<h2>Ripenso alle mosse del bot</h2><progress max="1" value="0"></progress>`; try { k.theirs = await ask<Report>({ kind: "review", save: k.save, seat, told: "across" }, (x) => { const b = slips.querySelector("progress"); if (b) b.value = x; }); remember(k); if (here()) show(); } catch (e) { slips.innerHTML = `<p class="sp-bad" role="alert">L'analisi si è fermata: ${esc(String(e instanceof Error ? e.message : e))}</p>`; } };
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && store.game && battleState.mainSelection) { if (battleState.targetMode) battleState.targetMode = null; else battle.clearSelection(); battle.render(); } });
-Object.assign(window, { sparring: { store, battle, games: () => games } }); /* for page-test.mjs */ loadBuiltInPrintedText(); root.lang = "it"; paint(); showHome(); setTimeout(wake, 30);
+Object.assign(window, { sparring: { store, battle, games: () => games } }); /* for page-test.mjs */ loadBuiltInPrintedText(); root.lang = "it"; paint(); showHome();
+if (__ONLINE__) { window.alert = (m?: unknown) => { const e = document.createElement("p"); e.className = "sp-toast"; e.role = "alert"; e.textContent = String(m); document.body.append(e); setTimeout(() => e.remove(), 8000); }; void cloud.open(() => games, (all) => { games = all; keep.set("games", games); if (!store.game && document.querySelector("#setup")) showHome(); }); }
+setTimeout(() => wake().catch((e) => { const b = document.querySelector("#go"); if (b) b.textContent = "Il bot non si è caricato"; note = `Il bot non si è caricato: ${e instanceof Error ? e.message : String(e)}. Ricarica la pagina.`; if (!store.game) showHome(); }), 30);

@@ -38,3 +38,4 @@ form.sp-card{display:grid;gap:1.1rem}
 .sp-at{outline:3px solid var(--go)}.sp dialog{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;text-align:center}.sp dialog::backdrop{background:#000a}.sp dialog img{display:block;width:min(80vw,24rem);max-height:75vh;object-fit:contain;margin:0 auto 1rem}
 .sp input[type=file]{color:var(--soft);font:inherit;max-width:100%}
 @media (max-width:34rem){.sp-games li .sp-two{grid-column:2}}
+.sp-toast{position:fixed;inset:auto 1rem 1rem;z-index:9999;margin:0 auto;max-width:36rem;padding:.8rem 1rem;border-radius:8px;background:#e4694f;color:#1c0a06;font:600 1rem/1.4 "Instrument Sans",system-ui,sans-serif}
