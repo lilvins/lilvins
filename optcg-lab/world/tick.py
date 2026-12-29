@@ -41,12 +41,17 @@ class Bench:
     def play(self, jobs):
         """Plays them all and gives the results in the same order."""
         import threading
-        got, share = {}, [jobs[i::len(self.w)] for i in range(len(self.w))]
-        def go(w, js):
-            for j in js: w.stdin.write(dump(j) + "\n")
-            w.stdin.flush()
-            for _ in js: x = json.loads(w.stdout.readline()); got[x["id"]] = x
-        t = [threading.Thread(target=go, args=a) for a in zip(self.w, share) if a[1]]
+        got, line, lock, hold = {}, list(jobs)[::-1], threading.Lock(), max(1, min(12, len(jobs) // (2 * len(self.w)))) # a worker takes the next match when it ends one, so that none stands idle while another has a queue
+        def go(w):
+            out = 0
+            while True:
+                while out < hold:
+                    with lock: j = line.pop() if line else None
+                    if j is None: break
+                    w.stdin.write(dump(j) + "\n"); out += 1
+                if not out: return
+                w.stdin.flush(); x = json.loads(w.stdout.readline()); got[x["id"]] = x; out -= 1
+        t = [threading.Thread(target=go, args=(w,)) for w in self.w[:len(jobs)]]
         [x.start() for x in t]; [x.join() for x in t]; self.played += len(jobs)
         bad = [x for x in got.values() if "error" in x]
         if bad: raise SystemExit(f"{len(bad)} of {len(jobs)} matches broke: {bad[:3]}")
@@ -231,18 +236,25 @@ class World:
         if good and not i.get("sure"):
             look = self.confirm(b, i, new, f"{T}c"); m, low, high = self.span(i); sm = sum(look) / len(look); sh = 1.96 * float(np.std(look, ddof=1)) / math.sqrt(len(look)); good, bad = low > 0, high < 0
         verdict = "tenuta" if good else "scartata" if bad else "incerta"; i["state"] = "buona" if good else "smentita" if (fresh and high < 0) else i["state"] if fresh else "scartata"
-        who = [b] + here[1:self.r.choice([2, 3, 4])]; start = t = max(t, *(x["busy"] for x in who)); names = []; at = t + self.r.randint(60, 180) * 1000
-        for k in range(self.r.choice([1, 2, 2, 3])):
-            p = who[1 + k % (len(who) - 1)]; x = self.bench.play([dict(id=self.seed(at), a=new, b=self.side(p), pilot=PILOT)])[0]
+        who = [b] + here[1:self.r.choice([2, 3, 4])]; start = t = max(t, *(x["busy"] for x in who)); at = t + self.r.randint(60, 180) * 1000
+        # the matches to watch are played later, together with the ranked ones of these minutes: each has its place in time before it is known how long the one before lasts
+        foes = [who[1 + k % (len(who) - 1)] for k in range(self.r.choice([1, 2, 2, 3]))]; jobs = [dict(id=self.seed(at + k * 8 * MIN), a=new, b=self.side(p), pilot=PILOT) for k, p in enumerate(foes)]
+        for x in who: x["busy"] = at + len(foes) * 8 * MIN; x["queue"] = None
+        g["next"] = t + self.r.randint(150, 330) * MIN; self.wait.append((jobs, lambda got: self.finish(g, b, i, who, foes, jobs, got, new, cards, plans, T, start, at, look, sm, sh, m, low, high, fresh, verdict))); return True
+    def finish(self, g, b, i, who, foes, jobs, got, new, cards, plans, T, start, at, look, sm, sh, m, low, high, fresh, verdict):
+        """The group's matches are shown one after the other, then it draws its conclusions."""
+        names = []
+        for p, j, x in zip(foes, jobs, got):
+            q = int(j["id"].split("_")[0]) * QUARTER; at = max(at, q)
+            if at >= q + QUARTER: x = self.bench.play([dict(j, id=self.seed(at))])[0] # the ones before lasted longer than expected, and the id says when a match starts
             s = self.show(at, b, p, x, "test", ca=cards, test=T); self.lately(s); names.append(s["id"]); at = s["end"] + 45_000
-        for x in who: x["busy"] = max(x["busy"], at); x["queue"] = None; x["tests"] += 1
+        for x in who: x["busy"] = at; x["tests"] += 1
         base = b["decks"][-1]["key"]; new = self.keep(b, cards)
         self.tests[T] = dict(v=1, group=g["id"], who=[x["id"] for x in who], start=start, end=at, idea=i["id"], question=i["why"] or "", source=i["source"], base=base, tried=new, change=i["change"], plan=i["plan"], leader=b["leader"], games=2 * len(look), diff=round(100 * sm, 1), low=round(100 * (sm - sh), 1), high=round(100 * (sm + sh), 1), verdict=verdict, all=dict(games=2 * i["n"], diff=round(100 * m, 1), low=round(100 * low, 1), high=round(100 * high, 1)) if fresh else None, shown=names)
         self.fact(start, "si comincia a provare", [x["id"] for x in who], "g:" + g["id"], test=T, leader=b["leader"], change=i["change"], plan=i["plan"], source=i["source"], why=i["why"], first=i["by"])
         self.fact(at, "esito della prova", [x["id"] for x in who], "g:" + g["id"], test=T, leader=b["leader"], change=i["change"], plan=i["plan"], verdict=verdict, games=2 * len(look), diff=round(100 * sm, 1), low=round(100 * (sm - sh), 1), high=round(100 * (sm + sh), 1), all=self.tests[T]["all"])
         self.later.append([at, "idea", dict({k: i[k] for k in ("id", "leader", "change", "plan", "why", "source", "by", "state")}, games=2 * i["n"], diff=round(100 * m, 1), low=round(100 * low, 1), high=round(100 * high, 1), last=at)])
         if verdict == "tenuta" or (verdict == "incerta" and m > 0.02 and b["role"] == "deckbuilder"): self.adopt(at, b, i, cards, plans, T, None)
-        g["next"] = t + self.r.randint(150, 330) * MIN; return True
     def adopt(self, t, b, i, cards, plans, test, taught):
         if b["id"] in i["holders"]: return
         i["holders"].append(b["id"]); old = b["decks"][-1]
@@ -292,7 +304,7 @@ class World:
 
     def run(self, end):
         """Minute by minute: finished players rest, meet a group or look for a ranked match."""
-        t = self.until; self.around = []; ahead = 4 # no match is shorter than this many minutes, so those that start within it can be played together
+        t = self.until; self.around = []; self.wait = []; ahead = 4 # no match is shorter than this many minutes, so those that start within it can be played together
         while t < end:
             todo = []
             for m in range(t, min(t + ahead * MIN, end), MIN):
@@ -304,8 +316,9 @@ class World:
                     if not self.session(m, g): g["next"] = m + 20 * MIN
                 if m % (10 * MIN) < MIN: self.spread(m)
                 for a, b in self.pairs(m): a["busy"] = b["busy"] = m + ahead * MIN; todo.append((m, a, b)) # until the match says how long it lasts
-            todo = [(m + self.r.randint(0, 50) * 1000, a, b) for m, a, b in todo]; jobs = [dict(id=self.seed(m), a=self.side(a), b=self.side(b), pilot=PILOT) for m, a, b in todo]; self.count += len(jobs)
-            for (m, a, b), x in zip(todo, self.bench.play(jobs) if jobs else []): self.ranked(m, a, b, x)
+            todo = [(m + self.r.randint(0, 50) * 1000, a, b) for m, a, b in todo]; jobs = [dict(id=self.seed(m), a=self.side(a), b=self.side(b), pilot=PILOT) for m, a, b in todo]; self.count += len(jobs); more, self.wait = self.wait, []; every = jobs + [j for js, _ in more for j in js]; got = {x["id"]: x for x in (self.bench.play(every) if every else [])}
+            for (m, a, b), j in zip(todo, jobs): self.ranked(m, a, b, got[j["id"]])
+            for js, end_ in more: end_([got[j["id"]] for j in js])
             t += ahead * MIN
         self.until = end
 
