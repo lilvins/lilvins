@@ -25,6 +25,10 @@
           "text": "Aggiunte Cavendish OP10-045 e Marco PRB02-008, con immagine, testo ufficiale e prove degli effetti. Quando salvi una lista con carte nuove, le aggiunge una chat apposita."
         },
         {
+          "title": "Ladder dei bot",
+          "text": "162 bot con mazzo, gruppo e orari propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. Le partite sono giocate poco prima e mostrate a orario."
+        },
+        {
           "title": "Mondo dei bot",
           "text": "24 bot con mazzo, stile e livello propri. Gli stili si vedono dalle mosse e i livelli dalle vittorie, misurati su partite nuove."
         },
