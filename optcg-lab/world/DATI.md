@@ -112,3 +112,20 @@ La coppa in diretta, com'è oggi (`live.ts`).
 
 ## Gradi
 Dal punteggio: Imperatore 1900, Ammiraglio 1750, Capitano 1625, Quartiermastro 1500, Nostromo 1375, Marinaio 1250, Mozzo sotto. Stanno in `GRADES` di `tick.py` e in `page/mondo.ts`: si cambiano insieme.
+
+## `w_errors/N` e `w_errors/all`: il registro degli errori (lo scrive l'osservatore, chat Indagine)
+Parte dalla proposta della chat Replay: i campi che la pagina `#errori` legge già sono gli stessi, quelli in più sono facoltativi. Lo producono `osserva.ts` (rigioca le partite e passa ogni mossa con `absurd.ts`) e `osserva.py` (fa i documenti).
+
+`w_errors/N`, N = parte intera di `end` / 86400000, un documento al giorno, sotto 250 kB (se non ci sta restano le voci certe e le più recenti):
+`{ v:1, list: [{ id, match, move, turn, bot, leader, kind, did, better, why, cost, low, high, sure, end, at, n, era, level?, fault? }] }`
+- `id`: `PARTITA:MOSSA`. `move`: posto della mossa in `moves`, da 0, per `#watch-PARTITA:MOSSA`. `kind`: uno dei tipi di `kinds` qui sotto. `did`, `better`: una frase corta, in italiano; `why`: il testo del tipo.
+- `n`: quante volte quel bot ha fatto quell'errore in quella partita: è una voce sola, con la prima mossa.
+- `cost, low, high`: punti percentuali di vittorie persi e intervallo al 95%, `null` finché non sono misurati (li misura solo il secondo passaggio, con `review.ts`, su carte coperte rimescolate).
+- `sure`: `true` se basta il regolamento a dirlo (`win`, `die`, `spare`, `hopeless`), oppure se il secondo passaggio l'ha confermato; `false` = da verificare.
+- `era`: `prima` o `dopo` il passaggio di tutti i bot al massimo (`bot` della partita = "W con i piani di turno"). `level`: solo per `prima`, se il bot era `medio` o `debole`: allora l'errore poteva essere voluto. `fault`: il difetto, quando la partita lo dichiara in `slips`.
+- Una voce si vede solo da `end` e da `at`. Giudicata solo con ciò che il bot vedeva: tavolo, la sua mano, le mosse offerte.
+
+`w_errors/all`: `{ v:1, at, seen, sampled, skipped, kinds: [{ id, text, n, sure }], bots: [[bot, errori, partite]], leaders: [[leader, errori, partite]], eras: [{ id: "prima" | "dopo", games, n, rate, kinds: { tipo: a partita }, strong?: { sides, n, rate, kinds } }] }`
+- `seen`: partite rigiocate e guardate, di sempre; `sampled`: quante anche col secondo passaggio; `skipped`: partite dell'ultimo giro che con le regole di adesso non si rigiocano uguali, quindi non guardate.
+- `rate` e i numeri di `kinds` dentro `eras`: mosse assurde a partita per giocatore. `strong`: lo stesso conto sui soli bot che erano `forte`, perché prima medi e deboli sbagliavano apposta. È il confronto prima e dopo.
+- `bots` e `leaders`: al massimo 60, dal peggiore.
