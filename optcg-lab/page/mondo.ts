@@ -129,7 +129,7 @@ export function mondo(E: Env) {
   let cut = () => {};
   function watch(id: string) {
     app.innerHTML = `<div class="game watch"><header><p id="pair"></p><p id="how" role="status">Cerco la partita…</p></header><div id="film"></div></div>`; const here = location.hash, still = () => location.hash === here; let sought = false, on = false;
-    const side = (k: string, delta?: number) => { const r = row(k); return `<span class="side">${who(k)}${r ? ` ${tag(r)}` : ""}<small>${r ? `${esc(lead(r.leader))}, ${Math.round(r.elo)} punti` : ""}</small>${delta ? `<b class="${delta > 0 ? "up" : "down"}">${sign(delta)}</b>` : ""}</span>`; };
+    const side = (k: string, delta?: number) => { const r = row(k); return `<span class="side">${who(k)}${r ? ` ${tag(r)}` : ""}<small>${r ? `${Math.round(r.elo)} punti, ${esc(lead(r.leader))}` : ""}</small>${delta ? `<b class="${delta > 0 ? "up" : "down"}">${sign(delta)}</b>` : ""}</span>`; };
     const draw = live(() => {
       fresh(); const g = w.game(id); if (!g) { if (sought) set("#how", `Partita non trovata: si vedono solo quelle già cominciate, e se ne tengono cinque giorni. <a href="#partite">Tutte le partite</a>`); return; }
       const next = g.over ? running().find((x) => x.id !== id) : undefined, t = g.test ? w.tested(g.test) : null, c = g.cup ? w.cup(g.cup) : null, what = c ? `<a href="#torneo-${esc(c.id)}">${esc(c.title)}</a>, ${leg(g.round).toLowerCase()}` : t ? `<a href="#test-${esc(t.id)}">Prova di gruppo</a>` : KIND[g.kind];
