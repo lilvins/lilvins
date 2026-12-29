@@ -12,6 +12,8 @@ export interface Verdict { index: number; turn: number; player: PlayerId; played
 const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / x.length;
 /** An opening hand is worth its whole curve, not what is on the field a turn later: it is played to the end of the game, in more positions because whole games vary more. */
 const whole = (s: GameState) => s.phase === "mulligan";
+/** How long a hand may take, in milliseconds: when it is over, the positions finished so far decide, and the margin says how much they are worth. */
+const PATIENCE = 60000;
 /** Tries the move played and the network's favourites in the same `worlds` imagined positions. Nothing when there was nothing to choose. */
 export async function judge(net: Player, s: GameState, played: string, own: List, seed: string, worlds: number, moves: number, turns = 1): Promise<Omit<Verdict, "index"> | undefined> {
   let cap = 120; if (whole(s)) { turns = 999; cap = 1500; worlds *= 3; } const viewer = s.activePlayer, legal = getLegalActions(s, viewer), o = observe(s, viewer, undefined, legal), t = table(o, net.rows, own, legal), off = t.off; played = t.twin?.get(played) ?? played; let d = t.d;
@@ -21,12 +23,13 @@ export async function judge(net: Player, s: GameState, played: string, own: List
   const tried = [...new Set([at, ...order.filter((i, k) => k === 0 || root.probs[i]! >= 0.02).slice(0, moves)])]; if (tried.length < 2) return;
   const k = knowledge(s, viewer, legal), w = listWeights(s.players[viewer === "p1" ? "p2" : "p1"].leaderCardNumber, k.seen), guess = root.feat ? net.hands?.guess(root.feat) : undefined;
   const got = new Map(tried.map((i) => [i, [] as { v: number; z: Seen }[]]));
-  await Promise.all(Array.from({ length: worlds }, async (_, m) => {
+  let next = 0; const end = whole(s) ? performance.now() + PATIENCE : Infinity;
+  await Promise.all(Array.from({ length: whole(s) ? 16 : worlds }, async () => { for (let m; (m = next++) < worlds && performance.now() < end; ) {
     try {
-      const z = imagine(s, viewer, legal, `${seed}/${s.revision}/${m}`, k, w, guess), here = getLegalActions(z, viewer), same = tried.map((i) => findOfferedAction(here, off[i]!.actionId)); if (same.some((a) => !a)) return;
+      const z = imagine(s, viewer, legal, `${seed}/${s.revision}/${m}`, k, w, guess), here = getLegalActions(z, viewer), same = tried.map((i) => findOfferedAction(here, off[i]!.actionId)); if (same.some((a) => !a)) continue;
       const r = await Promise.all(same.map(async (a) => { const seen: Seen = {} as Seen; const v = await follow(net, z, a!, viewer, own, turns, cap, seen); return { v, z: seen }; })); tried.forEach((i, j) => got.get(i)!.push(r[j]!));
     } catch { /* an imagined position the engine cannot play on */ }
-  }));
+  } }));
   const n = got.get(at)!.length; if (n < 2) return;
   const line = (i: number): Line => { const g = got.get(i)!, keys = Object.keys(g[0]!.z) as (keyof Seen)[]; return { action: off[i]!, win: (mean(g.map((x) => x.v)) + 1) / 2, after: Object.fromEntries(keys.map((q) => [q, mean(g.map((x) => x.z[q]))])) as unknown as Seen, prior: root.probs[i]! }; };
   // The best is chosen on half of the positions and priced on the other half, or luck would make every move look like a mistake.
