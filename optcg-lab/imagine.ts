@@ -31,7 +31,8 @@ export function knowledge(s: GameState, viewer: PlayerId, legal: readonly LegalA
   if (!kept) for (const e of publicEvents) {
     if (e.type === "card-moved" && e.playerId === foe) {
       if (e.to === "hand" && e.cardNumber && e.cardInstanceId && !e.identityVisibleTo) held.set(e.cardInstanceId, e.cardNumber);
-      else if (e.from === "hand" && e.cardInstanceId) held.delete(e.cardInstanceId);
+      // Copies look the same: when one goes, it counts as the known one. A card that goes unseen could be any of them.
+      else if (e.from === "hand" && (!e.cardNumber || e.identityVisibleTo)) held.clear(); else if (e.from === "hand" && !held.delete(e.cardInstanceId)) { const twin = [...held].find(([, c]) => c === e.cardNumber); if (twin) held.delete(twin[0]); }
     }
   }
   // Cards being looked at right now: the log says which, in order, to the player who looks; the pending effect says where they are.
