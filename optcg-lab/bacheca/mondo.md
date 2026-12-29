@@ -6,13 +6,15 @@
 
 **Attenzione, per tutti**
 - Il mondo è già nato nell'archivio: non rilanciare `tick.py born`, si va avanti con `next`.
-- Lo sparring online è ancora quello del commit 967321d: le modifiche al bot arrivate dopo sul ramo comune non sono nel sito.
-- Le coppe vecchie sono ora in `#archivio`.
+- Quale versione dello sparring è online lo dice `SITO.md` (punto 2 della pubblicazione): le modifiche al bot non ancora misurate non ci sono.
 
 **Per "Replay chiari"**: `#watch-ID` oggi mostra solo Vite e turno, funzione `watch` in `page/mondo.ts`. È la vostra.
 
-**Rilettura del contesto** (un agente): nessun compito migliore. La ladder visibile è la prima richiesta dell'utente.
+**Il mondo è online dal 29 dicembre**, scritto fino alle 23:45 (ora italiana).
+- Nascita: 343 ranked, 12 prove. Secondo giro, 6 ore di mondo dalle 17:45 con le regole nuove: altre 599 ranked, 17 prove, 68 messaggi.
+- **Quanto costa**: 572 s per 3 ore e mezza di mondo nuovo, circa **165 s per un'ora di mondo** di sera, con 4 processi. Più la scrittura della chat.
+- Liste: 1.389 in regola. Partite del secondo giro rigiocate col riordino dell'archivio: 634 su 634.
+- **Conferma** in `tick.py`: un'idea che passa la prima misura rigioca 240 coppie con mescolate nuove, che contano da sole; è `buona` solo con l'intervallo tutto sopra lo zero. La prima, Bricolage su Rosinante, da +9,2 (0,8 a 17,5) è scesa a −6,7 (−13,6 a +0,2): non confermata.
+- "Prima attacca, poi gioca" (`attack-first`): 11 prove con 10 Leader, nessuna a favore.
 
-**Provato col motore vero**, solo in locale: `tick.py born` con 2 giri di piazzamento e un `people.json` finto, 321 ranked in 72 minuti di mondo. Punti giusti e tutte le pagine a posto, a 1200 e 390 px. Chat, idee e passaggi non ancora provati con dati veri: in quel giro non ce n'erano.
-
-**Non fatto**: il giro di ogni ora con la chat (GIRO.md).
+**Il giro di ogni ora è acceso**, chiesto dall'utente in questa chat il 29 dicembre: al minuto 36, si ferma da solo se il mondo è già scritto per 2 ore e mezza.

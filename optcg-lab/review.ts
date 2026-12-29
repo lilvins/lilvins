@@ -42,6 +42,8 @@ export async function judge(net: Player, mine: readonly Choice[], i: number, own
 export interface Plan { /** every choice, to find the suspects */ quick: Depth; /** the suspects again: how many, how */ again: number; careful: Depth; /** the costliest to the end of the game: how many, how */ check: number; far: Depth; hands: Depth }
 /** `far`: 40 seconds at most for each, and the margin says how much it is worth. */
 export const PLAN: Plan = { quick: { moves: 4, pick: 3, price: 6, turns: 1 }, again: 12, careful: { moves: 4, pick: 10, price: 48, turns: 3, first: 2 }, check: 5, far: { moves: 4, pick: 0, price: 200, turns: Infinity, time: 40000 }, hands: { moves: 4, pick: 0, price: 192, turns: Infinity, time: 60000 } };
+/** Which way of judging a report comes from; reports without it are from before the turn was judged as it was played. */
+export const REVIEW = 2;
 export type Stage = "careful" | "far" | "hands";
 const clear = (x: Verdict) => x.cost > x.margin && x.cost > 0.01;
 /** Still a mistake when the game is played to its end? One that costs nothing there is taken off the list. */

@@ -26,12 +26,13 @@ export function knowledge(s: GameState, viewer: PlayerId, legal: readonly LegalA
   const { publicEvents, cardFacts, ...now } = o as any;
   const walk = (x: any) => { if (!x || typeof x !== "object") return; if (typeof x.instanceId === "string" && typeof x.cardNumber === "string") id.set(x.instanceId, x.cardNumber); for (const v of Array.isArray(x) ? x : Object.values(x)) walk(v); };
   walk({ ...now, stateHash: undefined });
-  // Cards that went to the opponent's hand face up stay known until they leave it.
-  const held = new Map<string, string>();
-  for (const e of publicEvents) {
+  // Cards that went to the opponent's hand face up stay known until they leave it. With a memory of the game this comes from there: the log alone cannot tell when one of two copies has gone.
+  const held = new Map<string, string>(), kept = recall ? memories.get(s)?.[viewer] : undefined;
+  if (!kept) for (const e of publicEvents) {
     if (e.type === "card-moved" && e.playerId === foe) {
       if (e.to === "hand" && e.cardNumber && e.cardInstanceId && !e.identityVisibleTo) held.set(e.cardInstanceId, e.cardNumber);
-      else if (e.from === "hand" && e.cardInstanceId) held.delete(e.cardInstanceId);
+      // Copies look the same: when one goes, it counts as the known one. A card that goes unseen could be any of them.
+      else if (e.from === "hand" && (!e.cardNumber || e.identityVisibleTo)) held.clear(); else if (e.from === "hand" && !held.delete(e.cardInstanceId)) { const twin = [...held].find(([, c]) => c === e.cardNumber); if (twin) held.delete(twin[0]); }
     }
   }
   // Cards being looked at right now: the log says which, in order, to the player who looks; the pending effect says where they are.
@@ -48,7 +49,7 @@ export function knowledge(s: GameState, viewer: PlayerId, legal: readonly LegalA
   };
   if (s.pendingEffect) looked(s.pendingEffect);
   for (const c of f.hand) if (held.has(c.instanceId)) id.set(c.instanceId, held.get(c.instanceId)!);
-  const kept = recall ? memories.get(s)?.[viewer] : undefined, mixed: Memory["mixed"] = []; for (const [i, c] of kept?.id ?? []) if (!id.has(i)) id.set(i, c);
+  const mixed: Memory["mixed"] = []; for (const [i, c] of kept?.id ?? []) if (!id.has(i)) id.set(i, c);
   for (const g of kept?.mixed ?? []) { const cards = [...g.cards], ids = g.ids.filter((i) => { const c = id.get(i); if (c) cards.splice(cards.indexOf(c), 1); return !c; }); if (ids.length) mixed.push({ ids, cards }); }
   const seen: List = {}, add = (n: string) => { seen[n] = (seen[n] ?? 0) + 1; };
   for (const c of [...f.board, ...(f.stage ? [f.stage] : []), ...f.trash]) add(c.cardNumber);

@@ -205,7 +205,7 @@ def measure(S, table):
     if len(M["y"]) < M["pairs"]: return f"measuring, {len(M['y'])} of {M['pairs']} pairs"
     S["over"] = True; return "measured: %+.1f (%+.1f..%+.1f)" % tuple(100 * x for x in interval(np.array(M["y"])))
 def show(a):
-    for f in sorted(os.listdir(a.state)):
+    for f in sorted(f for f in os.listdir(a.state) if f.endswith(".json")):
         S = json.load(open(f"{a.state}/{f}")); print(S["leader"], "built" if S["built"] else "", S["phase"], f"{S['games']} matches", *[f"\n   measured {interval(np.array(S['measure']['y']))}" for _ in range("measure" in S and len(S["measure"]["y"]) == S["measure"]["pairs"])], *[f"\n   {d['k']}. {d['verdict']} {d['diff']:+.1f} ({d['low']:+.1f}..{d['high']:+.1f}) {dump(d['change'])}" for d in S["done"]])
 def check(_):
     """Made-up matches: with no true gain hardly anything may be kept, with a big one most must be."""
@@ -216,4 +216,4 @@ def check(_):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); s = p.add_subparsers(dest="do", required=True); ws = [s.add_parser("work"), s.add_parser("measure")]
     for w in ws: w.add_argument("state"); w.add_argument("--net", required=True); w.add_argument("--leader"); w.add_argument("--minutes", type=float, default=5); w.add_argument("--out"); w.add_argument("--sessions", type=int, default=3); w.add_argument("--games", type=int, default=800); w.add_argument("--who"); w.add_argument("--start"); w.add_argument("--seed"); w.add_argument("--once", action="store_true", help="stop after one confirmation")
-    s.add_parser("show").add_argument("state"); s.add_parser("check"); a = p.parse_args(); globals()[a.do](a)
+    s.add_parser("show").add_argument("state"); s.add_parser("check"); a = p.parse_args(); dict(work=work, measure=work, show=show, check=check)[a.do](a)

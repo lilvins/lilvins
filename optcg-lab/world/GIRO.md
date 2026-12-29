@@ -2,6 +2,10 @@
 
 Il mondo va avanti un giro alla volta. Ogni giro gioca le partite che mancano per arrivare a **3 ore da adesso**, scrive la chat e carica tutto nell'archivio del sito. Un giro ogni ora lascia due ore di margine: se uno salta, il sito continua a vivere.
 
+Dal 29 dicembre 2026 sera tutti i bot giocano al massimo: le partite che si vedono sul sito le gioca il bot che pianifica il turno (`PILOT` in `tick.py`), le prove veloci la sola rete. Una partita costa circa 43 secondi di processore, un'ora di mondo circa mezz'ora su 4 processori: durante il giro la macchina deve essere libera. Se il margine è sotto un'ora, si gioca un'ora alla volta (`--hours`) e si carica subito.
+
+Per rigiocare partite già scritte ma non ancora viste: `tick.py cut ENGINE PLAY TALK CARTELLA --from MS`, poi `tick.py next CARTELLA OUT`. Le partite cominciate prima di quel momento restano com'erano.
+
 Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
 
 1. **Leggere.** `db_list` della raccolta `w_engine` con `as_file`, salvata in un file.

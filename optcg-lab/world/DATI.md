@@ -29,6 +29,8 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 | `force, off` | *(proposta, facoltativi)* forza su tutte le partite, media 1500, Bradley-Terry, e margine al 95%. Serve a dire chi è più forte: il punteggio premia chi ha vinto da poco |
 | `foes` | testo JSON `{ LEADER: [vinte, giocate] }`, fermo ad `at` |
 | `plans` | id delle strategie usate (`tactics.json`, campo `it` per il testo) |
+| `faults` | sempre vuoto dal 29 dicembre 2026 sera: nessun bot sbaglia apposta |
+| `sure` | quali dei suoi `plans` hanno un guadagno misurato e quindi cambiano il gioco; gli altri sono gusti e contano solo fra mosse che per il bot valgono quasi uguale |
 
 ## `w_play/Q` (Q = parte intera di ms / 900000: un quarto d'ora)
 `{ v:1, games: [ ... ] }`, le partite che iniziano in quel quarto d'ora:
@@ -37,13 +39,14 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 - `a` gioca come `p1`, `b` come `p2`. `first`, `won`: 0 per `a`, 1 per `b`. `da`, `db`: punti presi o persi (solo ranked).
 - `la`, `lb`: chiave della lista in `w_decks`. `seed` della partita = `id`.
 - `moves`: posto di ogni mossa tra quelle legali, o il suo id. `tape`: `[[mossa, turno, Vite a, Vite b, Personaggi a, Personaggi b], ...]`.
+- `slips` *(facoltativo)*: testo JSON `[[mossa, id del difetto], ...]`, le mosse sbagliate per un difetto (`faults.json`, campo `short` per nominarla). Come le mosse, si mostra solo quando la mossa si è vista. Chi cerca gli errori della rete salta queste mosse: sono volute.
 - La mossa `i` si vede a `start + i * pace`. `end` arriva 15 secondi dopo l'ultima.
 - Ogni partita ha anche `bot` (versione della rete) e `rules` (versione delle regole). La pagina è costruita con `__RULES__`: se è diversa la partita può non rigiocarsi, e si mostra solo `tape`.
 
 Si tengono 5 giorni.
 
 ## `w_decks/N` (N da 0 a 7)
-`{ v:1, decks: { CHIAVE: { leader, cards: { NUMERO: copie }, by, from, real } } }`. `real`: `true` se è una lista da torneo, `false` se l'ha fatta un bot. Il N di una chiave è la prima cifra esadecimale della chiave % 8.
+`{ v:1, decks: { CHIAVE: { leader, cards: { NUMERO: copie }, by, from, real, order? } } }`. L'archivio restituisce le carte in ordine alfabetico, ma la mescolata parte dall'ordine della lista: `order` (numeri separati da spazio) c'è quando è diverso, e senza la partita non si rigioca uguale. `real`: `true` se è una lista da torneo, `false` se l'ha fatta un bot. Il N di una chiave è la prima cifra esadecimale della chiave % 8.
 
 ## `w_groups/all`
 `{ v:1, groups: [{ id, name, motto, color, members: [id], captain, born, focus, notes }] }`

@@ -44,19 +44,23 @@ function next(s: GameState, t: GameState, v: PlayerId): Memory {
     }
   }
   // The opponent chose among cards the player could not see: any of them may be the one that went.
-  if (foeActs && s.pendingEffect) { const about = named(s.pendingEffect), whole = [(s.pendingEffect as any).choice?.selector?.zone ?? []].flat() as string[]; forget((x, w) => w.hidden && (about.has(x) || whole.some((z) => w.at === `${foe} ${z}`))); }
+  if (foeActs && s.pendingEffect) { const about = named(s.pendingEffect), whole = [(s.pendingEffect as any).choice?.selector?.zone ?? []].flat() as string[]; forget((x, w) => w.hidden && w.at !== `${foe} hand` && (about.has(x) || whole.some((z) => w.at === `${foe} ${z}`))); }
   for (const [x, n] of now) { const w = was.get(x); if (w?.hidden && n.hidden && w.at === `${foe} hand` && n.at !== w.at) forget((_, y) => y.at === w.at); }
+  // Cards that joined the opponent's hand for everyone to see.
+  const taken = new Map<string, string>(); for (const e of t.events.slice(s.events.length) as any[]) if (e.type === "card-moved" && e.playerId === foe && e.to === "hand" && e.cardNumber && e.cardInstanceId && !e.identityVisibleTo) taken.set(e.cardInstanceId, e.cardNumber);
   const id = new Map<string, string>(), mixed: Memory["mixed"] = [], under = new Map<string, string[]>();
   if (shown.size > 1 && foeActs) mixed.push({ ids: [...shown.keys()].sort(), cards: [...shown.values()].sort() }); else for (const [x, c] of shown) id.set(x, c);
   for (const [x, c] of old?.id ?? []) if (now.get(x)?.hidden && !lost.has(x)) id.set(x, c);
   for (const [x, n] of now) {
-    if (!n.hidden || lost.has(x) || id.has(x)) continue; const w = was.get(x), came = w?.at !== n.at; if (!came && !s.pendingEffect) continue; if (n.at === `${foe} hand` && w?.hidden !== false) continue;
-    const c = seen(x); if (!c) continue; if (came && foeActs && w && !w.hidden) under.set(n.at, [...(under.get(n.at) ?? []), x]); else id.set(x, c);
+    if (n.at === `${foe} hand` && taken.has(x)) { id.set(x, taken.get(x)!); continue; } if (!n.hidden || lost.has(x) || id.has(x)) continue; const w = was.get(x), came = w?.at !== n.at; if (!came && !s.pendingEffect) continue; if (n.at === `${foe} hand` && w?.hidden !== false) continue;
+    const c = seen(x); if (!c) continue; if (came && foeActs && n.at !== `${foe} hand` && w && !w.hidden) under.set(n.at, [...(under.get(n.at) ?? []), x]); else id.set(x, c);
   }
+  // A card left the opponent's hand face up. Copies look the same: the player knows how many of those they had seen are left, not whether this was one of them.
+  const gone: string[] = []; for (const [x, w] of was) { const n = now.get(x); if (w.at !== `${foe} hand` || !n || n.hidden) continue; gone.push(n.card); if (old?.id.has(x)) continue; const copy = [...old?.id ?? []].find(([y, c]) => c === n.card && id.has(y) && was.get(y)?.at === w.at && now.get(y)?.at === w.at); if (copy) id.delete(copy[0]); }
   // Several cards the opponent put away together: which ones is known, in what order is not.
   for (const g of under.values()) if (g.length > 1) mixed.push({ ids: g.sort(), cards: g.map((x) => seen(x)!).sort() }); else id.set(g[0]!, seen(g[0]!)!);
   for (const g of old?.mixed ?? []) {
-    if (g.ids.some((x) => lost.has(x))) continue; const left = [...g.cards], out = (c: string) => { const i = left.indexOf(c); if (i >= 0) left.splice(i, 1); };
+    if (g.ids.some((x) => lost.has(x)) || (g.cards.some((c) => gone.includes(c)) && g.ids.some((x) => was.get(x)?.at === `${foe} hand`))) continue; const left = [...g.cards], out = (c: string) => { const i = left.indexOf(c); if (i >= 0) left.splice(i, 1); };
     const rest = g.ids.filter((x) => { const n = now.get(x), c = n && !n.hidden ? n.card : id.get(x); if (c) out(c); return !c; }); if (rest.length === 1) id.set(rest[0]!, left[0]!); else if (rest.length) mixed.push({ ids: rest, cards: left });
   }
   return { id, mixed };

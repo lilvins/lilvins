@@ -1,0 +1,14 @@
+{
+  "about": "The mistakes of the bots of medium and weak level: each has two or three of its own (bots.json, 'faults'), always the same, as a person has. 'it' is what the profile tells, 'short' names one time it happened, 'how' says what faults.ts does. 'rate': in what share of the turns in which it could happen it does, by level; for 'keep-any' the share of the matches. A mistake never touches a turn in which the opponent has no Life left and an attack can still end the match.",
+  "faults": {
+    "cards-first": { "it": "Cala i Personaggi prima di attaccare, e mostra le carte troppo presto", "short": "cala prima di attaccare", "how": "with an attack that can hit still to make, plays the Character it likes most", "rate": { "medio": 0.3, "debole": 0.6 } },
+    "miscount": { "it": "Conta male il letale: con l'avversario a 1 o 2 Vite attacca i Personaggi", "short": "non vede il letale", "how": "with the opponent at 1 or 2 Life, turns its attacks on a rested Character it can beat", "rate": { "medio": 0.4, "debole": 0.7 } },
+    "waste-counter": { "it": "Spreca i counter: difende già con 3 o più Vite, e scarta quello più grosso anche quando ne basta uno piccolo", "short": "counter sprecato", "how": "with 3 Life or more stops an attack on its Leader with a blocker, or with counters from the hand whenever they are enough; always starts from the largest counter", "rate": { "medio": 0.6, "debole": 0.9 } },
+    "keep-any": { "it": "Tiene quasi ogni mano iniziale, anche senza curva", "short": "tiene una mano da cambiare", "how": "keeps an opening hand it would have changed", "rate": { "medio": 0.7, "debole": 1 } },
+    "extra-don": { "it": "Carica DON!! in più su attacchi che passavano già", "short": "DON!! sprecati", "how": "before an attack gives the attacker up to two more DON!!", "rate": { "medio": 0.4, "debole": 0.7 } },
+    "forget-effect": { "it": "Si dimentica gli effetti da attivare dei Personaggi e degli Stage", "short": "effetto dimenticato", "how": "for a turn does not activate the effects of its Characters and Stage; never forgets its Leader", "rate": { "medio": 0.3, "debole": 0.6 } },
+    "strong-first": { "it": "Comincia dagli attacchi più forti invece che da quelli piccoli", "short": "attacca subito col più forte", "how": "attacks the same target with its strongest attacker first", "rate": { "medio": 0.5, "debole": 0.8 } },
+    "timid": { "it": "Tiene fermo il Personaggio più forte per paura del contrattacco", "short": "tiene fermo il più forte", "how": "for a turn its strongest Character does not attack", "rate": { "medio": 0.2, "debole": 0.45 } },
+    "dear-card": { "it": "Quando cerca nel mazzo prende la carta più costosa, non quella che serve alla curva", "short": "cerca la carta sbagliata", "how": "among the cards an effect offers from the deck takes the most expensive", "rate": { "medio": 0.5, "debole": 0.8 } }
+  }
+}
