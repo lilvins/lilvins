@@ -86,6 +86,19 @@ index b331da1..8ab9271 100644
    "PRB02-001": ["3"],
    "PRB02-002": ["3"],
    "PRB02-003": ["3"],
+diff --git a/packages/cards/src/generated.ts b/packages/cards/src/generated.ts
+index 635c162..447b097 100644
+--- a/packages/cards/src/generated.ts
++++ b/packages/cards/src/generated.ts
+@@ -2896,7 +2896,7 @@ export const formatCardRecords = [
+     power: 2000,
+     counter: 1000,
+     colors: ["Red"],
+-    types: ["Animal", "Straw Hat Crew"],
++    types: ["FILM", "Supernovas", "Straw Hat Crew"],
+     attribute: "Strike",
+     sourceMatch: true,
+     rules: {
 diff --git a/packages/cards/src/index.ts b/packages/cards/src/index.ts
 index 07b31c3..29aeff7 100644
 --- a/packages/cards/src/index.ts
@@ -205,6 +218,80 @@ index 0000000..2d3a03e
 +    },
 +  },
 +] satisfies readonly CardRecord[];
+diff --git a/packages/engine-core/src/ability-availability.ts b/packages/engine-core/src/ability-availability.ts
+index 063275b..43cffa0 100644
+--- a/packages/engine-core/src/ability-availability.ts
++++ b/packages/engine-core/src/ability-availability.ts
+@@ -9,11 +9,13 @@ import { fieldDonCount } from "./don.js";
+ import { leaderInstanceId, restLocked } from "./board.js";
+ import {
+   SOURCE_BINDING,
++  activationCostPayable,
+   bareGateCondition,
+   conditionMatches,
+   selectCards,
+   type MechanicCondition,
+ } from "./mechanics.js";
++import { ruleChecks } from "./rule-checks.js";
+ import type { ActivateMainProgram } from "./mechanics/types.js";
+ import type { CardInstance, GameState } from "./model.js";
+ 
+@@ -203,6 +205,24 @@ function oncePerTurnSpent(
+   );
+ }
+ 
++function costPayable(
++  state: GameState,
++  playerId: PlayerId,
++  source: ActivationSource,
++  program: ActivateMainProgram,
++  db: CardDatabase,
++): boolean {
++  return (
++    !ruleChecks.everyChoice ||
++    activationCostPayable(
++      state,
++      { sourcePlayerId: playerId, source },
++      program.program,
++      db,
++    )
++  );
++}
++
+ export function activateMainAvailable(
+   state: GameState,
+   playerId: PlayerId,
+@@ -216,7 +236,9 @@ export function activateMainAvailable(
+   }
+   const gate = bareGateCondition(program.program);
+   return (
+-    gate === null || gateState(state, playerId, source, gate, db).kind === "met"
++    (gate === null ||
++      gateState(state, playerId, source, gate, db).kind === "met") &&
++    costPayable(state, playerId, source, program, db)
+   );
+ }
+ 
+@@ -241,9 +263,16 @@ export function dormantActivation(
+   );
+   if (requirement) return { clause, reason: `needs ${requirement}` };
+   const gate = bareGateCondition(program.program);
+-  if (gate === null) return undefined;
+-  const outcome = gateState(state, playerId, source, gate, db);
+-  if (outcome.kind === "met" || outcome.kind === "never") return undefined;
++  const outcome: GateState =
++    gate === null
++      ? { kind: "met" }
++      : gateState(state, playerId, source, gate, db);
++  if (outcome.kind === "never") return undefined;
++  if (outcome.kind === "met") {
++    return costPayable(state, playerId, source, program, db)
++      ? undefined
++      : { clause, reason: "needs the cards its printed cost asks for" };
++  }
+   return {
+     clause,
+     reason:
 diff --git a/packages/engine-core/src/actions/activate-counter-event.ts b/packages/engine-core/src/actions/activate-counter-event.ts
 index 150aec8..cd1bdf0 100644
 --- a/packages/engine-core/src/actions/activate-counter-event.ts
@@ -370,10 +457,18 @@ index 025252f..4d7b7cf 100644
            dispatched.pending,
            dispatched.continuations,
 diff --git a/packages/engine-core/src/card-mechanics.ts b/packages/engine-core/src/card-mechanics.ts
-index f9fef27..80cc590 100644
+index f9fef27..65d58b6 100644
 --- a/packages/engine-core/src/card-mechanics.ts
 +++ b/packages/engine-core/src/card-mechanics.ts
-@@ -33,6 +33,7 @@ import {
+@@ -22,6 +22,7 @@ import {
+   type MechanicProgramInvocation,
+   type MechanicSignal,
+ } from "./mechanics.js";
++import { ruleChecks } from "./rule-checks.js";
+ import { donReturnedReactionCards, fieldDonCount } from "./don.js";
+ import {
+   hasOnPlayHandler,
+@@ -33,6 +34,7 @@ import {
    STATIC_OPPONENT_DON_READERS,
    STATIC_OWN_DON_CEILING_CARDS,
    departedCardBasePower,
@@ -381,7 +476,7 @@ index f9fef27..80cc590 100644
    effectsNegated,
    onPlayEffectsNegated,
  } from "./static-abilities.js";
-@@ -54,6 +55,7 @@ import {
+@@ -54,6 +56,7 @@ import {
    whenRestedPrograms,
  } from "./mechanics/index.js";
  import { cloneGameData } from "./clone.js";
@@ -389,7 +484,7 @@ index f9fef27..80cc590 100644
  import { REACTION_RULES, type ReactionRule } from "./reaction-rules.js";
  import type {
    ActivateMainProgram,
-@@ -79,13 +81,19 @@ export type {
+@@ -79,13 +82,19 @@ export type {
  export function getCounterEventProgram(
    cardNumber: string,
  ): CounterEventProgram | undefined {
@@ -411,7 +506,7 @@ index f9fef27..80cc590 100644
  }
  
  export function getLeaderWatcherProgram(
-@@ -103,7 +111,10 @@ function normalizeWhenAttacking(
+@@ -103,7 +112,10 @@ function normalizeWhenAttacking(
  export function getActivateMainProgram(
    cardNumber: string,
  ): ActivateMainProgram | undefined {
@@ -423,7 +518,7 @@ index f9fef27..80cc590 100644
  }
  
  export function getWhenAttackingMechanicProgram(
-@@ -163,7 +174,10 @@ export function whenRestedInvocation(
+@@ -163,7 +175,10 @@ export function whenRestedInvocation(
  export function getEventMainProgram(
    cardNumber: string,
  ): EventMainProgram | undefined {
@@ -435,7 +530,7 @@ index f9fef27..80cc590 100644
  }
  
  export function onBlockInvocation(
-@@ -361,7 +375,9 @@ export function mechanicProgramsByClause(): ReadonlyMap<
+@@ -361,7 +376,9 @@ export function mechanicProgramsByClause(): ReadonlyMap<
  export function getOnPlayMechanicProgram(
    cardNumber: string,
  ): MechanicProgram | undefined {
@@ -446,7 +541,17 @@ index f9fef27..80cc590 100644
  }
  
  export function getOnKoMechanicProgram(
-@@ -401,7 +417,9 @@ export function mechanicProgramEffects<K extends MechanicEffect["kind"]>(
+@@ -369,7 +386,8 @@ export function getOnKoMechanicProgram(
+   cause: "battle" | "effect" = "effect",
+   byOwnEffect = false,
+ ): MechanicProgram | undefined {
+-  const entry = onKoPrograms.get(cardNumber);
++  const entry =
++    everyChoiceProgram("onKo", cardNumber) ?? onKoPrograms.get(cardNumber);
+   if (!entry) return undefined;
+   if (!("opponentEffectOnly" in entry)) return entry;
+   return entry.opponentEffectOnly && (cause === "battle" || byOwnEffect)
+@@ -401,7 +419,9 @@ export function mechanicProgramEffects<K extends MechanicEffect["kind"]>(
  export function getTriggerMechanicProgram(
    cardNumber: string,
  ): MechanicProgram | undefined {
@@ -457,7 +562,15 @@ index f9fef27..80cc590 100644
    return program === undefined ? undefined : asActivatedTrigger(program);
  }
  
-@@ -668,7 +686,13 @@ export function getMechanicSignalInvocations(
+@@ -562,6 +582,7 @@ export function getMechanicSignalInvocations(
+   for (const signal of signals) {
+     for (const playerId of ["p1", "p2"] as const) {
+       for (const rule of REACTION_RULES) {
++        if (rule.everyChoice && !ruleChecks.everyChoice) continue;
+         const sources: CardInstance[] =
+           rule.controller === "leader"
+             ? state.players[playerId].leaderCardNumber === rule.cardNumber
+@@ -668,7 +689,13 @@ export function getMechanicSignalInvocations(
                  rule.signal.movedAttribute,
                )) ||
              (rule.signal.movedLacksKeyword !== undefined &&
@@ -472,7 +585,7 @@ index f9fef27..80cc590 100644
              (rule.signal.sourceType !== undefined &&
                (signal.sourceCardNumber === undefined ||
                  !hasCardType(
-@@ -915,6 +939,19 @@ export function dispatchMechanicInvocations(
+@@ -915,6 +942,19 @@ export function dispatchMechanicInvocations(
    queued: readonly MechanicInvocation[],
    db: CardDatabase = defaultCardDatabase,
  ): MechanicDispatchResult {
@@ -492,8 +605,42 @@ index f9fef27..80cc590 100644
    const continuations = queued
      .filter((invocation) => !leftFieldBeforeActivating(state, invocation))
      .map(withoutDuringEffect);
+diff --git a/packages/engine-core/src/don.ts b/packages/engine-core/src/don.ts
+index 3b91823..f9b2734 100644
+--- a/packages/engine-core/src/don.ts
++++ b/packages/engine-core/src/don.ts
+@@ -1,6 +1,7 @@
+ import { hasCardType } from "@one-piece-sim/cards";
+ import type { PlayerId, PublicEvent } from "@one-piece-sim/protocol";
+ import type { GameState } from "./model.js";
++import { ruleChecks } from "./rule-checks.js";
+ 
+ const leaderInstanceId = (playerId: PlayerId): string => `${playerId}-leader`;
+ 
+@@ -175,7 +176,8 @@ export function returnDonToDeck(
+       donPoolOf(state, playerId, don),
+     ]),
+   );
+-  if (returned.length > 0) {
++  // With every choice asked these are reaction rules: see mechanics/don-returned-reactions.ts.
++  if (returned.length > 0 && !ruleChecks.everyChoice) {
+     if (state.turnPlayerId === playerId) {
+       // ST34-001 mandatory trigger spends its once-per-turn use even if Leader check fails or DON!! deck is empty (Bandai ST34-001 Q&A 1).
+       const bigMomLeader = hasCardType(
+diff --git a/packages/engine-core/src/effect-factories.ts b/packages/engine-core/src/effect-factories.ts
+index 02d5382..db5ee3e 100644
+--- a/packages/engine-core/src/effect-factories.ts
++++ b/packages/engine-core/src/effect-factories.ts
+@@ -462,6 +462,7 @@ export function runEndOfTurnProgram(
+             dispatched.invocation,
+             dispatched.pending,
+             dispatched.continuations,
++            true,
+           )
+         : null,
+     events: [...result.events, ...dispatched.events],
 diff --git a/packages/engine-core/src/effect-option-list.ts b/packages/engine-core/src/effect-option-list.ts
-index 04ca00e..dad2b6f 100644
+index 04ca00e..044c29c 100644
 --- a/packages/engine-core/src/effect-option-list.ts
 +++ b/packages/engine-core/src/effect-option-list.ts
 @@ -1,4 +1,5 @@
@@ -502,7 +649,46 @@ index 04ca00e..dad2b6f 100644
    cards as defaultCardDatabase,
    clauseParts,
    clauseText,
-@@ -677,7 +678,8 @@ function computeEffectOptions(
+@@ -22,7 +23,7 @@ import {
+ import { type CardInstance, type GameState } from "./model.js";
+ import { orderSummary } from "./offered-action.js";
+ import { damageReplacementOption } from "./damage-replacement.js";
+-import { isRemovalImmune } from "./static-abilities.js";
++import { effectPlayBarred, isRemovalImmune } from "./static-abilities.js";
+ import {
+   activeDonOwner,
+   DON_POOL_ACTIVE,
+@@ -390,9 +391,19 @@ function computeEffectOptions(
+       { optionId: "search-select:skip", summary: "Add no card" },
+     ];
+   }
++  // "Cannot be played by effects": the prohibition wins (CR 1-3-3).
++  const playable = (optionId: string): boolean => {
++    const card = state.players[effect.playerId].hand.find(
++      (candidate) => candidate.instanceId === optionId,
++    );
++    return (
++      card === undefined ||
++      !effectPlayBarred(state, effect.playerId, card.cardNumber, db)
++    );
++  };
+   if (effect.kind === "free-play") {
+     return [
+-      ...effect.eligibleInstanceIds.map((optionId) => {
++      ...effect.eligibleInstanceIds.filter(playable).map((optionId) => {
+         const card = state.players[effect.playerId].hand.find(
+           (candidate) => candidate.instanceId === optionId,
+         );
+@@ -513,7 +524,7 @@ function computeEffectOptions(
+   }
+   if (effect.kind === "free-play-rested") {
+     return [
+-      ...effect.eligibleInstanceIds.map((optionId) => {
++      ...effect.eligibleInstanceIds.filter(playable).map((optionId) => {
+         const card = state.players[effect.playerId].hand.find(
+           (candidate) => candidate.instanceId === optionId,
+         );
+@@ -677,7 +688,8 @@ function computeEffectOptions(
    if (effect.kind === "kinemon-cost") {
      const player = state.players[effect.playerId];
      return [
@@ -512,6 +698,43 @@ index 04ca00e..dad2b6f 100644
          ? [{ optionId: "leader", summary: "Rest your Leader" }]
          : []),
        ...(player.activeDon.length > 0
+diff --git a/packages/engine-core/src/effects.ts b/packages/engine-core/src/effects.ts
+index a2da64d..938e3f4 100644
+--- a/packages/engine-core/src/effects.ts
++++ b/packages/engine-core/src/effects.ts
+@@ -1,3 +1,5 @@
++import { returnDonToDeck } from "./don.js";
++import { ruleChecks } from "./rule-checks.js";
+ import {
+   cards as defaultCardDatabase,
+   cardAttributes,
+@@ -222,6 +224,26 @@ export function queuePendingContinuations(
+   ];
+ }
+ 
++// returnDonToDeck for effects that are not programs: what the return sets off waits for the effect to end.
++export function returnDonForEffect(
++  state: GameState,
++  playerId: PlayerId,
++  count: number,
++  source: { cardNumber: string; instanceId: string },
++  events: PublicEvent[],
++): number {
++  const returned = returnDonToDeck(state, playerId, count, source, events);
++  if (ruleChecks.everyChoice && returned > 0) {
++    queuePendingContinuations(
++      state,
++      getMechanicSignalInvocations(state, [
++        { kind: "don-returned", playerId, count: returned },
++      ]),
++    );
++  }
++  return returned;
++}
++
+ export function releaseDamageReactions(state: GameState): void {
+   const held = state.pendingDamageReactions;
+   if (!held) return;
 diff --git a/packages/engine-core/src/engine.ts b/packages/engine-core/src/engine.ts
 index 4219c22..1ad558d 100644
 --- a/packages/engine-core/src/engine.ts
@@ -950,7 +1173,7 @@ index fc99201..b49ccf0 100644
        return (
          effect.binding === SOURCE_BINDING &&
 diff --git a/packages/engine-core/src/mechanic-dsl.ts b/packages/engine-core/src/mechanic-dsl.ts
-index aaa3ada..9425d15 100644
+index aaa3ada..c377fe2 100644
 --- a/packages/engine-core/src/mechanic-dsl.ts
 +++ b/packages/engine-core/src/mechanic-dsl.ts
 @@ -9,7 +9,7 @@ import type {
@@ -976,8 +1199,12 @@ index aaa3ada..9425d15 100644
    | { kind: "leader-battled-character"; player: PlayerRef }
    | { kind: "source-attached-don"; operator: "lte" | "gte"; value: number }
    | { kind: "source-cost"; operator: "lte" | "gte"; value: number }
-@@ -436,6 +443,8 @@ export type MechanicEffect =
+@@ -434,8 +441,12 @@ export type MechanicEffect =
+       kind: "modify-power";
+       binding: string;
        amount: number;
++      // "Set the power to 0": minus the power the card has right now, or nothing from 0 down (CR 4-12-1, 4-12-2).
++      toZero?: true;
        // 0 = this turn; 1 = end of opponent's next turn (this turn if resolved on theirs, Bandai ST21-015 Q&A 2); 2 = end of your next turn.
        expiresAfterTurns: number;
 +      // "during this battle" instead of the turn.
@@ -985,16 +1212,18 @@ index aaa3ada..9425d15 100644
        perGivenDonOf?: string;
        perCards?: { binding: string; each: number };
        perCostOf?: string;
-@@ -444,6 +453,8 @@ export type MechanicEffect =
+@@ -444,6 +455,10 @@ export type MechanicEffect =
        kind: "battle-power";
        player: PlayerRef;
        amount: number;
 +      // The text names the card that gains the power, so there is no choice.
 +      exact?: true;
++      // "That card gains an additional": the card the last battle-power of this effect went to, or nobody.
++      sameCard?: true;
        target?: BattleTargetFilter;
        perCard?: string;
      }
-@@ -459,6 +470,8 @@ export type MechanicEffect =
+@@ -459,6 +474,8 @@ export type MechanicEffect =
        // "given" takes from own board (Characters before Leader, excluding target); "cost-area" takes from opponent's cost area, active first.
        from: "active" | "rested" | "given" | "cost-area";
        count: number;
@@ -1003,7 +1232,7 @@ index aaa3ada..9425d15 100644
        target: "leader" | { binding: string; each?: true };
      }
    | {
-@@ -553,6 +566,8 @@ export type MechanicEffect =
+@@ -553,6 +570,8 @@ export type MechanicEffect =
        count: number;
        from?: "active";
      }
@@ -1012,7 +1241,7 @@ index aaa3ada..9425d15 100644
    | {
        kind: "return-don-choice";
        player: PlayerRef;
-@@ -566,7 +581,8 @@ export type MechanicEffect =
+@@ -566,7 +585,8 @@ export type MechanicEffect =
        binding?: string;
      }
    | { kind: "rest-don"; player: PlayerRef; count: number }
@@ -1022,7 +1251,7 @@ index aaa3ada..9425d15 100644
    | { kind: "hold-don-from-refresh"; player: PlayerRef; count: number }
    | { kind: "rest-don-at-next-main"; player: PlayerRef; count: number }
    | {
-@@ -586,6 +602,7 @@ export type MechanicEffect =
+@@ -586,6 +606,7 @@ export type MechanicEffect =
        player: PlayerRef;
        count: number;
        rested: boolean;
@@ -1031,10 +1260,10 @@ index aaa3ada..9425d15 100644
    | {
        kind: "grant-keyword";
 diff --git a/packages/engine-core/src/mechanic-exec/control.ts b/packages/engine-core/src/mechanic-exec/control.ts
-index 9d442fc..332c388 100644
+index 9d442fc..942e7d9 100644
 --- a/packages/engine-core/src/mechanic-exec/control.ts
 +++ b/packages/engine-core/src/mechanic-exec/control.ts
-@@ -7,9 +7,17 @@ import {
+@@ -7,9 +7,19 @@ import {
  
  import { recordDeckTopKnowledge } from "../queries.js";
  
@@ -1043,9 +1272,11 @@ index 9d442fc..332c388 100644
  import { shuffleCards } from "../recorded-shuffle.js";
 -import { type MechanicPendingChoice } from "../mechanic-dsl.js";
 +import {
++  type MechanicContext,
 +  type MechanicEffect,
 +  type MechanicExecution,
 +  type MechanicPendingChoice,
++  type MechanicProgram,
 +  type PlayerRef,
 +} from "../mechanic-dsl.js";
 +import { type GameState } from "../model.js";
@@ -1054,7 +1285,15 @@ index 9d442fc..332c388 100644
  import { conditionMatches, selectCards } from "../mechanic-conditions.js";
  import {
    getMechanicChoiceOptions,
-@@ -30,6 +38,63 @@ import {
+@@ -17,6 +27,7 @@ import {
+ } from "../mechanic-choices.js";
+ import {
+   END_OF_TURN_OWED_BINDING,
++  SOURCE_BINDING,
+   choiceCandidates,
+   effectPlayableCandidates,
+   findCardZone,
+@@ -30,6 +41,114 @@ import {
    type EffectStepHandler,
  } from "./helpers.js";
  
@@ -1069,7 +1308,7 @@ index 9d442fc..332c388 100644
 +// "You may X: Y": with too few cards to pay X, the choice below is skipped and Y would come for free.
 +function leadingCostPayable(
 +  state: GameState,
-+  execution: MechanicExecution,
++  execution: Pick<MechanicExecution, "context" | "bindings">,
 +  effect: MechanicEffect,
 +  db: CardDatabase,
 +): boolean {
@@ -1079,6 +1318,57 @@ index 9d442fc..332c388 100644
 +      : ruleChecks.everyChoice && effect.kind === "choose"
 +        ? [effect]
 +        : [];
++  return stepsPayable(state, execution, steps, db);
++}
++
++// CR 8-3-1-3 for an [Activate: Main]: with too few cards for the cost printed before the colon, it is not offered at all.
++export function activationCostPayable(
++  state: GameState,
++  context: MechanicContext,
++  program: MechanicProgram,
++  db: CardDatabase,
++): boolean {
++  const execution = {
++    context,
++    bindings: { [SOURCE_BINDING]: [context.source.instanceId] },
++  };
++  let effect = program.effect;
++  while (effect.kind === "if" || effect.kind === "optional") {
++    if (effect.kind === "optional") {
++      effect = effect.effect;
++      continue;
++    }
++    if (
++      !conditionMatches(
++        state,
++        context,
++        effect.condition,
++        execution.bindings,
++        db,
++      )
++    ) {
++      return true;
++    }
++    effect = effect.then;
++  }
++  if (effect.kind !== "sequence") {
++    return leadingCostPayable(state, execution, effect, db);
++  }
++  // The last step is the effect, unless it is a choice among the player's own cards that carries the effect inside it.
++  const last = effect.effects.at(-1);
++  const steps =
++    last?.kind === "choose" && last.selector.player === "self"
++      ? effect.effects
++      : effect.effects.slice(0, -1);
++  return stepsPayable(state, execution, steps, db);
++}
++
++function stepsPayable(
++  state: GameState,
++  execution: Pick<MechanicExecution, "context" | "bindings">,
++  steps: readonly MechanicEffect[],
++  db: CardDatabase,
++): boolean {
 +  for (const step of steps) {
 +    if (!COST_STEPS.has(step.kind)) break;
 +    if (ruleChecks.everyChoice) {
@@ -1118,7 +1408,7 @@ index 9d442fc..332c388 100644
  export const controlHandlers: {
    [
      K in
-@@ -82,7 +147,9 @@ export const controlHandlers: {
+@@ -82,7 +201,9 @@ export const controlHandlers: {
      return null;
    },
    optional: (effect, ctx) => {
@@ -1129,11 +1419,29 @@ index 9d442fc..332c388 100644
  
      const chooserPlayerId =
        effect.chooser === undefined || effect.chooser === "self"
+@@ -638,7 +759,16 @@ export const controlHandlers: {
+     });
+     if (!entry) return null;
+     if (entry.donMinus) {
+-      returnDonToDeck(state, playerId, entry.donMinus, eventCard, events);
++      const count = returnDonToDeck(
++        state,
++        playerId,
++        entry.donMinus,
++        eventCard,
++        events,
++      );
++      if (ruleChecks.everyChoice && count > 0) {
++        signals.push({ kind: "don-returned", playerId, count });
++      }
+     }
+     if (entry.restDon) {
+       player.restedDon.push(...player.activeDon.splice(0, entry.restDon));
 diff --git a/packages/engine-core/src/mechanic-exec/don.ts b/packages/engine-core/src/mechanic-exec/don.ts
-index 05ee063..33f1c67 100644
+index 05ee063..4dddbe8 100644
 --- a/packages/engine-core/src/mechanic-exec/don.ts
 +++ b/packages/engine-core/src/mechanic-exec/don.ts
-@@ -6,9 +6,22 @@ import {
+@@ -6,22 +6,83 @@ import {
  } from "@one-piece-sim/cards";
  import { type PlayerId } from "@one-piece-sim/protocol";
  
@@ -1156,8 +1464,9 @@ index 05ee063..33f1c67 100644
 +import { ruleChecks } from "../rule-checks.js";
  
  import {
++  findInstanceCardNumber,
    opponentOf,
-@@ -16,12 +29,59 @@ import {
+   resolvePlayer,
    type EffectStepHandler,
  } from "./helpers.js";
  
@@ -1217,21 +1526,46 @@ index 05ee063..33f1c67 100644
        | "return-don-choice"
        | "rest-don"
        | "return-given-don"
-@@ -41,6 +101,21 @@ export const donHandlers: {
+@@ -37,10 +98,45 @@ export const donHandlers: {
+   ]: EffectStepHandler<K>;
+ } = {
+   "attach-don": (effect, ctx) => {
+-    const { state, execution, events } = ctx;
++    const { state, execution, events, db } = ctx;
  
      const playerId = resolvePlayer(execution.context, effect.player);
      const player = state.players[playerId];
-+    if (effect.upTo && effect.target !== "leader") {
++    if (effect.upTo) {
 +      const { upTo: _asked, ...exact } = effect;
++      const { target } = effect;
 +      const most = Math.min(effect.count, player.restedDon.length);
-+      const given = execution.bindings[effect.target.binding] ?? [];
++      const given =
++        target === "leader"
++          ? [`${playerId}-leader`]
++          : (execution.bindings[target.binding] ?? []);
 +      if (most < 1 || given.length === 0) return null;
++      // "Up to N each": the question is asked once for every card.
++      if (target !== "leader" && target.each) {
++        execution.queue.unshift(
++          ...given.map((instanceId, index) => {
++            const binding = `${target.binding}#${String(index)}`;
++            execution.bindings[binding] = [instanceId];
++            return { ...effect, target: { binding } };
++          }),
++        );
++        return null;
++      }
++      const cardNumber =
++        given[0] === `${playerId}-leader`
++          ? player.leaderCardNumber
++          : findInstanceCardNumber(state, given[0]!);
++      const receiver = cardNumber ? ` to ${db.require(cardNumber).name}` : "";
 +      return {
 +        kind: "choice",
 +        execution,
 +        branches: Array.from({ length: most + 1 }, (_, index) => ({
 +          id: index === most ? "skip" : `give-${most - index}`,
-+          label: `Give ${most - index} rested DON!!`,
++          label: `Give ${most - index} rested DON!!${receiver}`,
 +          effect: { ...exact, count: most - index },
 +        })),
 +      };
@@ -1239,11 +1573,32 @@ index 05ee063..33f1c67 100644
      const givenPool: string[] = [];
      if (effect.from === "given") {
        if (effect.target !== "leader" && effect.target.each) {
-@@ -226,7 +301,30 @@ export const donHandlers: {
+@@ -213,12 +309,7 @@ export const donHandlers: {
+   "return-don": (effect, ctx) => {
+     const { state, execution, events, signals } = ctx;
+ 
+-    signals.push({
+-      kind: "don-returned",
+-      playerId: resolvePlayer(execution.context, effect.player),
+-      count: effect.count,
+-    });
+-    returnDonToDeck(
++    const returned = returnDonToDeck(
+       state,
+       resolvePlayer(execution.context, effect.player),
+       effect.count,
+@@ -226,7 +317,37 @@ export const donHandlers: {
        events,
        effect.from,
      );
 -    return null;
++    if (returned > 0) {
++      signals.push({
++        kind: "don-returned",
++        playerId: resolvePlayer(execution.context, effect.player),
++        count: returned,
++      });
++    }
 +    const record = state.donReturn;
 +    if (
 +      !ruleChecks.everyChoice ||
@@ -1271,7 +1626,7 @@ index 05ee063..33f1c67 100644
    },
    "return-don-choice": (effect, ctx) => {
      const { state, execution } = ctx;
-@@ -294,6 +392,12 @@ export const donHandlers: {
+@@ -294,6 +415,12 @@ export const donHandlers: {
      ) {
        return null;
      }
@@ -1284,7 +1639,7 @@ index 05ee063..33f1c67 100644
      const activated = player.restedDon.splice(0, effect.count);
      player.activeDon.push(...activated);
      if (activated.length > 0) {
-@@ -375,6 +479,12 @@ export const donHandlers: {
+@@ -375,6 +502,12 @@ export const donHandlers: {
  
      const playerId = resolvePlayer(execution.context, effect.player);
      const player = state.players[playerId];
@@ -1297,7 +1652,7 @@ index 05ee063..33f1c67 100644
      const moved = player.donDeck.splice(0, effect.count);
      if (effect.rested) player.restedDon.push(...moved);
      else player.activeDon.push(...moved);
-@@ -392,6 +502,17 @@ export const donHandlers: {
+@@ -392,6 +525,17 @@ export const donHandlers: {
    "activate-don-at-end-of-turn": (effect, ctx) => {
      const { state, execution } = ctx;
  
@@ -1315,11 +1670,25 @@ index 05ee063..33f1c67 100644
      const playerId = resolvePlayer(execution.context, effect.player);
      state.endOfTurnDonActivation = [
        ...(state.endOfTurnDonActivation ?? []),
+diff --git a/packages/engine-core/src/mechanic-exec/helpers.ts b/packages/engine-core/src/mechanic-exec/helpers.ts
+index 88924e6..2449294 100644
+--- a/packages/engine-core/src/mechanic-exec/helpers.ts
++++ b/packages/engine-core/src/mechanic-exec/helpers.ts
+@@ -48,6 +48,8 @@ export type EffectStepHandler<K extends MechanicEffect["kind"]> = (
+ ) => MechanicPendingChoice | null;
+ 
+ export const SOURCE_BINDING = "source";
++// The card chosen for the last battle-power, or nothing.
++export const BATTLE_POWER_TARGET = "battle-power-target";
+ export const END_OF_TURN_OWED_BINDING = "end-of-turn-owed";
+ export const koProtectorsKey = (instanceId: string): string =>
+   `knock-out-protectors:${instanceId}`;
 diff --git a/packages/engine-core/src/mechanic-exec/modifiers.ts b/packages/engine-core/src/mechanic-exec/modifiers.ts
-index a335693..065c88d 100644
+index a335693..59d675a 100644
 --- a/packages/engine-core/src/mechanic-exec/modifiers.ts
 +++ b/packages/engine-core/src/mechanic-exec/modifiers.ts
-@@ -1,13 +1,20 @@
+@@ -1,13 +1,21 @@
++import { type CardDatabase } from "@one-piece-sim/cards";
  import { type PlayerId } from "@one-piece-sim/protocol";
  import { flipLife } from "../life.js";
  
@@ -1342,7 +1711,14 @@ index a335693..065c88d 100644
  import {
    addBasePowerSetter,
    baseCardPower,
-@@ -24,6 +31,43 @@ import {
+@@ -18,12 +26,71 @@ import {
+ } from "../mechanic-conditions.js";
+ 
+ import {
++  BATTLE_POWER_TARGET,
+   flatten,
+   ownTurnExpiry,
+   resolvePlayer,
    type EffectStepHandler,
  } from "./helpers.js";
  
@@ -1360,8 +1736,12 @@ index a335693..065c88d 100644
 +    ...(anyOf
 +      ? {
 +          anyOf: anyOf.map((branch) => {
-+            const { isLeader: leader, anyOfTypes: types, anyOf: more, ...rest } =
-+              branch;
++            const {
++              isLeader: leader,
++              anyOfTypes: types,
++              anyOf: more,
++              ...rest
++            } = branch;
 +            if (types || more) throw new Error("BATTLE_TARGET_TOO_DEEP");
 +            return leader === undefined
 +              ? rest
@@ -1370,6 +1750,23 @@ index a335693..065c88d 100644
 +        }
 +      : {}),
 +  };
++}
++
++function powerNow(
++  state: GameState,
++  instanceId: string,
++  db: CardDatabase,
++): number {
++  const owner = (["p1", "p2"] as const).find(
++    (playerId) =>
++      instanceId === `${playerId}-leader` ||
++      state.players[playerId].board.some(
++        (card) => card.instanceId === instanceId,
++      ),
++  );
++  return owner === undefined
++    ? 0
++    : currentPower(state, owner, instanceId, donPowerApplies(state, owner), db);
 +}
 +
 +// A Refresh Phase already gone by this turn is not the next one.
@@ -1386,7 +1783,7 @@ index a335693..065c88d 100644
  export const modifiersHandlers: {
    [
      K in
-@@ -93,7 +137,7 @@ export const modifiersHandlers: {
+@@ -93,7 +160,7 @@ export const modifiersHandlers: {
  
      const targetPlayerId = resolvePlayer(execution.context, effect.player);
      const target = state.players[targetPlayerId];
@@ -1395,7 +1792,7 @@ index a335693..065c88d 100644
      if (effect.restriction === "cannot-activate-don-by-character") {
        target.cannotActivateDonByCharacterUntilTurn = until;
      } else if (effect.restriction === "leader-cannot-attack-characters") {
-@@ -143,6 +187,47 @@ export const modifiersHandlers: {
+@@ -143,6 +210,57 @@ export const modifiersHandlers: {
      const attack = state.activeAttack;
      const playerId = resolvePlayer(execution.context, effect.player);
      const participant = battleParticipant(state, playerId);
@@ -1411,6 +1808,16 @@ index a335693..065c88d 100644
 +          ? effect.amount
 +          : effect.amount * (execution.bindings[effect.perCard]?.length ?? 0);
 +      if (amount === 0) return null;
++      if (effect.sameCard) {
++        execution.queue.unshift({
++          kind: "modify-power",
++          binding: BATTLE_POWER_TARGET,
++          amount,
++          expiresAfterTurns: 0,
++          battleScoped: true,
++        });
++        return null;
++      }
 +      if (effect.target?.isLeader === true) {
 +        // "Your Leader gains +N": whether or not the Leader is the one fighting.
 +        addPowerModifier(
@@ -1427,12 +1834,12 @@ index a335693..065c88d 100644
 +      execution.queue.unshift({
 +        kind: "choose",
 +        selector: battleTargetSelector(effect.target),
-+        bind: "battle-power-target",
++        bind: BATTLE_POWER_TARGET,
 +        min: 0,
 +        max: 1,
 +        effect: {
 +          kind: "modify-power",
-+          binding: "battle-power-target",
++          binding: BATTLE_POWER_TARGET,
 +          amount,
 +          expiresAfterTurns: 0,
 +          battleScoped: true,
@@ -1443,7 +1850,7 @@ index a335693..065c88d 100644
      if (
        !attack ||
        !participant ||
-@@ -213,7 +298,11 @@ export const modifiersHandlers: {
+@@ -213,7 +331,11 @@ export const modifiersHandlers: {
          instanceId,
          {
            value: copied,
@@ -1456,7 +1863,7 @@ index a335693..065c88d 100644
          },
          db,
        );
-@@ -223,7 +312,11 @@ export const modifiersHandlers: {
+@@ -223,7 +345,11 @@ export const modifiersHandlers: {
    "set-base-power": (effect, ctx) => {
      const { state, execution, events, db } = ctx;
  
@@ -1469,7 +1876,7 @@ index a335693..065c88d 100644
      for (const instanceId of execution.bindings[effect.binding] ?? []) {
        const written = addBasePowerSetter(
          state,
-@@ -307,7 +400,11 @@ export const modifiersHandlers: {
+@@ -307,7 +433,11 @@ export const modifiersHandlers: {
      const { state, execution, events, db } = ctx;
  
      const playerId = resolvePlayer(execution.context, effect.player);
@@ -1482,7 +1889,7 @@ index a335693..065c88d 100644
      const written = addBasePowerSetter(
        state,
        `${playerId}-leader`,
-@@ -343,7 +440,10 @@ export const modifiersHandlers: {
+@@ -343,7 +473,10 @@ export const modifiersHandlers: {
          ) {
            throw new Error(`LEADER_RESTRICTION_UNSUPPORTED: ${instanceId}`);
          }
@@ -1494,7 +1901,7 @@ index a335693..065c88d 100644
          if (effect.restriction === "cannot-attack") {
            state.players[leaderPlayerId].leaderCannotAttackUntilTurn =
              expiresAtTurn;
-@@ -382,7 +482,10 @@ export const modifiersHandlers: {
+@@ -382,7 +515,10 @@ export const modifiersHandlers: {
        if (!ownerId || !target) {
          throw new Error(`MISSING_MECHANIC_CARD: ${instanceId}`);
        }
@@ -1506,7 +1913,7 @@ index a335693..065c88d 100644
        if (effect.restriction === "cannot-attack") {
          target.cannotAttackUntilTurn = expiresAtTurn;
          target.cannotAttackSourceCardNumber =
-@@ -511,7 +614,11 @@ export const modifiersHandlers: {
+@@ -511,7 +647,11 @@ export const modifiersHandlers: {
      const { state, execution, events } = ctx;
      const instanceIds = execution.bindings[effect.binding] ?? [];
  
@@ -1519,7 +1926,7 @@ index a335693..065c88d 100644
      for (const instanceId of instanceIds) {
        const leaderPlayerId = (["p1", "p2"] as const).find(
          (playerId) => instanceId === `${playerId}-leader`,
-@@ -645,7 +752,11 @@ export const modifiersHandlers: {
+@@ -645,7 +785,11 @@ export const modifiersHandlers: {
      const { state, execution } = ctx;
      const instanceIds = execution.bindings[effect.binding] ?? [];
  
@@ -1532,7 +1939,7 @@ index a335693..065c88d 100644
      for (const instanceId of instanceIds) {
        const target = [
          ...state.players.p1.board,
-@@ -688,10 +799,13 @@ export const modifiersHandlers: {
+@@ -688,10 +832,13 @@ export const modifiersHandlers: {
                (card) => card.instanceId === instanceId,
              )
            : undefined;
@@ -1550,7 +1957,25 @@ index a335693..065c88d 100644
        negateEffects(state, instanceId, expiresAtTurn);
        events.push({
          type: "effect-negated",
-@@ -736,6 +850,7 @@ export const modifiersHandlers: {
+@@ -723,8 +870,8 @@ export const modifiersHandlers: {
+       effect.perCostOf === undefined
+         ? 1
+         : printedCostOfBinding(state, execution, effect.perCostOf, db);
+-    const amount = effect.amount * multiplier * steps * costOf;
+-    if (amount === 0) return null;
++    const fixedAmount = effect.amount * multiplier * steps * costOf;
++    if (fixedAmount === 0 && !effect.toZero) return null;
+     const expiresAtTurn = ownTurnExpiry(
+       state,
+       execution,
+@@ -733,9 +880,14 @@ export const modifiersHandlers: {
+     const sourceCardNumber = execution.context.source.cardNumber;
+     const sourceInstanceId = execution.context.source.instanceId;
+     for (const instanceId of instanceIds) {
++      const amount = effect.toZero
++        ? -Math.max(0, powerNow(state, instanceId, db))
++        : fixedAmount;
++      if (amount === 0) continue;
        const modifier = {
          amount,
          expiresAtTurn,
@@ -1585,6 +2010,193 @@ index ce3f8be..ba835d4 100644
          return {
            kind: "area-replacement",
            execution,
+diff --git a/packages/engine-core/src/mechanics.ts b/packages/engine-core/src/mechanics.ts
+index ea0d150..92cb56b 100644
+--- a/packages/engine-core/src/mechanics.ts
++++ b/packages/engine-core/src/mechanics.ts
+@@ -18,11 +18,15 @@ import {
+   flatten,
+   type EffectStepHandler,
+ } from "./mechanic-exec/helpers.js";
+-import { controlHandlers } from "./mechanic-exec/control.js";
++import {
++  activationCostPayable,
++  controlHandlers,
++} from "./mechanic-exec/control.js";
+ import { donHandlers } from "./mechanic-exec/don.js";
+ import { zonesHandlers } from "./mechanic-exec/zones.js";
+ import { modifiersHandlers } from "./mechanic-exec/modifiers.js";
+ 
++export { activationCostPayable };
+ export {
+   getMechanicChoiceOptions,
+   resolveMechanicChoice,
+@@ -80,6 +84,7 @@ export {
+ } from "./mechanic-dsl.js";
+ export {
+   REMOVABLE_ZONES,
++  BATTLE_POWER_TARGET,
+   SOURCE_BINDING,
+   choiceCandidates,
+   effectPlayableCandidates,
+diff --git a/packages/engine-core/src/mechanics/don-returned-reactions.ts b/packages/engine-core/src/mechanics/don-returned-reactions.ts
+new file mode 100644
+index 0000000..129af29
+--- /dev/null
++++ b/packages/engine-core/src/mechanics/don-returned-reactions.ts
+@@ -0,0 +1,61 @@
++import type { ReactionRule } from "../reaction-rules.js";
++
++// "When a DON!! card on your field is returned": each "up to" is asked. The older versions, in don.ts, take the most without asking.
++export const donReturnedReactionRules: readonly ReactionRule[] = [
++  {
++    cardNumber: "ST34-001",
++    controller: "board",
++    signal: { kind: "don-returned", returnedBy: "self" },
++    ownTurn: true,
++    oncePerTurn: true,
++    everyChoice: true,
++    program: {
++      effect: {
++        kind: "if",
++        condition: {
++          kind: "leader-has-type",
++          player: "self",
++          type: "Big Mom Pirates",
++        },
++        then: { kind: "add-don", player: "self", count: 2, rested: true },
++      },
++    },
++  },
++  {
++    cardNumber: "OP17-062",
++    controller: "board",
++    signal: { kind: "don-returned", returnedBy: "self" },
++    ownTurn: true,
++    oncePerTurn: true,
++    everyChoice: true,
++    program: {
++      effect: {
++        kind: "sequence",
++        effects: [
++          { kind: "add-don", player: "self", count: 1, rested: false },
++          { kind: "activate-don", player: "self", count: 1 },
++        ],
++      },
++    },
++  },
++  {
++    cardNumber: "OP14-068",
++    controller: "board",
++    signal: { kind: "don-returned", returnedBy: "self" },
++    ownTurn: false,
++    opponentTurn: true,
++    oncePerTurn: true,
++    everyChoice: true,
++    program: {
++      effect: {
++        kind: "if",
++        condition: {
++          kind: "leader-has-type",
++          player: "self",
++          type: "Donquixote Pirates",
++        },
++        then: { kind: "add-don", player: "self", count: 1, rested: true },
++      },
++    },
++  },
++];
+diff --git a/packages/engine-core/src/mechanics/eb01-main.ts b/packages/engine-core/src/mechanics/eb01-main.ts
+index e540f83..e4dc482 100644
+--- a/packages/engine-core/src/mechanics/eb01-main.ts
++++ b/packages/engine-core/src/mechanics/eb01-main.ts
+@@ -231,13 +231,9 @@ export const eb01MainMechanics: SetMechanics = {
+                 kind: "sequence",
+                 effects: [
+                   {
+-                    kind: "move",
+-                    binding: SOURCE_BINDING,
+-                    to: { player: "self", zone: "deck", position: "bottom" },
+-                  },
+-                  {
+-                    kind: "move",
++                    kind: "order-to-bottom",
+                     binding: "eb01-loguetown-cost",
++                    also: [SOURCE_BINDING],
+                     to: { player: "self", zone: "deck", position: "bottom" },
+                   },
+                   { kind: "draw", player: "self", count: 2 },
+diff --git a/packages/engine-core/src/mechanics/eb02-on-play.ts b/packages/engine-core/src/mechanics/eb02-on-play.ts
+index 7745dfb..50a426a 100644
+--- a/packages/engine-core/src/mechanics/eb02-on-play.ts
++++ b/packages/engine-core/src/mechanics/eb02-on-play.ts
+@@ -112,6 +112,11 @@ export const peekAtLife: MechanicProgram = {
+         label: "Look at the top of your opponent's Life cards",
+         effect: peekOneLife("opponent", "eb02-053-theirs"),
+       },
++      {
++        id: "skip",
++        label: "Look at no card",
++        effect: { kind: "sequence", effects: [] },
++      },
+     ],
+   },
+ };
+diff --git a/packages/engine-core/src/mechanics/eb03-battle.ts b/packages/engine-core/src/mechanics/eb03-battle.ts
+index d1e406d..7ab8c43 100644
+--- a/packages/engine-core/src/mechanics/eb03-battle.ts
++++ b/packages/engine-core/src/mechanics/eb03-battle.ts
+@@ -30,7 +30,12 @@ export const eb03BattleMechanics: SetMechanics = {
+               operator: "gte",
+               value: 2,
+             },
+-            then: { kind: "battle-power", player: "self", amount: 2_000 },
++            then: {
++              kind: "battle-power",
++              player: "self",
++              amount: 2_000,
++              sameCard: true,
++            },
+           },
+         },
+       },
+diff --git a/packages/engine-core/src/mechanics/eb03-main.ts b/packages/engine-core/src/mechanics/eb03-main.ts
+index 4ccaa29..85a6e84 100644
+--- a/packages/engine-core/src/mechanics/eb03-main.ts
++++ b/packages/engine-core/src/mechanics/eb03-main.ts
+@@ -306,7 +306,6 @@ export const eb03MainMechanics: SetMechanics = {
+       "EB03-026",
+       {
+         oncePerTurn: true,
+-        requires: { restedDon: 1 },
+         program: {
+           effect: {
+             kind: "choose",
+@@ -327,6 +326,7 @@ export const eb03MainMechanics: SetMechanics = {
+                   player: "self",
+                   from: "rested",
+                   count: 1,
++                  upTo: true,
+                   target: "leader",
+                 },
+                 {
+diff --git a/packages/engine-core/src/mechanics/eb04-on-play.ts b/packages/engine-core/src/mechanics/eb04-on-play.ts
+index 9a476d7..66041c2 100644
+--- a/packages/engine-core/src/mechanics/eb04-on-play.ts
++++ b/packages/engine-core/src/mechanics/eb04-on-play.ts
+@@ -75,9 +75,10 @@ export const eb04OnPlayMechanics: SetMechanics = {
+           min: 0,
+           max: 1,
+           effect: {
+-            kind: "set-base-power",
++            kind: "modify-power",
+             binding: "eb04-010-zero",
+-            value: 0,
++            amount: 0,
++            toZero: true,
+             expiresAfterTurns: 0,
+           },
+         },
 diff --git a/packages/engine-core/src/mechanics/eb05-reactions.ts b/packages/engine-core/src/mechanics/eb05-reactions.ts
 index 177c5bd..39e8a79 100644
 --- a/packages/engine-core/src/mechanics/eb05-reactions.ts
@@ -1600,14 +2212,16 @@ index 177c5bd..39e8a79 100644
      signal: {
 diff --git a/packages/engine-core/src/mechanics/every-choice.ts b/packages/engine-core/src/mechanics/every-choice.ts
 new file mode 100644
-index 0000000..d70c0ae
+index 0000000..dc8c0d4
 --- /dev/null
 +++ b/packages/engine-core/src/mechanics/every-choice.ts
-@@ -0,0 +1,670 @@
+@@ -0,0 +1,859 @@
 +// Programs that follow the printed text step by step where the older ones settle a choice for the player.
 +// Used while ruleChecks.everyChoice is on; a card listed here replaces its older entry of the same clause.
 +import {
++  BATTLE_POWER_TARGET,
 +  SOURCE_BINDING,
++  type CardSelector,
 +  type MechanicCondition,
 +  type MechanicEffect,
 +  type MechanicProgram,
@@ -1691,8 +2305,142 @@ index 0000000..d70c0ae
 +      };
 +};
 +
++const typedLeader = (type: string): MechanicCondition => ({
++  kind: "leader-has-type",
++  player: "self",
++  type,
++});
++
++const playUpToOne = (
++  match: Omit<CardSelector, "player" | "zone">,
++  bind: string,
++  rested?: true,
++): MechanicEffect => ({
++  kind: "choose",
++  selector: { ...match, player: "self", zone: "hand", category: "character" },
++  bind,
++  min: 0,
++  max: 1,
++  effect: { kind: "play", binding: bind, ...(rested ? { rested } : {}) },
++});
++
 +const mechanics: SetMechanics = {
++  onKo: [
++    ["ST34-001", { effect: playUpToOne({ maxPower: 8000 }, "st34-ko-play") }],
++    [
++      "P-090",
++      {
++        effect: ifSo(
++          { kind: "turn-player", player: "opponent" },
++          donMinus(
++            1,
++            playUpToOne(
++              {
++                type: "Big Mom Pirates",
++                maxCostFromFieldDon: "opponent",
++                excludeName: "Charlotte Smoothie",
++              },
++              "p-090-play",
++            ),
++          ),
++        ),
++      },
++    ],
++    [
++      "ST33-002",
++      { effect: playUpToOne({ type: "Navy", maxCost: 4 }, "st33-ko-play") },
++    ],
++    [
++      "ST36-001",
++      {
++        effect: {
++          kind: "optional",
++          effect: payFromHand(
++            { player: "self", zone: "hand" },
++            "st36-ko-cost",
++            1,
++            deckTopToLife("st36-ko-life"),
++          ),
++        },
++      },
++    ],
++    [
++      "OP10-109",
++      {
++        effect: {
++          kind: "choose",
++          selector: { player: "opponent", zone: "life", position: "top" },
++          bind: "op10-109-life",
++          min: 0,
++          max: 1,
++          effect: {
++            kind: "move",
++            binding: "op10-109-life",
++            to: { player: "opponent", zone: "trash" },
++          },
++        },
++      },
++    ],
++    [
++      "OP12-113",
++      {
++        effect: ifSo(
++          typedLeader("Supernovas"),
++          playUpToOne({ type: "Supernovas", maxCost: 4 }, "op12-ko-play", true),
++        ),
++      },
++    ],
++  ],
 +  onPlay: [
++    [
++      "ST34-002",
++      {
++        effect: ifSo(
++          typedLeader("Big Mom Pirates"),
++          inOrder(
++            { kind: "add-don", player: "self", count: 1, rested: true },
++            {
++              kind: "choose",
++              selector: {
++                player: "opponent",
++                zone: "board",
++                category: "character",
++                maxCost: 2,
++              },
++              bind: "st34-cracker-ko",
++              min: 0,
++              max: 1,
++              effect: { kind: "knock-out", binding: "st34-cracker-ko" },
++            },
++          ),
++        ),
++      },
++    ],
++    [
++      "ST24-005",
++      {
++        effect: ifSo(
++          typedLeader("Supernovas"),
++          inOrder(
++            {
++              kind: "choose",
++              selector: {
++                player: "opponent",
++                zone: "board",
++                category: "character",
++                maxCost: 5,
++                canRest: true,
++              },
++              bind: "st24-drake-rest",
++              min: 0,
++              max: 1,
++              effect: { kind: "rest", binding: "st24-drake-rest" },
++            },
++            { kind: "activate-don-at-end-of-turn", player: "self", count: 1 },
++          ),
++        ),
++      },
++    ],
 +    [
 +      "ST10-010",
 +      {
@@ -2113,6 +2861,59 @@ index 0000000..d70c0ae
 +  ],
 +  counterEvent: [
 +    [
++      "OP12-098",
++      {
++        cost: 1,
++        power: 2_000,
++        program: {
++          effect: ifSo(
++            {
++              kind: "selector-count",
++              player: "self",
++              selector: {
++                zone: "board",
++                category: "character",
++                type: "Revolutionary Army",
++                minCost: 8,
++              },
++              operator: "gte",
++              value: 1,
++            },
++            {
++              kind: "battle-power",
++              player: "self",
++              amount: 2_000,
++              sameCard: true,
++            },
++          ),
++        },
++      },
++    ],
++    [
++      "OP14-078",
++      {
++        cost: 2,
++        power: 0,
++        program: {
++          effect: donMinus(
++            1,
++            ifSo(
++              typedLeader("Donquixote Pirates"),
++              inOrder(
++                { kind: "battle-power", player: "self", amount: 2_000 },
++                {
++                  kind: "modify-power",
++                  binding: BATTLE_POWER_TARGET,
++                  amount: 2_000,
++                  expiresAfterTurns: 0,
++                },
++              ),
++            ),
++          ),
++        },
++      },
++    ],
++    [
 +      "OP04-016",
 +      {
 +        cost: 0,
@@ -2330,6 +3131,26 @@ index 95a6752..7b5bd82 100644
 +    ],
 +  ],
  };
+diff --git a/packages/engine-core/src/mechanics/index.ts b/packages/engine-core/src/mechanics/index.ts
+index 4f9f486..fd62257 100644
+--- a/packages/engine-core/src/mechanics/index.ts
++++ b/packages/engine-core/src/mechanics/index.ts
+@@ -130,6 +130,7 @@ import { op11ReactionRules } from "./op11-reactions.js";
+ import { op13ReactionRules } from "./op13-reactions.js";
+ import { op16ReactionRules } from "./op16-reactions.js";
+ import { op18RedReactionRules } from "./op18-red-reactions.js";
++import { donReturnedReactionRules } from "./don-returned-reactions.js";
+ import { op14ReactionRules } from "./op14-reactions.js";
+ import { eb05ReactionRules } from "./eb05-reactions.js";
+ import { eb04ReactionRules } from "./eb04-reactions.js";
+@@ -510,6 +511,7 @@ registerStaticAbilities([
+ ]);
+ // Registration order determines the order one player's reactions to the same signal are offered.
+ registerReactionRules([
++  ...donReturnedReactionRules,
+   ...op07ReactionRules,
+   ...op12ReactionRules,
+   ...op10ReactionRules,
 diff --git a/packages/engine-core/src/mechanics/op02.ts b/packages/engine-core/src/mechanics/op02.ts
 index 904d768..35f1494 100644
 --- a/packages/engine-core/src/mechanics/op02.ts
@@ -2345,6 +3166,102 @@ index 904d768..35f1494 100644
      [
        "OP02-013",
        {
+diff --git a/packages/engine-core/src/mechanics/op05-battle.ts b/packages/engine-core/src/mechanics/op05-battle.ts
+index 20efcae..f65a16d 100644
+--- a/packages/engine-core/src/mechanics/op05-battle.ts
++++ b/packages/engine-core/src/mechanics/op05-battle.ts
+@@ -142,7 +142,12 @@ export const op05BattleMechanics: SetMechanics = {
+               operator: "lte",
+               value: 2,
+             },
+-            then: { kind: "battle-power", player: "self", amount: 2_000 },
++            then: {
++              kind: "battle-power",
++              player: "self",
++              amount: 2_000,
++              sameCard: true,
++            },
+           },
+         },
+       },
+diff --git a/packages/engine-core/src/mechanics/op05-main.ts b/packages/engine-core/src/mechanics/op05-main.ts
+index 99ad323..94c4a98 100644
+--- a/packages/engine-core/src/mechanics/op05-main.ts
++++ b/packages/engine-core/src/mechanics/op05-main.ts
+@@ -142,15 +142,15 @@ export const op05MainMechanics: SetMechanics = {
+         cost: 5,
+         program: {
+           effect: {
+-            kind: "sequence",
+-            effects: [
+-              {
+-                kind: "if",
+-                condition: multicoloredLeader,
+-                then: { kind: "draw", player: "self", count: 1 },
+-              },
+-              bounceEitherCostAtMost(5, "op05-violence-bounce"),
+-            ],
++            kind: "if",
++            condition: multicoloredLeader,
++            then: {
++              kind: "sequence",
++              effects: [
++                { kind: "draw", player: "self", count: 1 },
++                bounceEitherCostAtMost(5, "op05-violence-bounce"),
++              ],
++            },
+           },
+         },
+       },
+diff --git a/packages/engine-core/src/mechanics/op07-battle.ts b/packages/engine-core/src/mechanics/op07-battle.ts
+index dd344b1..0f9bdb9 100644
+--- a/packages/engine-core/src/mechanics/op07-battle.ts
++++ b/packages/engine-core/src/mechanics/op07-battle.ts
+@@ -59,7 +59,12 @@ export const op07BattleMechanics: SetMechanics = {
+           effect: {
+             kind: "if",
+             condition: threeOwnCharacters,
+-            then: { kind: "battle-power", player: "self", amount: 1_000 },
++            then: {
++              kind: "battle-power",
++              player: "self",
++              amount: 1_000,
++              sameCard: true,
++            },
+           },
+         },
+       },
+@@ -192,7 +197,12 @@ export const op07BattleMechanics: SetMechanics = {
+           effect: {
+             kind: "if",
+             condition: trashAtLeastTen,
+-            then: { kind: "battle-power", player: "self", amount: 2_000 },
++            then: {
++              kind: "battle-power",
++              player: "self",
++              amount: 2_000,
++              sameCard: true,
++            },
+           },
+         },
+       },
+diff --git a/packages/engine-core/src/mechanics/op07-on-play.ts b/packages/engine-core/src/mechanics/op07-on-play.ts
+index 0eb0479..c49b7d3 100644
+--- a/packages/engine-core/src/mechanics/op07-on-play.ts
++++ b/packages/engine-core/src/mechanics/op07-on-play.ts
+@@ -65,9 +65,10 @@ export const op07OnPlayMechanics: SetMechanics = {
+           min: 0,
+           max: 1,
+           effect: {
+-            kind: "set-base-power",
++            kind: "modify-power",
+             binding: "op07-ain-zero",
+-            value: 0,
++            amount: 0,
++            toZero: true,
+             expiresAfterTurns: 0,
+           },
+         },
 diff --git a/packages/engine-core/src/mechanics/op08-on-play.ts b/packages/engine-core/src/mechanics/op08-on-play.ts
 index ac7d55a..5265351 100644
 --- a/packages/engine-core/src/mechanics/op08-on-play.ts
@@ -2395,6 +3312,132 @@ index ac7d55a..5265351 100644
                },
              },
              {
+diff --git a/packages/engine-core/src/mechanics/op09-main.ts b/packages/engine-core/src/mechanics/op09-main.ts
+index 4f55435..4300279 100644
+--- a/packages/engine-core/src/mechanics/op09-main.ts
++++ b/packages/engine-core/src/mechanics/op09-main.ts
+@@ -78,25 +78,33 @@ export const op09MainMechanics: SetMechanics = {
+         cost: 2,
+         program: {
+           effect: {
+-            kind: "sequence",
+-            effects: [
+-              redHairedDebuff(3000, "op09-friend-debuff"),
+-              {
+-                kind: "if",
+-                condition: {
+-                  kind: "selector-count",
+-                  player: "opponent",
+-                  selector: {
+-                    zone: "board",
+-                    category: "character",
+-                    minCurrentPower: 5000,
++            kind: "if",
++            condition: {
++              kind: "leader-has-type",
++              player: "self",
++              type: "Red-Haired Pirates",
++            },
++            then: {
++              kind: "sequence",
++              effects: [
++                redHairedDebuff(3000, "op09-friend-debuff"),
++                {
++                  kind: "if",
++                  condition: {
++                    kind: "selector-count",
++                    player: "opponent",
++                    selector: {
++                      zone: "board",
++                      category: "character",
++                      minCurrentPower: 5000,
++                    },
++                    operator: "gte",
++                    value: 1,
+                   },
+-                  operator: "gte",
+-                  value: 1,
++                  then: { kind: "draw", player: "self", count: 1 },
+                 },
+-                then: { kind: "draw", player: "self", count: 1 },
+-              },
+-            ],
++              ],
++            },
+           },
+         },
+       },
+diff --git a/packages/engine-core/src/mechanics/op10-main.ts b/packages/engine-core/src/mechanics/op10-main.ts
+index 571ff9e..93be98c 100644
+--- a/packages/engine-core/src/mechanics/op10-main.ts
++++ b/packages/engine-core/src/mechanics/op10-main.ts
+@@ -947,6 +947,11 @@ export const op10MainMechanics: SetMechanics = {
+                     label: "Look at the top card of your opponent's Life cards",
+                     effect: peekLife("opponent", "op10-damned-theirs"),
+                   },
++                  {
++                    id: "skip",
++                    label: "Look at no card",
++                    effect: { kind: "sequence", effects: [] },
++                  },
+                 ],
+               },
+               {
+diff --git a/packages/engine-core/src/mechanics/op11-battle.ts b/packages/engine-core/src/mechanics/op11-battle.ts
+index 1fdf173..adf19d2 100644
+--- a/packages/engine-core/src/mechanics/op11-battle.ts
++++ b/packages/engine-core/src/mechanics/op11-battle.ts
+@@ -436,7 +436,12 @@ export const op11BattleMechanics: SetMechanics = {
+               operator: "lte",
+               value: 4,
+             },
+-            then: { kind: "battle-power", player: "self", amount: 2_000 },
++            then: {
++              kind: "battle-power",
++              player: "self",
++              amount: 2_000,
++              sameCard: true,
++            },
+           },
+         },
+       },
+diff --git a/packages/engine-core/src/mechanics/op11-main.ts b/packages/engine-core/src/mechanics/op11-main.ts
+index ddc31c0..99877f8 100644
+--- a/packages/engine-core/src/mechanics/op11-main.ts
++++ b/packages/engine-core/src/mechanics/op11-main.ts
+@@ -482,11 +482,16 @@ export const op11MainMechanics: SetMechanics = {
+                     player: "self",
+                     type: "Navy",
+                   },
+-                  then: grantAttackActive("op11-aramaki-target", {
+-                    type: "Navy",
+-                  }),
++                  then: {
++                    kind: "sequence",
++                    effects: [
++                      grantAttackActive("op11-aramaki-target", {
++                        type: "Navy",
++                      }),
++                      { kind: "trash-top", player: "self", count: 2 },
++                    ],
++                  },
+                 },
+-                { kind: "trash-top", player: "self", count: 2 },
+               ],
+             },
+           },
+diff --git a/packages/engine-core/src/mechanics/op13-replacements.ts b/packages/engine-core/src/mechanics/op13-replacements.ts
+index 000f084..dc75575 100644
+--- a/packages/engine-core/src/mechanics/op13-replacements.ts
++++ b/packages/engine-core/src/mechanics/op13-replacements.ts
+@@ -144,6 +144,7 @@ export const offFieldReplacementMechanics: SetMechanics = {
+       "OP13-046",
+       {
+         opponentEffectOnly: true,
++        alsoAnyKo: true,
+         oncePerTurn: true,
+         removal: "off-field",
+         label: 'Trash 1 "Whitebeard Pirates" card from your hand',
 diff --git a/packages/engine-core/src/mechanics/op14-battle.ts b/packages/engine-core/src/mechanics/op14-battle.ts
 index 1f3f313..7019b4f 100644
 --- a/packages/engine-core/src/mechanics/op14-battle.ts
@@ -2408,6 +3451,62 @@ index 1f3f313..7019b4f 100644
                    },
                  },
                },
+diff --git a/packages/engine-core/src/mechanics/op14-main.ts b/packages/engine-core/src/mechanics/op14-main.ts
+index ee1450c..ece1b8f 100644
+--- a/packages/engine-core/src/mechanics/op14-main.ts
++++ b/packages/engine-core/src/mechanics/op14-main.ts
+@@ -700,27 +700,21 @@ export const op14MainMechanics: SetMechanics = {
+                 effects: [
+                   { kind: "reveal", binding: "op14-gorgon-reveal" },
+                   {
+-                    kind: "attach-don",
+-                    player: "self",
+-                    from: "rested",
+-                    count: 1,
+-                    target: "leader",
+-                  },
+-                  {
+-                    kind: "select",
++                    kind: "choose",
+                     selector: {
+                       player: "self",
+                       zone: "board",
+-                      category: "character",
++                      includeLeader: true,
+                     },
+-                    bind: "op14-gorgon-board",
+-                    count: "all",
++                    bind: "op14-gorgon-give",
++                    min: 0,
++                    max: 6,
+                     effect: {
+                       kind: "attach-don",
+                       player: "self",
+                       from: "rested",
+                       count: 1,
+-                      target: { binding: "op14-gorgon-board", each: true },
++                      target: { binding: "op14-gorgon-give", each: true },
+                     },
+                   },
+                 ],
+diff --git a/packages/engine-core/src/mechanics/op14-mihawk.ts b/packages/engine-core/src/mechanics/op14-mihawk.ts
+index a55347d..da14570 100644
+--- a/packages/engine-core/src/mechanics/op14-mihawk.ts
++++ b/packages/engine-core/src/mechanics/op14-mihawk.ts
+@@ -256,7 +256,12 @@ export const op14MihawkMechanics: SetMechanics = {
+               operator: "gte",
+               value: 8,
+             },
+-            then: { kind: "battle-power", player: "self", amount: 2000 },
++            then: {
++              kind: "battle-power",
++              player: "self",
++              amount: 2000,
++              sameCard: true,
++            },
+           },
+         },
+       },
 diff --git a/packages/engine-core/src/mechanics/op14-static.ts b/packages/engine-core/src/mechanics/op14-static.ts
 index f606441..3b442bf 100644
 --- a/packages/engine-core/src/mechanics/op14-static.ts
@@ -2453,8 +3552,83 @@ index e8c3e17..0f2f499 100644
                  },
                  {
                    kind: "move",
+diff --git a/packages/engine-core/src/mechanics/op16-main.ts b/packages/engine-core/src/mechanics/op16-main.ts
+index 0e846d8..1d05066 100644
+--- a/packages/engine-core/src/mechanics/op16-main.ts
++++ b/packages/engine-core/src/mechanics/op16-main.ts
+@@ -633,17 +633,17 @@ export const op16MainMechanics: SetMechanics = {
+         cost: 8,
+         program: {
+           effect: {
+-            kind: "sequence",
+-            effects: [
+-              {
+-                kind: "if",
+-                condition: {
+-                  kind: "field-don",
+-                  player: "self",
+-                  operator: "gte",
+-                  value: 10,
+-                },
+-                then: {
++            kind: "if",
++            condition: {
++              kind: "field-don",
++              player: "self",
++              operator: "gte",
++              value: 10,
++            },
++            then: {
++              kind: "sequence",
++              effects: [
++                {
+                   kind: "choose",
+                   selector: {
+                     player: "self",
+@@ -656,24 +656,24 @@ export const op16MainMechanics: SetMechanics = {
+                   max: 1,
+                   effect: { kind: "play", binding: "op16-zehaha-play" },
+                 },
+-              },
+-              {
+-                kind: "choose",
+-                selector: {
+-                  player: "opponent",
+-                  zone: "life",
+-                  position: "top",
+-                },
+-                bind: "op16-zehaha-life",
+-                min: 0,
+-                max: 1,
+-                effect: {
+-                  kind: "move",
+-                  binding: "op16-zehaha-life",
+-                  to: { player: "opponent", zone: "hand" },
++                {
++                  kind: "choose",
++                  selector: {
++                    player: "opponent",
++                    zone: "life",
++                    position: "top",
++                  },
++                  bind: "op16-zehaha-life",
++                  min: 0,
++                  max: 1,
++                  effect: {
++                    kind: "move",
++                    binding: "op16-zehaha-life",
++                    to: { player: "opponent", zone: "hand" },
++                  },
+                 },
+-              },
+-            ],
++              ],
++            },
+           },
+         },
+       },
 diff --git a/packages/engine-core/src/mechanics/op16-nami.ts b/packages/engine-core/src/mechanics/op16-nami.ts
-index 45931e0..de6c6b7 100644
+index 45931e0..1c35bd7 100644
 --- a/packages/engine-core/src/mechanics/op16-nami.ts
 +++ b/packages/engine-core/src/mechanics/op16-nami.ts
 @@ -162,9 +162,9 @@ export const op16NamiMechanics: SetMechanics = {
@@ -2469,7 +3643,72 @@ index 45931e0..de6c6b7 100644
                  binding: "teach-rest",
                  to: { player: "self", zone: "deck", position: "bottom" },
                },
-@@ -432,10 +432,11 @@ export const op16NamiMechanics: SetMechanics = {
+@@ -381,38 +381,32 @@ export const op16NamiMechanics: SetMechanics = {
+               min: 1,
+               max: 1,
+               effect: {
+-                kind: "sequence",
+-                effects: [
+-                  {
+-                    kind: "move",
+-                    binding: "discard",
+-                    to: { player: "self", zone: "trash" },
+-                  },
+-                  {
+-                    kind: "optional",
+-                    effect: {
+-                      kind: "attach-don",
+-                      player: "self",
+-                      from: "rested",
+-                      count: 2,
+-                      target: "leader",
+-                    },
+-                  },
+-                  {
+-                    kind: "choose",
+-                    selector: { player: "self", zone: "board" },
+-                    bind: "don-target",
+-                    min: 0,
+-                    max: 1,
+-                    effect: {
+-                      kind: "attach-don",
+-                      player: "self",
+-                      from: "rested",
+-                      count: 2,
+-                      target: { binding: "don-target" },
+-                    },
+-                  },
+-                ],
++                kind: "move",
++                binding: "discard",
++                to: { player: "self", zone: "trash" },
++              },
++            },
++            {
++              kind: "attach-don",
++              player: "self",
++              from: "rested",
++              count: 2,
++              upTo: true,
++              target: "leader",
++            },
++            {
++              kind: "choose",
++              selector: { player: "self", zone: "board" },
++              bind: "don-target",
++              min: 0,
++              max: 1,
++              effect: {
++                kind: "attach-don",
++                player: "self",
++                from: "rested",
++                count: 2,
++                upTo: true,
++                target: { binding: "don-target" },
+               },
+             },
+           ],
+@@ -432,10 +426,11 @@ export const op16NamiMechanics: SetMechanics = {
              value: 2,
            },
            then: {
@@ -2483,6 +3722,29 @@ index 45931e0..de6c6b7 100644
              effect: {
                kind: "move",
                binding: "new-life",
+diff --git a/packages/engine-core/src/mechanics/op16-teach.ts b/packages/engine-core/src/mechanics/op16-teach.ts
+index c098288..642ae28 100644
+--- a/packages/engine-core/src/mechanics/op16-teach.ts
++++ b/packages/engine-core/src/mechanics/op16-teach.ts
+@@ -78,18 +78,6 @@ export const op16TeachMechanics: SetMechanics = {
+                   max: 1,
+                   effect: switchOffCharacter("op09-teach-character"),
+                 },
+-                {
+-                  kind: "choose",
+-                  selector: {
+-                    player: "opponent",
+-                    zone: "board",
+-                    category: "character",
+-                  },
+-                  bind: "op09-teach-second-character",
+-                  min: 0,
+-                  max: 1,
+-                  effect: switchOffCharacter("op09-teach-second-character"),
+-                },
+               ],
+             },
+           },
 diff --git a/packages/engine-core/src/mechanics/op17-battle.ts b/packages/engine-core/src/mechanics/op17-battle.ts
 index 7ba85b6..f87a708 100644
 --- a/packages/engine-core/src/mechanics/op17-battle.ts
@@ -2635,10 +3897,71 @@ index 3274f48..a2a7ab8 100644
          },
        },
 diff --git a/packages/engine-core/src/mechanics/op17-on-play.ts b/packages/engine-core/src/mechanics/op17-on-play.ts
-index 6b3c980..4362ea0 100644
+index 6b3c980..8579245 100644
 --- a/packages/engine-core/src/mechanics/op17-on-play.ts
 +++ b/packages/engine-core/src/mechanics/op17-on-play.ts
-@@ -1615,11 +1615,11 @@ export const op17OnPlayMechanics: SetMechanics = {
+@@ -1249,36 +1249,31 @@ export const op17OnPlayMechanics: SetMechanics = {
+       "OP17-060",
+       {
+         effect: {
+-          kind: "sequence",
+-          effects: [
+-            {
+-              kind: "if",
+-              condition: {
+-                kind: "leader-has-type",
+-                player: "self",
+-                type: "Animal Kingdom Pirates",
+-              },
+-              then: {
+-                kind: "add-don",
+-                player: "self",
+-                count: 1,
+-                rested: false,
+-              },
+-            },
+-            {
+-              kind: "choose",
+-              selector: {
+-                player: "opponent",
+-                zone: "board",
+-                category: "character",
+-                maxPower: 3_000,
++          kind: "if",
++          condition: {
++            kind: "leader-has-type",
++            player: "self",
++            type: "Animal Kingdom Pirates",
++          },
++          then: {
++            kind: "sequence",
++            effects: [
++              { kind: "add-don", player: "self", count: 1, rested: false },
++              {
++                kind: "choose",
++                selector: {
++                  player: "opponent",
++                  zone: "board",
++                  category: "character",
++                  maxPower: 3_000,
++                },
++                bind: "op17-ulti-ko",
++                min: 0,
++                max: 1,
++                effect: { kind: "knock-out", binding: "op17-ulti-ko" },
+               },
+-              bind: "op17-ulti-ko",
+-              min: 0,
+-              max: 1,
+-              effect: { kind: "knock-out", binding: "op17-ulti-ko" },
+-            },
+-          ],
++            ],
++          },
+         },
+       },
+     ],
+@@ -1615,11 +1610,11 @@ export const op17OnPlayMechanics: SetMechanics = {
              { kind: "draw", player: "self", count: 1 },
              {
                kind: "choose",
@@ -2711,6 +4034,83 @@ index 31c5ab1..6ed9d3b 100644
  export const drawAndDiscard = (
    draw: number,
    discard: number,
+diff --git a/packages/engine-core/src/mechanics/st-main.ts b/packages/engine-core/src/mechanics/st-main.ts
+index bb8fedb..dd70d31 100644
+--- a/packages/engine-core/src/mechanics/st-main.ts
++++ b/packages/engine-core/src/mechanics/st-main.ts
+@@ -8,7 +8,7 @@ export const stMainMechanics: SetMechanics = {
+       "ST30-014",
+       {
+         oncePerTurn: false,
+-        requires: { sourceActive: true, restedDon: 1 },
++        requires: { sourceActive: true },
+         program: {
+           effect: {
+             kind: "optional",
+@@ -33,6 +33,7 @@ export const stMainMechanics: SetMechanics = {
+                     player: "self",
+                     from: "rested",
+                     count: 2,
++                    upTo: true,
+                     target: { binding: "st30-mr3-gift", each: true },
+                   },
+                 },
+diff --git a/packages/engine-core/src/mechanics/st20.ts b/packages/engine-core/src/mechanics/st20.ts
+index ace198e..6e996cb 100644
+--- a/packages/engine-core/src/mechanics/st20.ts
++++ b/packages/engine-core/src/mechanics/st20.ts
+@@ -218,6 +218,11 @@ export const st20Mechanics: SetMechanics = {
+                   label: "Look at the top card of your opponent's Life cards",
+                   effect: peekLife("opponent", "st20-brulee-theirs"),
+                 },
++                {
++                  id: "skip",
++                  label: "Look at no card",
++                  effect: { kind: "sequence", effects: [] },
++                },
+               ],
+             },
+             {
+diff --git a/packages/engine-core/src/mechanics/st22-main.ts b/packages/engine-core/src/mechanics/st22-main.ts
+index b6f300e..ba3af4b 100644
+--- a/packages/engine-core/src/mechanics/st22-main.ts
++++ b/packages/engine-core/src/mechanics/st22-main.ts
+@@ -133,13 +133,14 @@ export const st22MainMechanics: SetMechanics = {
+       {
+         cost: 8,
+         program: {
++          // With the "if" unmet, what comes after "Then" does not happen either (CR 4-10-2).
+           effect: {
+-            kind: "sequence",
+-            effects: [
+-              {
+-                kind: "if",
+-                condition: whitebeardLeader,
+-                then: {
++            kind: "if",
++            condition: whitebeardLeader,
++            then: {
++              kind: "sequence",
++              effects: [
++                {
+                   kind: "choose",
+                   selector: {
+                     player: "self",
+@@ -152,10 +153,10 @@ export const st22MainMechanics: SetMechanics = {
+                   max: 1,
+                   effect: { kind: "play", binding: "st22-whitebeard-play" },
+                 },
+-              },
+-              lifeToHandCost(buffLeader("st22-whitebeard-buff", 2_000, 1))
+-                .effect,
+-            ],
++                lifeToHandCost(buffLeader("st22-whitebeard-buff", 2_000, 1))
++                  .effect,
++              ],
++            },
+           },
+         },
+       },
 diff --git a/packages/engine-core/src/mechanics/static-shared.ts b/packages/engine-core/src/mechanics/static-shared.ts
 index c8cf2a1..d2560f7 100644
 --- a/packages/engine-core/src/mechanics/static-shared.ts
@@ -2735,10 +4135,36 @@ index c8cf2a1..d2560f7 100644
  export const always = (): boolean => true;
  
 diff --git a/packages/engine-core/src/on-play-handlers.ts b/packages/engine-core/src/on-play-handlers.ts
-index a6a8a2c..776c08a 100644
+index a6a8a2c..38108e3 100644
 --- a/packages/engine-core/src/on-play-handlers.ts
 +++ b/packages/engine-core/src/on-play-handlers.ts
-@@ -539,8 +539,9 @@ const ON_PLAY_HANDLERS = new Map<string, OnPlayHandler>([
+@@ -7,7 +7,7 @@ import {
+ } from "@one-piece-sim/cards";
+ import type { PlayerId, PublicEvent } from "@one-piece-sim/protocol";
+ import type { CardInstance, GameState, PlayerState } from "./model.js";
+-import { addDonFromDeck, fieldDonCount, returnDonToDeck } from "./don.js";
++import { addDonFromDeck, fieldDonCount } from "./don.js";
+ import { effectiveCost } from "./queries.js";
+ import {
+   applyAfterRest,
+@@ -21,6 +21,7 @@ import {
+   type OnPlayResult,
+   opponentOf,
+   restEffect,
++  returnDonForEffect,
+   searchBigMomTopThree,
+   searchImpelDownTopThree,
+   searchTopFive,
+@@ -67,7 +68,7 @@ const ON_PLAY_HANDLERS = new Map<string, OnPlayHandler>([
+       if (fieldDonCount(state, playerId) < 1)
+         return { pending: null, events: [] };
+       const events: PublicEvent[] = [];
+-      returnDonToDeck(state, playerId, 1, source, events);
++      returnDonForEffect(state, playerId, 1, source, events);
+       return { pending: createEnelSearch(state, playerId, source), events };
+     },
+   ],
+@@ -539,8 +540,9 @@ const ON_PLAY_HANDLERS = new Map<string, OnPlayHandler>([
      ({ player, playerId, source, db }) => {
        return {
          pending:
@@ -2779,7 +4205,7 @@ index ea68f86..f897901 100644
    for (const playerId of ["p1", "p2"] as const) {
      const player = state.players[playerId];
 diff --git a/packages/engine-core/src/reaction-rules.ts b/packages/engine-core/src/reaction-rules.ts
-index 8d854f5..414eaeb 100644
+index 8d854f5..28f8746 100644
 --- a/packages/engine-core/src/reaction-rules.ts
 +++ b/packages/engine-core/src/reaction-rules.ts
 @@ -18,7 +18,7 @@ export interface ReactionRule {
@@ -2791,6 +4217,183 @@ index 8d854f5..414eaeb 100644
          movedLacksKeyword?: CardKeyword;
          movedOwner?: "self" | "opponent";
          bySource?: "self" | "opponent";
+@@ -47,6 +47,8 @@ export interface ReactionRule {
+   condition?: MechanicCondition;
+   opponentTurn?: boolean;
+   oncePerTurn: boolean;
++  // In force only while ruleChecks.everyChoice is on.
++  everyChoice?: true;
+   // Controller may decline and keep [Once Per Turn] for a later signal (OP07-038 Q&A 1); mandatory reactions omit this.
+   optionalActivation?: true;
+   oncePerCopy?: true;
+diff --git a/packages/engine-core/src/resolve-effect/costs.ts b/packages/engine-core/src/resolve-effect/costs.ts
+index a111fe2..74c35a5 100644
+--- a/packages/engine-core/src/resolve-effect/costs.ts
++++ b/packages/engine-core/src/resolve-effect/costs.ts
+@@ -1,6 +1,15 @@
+-import { getMechanicSignalInvocations } from "../card-mechanics.js";
++import {
++  dispatchMechanicInvocations,
++  getMechanicSignalInvocations,
++} from "../card-mechanics.js";
+ import { addDonFromDeck } from "../don.js";
+-import { drawCards, queuePendingContinuations } from "../effects.js";
++import {
++  drawCards,
++  effectSource,
++  mechanicPendingEffect,
++  queuePendingContinuations,
++} from "../effects.js";
++import { ruleChecks } from "../rule-checks.js";
+ import type { GameState } from "../model.js";
+ import { takeFromLife } from "../life.js";
+ import { addPowerModifier } from "../pending.js";
+@@ -301,7 +310,37 @@ export function resolveSt34GuessCost({
+     addDonFromDeck(state, effect.playerId, 1, "active");
+   } else if (matched && effect.outcome === "counter-event") {
+     if (!state.activeAttack) throw new Error("NO_ACTIVE_ATTACK");
+-    state.activeAttack.counterPower += 5000;
++    if (ruleChecks.everyChoice) {
++      const dispatched = dispatchMechanicInvocations(
++        state,
++        [
++          {
++            context: {
++              sourcePlayerId: effect.playerId,
++              source: effectSource(effect),
++            },
++            program: {
++              effect: { kind: "battle-power", player: "self", amount: 5000 },
++            },
++          },
++        ],
++        db,
++      );
++      events.push(...dispatched.events);
++      if (dispatched.pending && dispatched.invocation) {
++        state.pendingEffect = mechanicPendingEffect(
++          dispatched.invocation,
++          dispatched.pending,
++          dispatched.continuations,
++        );
++        state.pendingEffectResume = {
++          phase: effect.resumePhase,
++          playerId: effect.resumePlayerId,
++        };
++      }
++    } else {
++      state.activeAttack.counterPower += 5000;
++    }
+   } else if (
+     matched &&
+     (effect.outcome === "oven" || effect.outcome === "cognac")
+diff --git a/packages/engine-core/src/resolve-effect/discards.ts b/packages/engine-core/src/resolve-effect/discards.ts
+index e934a22..6906e01 100644
+--- a/packages/engine-core/src/resolve-effect/discards.ts
++++ b/packages/engine-core/src/resolve-effect/discards.ts
+@@ -1,5 +1,4 @@
+-import { returnDonToDeck } from "../don.js";
+-import { drawCards, effectSource } from "../effects.js";
++import { drawCards, effectSource, returnDonForEffect } from "../effects.js";
+ import { addToLife } from "../life.js";
+ import { leaderEffectsNegated } from "../static-abilities.js";
+ import { type GameState } from "../model.js";
+@@ -47,7 +46,7 @@ export function resolveSt34Discard({
+     return [];
+   }
+   const events: PublicEvent[] = [];
+-  returnDonToDeck(state, effect.playerId, 4, effectSource(effect), events);
++  returnDonForEffect(state, effect.playerId, 4, effectSource(effect), events);
+   const life = player.deck.shift();
+   if (life) {
+     events.push(
+diff --git a/packages/engine-core/src/resolve-effect/leaders.ts b/packages/engine-core/src/resolve-effect/leaders.ts
+index 504e564..b700aad 100644
+--- a/packages/engine-core/src/resolve-effect/leaders.ts
++++ b/packages/engine-core/src/resolve-effect/leaders.ts
+@@ -1,7 +1,7 @@
+-import { returnDonToDeck } from "../don.js";
+ import {
+   applyPowerModifier,
+   effectSource,
++  returnDonForEffect,
+   leaderInstanceId,
+   opponentOf,
+ } from "../effects.js";
+@@ -80,7 +80,7 @@ export function resolveKatakuriLeader({
+     throw new Error(`INVALID_EFFECT_OPTION: ${optionId}`);
+   }
+   const events: PublicEvent[] = [];
+-  returnDonToDeck(state, effect.playerId, 1, effectSource(effect), events);
++  returnDonForEffect(state, effect.playerId, 1, effectSource(effect), events);
+   if (state.activeAttack.attackerPlayerId === effect.playerId) {
+     state.activeAttack.battleAttackBonus += 1000;
+   } else if (
+@@ -166,7 +166,7 @@ export function resolveBorsalinoEndTurn({
+   );
+   if (!target) throw new Error(`MISSING_EFFECT_TARGET: ${optionId}`);
+   const events: PublicEvent[] = [];
+-  returnDonToDeck(state, effect.playerId, 2, effectSource(effect), events);
++  returnDonForEffect(state, effect.playerId, 2, effectSource(effect), events);
+   target.rested = false;
+   target.blockerUntilTurn = state.turn + 1;
+   return events;
+diff --git a/packages/engine-core/src/resolve-effect/plays.ts b/packages/engine-core/src/resolve-effect/plays.ts
+index 338bf77..507b250 100644
+--- a/packages/engine-core/src/resolve-effect/plays.ts
++++ b/packages/engine-core/src/resolve-effect/plays.ts
+@@ -1,8 +1,8 @@
+-import { returnDonToDeck } from "../don.js";
+ import { forgetOncePerTurnUses } from "../model.js";
+ import {
+   createOnPlayEffect,
+   effectSource,
++  returnDonForEffect,
+   placeCharacter,
+ } from "../effects.js";
+ import { type EffectContext } from "./context.js";
+@@ -22,7 +22,7 @@ export function resolveFreePlay({
+   const events: PublicEvent[] = [];
+   if (
+     effect.returnDon &&
+-    returnDonToDeck(
++    returnDonForEffect(
+       state,
+       effect.playerId,
+       effect.returnDon,
+diff --git a/packages/engine-core/src/resolve-effect/removal.ts b/packages/engine-core/src/resolve-effect/removal.ts
+index 5f97747..6d4f281 100644
+--- a/packages/engine-core/src/resolve-effect/removal.ts
++++ b/packages/engine-core/src/resolve-effect/removal.ts
+@@ -1,9 +1,9 @@
+-import { returnDonToDeck } from "../don.js";
+ import {
+   applyAfterRest,
+   createOnKoResult,
+   drawCards,
+   effectSource,
++  returnDonForEffect,
+   mechanicPendingEffect,
+   triggerPerona,
+ } from "../effects.js";
+@@ -314,7 +314,7 @@ export function resolveSt34DonMinusKo({
+   }
+   if (optionId === "apply" && effect.eligibleInstanceIds.length === 0) {
+     const events: PublicEvent[] = [];
+-    returnDonToDeck(state, effect.playerId, 1, effectSource(effect), events);
++    returnDonForEffect(state, effect.playerId, 1, effectSource(effect), events);
+     state.phase = effect.resumePhase;
+     state.activePlayer = effect.resumePlayerId;
+     return events;
+@@ -323,7 +323,7 @@ export function resolveSt34DonMinusKo({
+     throw new Error(`INVALID_EFFECT_OPTION: ${optionId}`);
+   }
+   const events: PublicEvent[] = [];
+-  returnDonToDeck(state, effect.playerId, 1, effectSource(effect), events);
++  returnDonForEffect(state, effect.playerId, 1, effectSource(effect), events);
+   state.pendingEffect = {
+     kind: "ko-character",
+     playerId: effect.playerId,
 diff --git a/packages/engine-core/src/rule-checks.ts b/packages/engine-core/src/rule-checks.ts
 new file mode 100644
 index 0000000..e3a484c
@@ -2854,10 +4457,23 @@ index d33652d..aa06a5c 100644
      state,
      playerId,
 diff --git a/packages/engine-core/src/turn.ts b/packages/engine-core/src/turn.ts
-index d00459d..fe6d275 100644
+index d00459d..6938c60 100644
 --- a/packages/engine-core/src/turn.ts
 +++ b/packages/engine-core/src/turn.ts
-@@ -261,6 +261,7 @@ export function completeEndTurn(state: GameState, events: PublicEvent[]): void {
+@@ -28,10 +28,12 @@ import {
+ 
+ import {
+   createOnEndOfYourTurnResult,
++  drainPendingContinuations,
+   runEndOfTurnProgram,
+   createOnStartOfYourTurnResult,
+   mechanicPendingEffect,
+ } from "./effects.js";
++import { ruleChecks } from "./rule-checks.js";
+ import { withoutBasePowerSetters } from "./base-power.js";
+ import type { MechanicSignal } from "./mechanics.js";
+ import type { GameState, PlayerState } from "./model.js";
+@@ -261,6 +263,7 @@ export function completeEndTurn(state: GameState, events: PublicEvent[]): void {
    if (extra > 0) {
      if (extra === 1) delete endingPlayer.extraTurns;
      else endingPlayer.extraTurns = extra - 1;
@@ -2865,7 +4481,7 @@ index d00459d..fe6d275 100644
    }
    state.activePlayer = nextPlayerId;
    state.turnPlayerId = nextPlayerId;
-@@ -272,6 +273,41 @@ export function completeEndTurn(state: GameState, events: PublicEvent[]): void {
+@@ -272,6 +275,41 @@ export function completeEndTurn(state: GameState, events: PublicEvent[]): void {
    events.push(...drawForTurn(state, nextPlayerId));
  }
  
@@ -2907,6 +4523,23 @@ index d00459d..fe6d275 100644
  // Runs before Refresh/Draw/DON!! per CR "start of turn": prior-turn attached DON!! still count and new-turn DON!! is not added yet.
  function askStartOfTurn(
    state: GameState,
+@@ -379,6 +417,16 @@ export function endTurn(
+   const playerId = state.turnPlayerId;
+   state.activePlayer = playerId;
+   const player = state.players[playerId];
++  // What an effect of this End Phase set off resolves before the turn passes.
++  if (ruleChecks.everyChoice && state.pendingContinuations) {
++    events.push(...drainPendingContinuations(state, db));
++    const pending = state.pendingEffect;
++    if (pending) {
++      if (pending.kind === "mechanic-choice") pending.endOfTurn = true;
++      state.activePlayer = pending.playerId;
++      return;
++    }
++  }
+   if (payDonEqualize(state, playerId, events, db)) return;
+   if (
+     player.leaderCardNumber === "OP10-099" &&
 diff --git a/test/base-power-highest.test.ts b/test/base-power-highest.test.ts
 index 540a4ec..2e40d01 100644
 --- a/test/base-power-highest.test.ts
@@ -2932,6 +4565,125 @@ index 540a4ec..2e40d01 100644
      });
    });
  });
+diff --git a/test/card-support.test.ts b/test/card-support.test.ts
+index 2077bf1..1842793 100644
+--- a/test/card-support.test.ts
++++ b/test/card-support.test.ts
+@@ -64,7 +64,6 @@ const LEGACY_IMPERATIVE_CARDS: readonly string[] = [
+   "ST33-002",
+   "ST33-003",
+   "ST33-005",
+-  "ST34-001",
+   "ST34-002",
+   "ST34-003",
+   "ST34-004",
+diff --git a/test/faq-op07-08.test.ts b/test/faq-op07-08.test.ts
+index f73863c..d34bcc8 100644
+--- a/test/faq-op07-08.test.ts
++++ b/test/faq-op07-08.test.ts
+@@ -186,46 +186,42 @@ describe("FAQ OP-07", () => {
+       expect(battle).toMatchObject({ defensePower: 1_000 });
+     });
+ 
+-    // it.fails: set-base-power keeps prior modifiers (+2000 stays on top of 0); needs timestamped power layers
+-    it.fails(
+-      "OP07-002#2: Ain zeroes a Hack carrying KEEP OUT's +2000 this turn; it is back to 7000 on its owner's turn",
+-      () => {
+-        const game = scenario()
+-          .decks("FIXTURE-RED", "FIXTURE-BLUE")
+-          .seed("faq-op07-002-2")
+-          .atTurn(5, { active: "p1" })
+-          .bareTable()
+-          .withLeader("p2", "OP07-001")
+-          .withBoard("p1", [character("attacker", "FIX-002")])
+-          .withHand("p1", [instance("ain", "OP07-002")])
+-          .withDeckTop("p1", copies(2, "FIX-001", "p1-deck"))
+-          .withBoard("p2", [character("hack", "OP05-012", { rested: true })])
+-          .withHand("p2", [instance("keep-out", "OP07-018")])
+-          .withDeckTop("p2", copies(2, "FIX-001", "p2-deck"))
+-          .withLife("p2", copies(2, "FIX-001", "p2-life"))
+-          .build();
++    it("OP07-002#2: Ain zeroes a Hack carrying KEEP OUT's +2000 this turn; it is back to 7000 on its owner's turn", () => {
++      const game = scenario()
++        .decks("FIXTURE-RED", "FIXTURE-BLUE")
++        .seed("faq-op07-002-2")
++        .atTurn(5, { active: "p1" })
++        .bareTable()
++        .withLeader("p2", "OP07-001")
++        .withBoard("p1", [character("attacker", "FIX-002")])
++        .withHand("p1", [instance("ain", "OP07-002")])
++        .withDeckTop("p1", copies(2, "FIX-001", "p1-deck"))
++        .withBoard("p2", [character("hack", "OP05-012", { rested: true })])
++        .withHand("p2", [instance("keep-out", "OP07-018")])
++        .withDeckTop("p2", copies(2, "FIX-001", "p2-deck"))
++        .withLife("p2", copies(2, "FIX-001", "p2-life"))
++        .build();
+ 
+-        attack(game, "attacker", "hack");
+-        game.pass();
+-        game.play({
+-          type: "activate-counter-event",
+-          sourceCardNumber: "OP07-018",
+-        });
+-        choose(game, "hack");
+-        settle(game);
+-        while (game.state.activeAttack) game.pass();
+-        expect(power(game, "p2", "hack")).toBe(7_000);
++      attack(game, "attacker", "hack");
++      game.pass();
++      game.play({
++        type: "activate-counter-event",
++        sourceCardNumber: "OP07-018",
++      });
++      choose(game, "hack");
++      settle(game);
++      while (game.state.activeAttack) game.pass();
++      expect(power(game, "p2", "hack")).toBe(7_000);
+ 
+-        game.play({ type: "play-card", cardNumber: "OP07-002" });
+-        choose(game, "hack");
+-        settle(game);
+-        expect(power(game, "p2", "hack")).toBe(0);
++      game.play({ type: "play-card", cardNumber: "OP07-002" });
++      choose(game, "hack");
++      settle(game);
++      expect(power(game, "p2", "hack")).toBe(0);
+ 
+-        game.pass();
+-        expect(game.state.turnPlayerId).toBe("p2");
+-        expect(power(game, "p2", "hack")).toBe(7_000);
+-      },
+-    );
++      game.pass();
++      expect(game.state.turnPlayerId).toBe("p2");
++      expect(power(game, "p2", "hack")).toBe(7_000);
++    });
+   });
+ 
+   describe("[Your Turn] [On Play] +2000 bodies", () => {
+diff --git a/test/faq-op13.test.ts b/test/faq-op13.test.ts
+index a83d7a9..a7ed3f0 100644
+--- a/test/faq-op13.test.ts
++++ b/test/faq-op13.test.ts
+@@ -461,8 +461,9 @@ describe("FAQ OP-13 blue", () => {
+ 
+     it("OP13-042#1: 2 rested DON!! to the Leader and 2 to one Character", () => {
+       const game = newgate("faq-op13-042-1");
+-      game.play({ type: "resolve-effect", optionId: "apply" });
++      game.play({ type: "resolve-effect", optionId: "give-2" });
+       game.play({ type: "resolve-effect", optionId: "haruta" });
++      game.play({ type: "resolve-effect", optionId: "give-2" });
+       settle(game);
+ 
+       expect(game.state.players.p1.leaderAttachedDon).toHaveLength(2);
+@@ -473,6 +474,7 @@ describe("FAQ OP-13 blue", () => {
+       const game = newgate("faq-op13-042-2");
+       game.play({ type: "resolve-effect", optionId: "skip" });
+       game.play({ type: "resolve-effect", optionId: "haruta" });
++      game.play({ type: "resolve-effect", optionId: "give-2" });
+ 
+       expect(game.state.pendingEffect).toBeNull();
+       expect(boardCard(game, "p1", "haruta")?.attachedDon).toHaveLength(2);
 diff --git a/test/lab-choices.test.ts b/test/lab-choices.test.ts
 new file mode 100644
 index 0000000..d2d5610
@@ -3461,7 +5213,7 @@ index 60f1970..80fa389 100644
  });
  
 diff --git a/test/op14.test.ts b/test/op14.test.ts
-index 5fdf06f..70ef942 100644
+index 5fdf06f..9b90618 100644
 --- a/test/op14.test.ts
 +++ b/test/op14.test.ts
 @@ -300,7 +300,7 @@ describe("OP14-009 Trafalgar Law", () => {
@@ -3497,6 +5249,16 @@ index 5fdf06f..70ef942 100644
    });
  
    it("is not offered with fewer than two cards to trash", () => {
+@@ -3711,6 +3713,9 @@ describe("OP14-105 Gorgon Sisters", () => {
+     game.play({ type: "resolve-effect", optionId: "kuja-1" });
+     game.play({ type: "resolve-effect", optionId: "kuja-2" });
+     game.play({ type: "resolve-effect", optionId: "kuja-3" });
++    for (const optionId of ["p1-leader", "gorgon", "ran"]) {
++      game.play({ type: "resolve-effect", optionId });
++    }
+ 
+     expect(game.state.players.p1.leaderAttachedDon).toHaveLength(1);
+     expect(
 diff --git a/test/op15.test.ts b/test/op15.test.ts
 index 735b089..df46336 100644
 --- a/test/op15.test.ts
@@ -3527,8 +5289,26 @@ index da6e964..b2a6cd5 100644
      game.play({ type: "resolve-effect", optionId: "p1-leader" });
      game.play({ type: "resolve-effect", optionId: "target" });
      finish(game);
+diff --git a/test/op16-luffy.test.ts b/test/op16-luffy.test.ts
+index 67da7a9..982e36f 100644
+--- a/test/op16-luffy.test.ts
++++ b/test/op16-luffy.test.ts
+@@ -398,6 +398,13 @@ describe("OP16 Green/Blue Luffy rules", () => {
+       (action) =>
+         action.type === "resolve-effect" && action.optionId === "buggy",
+     );
++    for (let asked = 0; asked < 2; asked += 1) {
++      state = submitMatching(
++        state,
++        (action) =>
++          action.type === "resolve-effect" && action.optionId === "give-2",
++      );
++    }
+ 
+     expect(state.players.p1.board[1]?.attachedDon).toHaveLength(2);
+     expect(state.players.p1.board[2]?.attachedDon).toHaveLength(2);
 diff --git a/test/op16-nami.test.ts b/test/op16-nami.test.ts
-index 2192846..6de5c47 100644
+index 2192846..ebe4e60 100644
 --- a/test/op16-nami.test.ts
 +++ b/test/op16-nami.test.ts
 @@ -560,6 +560,12 @@ describe("OP16 Blue/Yellow Nami profile", () => {
@@ -3554,7 +5334,27 @@ index 2192846..6de5c47 100644
      expect(state.players.p2.hand).toHaveLength(opponentHandCount + 2);
    });
  
-@@ -1409,6 +1416,8 @@ describe("OP16 Blue/Yellow Nami profile", () => {
+@@ -935,13 +942,18 @@ describe("OP16 Blue/Yellow Nami profile", () => {
+     state = submit(
+       state,
+       (action) =>
+-        action.type === "resolve-effect" && action.optionId === "apply",
++        action.type === "resolve-effect" && action.optionId === "give-2",
+     );
+     state = submit(
+       state,
+       (action) =>
+         action.type === "resolve-effect" && action.optionId === "newgate",
+     );
++    state = submit(
++      state,
++      (action) =>
++        action.type === "resolve-effect" && action.optionId === "give-2",
++    );
+ 
+     expect(state.pendingEffect).toBeNull();
+     expect(state.players.p1.trash).toContainEqual({
+@@ -1409,6 +1421,8 @@ describe("OP16 Blue/Yellow Nami profile", () => {
          action.type === "resolve-effect" &&
          action.optionId === looked[1]!.instanceId,
      );
@@ -3563,7 +5363,7 @@ index 2192846..6de5c47 100644
  
      expect(state.players.p1.life[0]).toEqual({
        instanceId: looked[1]!.instanceId,
-@@ -1448,6 +1457,7 @@ describe("OP16 Blue/Yellow Nami profile", () => {
+@@ -1448,6 +1462,7 @@ describe("OP16 Blue/Yellow Nami profile", () => {
        (action) =>
          action.type === "resolve-effect" && action.optionId === "done",
      );
@@ -3571,6 +5371,68 @@ index 2192846..6de5c47 100644
  
      expect(state.players.p1.life).toHaveLength(lifeSize);
      expect(state.players.p1.deck).toHaveLength(deckSize);
+diff --git a/test/op16-teach.test.ts b/test/op16-teach.test.ts
+index aada79e..e88b3d8 100644
+--- a/test/op16-teach.test.ts
++++ b/test/op16-teach.test.ts
+@@ -3,7 +3,6 @@ import {
+   currentPower,
+   effectiveCost,
+   getLegalActions,
+-  hasKeyword,
+   leaderEffectsNegated,
+   type GameState,
+ } from "@one-piece-sim/engine-core";
+@@ -146,7 +145,7 @@ describe("OP09-093 Marshall.D.Teach", () => {
+     expect(game.state.players.p2.board[0]?.rested).toBe(true);
+   });
+ 
+-  it("switches off the opponent's Leader for the turn and two Characters for longer", () => {
++  it("switches off the opponent's Leader for the turn and one Character for longer", () => {
+     const game = piloting("op09-093-negate")
+       .withLeader("p2", "OP16-080")
+       .withHand("p1", [instance("teach", "OP09-093")])
+@@ -165,17 +164,19 @@ describe("OP09-093 Marshall.D.Teach", () => {
+     expect(effectOptions(game.state)).toEqual(["p2-leader", "done"]);
+     game.play({ type: "resolve-effect", optionId: "p2-leader" });
+     game.play({ type: "resolve-effect", optionId: "threat" });
+-    game.play({ type: "resolve-effect", optionId: "spare" });
+ 
+     expect(leaderEffectsNegated(game.state, "p2")).toBe(true);
+     expect(effectiveCost(game.state, "p2", threat)).toBe(4);
+     expect(game.state.players.p2.board[0]?.cannotAttackUntilTurn).toBe(
+       game.state.turn + 1,
+     );
+-    expect(game.state.players.p2.board[1]?.cannotAttackUntilTurn).toBe(
+-      game.state.turn + 1,
+-    );
+-    expect(hasKeyword(game.state, "p2", "spare", "Blocker")).toBe(false);
++    expect(effectOptions(game.state)).toEqual([]);
++    expect(
++      game.state.players.p2.board[1]?.cannotAttackUntilTurn,
++    ).toBeUndefined();
++    expect(
++      game.state.negatedEffects?.map((entry) => entry.instanceId),
++    ).not.toContain("spare");
+     game.pass();
+     expect(leaderEffectsNegated(game.state, "p2")).toBe(false);
+   });
+@@ -194,7 +195,6 @@ describe("OP09-093 Marshall.D.Teach", () => {
+     game.play({ type: "activate-main", sourceCardNumber: "OP09-093" });
+     game.play({ type: "resolve-effect", optionId: "p2-leader" });
+     game.play({ type: "resolve-effect", optionId: "threat" });
+-    game.play({ type: "resolve-effect", optionId: "done" });
+     expect(
+       game.state.negatedEffects?.map((entry) => entry.instanceId),
+     ).toContain("threat");
+@@ -215,7 +215,6 @@ describe("OP09-093 Marshall.D.Teach", () => {
+     game.play({ type: "activate-main", sourceCardNumber: "OP09-093" });
+     game.play({ type: "resolve-effect", optionId: "done" });
+     game.play({ type: "resolve-effect", optionId: "done" });
+-    game.play({ type: "resolve-effect", optionId: "done" });
+ 
+     expect(leaderEffectsNegated(game.state, "p2")).toBe(false);
+     expect(
 diff --git a/test/op17.test.ts b/test/op17.test.ts
 index 95ea555..342495f 100644
 --- a/test/op17.test.ts
@@ -3684,6 +5546,51 @@ index e704dd2..bf801d7 100644
    });
  
    covers("OP17-038", "[Main]");
+diff --git a/test/st22.test.ts b/test/st22.test.ts
+index 0d57b3c..cbb2a48 100644
+--- a/test/st22.test.ts
++++ b/test/st22.test.ts
+@@ -489,7 +489,7 @@ describe("ST22-015 I Am Whitebeard!!", () => {
+     expect(currentPower(game.state, "p1", "p1-leader")).toBe(before + 2_000);
+   });
+ 
+-  it("plays nothing behind another Leader, and declining the Life buys nothing", () => {
++  it('does nothing behind another Leader, the part after "Then" included', () => {
+     const game = table("st22-015-off-leader")
+       .withHand("p1", [
+         instance("event", "ST22-015"),
+@@ -497,13 +497,30 @@ describe("ST22-015 I Am Whitebeard!!", () => {
+       ])
+       .withLife("p1", [instance("life-top", OFF_TYPE)])
+       .build();
++
++    expect(
++      game
++        .legalActions("p1")
++        .some(
++          (action) =>
++            action.type === "activate-main" &&
++            action.sourceCardNumber === "ST22-015",
++        ),
++    ).toBe(false);
++  });
++
++  it("buys nothing when the Life is declined", () => {
++    const game = table("st22-015-decline")
++      .withLeader("p1", "ST22-001")
++      .withHand("p1", [instance("event", "ST22-015")])
++      .withLife("p1", [instance("life-top", OFF_TYPE)])
++      .build();
+     const before = currentPower(game.state, "p1", "p1-leader");
+ 
+     game.play({ type: "activate-main", cardNumber: "ST22-015" });
+     drive(game, "skip");
+ 
+     expect(game.state.players.p1.board).toEqual([]);
+-    expect(ids(game.state.players.p1.hand)).toEqual(["newgate"]);
+     expect(ids(game.state.players.p1.life)).toEqual(["life-top"]);
+     expect(currentPower(game.state, "p1", "p1-leader")).toBe(before);
+   });
 diff --git a/test/support/printed-text-setup.ts b/test/support/printed-text-setup.ts
 index 3112ef8..9429e67 100644
 --- a/test/support/printed-text-setup.ts
