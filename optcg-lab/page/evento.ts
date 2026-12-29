@@ -1,5 +1,5 @@
 // Three pages of the living world: the register of the bots' mistakes (`w_errors`), the seasons that are over (`w_seasons`), the marathon (`w_events`). Formats in world/DATI.md. What they show comes from clock.ts, as for every other page.
-import { DAY, type Event, type Game, type Place, type Row, type Season, type Slip, type World } from "./clock.js"; import type { Env } from "./mondo.js"; import type { Mark } from "./viewer.js";
+import { type Cup, DAY, type Event, type Game, type Place, type Row, type Season, type Slip, type World } from "./clock.js"; import type { Env } from "./mondo.js"; import type { Mark } from "./viewer.js";
 export interface Kit { E: Env; w: World; set: (q: string, h: string) => void; fill: (q: string, items: [string, string, string?][], none?: string) => void; live: (f: () => void) => () => void; all: (name: string, by: string, n: number, every: number) => Promise<void>; quarters: (from: number, to: number) => Promise<unknown>; slips: () => Promise<unknown>; fresh: () => void; row: (id: string) => Row | undefined; lead: (l: string) => string; who: (id: string) => string; nick: (id: string) => string; face: (l: string) => string; tag: (r: { elo: number }) => string; game: (g: Game, me?: string, more?: string) => string; title: (h: string, sub?: string, back?: string) => string; day: (ms: number) => string; hour: (ms: number) => string; num: (x: number) => string; sign: (x: number) => string; pct: (w: number, n: number) => string; running: () => Game[] }
 const loss = (s: Slip, num: (x: number) => string) => (typeof s.cost === "number" ? `costa ${num(s.cost)} punti${typeof s.low === "number" && typeof s.high === "number" ? `, fra ${num(s.low)} e ${num(s.high)}` : ""}` : "");
 /** The mistakes of a match, as the replay marks them. */
@@ -46,9 +46,15 @@ export function evento(K: Kit) {
   /** The bots this browser follows. A browser that keeps nothing follows them until the page is closed. */
   let stars = new Set<string>(); try { stars = new Set((JSON.parse(localStorage.getItem("optcg-segui") ?? "[]") as unknown[]).filter((x): x is string => typeof x === "string").slice(0, 200)); } catch { /* nothing kept */ }
   try { w.jump(JSON.parse(localStorage.getItem("optcg-salto") ?? "null")); } catch { /* the document decides */ }
+  const leapTo = (at: number | null) => { const own = w.leap(at); w.jump(own); try { localStorage.setItem("optcg-salto", JSON.stringify(own)); } catch { /* until the page is closed */ } };
   const follow = (id: string) => { if (!stars.delete(id)) stars.add(id); try { localStorage.setItem("optcg-segui", JSON.stringify([...stars])); } catch { /* not kept */ } };
   /** What the first page says of it: only when it is near, on, or just over. */
   function front(): string {
+    const cup = w.allCups().find((c) => c.best && (!c.over || w.now() - c.end! < AFTER)); return (cup ? top(cup) : "") + race();
+  }
+  /** The playoff after a marathon. */
+  const top = (c: Cup): string => { const t = w.now(), L: Record<string, string> = { quarti: "quarti di finale", semifinale: "semifinali", finale: "finale" }; return `<div class="strip"><div class="in"><p><b>${esc(c.title)}</b> <span>${c.over ? `finita: ha vinto ${c.champion ? K.nick(c.champion) : ""}` : c.start > t ? `comincia fra ${left(c.start - t)}` : (L[c.rounds.at(-1)?.name ?? ""] ?? "in corso")}</span></p><a class="go" href="#torneo-${esc(c.id)}">${c.over ? "Tabellone" : c.start > t ? "Vedi" : "Guarda"}</a></div></div>`; };
+  function race(): string {
     const e = w.event(), t = w.now(); if (!e || e.start - t > NEAR || (e.over && t - e.end > AFTER)) return ""; const l = e.start <= t ? w.places(e) : [], text = t < e.start ? `comincia fra ${left(e.start - t)}` : e.over ? `finita: ha vinto ${l[0] ? K.nick(l[0].id) : ""}` : where(e, running(e).length);
     return `<div class="strip"><div class="in"><p><b>${esc(e.title)}</b> <span>${text}</span>${l.length && (e.over || l.some((p) => p.games)) ? `<small class="podium">${l.slice(0, 3).map((p) => `<span>${p.pos}. ${K.nick(p.id)} ${Math.round(p.elo)}</span>`).join(" ")}</small>` : ""}</p><a class="go" href="#maratona">${t < e.start ? "Vedi" : e.over ? "Classifica" : "Guarda"}</a></div></div>`;
   }
@@ -76,8 +82,8 @@ export function evento(K: Kit) {
       const sel = e.rounds.find((x) => String(x.n) === s.value); if (sel && sel.start > t - 5 * DAY) void K.quarters(sel.start, Math.min(sel.end, t)); fill("#off", w.games().filter((g) => g.over && g.event === e.id && String(g.round) === s.value && (!q || named(g.a) || named(g.b))).sort((x, y) => y.end! - x.end!).map((g) => [g.id, K.game(g)]), "Nessuna partita finita in questo turno.");
     });
     for (const q of ["#stars", "#tab"]) el(q).onclick = (ev) => { const b = (ev.target as HTMLElement).closest<HTMLElement>("[data-star]"); if (!b) return; const id = b.dataset.star!; follow(id); const y = b.getBoundingClientRect().top; draw(); /* the page does not move under the finger, and the keyboard stays on the star */ const again = app.querySelector<HTMLElement>(`${q} [data-star="${id}"]`); if (again) { scrollBy({ top: again.getBoundingClientRect().top - y, behavior: "instant" }); again.focus({ preventScroll: true }); } };
-    const leap = (n: number) => { const tl = w.turns(), x = tl?.list.find((y) => y.n === n); if (tl && x) goto({ id: tl.id, ms: Math.max(0, x.start - tl.real + 1000) }); }, goto = (own: { id: string; ms: number }) => { w.jump(own); try { localStorage.setItem("optcg-salto", JSON.stringify(own)); } catch { /* until the page is closed */ } picked = ""; star = ""; draw(); const t = w.now(); void K.quarters(t - 1_800_000, t).then(draw); };
-    ask("#leap").onchange = () => leap(Number(ask("#leap").value)); el("#next").onclick = () => { const t = w.now(), x = w.turns()?.list.find((y) => y.start > t); if (x) leap(x.n); }; el("#back").onclick = () => { const tl = w.turns(); if (tl) goto({ id: tl.id, ms: 0 }); };
+    const leap = (n: number) => { const tl = w.turns(), x = tl?.list.find((y) => y.n === n); if (tl && x) goto(x.start + 1000); }, goto = (at: number | null) => { leapTo(at); picked = ""; star = ""; draw(); const t = w.now(); void K.quarters(t - 1_800_000, t).then(draw); };
+    ask("#leap").onchange = () => leap(Number(ask("#leap").value)); el("#next").onclick = () => { const t = w.now(), x = w.turns()?.list.find((y) => y.start > t); if (x) leap(x.n); }; el("#back").onclick = () => { const tl = w.turns(); if (tl) goto(null); };
     seek.oninput = draw; ask("#round").onchange = () => { picked = ask("#round").value; draw(); const x = w.event()?.rounds.find((r) => String(r.n) === picked); if (x) void K.quarters(x.start, Math.min(x.end, w.now())).then(draw); }; el("#more").onclick = () => { many = 999; draw(); };
     /* the turns are written a block at a time, and their hours may move */ const look = () => void K.all("w_events", "start", 3, 60_000).then(() => { read = true; draw(); }); E.beat(look, 5000); E.beat(draw, 2000);
   }
@@ -100,5 +106,5 @@ export function evento(K: Kit) {
     const s = w.seasons().flatMap((d) => { const i = d.table.findIndex((r) => r[0] === id), r = d.table[i]; return r ? [`<li><a href="#season-${d.n}">${esc(d.title)}</a>: ${i + 1}º con ${num(r[1])} punti, ${r[2] ? `${num(r[3])} vinte su ${num(r[2])}` : "solo piazzamento"}</li>`] : []; }), m = w.mistakes({ bot: id });
     return `${s.length ? `<h2>Season passate</h2><ul class="rules">${s.join("")}</ul>` : ""}${m.length ? `<h2>I suoi errori segnati</h2><ul class="list">${m.slice(0, 8).map((x) => `<li>${slip(x, true)}</li>`).join("")}</ul><p><a href="#errori">Tutto il registro</a></p>` : ""}`;
   }
-  return { errors, season, marathon, front, of, pos, stage, after };
+  return { errors, season, marathon, front, of, pos, stage, after, leapTo };
 }
