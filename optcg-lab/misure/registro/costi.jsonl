@@ -139,3 +139,43 @@
 {"id":"1998419_573962:217","kind":"spare","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"non usare (altri) counter","rest":["net","net"],"s":2.6}
 {"id":"1998422_b9bc00:249","kind":"die","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"bloccare con Saint Gunko","rest":["net","net"],"s":0.7}
 {"id":"1998418_df1ada:183","kind":"die","era":"maratona","cost":-0.1563,"margin":0.1552,"worlds":32,"best":"bloccare con Trafalgar Law","rest":["net","net"],"s":2.9}
+{"id":"1998423_674b1b:170","kind":"dud","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"attivare Krieg","rest":["net","net"],"s":7.4}
+{"id":"1998423_d82249:190","kind":"die","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"bloccare con Marshall.D.Teach","rest":["net","net"],"s":1.1}
+{"id":"1998423_21a63c:314","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! a Shanks","rest":["net","net"],"s":2}
+{"id":"1998423_e13ff1:63","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","net"],"s":24.8}
+{"id":"1998424_a3777f:35","kind":"don","era":"maratona","cost":0.0313,"margin":0.0612,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","net"],"s":26.9}
+{"id":"1998423_310b35:115","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"attaccare Charlotte Pudding avversario con il tuo Leader (6000)","rest":["net","net"],"s":20.5}
+{"id":"1998422_0b9f39:159","kind":"dud","era":"maratona","cost":0.0625,"margin":0.0852,"worlds":32,"best":"attaccare Monkey.D.Garp avversario con il tuo Leader (5000)","rest":["net","net"],"s":6.9}
+{"id":"1998421_79dfae:92","kind":"dud","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","net"],"s":16.3}
+{"id":"1998423_8e20e0:239","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","net"],"s":2}
+{"id":"1998420_ca2b32:176","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"attivare Kingdom of GERMA","rest":["net","net"],"s":4.8}
+{"id":"1998424_4c8e4f:207","kind":"die","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"bloccare con Kuro","rest":["net","net"],"s":1.5}
+{"id":"1998419_86fe15:134","kind":"spare","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"non usare (altri) counter","rest":["net","net"],"s":4.4}
+{"id":"1998424_5be3b0:238","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","net"],"s":8.4}
+{"id":"1998424_4bfaaf:235","kind":"die","era":"maratona","none":1,"s":0}
+{"id":"1998423_9d218e:172","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! a Nico Robin","rest":["net","net"],"s":1.8}
+{"id":"1998417_76d757:152","kind":"dud","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["own","net"],"s":12.9}
+{"id":"1998418_afa6bc:201","kind":"dud","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"attaccare il Leader avversario con il tuo Leader (5000)","rest":["net","net"],"s":3.9}
+{"id":"1998419_c86c0d:305","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","net"],"s":3.4}
+{"id":"1998420_29ae4f:84","kind":"don","era":"maratona","cost":0.0313,"margin":0.1072,"worlds":32,"best":"attaccare Nico Robin avversario con il tuo Leader (5000)","rest":["net","net"],"s":13.7}
+{"id":"1998417_c2e7eb:185","kind":"dud","era":"maratona","cost":0.0313,"margin":0.0612,"worlds":32,"best":"attaccare Roronoa Zoro avversario con il tuo Leader (5000)","rest":["net","net"],"s":12.9}
+{"id":"1998423_d07cac:182","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","net"],"s":5}
+{"id":"1998424_b41ee2:271","kind":"spare","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"non usare (altri) counter","rest":["net","net"],"s":3.4}
+{"id":"1998417_59bd1a:109","kind":"dud","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"chiudere il turno","rest":["net","net"],"s":19.1}
+{"id":"1998422_1839b3:258","kind":"die","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"bloccare con Borsalino","rest":["net","net"],"s":0.2}
+{"id":"1998424_71e212:42","kind":"dud","era":"maratona","cost":-0.0313,"margin":0.0612,"worlds":32,"best":"attivare Marshall.D.Teach","rest":["net","net"],"s":9.5}
+{"id":"1998420_0768bf:151","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"attaccare il Leader avversario con Sanji (7000)","rest":["net","net"],"s":9}
+{"id":"1998424_b5e905:42","kind":"don","era":"maratona","cost":0.0313,"margin":0.0612,"worlds":32,"best":"attaccare il Leader avversario con il tuo Leader (7000)","rest":["net","net"],"s":39.6}
+{"id":"1998418_923bc8:152","kind":"dud","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"attivare Ace & Newgate","rest":["net","net"],"s":9.5}
+{"id":"1998422_bfdb85:245","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","net"],"s":11.8}
+{"id":"1998419_26ee0e:81","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! a Atlas","rest":["net","net"],"s":12.9}
+{"id":"1998423_03ef17:299","kind":"die","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"bloccare con Edward.Newgate","rest":["net","net"],"s":1.9}
+{"id":"1998422_1839b3:17","kind":"idle","era":"maratona","cost":0,"margin":0.088,"worlds":32,"best":"attaccare il Leader avversario con il tuo Leader (5000)","rest":["net","net"],"s":39.3}
+{"id":"1998423_c134d8:103","kind":"die","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"bloccare con Marco","rest":["net","net"],"s":0.3}
+{"id":"1998424_e2d112:125","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"attaccare il Leader avversario con il tuo Leader (8000)","rest":["net","net"],"s":25.2}
+{"id":"1998422_b7a96a:125","kind":"dud","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","own"],"s":13.5}
+{"id":"1998423_be15f7:183","kind":"dud","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"dare 1 DON!! a Saint Killingham","rest":["net","net"],"s":3.8}
+{"id":"1998423_b46af2:157","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"attaccare Eustass\"Captain\"Kid avversario con Monkey.D.Luffy (10000)","rest":["net","net"],"s":4.2}
+{"id":"1998418_52e3b0:183","kind":"die","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"bloccare con Jinbe","rest":["net","net"],"s":0.1}
+{"id":"1998424_69dc1d:102","kind":"don","era":"maratona","cost":0,"margin":0,"worlds":32,"best":"attaccare il Leader avversario con Jozu (8000)","rest":["net","net"],"s":21.6}
+{"id":"1998424_b6c4bf:35","kind":"don","era":"maratona","cost":0,"margin":0.088,"worlds":32,"best":"dare 1 DON!! al tuo Leader","rest":["net","net"],"s":23.3}
