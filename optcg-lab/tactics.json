@@ -21,6 +21,15 @@
       },
       "off": true
     },
+    "starve-behind": {
+      "it": "Ogni tanto starva: se è sotto all'inizio, fino al turno 8 lascia stare il Leader finché ha 3 o più Vite, a meno che l'attacco valga davvero la pena",
+      "say": "Behind on the table early with a control deck: leave the opponent's Life alone unless the attack is clearly right, and play normally again once level",
+      "source": "user; measured in PIANI.md: no gain (-0.2 on six control decks, 12000 games). Only for control decks, few bots, some matches",
+      "off": true,
+      "per": "match",
+      "when": { "foeLife": 3, "turnMax": 8, "edge": { "max": -1 } },
+      "lean": { "face": -3 }
+    },
     "starve": {
       "it": "Starva: fino al turno 6 non attacca il Leader finché ha 3 o più Vite",
       "say": "Leave the opponent's Life alone early, so it gives no cards",

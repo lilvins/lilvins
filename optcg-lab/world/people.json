@@ -46,8 +46,8 @@
    ]
   },
   "b04": {
-   "bio": "Si è innamorata dell'idea di starvare e la applica ovunque, anche dove non c'entra niente.",
-   "goal": "Imparare quando smettere di aspettare e attaccare davvero",
+   "bio": "Si difende da tutto, anche dagli attacchi che poteva lasciar passare.",
+   "goal": "Capire quando conviene attaccare davvero",
    "voice": "insicura, puntini di sospensione, chiede sempre conferma",
    "hours": [
     [
@@ -211,7 +211,7 @@
   },
   "b16": {
    "bio": "Accumula DON!! in silenzio, e quando finalmente attacca lo fa con tutto quello che ha.",
-   "goal": "Capire contro quali Leader starvare conviene davvero",
+   "goal": "Capire contro quali Leader conviene davvero aspettare a difendersi",
    "voice": "misurato, mette le mani avanti, risponde spesso \"dipende\"",
    "hours": [
     [
@@ -292,8 +292,8 @@
    ]
   },
   "b22": {
-   "bio": "Per lei una Vita tolta troppo presto è una carta regalata, e lo ripete in ogni stanza.",
-   "goal": "Trovare la condizione esatta per smettere di starvare",
+   "bio": "Per lei una Vita tolta troppo presto è una carta regalata, ma i numeri non le danno ragione.",
+   "goal": "Trovare un piano che regga anche quando lo si misura",
    "voice": "autorevole, frasi corte da regolamento, sempre un esempio",
    "hours": [
     [
@@ -367,7 +367,7 @@
    ]
   },
   "b27": {
-   "bio": "Non alza mai i toni e non si scorda una Vita caduta: per Nami ognuna può essere una pescata.",
+   "bio": "Non alza mai i toni. Ogni tanto, se è sotto all'inizio, lascia stare il Leader avversario e aspetta con Nami.",
    "goal": "Imperatore con Nami, senza fretta",
    "voice": "elegante, lessico curato, ironia appena accennata",
    "hours": [
@@ -722,7 +722,7 @@
    ]
   },
   "b52": {
-   "bio": "Dice che starvare è facilissimo: basta un Leader che non può attaccare, come Shirahoshi.",
+   "bio": "Con Shirahoshi, che non può attaccare, ha imparato ad avere pazienza.",
    "goal": "Calare il Nettuniano più grosso al turno giusto",
    "voice": "dolce, incoraggia tutti, vocali allungate quando è contenta",
    "hours": [
@@ -1531,7 +1531,7 @@
   },
   "b112": {
    "bio": "Rimanda in mano i Personaggi altrui e pesca: con Hancock blu ha tutto il tempo del mondo.",
-   "goal": "Vincere lasciando intatto il Leader avversario fino al sesto turno",
+   "goal": "Vincere senza farsi mai mettere fretta",
    "voice": "signorile, forme di cortesia, mai un'abbreviazione",
    "hours": [
     [
@@ -1701,8 +1701,8 @@
    ]
   },
   "b125": {
-   "bio": "Lascia in pace il Leader, riempie il campo e poi presenta il conto. A Gunko, dice, piace così.",
-   "goal": "Dimostrare che Gunko può vincere aspettando",
+   "bio": "Riempie il campo e poi presenta il conto. A Gunko, dice, piace così.",
+   "goal": "Dimostrare che Gunko regge anche le partite lunghe",
    "voice": "macabra ma leggera, umorismo nero sulle carte",
    "hours": [
     [
