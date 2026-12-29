@@ -6,7 +6,7 @@
       "jobs": [
         {
           "title": "Motore di gioco",
-          "text": "10 Leader e 210 carte controllate una per una sui testi ufficiali. Le altre si giocano, ma sono meno verificate."
+          "text": "10 Leader e 212 carte controllate una per una sui testi ufficiali. Le altre si giocano, ma sono meno verificate."
         },
         {
           "title": "Un sito solo",
@@ -15,6 +15,10 @@
         {
           "title": "Sparring",
           "text": "Quattro livelli, analisi degli errori, mani e ricerche del bot a fine partita, deck builder con liste salvate."
+        },
+        {
+          "title": "Carte delle tue liste",
+          "text": "Aggiunte Cavendish OP10-045 e Marco PRB02-008, con immagine, testo ufficiale e prove degli effetti. Quando salvi una lista con carte nuove, le aggiunge una chat apposita."
         },
         {
           "title": "Mondo dei bot",

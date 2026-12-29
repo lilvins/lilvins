@@ -30,6 +30,15 @@ Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;
 6. `python3 site.py changes SITE.json OUT` dà gli argomenti `files` e `remove` per `publish_files`, con `base_version` preso da `get_artifact`.
 
+## Carte nuove nelle liste salvate
+
+1. `db_list` della raccolta `lists`, salvata in un file, poi `python3 cards.py missing KIT FILE`: dice a quali carte mancano immagine, testo o test;
+2. `python3 cards.py fetch KIT CARTA…` prende immagine e testo dal sito ufficiale;
+3. i test in `arbitro/D-liste.test.ts` si scrivono dal testo ufficiale, prima di guardare il codice della carta: ogni parte del testo ha il suo test, anche quando NON deve funzionare. Se un test giusto fallisce, si corregge la regola, non il test;
+4. la carta va in `page/extra.ts`, poi si aggiorna il sito come sopra.
+
+Una carta senza test resta segnata come non verificata nel deck builder.
+
 ## Regole
 
 - Mai toccare la raccolta `games`: sono le partite vere. Quelle con `cancelled: true` sono annullate, non contarle.

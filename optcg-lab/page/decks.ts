@@ -3,7 +3,7 @@ import { cardRegistry, type CardDefinition } from "@one-piece-sim/cards";
 import { parseDeckList, validateDeck } from "@one-piece-sim/decks";
 import { META } from "../meta.js";
 import { FIELD } from "../imagine.js";
-import { FIXED } from "./lists.js";
+import { EXTRA } from "./extra.js"; import { FIXED } from "./lists.js";
 import { cardName } from "./say.js";
 
 export type Cards = Record<string, number>;
@@ -13,7 +13,7 @@ export const SIZE = 50;
 /** The list from the tournaments that the page uses for a leader. */
 export const base = (leader: string): Cards => ({ ...(FIXED[leader] ?? META[leader]!.list) });
 /** The cards the referee has tests for: those of META, and those of the lists asked for by name. */
-export const CHECKED = new Set([...Object.entries(META).flatMap(([l, m]) => [l, ...m.pool, ...Object.keys(m.list)]), ...Object.values(FIXED).flatMap((l) => Object.keys(l))]);
+export const CHECKED = new Set([...Object.entries(META).flatMap(([l, m]) => [l, ...m.pool, ...Object.keys(m.list)]), ...Object.values(FIXED).flatMap((l) => Object.keys(l)), ...EXTRA]);
 
 const pools = new Map<string, CardDefinition[]>(), order = (a: CardDefinition, b: CardDefinition) => (a.cost ?? 0) - (b.cost ?? 0) || a.cardNumber.localeCompare(b.cardNumber);
 /** Every card that can go in a deck of this leader: one copy of it alone gives no error but the number of cards. */
