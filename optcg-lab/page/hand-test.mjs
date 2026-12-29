@@ -1,0 +1,18 @@
+// hand-test.mjs sparring.html OUT_DIR: plays a match, then checks that the page shows the hand the bot really had at each of its choices, and that a saved file opened in a fresh copy shows the same.
+import { createRequire } from "node:module"; import { writeFileSync } from "node:fs"; const { chromium } = createRequire("/opt/")("playwright");
+const [file, out] = process.argv.slice(2), b = await chromium.launch(), errs = []; const open = async () => { const p = await (await b.newContext({ viewport: { width: 1000, height: 900 } })).newPage(); p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); }); await p.goto("file://" + file); await p.waitForFunction(() => !document.querySelector("#go").disabled, null, { timeout: 120000 }); return p; };
+const p = await open(); await p.click(".sp-levels label:nth-child(3)"); await p.selectOption("#mine", "OP17-039"); await p.selectOption("#theirs", "OP18-021"); await p.click("#go");
+const seen = await p.evaluate(async () => {
+  const { store, battle } = window.sparring, t0 = performance.now(), live = {};
+  while (store.game && store.game.activeObservation.phase !== "finished" && performance.now() - t0 < 400000) {
+    const g = store.game, s = g.observe("p2"), o = g.activeObservation, n = g.save().actions.length; live[n] = s.self.hand.map((c) => c.cardNumber); const notice = [...document.querySelectorAll("button")].find((x) => x.offsetParent && /^(OK|Continue|Got it|Done)$/i.test(x.textContent.trim()));
+    if (o.activePlayer === "p1") { const a = o.legalActions; g.act(a[Math.floor(Math.random() * a.length)].actionId); battle.render(); } else if (notice) notice.click(); await new Promise((r) => setTimeout(r, 5));
+  } return { live, phase: store.game.activeObservation.phase, games: window.sparring.games() };
+});
+const f = `${out}/partite.json`; writeFileSync(f, JSON.stringify({ kind: "optcg-lab sparring", version: 1, games: seen.games })); console.log("phase", seen.phase);
+const q = await open(); await q.setInputFiles("#load", f); await q.click("[data-hand]"); await q.waitForSelector(".sp-tale li[id]", { state: "attached" });
+const shown = await q.evaluate(() => { let h = []; return [...document.querySelectorAll(".sp-tale li[id]")].map((l) => { const d = l.querySelector(".sp-hand"); if (d) h = [...d.querySelectorAll("[data-card]")].map((c) => c.dataset.card); return [Number(l.id.slice(1)), [...h].sort().join()]; }); });
+let ok = 0, bad = 0, missed = 0; for (const [i, h] of shown) { const l = seen.live[i]; if (!l) missed++; else if ([...l].sort().join() === h) ok++; else bad++; } console.log({ choices: shown.length, ok, bad, missed });
+await q.screenshot({ path: out + "/hand.png" }); await q.click(".sp-tale .sp-c >> visible=true"); await q.waitForTimeout(300); await q.screenshot({ path: out + "/card.png" }); await q.click("#big button"); 
+const t = Date.now(); await q.click("#judge"); await q.waitForSelector("#slips p:has-text('Lo giudica')", { timeout: 500000 }); console.log("bot's mistakes after", Math.round((Date.now() - t) / 1000), "s:", await q.evaluate(() => document.querySelector("#slips").innerText)); if (await q.$("[data-go]")) await q.click("[data-go]"); await q.waitForTimeout(300); await q.screenshot({ path: out + "/slip.png" });
+await q.setViewportSize({ width: 390, height: 800 }); await q.evaluate(() => scrollTo(0, 0)); await q.screenshot({ path: out + "/phone.png" }); console.log("wide", await q.evaluate(() => document.documentElement.scrollWidth), "errors", errs); await b.close(); process.exit(bad || errs.length || !ok ? 1 : 0);

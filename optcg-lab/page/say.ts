@@ -7,10 +7,12 @@ import type { Seen } from "../search.js";
 
 export const cardName = (n: string) => cardRegistry.get(n)?.name ?? n;
 const other = (p: PlayerId): PlayerId => (p === "p1" ? "p2" : "p1");
-function named(s: GameState, id: string, me: PlayerId): string {
+/** Who is being told: the player who moves ("self"), or the person sitting opposite ("across"). */
+export type Told = "self" | "across";
+function named(s: GameState, id: string, me: PlayerId, told: Told): string {
   for (const p of [me, other(me)]) {
-    const x = s.players[p], of = p === me ? "" : " avversario";
-    if (id === leaderInstanceId(p)) return p === me ? "il tuo Leader" : "il Leader avversario";
+    const x = s.players[p], of = p === me ? "" : told === "self" ? " avversario" : " (tua)";
+    if (id === leaderInstanceId(p)) return told === "across" ? (p === me ? "il suo Leader" : "il tuo Leader") : p === me ? "il tuo Leader" : "il Leader avversario";
     const c = [...x.board, ...(x.stage ? [x.stage] : []), ...x.hand, ...x.trash].find((c) => c.instanceId === id); if (c) return `${cardName(c.cardNumber)}${of}`;
   }
   return "una carta";
@@ -32,8 +34,8 @@ function option(s: GameState, a: Extract<LegalAction, { type: "resolve-effect" }
   return a.summary ?? "";
 }
 /** What a move is, said from the side of the player who makes it. */
-export function say(s: GameState, a: LegalAction): string {
-  const me = s.activePlayer, n = (id: string) => named(s, id, me);
+export function say(s: GameState, a: LegalAction, told: Told = "self"): string {
+  const me = s.activePlayer, n = (id: string) => named(s, id, me, told);
   switch (a.type) {
     case "mulligan-decision": return a.decision === "keep" ? "tenere la mano" : "cambiare la mano";
     case "play-card": return `giocare ${n(a.cardInstanceId)}`;
