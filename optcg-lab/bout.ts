@@ -8,12 +8,12 @@ import { Clumsy, faultsFor, WHOLE } from "./faults.js";
 import { kind, lean, read, strong, type Tactic } from "./tactics.js";
 
 export type List = Record<string, number>;
-export interface Side { id: string; leader: string; cards: List; tactics: string[]; /** in what share of its turns it follows its style (the first tactic); always, if left out */ trust?: number; level: string; /** its own mistakes (faults.json); drawn from its id if left out */ faults?: string[] }
+export interface Side { id: string; leader: string; cards: List; /** names in tactics.json, or a way to play written out, as the bots with an agent do (world/live.py) */ tactics: (string | Tactic)[]; /** in what share of its turns it follows its style (the first tactic); always, if left out */ trust?: number; level: string; /** its own mistakes (faults.json); drawn from its id if left out */ faults?: string[] }
 /** The old way of making mistakes, kept only to measure the new one against it: how often a bot plays by feel instead of its favourite move, and how evenly it then picks among all its moves: the power given to the network's probabilities, 1 as they are, 0 all alike. LEVELS adds others for `check`. */
 export const SLIP: Record<string, readonly [often: number, power: number]> = { "medio-caso": [0.06, 0.2], "debole-caso": [0.15, 0.2], ...JSON.parse(process.env.LEVELS ?? "{}") };
 export const deck = (leader: string, cards: List) => ({ leader, cards: Object.entries(cards).flatMap(([c, k]) => Array<string>(k).fill(c)) });
 export const book = read(process.env.LAB_HOME + "/tactics.json");
-export const waysOf = (names: readonly string[]): Tactic[] => names.map((t) => { if (!book[t]) throw new Error(`no tactic ${t}`); return book[t]!; });
+export const waysOf = (names: readonly (string | Tactic)[]): Tactic[] => names.map((t) => { if (typeof t !== "string") return t; if (!book[t]) throw new Error(`no tactic ${t}`); return book[t]!; });
 /** What a bot did in a match, to tell the styles apart by their moves. `soon`: counters and blocks with 3 Life or more. */
 const did = () => ({ early: 0, face: 0, board: 0, guard: 0, soon: 0, before: 0, change: 0, curve: {} as Record<string, number> });
 /** The winner of the die roll starts, unless one of its tactics says otherwise for this opponent. */
