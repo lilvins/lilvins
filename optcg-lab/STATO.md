@@ -228,6 +228,8 @@ Una partita che non si rompe non prova che l'effetto sia giusto. **Controllo, sc
 - la correzione si toglie se l'intervallo è tutto sotto il 50%;
 - altrimenti il guadagno è troppo piccolo per questa misura e la correzione resta, perché corregge un errore di logica.
 
+Nota, scritta a misura in corso (memoria del fondo): gira su una copia del codice del primo commit della memoria. Dopo sono arrivate due correzioni che lì mancano: le carte girate e messe sotto senza una scelta (mai viste nelle prove sui dieci Leader), e le copie uguali nella mano avversaria, che il bot distingueva dal numero di serie. La seconda riguardava anche il bot senza memoria. La misura non si rifà.
+
 ## Il mondo vivo (29 dicembre 2026)
 
 Non più stagioni fatte in anticipo: `world/tick.py` fa andare avanti una ladder un'ora alla volta, e il sito la mostra a orario. 162 bot, tutti i 108 Leader, 26 deck builder, 20 gruppi. Formati in `world/DATI.md`, giro in `world/GIRO.md`.
