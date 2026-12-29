@@ -107,7 +107,7 @@ export function survives(line: readonly Swing[], f: Front, h: Hold): boolean {
   const plain: number[] = [0, 0, 0, 0, 0], events: Guard[] = []; for (const g of h.hand) { if (g.event) events.push(g); else if (g.plain) plain[g.plain] = (plain[g.plain] ?? 0) + 1; }
   return go(0, 0, f.blockers, f.theirDon, plain, events);
 }
-export interface Line { order: Swing[]; give: number[]; p: number; /** thousands of counter it takes to live through it */ asks: number }
+export interface Line { order: Swing[]; give: number[]; p: number; /** thousands of counter it takes to live through it */ asks: number; /** the next best lines */ more?: Line[] }
 /** The least counter, in thousands, that lives through these attacks: Life and blockers go where they save the most. 99 = none is enough. */
 export function asks(line: readonly Swing[], f: Front): number {
   const memo = new Map<string, number>(), go = (i: number, taken: number, bl: number): number => {
@@ -123,7 +123,7 @@ function orders(at: { x: Swing; g: number }[], most: number): { x: Swing; g: num
 export const enough = (f: Front, extra = 0) => { const n = f.swings.filter((x) => x.over + f.don >= 0), big = n.filter((x) => x.double).length; return n.length + Math.min(big, Math.floor(f.life / 2)) + extra > f.life; };
 /** The attacks that win against most hands. `p` is the share of the hands beaten. */
 export function solve(f: Front, holds: readonly Hold[], every = true): Line | undefined {
-  if (!enough(f) || !holds.length) return; const seen = new Set<string>(); let lines: { order: Swing[]; give: number[]; won: number; ask?: number }[] = [];
+  if (!enough(f) || !holds.length) return; const seen = new Set<string>(); let lines: { order: Swing[]; give: number[]; won: number; ask?: number }[] = [], next: typeof lines = [];
   const sw = [...f.swings].sort((a, b) => b.over - a.over).slice(0, 7), n = sw.length;
   const add = (g: number[]) => {
     const all = sw.map((x, i) => ({ x: { ...x, over: x.over + g[i]! }, g: g[i]! })).filter((y) => y.x.over >= 0); if (!all.length) return;
@@ -135,16 +135,29 @@ export function solve(f: Front, holds: readonly Hold[], every = true): Line | un
   let from = 0; for (const [upTo, keep] of [[Math.min(4, holds.length), 60], [Math.min(16, holds.length), wide], [holds.length, 1]] as const) {
     for (const l of lines) for (let j = from; j < upTo; j++) if (!survives(l.order, f, holds[j]!)) l.won++; from = upTo;
     // Among equals: the most counter asked, then the fewest DON!! moved, so more is left if something goes wrong.
-    lines.sort((a, b) => b.won - a.won || ask(b) - ask(a) || a.give.reduce((x, y) => x + (y ? 1 : 0), 0) - b.give.reduce((x, y) => x + (y ? 1 : 0), 0)); lines = lines.slice(0, keep);
+    lines.sort((a, b) => b.won - a.won || ask(b) - ask(a) || a.give.reduce((x, y) => x + (y ? 1 : 0), 0) - b.give.reduce((x, y) => x + (y ? 1 : 0), 0)); lines = lines.slice(0, keep); if (keep === wide) next = lines.slice(0, 6);
     if (every && from < holds.length && keep === 60) { // every order of the best dozen ways to give out the DON!!
       const best = lines.slice(0, 12), now = new Set(lines.map((l) => l.order.map((x) => `${x.id}${x.again ?? ""}${x.over}`).join())); for (const b of best) for (const o of orders(b.order.map((x, i) => ({ x, g: b.give[i]! })), 240)) { const k = o.map((y) => `${y.x.id}${y.x.again ?? ""}${y.x.over}`).join(); if (now.has(k)) continue; now.add(k); const l = { order: o.map((y) => y.x), give: o.map((y) => y.g), won: 0 }; for (let j = 0; j < from; j++) if (!survives(l.order, f, holds[j]!)) l.won++; lines.push(l); }
     }
   }
-  const b = lines[0]; return b && { order: b.order, give: b.give, p: b.won / holds.length, asks: ask(b) };
+  const b = lines[0], more = next.filter((l) => l !== b).slice(0, 5).map((l) => ({ order: l.order, give: l.give, p: l.won / Math.min(16, holds.length), asks: ask(l) })); return b && { order: b.order, give: b.give, p: b.won / holds.length, asks: ask(b), more };
 }
 /** The next move of a line: the DON!! its first attacker still needs, or the attack. */
 export function firstMove(l: Line, legal: readonly LegalAction[], me: PlayerId): LegalAction | undefined {
   const id = l.order[0]!.id, up = l.order[0]!.again; if (up && !legal.some((a) => a.type === "attack" && a.attackerInstanceId === id)) return legal.find((a) => bare(a) === up); return l.give[0]! > 0 ? legal.find((a) => a.type === "attach-don" && a.targetInstanceId === id) : legal.find((a) => a.type === "attack" && a.attackerInstanceId === id && a.targetInstanceId === `${other(me)}-leader`);
+}
+/** Plays a line on the engine, one move at a time; an attack that is no longer there is left out. */
+export class March {
+  private at = 0; private paid = 0;
+  constructor(readonly line: Line) {}
+  next(legal: readonly LegalAction[], me: PlayerId): LegalAction | undefined {
+    for (; this.at < this.line.order.length; this.at++, this.paid = 0) {
+      const w = this.line.order[this.at]!, hit = legal.find((a) => a.type === "attack" && a.attackerInstanceId === w.id && a.targetInstanceId === `${other(me)}-leader`);
+      if (!hit && w.again) { const up = legal.find((a) => bare(a) === w.again); if (up) return up; } if (!hit) continue;
+      if (this.paid < this.line.give[this.at]!) { this.paid++; const d = legal.find((a) => a.type === "attach-don" && a.targetInstanceId === w.id); if (d) return d; }
+      this.at++; this.paid = 0; return hit;
+    } return;
+  }
 }
 /** The hands the player thinks possible, as card numbers; later in the turn the same ones, cut or filled to the size the hand has now. */
 export class Belief {

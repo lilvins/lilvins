@@ -8,3 +8,7 @@ print(f"seconds a turn: A {sum(q['a']['ms'] for q in R)/n/1000:.1f}, B {sum(q['b
 for lo, hi in ((.1, .4), (.4, .8), (.8, 1.01)):
     Q = [q for q in R if lo <= q["odds"] < hi]
     if len(Q) > 1: print(f"  odds {lo:.0%}-{min(hi,1):.0%}: {len(Q)} positions, on average {sum(q['odds'] for q in Q)/len(Q):.0%}; now A {r('a','now',Q)} B {r('b','now',Q)} ({d('now',Q)}), game ({d('won',Q)})")
+Q = [(q["b"]["best"], q["b"]["now"]) for q in R if q["b"].get("best") is not None]
+for lo, hi in ((0, .3), (.3, .6), (.6, .9), (.9, 1.01)):
+    x = [b for a, b in Q if lo <= a < hi]
+    if x: print(f"  B saw {lo:.0%}-{min(hi,1):.0%} on the engine at its best moment: {len(x)} positions, won {sum(x)/len(x):.0%}")
