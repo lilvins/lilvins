@@ -10,6 +10,10 @@
 - Una lista tenuta si rimisura una volta, 1200 e 1200 partite nuove, contro quella di partenza: quel numero è il guadagno vero, perché chi passa la conferma di solito sembra un po' meglio di quello che è.
 - Se con dieci prove una sola passa di poco, può essere fortuna: a caso ne passa circa una ogni 65 prove.
 - Scritto prima di rigiocare: la prova è finita con le regole di prima di G32. Le cinque liste tenute si rimisurano una volta con il motore corretto e i bot di oggi, 1200 e 1200 partite nuove (`seed` = `dieci-regole`), livello 95%. Vale questo numero; chi non sta sopra zero torna alla lista di partenza.
-## Risultato: in corso
-- **La rimisura `dieci-regole` non vale**: per un difetto nella patch 247358f tutti i Leader partivano con zero carte in mano (corretto in 7949ace). La prova iniziale aveva mani da 5 ed è valida, ma con le regole vecchie.
-- Si rifà uguale, stesse cinque liste e stesso criterio, `seed` = `dieci-mani`. `deckgames.ts` ora si ferma se una mano iniziale non è di 5 carte.
+## Risultato (29 dicembre), regole corrette e mani da 5, `seed` = `dieci-mani`
+- **Tre Leader su dieci migliorano**: OP06-021 +10,9 (da +8,7 a +13,1), OP07-001 +3,5 (da +1,2 a +5,8), P-076 +2,7 (da +1,1 a +4,3). Media dei dieci: +1,7, contando zero chi resta com'era.
+- **Restano deboli**: contro i mazzi del mondo OP06-021 passa dal 6 al 19%, OP07-001 dal 20 al 24%, P-076 dal 6 al 9% (400 partite per lista).
+- Passano la conferma e non la rimisura: OP12-081 +0,8 (da -1,6 a +3,1), OP05-041 -0,8 (da -2,5 a +1,0), che con le regole vecchie era +5,8. Tornano alla lista di partenza.
+- Non passano la conferma (solo regole vecchie): OP09-022 +1,6, OP08-098 +0,5, EB01-001 +0,1, OP11-022 0,0, OP17-020 -0,2.
+- La rimisura `dieci-regole` è annullata: mani iniziali vuote (difetto di 247358f, corretto in 7949ace). Ora `deckgames.ts` si ferma se una mano non è di 5 carte.
+- Per la chat principale: `world/ten/finale.json`, `tests` per `w_tests`, `decks` da aggiungere a `w_decks`. Non usare `world/ten/out`.
