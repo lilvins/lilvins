@@ -165,3 +165,16 @@ Le strategie sono dati (`optcg-lab/tactics.json`): una voce nuova arriva a tutti
 - nessuno stile sopra un terzo della popolazione (oggi 4 bot su 24 ciascuno).
 
 Quanto distano fra loro i giocatori veri non l'ho ancora misurato: il confronto con la realtà resta aperto.
+
+**Risultato** (400 partite per ogni riga, seme a02b768df42c943c):
+
+| Stile | Abitudine | Senza | Con | Differenza (99%) | | Vittorie con lo stile (95%) |
+|---|---|---|---|---|---|---|
+| aggressivo | attacchi ai Personaggi | 3,32 | 0,68 | da −3,12 a −2,16 | superato | −14,5 (da −19,2 a −9,8) |
+| controllo | attacchi ai Personaggi | 3,32 | 8,68 | da +4,78 a +5,94 | superato | −19,5 (da −24,2 a −14,8) |
+| paziente | attacchi al Leader entro il turno 6 | 2,46 | 0,00 | da −2,61 a −2,31 | superato | −14,2 (da −19,8 a −8,7) |
+| incassatore | difese con 3 o più Vite | 3,76 | 0,66 | da −3,54 a −2,66 | superato | −3,5 (da −7,5 a +0,5) |
+| muro | difese con 3 o più Vite | 3,76 | 6,90 | da +2,65 a +3,62 | superato | −2,2 (da −7,0 a +2,5) |
+
+- Gli stili si vedono dalle mosse. Portati all'estremo, tre su cinque costano molto contro tutti i mazzi: solo faccia, solo campo e starvare sempre. Non dice che siano sbagliati in un matchup preciso.
+- **Livelli: criterio non superato.** Contro il forte, medio −2,2 (da −5,1 a +0,6) e debole −3,0 (da −7,1 a +1,1). La rete è troppo sicura: anche quando sceglie a caso fra le mosse plausibili ripete quasi sempre la preferita.

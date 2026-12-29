@@ -4,9 +4,9 @@
 // A match is kept as the place of each move among the legal ones: the page plays it again on the engine.
 import { readFileSync } from "node:fs"; import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core"; import type { PlayerId } from "@one-piece-sim/protocol";
 import { Net, table } from "./net.js"; import { FIELD, Rng } from "./imagine.js"; import { kind, lean, read, strong, type Tactic } from "./tactics.js";
-export interface Bot { id: string; name: string; leader: string; /** which of the leader's real tournament lists */ list: number; style: string; tactics: string[]; level: "forte" | "medio" | "debole" }
-/** How often a bot plays by feel instead of its favourite move: then it picks by chance among the moves it finds plausible. */
-export const SLIP = { forte: 0, medio: 0.08, debole: 0.2 };
+export interface Bot { id: string; name: string; leader: string; /** which of the leader's real tournament lists */ list: number; style: string; tactics: string[]; level: string }
+/** How often a bot plays by feel instead of its favourite move, and how evenly it then picks among all its moves: the power given to the network's probabilities, 1 as they are, 0 all alike. LEVELS adds others for `check`. */
+export const SLIP: Record<string, readonly [often: number, power: number]> = { forte: [0, 1], medio: [0.08, 0.5], debole: [0.2, 0.5], ...JSON.parse(process.env.LEVELS ?? "{}") };
 export type List = Record<string, number>; export const deck = (l: string, x: List) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array<string>(k).fill(c)) }), listOf = (b: Bot) => FIELD[b.leader]![b.list % FIELD[b.leader]!.length]![1];
 /** What a bot did in a match, to tell the styles apart by their moves. */
 const did = () => ({ early: 0, face: 0, board: 0, guard: 0, /** counters and blocks with 3 Life or more */ soon: 0, before: 0, change: 0, curve: {} as Record<string, number> });
@@ -19,7 +19,7 @@ async function match(a: Bot, b: Bot, id: string, turnOf?: Bot) {
   let s = createGame({ gameId: "g", p1: deck(a.leader, own.p1), p2: deck(b.leader, own.p2), seed: id, startingPlayer: first } as any) as GameState;
   for (let k = 0; s.phase !== "finished" && k < 1500; k++) {
     const me = s.activePlayer, L = getLegalActions(s, me), t = c[me]; let x = L[0]!;
-    if (L.length > 1) { const { d, off } = table(observe(s, me, undefined, L), net.rows, own[me], L); if (!d) x = off[0]!; else { let p = lean((await net.score(d)).probs, off, s, me, ways.get(who[me].id)!, L); if (r.unit() < SLIP[who[me].level]) { p = p.map((q) => Math.sqrt(q)); let z = r.unit() * p.reduce((m, q) => m + q, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; x = off[i]!; } else x = off[p.indexOf(Math.max(...p))]!; } }
+    if (L.length > 1) { const { d, off } = table(observe(s, me, undefined, L), net.rows, own[me], L); if (!d) x = off[0]!; else { let p = lean((await net.score(d)).probs, off, s, me, ways.get(who[me].id)!, L); const [often, power] = SLIP[who[me].level]!; if (r.unit() < often) { p = p.map((q) => q ** power); let z = r.unit() * p.reduce((m, q) => m + q, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; x = off[i]!; } else x = off[p.indexOf(Math.max(...p))]!; } }
     const q = kind(x, me); if (q === "face") { t.face++; if (s.turn <= 6) t.early++; } if (q === "board") t.board++; if (q === "guard") { t.guard++; if (s.players[me].life.length >= 3) t.soon++; } if (q === "develop" && L.some(strong)) t.before++; if (x.type === "mulligan-decision" && x.decision !== "keep") t.change++;
     if (x.type === "play-card") { const y = `${s.players[me].hand.find((h) => h.instanceId === x.cardInstanceId)!.cardNumber}@${(s.turn + 1) >> 1}`; t.curve[y] = (t.curve[y] ?? 0) + 1; }
     const at = L.findIndex((y) => y.actionId === x.actionId); moves.push(at < 0 ? x.actionId : at); s = applyOfferedAction(s, toGameAction(x, s.revision), x).state;
@@ -43,7 +43,7 @@ if (mode === "check") {
   const jobs = lead.flatMap((l) => Array.from({ length: Number(from) }, (_, g) => [l, g] as const)).filter((_, i) => i % of === sh);
   await Promise.all(Array.from({ length: 8 }, async () => { for (let j; (j = jobs.shift()); ) {
     const [l, g] = j, r = new Rng(`${seed}/${l}/${g >> 1}`), others = lead.filter((x) => x !== l), foe = make(`foe/${l}/${g}`, others[r.int(others.length)]!, r.int(8), "istintivo", [], "forte"), list = r.int(8), out: Record<string, unknown> = {};
-    for (const [name, tac, level] of [...styles.map(([n, t]) => [n, t, "forte"] as const), ["medio", [], "medio"] as const, ["debole", [], "debole"] as const]) { const me = make(`${name}/${l}/${g}`, l, list, name, [...tac], level), m = await match(me, foe, `${seed}/${l}/${g >> 1}`, g % 2 ? foe : me), { curve: _, ...d } = m.did[0]!; out[name] = { won: m.won === null ? 0.5 : m.won === me.id ? 1 : 0, ...d }; }
+    for (const [name, tac, level] of [...styles.filter(([n]) => n === "istintivo" || !process.env.LEVELS).map(([n, t]) => [n, t, "forte"] as const), ...(process.env.LEVELS ? Object.keys(JSON.parse(process.env.LEVELS)) : ["medio", "debole"]).map((n) => [n, [], n] as const)]) { const me = make(`${name}/${l}/${g}`, l, list, name, [...tac], level), m = await match(me, foe, `${seed}/${l}/${g >> 1}`, g % 2 ? foe : me), { curve: _, ...d } = m.did[0]!; out[name] = { won: m.won === null ? 0.5 : m.won === me.id ? 1 : 0, ...d }; }
     process.stdout.write(JSON.stringify({ l, g, ...out }) + "\n");
   } })); await new Promise((ok) => process.stdout.write("", ok)); process.exit(0);
 }
