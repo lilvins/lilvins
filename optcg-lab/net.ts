@@ -1,4 +1,4 @@
-// Runs open-optcg's network, batching the decisions of many games: with fastnet/ on processors that have AMX, else (or with SLOWNET=1) with ONNX Runtime.
+// Runs open-optcg's network, batching the decisions of many games: with fastnet/ on processors that have AMX (or, slower, only AVX-512, in 8-bit numbers), else (or with SLOWNET=1) with ONNX Runtime.
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { GameObservation, LegalAction } from "@one-piece-sim/protocol";
@@ -9,7 +9,7 @@ import { HandModel } from "./imagine.js";
 export { look, table, type Score };
 const ort = createRequire(process.env.LAB_NODE_MODULES! + "/x.js")("onnxruntime-node");
 
-const FAST = process.env.LAB_HOME + "/fastnet/fastnet.node", fast = !process.env.SLOWNET && existsSync(FAST) ? createRequire(import.meta.url)(FAST) : undefined;
+const fast = process.env.SLOWNET ? undefined : ["fastnet", "fastint8"].map((n) => `${process.env.LAB_HOME}/fastnet/${n}.node`).filter((f) => existsSync(f)).map((f) => createRequire(import.meta.url)(f)).find((x) => x.supported());
 export class Net implements Player {
   queue: { d: CompactDecision; ok: (s: Score) => void }[] = [];
   busy = false; calls = 0; scored = 0; ms = 0; tokens = 0;
@@ -21,7 +21,7 @@ export class Net implements Player {
   private static async read(dir: string, threads: number, maxBatch: number): Promise<Net> {
     const pack = JSON.parse(readFileSync(`${dir}/scorer-model.json`, "utf8"));
     const w = widths(pack), rows = rowsOf(pack);
-    if (fast?.supported()) { const u = unpack(pack, Buffer.from(pack.data, "base64")); return new Net(fast.load(u.weights, u.shape, u.at), rows, w, maxBatch, true); }
+    if (fast) { const u = unpack(pack, Buffer.from(pack.data, "base64")); return new Net(fast.load(u.weights, u.shape, u.at), rows, w, maxBatch, true); }
     const s = await ort.InferenceSession.create(`${dir}/net.onnx`, { intraOpNumThreads: threads, interOpNumThreads: 1, graphOptimizationLevel: "all" });
     return new Net(s, rows, w, maxBatch);
   }

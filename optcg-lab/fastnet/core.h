@@ -15,7 +15,7 @@
 #ifndef PLAIN
 #define V __m512
 #endif
-typedef struct { int in, out; float *w, *b; uint16_t *p; } Lin; // w: in x out; p: the same packed for AMX
+typedef struct { int in, out; float *w, *b; uint16_t *p; float *s; } Lin; // w: in x out; p: the same packed for AMX; s: only int8.h
 typedef struct { Lin adaln, qkv, out, ffa, ffb; const float *n1w, *n1b, *n2w, *n2b; } Block;
 /** Working memory; networks that never run at the same time can share one. */
 struct Room { float *buf[12]; size_t cap[12]; };
@@ -30,6 +30,8 @@ static float *room(Net *n, int i, size_t len) {
 }
 #ifdef PLAIN
 #include "plain.h"
+#elif defined INT8
+#include "int8.h"
 #else
 // ---- matrices
 static void pack(Lin *l) {
@@ -198,15 +200,21 @@ static Net *build(float *w, const int32_t *s, const int32_t *o) {
   n->card = w + *o++; n->zone = w + *o++; n->type = w + *o++; n->kind = w + *o++; n->nw = w + *o++; n->nb = w + *o++;
   L(n->ga, n->G, D); L(n->gb, D, D); L(n->ca, n->CN, D); L(n->cb, D, D); L(n->oa, n->ON, D); L(n->ob, D, D); L(n->ptr1, D, D); L(n->ptr2, D, D); L(n->ocard, D, D); L(n->scard, D, D); L(n->pool, D, D);
   L(n->pa, D, D); L(n->pb, D, D); L(n->pout, D, 1); L(n->va, D, D); L(n->vb, D, D); L(n->vout, D, 1); n->l = calloc(n->layers, sizeof *n->l);
-  for (int i = 0; i < n->layers; i++) { Block *b = n->l + i; b->n1w = w + *o++; b->n1b = w + *o++; b->n2w = w + *o++; b->n2b = w + *o++; L(b->adaln, 2 * D, 4 * D); L(b->qkv, D, 3 * D); L(b->out, D, D); L(b->ffa, D, 4 * D); L(b->ffb, 4 * D, D); }
+  for (int i = 0; i < n->layers; i++) { Block *b = n->l + i; b->n1w = w + *o++; b->n1b = w + *o++; b->n2w = w + *o++; b->n2b = w + *o++; L(b->adaln, 2 * D, 4 * D); L(b->qkv, D, 3 * D); L(b->out, D, D); L(b->ffa, D, 4 * D); L(b->ffb, 4 * D, D);
+#ifdef INT8
+    quant(&b->qkv); quant(&b->out); quant(&b->ffa); quant(&b->ffb);
+#endif
+  }
   return n;
 }
 #ifndef PLAIN
+#ifndef INT8
 static int able(void) { return __builtin_cpu_supports("avx512f") && __builtin_cpu_supports("avx512bf16") && __builtin_cpu_supports("amx-bf16") && syscall(SYS_arch_prctl, 0x1023, 18) == 0; }
+#endif
 static __attribute__((unused)) void scrap(Net *n) {
   Lin *l[] = {&n->ga, &n->gb, &n->ca, &n->cb, &n->oa, &n->ob, &n->ptr1, &n->ptr2, &n->ocard, &n->scard, &n->pool, &n->pa, &n->pb, &n->pout, &n->va, &n->vb, &n->vout};
   for (int i = 0; i < 17; i++) free(l[i]->p);
-  for (int i = 0; i < n->layers; i++) { Block *b = n->l + i; free(b->adaln.p); free(b->qkv.p); free(b->out.p); free(b->ffa.p); free(b->ffb.p); }
+  for (int i = 0; i < n->layers; i++) { Block *b = n->l + i; free(b->adaln.p); free(b->qkv.p); free(b->out.p); free(b->ffa.p); free(b->ffb.p); free(b->qkv.s); free(b->out.s); free(b->ffa.s); free(b->ffb.s); }
   free(n->l); free(n->own); free(n);
 }
 #endif
