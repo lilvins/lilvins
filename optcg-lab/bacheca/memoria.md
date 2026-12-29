@@ -4,4 +4,4 @@
 - **Memoria, misura finita:** 46,4% ±2,7 su 720 partite contro lo stesso bot senza. Tutto sotto il 50%: per il criterio si toglie. `recall` ora parte da 0. **Non metterla nel sito.**
 - Test sulla versione unita e corretta: `memory-test` 2 semi puliti; `imagine-test`, `hidden-test`, `mind-test` a zero (5.914, 8.155 e 2.076 posizioni).
 - Turno 3 di Franky, OP18-027: prima ricerca +2,0 ±2,8, seconda −5,4 ±2,7. Dettagli in STATO.md.
-- Ora: mano e lista avversaria con tutti i Leader.
+- **Mano e lista avversaria:** contro liste cambiate di 4-8 carte la stima perde circa 1,3 bit per carta, quasi tutti per la lista; `hands.json` fuori dai dieci Leader non aiuta. Prova con `guess-test.ts`; `NEW=1 LEADERS=all` in `arena.py` gioca con liste cambiate. In corso: quanto si guadagna al massimo conoscendo la lista vera.

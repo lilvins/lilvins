@@ -1,13 +1,10 @@
 // guess-test.ts games [seed]: how well the bot guesses the opponent's hand, in games of the network against itself, when the opponent's list is known, is new by 4-8 cards, belongs to one of the ten Leaders or to another.
 // For each hidden card really in hand: -log2 of the share that card had in the hands imagined (WORLDS of them, 5% spread over every card in field.json). Fewer bits = better guess. The real hand is only used to give marks.
 // "list": the same with the opponent's real list known and no idea of the hand: what is left to learn about the list. "flat": the bot without hands.json.
-import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core"; import { cardRegistry } from "@one-piece-sim/cards"; import { validateDeck } from "@one-piece-sim/decks";
-import { Net, table } from "./net.js"; import { LEADERS } from "./meta.js"; import { FIELD, Rng, imagine, knowledge, listWeights, type HandGuess } from "./imagine.js";
+import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { Net, table } from "./net.js"; import { all, changed } from "./newlists.js"; import { LEADERS } from "./meta.js"; import { FIELD, Rng, imagine, knowledge, listWeights, type HandGuess } from "./imagine.js";
 type List = Record<string, number>; const [games = "40", seed = "guess"] = process.argv.slice(2), [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number], W = Number(process.env.WORLDS ?? 48), net = await Net.load(process.env.NET ?? process.env.MODEL!, 1, 32);
-const all = [...new Set(Object.values(FIELD).flatMap((ls) => ls.flatMap(([, l]) => Object.keys(l))))].sort(), others = Object.keys(FIELD).filter((l) => !LEADERS.includes(l)), pools = new Map<string, string[]>();
-const pool = (l: string) => { let p = pools.get(l); if (!p) { const col = (cardRegistry.get(l) as any).colors as string[]; p = all.filter((c) => ((cardRegistry.get(c) as any)?.colors as string[] | undefined)?.some((x) => col.includes(x)) && validateDeck({ leader: l, cards: { [c]: 1 } } as any).errors.length === 1); pools.set(l, p); } return p; };
-/** A list like those a deck builder would make: `n` cards out, `n` others of the same colours in, two at a time. */
-export function changed(l: string, list: List, n: number, r: Rng): List { const x = { ...list }, p = pool(l).filter((c) => !x[c]); for (let i = 0; i < n; ) { const have = Object.keys(x), out = have[r.int(have.length)]!, k = Math.min(2, x[out]!, n - i), into = p.splice(r.int(p.length), 1)[0]; if (!into) break; if (!(x[out]! -= k)) delete x[out]; x[into] = k; i += k; } return x; }
+const others = Object.keys(FIELD).filter((l) => !LEADERS.includes(l));
 const rows: { game: number; kind: string; now: number; flat: number; list: number; cards: number }[] = [];
 async function play(i: number) {
   const r = new Rng(`${seed}-${i}`), out = i & 1, isNew = i & 2, kind = `${out ? "other Leader" : "ten Leaders"}, ${isNew ? "list changed by 4-8" : "list known"}`, from = out ? others : LEADERS, two = [0, 1].map(() => from[r.int(from.length)]!), base = two.map((l) => FIELD[l]![r.int(FIELD[l]!.length)]![1]), lists = base.map((l, j) => (isNew ? changed(two[j]!, l, 4 + r.int(5), r) : l));

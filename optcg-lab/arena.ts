@@ -2,7 +2,7 @@
 // Games come in blocks of 4 with the same two lists and the same shuffles: each bot plays both lists, first and second.
 // bots: random | rules | net[:DIR] (its favourite move) | dice[:DIR] (by chance, as in training) | search[:key=value,...][@DIR] | plan[:key=value,...][@DIR] (whole turns). LEADERS=a,b keeps some leaders; LISTS=field draws real tournament lists instead of the average ones; PAIRS=all goes round every pairing in turn; HERO=leader puts that leader on one side of every game.
 import { createGame, getLegalActions, observe, simulateAction, type GameState } from "@one-piece-sim/engine-core";
-import { advance } from "./memory.js";
+import { advance } from "./memory.js"; import { changed } from "./newlists.js";
 import { RegistryRulesAgent, acceptsSimulator } from "@one-piece-sim/agents/local";
 import type { LegalAction } from "@one-piece-sim/protocol";
 import { Net, choose } from "./net.js";
@@ -12,7 +12,7 @@ import { DEFAULTS, think, counts, type SearchOptions } from "./search.js";
 import { PLAN, Planner, planned, type PlanOptions } from "./plan.js";
 const [A, B, n0, prefix = "arena"] = process.argv.slice(2) as [string, string, string, string?];
 const [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number], n = Number(n0), par = Number(process.env.PAR ?? 16);
-const use = process.env.LEADERS?.split(",") ?? LEADERS;
+const use = process.env.LEADERS === "all" ? Object.keys(FIELD) : (process.env.LEADERS?.split(",") ?? LEADERS); // NEW=1: lists with 4-8 cards changed (newlists.ts)
 type List = Record<string, number>;
 const nets = new Map<string, Net>(), load = async (d: string) => { if (!nets.has(d)) nets.set(d, await Net.load(d, 1, Number(process.env.BATCH ?? 32))); return nets.get(d)!; };
 type Bot = (s: GameState, legal: LegalAction[], own: List, rng: Rng, seed: string) => Promise<LegalAction>;
@@ -34,7 +34,7 @@ const out: [number, string, string, number, number][] = []; let decisions = 0, u
 async function play(i: number) {
   const block = i >> 2, r = new Rng(`${prefix}#${block}`);
   const two = process.env.HERO ? [process.env.HERO, use[r.int(use.length)]!] as [string, string] : process.env.PAIRS === "all" ? pairs[block % pairs.length]! : [use[r.int(use.length)]!, use[r.int(use.length)]!] as [string, string];
-  const lists = two.map((l) => { const f = process.env.LISTS === "field" ? FIELD[l] : undefined; return f ? f[r.int(f.length)]![1] : META[l]!.list; });
+  const lists = two.map((l) => { const f = process.env.LISTS === "field" ? FIELD[l] : undefined; const x = f ? f[r.int(f.length)]![1] : META[l]!.list; return process.env.NEW ? changed(l, x, 4 + r.int(5), r) : x; });
   const swap = i & 1, first = (i >> 1) & 1, seed = `${prefix}-${block}`; // p1 always plays the first list; swap: bot B is p1
   let s: GameState = createGame({ gameId: "g", p1: deck(two[0], lists[0]!), p2: deck(two[1], lists[1]!), seed, startingPlayer: first ? "p2" : "p1" } as any), steps = 0; const rng = new Rng(`${seed}/${i}`);
   while (s.phase !== "finished" && steps++ < 3000) {

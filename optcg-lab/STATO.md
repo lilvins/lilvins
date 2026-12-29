@@ -393,3 +393,17 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - **stima:** 800 partite, stesse posizioni per la versione vecchia e la nuova. Passa se il guadagno in bit per carta sulle liste cambiate ha l'intervallo al 95% tutto sopra zero e, sulle liste note, non perde più di 0,03 bit per carta;
 - **partite:** bot completo (`ways=16,second=3,third=6,worlds=4`) con e senza la stima nuova, 720 partite a blocchi di 4, avversari con liste cambiate di 4-8 carte, fra tutti i Leader. Guadagno visto se l'intervallo è tutto sopra il 50%; si toglie se è tutto sotto il 50%; altrimenti il guadagno è troppo piccolo per vederlo, e si tiene solo se la stima è passata;
 - `hidden-test.ts`, `imagine-test.ts` e `mind-test.ts` a zero.
+
+**Punto di partenza** (800 partite, seme `base1`, bit per carta, 200 partite a gruppo):
+
+| Gruppo | Bot di oggi | Con la lista vera, senza stima della mano | Quanto aiuta `hands.json` |
+|---|---|---|---|
+| Dieci Leader, lista nota | 3,89 ±0,05 | 3,76 ±0,02 | 0,09 ±0,03 |
+| Dieci Leader, lista cambiata | 5,23 ±0,13 | 3,92 ±0,03 | 0,06 ±0,02 |
+| Altri Leader, lista nota | 3,95 ±0,04 | 3,78 ±0,02 | −0,01 ±0,02 |
+| Altri Leader, lista cambiata | 5,27 ±0,13 | 3,95 ±0,03 | 0,02 ±0,02 |
+
+- La perdita viene quasi tutta dalla lista: con 4-8 carte cambiate il bot perde circa 1,3 bit per carta. `hands.json` fuori dai dieci Leader non aiuta.
+- Le liste cambiate prendono carte a caso degli stessi colori: è un caso più duro di una lista fatta da un deck builder.
+
+**Controllo preliminare, in corso:** bot completo che conosce la lista vera dell'avversario contro il bot di oggi, 480 partite, tutti i Leader, liste cambiate, seme `gate7f31`. È una prova fuori dal repo, mai da pubblicare: dice quanto si può guadagnare al massimo indovinando la lista. Se l'intervallo non è tutto sopra il 50%, migliorare la lista difficilmente farà vincere di più.
