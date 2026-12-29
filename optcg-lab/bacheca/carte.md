@@ -7,6 +7,7 @@ Ramo `claude/optcg-carte`. 2 Arbitri alla volta, solo testi, FAQ e regole. Ordin
 | G01 | 33 Leader | 193 | 8 | 6 |
 | G02 | 33 Leader | 166 | 7 | 4 |
 | G03 | 27 Leader | 123 | 6 | 5 |
+| G04 | 40 più giocate | 179 | 5 | 5 |
 
 **I test falliti nei file G sono giusti: aspettano la correzione del motore, che parte dopo il push delle correzioni della chat principale.**
 
@@ -15,6 +16,6 @@ Ramo `claude/optcg-carte`. 2 Arbitri alla volta, solo testi, FAQ e regole. Ordin
 - OP08-098: prende la Vita a ogni attacco anche se non gioca nessun Personaggio. Conta molto.
 - OP13-079: lo Stage iniziale viene scelto dal motore; l'effetto si può attivare anche senza niente da scartare.
 - OP05-002: offre un Personaggio il cui effetto è annullato. OP06-022: dà sempre 2 DON!!, mai 1.
-- Stesso schema da controllare: 2 carte per OP08-098, 21 per OP06-022.
+- OP14-112, OP15-113: "fino a 1" senza poter scegliere 0. OP16-055: il potere copiato finisce troppo presto. OP16-045: guarda il costo base, non quello attuale. OP15-088: costo non pagabile. **Dubbio** OP16-118: 8000 esatti o almeno 8000?
 
 **Mi serve:** il push delle correzioni e dei test delle 120 carte del campione. P-116, P-146, P-149, P-163 non sono nell'elenco ufficiale inglese: restano non verificate.
