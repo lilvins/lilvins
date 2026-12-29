@@ -26,6 +26,6 @@ export function film(box: HTMLElement, o: Film): () => void {
       const [p, q] = view!.at(), s = t.plays[p]!.beats[q]?.state ?? t.plays[p]!.to, x = edge(s, a.name, b.name), h = s.phase === "mulligan" ? `<b>Si parte</b> Mani iniziali` : `<b>${x.who ? `Avanti ${esc(x.who)}` : "Equilibrio"}</b> ${x.text}`; if (h !== said) line.innerHTML = said = h;
     }; beat(); id = window.setInterval(beat, 200);
   };
-  box.innerHTML = `<p class="wait">Rigioco la partita…</p>`; const first = window.setTimeout(roll, 30);
+  box.className = ""; box.innerHTML = `<p class="wait">Rigioco la partita…</p>`; const first = window.setTimeout(roll, 30);
   return () => { gone = true; clearTimeout(first); clearInterval(id); view?.destroy(); if (view) o.filming(null); };
 }

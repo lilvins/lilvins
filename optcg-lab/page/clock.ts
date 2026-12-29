@@ -44,8 +44,8 @@ export class World {
   }
   game(id: string): Game | null { const g = this.byId.get(id); return g ? this.show(g) : null; }
   reel(id: string): Reel | null {
-    const g = this.byId.get(id); if (!g || this.now() < g.start) return null; const shown = () => Math.max(0, Math.floor((this.now() - g.start) / g.pace));
-    return { id: g.id, first: g.first, la: g.la, lb: g.lb, rules: g.rules, moves: list<number | string>(g.moves), shown, tape: () => { const n = this.now() >= g.end ? Infinity : shown(); return this.tape(g).filter((x) => x[0]! <= n); }, won: () => (this.now() >= g.end ? g.won : undefined), fits: (won, turns) => won === (g.won ?? null) && turns === g.turns };
+    const g = this.byId.get(id); if (!g || this.now() < g.start) return null; const shown = () => (this.now() >= g.end ? Infinity : g.pace > 0 ? Math.max(0, Math.floor((this.now() - g.start) / g.pace)) : 0);
+    return { id: g.id, first: g.first, la: g.la, lb: g.lb, rules: g.rules, moves: list<number | string>(g.moves), shown, tape: () => { const n = this.now() >= g.end ? Infinity : shown(); return this.tape(g).filter((x) => x[0]! <= n); }, won: () => (this.now() >= g.end ? g.won ?? null : undefined), fits: (won, turns) => won === (g.won ?? null) && turns === g.turns };
   }
   /** Every match begun by now among those loaded, the latest first. */
   games(): Game[] { return [...this.byId.values()].map((g) => this.show(g)).filter((g): g is Game => !!g).sort((x, y) => y.start - x.start || (x.id < y.id ? 1 : -1)); }

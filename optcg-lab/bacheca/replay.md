@@ -6,10 +6,12 @@
 - Partita di prova: chi prova cosa e le carte cambiate. Il verdetto resta nella pagina della prova.
 - Regole cambiate, lista mancante o partita che non finisce come salvata: lo dice e mostra Vite e Personaggi turno per turno, da `tape`.
 
-**Provato** in un browser vero, a 1200 e 390 px, con sei partite giocate dalla rete (`page/watch-test.mjs`): niente futuro, punti solo da `end`. `mondo-test.mjs` aggiornato alla pagina nuova.
+- Dalla ladder un pulsante apre la partita migliore in corso; da una partita si passa alla successiva, e sotto c'è l'elenco delle altre.
 
-**Cosa serve dalla principale**
-- La pagina rigioca solo se `rules` di `w_play` è uguale all'impronta di `patches/rules.patch` con cui è costruita: quando cambia la patch, le partite di prima si vedono solo in tabella. Meglio cambiarla di rado.
-- Facoltativo: in `w_play`, `pa` e `pb` con gli id delle strategie in uso, per dire quale piano seguiva un bot.
+**Provato** in un browser vero: 8 partite della rete a 1200 e 390 px (`page/watch-test.mjs`), e 120 su 120 di un giro di `tick.py born` rigiocate fino al risultato scritto.
 
-**Rilettura del contesto** (un agente): nessun compito migliore di questo. Idea per dopo, con "Analisi che guarda avanti": segnare nel replay gli errori verificati, il visore li sa già mostrare.
+**Trovato e corretto, da pubblicare presto**: nella versione unita alle 16:18 una partita di prova può congelare la pagina se `w_tests/ID` manca o arriva tardi. Corretti anche: una lettura fallita non si ripeteva; senza `pace` si vedeva il futuro; liste in ritardo; nome del torneo.
+
+**Da sapere**: chi guarda vede la fine all'ultima mossa, 15 secondi prima di `end`; punti e ora della fine solo da `end`.
+
+**Facoltativo**: in `w_play`, `pa` e `pb` con le strategie in uso, per dire quale piano seguiva un bot. Poi, con "Analisi che guarda avanti", gli errori verificati segnati nel replay: il visore li sa già mostrare.
