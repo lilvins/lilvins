@@ -402,3 +402,9 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - Fuori orario resta sveglio un bot su tre invece del 3%: di notte erano in linea 22 su 162.
 - `world/dopogara.py` ricava da una maratona i fatti che i bot possono citare, ognuno con quante partite ha dietro. Per Leader reggono sopra il 50%: Rocks 67,4% [61,6–72,7], Franky 62,9% [56,1–69,1], Buggy 61,2% [55,9–66,3]. Limite: la prima mano era vuota, e la ladder abbina i forti fra loro.
 - Un giro usava un processore su quattro, perché le partite mostrate dopo le prove dei gruppi si giocavano una alla volta. Ora si giocano insieme alle ranked e un processo libero prende la partita successiva.
+
+**Confronto fra due modi di fare lezioni** (stesse partite, stesse dimensioni, 2.400 partite di sviluppo a testa contro la rete di partenza, 95%). Nessuno dei due la batte.
+
+- Lezioni che giudicano il turno intero: 48,25% [46,85–49,65], peggio della partenza.
+- Lezioni che giudicano una mossa per volta: 50,0% [48,74–51,26], nessuna differenza visibile.
+- La rete in uso resta W. Nessuna prova finale: il passo di sviluppo non è superato.
