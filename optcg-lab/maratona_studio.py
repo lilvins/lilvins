@@ -1,6 +1,6 @@
 """maratona_studio.py SCAN_DIR [JUDGE_DIR] [OUT.json]: the counts of misure/maratona.md, from what `maratona.ts scan` and `judge` wrote. The questions and their definitions were written before this was run.
 Intervals are 95%; where choices of the same match are not independent the unit is the match. Many comparisons at once (one per Leader): Benjamini-Hochberg at 5%."""
-import collections, glob, json, math, sys
+import collections, glob, json, math, os, re, sys
 import numpy as np
 scan, judge, out = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "", sys.argv[3] if len(sys.argv) > 3 else ""
 TYPES = ["mulligan", "carta", "effetto", "DON!!", "attiva", "attacco", "blocco", "counter", "evento counter", "trigger", "passa"]
@@ -106,9 +106,16 @@ if has.any():
         if hk[j] and kk_[j] not in seen: seen.add(kk_[j]); firsts[i] = True
     gs = gid * 2 + side; per_game = np.bincount(gs[firsts], md[firsts], 2 * N) * 50; cnt_chg = np.bincount(gs[real], None, 2 * N); cnt_all = np.bincount(gs, None, 2 * N); gl = np.array([G[g // 2]["la" if g % 2 == 0 else "lb"] for g in range(2 * N)])
     print(f"  per player per match, the first changed choice of each turn summed: {per_game.mean():+.2f} points ±{z * per_game.std() / math.sqrt(2 * N):.2f}")
+    print("  by what W wanted to do: changed choices, mean points a choice, how often the planner's move is better, share of the whole gain"); tot = md[has].sum(); kinds5 = []
+    for c, name in enumerate(CATS):
+        m = has & (cat == c)
+        if m.sum() < 50: continue
+        kinds5.append([name, int(m.sum()), round(50 * float(md[m].mean()), 2), round(50 * z * float(md[m].std()) / math.sqrt(m.sum()), 2), round(100 * float((md[m] > 0).mean()), 1), round(100 * float(md[m].sum() / tot), 1)]); print(f"    {name:28s} {kinds5[-1][1]:6d}  {kinds5[-1][2]:+.2f} ±{kinds5[-1][3]:.2f}  better in {kinds5[-1][4]:.1f}%  {kinds5[-1][5]:.1f}% of the gain")
+    TEN = re.findall(r'^  "([A-Z0-9-]+)": \{ list', open(os.path.dirname(os.path.abspath(__file__)) + "/meta.ts").read(), re.M); ten = np.isin(gl, TEN); groups5 = []
+    for name, m in (("the ten main Leaders", ten), ("the other 98", ~ten)): x = per_game[m]; groups5.append([name, int(m.sum()), round(float(x.mean()), 2), round(z * float(x.std()) / math.sqrt(m.sum()), 2)]); print(f"    {name:24s} {int(m.sum()):5d} players' matches  worth {x.mean():+.2f} ±{groups5[-1][3]:.2f} points a match")
     rows = []
     for l in L: m = gl == l; x = per_game[m]; rows.append([l, int(m.sum()), round(100 * cnt_chg[m].sum() / cnt_all[m].sum(), 1), round(float(x.mean()), 2), round(float(x.mean() - z * x.std() / math.sqrt(m.sum())), 2), round(float(x.mean() + z * x.std() / math.sqrt(m.sum())), 2)])
-    rows.sort(key=lambda r: -r[3]); res["q5"] = dict(judged=int(has.sum()), better=100 * float((md[has] > 0).mean()), mean=50 * float(md[has].mean()), per_game=float(per_game.mean()), leaders=rows)
+    rows.sort(key=lambda r: -r[3]); res["q5"] = dict(judged=int(has.sum()), better=100 * float((md[has] > 0).mean()), mean=50 * float(md[has].mean()), per_game=float(per_game.mean()), kinds=kinds5, groups=groups5, leaders=rows)
     for r in rows[:12] + rows[-6:]: print(f"    {r[0]:10s} matches {r[1]:4d} changed {r[2]:4.1f}%  worth {r[3]:+.2f} points a match ({r[4]:+.2f} to {r[5]:+.2f})")
 else:
     rows = sorted(([l, int((lead == l).sum()), *ratio(real, lead == l)[:3]] for l in L), key=lambda r: -r[2])
