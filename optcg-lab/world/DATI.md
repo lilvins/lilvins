@@ -89,20 +89,10 @@ Un torneo, dall'annuncio in poi:
 ## `w_lab/now`
 `{ v:1, bot, versions: [{ id, at, from, games, share, low, high, passed, what }], plans: [{ id, leader, foe, text, diff, low, high, games, verdict }], fixes: { found, checked, kept, held }, running: [{ what, since }] }`
 
-## `w_errors/N` e `w_errors/all` *(proposta della chat Replay: chi scrive il registro può cambiarla, avvisando)*
-`w_errors/N`, N = parte intera di `end` / 86400000, un documento al giorno: `{ v:1, list: [{ id, match, move, turn, bot, leader, kind, did, better, why?, cost, low, high, sure, end, at }] }`
-- `move`: posto della mossa in `moves`, da 0: è il collegamento al replay, `#watch-PARTITA:MOSSA`. `did`, `better`, `why`: una frase corta ciascuno, in italiano. `cost, low, high`: punti percentuali di vittorie persi e intervallo, o `null` se non misurati. `sure`: `true` certo, `false` da verificare.
-- `end`: fine della partita. Una voce si vede solo da `end` e da `at`.
-`w_errors/all`: `{ v:1, at, seen, sampled, kinds: [{ id, text, n, sure }] }`: partite guardate, quante anche rigiocate, e il conto di sempre per tipo.
-
-## `w_seasons/N` (N da 0: la season di prova)
+## `w_seasons/rN`: il resoconto (rN = season N)
 Lo scrive `python3 world/season.py ARCHIVIO OUT.json --until MS`, **prima del reset**, dai documenti `w_*` salvati in una cartella: conta solo ciò che era finito a `MS`. `{ v:1, n, title, at, start, end, limits: [testo], sections: [{ h, text: [testo], top?, leaders?, games?: [{ id, why }], tests? }], table: [[id, punti, ranked, vinte, punti di partenza]], leaders: [[leader, ranked, vinte, minimo, massimo]], games: [partite come in w_play], decks }`
-- Nei testi `{b:ID}` è un bot e `{l:LEADER}` un Leader. `games` e `decks` tengono intere le partite da rivedere, che in `w_play` durano 5 giorni. Si vede da `at`.
+- La pagina `#season` legge solo i documenti che hanno `sections`. Nei testi `{b:ID}` è un bot e `{l:LEADER}` un Leader. `games` e `decks` tengono intere le partite da rivedere. Si vede da `at`.
 - `world/season0.json`: stile e livello dei bot com'erano nella season di prova; l'archivio non li ricorda più dopo il passaggio al massimo.
-
-## `w_event/ID` *(proposta della chat Replay)*
-`{ v:1, id, title, at, start, end, count, bots, rounds: [{ n, start, end }] }`. `count`: partite a testa. `end`: `null` finché non è finita. Si annuncia da `at`, un turno si vede dal suo `start`.
-Le partite stanno in `w_play` con `kind: "event"`, `event: ID`, `round: n`, punti in `da` e `db`; in `last` dei bot `kind` è `event`. La classifica non si scrive: la pagina la conta da `hist`, che deve ripartire da `[start, 1500, 0, 0]`.
 
 ## `w_engine/N`
 Lo stato del motore, compresso. La pagina non lo legge.
@@ -114,7 +104,7 @@ La coppa in diretta, com'è oggi (`live.ts`).
 Dal punteggio: Imperatore 1900, Ammiraglio 1750, Capitano 1625, Quartiermastro 1500, Nostromo 1375, Marinaio 1250, Mozzo sotto. Stanno in `GRADES` di `tick.py` e in `page/mondo.ts`: si cambiano insieme.
 
 ## `w_errors/N` e `w_errors/all`: il registro degli errori (lo scrive l'osservatore, chat Indagine)
-Parte dalla proposta della chat Replay: i campi che la pagina `#errori` legge già sono gli stessi, quelli in più sono facoltativi. Lo producono `osserva.ts` (rigioca le partite e passa ogni mossa con `absurd.ts`) e `osserva.py` (fa i documenti).
+Lo producono `osserva.ts` (rigioca le partite e passa ogni mossa con `absurd.ts`) e `osserva.py` (fa i documenti).
 
 `w_errors/N`, N = parte intera di `end` / 86400000, un documento al giorno, sotto 250 kB (se non ci sta restano le voci certe e le più recenti):
 `{ v:1, list: [{ id, match, move, turn, bot, leader, kind, did, better, why, cost, low, high, sure, end, at, n, era, level?, fault? }] }`
