@@ -2,11 +2,11 @@
 import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
 import { cardName, say } from "./say.js"; import { tells } from "./seen.js";
-declare const __ART__: Record<string, string>;
+declare const __ART__: Record<string, string>; declare const __ART_FILES__: number;
 type List = Record<string, number>; type Row = [cup: number, k: number, round: string, a: string, b: string, first: 0 | 1, won: -1 | 0 | 1, turns: number, lifeA: number, lifeB: number];
 interface Bot { id: string; name: string; leader: string; style: string; level: string; trust?: number; says: string[]; deck: List; elo: number; off: number; hist: number[]; w: number; n: number; titles: number; finals: number; start: { first: [number, number]; second: [number, number] }; foes: Record<string, [number, number]>; did: Record<string, number>; curve: Record<string, [string, number][]> }
 interface World { bots: Bot[]; mean: Record<string, number>; cups: [number, string, string[]][]; matches: Row[] }
-const app = document.querySelector<HTMLElement>("#app")!, $ = <T extends HTMLElement>(q: string) => app.querySelector<T>(q)!, esc = (x: string) => x.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`), art: Record<string, string> = { ...__ART__ };
+const app = document.querySelector<HTMLElement>("#world")!, $ = <T extends HTMLElement>(q: string) => app.querySelector<T>(q)!, esc = (x: string) => x.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`), art: Record<string, string> = { ...__ART__ };
 const pc = (w: number, n: number) => (n ? `${Math.round((100 * w) / n)}%` : "–"), num = (x: number) => x.toFixed(1).replace(".", ","), cap = (x: string) => x[0]!.toUpperCase() + x.slice(1);
 /** 95% interval of a share of wins (Wilson). */
 const span = (w: number, n: number) => { const p = w / n, z = 1.96, d = 1 + (z * z) / n, c = (p + (z * z) / (2 * n)) / d, h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d; return [Math.round(100 * (c - h)), Math.round(100 * (c + h))] as const; };
@@ -20,7 +20,7 @@ const link = (b: Bot) => `<a href="#bot-${b.id}">${esc(b.name)}</a>`, leaders = 
 function home() {
   const gap = Math.round(1.41 * [...W.bots].sort((a, b) => a.off - b.off)[W.bots.length >> 1]!.off), top = W.bots[0]!, last = W.cups.at(-1)!, tot = W.matches.length;
   app.innerHTML = `<header class="sea"><div class="in hero"><div><h1>Il mondo dei bot</h1><p class="big">${W.bots.length} bot, ${W.cups.length} coppe, ${tot.toLocaleString("it")} partite. In testa c'è <b>${esc(top.name)}</b> con ${esc(cardName(top.leader))}.</p>
-    <dl><div><dt>Vittorie di ${esc(top.name)}</dt><dd>${pc(top.w, top.n)}</dd></div><div><dt>Coppe vinte</dt><dd>${top.titles}</dd></div><div><dt>Ultima coppa</dt><dd class="word">${esc(by.get(last[1])!.name)}</dd></div></dl><p><a class="go" href="#bot-${top.id}">Apri ${esc(top.name)}</a> <a class="go two" href="#cup-${last[0]}">Guarda l'ultima coppa</a></p></div>${pic(top.leader, "", "lead")}</div></header>
+    <dl><div><dt>Vittorie di ${esc(top.name)}</dt><dd>${pc(top.w, top.n)}</dd></div><div><dt>Coppe vinte</dt><dd>${top.titles}</dd></div><div><dt>Ultima coppa</dt><dd class="word">${esc(by.get(last[1])!.name)}</dd></div></dl><p><a class="go" href="#sparring">Gioca contro il bot</a> <a class="go two" href="#bot-${top.id}">Apri ${esc(top.name)}</a> <a class="go two" href="#cup-${last[0]}">Guarda l'ultima coppa</a></p></div>${pic(top.leader, "", "lead")}</div></header>
   <section class="in"><h2>Classifica</h2><div class="tools"><label>Mazzo <select id="lead"><option value="">Tutti</option>${leaders().map((l) => `<option value="${l}">${esc(cardName(l))}</option>`).join("")}</select></label><label>Stile <select id="style"><option value="">Tutti</option>${[...new Set(W.bots.map((b) => b.style))].sort().map((x) => `<option value="${x}">${cap(x)}</option>`).join("")}</select></label></div><ol class="rank" id="rank"></ol><p class="lvl">La forza tiene conto di chi hai battuto, su tutte le partite: 100 punti in più vogliono dire vincere circa 64 partite su 100. Fra due bot a meno di ${gap} punti l'uno dall'altro non si può dire chi sia più forte.</p></section>
   <section class="in"><h2>Come vanno i mazzi</h2><p>Vittorie di tutti i bot che giocano quel Leader, contro tutti gli altri. La linea nera segna il 50%.</p><div class="bars">${leaders().map((l) => { const x = W.bots.filter((b) => b.leader === l); return [l, x.reduce((a, b) => a + b.w, 0), x.reduce((a, b) => a + b.n, 0), x.length] as const; }).sort((a, b) => b[1] / b[2] - a[1] / a[2]).map(([l, w, n, k]) => bar(`${esc(cardName(l))} <small>${k} bot</small>`, w, n)).join("")}</div></section>
   <section class="in"><h2>Coppe</h2><ul class="cups">${[...W.cups].reverse().map(([n, c]) => `<li><a href="#cup-${n}">Coppa ${n + 1}</a><span>${esc(by.get(c)!.name)}<small>${esc(cardName(by.get(c)!.leader))}</small></span></li>`).join("")}</ul></section>${foot}`;
@@ -88,11 +88,32 @@ async function match(m: Row, side: string) {
 }
 const big = document.querySelector<HTMLDialogElement>("#big")!; big.onclick = () => big.close();
 document.addEventListener("click", (e) => { const c = (e.target as HTMLElement).closest<HTMLElement>("[data-card]"); if (!c) return; const n = c.dataset.card!; big.innerHTML = `${img(n)}<button type="button">Chiudi</button>`; big.showModal(); });
+// ---- the other parts of the site
+interface Job { title: string; text: string } type Jobs = { updated: string; groups: { name: string; jobs: Job[] }[] };
+async function jobs() {
+  app.innerHTML = `<header class="sea"><div class="in"><h1>A che punto siamo</h1><p class="big" id="when"></p></div></header><div id="jobs"><p class="in">Carico…</p></div>${foot}`;
+  try { const r = await fetch("lavori.json"); if (!r.ok) throw new Error(String(r.status)); const j = (await r.json()) as Jobs, box = app.querySelector("#jobs"); if (!box) return; $("#when").textContent = `Aggiornato: ${j.updated}`; box.innerHTML = j.groups.map((g) => `<section class="in"><h2>${esc(g.name)}</h2><dl class="jobs">${g.jobs.map((x) => `<div><dt>${esc(x.title)}</dt><dd>${esc(x.text)}</dd></div>`).join("")}</dl></section>`).join(""); }
+  catch (e) { const box = app.querySelector("#jobs"); if (box) box.innerHTML = `<p class="in">Non riesco a caricare i lavori: ${esc(e instanceof Error ? e.message : String(e))}</p>`; }
+}
+/** The sparring page is a whole page of its own (sparring.html), with its own style: it is read once, put beside this one, and only one of the two shows. A match stays where it was when the person comes and goes. */
+const mine = document.querySelector<HTMLStyleElement>("#world-css")!, html = document.documentElement; let table: "no" | "coming" | "here" = "no", theirs: HTMLStyleElement[] = [];
+function part(x: "world" | "sparring") { if (x === "sparring") app.innerHTML = ""; /* the table looks its own parts up by id in the whole document */ document.body.dataset.part = x; html.classList.toggle("table", x === "sparring"); mine.disabled = x === "sparring"; for (const s of theirs) s.disabled = x === "world"; document.title = x === "world" ? "Mondo dei bot" : "Sparring"; }
+async function sparring() {
+  if (table === "here") return part("sparring"); app.innerHTML = `<div class="in"><h1>Sparring</h1><p id="load" role="status">Preparo il tavolo…</p><p><a href="#">Torna al Mondo dei bot</a></p></div>`; if (table === "coming") return; table = "coming";
+  try {
+    const r = await fetch("sparring.html"); if (!r.ok || !r.body) throw new Error(`pagina non trovata (${r.status})`); const bits: Uint8Array[] = []; let n = 0;
+    for (const s = r.body.getReader(); ; ) { const { done, value } = await s.read(); if (done) break; bits.push(value); n += value.length; const l = document.querySelector("#load"); if (l) l.textContent = `Preparo il tavolo… ${(n / 1e6).toFixed(1).replace(".", ",")} MB`; }
+    const doc = new DOMParser().parseFromString(await new Blob(bits as BlobPart[]).text(), "text/html"); theirs = [...doc.querySelectorAll("head style")].map((s) => { const e = document.createElement("style"); e.textContent = s.textContent; document.head.append(e); e.disabled = true; return e; });
+    if (location.hash === "#sparring") part("sparring"); // before its script runs, which measures and paints
+    for (const e of [...doc.body.children]) { if (e.tagName === "SCRIPT") { const s = document.createElement("script"); for (const a of e.attributes) s.setAttribute(a.name, a.value); s.textContent = e.textContent; document.body.append(s); } else document.body.append(document.importNode(e, true)); }
+    table = "here"; if (location.hash !== "#sparring") part("world");
+  } catch (e) { table = "no"; for (const s of theirs) s.remove(); theirs = []; part("world"); if (location.hash === "#sparring") app.innerHTML = `<p class="in">Non riesco ad aprire lo sparring: ${esc(e instanceof Error ? e.message : String(e))}. Ricarica la pagina.</p>`; }
+}
 function route() {
-  stop(); stop = () => {}; const [k, x, y, z] = location.hash.slice(1).split("-"), b = by.get(x ?? ""), m = W.matches.find((r) => r[0] === Number(x) && r[1] === Number(y)); scrollTo(0, 0);
+  stop(); stop = () => {}; if (location.hash === "#sparring") return void sparring(); part("world"); if (location.hash === "#lavori") { scrollTo(0, 0); return void jobs(); } const [k, x, y, z] = location.hash.slice(1).split("-"), b = by.get(x ?? ""), m = W.matches.find((r) => r[0] === Number(x) && r[1] === Number(y)); scrollTo(0, 0);
   if (k === "bot" && b) bot(b); else if (k === "cup" && W.cups.some((c) => c[0] === Number(x))) cup(Number(x)); else if (k === "match" && m) void match(m, z ?? ""); else home();
 }
 try {
   const r = await fetch("world.json"); if (!r.ok) throw new Error(`dati non trovati (${r.status})`); W = await r.json(); by = new Map(W.bots.map((b) => [b.id, b])); addEventListener("hashchange", route); route();
-  fetch("art.json").then((r) => r.json()).then((x) => { Object.assign(art, x); document.querySelectorAll<HTMLImageElement>("img[data-n]").forEach((i) => { i.src = art[i.dataset.n!] ?? i.src; }); }).catch(() => undefined); // without them the drawn cards stay
+  for (let i = 0; i < __ART_FILES__; i++) fetch(`art/${i}.json`).then((r) => r.json()).then((x) => { Object.assign(art, x); document.querySelectorAll<HTMLImageElement>("#world img[data-n]").forEach((i) => { i.src = art[i.dataset.n!] ?? i.src; }); }).catch(() => undefined); // without them the drawn cards stay
 } catch (e) { app.innerHTML = `<p class="in">Non riesco a caricare il mondo: ${esc(e instanceof Error ? e.message : String(e))}. Ricarica la pagina.</p>`; }

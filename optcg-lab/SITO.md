@@ -1,0 +1,37 @@
+# Il sito centrale
+
+Un solo sito privato per tutto il progetto One Piece: https://claude.ai/artifact/C1HDkJAUWwGzRdLsb16trV
+(slug `591e8563-4c0c-43da-8c0b-8496b0867b6a`).
+
+- **Mondo dei bot**, la prima pagina: `index.html`, da `page/world.ts`
+- **A che punto siamo**: `lavori.json`, la lista dei lavori
+- **Sparring**, con deck builder, analisi e partite salvate: `sparring.html`, da `page/main.ts`
+
+Non si creano altri siti: ogni novità entra qui.
+
+## Per una chat che deve lavorarci
+
+**1. Il codice.** Parti dal branch `claude/nice-goodall-fnxilz`, che è quello comune, e unisci `git fetch origin` prima di cominciare. Lavora sul branch assegnato alla tua sessione. Poi `./setup.sh`.
+
+**2. Il bot, le immagini, il mondo.** Non sono nel repo, stanno nel sito, in pezzi che una chat può scaricare. Con `read_file` dello slug qui sopra, usando `paths`:
+
+1. scarica `["site.json"]`;
+2. `python3 site.py batches SITE.json bot` stampa i gruppi di file da chiedere, uno per chiamata (`art` per le immagini, `world` per il mondo, `all` per tutto);
+3. `python3 site.py unpack CARTELLA_DEI_FILE_SCARICATI KIT` rimette tutto a posto. I nomi dei file scaricati non contano.
+
+Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
+
+**3. Aggiornare il sito.** Sempre in quest'ordine:
+
+1. rileggi `site.json` dal sito e lancia `python3 site.py check SITE.json`. Se dice STOP, qualcuno ha aggiornato il sito prima di te: unisci il suo commit, altrimenti cancelleresti il suo lavoro;
+2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring);
+3. prova: `node page/site-test.mjs OUT PORTA`;
+4. guarda in `games` (`db_list`) se c'è una partita con mosse negli ultimi minuti: aggiornando, la pagina si ricarica. Le partite sono salvate, ma meglio aspettare che finisca;
+5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;
+6. `python3 site.py changes SITE.json OUT` dà gli argomenti `files` e `remove` per `publish_files`, con `base_version` preso da `get_artifact`.
+
+## Regole
+
+- Mai toccare la raccolta `games`: sono le partite vere. Quelle con `cancelled: true` sono annullate, non contarle.
+- Nel repo niente pesi, immagini, testi delle carte o nomi di giocatori.
+- Chi finisce o comincia un lavoro aggiorna `lavori.json`: è la lista che si legge nel sito. Chi non può scrivere a un'altra chat lascia lì quello che le serve.

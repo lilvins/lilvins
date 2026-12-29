@@ -1,0 +1,29 @@
+{
+  "updated": "29 dicembre 2026",
+  "groups": [
+    { "name": "Funziona già", "jobs": [
+      { "title": "Motore di gioco", "text": "10 Leader e 210 carte controllate una per una sui testi ufficiali. Le altre si giocano, ma sono meno verificate." },
+      { "title": "Sparring", "text": "Quattro livelli, analisi degli errori, mani e ricerche del bot a fine partita, deck builder con liste salvate." },
+      { "title": "Mondo dei bot", "text": "24 bot con mazzo, stile e livello propri. Gli stili si vedono dalle mosse e i livelli dalle vittorie, misurati su partite nuove." },
+      { "title": "Buggy va secondo contro Franky", "text": "Prima strategia confermata: dal 23,7% al 34,7% di vittorie, su 600 coppie di partite." }
+    ] },
+    { "name": "In corso", "jobs": [
+      { "title": "Lista di Franky", "text": "La ricerca automatica ha provato circa 290 liste. Manca la misura finale delle migliori." }
+    ] },
+    { "name": "Da fare sul bot", "jobs": [
+      { "title": "Buggy da primo contro Franky", "text": "Trova Alvida quasi sempre, ma in metà delle partite al terzo turno ce l'ha in mano e non la gioca. Servono un piano e una prova." },
+      { "title": "DON!! dati troppo presto", "text": "Il bot dà DON!! a un Personaggio e poi attacca prima con un altro. Da provare: darli solo a chi attacca subito dopo." },
+      { "title": "DON!! a un Personaggio congelato", "text": "Visto in partita: un DON!! dato a un Franky che non poteva attaccare. Da capire e correggere." },
+      { "title": "Piani e curva", "text": "Il bot decide turno per turno e non ha un piano per i primi turni. È il suo limite principale." },
+      { "title": "Strategie da provare", "text": "26 ipotesi raccolte da video e guide, quasi tutte ancora da misurare." }
+    ] },
+    { "name": "Da fare sul mondo", "jobs": [
+      { "title": "Confronto con la realtà", "text": "I matchup simulati distano in media 13,3 punti da quelli dei tornei. L'obiettivo è 5." },
+      { "title": "Far evolvere i bot", "text": "Chi perde copia idee da chi vince, tenendo stili diversi." },
+      { "title": "Altri video e guide", "text": "Cinque video già scaricati da leggere, più le guide che passerai tu." }
+    ] },
+    { "name": "Più avanti", "jobs": [
+      { "title": "OPlay", "text": "Far giocare il bot contro la CPU di OPlay dal tuo computer. Contro altre persone solo con il loro permesso scritto." }
+    ] }
+  ]
+}

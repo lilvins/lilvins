@@ -19,15 +19,17 @@ import { edit, type Desk } from "./editor.js";
 import { proxy } from "./proxy.js";
 import type { Look } from "./seen.js";
 
-declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __ART_FILE__: boolean; declare const __BUILT_IN_CARD_ART__: Readonly<Record<string, string>>; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
+declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __ART_FILE__: number; declare const __BUILT_IN_CARD_ART__: Readonly<Record<string, string>>; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
 type Mistake = { index: number; turn: number; phase: string; played: string; best: string; before: number; after: number; cost: number; margin: number; why: string };
 type Report = { mistakes: Mistake[]; choices: { index: number; turn: number; text: string }[] };
-interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; /** the name of the person's own list, when it was one; the bot is never told */ deck?: string; report?: Report; theirs?: Report }
+interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; /** called off: no longer listed, but it can be put back */ off?: boolean; /** the name of the person's own list, when it was one; the bot is never told */ deck?: string; report?: Report; theirs?: Report }
 type Step = { index: number; turn: number; bot: boolean; text: string; hand: string[]; don: number; life: [number, number]; look: Look | null };
 const app = document.querySelector<HTMLDivElement>("#app")!, $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!, esc = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const LEVELS = ["Principiante", "Intermedio", "Forte", "Massimo"], TELL = ["Sbaglia spesso, per provare un mazzo nuovo.", "Gioca bene ma non sempre la mossa migliore.", "Gioca sempre la mossa che preferisce.", "Prova tanti modi di giocare il turno intero, poi sceglie. Pensa qualche secondo."];
 const keep = { get<T>(k: string, d: T): T { try { return JSON.parse(localStorage.getItem(`sparring.${k}`) ?? "null") ?? d; } catch { return d; } }, set(k: string, v: unknown) { try { localStorage.setItem(`sparring.${k}`, JSON.stringify(v)); } catch { /* full: the match goes on in memory */ } } };
-let games: Kept[] = keep.get("games", []), now: Kept | undefined, note = "";
+let games: Kept[] = keep.get("games", []), now: Kept | undefined, note = "", undo: Kept[] = [];
+/** In the central site the page is a part of a larger one (world.ts): a link leads back. */
+const PART = !!document.body.dataset.part, parts = Number(document.getElementById("bot-parts")?.textContent ?? 1);
 const SAID: Record<State, string> = { none: "Le partite restano su questo dispositivo.", wait: "Salvo online…", ok: "Le partite sono salvate online: Claude può leggerle.", bad: "Non riesco a salvare online. Le partite restano su questo dispositivo e ci riprovo." };
 const cloud = new Cloud<Kept>((s) => { const e = document.querySelector("#cloud"); if (e) e.textContent = SAID[s]; });
 const choice = { mine: LEADERS[0]!, theirs: "meta", level: 3, first: "random", list: "", ...keep.get("choice", {}) } as { mine: string; theirs: string; level: number; first: string; list: string };
@@ -43,8 +45,8 @@ const src = URL.createObjectURL(new Blob([__BOT_SOURCE__], { type: "text/javascr
 const waiting = new Map<number, { ok: (r: any) => void; bad: (e: Error) => void; told: (x: number) => void }>(), ears = new Set<(e: MessageEvent) => void>();
 /** The network's numbers: in the page, or in a file beside it when the page is online. */
 async function weights(): Promise<Uint8Array> {
-  if (!__ONLINE__) return bytes(text("bot-weights")); const r = await fetch("weights.bin"), all = Number(text("bot-size")), out = new Uint8Array(all); if (!r.ok || !r.body) throw new Error(`rete non trovata (${r.status})`); let n = 0;
-  for (const s = r.body.getReader(); ; ) { const { done, value } = await s.read(); if (done) break; if (n + value.length > all) throw new Error("file della rete non valido"); out.set(value, n); n += value.length; const b = document.querySelector("#go"); if (b) b.textContent = `Scarico il bot… ${Math.floor((100 * n) / all)}%`; }
+  if (!__ONLINE__) return bytes(text("bot-weights")); const all = Number(text("bot-size")), out = new Uint8Array(all); let n = 0;
+  for (let i = 0; i < parts; i++) { const r = await fetch(`weights/${i}.bin`); if (!r.ok || !r.body) throw new Error(`rete non trovata (${r.status})`); for (const s = r.body.getReader(); ; ) { const { done, value } = await s.read(); if (done) break; if (n + value.length > all) throw new Error("file della rete non valido"); out.set(value, n); n += value.length; const b = document.querySelector("#go"); if (b) b.textContent = `Scarico il bot… ${Math.floor((100 * n) / all)}%`; } }
   if (n !== all) throw new Error("scaricamento interrotto"); return out;
 }
 async function wake() {
@@ -84,14 +86,14 @@ const ctx: BattleContext = {
   arenaTheme: () => looks.theme, setArenaTheme: (x) => { looks.theme = x; skin.rememberArenaTheme(localStorage, x); paint(); },
   arenaDonAssign: () => looks.don, setArenaDonAssign: (x) => { looks.don = x; skin.rememberArenaDonAssign(localStorage, x); },
   arenaAnimTier: () => looks.anim, setArenaAnimTier: (x) => { looks.anim = x; skin.rememberArenaAnimTier(localStorage, x); paint(); },
-  goHome: () => { if (over()) showReview(now!); else { store.game = null; showHome(); } }, exitLabel: () => "Analizza la partita", takeSeat: () => undefined,
+  goHome: () => { if (over()) showReview(now!); else { if (now && store.game?.activeObservation.phase === "mulligan") { now.off = true; remember(now); undo = [now]; } store.game = null; showHome(); } }, exitLabel: () => "Analizza la partita", takeSeat: () => undefined,
   onBoardPainted: () => { if (!store.game || !now) return; now.save = store.game.save(); const o = store.game.activeObservation; if (o.phase === "finished") now.result = o.winner === null ? "draw" : o.winner === now.me ? "win" : "loss"; else now.result = null; remember(now); },
   renderCardDetailDialog: (p) => renderCardDetailDialog(detail, p), bindCardDetailDialog: (r) => bindCardDetailDialog(detail, r),
 };
 const battle = createBattleScreen(battleState, ctx);
 function remember(k: Kept) { const i = games.findIndex((g) => g.id === k.id); if (i < 0) games.unshift(k); else games[i] = k; keep.set("games", games); cloud.save(k); }
 function sit(k: Kept, upTo = k.save.actions.length) {
-  drawn(k); const g = new BrowserGameController(k.save.config); for (const a of k.save.actions.slice(0, upTo)) g.act(a); now = k; store.game = g;
+  undo = [];   drawn(k); const g = new BrowserGameController(k.save.config); for (const a of k.save.actions.slice(0, upTo)) g.act(a); now = k; store.game = g;
   const fresh = initialBattleState(); Object.assign(battleState, fresh, { agentSession: battleState.agentSession + 1, workerSequence: battleState.workerSequence + 1, llmDebugRecords: battleState.llmDebugRecords }); detail.cardDetailCard = detail.cardDetailInstance = null; paint(); battle.render(); scrollTo(0, 0);
 }
 
@@ -115,9 +117,9 @@ const desk: Desk = {
 function editChosen() { note = ""; const own = shelf.get(choice.mine); edit(desk, own ?? { id: newId(), name: shelf.free(`${cardName(choice.mine)} modificata`), leader: choice.mine, cards: base(choice.mine), at: "" }); }
 function showHome() {
   if (!LEADERS.includes(choice.mine) && !shelf.get(choice.mine)) choice.mine = LEADERS[0]!; const draft = keep.get<MyDeck | null>("draft", null);
-  document.querySelector("#said")?.remove(); store.game = null; now = undefined; const real = games.filter((g) => g.retry === undefined && g.result), open = games.filter((g) => !g.result && g.save.actions.length);
+  document.querySelector("#said")?.remove(); store.game = null; now = undefined; const real = games.filter((g) => g.retry === undefined && g.result), open = games.filter((g) => !g.result && !g.off && g.save.actions.length);
   const leaders = (id: string, on: string, extra: string) => `<select id="${id}">${extra}${LEADERS.map((l) => `<option value="${l}" ${l === on ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</select>`;
-  app.innerHTML = `<main class="sp"><header><h1>Sparring</h1><p>Contro un bot che vede solo quello che vedresti tu al suo posto. Non conosce la tua lista: la deduce dalle carte che giochi.</p>${__ONLINE__ ? `<p id="cloud" role="status">${SAID[cloud.state]}</p>` : ""}</header>
+  app.innerHTML = `<main class="sp">${PART ? `<p><a class="sp-home" href="#">Torna al Mondo dei bot</a></p>` : ""}<header><h1>Sparring</h1><p>Contro un bot che vede solo quello che vedresti tu al suo posto. Non conosce la tua lista: la deduce dalle carte che giochi.</p>${__ONLINE__ ? `<p id="cloud" role="status">${SAID[cloud.state]}</p>` : ""}</header>
   <form class="sp-card" id="setup">
     <div class="sp-pick"><label>Il tuo mazzo <select id="mine">${shelf.lists.length ? `<optgroup label="Le mie liste">${shelf.lists.map((d) => `<option value="${d.id}" ${d.id === choice.mine ? "selected" : ""}>${esc(d.name)} · ${esc(cardName(d.leader))}</option>`).join("")}</optgroup>` : ""}<optgroup label="Liste da torneo">${LEADERS.map((l) => `<option value="${l}" ${l === choice.mine ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</optgroup></select></label><button type="button" id="edit">Modifica lista</button><button type="button" id="paste" aria-expanded="${!!choice.list}" aria-controls="own">Incolla una lista</button></div>
     ${draft ? `<div class="sp-draft"><p>Hai una modifica non salvata: <b>${esc(draft.name || cardName(draft.leader))}</b>.</p><div class="sp-two"><button type="button" id="resume">Riprendi</button><button type="button" id="forget">Scarta</button></div></div>` : ""}
@@ -127,7 +129,7 @@ function showHome() {
     <label>Comincia <select id="first">${[["random", "A caso"], ["me", "Io"], ["bot", "Il bot"]].map(([v, t]) => `<option value="${v}" ${choice.first === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
     ${note ? `<p class="sp-bad" role="alert">${esc(note)}</p>` : ""}<button class="sp-go" id="go" ${ready ? "" : "disabled"}>${ready ? "Gioca" : note.startsWith("Il bot non si") ? "Il bot non si è caricato" : "Sveglio il bot…"}</button></form>
   ${real.length ? `<section class="sp-card"><h2>Come vai</h2><table><thead><tr><th>Livello</th><th>Partite</th><th>Vinte da te</th></tr></thead><tbody>${LEVELS.map((x, i) => { const g = real.filter((k) => k.level === i + 1); return g.length ? `<tr><td>${x}</td><td>${g.length}</td><td>${rate(g.filter((k) => k.result === "win").length, g.length)}</td></tr>` : ""; }).join("")}</tbody></table></section>` : ""}
-  ${games.length ? `<section class="sp-card"><h2>Partite</h2><ul class="sp-games">${[...open, ...games.filter((g) => g.result)].slice(0, 40).map((g) => { return `<li><span class="sp-res ${g.result ?? "open"}">${g.result ? { win: "Vinta", loss: "Persa", draw: "Pari" }[g.result] : "In corso"}</span><span>${sides(g)} <small>${LEVELS[g.level - 1]}, ${new Date(g.at).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}${g.retry !== undefined ? ", ritentata" : ""}</small></span><span class="sp-two"><button type="button" data-open="${g.id}">${g.result ? "Analizza" : "Riprendi"}</button>${g.result ? `<button type="button" data-hand="${g.id}">Mani e ricerche</button>` : ""}</span></li>`; }).join("")}</ul>${__ONLINE__ ? "" : `<button type="button" id="save">Scarica tutte le partite</button>`}</section>` : ""}
+  ${games.length ? `<section class="sp-card"><h2>Partite</h2>${undo.length ? `<p class="sp-undo" role="status">${undo.length === 1 ? "Partita annullata." : `${undo.length} partite annullate.`} <button type="button" id="undo">Ripristina</button></p>` : ""}${open.length > 1 ? `<p><button type="button" id="alloff">Annulla tutte le ${open.length} partite in corso</button></p>` : ""}<ul class="sp-games">${[...open, ...games.filter((g) => g.result)].slice(0, 40).map((g) => { return `<li><span class="sp-res ${g.result ?? "open"}">${g.result ? { win: "Vinta", loss: "Persa", draw: "Pari" }[g.result] : "In corso"}</span><span>${sides(g)} <small>${LEVELS[g.level - 1]}, ${new Date(g.at).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}${g.retry !== undefined ? ", ritentata" : ""}</small></span><span class="sp-two"><button type="button" data-open="${g.id}">${g.result ? "Analizza" : "Riprendi"}</button>${g.result ? `<button type="button" data-hand="${g.id}">Mani e ricerche</button>` : `<button type="button" data-off="${g.id}">Annulla</button>`}</span></li>`; }).join("")}</ul>${__ONLINE__ ? "" : `<button type="button" id="save">Scarica tutte le partite</button>`}</section>` : ""}
   <section class="sp-card"><h2>Hai partite salvate altrove?</h2><p>Carica il file scaricato da un'altra copia di questa pagina: le ritrovi nell'elenco, con la mano del bot.</p><input type="file" id="load" accept=".json,application/json" aria-label="File delle partite"></section>
   <footer>Motore e tavolo: open-optcg, © 2026 daavoo, licenza MIT, con le nostre correzioni alle regole.</footer></main>`;
   $("#mine").onchange = (e) => { choice.mine = (e.target as HTMLSelectElement).value; }; $("#edit").onclick = editChosen; $("#paste").onclick = () => { const o = $("#own"); o.hidden = !o.hidden; $("#paste").setAttribute("aria-expanded", String(!o.hidden)); if (!o.hidden) $("#list").focus(); };
@@ -136,6 +138,9 @@ function showHome() {
   $("#theirs").onchange = (e) => { choice.theirs = (e.target as HTMLSelectElement).value; }; $("#first").onchange = (e) => { choice.first = (e.target as HTMLSelectElement).value; }; $("#list").oninput = (e) => { choice.list = (e.target as HTMLTextAreaElement).value; };
   document.querySelectorAll<HTMLInputElement>("[name=level]").forEach((r) => (r.onchange = () => { choice.level = Number(r.value); $("#tell").textContent = `${TELL[choice.level - 1]} ${__BOT__.levels[choice.level - 1] ?? ""}`; }));
   $("#setup").onsubmit = (e) => { e.preventDefault(); start(); }; document.querySelectorAll<HTMLElement>("[data-open]").forEach((b) => (b.onclick = () => { const g = games.find((x) => x.id === b.dataset.open)!; if (g.result) showReview(g); else sit(g); }));
+  const callOff = (x: Kept[]) => { for (const g of x) { g.off = true; remember(g); } undo = x; const y = scrollY; showHome(); scrollTo(0, y); document.querySelector<HTMLElement>("#undo")?.focus({ preventScroll: true }); };
+  document.querySelectorAll<HTMLElement>("[data-off]").forEach((b) => (b.onclick = () => callOff(games.filter((g) => g.id === b.dataset.off)))); const all = document.querySelector<HTMLElement>("#alloff"), back = document.querySelector<HTMLElement>("#undo"); if (all) all.onclick = () => callOff(open);
+  if (back) back.onclick = () => { for (const g of undo) { g.off = false; remember(g); } undo = []; const y = scrollY; showHome(); scrollTo(0, y); };
   document.querySelectorAll<HTMLElement>("[data-hand]").forEach((b) => (b.onclick = () => showHand(games.find((x) => x.id === b.dataset.hand)!)));
   $("#load").onchange = async (e) => {
     try { const f = (e.target as HTMLInputElement).files![0]!, d = JSON.parse(await f.text()); if (d.kind !== "optcg-lab sparring" || !Array.isArray(d.games)) throw new Error("questo file non contiene partite di sparring"); const known = new Set(games.map((g) => g.id)); games = [...games, ...(d.games as Kept[]).filter((g) => !known.has(g.id))].sort((a, b) => (a.at < b.at ? 1 : -1)); keep.set("games", games); games.forEach((g) => cloud.save(g, true)); note = ""; }
@@ -179,7 +184,7 @@ async function showHand(k: Kept) {
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && store.game && battleState.mainSelection) { if (battleState.targetMode) battleState.targetMode = null; else battle.clearSelection(); battle.render(); } });
 Object.assign(window, { sparring: { store, battle, games: () => games } }); /* for page-test.mjs */ loadBuiltInPrintedText();
-if (__ART_FILE__) fetch("art.json").then((r) => r.json()).then((x) => { Object.assign(__BUILT_IN_CARD_ART__ as Record<string, string>, x); if (store.game) battle.render(); }).catch(() => undefined); /* without them the drawn cards stay */
+if (__ART_FILE__) for (let i = 0; i < __ART_FILE__; i++) fetch(`art/${i}.json`).then((r) => r.json()).then((x) => { Object.assign(__BUILT_IN_CARD_ART__ as Record<string, string>, x); if (store.game) battle.render(); }).catch(() => undefined); /* without them the drawn cards stay */
 root.lang = "it"; paint(); showHome();
 if (__ONLINE__) { window.alert = (m?: unknown) => { const e = document.createElement("p"); e.className = "sp-toast"; e.role = "alert"; e.textContent = String(m); document.body.append(e); setTimeout(() => e.remove(), 8000); }; void cloud.open(() => games, (all) => { games = all; keep.set("games", games); if (!store.game && document.querySelector("#setup")) showHome(); }); void shelf.open(() => { if (!store.game && document.querySelector("#setup")) showHome(); }); }
 setTimeout(() => wake().catch((e) => { const b = document.querySelector("#go"); if (b) b.textContent = "Il bot non si è caricato"; note = `Il bot non si è caricato: ${e instanceof Error ? e.message : String(e)}. Ricarica la pagina.`; if (!store.game) showHome(); }), 30);

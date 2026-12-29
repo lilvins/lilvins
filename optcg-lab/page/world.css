@@ -5,6 +5,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,"Se
 h1,h2,h3,dd,.pos,.fig b{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
 h1{font-size:clamp(40px,7vw,60px)}h2{font-size:30px;margin-bottom:12px}h3{font-size:20px;margin-bottom:8px}p{margin:0 0 12px;max-width:66ch}small{color:var(--soft);font-size:14px}
 a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--red);outline-offset:2px}.sea :focus-visible,.mat :focus-visible{outline-color:var(--straw)}
+nav{background:#08434d;color:var(--foam)}nav div{max-width:1080px;margin:auto;padding:8px max(16px,4vw);display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}nav a{font-weight:600;padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}nav a:last-child{margin-left:auto;background:var(--straw);color:#13292d;padding:10px 16px;border-radius:6px}nav :focus-visible{outline-color:var(--straw)}
+.jobs{display:block;margin:0}.jobs div{padding:12px 0;border-bottom:1px solid var(--rule)}.jobs dt{font-size:18px;font-weight:600;color:var(--ink)}.jobs dd{font:400 16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;color:var(--soft);max-width:70ch}
 .in{max-width:1080px;margin:auto;padding:28px max(16px,4vw)}
 .sea{background:var(--sea);color:var(--foam)}.sea small{color:#b5d5d4}.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,260px);gap:32px;align-items:center;padding-block:36px}
 .big{font-size:20px;margin:12px 0 20px}dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0 0 20px}dt{font-size:15px;color:#b5d5d4}dd{font-size:44px;color:var(--straw)}dd.word{font-size:34px;padding-top:8px}
