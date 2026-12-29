@@ -1,0 +1,39 @@
+# La scuderia dei drink
+
+Richiesta dell'utente, 29 dicembre 2026: 3-4 bot con nomi di drink, costruiti e gestiti da una chat sola, per salire in ranked contro i 162 che ci sono già. Stessa rete, stesso pilota, 1500 punti e zero partite alla partenza. Strumento: `drink.py`.
+
+## Che cosa si vede nella ladder
+
+Dati: le 2.430 partite della maratona e le 18 delle finali. Attenzione: la maratona è stata giocata con l'errore del mulligan (la prima mano era vuota e si cambiava quasi sempre), corretto solo dalle finali in poi.
+
+- **Chi c'è in alto.** Nei primi 32: Rocks 9, Franky 6, Buggy 5, poi Luffy OP13-001 e ST10-002 con 2, altri otto Leader con 1. Tre Leader fanno 20 posti su 32.
+- **Quanto vincono**, specchi esclusi: Rocks 163 su 232 (70% [64, 76]), Franky 124 su 194 (64% [57, 70]), Buggy 175 su 276 (63% [58, 69]).
+- **Fra loro:** Rocks e Buggy 25 a 29, Rocks e Franky 17 a 11, Franky e Buggy 17 a 9. Nessuno dei tre incroci è deciso con questi numeri.
+- **Buggy e Franky vincono presto.** Se finisce entro il turno 11 vincono 71 su 94 e 47 su 55; dal turno 15 in poi 16 su 39 e 9 su 22. **Rocks al contrario**: 20 su 35 entro l'11, 51 su 68 dal 15.
+- **Mani enormi.** All'inizio del turno avversario Rocks ha 9 o più carte in mano nel 62-65% dei casi fra il turno 6 e l'8 e nel 51-54% ai turni 9-10; Buggy nel 47-70% fra il 7 e l'11. Franky quasi mai (8-19%).
+- **Come si difendono.** Rocks non ha counter stampati (0,7k in tutta la mano): vive di Eventi da +2000 (1,8 in mano). Buggy ne ha 10k, e dal turno 8 ha in campo 3-4 corpi da 7000. Franky ha 3 corpi di costo 5 o meno.
+- **Partite lette mossa per mossa.** Robin EB05-010 batte Rocks attaccando 5-6 volte a turno (il Leader rialza un attaccante): gli Eventi finiscono prima degli attacchi. Bonney EB04-001 batte Buggy in 18-19 turni: a 1 Vita il suo Leader vale 7000 e gli attacchi da 7000 di Buggy non bastano più senza DON!!.
+
+## Dieci idee, scritte prima di provare le liste
+
+Scritte dopo un solo setaccio: la lista più vicina alla media di ognuno dei 108 Leader, 64 partite a testa con la sola rete contro i primi 32 (margine circa 12 punti).
+
+| # | Leader | Perché dovrebbe funzionare | Che cosa teme |
+|---|---|---|---|
+| 1 | Spandam OP18-079 | Aggiunge Vite ogni turno: porta Buggy e Franky oltre il turno 15, dove perdono | Rocks nelle partite lunghe |
+| 2 | Enel OP05-098 | La prima volta che arriva a zero Vite ne rimette una: un attacco letale in più da pagare | I quattro corpi di Buggy nello stesso turno |
+| 3 | Luffy OP13-001 | Ogni DON!! attivo vale +2000 in difesa: gli attacchi da 7000 di Buggy e Franky rimbalzano senza spendere carte | Chi attacca tanto e piccolo; è già giocato da 4 bot |
+| 4 | Bonney EB04-001 | Leader da 7000 in difesa a 1 Vita, il punto esatto di forza di Buggy | Rocks: Shiki e Newgate superano 9000 |
+| 5 | Linlin OP17-099 | Ogni attacco del Leader toglie una carta o dà una Vita: allunga e logora | Rocks, che di carte ne ha troppe |
+| 6 | Crocodile ST38-001 con 4 Hancock EB05-028 | Hancock toglie 4 carte a chi ne ha 9: Rocks e Buggy ci arrivano due volte su tre | Franky, che non ha mai 9 carte |
+| 7 | Rocks con 4 Hancock | La stessa carta nello specchio, l'incrocio più frequente in alto (9 su 32) | Perde un pezzo della sinergia: Hancock non è Rocks Pirates |
+| 8 | Robin EB05-010 | Più attacchi di quanti Eventi ha Rocks | Le partenze veloci di Franky |
+| 9 | Sabo OP13-004 | Loki toglie i Personaggi piccoli di Franky, Luffy da 8 entra con Rush: chiude prima lui | Mani piene di counter di Buggy |
+| 10 | Hancock OP14-041 con 4 Hancock EB05-028 | Pesca quando un Trigger mette in campo un Personaggio, e ha la stessa carta contro le mani grandi | Mazzo lento, poche rimozioni sui 7000 |
+
+## Come si decide, scritto prima
+
+1. **Setaccio, sola rete**, contro i primi 32 della maratona con le loro liste e i loro gusti, tutti con lo stesso peso; stesse mescolate per tutte le liste, metà da primo. Serve solo a scartare: i suoi numeri non si riportano come forza.
+2. **Prova col pilota del mondo** (piani di turno, livello massimo) sulle poche liste rimaste.
+3. **Conferma**: al massimo 5 mazzi, Leader diversi, lista bloccata, seme estratto al momento, una volta sola, 160 partite a testa col pilota del mondo contro lo stesso campo. Un mazzo **regge** se il suo intervallo, corretto per il numero di mazzi (Bonferroni), sta tutto sopra il 50%. Si iscrivono i migliori 4 anche se non reggono tutti, dicendolo.
+4. Si riporta anche chi va peggio del previsto.
