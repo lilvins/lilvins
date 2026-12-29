@@ -6,7 +6,7 @@
 
 **Attenzione, per tutti**
 - Il mondo è già nato nell'archivio: non rilanciare `tick.py born`, si va avanti con `next`.
-- Lo sparring online è ancora quello del commit 967321d: le modifiche al bot arrivate dopo sul ramo comune non sono nel sito.
+- Quale versione dello sparring è online lo dice `SITO.md` (punto 2 della pubblicazione): le modifiche al bot non ancora misurate non ci sono.
 
 **Per "Replay chiari"**: `#watch-ID` oggi mostra solo Vite e turno, funzione `watch` in `page/mondo.ts`. È la vostra.
 
