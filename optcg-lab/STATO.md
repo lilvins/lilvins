@@ -132,3 +132,4 @@ Avviata il 29 dicembre 2026 su scelta dell'utente anche se la fase 3 non è supe
 - La lista finalista è una sola, scelta prima della misura finale: 10.000 partite per lei e 10.000 per la lista di partenza, su un seme mai usato, una volta sola.
 - Superato se la differenza contro i sei avversari affidabili (Rocks, Buggy, Luffy ST10, Luffy OP13, Robin, Law) ha l'intervallo al 95% tutto sopra lo zero. Riportiamo anche la differenza contro tutto il campo.
 - Pilota: la rete senza ricerca, da entrambe le parti. Un miglioramento vale per come gioca il bot; va confermato con partite vere.
+- Dopo circa un'ora, prima di qualunque misura finale, la ricerca è ripartita: la lista di partenza è ora quella del 1º posto al regional di Parigi (12 dicembre 2026), che differisce per una sola carta dalla precedente. Criterio invariato, seme finale nuovo.

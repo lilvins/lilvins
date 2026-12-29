@@ -11,6 +11,7 @@ import { downloadText } from "../../../packages/web/src/dom.js";
 import * as skin from "../../../packages/web/src/board-skin.js";
 import { META, LEADERS } from "../meta.js";
 import { FIELD } from "../imagine.js";
+import { FIXED } from "./lists.js";
 import { cardName } from "./say.js";
 
 declare const __BOT_SOURCE__: string; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
@@ -74,10 +75,10 @@ function start() {
   let mine: DeckManifest; note = "";
   try {
     if (choice.mine === "own") { const d = parseDeckList(choice.list), v = validateDeck(d); if (!FIELD[d.leader]) throw new Error("Per ora il bot conosce solo i dieci Leader dell'elenco: il tuo mazzo deve usarne uno."); if (v.errors.length) throw new Error(v.errors.join(" ")); mine = { id: "CUSTOM-ME", leader: d.leader, cards: d.cards }; }
-    else mine = { id: "CUSTOM-ME", leader: choice.mine, cards: META[choice.mine]!.list };
+    else mine = { id: "CUSTOM-ME", leader: choice.mine, cards: FIXED[choice.mine] ?? META[choice.mine]!.list };
   } catch (e) { note = e instanceof Error ? e.message : String(e); return showHome(); }
   const l = choice.theirs === "meta" ? pickBy(LEADERS.map((x) => [x, __SHARE__[x] ?? 0.02])) : choice.theirs, f = FIELD[l]!, at = Number(pickBy(f.map(([n], i) => [String(i), n])));
-  const seed = [...crypto.getRandomValues(new Uint32Array(2))].map((x) => x.toString(16)).join(""), config: MatchConfig = { p1Deck: "CUSTOM-ME", p2Deck: "CUSTOM-BOT", p1CustomDeck: mine, p2CustomDeck: { id: "CUSTOM-BOT", leader: l, cards: f[at]![1] }, p1Controller: "human", p2Controller: "scorer", seed, startingPlayer: choice.first === "me" ? "p1" : choice.first === "bot" ? "p2" : Math.random() < 0.5 ? "p1" : "p2" };
+  const seed = [...crypto.getRandomValues(new Uint32Array(2))].map((x) => x.toString(16)).join(""), config: MatchConfig = { p1Deck: "CUSTOM-ME", p2Deck: "CUSTOM-BOT", p1CustomDeck: mine, p2CustomDeck: { id: "CUSTOM-BOT", leader: l, cards: FIXED[l] ?? f[at]![1] }, p1Controller: "human", p2Controller: "scorer", seed, startingPlayer: choice.first === "me" ? "p1" : choice.first === "bot" ? "p2" : Math.random() < 0.5 ? "p1" : "p2" };
   keep.set("choice", choice); sit({ id: seed, at: new Date().toISOString(), save: { version: 1, config, actions: [] }, me: "p1", level: choice.level, bot: __BOT__.name, result: null });
 }
 /** Share of wins with its 95% interval (Wilson). */
