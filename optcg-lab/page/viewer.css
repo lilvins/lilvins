@@ -1,0 +1,2 @@
+.rv{--bg:light-dark(#fff,#071d22);--ink:light-dark(#10262b,#eef6f5);--soft:light-dark(#4d666b,#9db8ba);--rule:light-dark(#d3dfe0,#1d444b);--sea:#0b5561;--foam:#e9f6f4;--red:light-dark(#c9241b,#ff7a6b);--straw:#f5cf4a;color:var(--ink);font:400 16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.rv-table{background:var(--sea);border-radius:8px;padding:12px}

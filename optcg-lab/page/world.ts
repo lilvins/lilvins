@@ -1,7 +1,6 @@
 // The page of the world of bots: the ranking, one bot at a time, and every match played again on the engine with both hands open. Reads world.json and cups/N.json, written by colony_pack.py.
-import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
-import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
-import { cardName, say } from "./say.js"; import { tells } from "./seen.js";
+import type { PlayerId } from "@one-piece-sim/protocol";
+import { cardName } from "./say.js"; import { rerun, tale, type Tale } from "./tale.js"; import { mountViewer, type Viewer } from "./viewer.js";
 declare const __ART__: Record<string, string>; declare const __ART_FILES__: number;
 type List = Record<string, number>; type Row = [cup: number, k: number, round: string, a: string, b: string, first: 0 | 1, won: -1 | 0 | 1, turns: number, lifeA: number, lifeB: number];
 interface Bot { id: string; name: string; leader: string; style: string; level: string; trust?: number; says: string[]; deck: List; elo: number; off: number; hist: number[]; w: number; n: number; titles: number; finals: number; start: { first: [number, number]; second: [number, number] }; foes: Record<string, [number, number]>; did: Record<string, number>; curve: Record<string, [string, number][]> }
@@ -51,43 +50,22 @@ function cup(n: number) {
 
 // ---- one match, played again on the engine
 const packs = new Map<number, Promise<{ id: string; moves: (number | string)[] }[]>>();
-interface Step { s: GameState; text: string; who: PlayerId; hot: string[]; turn: number }
-function replay(m: Row, id: string, moves: (number | string)[]): Step[] {
-  const [a, b] = [by.get(m[3])!, by.get(m[4])!], deck = (x: Bot) => ({ leader: x.leader, cards: Object.entries(x.deck).flatMap(([c, k]) => Array<string>(k).fill(c)) }), name = { p1: a.name, p2: b.name };
-  let s = createGame({ gameId: "g", p1: deck(a), p2: deck(b), seed: id, startingPlayer: m[5] ? "p2" : "p1" } as any) as GameState; const out: Step[] = [{ s, text: "Mani iniziali", who: s.activePlayer, hot: [], turn: 0 }];
-  for (const x of moves) {
-    const me = s.activePlayer, foe = name[me === "p1" ? "p2" : "p1"], L = getLegalActions(s, me), act: LegalAction = typeof x === "number" ? L[x]! : findOfferedAction(L, x)!, turn = s.phase === "mulligan" ? 0 : s.turn;
-    const text = tells(say(s, act, "across")).replace(/il tuo Leader/g, `il Leader di ${foe}`).replace(/\(tua\)/g, `di ${foe}`).replace(/ \(obbligata\)/, ""), any = act as any, hot = [any.attackerInstanceId, any.targetInstanceId, any.cardInstanceId, any.blockerInstanceId, any.sourceInstanceId, any.option?.card?.instanceId].filter(Boolean);
-    s = applyOfferedAction(s, toGameAction(act, s.revision), act).state; out.push({ s, text, who: me, hot, turn });
-  }
-  return out;
+function retell(m: Row, id: string, moves: (number | string)[]): Tale {
+  const deck = (x: Bot) => ({ leader: x.leader, cards: Object.entries(x.deck).flatMap(([c, k]) => Array<string>(k).fill(c)) }); return tale(rerun({ p1: deck(by.get(m[3])!), p2: deck(by.get(m[4])!), seed: id, startingPlayer: m[5] ? "p2" : "p1" }, moves));
 }
+let view: Viewer | null = null;
 async function match(m: Row, side: string) {
   const [a, b] = [by.get(m[3])!, by.get(m[4])!], low: PlayerId = side === b.id ? "p2" : "p1", high: PlayerId = low === "p1" ? "p2" : "p1", who = { p1: a, p2: b };
   app.innerHTML = `<div class="game"><header><p><a href="#bot-${who[low].id}">${esc(who[low].name)}</a> contro <a href="#bot-${who[high].id}">${esc(who[high].name)}</a><small><a href="#cup-${m[0]}">Coppa ${m[0] + 1}</a>, ${stage(m[2]).toLowerCase()}</small></p></header><p class="wait">Rigioco la partita…</p></div>`;
-  let steps: Step[]; try { if (!packs.has(m[0])) packs.set(m[0], fetch(`cups/${m[0]}.json`).then((r) => { if (!r.ok) throw new Error(`file della coppa non trovato (${r.status})`); return r.json(); })); const g = (await packs.get(m[0])!)[m[1]]!; steps = replay(m, g.id, g.moves); }
+  let t: Tale; try { if (!packs.has(m[0])) packs.set(m[0], fetch(`cups/${m[0]}.json`).then((r) => { if (!r.ok) throw new Error(`file della coppa non trovato (${r.status})`); return r.json(); })); const g = (await packs.get(m[0])!)[m[1]]!; t = retell(m, g.id, g.moves); }
   catch (e) { packs.delete(m[0]); const w = app.querySelector(".wait"); if (w) w.textContent = `Non riesco a rigiocare la partita: ${e instanceof Error ? e.message : String(e)}`; return; }
-  if (!app.querySelector(".wait")) return; // gone elsewhere in the meantime
-  app.querySelector(".wait")!.outerHTML = `<div class="mat"><div id="up"></div><p id="said" role="status"></p><div id="down"></div></div><div class="ctl"><input type="range" id="at" min="0" max="${steps.length - 1}" value="0" aria-label="Mossa"><div><button type="button" id="pt">Turno prima</button><button type="button" id="pm">Indietro</button><button type="button" id="play" class="main">Guarda</button><button type="button" id="nm">Avanti</button><button type="button" id="nt">Turno dopo</button><label>Velocità <select id="pace"><option value="1600">Lenta</option><option value="900" selected>Normale</option><option value="350">Rapida</option></select></label></div></div><ol class="log" id="log"></ol>`;
-  let at = 0, timer = 0; const pause = () => { clearTimeout(timer); timer = 0; const p = app.querySelector("#play"); if (p) p.textContent = "Guarda"; }; stop = pause;
-  const half = (s: GameState, p: PlayerId, hot: Set<string>) => {
-    const x = s.players[p], c = (k: { instanceId: string; cardNumber: string; rested?: boolean; attachedDon?: readonly unknown[] }) => pic(k.cardNumber, k.attachedDon?.length ? `+${k.attachedDon.length}` : "", `${k.rested ? "rest" : ""} ${hot.has(k.instanceId) ? "hot" : ""}`), b = who[p];
-    const rows = [`<div class="hand">${x.hand.map((k) => c(k as any)).join("") || "<em>Mano vuota</em>"}</div>`, `<div class="field">${pic(x.leaderCardNumber, x.leaderAttachedDon.length ? `+${x.leaderAttachedDon.length}` : "", `lord ${x.leaderRested ? "rest" : ""} ${hot.has(`${p}-leader`) ? "hot" : ""}`)}${x.stage ? c(x.stage as any) : ""}<i></i>${x.board.map((k) => c(k as any)).join("")}</div>`]; if (p === low) rows.reverse();
-    return `<p class="stat"><b>${esc(b.name)}</b> <span>${x.life.length} ${x.life.length === 1 ? "Vita" : "Vite"}</span> <span>${x.activeDon.length} DON!! attivi</span> <span>${x.restedDon.length} riposati</span> <span>${x.hand.length} in mano</span> <span>${x.deck.length} nel mazzo</span></p>${rows.join("")}`;
-  };
-  const show = () => {
-    const t = steps[at]!, hot = new Set(t.hot), end = at === steps.length - 1; $("#up").innerHTML = half(t.s, high, hot); $("#down").innerHTML = half(t.s, low, hot); $<HTMLInputElement>("#at").value = String(at);
-    const done = end ? (m[6] < 0 ? " Partita non finita." : ` Vince ${who[m[6] ? "p2" : "p1"].name}.`) : ""; $("#said").innerHTML = `<b>${t.turn ? `Turno ${t.turn}` : "Inizio"}</b> ${at ? `${esc(who[t.who].name)}: ` : ""}${esc(t.text)}.${esc(done)}`;
-    const now = app.querySelector("#log .now"); now?.classList.remove("now"); const li = app.querySelector<HTMLElement>(`#log [data-i="${at}"]`); if (li) { li.classList.add("now"); const g = $("#log"); g.scrollTop = li.offsetTop - g.offsetTop - g.clientHeight / 2; } if (end) pause();
-  };
-  let seen = -1; $("#log").innerHTML = steps.map((t, i) => { if (!i) return ""; const h = t.turn !== seen ? `<li class="turn">${t.turn ? `Turno ${t.turn}, tocca a ${esc(who[t.who].name)}` : "Mani iniziali"}</li>` : ""; seen = t.turn; return `${h}<li data-i="${i}" class="${t.who === low ? "low" : "high"}"><button type="button">${esc(who[t.who].name)}: ${esc(t.text)}</button></li>`; }).join("");
-  const go = (i: number) => { at = Math.max(0, Math.min(steps.length - 1, i)); show(); }, tick = () => { timer = window.setTimeout(() => { go(at + 1); if (at < steps.length - 1 && timer) tick(); }, Number($<HTMLSelectElement>("#pace").value)); };
-  $("#play").onclick = () => { if (timer) return pause(); if (at === steps.length - 1) at = 0; $("#play").textContent = "Pausa"; tick(); }; $("#pm").onclick = () => { pause(); go(at - 1); }; $("#nm").onclick = () => { pause(); go(at + 1); }; $("#at").oninput = (e) => { pause(); go(Number((e.target as HTMLInputElement).value)); };
-  $("#nt").onclick = () => { pause(); const i = steps.findIndex((t, j) => j > at && t.turn > steps[at]!.turn); go(i < 0 ? steps.length - 1 : i); }; $("#pt").onclick = () => { pause(); const t = steps[Math.max(0, at - 1)]!.turn; go(steps.findIndex((x) => x.turn === t)); };
-  $("#log").onclick = (e) => { const li = (e.target as HTMLElement).closest<HTMLElement>("[data-i]"); if (li) { pause(); go(Number(li.dataset.i)); } }; show(); Object.assign(window, { world: { steps, go } }); // for world-test.mjs
+  const w = app.querySelector(".wait"); if (!w) return; // gone elsewhere in the meantime
+  const box = document.createElement("div"); w.replaceWith(box); view = mountViewer(box, { tale: t, cast: { p1: { name: a.name }, p2: { name: b.name } }, low, art: (n) => art[n] ?? "", open: enlarge }); const mine = view; stop = () => { mine.destroy(); if (view === mine) view = null; };
+  Object.assign(window, { replay: { tale: t, view } }); // for the tests
 }
 const big = document.querySelector<HTMLDialogElement>("#big")!; big.onclick = () => big.close();
-document.addEventListener("click", (e) => { const c = (e.target as HTMLElement).closest<HTMLElement>("[data-card]"); if (!c) return; const n = c.dataset.card!; big.innerHTML = `${img(n)}<button type="button">Chiudi</button>`; big.showModal(); });
+function enlarge(n: string) { big.innerHTML = `${img(n)}<button type="button">Chiudi</button>`; big.showModal(); }
+document.addEventListener("click", (e) => { const c = (e.target as HTMLElement).closest<HTMLElement>("#world [data-card]"); if (c) enlarge(c.dataset.card!); });
 // ---- the other parts of the site
 interface Job { title: string; text: string } type Jobs = { updated: string; groups: { name: string; jobs: Job[] }[] };
 async function jobs() {
@@ -115,5 +93,5 @@ function route() {
 }
 try {
   const r = await fetch("world.json"); if (!r.ok) throw new Error(`dati non trovati (${r.status})`); W = await r.json(); by = new Map(W.bots.map((b) => [b.id, b])); addEventListener("hashchange", route); route();
-  for (let i = 0; i < __ART_FILES__; i++) fetch(`art/${i}.json`).then((r) => r.json()).then((x) => { Object.assign(art, x); document.querySelectorAll<HTMLImageElement>("#world img[data-n]").forEach((i) => { i.src = art[i.dataset.n!] ?? i.src; }); }).catch(() => undefined); // without them the drawn cards stay
+  for (let i = 0; i < __ART_FILES__; i++) fetch(`art/${i}.json`).then((r) => r.json()).then((x) => { Object.assign(art, x); document.querySelectorAll<HTMLImageElement>("#world img[data-n]").forEach((i) => { i.src = art[i.dataset.n!] ?? i.src; }); view?.refresh(); }).catch(() => undefined); // without them the drawn cards stay
 } catch (e) { app.innerHTML = `<p class="in">Non riesco a caricare il mondo: ${esc(e instanceof Error ? e.message : String(e))}. Ricarica la pagina.</p>`; }
