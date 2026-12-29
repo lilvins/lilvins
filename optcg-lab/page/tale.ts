@@ -213,3 +213,9 @@ export function tale(moves: Move[]): Tale {
   }
   const end = moves.at(-1)!.after; return { moves, plays, turns, winner: end.winner, end };
 }
+/** The tale as if only the first `n` moves had been made, for a match still on air: the plays whole by then ("start" is always there), and nothing of what comes after. The plays are those of `t`: nothing is worked out again on the engine. */
+export function upTo(t: Tale, n: number): Tale {
+  if (n >= t.moves.length) return t; const cut = t.plays.findIndex((p) => p.last >= n), plays = cut < 0 ? t.plays : t.plays.slice(0, Math.max(1, cut)), z = plays.at(-1)!, now = (q: Seat) => z.to.players[q].life.length;
+  const turns = t.turns.filter((x) => x.first <= z.n).map((x): Turn => (x.last < z.n ? x : { ...x, last: z.n, life: { p1: [x.life.p1[0], now("p1")], p2: [x.life.p2[0], now("p2")] } }));
+  return { moves: t.moves.slice(0, z.last + 1), plays, turns, winner: null, end: z.to };
+}
