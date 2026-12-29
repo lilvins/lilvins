@@ -19,7 +19,7 @@ export interface SearchOptions {
 export interface Mind {
   /** the odds of my moves, after the plans for this match */ odds?(probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId): number[];
   /** how much I like a move, whatever it is worth */ like?(s: GameState, me: PlayerId, off: readonly LegalAction[]): ((a: LegalAction) => number) | undefined;
-  /** moves this close to the best, on the scale the bot chooses by (natural-log units of its odds), are as good */ near: number;
+  /** moves this close to the best after looking ahead, on the scale `worth` gives, are as good */ near: number; /** the same where only the network's odds are read, in natural-log units */ nearNet: number;
 }
 /** The place of the best score, or of the best liked among those within `near` of it. */
 export function pick(score: readonly number[], like: readonly number[] | undefined, near: number): number {
@@ -63,7 +63,7 @@ export async function think(net: Player, s: GameState, own: List, seed: string, 
   const near = opt.lethal > 0 && s.phase === "main" && s.turnPlayerId === viewer && me.board.filter((c) => !c.rested).length + (me.leaderRested ? 0 : 1) > foe.life.length;
   const tried = order.filter((i, k) => k < 1 || (k < opt.moves && root.probs[i]! >= opt.floor));
   const others = near ? order.filter((i) => !tried.includes(i) && off[i]!.type !== "pass") : [];
-  if (s.phase === "mulligan" || tried.length + others.length < 2 || (!near && root.probs[best0]! >= opt.sure)) return { action: off[like ? pick(Array.from(root.probs, (p) => Math.log(Math.max(p, 1e-6))), off.map(like), mind!.near) : best0]!, offered: off, root };
+  if (s.phase === "mulligan" || tried.length + others.length < 2 || (!near && root.probs[best0]! >= opt.sure)) return { action: off[like ? pick(Array.from(root.probs, (p) => Math.log(Math.max(p, 1e-6))), off.map(like), mind!.nearNet) : best0]!, offered: off, root };
   counts.searched++; if (opt.hand && root.feat) guess ??= net.hands?.guess(root.feat);
   const k = knowledge(s, viewer, legal, opt.recall > 0), w = listWeights(foe.leaderCardNumber, k.seen), got = new Map([...tried, ...others].map((i) => [i, [] as number[]])); let world = 0;
   const look1 = async (which: number[], n: number) => {
