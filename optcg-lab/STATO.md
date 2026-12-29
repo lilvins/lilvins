@@ -232,6 +232,12 @@ Nota, scritta a misura in corso (memoria del fondo): gira su una copia del codic
 
 Corretto anche il bot senza memoria, cioè quello online: una copia che esce vale come quella nota, e se una carta esce coperta dalla mano il bot dimentica quelle che conosceva. Un umano ne saprebbe un po' di più, ma così la regola 1 è rispettata. `memory-test.ts` ha due casi fissi: con il codice di prima falliscono entrambi.
 
+**Le due ricerche del turno 3 in cui è passato OP18-027** (`what-if.ts`, 1.500 posizioni immaginate per scelta, portate fino in fondo con la sola rete da entrambe le parti, senza calcolo; differenza rispetto alla carta presa in partita):
+- prima ricerca: preso OP18-076, 63,3%; OP18-027 +2,0 ±2,8, non deciso;
+- seconda ricerca: presa la carta scelta in partita, 63,7%; OP18-027 −5,4 ±2,7, quindi peggio.
+
+È una sola partita e vale per questo modo di giocare: chi pianifica meglio i turni da 5, 7 e 9 DON!! potrebbe ricavarne di più. Il modo di scegliere nelle ricerche non è stato toccato.
+
 ## Il mondo vivo (29 dicembre 2026)
 
 Non più stagioni fatte in anticipo: `world/tick.py` fa andare avanti una ladder un'ora alla volta, e il sito la mostra a orario. 162 bot, tutti i 108 Leader, 26 deck builder, 20 gruppi. Formati in `world/DATI.md`, giro in `world/GIRO.md`.
@@ -306,6 +312,8 @@ Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e
 - Il debole è più debole di prima (−4,5 punti, da −6,9 a −2,1); il medio è uguale (+0,1, da −2,0 a +2,3).
 - Restano 5 casi, fra forte, medio e debole, di turno chiuso con l'avversario a 0 Vite e un attacco possibile: li ho guardati, sono scelte della rete e non difetti.
 - Limiti: gioca la sola rete, senza stili; i difetti rari (mano tenuta, counter sprecato, letale non visto) scattano in media meno di 0,25 volte a partita sul totale dei deboli, perché li ha solo una parte dei bot e ci vuole l'occasione. La misura è stata fatta con le liste di prima dell'unione, che comprendevano poche liste ora vietate.
+- **Ripetuta dopo l'unione, con le regole corrette e le liste legali** (600 partite, seme 1b660d15a5b374a1): medio −7,3 (±3,2) dal forte, debole −16,8 (±4,2), medio meno debole 9,5 (da 6,1 a 12,9). Assurde a partita: forte 0,07, medio 0,12, debole 0,20, debole a caso 0,62. Regge.
+- Quella ripetizione ha trovato un crash (`MISSING_CARD`): "spreca i counter" guardava la potenza di un Personaggio attaccato e già uscito dal campo. Corretto; le 600 partite sono poi finite tutte, e le 184 già giocate nelle due parti interrotte sono identiche. `faults-test.ts` ora lo controlla.
 - **Un lettore alla cieca non li distingue ancora:** su 8 partite di bot deboli ha riconosciuto il sistema (difetti o caso) in 5. Troppo poche per dire qualcosa. "Sembrano persone" resta un'opinione, "fanno meno assurdità" è misurato.
 - Provati e scartati: "usa i counter troppo presto" da solo non cambiava quasi nulla (0,3 volte a partita), perché la rete difende già presto di suo; ora sta insieme a "scarta il counter più grosso".
 

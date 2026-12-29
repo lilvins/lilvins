@@ -26,13 +26,13 @@ def study(D, tau, trust=1.0, noise=None):
         s2 = float((D["sd"][two] ** 2 * (D["seen"][two] - 1)).sum() / max((D["seen"][two] - 1).sum(), 1)); base = np.zeros(n); order = np.lexsort((-p, D["row"])); top = order[np.unique(D["row"][order], return_index=True)[1]]; base[:] = q[top]
         diff = q - base[D["row"]]; t2 = max(float((diff[two] ** 2 - s2 / D["seen"][two]).mean()), 1e-5); noise = (s2, t2)
     s2, t2 = noise; own = np.where(two, (s2 * 4 + D["sd"] ** 2 * (D["seen"] - 1)) / (4 + np.maximum(D["seen"] - 1, 0)), s2); trustful = t2 / (t2 + own / np.maximum(D["seen"], 1)); D["adv"] = (a * trustful).astype(np.float32)
-    w = p ** trust * np.exp(np.clip(D["adv"] / tau, -6, 6)); w = np.where(ok, w, 0); D["tgt"] = np.where(ok, w / np.maximum(per(D, w), 1e-30)[D["row"]] * mass[D["row"]], D["prior"]).astype(np.float32); D["taught"] = some
-    # The odds of the tried moves are shared out again; those of the rest stay.
+    w = (p ** trust + np.where(D["why"][D["row"]] == 3, 0.1, 0.003)) * np.exp(np.clip(D["adv"] / tau, -6, 6)); w = np.where(ok, w, 0); D["tgt"] = np.where(ok, w / np.maximum(per(D, w), 1e-30)[D["row"]] * mass[D["row"]], D["prior"]).astype(np.float32); D["taught"] = some
+    # The odds of the tried moves are shared out again; those of the rest stay. A little is added to each, more for a verified correction: it must be able to win over a move the network is sure of.
     s = per(D, D["tgt"]); D["tgt"] = (D["tgt"] / s[D["row"]]).astype(np.float32); return noise
 def gather(D, ix, C):
     ro, rc = (np.concatenate([np.arange(D[a][i], D[a][i] + D[b][i]) for i in ix]) for a, b in (("o0", "no"), ("c0", "nc"))); m = len(ix); z = np.zeros(m, np.float32); f = lambda a: np.ascontiguousarray(a.astype(np.float32))
     far = np.isfinite(D["far"][ix]); v = np.where(np.isfinite(D["v"][ix]), D["v"][ix], 0); goal = np.where(far, (1 - C["far"]) * v + C["far"] * np.nan_to_num(D["far"][ix]), v)
-    wv = np.where(D["taught"][ix], np.where(far, C["value_far"], 1.0), 0.0) * C["value"]; wt = np.where(D["taught"][ix], np.where(D["why"][ix] == 3, C["fix"], 1.0), C["hold"])
+    wv = np.where(far, C["value_far"], np.isfinite(D["v"][ix])) * C["value"]; wt = np.where(D["taught"][ix], np.where(D["why"][ix] == 3, C["fix"], 1.0), C["hold"])
     return dict(glob=f(D["glob"][ix]), nc=np.ascontiguousarray(D["nc"][ix]), ci=np.ascontiguousarray(D["ci"][rc]), cn=f(D["cn"][rc]), no=np.ascontiguousarray(D["no"][ix]), oi=np.ascontiguousarray(D["oi"][ro]), on=f(D["on"][ro]), pick=np.zeros(m, np.int32), old=z, adv=z, ret=f(goal), wp=z, wv=f(wv), wt=f(wt), teach=f(D["tgt"][ro]))
 def batches(D, ix, C, micro=64): ix = ix[np.argsort((D["nc"] + D["no"])[ix], kind="stable")]; return [gather(D, ix[b:b + micro], C) for b in range(0, len(ix), micro)], ix
 def marks(tr, D, C, ten=10):
@@ -45,7 +45,7 @@ def marks(tr, D, C, ten=10):
     b0, b1, bt = best(D["prior"]), best(pi), best(np.where(ok, np.exp(np.clip(D["adv"] * 50, -20, 20)), 0)); soft, hard, r = 50 * (worth(pi) - worth(D["prior"])), 50 * (q[b1] - q[b0]), {}
     far = np.isfinite(D["far"]); hold = ~T; kl = per(D, np.where(D["prior"] > 1e-9, D["prior"] * (np.log(np.maximum(D["prior"], 1e-9)) - np.log(np.maximum(pi, 1e-9))), 0))
     for name, w in (("all", T), ("ten", T & (D["lead"] < ten)), ("others", T & (D["lead"] >= ten))):
-        if w.sum() > 20: k = w.sum() ** .5; r[name] = dict(n=int(w.sum()), gain=round(float(soft[w].mean()), 3), pm=round(float(1.96 * soft[w].std() / k), 3), first=round(float(hard[w].mean()), 3), first_pm=round(float(1.96 * hard[w].std() / k), 3), agrees=round(float((b1 == bt)[w].mean()), 4), changed=round(float((b1 != b0)[w].mean()), 4), value=round(float(np.sqrt(np.mean((val - D["v"])[w] ** 2))), 4), value_far=round(float(np.sqrt(np.mean((val - D["far"])[w & far] ** 2))), 4) if (w & far).any() else None)
+        if w.sum() > 20: k = w.sum() ** .5; r[name] = dict(n=int(w.sum()), gain=round(float(soft[w].mean()), 3), pm=round(float(1.96 * soft[w].std() / k), 3), first=round(float(hard[w].mean()), 3), first_pm=round(float(1.96 * hard[w].std() / k), 3), agrees=round(float((b1 == bt)[w].mean()), 4), changed=round(float((b1 != b0)[w].mean()), 4), value=round(float(np.sqrt(np.nanmean((val - D["v"])[w] ** 2))), 4), value_far=round(float(np.sqrt(np.mean((val - D["far"])[w & far] ** 2))), 4) if (w & far).any() else None)
     r["moved"] = round(float(kl[hold].mean()), 5) if hold.any() else None; return r
 if __name__ == "__main__":
     out = os.path.abspath(sys.argv[1]); C = dict(init=os.environ.get("NET", ""), lessons="", minibatch=512, micro=64, lr=3e-5, epochs=1.0, tau=0.03, trust=1.0, value=1.0, value_far=2.0, far=0.5, fix=2.0, hold=1.0, anchor=0.0, max_grad=0.5, slow=0.01, test=0.12, window=200000, threads=3, marks=1, note="", mark_every=0)
@@ -55,12 +55,24 @@ if __name__ == "__main__":
     pack = fast.Pack(C["init"] + "/scorer-model.json"); base = pack.w.copy(); m, v, mean, steps, used = np.zeros_like(pack.w), np.zeros_like(pack.w), pack.w.copy(), 0, {}
     if os.path.exists(state): z = np.load(state, allow_pickle=True); pack.w[:], m[:], v[:], mean[:], steps, used = z["w"], z["m"], z["v"], z["mean"], int(z["steps"]), json.loads(str(z["used"]))
     files = sorted((f for d in C["lessons"].split(",") for f in glob.glob(d + "/*.json")), key=os.path.getmtime); got, n = [], 0
-    for f in reversed(files): d = load(f); got.append((f, d)); n += len(d["nc"]); 
+    for f in reversed(files): # the newest `window` decisions: older lessons were given with older networks and older rules
+        if n < C["window"] or "/fix-" in f: d = load(f); got.append((f, d)); n += len(d["nc"])
     got = got[::-1]; D = join([d for _, d in got]); test = held(D, C["test"]); noise = study(D, C["tau"], C["trust"])
     sub = lambda w: join([{k: (x[w] if len(x) == len(D["nc"]) else x[np.repeat(w, D["no"])] if len(x) == len(D["row"]) else x[np.repeat(w, D["nc"])]) for k, x in D.items() if k not in ("c0", "o0", "row")}])
     T, D = sub(test), sub(~test); N = len(D["nc"]); tr = fast.Trainer(pack, C["threads"]); rng = np.random.default_rng(steps + 1)
     log(f"{N} decisions to learn from ({int(D['taught'].sum())} lessons, {int((D['why'] == 3).sum())} corrections), {len(T['nc'])} held out | between deals a difference varies by {noise[0]**.5*50:.1f} points, the true ones by {noise[1]**.5*50:.1f}")
     if C["marks"]: log(f"step {steps} before {json.dumps(marks(tr, T, C))}")
+    F = [load(f) for d in C["lessons"].split(",") for f in glob.glob(d + "/held/*.json")]; F = join(F) if F else None
+    if F is not None: study(F, C["tau"], C["trust"], noise)
+    def fixes(when):
+        """Verified corrections of games never trained on: how often the network now likes the better move best."""
+        if F is None: return
+        B, ix = batches(F, np.arange(len(F["nc"])), C, 128); at = hit = 0
+        for (l, _), b in zip(tr.eval(B), B):
+            k = 0
+            for n in b["no"]: i = ix[at]; o = F["o0"][i]; hit += int(np.nanargmax(np.where(F["seen"][o:o + n] > 0, F["q"][o:o + n], np.nan)) == np.argmax(l[k:k + n])); k += n; at += 1
+        log(f"step {steps} {when}: {hit} of {at} held-out corrections played as they should")
+    if C["marks"]: fixes("before")
     todo = int(N * C["epochs"] / C["minibatch"]); order = np.concatenate([rng.permutation(N) for _ in range(int(C["epochs"]) + 1)]); t0 = time.time(); S = np.zeros(6); norms = []
     def save(): np.savez(state + ".part.npz", w=pack.w, m=m, v=v, mean=mean, steps=steps, used=json.dumps(used)); os.replace(state + ".part.npz", state); now = pack.w.copy(); pack.w[:] = mean; pack.save(out + "/mean/scorer-model.json"); pack.w[:] = now
     for i in range(todo):
@@ -70,4 +82,4 @@ if __name__ == "__main__":
         if C["mark_every"] and i % C["mark_every"] == C["mark_every"] - 1: now = pack.w.copy(); pack.w[:] = mean; tr.refresh(); log(f"step {steps} mark {json.dumps(marks(tr, T, C))}"); pack.w[:] = now; tr.refresh()
         if i % 200 == 199: save(); log(f"step {steps} ({i+1}/{todo}) | policy {S[5]/200/C['minibatch']:.4f} value {S[1]/200/C['minibatch']:.4f} grad {np.mean(norms[-200:]):.2f} | {np.linalg.norm(mean-base):.2f} from the champion | {time.time()-t0:.0f}s"); S[:] = 0
     save(); now = pack.w.copy(); pack.w[:] = mean; tr.refresh()
-    if C["marks"]: log(f"step {steps} after {json.dumps(marks(tr, T, C))} | {np.linalg.norm(mean-base):.2f} from the champion | {time.time()-t0:.0f}s {C['note']}")
+    if C["marks"]: log(f"step {steps} after {json.dumps(marks(tr, T, C))} | {np.linalg.norm(mean-base):.2f} from the champion | {time.time()-t0:.0f}s {C['note']}"); fixes("after")

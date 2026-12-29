@@ -27,8 +27,8 @@ const other = (p: PlayerId): PlayerId => (p === "p1" ? "p2" : "p1"), power = (s:
 const hits = (off: readonly LegalAction[]) => off.filter((a): a is Hit => strong(a)), face = (a: Hit) => a.targetInstanceId.endsWith("-leader");
 /** The opponent has no Life left and an attack can end the match: nobody gets this wrong. */
 export const won = (s: GameState, me: PlayerId, L: readonly LegalAction[]): boolean => !s.players[other(me)].life.length && hits(L).some(face);
-/** Counter still missing to stop the attack in progress (0 or less: stopped). A tie hits. */
-export const missing = (s: GameState, me: PlayerId): number => (s.activeAttack && s.activeAttack.attackerPlayerId !== me ? battleAttackPower(s) - s.activeAttack.counterPower - power(s, me, s.activeAttack.targetInstanceId) + 1000 : 0);
+/** Counter still missing to stop the attack in progress (0 or less: stopped, or its target has left the table). A tie hits. */
+export const missing = (s: GameState, me: PlayerId): number => (s.activeAttack && s.activeAttack.attackerPlayerId !== me && [`${me}-leader`, ...s.players[me].board.map((c) => c.instanceId)].includes(s.activeAttack.targetInstanceId) ? battleAttackPower(s) - s.activeAttack.counterPower - power(s, me, s.activeAttack.targetInstanceId) + 1000 : 0);
 const worth = (s: GameState, me: PlayerId, id: string) => { const c = s.players[me].hand.find((h) => h.instanceId === id); return c ? handCounterPower(s, me, c.cardNumber) : 0; };
 const cost = (n: string | undefined) => (n && (cardRegistry.get(n) as any)?.cost) || 0;
 
