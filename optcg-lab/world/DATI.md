@@ -114,10 +114,11 @@ Lo producono `osserva.ts` (rigioca le partite e passa ogni mossa con `absurd.ts`
 - `n`: quante volte quel bot ha fatto quell'errore in quella partita: è una voce sola, con la prima mossa.
 - `cost, low, high`: punti percentuali di vittorie persi e intervallo al 95%, `null` finché non sono misurati (li misura solo il secondo passaggio, con `review.ts`, su carte coperte rimescolate).
 - `sure`: `true` se basta il regolamento a dirlo (`win`, `die`, `spare`, `hopeless`), oppure se il secondo passaggio l'ha confermato; `false` = da verificare.
-- `era`: `prima` o `dopo` il passaggio di tutti i bot al massimo (`bot` della partita = "W con i piani di turno"). `level`: solo per `prima`, se il bot era `medio` o `debole`: allora l'errore poteva essere voluto. `fault`: il difetto, quando la partita lo dichiara in `slips`.
+- `era`: `prima` o `dopo` il passaggio di tutti i bot al massimo (`bot` della partita = "W con i piani di turno"); `maratona` per le partite con `event`, contate a parte. `level`: solo per `prima`, se il bot era `medio` o `debole`: allora l'errore poteva essere voluto. `fault`: il difetto, quando la partita lo dichiara in `slips`.
 - Una voce si vede solo da `end` e da `at`. Giudicata solo con ciò che il bot vedeva: tavolo, la sua mano, le mosse offerte.
 
-`w_errors/all`: `{ v:1, at, seen, sampled, skipped, kinds: [{ id, text, n, sure }], bots: [[bot, errori, partite]], leaders: [[leader, errori, partite]], eras: [{ id: "prima" | "dopo", games, n, rate, kinds: { tipo: a partita }, strong?: { sides, n, rate, kinds } }] }`
+`w_errors/all`: `{ v:1, at, seen, sampled, skipped, kinds: [{ id, text, n, sure }], bots: [[bot, errori, partite]], leaders: [[leader, errori, partite]], eras: [{ id: "prima" | "dopo" | "maratona", games, n, rate, margin, kinds: { tipo: a partita }, strong?: { sides, n, rate, kinds } }] }`
 - `seen`: partite rigiocate e guardate, di sempre; `sampled`: quante anche col secondo passaggio; `skipped`: partite dell'ultimo giro che con le regole di adesso non si rigiocano uguali, quindi non guardate.
-- `rate` e i numeri di `kinds` dentro `eras`: mosse assurde a partita per giocatore. `strong`: lo stesso conto sui soli bot che erano `forte`, perché prima medi e deboli sbagliavano apposta. È il confronto prima e dopo.
+- Entrano solo le partite presenti in `w_play` in quel momento e già finite (`end` passato): una partita non ancora finita sul sito non si guarda. Ognuna si rigioca con le sue regole; se non torna uguale va in `skipped`.
+- `rate` e i numeri di `kinds` dentro `eras`: mosse assurde a partita per giocatore; `margin`: il margine al 95% di `rate`, sulle partite. `strong`: lo stesso conto sui soli bot che erano `forte`, perché prima medi e deboli sbagliavano apposta. È il confronto prima e dopo.
 - `bots` e `leaders`: al massimo 60, dal peggiore.
