@@ -13,26 +13,28 @@ export interface Ref { id: string; card: string; seat: Seat; leader: boolean }
 export type Zone = "deck" | "hand" | "life" | "board" | "stage" | "trash" | /** a Life card turned up, while its Trigger is being settled */ "reveal";
 /** A card that changed place, whatever moved it. */
 export interface Shift { id: string; card: string; seat: Seat; from: Zone; to: Zone }
-/** A search or a look at hidden cards: what was seen, what could be taken, what was taken (card numbers). */
+/** A search or a look at hidden cards: what was seen, what could be taken, what was taken (card numbers). Nothing in `can`: the cards were only looked at, or put in order. */
 export interface Look { source: string; seat: Seat; cards: string[]; can: string[]; took: string[] }
 export interface Battle {
   attacker: Ref; /** as declared */ aimed: Ref; blocker: Ref | null; /** who was hit in the end: the blocker, or the target after a redirection */ target: Ref;
   /** the attacker's power when declared, and at the end */ declared: number; attack: number;
-  /** the target's power with no counters, and at the end */ bare: number; defense: number;
-  counters: { card: string; power: number; event: boolean }[];
-  /** counter power printed in the defender's hand when it had to answer, and how many cards carry it: both hands are open to who watches */ held: number; holding: number;
-  outcome: "stopped" | "ko" | "saved" | "life" | "win" | "void"; /** Life cards lost, in order, and where each went */ lives: { card: string; to: Zone; trigger: boolean }[];
+  /** the target's power at the end without any counter, and with them: bare + the counters' power = defense */ bare: number; defense: number;
+  /** what each one really gave to the card attacked: 0 for an event that does something else, or helps another card */ counters: { card: string; power: number; event: boolean }[];
+  /** counter power printed in the defender's hand when it first had to answer, and how many cards carry it: both hands are open to who watches */ held: number; holding: number;
+  /** saved: it hit, but something took the place of the K.O. or of the damage; void: the attacker or the target left before the end */ outcome: "stopped" | "ko" | "saved" | "life" | "win" | "void";
+  /** Life cards lost to the damage, in order; where each went first; whether its Trigger could be used, and was */ lives: { card: string; to: Zone; offered: boolean; trigger: boolean }[];
 }
-/** What a stop of the animation shows. The table must read well on each of them. */
+/** What a stop of the animation shows. The table must read well on each of them. A battle has one "result", whatever ended it (unless declaring the attack was enough to end it); a Trigger used and other effects may follow. */
 export type BeatKind = "open" | "do" | "effect" | "declare" | "block" | "counter" | "result" | "trigger";
-export interface Beat { kind: BeatKind; /** the moves that make it, inclusive */ first: number; last: number; /** the table once it is done */ state: GameState; shifts: Shift[]; events: PublicEvent[]; /** cards to light up */ hot: string[]; /** counters played so far, in a battle */ power?: { attack: number; defense: number } }
+export interface Beat { kind: BeatKind; /** the moves that make it, inclusive (last = first - 1: none) */ first: number; last: number; moves: Move[]; /** the table once it is done */ state: GameState; shifts: Shift[]; events: PublicEvent[]; /** cards to light up */ hot: string[]; /** in a battle, the two powers at this point, counters included */ power?: { attack: number; defense: number }; /** the search or look made here */ look?: Look }
 export type PlayKind = "start" | "mulligan" | "turn" | "card" | "ability" | "don" | "attack" | "end";
 export interface Play {
   n: number; kind: PlayKind; who: Seat; /** 0 before the first turn */ turn: number; first: number; last: number;
   /** the card played, activated, attacking or given DON!! */ main: Ref | null; /** DON!! given by hand in this play, to `main` */ don: number;
   battle: Battle | null; looks: Look[]; shifts: Shift[]; beats: Beat[]; /** the table before and after */ from: GameState; to: GameState;
+  /** Characters K.O.'d, in order (even if they came back) */ ko: Ref[]; /** cards drawn, the turn's own included: not those taken by a search */ drew: Record<Seat, number>;
 }
-export interface Turn { turn: number; who: Seat; /** indices in plays, inclusive */ first: number; last: number; life: Record<Seat, [before: number, after: number]> }
+export interface Turn { turn: number; who: Seat; /** indices in plays, inclusive */ first: number; last: number; /** when it began and when it ended: what happens while closing a turn still belongs to it */ life: Record<Seat, [before: number, after: number]> }
 export interface Tale { moves: Move[]; plays: Play[]; turns: Turn[]; winner: Seat | null; end: GameState }
 export interface Setup { p1: { leader: string; cards: readonly string[] }; p2: { leader: string; cards: readonly string[] }; seed: string; startingPlayer: Seat; gameId?: string }
 
@@ -49,62 +51,132 @@ export function refOf(s: GameState, id: string): Ref | null {
   return null;
 }
 const zones = (s: GameState) => { const at = new Map<string, { zone: Zone; seat: Seat; card: string }>(); for (const seat of ["p1", "p2"] as const) { const p = s.players[seat]; for (const [zone, cs] of [["deck", p.deck], ["hand", p.hand], ["life", p.life], ["board", p.board], ["stage", p.stage ? [p.stage] : []], ["trash", p.trash]] as const) for (const c of cs) at.set(c.instanceId, { zone, seat, card: c.cardNumber }); } const t = s.pendingTrigger; if (t) at.set(t.card.instanceId, { zone: "reveal", seat: t.playerId, card: t.card.cardNumber }); return at; };
-export function shiftsOf(a: GameState, b: GameState): Shift[] { const x = zones(a), out: Shift[] = []; for (const [id, t] of zones(b)) { const f = x.get(id); if (f && f.zone !== t.zone) out.push({ id, card: t.card, seat: t.seat, from: f.zone, to: t.zone }); } return out; }
+type Places = ReturnType<typeof zones>;
+/** Where every card is before each move, and after the last. A card held aside (being looked at, or waiting for room on the table) stays where it was until it lands. */
+const follow = (ms: Move[]): Places[] => { const out = [zones(ms[0]!.before)]; for (const m of ms) { const now = zones(m.after); for (const [id, was] of out.at(-1)!) if (!now.has(id)) now.set(id, was); out.push(now); } return out; };
+export const shiftsOf = (a: GameState, b: GameState): Shift[] => moved(zones(a), zones(b));
+function moved(x: Places, y: Places): Shift[] { const out: Shift[] = []; for (const [id, t] of y) { const f = x.get(id); if (f && f.zone !== t.zone) out.push({ id, card: t.card, seat: t.seat, from: f.zone, to: t.zone }); } return out; }
 /** Power now, without the counters of the battle in course. DON!! count only in their owner's turn. */
 export const powerOf = (s: GameState, r: Pick<Ref, "seat" | "id">) => currentPower(s, r.seat, r.id, donPowerApplies(s, r.seat));
-const clash = (s: GameState) => { const a = s.activeAttack!, t = refOf(s, a.targetInstanceId); return { attack: battleAttackPower(s), defense: (t ? powerOf(s, t) : 0) + a.counterPower }; };
+const onTable = (s: GameState, id: string) => (["p1", "p2"] as const).some((p) => id === `${p}-leader` || s.players[p].board.some((c) => c.instanceId === id));
+/** The two powers of the battle in course; null when one of the two cards is no longer there. */
+const clash = (s: GameState) => { const a = s.activeAttack; return a && onTable(s, a.attackerInstanceId) && onTable(s, a.targetInstanceId) ? { attack: battleAttackPower(s), defense: powerOf(s, { seat: a.defenderPlayerId, id: a.targetInstanceId }) + a.counterPower } : null; };
 const free = (m: Move) => m.before.phase === "main" && !m.before.pendingEffect && m.before.activePlayer === m.before.turnPlayerId && ["play-card", "attach-don", "activate-main", "attack", "pass"].includes(m.action.type);
 
-function beat(kind: BeatKind, ms: Move[], hot: string[]): Beat { const a = ms[0]!, b = ms.at(-1)!; return { kind, first: a.index, last: b.index, state: b.after, shifts: shiftsOf(a.before, b.after), events: ms.flatMap((m) => [...m.events]), hot, ...(b.after.activeAttack ? { power: clash(b.after) } : {}) }; }
+const SEATS = ["p1", "p2"] as const, eventsOf = <T extends PublicEvent["type"]>(m: Move, type: T) => m.events.filter((e) => e.type === type) as Extract<PublicEvent, { type: T }>[];
 const touched = (m: Move): string[] => { const a = m.action as any; return [a.attackerInstanceId, a.targetInstanceId, a.cardInstanceId, a.blockerInstanceId, a.sourceInstanceId, a.eventInstanceId, a.option?.card?.instanceId].filter(Boolean); };
+/** Hidden cards shown to one player; not the Life card whose Trigger is being offered. */
+const shown = (m: Move) => { const es = eventsOf(m, "card-revealed").filter((e) => e.visibleTo), t = m.after.pendingTrigger?.card; if (t && t.instanceId !== m.before.pendingTrigger?.card.instanceId) { const i = es.findLastIndex((e) => e.cardNumber === t.cardNumber && e.sourceCardNumber === t.cardNumber); if (i >= 0) es.splice(i, 1); } return es; };
+/** The card drawn to begin a turn: the engine has no event for it. */
+const turnDraw = (m: Move, q: Seat) => (q === m.after.turnPlayerId && (m.after.turn > m.before.turn || m.before.startOfTurnSuspended) && !m.after.startOfTurnSuspended && m.before.players[q].deck.length ? 1 : 0);
+/** What a reader sees change on the table with this move, in kinds: cards from one place to another, DON!!, rested, powers, words given to a card. Empty for an order, a "no more", a yes. */
+function changes(m: Move, x: Places, y: Places): Set<string> {
+  const out = new Set(moved(x, y).map((c) => `${c.seat}:${c.from}>${c.to}`)), a = m.before, b = m.after;
+  for (const p of SEATS) {
+    const f = a.players[p], t = b.players[p], id = `${p}-leader`, don = (q: typeof f) => [q.activeDon.length, q.restedDon.length, q.donDeck.length, q.leaderAttachedDon.length, ...q.board.map((c) => `${c.instanceId}${c.attachedDon?.length ?? 0}`)].join(); let rest = f.leaderRested !== t.leaderRested || (f.stage && t.stage ? f.stage.rested !== t.stage.rested : false), power = a.turn === b.turn && powerOf(a, { seat: p, id }) !== powerOf(b, { seat: p, id });
+    for (const c of t.board) { const o = f.board.find((o) => o.instanceId === c.instanceId); if (!o) continue; rest ||= o.rested !== c.rested; power ||= a.turn === b.turn && powerOf(a, { seat: p, id: c.instanceId }) !== powerOf(b, { seat: p, id: c.instanceId }); }
+    if (don(f) !== don(t) && !(f.board.length !== t.board.length && f.activeDon.length === t.activeDon.length && f.restedDon.length === t.restedDon.length && f.donDeck.length === t.donDeck.length && f.leaderAttachedDon.length === t.leaderAttachedDon.length)) out.add(`${p}:don`); if (rest) out.add(`${p}:rest`); if (power) out.add(`${p}:power`);
+  }
+  const k = clash(a), l = clash(b); if (k && l && (k.attack !== l.attack || k.defense !== l.defense)) out.add("clash"); if (shown(m).length) out.add("look");
+  for (const e of m.events) if (["life-flipped", "keyword-granted", "attack-prevented", "refresh-prevented", "rest-prevented", "effect-negated", "attack-active-granted", "player-restricted", "extra-turn-granted", "attack-redirected", "game-ended"].includes(e.type) || (e.type === "card-revealed" && !e.visibleTo && e.cardNumber !== e.sourceCardNumber)) out.add(e.type);
+  const o = m.action.type === "resolve-effect" ? m.action.option : null; if (!out.size && o?.kind === "card" && ["board", "leader", "stage"].includes(o.zone)) out.add("pick"); return out;
+}
+/** One stop being put together: its moves, what is seen in them, the card whose effect it is. */
+interface Cut { kind: BeatKind; ms: Move[]; hot: Set<string>; seen: Set<string>; source: string; taking: boolean }
+/** Groups the moves of a play into stops, each with something to see. `name` says which moves are a stop in their own right; the others are choices inside an effect. */
+function cut(ms: Move[], at: Places[], name: (m: Move) => { kind: BeatKind; hot: string[]; source?: string } | null): Beat[] {
+  const out: Cut[] = [];
+  for (const m of ms) {
+    const l = out.at(-1), given = name(m), seen = changes(m, at[m.index]!, at[m.index + 1]!), effect = m.before.pendingEffect, source = given?.source ?? effect?.sourceInstanceId ?? "", hot = given?.hot ?? (seen.size && effect ? touched(m) : []), option = m.action.type === "resolve-effect" ? m.action.option.kind : "";
+    const join = () => { l!.ms.push(m); for (const h of hot) l!.hot.add(h); for (const x of seen) l!.seen.add(x); if (l!.seen.size > 1) l!.seen.delete("pick"); };
+    if (l && l.kind === "effect" && !l.seen.size && given) { join(); l.kind = given.kind; l.source = source; continue; }
+    if (l && !given) {
+      const same = l.source === source, own = l.kind === "do" || l.kind === "effect" || l.kind === "trigger", within = (x: Set<string>, y: Set<string>) => [...x].every((v) => y.has(v)), fromDeck = [...seen].every((x) => /^p\d:deck>/.test(x));
+      const cost = same && l.kind === "do" && l.ms[0]!.action.type === "activate-main" && m.who === l.ms[0]!.who && [...l.seen, ...seen].every((x) => [`${m.who}:don`, `${m.who}:rest`, `${m.who}:hand>trash`].includes(x)); // what an ability asks to be paid
+      if (cost || !seen.size || m.action.type === "attach-don" || effect?.kind === "character-area-replacement" || m.action.type === "resolve-trigger" || (l.kind === "open" && m.before.startOfTurnSuspended) || (l.kind === "effect" && !l.seen.size)
+        || (same && (l.kind === "counter" || (own && (!l.seen.size || option === "don-return" || option === "don-return-count"))))
+        || (same && l.kind === "effect" && !(l.seen.has("look") && seen.has("look")) && (l.seen.has("pick") || within(seen, l.seen) || within(l.seen, seen) || (l.taking && fromDeck)))) { join(); continue; }
+      out.push({ kind: "effect", ms: [m], hot: new Set(hot), seen, source, taking: fromDeck && same && (l.taking || l.seen.has("look")) }); continue;
+    }
+    out.push({ kind: given?.kind ?? "effect", ms: [m], hot: new Set(hot), seen, source, taking: false });
+  }
+  return out.map((c) => { const a = c.ms[0]!, b = c.ms.at(-1)!, power = clash(b.after); return { kind: c.kind, first: a.index, last: b.index, moves: c.ms, state: b.after, shifts: moved(at[a.index]!, at[b.index + 1]!), events: c.ms.flatMap((m) => [...m.events]), hot: [...c.hot], ...(power ? { power } : {}) }; });
+}
 const fromDeck = (a: LegalAction) => (a.type === "resolve-effect" && a.option.kind === "card" && a.option.zone === "deck" ? a.option.card : null);
-/** The looks at hidden cards made in these moves (the same reading as page/seen.ts, which works on saved ids). */
-function looksOf(ms: Move[]): Look[] {
-  const out: Look[] = [];
+/** The looks at hidden cards made in these moves (the same reading as page/seen.ts, which works on saved ids), each with its move. */
+function looksOf(ms: Move[]): { look: Look; at: number }[] {
+  const out: { look: Look; at: number }[] = [];
   ms.forEach((m, i) => {
-    const shown = m.events.filter((e) => e.type === "card-revealed" && e.visibleTo) as Extract<PublicEvent, { type: "card-revealed" }>[]; if (!shown.length) return; const source = shown.at(-1)!.sourceCardNumber, seat = shown.at(-1)!.visibleTo!, can = new Map<string, string>(), took: string[] = [];
-    for (const n of ms.slice(i + 1)) { if (n.who !== seat || !n.before.pendingEffect) break; const of = getLegalActions(n.before, seat).filter((a) => a.type === "resolve-effect" && a.sourceCardNumber === source); if (!of.length) break; for (const a of of) { const c = fromDeck(a); if (c) can.set(c.instanceId, c.cardNumber); } const c = fromDeck(n.action); if (c) took.push(c.cardNumber); else if (can.size) break; }
-    out.push({ source, seat, cards: shown.filter((e) => e.sourceCardNumber === source).map((e) => e.cardNumber), can: [...can.values()], took });
+    const all = shown(m), last = all.at(-1); if (!last) return;
+    for (const source of new Set(all.map((e) => e.sourceCardNumber))) {
+      const mine = all.filter((e) => e.sourceCardNumber === source), seat = mine[0]!.visibleTo!, can = new Map<string, string>(), took: string[] = [];
+      if (source === last.sourceCardNumber) for (const n of ms.slice(i + 1)) { if (n.who !== seat || !n.before.pendingEffect || shown(n).length) break; const of = getLegalActions(n.before, seat).filter((a) => a.type === "resolve-effect" && a.sourceCardNumber === source); if (!of.length) break; for (const a of of) { const c = fromDeck(a); if (c) can.set(c.instanceId, c.cardNumber); } const c = fromDeck(n.action); if (c) took.push(c.cardNumber); else if (can.size) break; }
+      out.push({ at: m.index, look: { source, seat, cards: mine.map((e) => e.cardNumber), can: [...can.values()], took } });
+    }
   });
   return out;
 }
-function fight(ms: Move[], at: number): { battle: Battle; beats: Beat[] } {
-  const d = ms[at]!, a = d.action as Extract<LegalAction, { type: "attack" }>, seat = across(d.who), attacker = refOf(d.before, a.attackerInstanceId)!, aimed = refOf(d.before, a.targetInstanceId)!, beats: Beat[] = [], open = clash(d.after), rest = ms.slice(at + 1);
-  const b: Battle = { attacker, aimed, blocker: null, target: aimed, declared: open.attack, attack: open.attack, bare: open.defense, defense: open.defense, counters: [], held: 0, holding: 0, outcome: "void", lives: [] };
-  beats.push(beat("declare", [d], [attacker.id, aimed.id])); let done = false, asked = false;
-  for (const m of rest) {
-    const now = m.before.activeAttack, over = m.events.find((e) => e.type === "battle-resolved") as Extract<PublicEvent, { type: "battle-resolved" }> | undefined;
-    if (now) { const c = clash(m.before); b.attack = c.attack; b.defense = c.defense; b.bare = c.defense - now.counterPower; b.target = refOf(m.before, now.targetInstanceId) ?? b.target; }
-    if (now && !asked && (m.before.phase === "block" || m.before.phase === "counter")) { asked = true; for (const c of m.before.players[seat].hand) { const w = cards.get(c.cardNumber)?.counter ?? 0; if (w) { b.held += w; b.holding++; } } }
-    if (m.action.type === "block") { b.blocker = refOf(m.before, m.action.blockerInstanceId); b.target = b.blocker ?? b.target; beats.push(beat("block", [m], [attacker.id, m.action.blockerInstanceId])); }
-    else if (m.action.type === "counter" || m.action.type === "activate-counter-event") { const e = m.events.find((e) => e.type === "counter-used") as any, event = m.action.type === "activate-counter-event", card = event ? (m.action as any).sourceCardNumber : refOf(m.before, (m.action as any).cardInstanceId)!.card; b.counters.push({ card, power: e?.power ?? (m.action as any).counterPower ?? 0, event }); beats.push(beat("counter", [m], [b.target.id])); }
-    else if (over) { b.attack = over.attackPower; b.defense = over.defensePower; done = true; b.outcome = over.outcome === "defended" ? "stopped" : over.outcome === "character-ko" ? "ko" : over.outcome === "game-win" ? "win" : "life"; beats.push(beat("result", [m], [attacker.id, b.target.id])); }
-    else if (m.action.type === "resolve-trigger") beats.push(beat("trigger", [m], touched(m)));
-    else if (m.action.type !== "pass") beats.push(beat("effect", [m], touched(m)));
-    else { const l = beats.at(-1)!, x = beat(l.kind, ms.slice(l.first - ms[0]!.index, m.index - ms[0]!.index + 1), l.hot); beats[beats.length - 1] = x; } // no block, no more counters: nothing to stop for
+/** An attack from its declaration on: `ms` starts with the DON!! given to the attacker, `d` is the declaration. */
+function fight(ms: Move[], d: Move, places: Places[]): { battle: Battle; beats: Beat[] } {
+  const a = d.action as Extract<LegalAction, { type: "attack" }>, seat = across(d.who), attacker = refOf(d.before, a.attackerInstanceId)!, aimed = refOf(d.before, a.targetInstanceId)!, rest = ms.slice(ms.indexOf(d) + 1), open = clash(d.after), declared = eventsOf(d, "attack-declared")[0]!.power;
+  const b: Battle = { attacker, aimed, blocker: null, target: aimed, declared, attack: open?.attack ?? declared, bare: 0, defense: open?.defense ?? powerOf(d.before, aimed), counters: [], held: 0, holding: 0, outcome: "void", lives: [] };
+  const given: { id: string; to: string; of: Battle["counters"][number] }[] = [], hit = ms.find((m) => eventsOf(m, "battle-resolved").length), closing = hit ?? rest.find((m) => m.before.activeAttack && !m.after.activeAttack), lost: { id: string; index: number }[] = []; let end: { attack: number; defense: number } | null = null, asked = false;
+  const hand = (s: GameState) => { for (const c of s.players[seat].hand) { const w = cards.get(c.cardNumber)?.counter ?? 0; if (w) { b.held += w; b.holding++; } } };
+  for (const m of [d, ...rest]) {
+    const now = closing && m.index > closing.index ? null : m.before.activeAttack, before = clash(m.before), over = eventsOf(m, "battle-resolved")[0], x = m.action, target = (m.after.activeAttack ?? now)?.targetInstanceId;
+    if (now && !asked && m.who === seat && (m.before.phase === "block" || m.before.phase === "counter")) { asked = true; hand(m.before); }
+    if (now && before) { b.attack = before.attack; b.defense = before.defense; }
+    if (now) b.target = refOf(m.before, target!) ?? b.target;
+    if (x.type === "block") b.blocker = refOf(m.before, x.blockerInstanceId);
+    if (x.type === "counter") { const of = { card: refOf(m.before, x.cardInstanceId)!.card, power: x.targetInstanceId ? 0 : (eventsOf(m, "counter-used")[0]?.power ?? 0), event: false }; b.counters.push(of); given.push({ id: x.cardInstanceId, to: target!, of }); }
+    if (x.type === "activate-counter-event") { const of = { card: x.sourceCardNumber, power: 0, event: true }; b.counters.push(of); given.push({ id: x.eventInstanceId, to: target!, of }); }
+    for (const e of now ? m.events : []) { // what an event gives comes with its choices, often moves later
+      const g = e.type === "power-changed" ? given.findLast((g) => g.of.event && (e.sourceInstanceId ? g.id === e.sourceInstanceId : g.of.card === e.sourceCardNumber)) : e.type === "counter-used" ? given.findLast((g) => g.of.event && g.of.card === e.cardNumber) : undefined;
+      if (g && e.type === "power-changed" && e.targetInstanceId === target) { g.of.power += e.amount; g.to = target; } else if (g && e.type === "counter-used" && !e.targetInstanceId) { g.of.power += e.power; g.to = target!; }
+    }
+    if (x.type === "activate-counter-event" && x.counterPower && !m.after.pendingEffect && !given.at(-1)!.of.power && m.after.activeAttack && (clash(m.after)?.defense ?? 0) > (before?.defense ?? 0)) given.at(-1)!.of.power = x.counterPower; // a few events raise the defense at once, without saying so
+    if (over) { b.attack = over.attackPower; b.defense = over.defensePower; b.target = refOf(m.before, over.targetInstanceId) ?? b.target; end = { attack: b.attack, defense: b.defense }; b.outcome = over.outcome === "defended" ? (over.attackPower >= over.defensePower ? "saved" : "stopped") : over.outcome === "character-ko" ? "ko" : over.outcome === "game-win" ? "win" : "life"; }
+    else if (m === closing) { const k = m.before.pendingEffect?.kind; if (k === "battle-ko-replacement" || k === "damage-replacement") { b.outcome = "saved"; end = before; } else if (m.after.winner === d.who && eventsOf(m, "game-ended").some((e) => e.reason === "card-effect")) b.outcome = "win"; }
+    if (over || (m.before.pendingBattleDamage && !m.after.pendingBattleDamage)) m.events.forEach((e, i) => { // each damage, then the card it took: moved at once, or turned up for its Trigger
+      if (e.type !== "damage-taken" || e.playerId !== seat) return; const next = m.events.slice(i + 1), stop = next.findIndex((e) => e.type === "damage-taken"), at = (stop < 0 ? next : next.slice(0, stop)).find((e) => e.type === "card-moved" && e.playerId === seat && e.from === "life" && e.cardInstanceId) as Extract<PublicEvent, { type: "card-moved" }> | undefined, id = at?.cardInstanceId ?? m.after.pendingTrigger?.card.instanceId; if (id) lost.push({ id, index: m.index });
+    });
   }
-  if (done && b.outcome === "ko" && ms.at(-1)!.after.players[b.target.seat].board.some((c) => c.instanceId === b.target.id)) b.outcome = "saved";
-  const triggers = new Set(ms.filter((m) => m.action.type === "resolve-trigger" && !/skip/.test(m.action.optionId)).map((m) => m.before.pendingTrigger?.card.instanceId)), seen = new Set<string>(), end = zones(ms.at(-1)!.after), start = zones(d.before);
-  if (b.outcome === "life") for (const m of rest) for (const x of shiftsOf(m.before, m.after)) if (x.from === "life" && x.seat === seat && !seen.has(x.id) && start.get(x.id)?.zone === "life") { seen.add(x.id); b.lives.push({ card: x.card, to: end.get(x.id)?.zone ?? x.to, trigger: triggers.has(x.id) }); }
-  return { battle: b, beats };
+  if (!asked) hand(d.after); b.bare = b.defense - given.reduce((n, g) => n + (g.to === b.target.id ? g.of.power : 0), 0);
+  for (const { id, index } of lost) { let i = index + 1; const stop = ms.at(-1)!.index + 1, of = (n: number) => places[n]!.get(id)!; while (i < stop && ["reveal", "life"].includes(of(i).zone)) i++; const asks = ms.find((m) => m.action.type === "resolve-trigger" && m.before.pendingTrigger?.card.instanceId === id)?.action; b.lives.push({ card: of(i).card, to: of(i).zone, offered: !!asks, trigger: !!asks && (asks as any).optionId !== "skip" }); }
+  const beats = cut(ms, places, (m) => { const x = m.action, on = m.before.activeAttack?.targetInstanceId ?? aimed.id;
+    if (m.index < d.index) return x.type === "attach-don" && m === ms[0] ? { kind: "do", hot: [attacker.id], source: attacker.id } : null; if (m === d) return { kind: "declare", hot: [attacker.id, aimed.id], source: attacker.id };
+    if (m === closing) return { kind: "result", hot: [attacker.id, on] }; if (x.type === "block") return { kind: "block", hot: [attacker.id, x.blockerInstanceId], source: x.blockerInstanceId };
+    if (x.type === "counter") return { kind: "counter", hot: [on], source: x.cardInstanceId }; if (x.type === "activate-counter-event") return { kind: "counter", hot: [on], source: x.eventInstanceId }; return trigger(m); });
+  const last = beats.find((x) => x.kind === "result"); if (last && end) last.power = end; return { battle: b, beats };
 }
+/** A Trigger used is a stop; one left aside is not, unless a second damage comes with the answer. */
+const trigger = (m: Move) => (m.action.type === "resolve-trigger" && (m.action.optionId !== "skip" || m.events.some((e) => e.type === "damage-taken")) ? { kind: "trigger" as const, hot: touched(m), source: m.before.pendingTrigger!.card.instanceId } : null);
 export function tale(moves: Move[]): Tale {
-  const plays: Play[] = [], first = moves[0]!.before, still = (s: GameState, at: number, kind: BeatKind): Beat => ({ kind, first: at, last: at - 1, state: s, shifts: [], events: [], hot: [] });
-  const add = (p: Omit<Play, "n" | "looks" | "shifts" | "from" | "to" | "battle"> & Partial<Play>) => { const ms = moves.slice(p.first, p.last + 1), from = ms[0]?.before ?? p.from!, to = ms.at(-1)?.after ?? p.from!; plays.push({ battle: null, ...p, n: plays.length, looks: looksOf(ms), shifts: shiftsOf(from, to), from, to }); };
-  add({ kind: "start", who: first.turnPlayerId, turn: 0, first: 0, last: -1, main: null, don: 0, beats: [still(first, 0, "open")], from: first });
+  const plays: Play[] = [], first = moves[0]!.before, places = follow(moves), still = (s: GameState, at: number): Beat => ({ kind: "open", first: at, last: at - 1, moves: [], state: s, shifts: [], events: [], hot: [] });
+  const add = (p: Omit<Play, "n" | "looks" | "shifts" | "from" | "to" | "battle" | "ko" | "drew"> & Partial<Play>) => {
+    const ms = moves.slice(p.first, p.last + 1), from = ms[0]?.before ?? p.from!, to = ms.at(-1)?.after ?? p.from!, looks = looksOf(ms), ko: Ref[] = [], drew = { p1: 0, p2: 0 };
+    for (const { look, at } of looks) { const b = p.beats.find((b) => b.first <= at && at <= b.last); if (b) b.look = look; }
+    for (const m of ms) { for (const e of m.events) if (e.type === "character-ko") ko.push({ id: e.cardInstanceId, card: e.cardNumber, seat: e.playerId, leader: false }); else if (e.type === "cards-drawn") drew[e.playerId] += e.count; for (const q of SEATS) drew[q] += turnDraw(m, q); }
+    plays.push({ battle: null, ...p, n: plays.length, looks: looks.map((x) => x.look), shifts: moved(places[p.first]!, places[p.last + 1]!), from, to, ko, drew });
+  };
+  add({ kind: "start", who: first.turnPlayerId, turn: 0, first: 0, last: -1, main: null, don: 0, beats: [still(first, 0)], from: first });
   let i = 0; while (i < moves.length) {
-    const m = moves[i]!; if (m.before.phase === "mulligan") { add({ kind: "mulligan", who: m.who, turn: 0, first: i, last: i, main: null, don: 0, beats: [beat("do", [m], [])] }); i++; if (moves[i]?.before.phase !== "mulligan") add({ kind: "turn", who: m.after.turnPlayerId, turn: m.after.turn, first: i, last: i - 1, main: null, don: 0, beats: [still(m.after, i, "open")], from: m.after }); continue; }
+    const m = moves[i]!; if (m.before.phase === "mulligan") { add({ kind: "mulligan", who: m.who, turn: 0, first: i, last: i, main: null, don: 0, beats: cut([m], places, () => ({ kind: "do", hot: [] })) }); i++; if (moves[i]?.before.phase !== "mulligan") { const at = i; while (i < moves.length && !free(moves[i]!)) i++; add({ kind: "turn", who: m.after.turnPlayerId, turn: m.after.turn, first: at, last: i - 1, main: null, don: 0, beats: [still(m.after, at), ...cut(moves.slice(at, i), places, trigger)], from: m.after }); } continue; }
     let j = i + 1, don = 0, at = i; const target = m.action.type === "attach-don" ? m.action.targetInstanceId : "", join = () => { while (j < moves.length && !free(moves[j]!)) j++; }; join();
     if (target) { don = 1; for (;;) { const n = moves[j]; if (n && free(n) && n.turn === m.turn && n.action.type === "attach-don" && n.action.targetInstanceId === target) { don++; j++; join(); } else { if (n && free(n) && n.action.type === "attack" && n.action.attackerInstanceId === target) { at = j; j++; join(); } break; } } }
     const ms = moves.slice(i, j), a = moves[at]!.action, last = ms.at(-1)!.after, who = m.who;
-    if (a.type === "attack") { const { battle, beats } = fight(ms, at - i); add({ kind: "attack", who, turn: m.turn, first: i, last: j - 1, main: battle.attacker, don, battle, beats: [...(don ? [beat("do", ms.slice(0, at - i), [battle.attacker.id])] : []), ...beats] }); }
+    if (a.type === "attack") { const { battle, beats } = fight(ms, moves[at]!, places); add({ kind: "attack", who, turn: m.turn, first: i, last: j - 1, main: battle.attacker, don, battle, beats }); }
     else {
       const id = (a as any).cardInstanceId ?? (a as any).targetInstanceId, kind: PlayKind = a.type === "play-card" ? "card" : a.type === "activate-main" ? "ability" : a.type === "attach-don" ? "don" : last.phase === "finished" ? "end" : "turn";
       const main = kind === "turn" || kind === "end" ? null : refOf(m.before, a.type === "activate-main" ? a.sourceInstanceId : id), whose = kind === "turn" ? last.turnPlayerId : who, turn = kind === "turn" ? last.turn : m.turn;
-      add({ kind, who: whose, turn, first: i, last: j - 1, main, don, beats: kind === "don" ? [beat("do", ms, main ? [main.id] : [])] : [beat(kind === "turn" ? "open" : "do", [m], main ? [main.id] : []), ...ms.slice(1).map((x) => beat("effect", [x], touched(x)))] });
+      add({ kind, who: whose, turn, first: i, last: j - 1, main, don, beats: cut(ms, places, kind === "turn" ? (x) => (x.after.turn > x.before.turn ? { kind: "open", hot: [] } : trigger(x)) : (x) => (x === m ? { kind: "do", hot: main ? [main.id] : [], source: main?.id ?? "" } : trigger(x))) });
     }
     i = j;
   }
-  const turns: Turn[] = []; for (const p of plays) { const t = turns.at(-1), n = (s: GameState, q: Seat) => s.players[q].life.length; if (t && p.kind !== "turn") { t.last = p.n; for (const q of ["p1", "p2"] as const) t.life[q][1] = n(p.to, q); } else if (p.kind === "turn") turns.push({ turn: p.turn, who: p.who, first: p.n, last: p.n, life: { p1: [n(p.to, "p1"), n(p.to, "p1")], p2: [n(p.to, "p2"), n(p.to, "p2")] } }); }
+  const turns: Turn[] = [], n = (s: GameState, q: Seat) => s.players[q].life.length;
+  for (const p of plays) {
+    const t = turns.at(-1); if (p.kind === "turn") { const s = moves.slice(p.first, p.last + 1).find((m) => m.after.turn > m.before.turn)?.after ?? p.from; if (t) for (const q of SEATS) t.life[q][1] = n(s, q); turns.push({ turn: p.turn, who: p.who, first: p.n, last: p.n, life: { p1: [n(s, "p1"), n(p.to, "p1")], p2: [n(s, "p2"), n(p.to, "p2")] } }); }
+    else if (t) { t.last = p.n; for (const q of SEATS) t.life[q][1] = n(p.to, q); }
+  }
   const end = moves.at(-1)!.after; return { moves, plays, turns, winner: end.winner, end };
 }

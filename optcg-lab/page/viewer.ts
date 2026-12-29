@@ -1,12 +1,136 @@
 // The replay the reader drives: the table (table.ts), what is being said (story.ts), the controls, the time line with its moments, the turns, the mistakes found by the analysis. Styles in viewer.css, all under .rv.
-import type { Seat, Tale } from "./tale.js"; import { headline, type Cast } from "./story.js"; import { mountTable } from "./table.js";
+// At rest a play is shown at its last stop; Next, a jump and the autoplay run through its stops (beats), one timer at a time.
+import type { Beat, Play, Seat, Tale } from "./tale.js"; import { beatLine, details, headline, moments, outcome, turnStory, why, type Cast, type Moment } from "./story.js"; import { mountTable } from "./table.js";
 /** A mistake found by the analysis (review.ts), at a saved move. Chances of winning are of the player at `seat`. */
 export interface Mark { move: number; seat: Seat; played: string; best: string; why: string; before: number; after: number }
 export interface ViewOpts { tale: Tale; cast: Cast; low: Seat; art: (n: string) => string; open: (n: string) => void; marks?: Mark[]; /** play it again from here: shown on the marks and on the reader's own plays */ retry?: (move: number) => void; /** where to start, a saved move */ at?: number }
 export interface Viewer { go(play: number, beat?: number): void; /** the play that holds a saved move */ toMove(move: number): void; at(): [play: number, beat: number]; mark(all: Mark[]): void; stop(): void; refresh(): void; destroy(): void }
+
+const cap = (x: string) => x.charAt(0).toLocaleUpperCase("it") + x.slice(1), esc = (x: string) => x.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`), pct = (x: number) => `${Math.round(100 * x)}%`, icon = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON = { turnBack: icon("M5 5h2.5v14H5zM19 5v14L9 12z"), back: icon("M16.5 5v14L6 12z"), play: icon("M7 4.5v15L19.5 12z"), pause: icon("M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"), next: icon("M7.5 5v14L18 12z"), turnNext: icon("M5 5v14l10-7zM16.5 5H19v14h-2.5z"), less: icon("M15.5 4 17 5.5 10.5 12l6.5 6.5-1.5 1.5-8-8z"), more: icon("M8.5 4 7 5.5l6.5 6.5L7 18.5 8.5 20l8-8z") };
+/** Time on a stop at normal speed, before what there is to read. */
+const REST: Record<Beat["kind"], number> = { open: 1100, do: 1500, effect: 1700, declare: 1900, block: 1700, counter: 1600, result: 2200, trigger: 2000 };
+const FILTERS = { key: "Momenti", attack: "Attacchi", ko: "K.O.", life: "Vite", all: "Tutto" } as const; type Filter = keyof typeof FILTERS; type Tab = "turns" | "find" | "marks";
+
 export function mountViewer(root: HTMLElement, o: ViewOpts): Viewer {
-  root.innerHTML = `<div class="rv"><div class="rv-table"></div><ol class="rv-list"></ol></div>`; const t = mountTable(root.querySelector<HTMLElement>(".rv-table")!, o); let now: [number, number] = [0, 0];
-  root.querySelector(".rv-list")!.innerHTML = o.tale.plays.map((p) => `<li>${p.n}. ${o.cast[p.who].name}: ${headline(p, o.cast)}</li>`).join("");
-  const go = (p: number, b = 0) => { now = [p, b]; void t.show(p, b, 0); }; go(0);
-  return { go, toMove: (m) => go(Math.max(0, o.tale.plays.findIndex((p) => p.first <= m && m <= p.last))), at: () => now, mark() {}, stop() {}, refresh: () => t.refresh(), destroy() { t.destroy(); root.innerHTML = ""; } };
+  const { tale: t, cast, low } = o, high: Seat = low === "p1" ? "p2" : "p1", plays = t.plays, last = plays.length - 1, calm = matchMedia("(prefers-reduced-motion: reduce)"), side = (s: Seat) => (s === low ? "low" : "high"), name = (s: Seat) => esc(cast[s].name);
+  const key = moments(t, cast), first = t.turns[0]?.first ?? plays.length, groups = [...(first > 0 ? [{ from: 0, to: first - 1, turn: null }] : []), ...t.turns.map((x) => ({ from: x.first, to: x.last, turn: x }))], groupOf = (p: number) => Math.max(0, groups.findIndex((g) => g.from <= p && p <= g.to));
+  const playOf = (move: number) => { const i = plays.findIndex((p) => p.first <= move && move <= p.last); return i < 0 ? (move <= 0 ? 0 : last) : i; }, end = finish();
+  let at = 0, on = 0, run: "no" | "one" | "all" = "no", timer: ReturnType<typeof setTimeout> | undefined, speed = 1, marks: Mark[] = [], marked = new Map<number, Mark[]>(), tab: Tab = "turns", filter: Filter = "key", words = "", followed = -1, touched = 0; const open = new Set<number>(), more = new Set<number>();
+  const button = (act: string, label: string, keys: string, body: string, cls = "") => `<button type="button" class="rv-b ${cls}" data-act="${act}" aria-label="${label}" title="${label}${keys ? ` (${keys})` : ""}">${body}</button>`;
+  root.innerHTML = `<div class="rv" role="group" aria-label="Replay"><div class="rv-in"><div class="rv-main"><div class="rv-table"></div>
+    <div class="rv-now"><p class="rv-who"><b class="rv-name"></b><span class="rv-turn"></span><span class="rv-badge" hidden></span></p><p class="rv-line"></p><p class="rv-why"></p><div class="rv-steps">${button("less", "Passo indietro", "virgola", ICON.less, "rv-s")}<span class="rv-pips"></span>${button("more", "Passo avanti", "punto", ICON.more, "rv-s")}</div></div>
+    <div class="rv-bar" role="group" aria-label="Comandi">${button("turn-", "Turno precedente", "shift + freccia sinistra", ICON.turnBack)}${button("play-", "Giocata precedente", "freccia sinistra", ICON.back)}<button type="button" class="rv-b rv-go" data-act="run" title="Barra spaziatrice"></button>${button("play+", "Giocata successiva", "freccia destra", ICON.next)}${button("turn+", "Turno successivo", "shift + freccia destra", ICON.turnNext)}<select class="rv-speed" aria-label="Velocità">${[["0.5", "0,5×"], ["1", "1×"], ["2", "2×"], ["4", "4×"], ["8", "8×"]].map(([v, x]) => `<option value="${v}"${v === "1" ? " selected" : ""}>${x}</option>`).join("")}</select></div></div>
+    <section class="rv-side" aria-label="La partita"><div class="rv-fill"><div class="rv-time"><p class="rv-key"></p><div class="rv-track" role="slider" tabindex="0" aria-label="Linea del tempo" aria-valuemin="0" aria-valuemax="${last}"><div class="rv-spots"></div><div class="rv-band">${groups.map((g) => `<span class="${g.turn ? side(g.turn.who) : "none"}" style="flex-grow:${g.to - g.from + 1}">${g.turn ? `<i>${g.turn.turn}</i>` : ""}</span>`).join("")}</div>${lives()}<div class="rv-head"></div><p class="rv-tip" hidden></p></div></div><div class="rv-box"><div class="rv-tabs"></div><div class="rv-find" hidden></div><div class="rv-pane" tabindex="-1"></div></div></div></section></div><p class="rv-live" role="status"></p></div>`;
+  const box = root.firstElementChild as HTMLElement, $ = <T extends HTMLElement>(q: string) => box.querySelector<T>(q)!, pane = $(".rv-pane"), track = $(".rv-track"), tip = $(".rv-tip"), table = mountTable($(".rv-table"), { tale: t, cast, low, art: o.art, open: o.open });
+
+  // ---- the end of the match
+  function finish() {
+    const p = plays[last]!, w = t.winner; if (!w) return { title: t.end.phase === "finished" ? "Pareggio" : "Partita non finita", how: "" }; const lost = w === "p1" ? "p2" : "p1";
+    return { title: cast[w].you ? "Hai vinto" : `Vince ${cast[w].name}`, how: p.battle?.outcome === "win" ? (cast[lost].you ? "Il tuo Leader è colpito senza più Vite." : `Il Leader di ${cast[lost].name} è colpito senza più Vite.`) : t.end.players[lost].deck.length ? (cast[lost].you ? "Hai lasciato la partita." : `${cast[lost].name} lascia la partita.`) : cast[lost].you ? "Hai finito il mazzo." : `${cast[lost].name} ha finito il mazzo.` };
+  }
+  // ---- time line
+  function lives() {
+    const n = plays.length, dealt = Math.max(0, plays.findIndex((p) => p.to.players[low].life.length + p.to.players[high].life.length > 0)), of = (i: number, s: Seat) => plays[Math.max(i, dealt)]!.to.players[s].life.length, top = Math.max(1, ...plays.flatMap((_, i) => [of(i, low), of(i, high)])), path = (s: Seat, off: number) => plays.map((_, i) => { const y = (30 - (28 * of(i, s)) / top + off).toFixed(1); return `${i ? "L" : "M"}${i} ${y}H${i + 1}`; }).join("");
+    return `<svg class="rv-lives" viewBox="0 0 ${n} 34" preserveAspectRatio="none" aria-hidden="true"><path class="high" d="${path(high, 0)}"/><path class="low" d="${path(low, 2)}"/></svg>`;
+  }
+  const x = (p: number) => `clamp(6px, ${((100 * (p + 0.5)) / plays.length).toFixed(2)}%, 100% - 6px)`;
+  function spots() { $(".rv-spots").innerHTML = key.filter((m) => m.kind !== "turn").map((m) => `<i class="k-${m.kind} ${side(plays[m.play]!.who)}" style="left:${x(m.play)}"></i>`).join("") + [...marked.keys()].map((p) => `<i class="k-mark" style="left:${x(p)}"></i>`).join(""); }
+  /** The play under the pointer: a moment or a mistake nearby wins over the exact place. */
+  function under(e: PointerEvent) { const r = track.getBoundingClientRect(), w = r.width / plays.length, raw = (e.clientX - r.left) / w - 0.5, p = Math.min(last, Math.max(0, Math.round(raw))), near = [...marked.keys(), ...key.filter((m) => m.kind !== "turn").map((m) => m.play)].map((q) => [q, Math.abs(q - raw) * w] as const).sort((a, b) => a[1] - b[1])[0]; return near && near[1] <= (e.pointerType === "mouse" ? 6 : 14) ? near[0] : p; }
+  const dot = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`);
+  const label = (p: number) => { const y = plays[p]!, m = marked.get(p) ? "Errore" : key.find((k) => k.play === p && k.kind !== "turn")?.label; return `${y.turn ? `Turno ${y.turn}, ` : ""}${m && m !== "Errore" ? m : `${m ? `${m}: ` : ""}${cast[y.who].name}: ${headline(y, cast)}`}`; };
+  function hint(e: PointerEvent) { const p = under(e), r = track.getBoundingClientRect(); tip.hidden = false; tip.textContent = label(p); const half = tip.offsetWidth / 2; tip.style.left = `${Math.min(r.width - half, Math.max(half, ((p + 0.5) / plays.length) * r.width))}px`; }
+  let drag: { id: number; x: number; moved: boolean } | null = null;
+  track.onpointerdown = (e) => { if (e.button) return; drag = { id: e.pointerId, x: e.clientX, moved: false }; track.setPointerCapture(e.pointerId); hint(e); };
+  track.onpointermove = (e) => { hint(e); if (!drag || drag.id !== e.pointerId) return; if (!drag.moved && Math.abs(e.clientX - drag.x) < 6) return; drag.moved = true; const p = under(e); if (p !== at) rest(p); };
+  track.onpointerup = (e) => { if (drag && !drag.moved) jump(under(e)); drag = null; if (e.pointerType !== "mouse") tip.hidden = true; }; track.onpointercancel = () => { drag = null; tip.hidden = true; }; track.onpointerleave = () => { if (!drag) tip.hidden = true; };
+
+  // ---- the turns, the search, the mistakes
+  const badge = (p: Play) => { const r = outcome(p, cast); return r ? `<span class="rv-badge ${r.tone}">${esc(r.text)}</span>` : ""; }, mine = (p: Play) => !!o.retry && !!cast[p.who].you && p.last >= p.first && p.kind !== "turn" && p.kind !== "start";
+  const retry = (move: number, k: string) => `<button type="button" class="rv-b rv-t" data-retry="${move}" data-k="${k}">Riprova da qui</button>`;
+  function row(p: Play, whole: boolean) {
+    const d = whole ? [...details(p, cast), ...why(p, t, cast)] : [], extra = d.length > 0 || (whole && mine(p)), up = more.has(p.n);
+    return `<li class="rv-row ${side(p.who)}" data-row="${p.n}"><div><button type="button" class="rv-play" data-play="${p.n}" data-k="p${p.n}">${whole ? "" : `<small>${p.turn ? `Turno ${p.turn}` : "Inizio"}, ${name(p.who)}</small>`}<span>${esc(cap(headline(p, cast)))}</span>${marked.has(p.n) ? `<span class="rv-badge err">Errore</span>` : ""}${badge(p)}</button>${extra ? `<button type="button" class="rv-more" data-more="${p.n}" data-k="m${p.n}" aria-expanded="${up}" aria-label="Dettagli: ${esc(headline(p, cast))}">${ICON.more}</button>` : ""}</div>${extra && up ? `<div class="rv-det">${d.length ? `<ul>${d.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}${mine(p) ? retry(p.first, `r${p.n}`) : ""}</div>` : ""}</li>`;
+  }
+  function group(i: number) {
+    const g = groups[i]!, x = g.turn, up = open.has(i), s = x ? turnStory(x, t, cast) : null, err = [...marked.keys()].filter((p) => g.from <= p && p <= g.to).length, life = x && (x.life[low][0] !== x.life[low][1] || x.life[high][0] !== x.life[high][1]) ? ([low, high] as const).filter((q) => x.life[q][0] !== x.life[q][1]).map((q) => `${cast[q].you ? "Le tue Vite" : `Vite di ${name(q)}`} ${x.life[q][0]} → ${x.life[q][1]}`).join(", ") : "";
+    return `<section class="rv-group ${x ? side(x.who) : ""}" data-group="${i}"><h3><button type="button" data-turn="${i}" data-k="t${i}" aria-expanded="${up}"><span>${x ? `<small>Turno ${x.turn}, ${name(x.who)}</small>` : ""}${s ? esc(s.title) : "Prima del turno 1"}</span>${err ? `<span class="rv-badge err">${err === 1 ? "1 errore" : `${err} errori`}</span>` : ""}${ICON.more}</button></h3>${life ? `<p class="rv-life">${life}</p>` : ""}${up ? `${s?.lines.length ? `<ul class="rv-sum">${s.lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}<ol class="rv-rows">${plays.slice(g.from, g.to + 1).map((p) => row(p, true)).join("")}</ol>` : ""}</section>`;
+  }
+  const found = (): string => {
+    const q = words.trim().toLocaleLowerCase("it"), has = (...s: string[]) => !q || s.some((x) => x.toLocaleLowerCase("it").includes(q)); let list: string[];
+    if (filter === "key") list = key.filter((m) => has(m.label, headline(plays[m.play]!, cast))).map((m) => { const p = plays[m.play]!; return `<li class="rv-row ${side(p.who)}" data-row="${m.play}"><div><button type="button" class="rv-play" data-play="${m.play}" data-k="p${m.play}${m.kind}"><small>${p.turn ? `Turno ${p.turn}` : "Inizio"}, ${name(p.who)}</small><span>${esc(m.label)}</span></button></div></li>`; });
+    else list = plays.filter((p) => (filter === "all" ? p.kind !== "start" : filter === "ko" ? p.ko.length > 0 : p.kind === "attack" && (filter === "attack" || p.battle?.outcome === "life" || p.battle?.outcome === "win"))).filter((p) => has(headline(p, cast), ...(q ? details(p, cast) : []))).map((p) => row(p, false));
+    return list.length ? `<ol class="rv-rows">${list.join("")}</ol>` : `<p class="rv-none">${q ? "Niente con queste parole. Prova con «Tutto»." : "Niente da mostrare in questa partita."}</p>`;
+  };
+  const mistake = (m: Mark, i: number) => { const p = plays[playOf(m.move)]!, you = !!cast[m.seat].you; return `<li class="rv-err" data-row="${p.n}"><p class="rv-errh"><b>${p.turn ? `Turno ${p.turn}` : "Mano iniziale"}</b> <small>${name(m.seat)}</small><span class="rv-odds" aria-label="Probabilità di vittoria da ${pct(m.before)} a ${pct(m.after)}">${pct(m.before)} → <b>${pct(m.after)}</b></span></p><dl><div><dt>${you ? "Hai scelto" : "Ha scelto"}</dt><dd>${esc(cap(m.played))}</dd></div><div><dt>Meglio</dt><dd class="best">${esc(cap(m.best))}</dd></div></dl>${m.why ? `<p>${esc(m.why)}</p>` : ""}<div class="rv-two"><button type="button" class="rv-b rv-t" data-move="${m.move}" data-k="v${i}">Vai</button>${o.retry && you ? retry(m.move, `e${i}`) : ""}</div></li>`; };
+  function draw() { // the side: what has the focus keeps it
+    const k = (document.activeElement as HTMLElement | null)?.dataset?.k, held = k !== undefined && box.contains(document.activeElement);
+    const tabs: [Tab, string][] = [["turns", "Turni"], ["find", "Trova"], ...(marks.length ? [["marks", `Errori (${marks.length})`] as [Tab, string]] : [])]; $(".rv-tabs").innerHTML = tabs.map(([id, l]) => `<button type="button" data-tab="${id}" data-k="tab${id}" aria-pressed="${tab === id}">${l}</button>`).join("");
+    $(".rv-find").hidden = tab !== "find"; if (tab === "turns") pane.innerHTML = groups.map((_, i) => group(i)).join("") + `<p class="rv-end"><b>${esc(end.title)}</b> ${esc(end.how)}</p>`; else if (tab === "find") pane.innerHTML = found(); else pane.innerHTML = `<ol class="rv-errs">${marks.map(mistake).join("")}</ol>`;
+    if (held) box.querySelector<HTMLElement>(`[data-k="${k}"]`)?.focus({ preventScroll: true }); here();
+  }
+  function chips() { $(".rv-find").innerHTML = `<input type="search" placeholder="Cerca una carta" aria-label="Cerca una carta nella partita" autocomplete="off"><div class="rv-chips">${(Object.keys(FILTERS) as Filter[]).map((f) => `<button type="button" data-filter="${f}" aria-pressed="${filter === f}">${FILTERS[f]}</button>`).join("")}</div>`; $<HTMLInputElement>(".rv-find input").oninput = (e) => { words = (e.target as HTMLInputElement).value; if (words && filter === "key") pick("all"); pane.innerHTML = found(); here(); }; }
+  const pick = (f: Filter) => { filter = f; box.querySelectorAll<HTMLElement>("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === f))); };
+  /** Marks where we are in the list, without scrolling anything but the list. */
+  function here() { for (const e of pane.querySelectorAll<HTMLElement>("[data-row]")) { const is = e.dataset.row === String(at); e.classList.toggle("now", is); const b = e.querySelector("[data-play]"); if (is) b?.setAttribute("aria-current", "true"); else b?.removeAttribute("aria-current"); } for (const e of pane.querySelectorAll<HTMLElement>("[data-group]")) e.classList.toggle("now", e.dataset.group === String(groupOf(at))); }
+  function follow() {
+    const g = groupOf(at); if (tab === "turns" && g !== followed) { open.delete(followed); open.add(g); followed = g; draw(); } else here();
+    if (Date.now() - touched < 4000) return; // someone is reading the list
+    const r = pane.querySelector<HTMLElement>(".rv-row.now, .rv-err.now"); if (!r) return; const a = pane.getBoundingClientRect(), b = r.getBoundingClientRect(), h = tab === "turns" ? r.closest<HTMLElement>("[data-group]")!.getBoundingClientRect() : b;
+    if (b.bottom - h.top < a.height) { if (h.top < a.top || b.bottom > a.bottom || h.top > a.top + a.height / 2) pane.scrollTop += h.top - a.top; } else if (b.top < a.top + 40 || b.bottom > a.bottom) pane.scrollTop += b.top - a.top - a.height / 3;
+  }
+  for (const k of ["wheel", "touchmove"] as const) pane.addEventListener(k, () => { touched = Date.now(); }, { passive: true });
+
+  // ---- now
+  let said = -1;
+  function paint(ms: number) {
+    const p = plays[at]!, b = p.beats[on]!, n = p.beats.length, done = on === n - 1, over = at === last && done, r = done ? outcome(p, cast) : null, err = marked.get(at)?.[0];
+    void table.show(at, on, calm.matches ? 0 : ms).catch(() => undefined);
+    const now = $(".rv-now"); now.className = `rv-now ${over ? "over" : side(p.who)}`; $(".rv-name").textContent = over ? end.title : cast[p.who].name; $(".rv-turn").textContent = p.turn ? `Turno ${p.turn}` : "Prima del turno 1"; const bd = $(".rv-badge"); bd.hidden = !r || over; bd.className = `rv-badge ${r?.tone ?? ""}`; bd.textContent = r?.text ?? "";
+    $(".rv-line").textContent = over && end.how ? end.how : beatLine(p, b, cast); const reasons = done ? why(p, t, cast).map(dot) : [], because = $(".rv-why"), wrong = err ? `<b class="err">${cast[err.seat].you ? "Il tuo errore" : `Errore di ${name(err.seat)}`} (${pct(err.before)} → ${pct(err.after)}).</b> Meglio: ${esc(dot(err.best))} ` : "";
+    do because.innerHTML = wrong + esc(reasons.join(" ")); while (now.scrollHeight > now.clientHeight + 1 && reasons.pop() !== undefined); /* what does not fit is in the details of the turn */ if (now.scrollHeight > now.clientHeight + 1) now.classList.add("long"); now.scrollTop = 0;
+    $(".rv-pips").innerHTML = n > 1 ? (n > 8 ? `${on + 1}/${n}` : p.beats.map((_, i) => `<i${i <= on ? ' class="on"' : ""}></i>`).join("")) : ""; $(".rv-pips").title = `Passo ${on + 1} di ${n}`;
+    const set = (a: string, off: boolean) => $(`[data-act="${a}"]`).setAttribute("aria-disabled", String(off)); set("less", !at && !on); set("more", over); set("play-", !at && !on); set("play+", over); set("turn-", !at && !on); set("turn+", groupOf(at) === groups.length - 1);
+    $(".rv-head").style.left = x(at); track.setAttribute("aria-valuenow", String(at)); track.setAttribute("aria-valuetext", label(at));
+    $(".rv-key").innerHTML = `<span>Vite</span>${[low, high].map((s) => `<span class="${side(s)}"><i></i>${name(s)} <b>${b.state.players[s].life.length}</b></span>`).join("")}`; if (said !== at) { said = at; follow(); }
+    tell();
+  }
+  /** Read aloud only what the person asked for, once it is whole: never every stop of the autoplay. */
+  function tell() { const go = $(".rv-go"), all = run === "all"; const want = `${all ? ICON.pause : ICON.play}<span>${all ? "Pausa" : at === last && on === plays[last]!.beats.length - 1 ? "Rivedi" : "Guarda"}</span>`; if (go.dataset.s !== want) { go.dataset.s = want; go.innerHTML = want; } if (run === "no") $(".rv-live").textContent = `${$(".rv-name").textContent}. ${$(".rv-line").textContent} ${$(".rv-badge").hidden ? "" : $(".rv-badge").textContent}`; }
+  const halt = () => { clearTimeout(timer); timer = undefined; run = "no"; };
+  function put(p: number, b: number, ms: number) { at = Math.min(last, Math.max(0, p)); on = Math.min(plays[at]!.beats.length - 1, Math.max(0, b)); paint(ms / speed); }
+  const rest = (p: number, b = 1e9) => { halt(); put(p, b, 0); };
+  function wait() { clearTimeout(timer); const p = plays[at]!, b = p.beats[on]!, done = on === p.beats.length - 1, text = $(".rv-line").textContent!.length + $(".rv-why").textContent!.length, base = p.kind === "start" || p.kind === "mulligan" ? 900 : REST[b.kind] + (p.kind === "don" ? -400 : 0) + (done && p.battle ? 300 : 0) + (b.look ? 700 : 0); timer = setTimeout(tick, Math.max(base, Math.min(5200, 700 + 32 * text)) / speed); }
+  function tick() { const p = plays[at]!; if (!box.getClientRects().length) { halt(); return tell(); } /* its page was put aside */ if (on < p.beats.length - 1) put(at, on + 1, 700); else if (run === "all" && at < last) put(at + 1, 0, 700); else { halt(); return tell(); } if (run === "one" && on === p.beats.length - 1) { halt(); tell(); } else wait(); }
+  /** Shows a whole play from its first stop: alone, or as the next one of the autoplay. */
+  function start(p: number, ms: number) { clearTimeout(timer); if (run === "no") run = "one"; put(p, 0, ms); if (run === "one" && plays[at]!.beats.length === 1) { halt(); tell(); } else wait(); }
+  /** From a list or the time line: the table is put there at once, and comes back on the screen if it was scrolled away. */
+  function jump(p: number) { start(p, 0); show(); }
+  function show() { const r = $(".rv-table").getBoundingClientRect(); if (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < 0.6 * Math.min(r.height, innerHeight)) $(".rv-table").scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" }); }
+  const toMove = (m: number) => { const p = playOf(m); rest(p, Math.max(0, plays[p]!.beats.findIndex((b) => b.first <= m && m <= b.last))); };
+  const act: Record<string, () => void> = {
+    run() { if (run === "all") { halt(); tell(); } else { const over = at === last && on === plays[last]!.beats.length - 1, fresh = run === "no"; run = "all"; if (over) { put(0, 0, 0); wait(); } else if (fresh) tick(); else wait(); tell(); } },
+    "play+"() { if (at < last) start(at + 1, 700); else if (on < plays[last]!.beats.length - 1) rest(last); },
+    "play-"() { if (run === "all") start(Math.max(0, at - 1), 0); else rest(at ? at - 1 : 0, at ? 1e9 : 0); },
+    "turn+"() { const g = groups[groupOf(at) + 1]; if (g) start(g.from, 0); },
+    "turn-"() { const g = groupOf(at), to = groups[at > groups[g]!.from ? g : Math.max(0, g - 1)]!.from; if (run === "all") start(to, 0); else rest(to); },
+    more() { halt(); if (on < plays[at]!.beats.length - 1) put(at, on + 1, 600); else if (at < last) put(at + 1, 0, 600); else tell(); },
+    less() { if (on) rest(at, on - 1); else if (at) rest(at - 1); else rest(0, 0); },
+  };
+  box.onclick = (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("button"); if (!b || !box.contains(b)) return; const d = b.dataset;
+    if (d.act) { if (b.getAttribute("aria-disabled") !== "true") act[d.act]!(); } else if (d.play) { touched = 0; jump(Number(d.play)); } else if (d.move) { toMove(Number(d.move)); show(); } else if (d.retry) { halt(); tell(); o.retry?.(Number(d.retry)); }
+    else if (d.turn) { const i = Number(d.turn); if (!open.delete(i)) open.add(i); draw(); } else if (d.more) { const n = Number(d.more); if (!more.delete(n)) more.add(n); const p = plays[n]!; b.closest("li")!.outerHTML = row(p, tab === "turns"); here(); box.querySelector<HTMLElement>(`[data-k="m${n}"]`)?.focus({ preventScroll: true }); }
+    else if (d.tab) { tab = d.tab as Tab; if (tab === "turns") { open.add(groupOf(at)); followed = groupOf(at); } draw(); pane.scrollTop = 0; touched = 0; follow(); } else if (d.filter) { pick(d.filter as Filter); pane.innerHTML = found(); pane.scrollTop = 0; here(); }
+  };
+  $<HTMLSelectElement>(".rv-speed").onchange = (e) => { speed = Number((e.target as HTMLSelectElement).value) || 1; if (run !== "no") wait(); };
+  const keys = (e: KeyboardEvent) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !box.getClientRects().length || document.querySelector("dialog[open]")) return; const on = e.target as HTMLElement; if (on.closest?.("input,select,textarea,[contenteditable]")) return;
+    const k = e.key === " " ? (on.closest?.("button,a,summary") ? "" : "run") : e.key === "ArrowRight" ? (e.shiftKey ? "turn+" : "play+") : e.key === "ArrowLeft" ? (e.shiftKey ? "turn-" : "play-") : e.key === "." ? "more" : e.key === "," ? "less" : ""; if (!k) return; e.preventDefault(); if (k === "run" && e.repeat) return; act[k]!();
+  }, hidden = () => { if (document.hidden && run !== "no") { halt(); tell(); } };
+  document.addEventListener("keydown", keys); document.addEventListener("visibilitychange", hidden);
+  function mark(all: Mark[]) { marks = [...all].sort((a, b) => a.move - b.move); marked = new Map(); for (const m of marks) { const p = playOf(m.move); marked.set(p, [...(marked.get(p) ?? []), m]); } if (tab === "marks" && !marks.length) tab = "turns"; spots(); draw(); paint(0); }
+  chips(); if (o.at !== undefined) { const p = playOf(o.at); at = p; on = Math.max(0, plays[p]!.beats.findIndex((b) => b.first <= o.at! && o.at! <= b.last)); } open.add(groupOf(at)); followed = groupOf(at); mark(o.marks ?? []);
+  return { go: (p, b = 0) => rest(p, b), toMove, at: () => [at, on], mark, stop() { halt(); tell(); }, refresh: () => table.refresh(), destroy() { halt(); document.removeEventListener("keydown", keys); document.removeEventListener("visibilitychange", hidden); table.destroy(); root.innerHTML = ""; } };
 }
