@@ -213,6 +213,8 @@ Una partita che non si rompe non prova che l'effetto sia giusto. **Controllo, sc
 
 **I 21 Leader senza liste da torneo.** Sei liste fatte da noi per ognuno, 64 partite ciascuna contro il campo vero, stesse mescolate. La migliore vince fra il 2% e il 19%. Controprova con mazzi da torneo, stesso esame: Buggy 48%, Luffy OP13-001 44%, Bonney OP13-100 33%. Quindi la misura funziona e quei mazzi sono deboli: renderli giocabili è il lavoro dei bot deck builder.
 
+**Coppie vietate.** Dal 27 novembre 2026 Bonney EB05-001 non può stare nello stesso mazzo con Luffy OP13-001 né con Law OP01-002. Il controllo del deck builder lo sapeva, ma 22 delle nostre 29 liste di Luffy OP13-001 erano di prima e la usavano ancora: tolte, ne restano 7 tutte con carte OP18. Tolte anche 3 liste di Gunko con OP02-121, fuori dallo Standard. `legal-test.ts` ora controlla ogni lista: 1.210 su 1.210 in regola. **Conseguenza:** le misure fatte prima di oggi con Luffy OP13-001 usavano in gran parte liste vietate.
+
 ## Il bot ricorda il fondo del mazzo (29 dicembre 2026)
 
 - **Difetto, trovato in una partita dell'utente:** quando immagina la posizione, il bot rimescolava tutto il proprio mazzo, anche le carte che aveva messo sotto lui. In quella posizione (31 carte nel mazzo, le ultime 11 messe da lui) dava il 49,4% a un OP18-027 nelle prossime 5 carte; il valore giusto è 39,5%.
