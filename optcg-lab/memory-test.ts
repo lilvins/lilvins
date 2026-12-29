@@ -10,7 +10,7 @@ const [what = "40", b = "memory", card = ""] = process.argv.slice(2), sides = ["
 const odds = (s: GameState, v: PlayerId, c: string, n: number, recall: boolean, times: number) => { const L = getLegalActions(s, v), k = knowledge(s, v, L, recall); let hit = 0; for (let i = 0; i < times; i++) if (imagine(s, v, L, `odds${i}`, k).players[v].deck.slice(0, n).some((x) => x.cardNumber === c)) hit++; return hit / times; };
 /** The right answer, worked out: a copy the player knows to be on top is certain (they may be looking at it right now, in the middle of a search); otherwise copies among the cards they cannot place, drawn for the places left. */
 const exact = (s: GameState, v: PlayerId, c: string, n: number) => {
-  const k = knowledge(s, v, getLegalActions(s, v)), p = s.players[v], top = p.deck.slice(0, n), group = (x: { instanceId: string }) => k.mixed.some((g) => g.ids.includes(x.instanceId)); if (top.some(group)) return; if (top.some((x) => k.id.get(x.instanceId) === c)) return 1;
+  const k = knowledge(s, v, getLegalActions(s, v), true), p = s.players[v], top = p.deck.slice(0, n), group = (x: { instanceId: string }) => k.mixed.some((g) => g.ids.includes(x.instanceId)); if (top.some(group)) return; if (top.some((x) => k.id.get(x.instanceId) === c)) return 1;
   const out = [...p.deck, ...p.life.filter((x) => !x.faceUp)].filter((x) => !k.id.has(x.instanceId) && !group(x)), copies = out.filter((x) => x.cardNumber === c).length, draws = top.filter((x) => !k.id.has(x.instanceId)).length; let none = 1; for (let i = 0; i < draws; i++) none *= Math.max(0, out.length - copies - i) / (out.length - i); return 1 - none;
 };
 if (what.endsWith(".json")) {
@@ -57,7 +57,7 @@ for (let i = 0; i < Number(what); i++) {
       for (const c of t.players[q].deck) if ([...s.players[q].board, ...s.players[q].trash].some((x) => x.instanceId === c.instanceId)) { n.foePublic++; if (!m.id.has(c.instanceId) && !m.mixed.some((g) => g.ids.includes(c.instanceId))) fail("a card everybody saw go under is not remembered"); }
       if (s.phase === "mulligan") continue;
       // Cards the opponent took face up are still known in hand, unless a copy of them has been played.
-      for (const [x, c] of knowledge(t, v, getLegalActions(t, v), false).id) if (t.players[q].hand.some((y) => y.instanceId === x)) { n.taken++; if (!m.id.has(x)) { n.copies++; if (![...t.players[q].board, ...t.players[q].trash].some((y) => y.cardNumber === c) && t.players[q].stage?.cardNumber !== c) { n.dropped++; fail("forgets a card taken face up"); } } }
+      for (const [x, c] of knowledge({ ...t }, v, getLegalActions(t, v)).id) if (t.players[q].hand.some((y) => y.instanceId === x)) { n.taken++; if (!m.id.has(x)) { n.copies++; if (![...t.players[q].board, ...t.players[q].trash].some((y) => y.cardNumber === c) && t.players[q].stage?.cardNumber !== c) { n.dropped++; fail("forgets a card taken face up"); } } }
       // Rule 1: another position that looks the same.
       const seen = view(t, v), mine = told(t, v); if (k % 3 === 0) try { const z = imagine(s, v, getLegalActions(s, v), `${b}${i}/${k}`), y = getLegalActions(z, p).find((x) => x.actionId === a.actionId); if (y) { const u = step(z, y); if (view(u, v) === seen) { n.twins++; remember(z, u); if (told(u, v) !== mine) fail(`depends on hidden cards: ${(a as any).summary?.slice(0, 80)}`); } } } catch (e) { if (!/INVALID|MISSING/.test(String(e))) throw e; }
       // ... and another choice of the opponent that looks the same.

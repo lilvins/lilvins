@@ -26,7 +26,7 @@ function named(x: unknown, out = new Set<string>()): Set<string> { if (typeof x 
 
 function next(s: GameState, t: GameState, v: PlayerId): Memory {
   const foe: PlayerId = v === "p1" ? "p2" : "p1", old = memories.get(s)?.[v], was = spots(s, v), now = spots(t, v), foeActs = s.activePlayer === foe;
-  let k: Known | undefined; const known = () => (k ??= knowledge(s, v, getLegalActions(s, v)));
+  let k: Known | undefined; const known = () => (k ??= knowledge(s, v, getLegalActions(s, v), true));
   // Some searches take the cards they look at out of the deck until the choice is made.
   const e = s.pendingEffect as { playerId?: PlayerId; revealed?: { instanceId: string; cardNumber: string }[] } | undefined, held = new Map((e?.playerId === v ? e.revealed ?? [] : []).map((c) => [c.instanceId, c.cardNumber]));
   const seen = (x: string) => { const w = was.get(x); return w && !w.hidden ? w.card : held.get(x) ?? known().id.get(x); };

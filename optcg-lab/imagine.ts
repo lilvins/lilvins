@@ -20,8 +20,9 @@ export interface Memory { id: Map<string, string>; mixed: { ids: string[]; cards
 /** What each player remembers in a position of a real game. A position without a note is played as if nothing had been kept in mind. */
 export const memories = new WeakMap<GameState, Partial<Record<PlayerId, Memory>>>();
 export interface Known extends Memory { seen: List }
-/** What `viewer` can name: instance -> card for every hidden-zone card they have been shown, and how many copies of each card the opponent has shown in all. */
-export function knowledge(s: GameState, viewer: PlayerId, legal: readonly LegalAction[], recall = true): Known {
+/** `recall`: also the cards put under a deck, or seen and left there. Off: with it the bot won 46.4% ±2.7 against itself without (STATO.md). The opponent's hand is then read from the log.
+ * What `viewer` can name: instance -> card for every hidden-zone card they have been shown, and how many copies of each card the opponent has shown in all. */
+export function knowledge(s: GameState, viewer: PlayerId, legal: readonly LegalAction[], recall = false): Known {
   const o = observe(s, viewer, undefined, [...legal]), id = new Map<string, string>(), foe = viewer === "p1" ? "p2" : "p1";
   const { publicEvents, cardFacts, ...now } = o as any;
   const walk = (x: any) => { if (!x || typeof x !== "object") return; if (typeof x.instanceId === "string" && typeof x.cardNumber === "string") id.set(x.instanceId, x.cardNumber); for (const v of Array.isArray(x) ? x : Object.values(x)) walk(v); };
