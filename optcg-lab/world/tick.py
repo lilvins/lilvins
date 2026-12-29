@@ -4,6 +4,7 @@
   tick.py next  ENGINE OUT [--hours H]  goes on from ENGINE (the w_engine documents, as db_list saves them) until now + H hours
   tick.py talk  OUT TALK.json           checks the chat written from OUT/facts.json and adds it to the documents
   tick.py cut   ENGINE PLAY TALK OUT --from MS   forgets what is written from that moment on, so that `next OUT` can play it again (PLAY and TALK: db_list of w_play and w_talk)
+  tick.py sync  FOLDER OUT              sets the versions right when the site has others: FOLDER holds one db_list per collection (w_people.txt, w_play-1.txt, ...); then go on from OUT
   tick.py season ENGINE OUT [--name N]   closes the season: table and records go to w_seasons, everybody starts again from 1500 (nothing written may still be to come)
   tick.py event open ENGINE OUT --start MS [--turns 30 --block 5 --slot 10 --title T]   a marathon right after a reset: everybody plays every turn, never twice the same opponent
   tick.py event jobs ENGINE OUT [--parts 3 --delay MIN]   pairs of the next block, OUT/block.json, and its matches, OUT/part-N.jsonl
@@ -632,6 +633,11 @@ def main():
         for t in glob.glob(out + "/w_tests__*.json"): W.tests[t[len(out) + 10:-5]] = dict(load(t), new=True)
         for t in glob.glob(out + "/w_cups__*.json"): W.cups[t[len(out) + 9:-5]] = dict(load(t), new=True)
         keep = open(out + "/facts.json").read(); write(W, out, now, True); open(out + "/facts.json", "w").write(keep); print(len(got["msgs"]), "messages,", len(W.asks), "ideas to try"); return
+    if mode == "sync":
+        W = World(engine(a[0] + "/w_engine.txt")); have = {}
+        for f in glob.glob(a[0] + "/w_*.txt"): c = re.sub(r"-\d+$", "", os.path.basename(f)[:-4]); have.update({f"{c}/{i}": v for i, _, v in rows(f)})
+        need = {p.split("/")[0] for p in W.docs} | {"w_people", "w_decks", "w_play", "w_talk", "w_now"}; assert need <= {p.split("/")[0] for p in have}, f"a collection is missing: {need - {p.split('/')[0] for p in have}}"
+        off = {p: (W.docs.get(p), have.get(p)) for p in W.docs.keys() | have.keys() if W.docs.get(p) != have.get(p)}; W.docs = have; os.makedirs(a[1], exist_ok=True); z = base64.b64encode(zlib.compress(dump(W.state()).encode(), 9)).decode(); open(a[1] + "/w_engine__0.json", "w").write(dump(dict(i=0, n=1, z=z))); print(len(off), "versions put right:", dict(sorted(off.items())[:12])); return
     if mode == "event": return event(a[0], a[1:], opt, now)
     if mode == "season": W = World(engine(a[0])); season(W, now, opt("--name", "Season di prova")); return write(W, a[1], now)
     if mode == "cut":
