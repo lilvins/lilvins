@@ -292,6 +292,19 @@ Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le p
 
 **Seconda versione.** Guardando un errore apposta perso (18,5 punti) è emerso un difetto: l'alternativa si sceglieva guardando 2 turni e si misurava a 3, e così veniva scelta quella sbagliata. Ora si sceglie allo stesso orizzonte, in due giri. Il codice è cambiato, quindi si rimisura: **stesso criterio**, 8 partite simulate nuove, seme estratto al momento, una volta sola, sul ramo unito a quello comune.
 
+**Risultato della seconda versione: superato** (seme db5a4541a6e4cf2e, 8 partite simulate, 79 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 41 | 20 |
+| Nel riferimento non costano niente | 17 (41%) | 0 |
+| Costo vero medio di una segnalazione | 9,8 ±0,8 punti | 21,1 ±1,4 |
+| Costo vero totale trovato | 402 | 422 |
+| Errori apposta che costano davvero (8) trovati | 7 | 8 |
+| Errori sicuri nel riferimento (17) trovati | 13 | 14 |
+
+- Zero su 20 non vuol dire mai: con 20 casi la quota vera può arrivare a circa il 14%. E qui gli errori sono grossi, messi apposta: nelle partite vere sono più piccoli e più difficili da vedere. La seconda versione non è stata rimisurata sulle partite vere.
+
 ## Il sistema che impara (29 dicembre 2026, in corso)
 
 **Punto di partenza, semi di sviluppo.** La rete W contro la rete originale vince il 75,2% ±4,4 sui dieci Leader principali (400 partite) e il 63,3% ±2,1 sugli altri 98 (1.200 partite): fuori dai dieci ha imparato molto meno. Misure fatte prima della correzione delle liste di OP13-001 e OP18-060.
