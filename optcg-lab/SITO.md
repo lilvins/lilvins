@@ -24,7 +24,7 @@ Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 **3. Aggiornare il sito.** Sempre in quest'ordine:
 
 1. rileggi `site.json` dal sito e lancia `python3 site.py check SITE.json`. Se dice STOP, qualcuno ha aggiornato il sito prima di te: unisci il suo commit, altrimenti cancelleresti il suo lavoro;
-2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring);
+2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring). Dal 29 dicembre lo sparring online si costruisce da `192acc8` e il resto dal ramo comune con `--front`: `192acc8` ha le regole e le liste nuove ma non le modifiche al bot ancora da misurare (memoria del fondo, analisi nuova). Quando una di queste passa la sua misura, entra anche lì;
 3. prova: `node page/site-test.mjs OUT PORTA`;
 4. guarda in `games` (`db_list`) se c'è una partita con mosse negli ultimi minuti: aggiornando, la pagina si ricarica. Le partite sono salvate, ma meglio aspettare che finisca;
 5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;
@@ -42,5 +42,8 @@ Una carta senza test resta segnata come non verificata nel deck builder.
 ## Regole
 
 - Mai toccare la raccolta `games`: sono le partite vere. Quelle con `cancelled: true` sono annullate, non contarle.
+- Lo sparring online deve aprire tutte le partite salvate: dopo una correzione alle regole si rigiocano tutte prima di aggiornare.
+- `publish_files` rifiuta i file cambiati da un'altra chat dopo la tua ultima lettura: si rileggono e si confrontano, non si forza. Il 29 dicembre le immagini online erano migliori di quelle del kit.
+- L'archivio (`db`) restituisce le chiavi degli oggetti in ordine alfabetico: dove l'ordine conta, va scritto a parte.
 - Nel repo niente pesi, immagini, testi delle carte o nomi di giocatori.
 - Chi finisce o comincia un lavoro aggiorna `lavori.json`: è la lista che si legge nel sito. Chi non può scrivere a un'altra chat lascia lì quello che le serve.

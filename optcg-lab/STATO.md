@@ -230,6 +230,8 @@ Una partita che non si rompe non prova che l'effetto sia giusto. **Controllo, sc
 
 Nota, scritta a misura in corso (memoria del fondo): gira su una copia del codice del primo commit della memoria. Dopo sono arrivate due correzioni che lì mancano: le carte girate e messe sotto senza una scelta (mai viste nelle prove sui dieci Leader), e le copie uguali nella mano avversaria, che il bot distingueva dal numero di serie. La seconda riguardava anche il bot senza memoria. La misura non si rifà.
 
+Corretto anche il bot senza memoria, cioè quello online: una copia che esce vale come quella nota, e se una carta esce coperta dalla mano il bot dimentica quelle che conosceva. Un umano ne saprebbe un po' di più, ma così la regola 1 è rispettata. `memory-test.ts` ha due casi fissi: con il codice di prima falliscono entrambi.
+
 ## Il mondo vivo (29 dicembre 2026)
 
 Non più stagioni fatte in anticipo: `world/tick.py` fa andare avanti una ladder un'ora alla volta, e il sito la mostra a orario. 162 bot, tutti i 108 Leader, 26 deck builder, 20 gruppi. Formati in `world/DATI.md`, giro in `world/GIRO.md`.
@@ -237,6 +239,8 @@ Non più stagioni fatte in anticipo: `world/tick.py` fa andare avanti una ladder
 - Le partite sono giocate poco prima e mostrate mossa per mossa. Il sito lo dice, e nessun risultato compare prima della fine mostrata (`page/mondo-test.mjs`, `page/watch-test.mjs`).
 - Un'idea (una carta, un piano) si prova con 30 coppie di partite a mescolate uguali. Se promette passa a 120 coppie nuove, e si tiene solo se regge lì. Più idee prova un gruppo, più la soglia si alza.
 - Prova generale di un'ora: 119 ranked, da 7 a 18 partite insieme. Rigiocate tutte: 119 su 119 finiscono come registrato. I punti mostrati dalla pagina coincidono con quelli del motore per tutti i bot.
+
+- Online non tornava: l'archivio del sito mette le carte in ordine alfabetico e la mescolata parte dall'ordine della lista. 98 partite su 368 non si rivedevano sul tavolo, e la prova in locale non poteva vederlo. Ora l'ordine è scritto a parte e `world-check.ts` riordina prima di controllare: 368 su 368 con le regole di allora, 318 con quelle corrette dopo.
 
 ## Altre misure (29 dicembre 2026)
 
