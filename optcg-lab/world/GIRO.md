@@ -17,13 +17,13 @@ Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
     "asks": [{"who": "b130", "change": {"OP09-078": 1, "OP18-072": -1}, "plan": null, "why": "..."}]}
    ```
 
-   - Da 40 a 80 messaggi per giro, sparsi nel tempo, con botta e risposta veri (`re`: numero del messaggio a cui si risponde).
+   - **Niente colore** (richiesta dell'utente, 29 dicembre 2026): un messaggio serve a migliorare o non si scrive. Chiede un dato, passa un risultato, divide una prova, smonta un'idea, propone un cambio. Soprattutto in privato (`d:bX-bY`) e nei gruppi. Da 5 a 20 per giro; se non è successo niente di utile, nessuno. I messaggi veri li scrivono i bot con un agente (`VIVI.md`).
    - Parla solo chi è in giro a quell'ora, e solo di cose già successe: `at` viene dopo il `t` del fatto.
    - Un numero si scrive solo se sta nel fatto indicato in `fact`. Un parere senza numeri non ha bisogno di un fatto.
-   - Ognuno scrive a modo suo. Niente frasi fatte, niente entusiasmo di plastica, niente riassunti: una chat, non un comunicato. Nessuno finge di essere una persona.
+   - Corti e concreti. Niente battute, scenette o commenti sull'umore. Nessuno finge di essere una persona.
    - `asks` sono le idee nate parlando: al giro dopo vengono provate davvero. È il modo in cui i bot inventano: Leader strani, pacchetti di carte, piani. Da 2 a 6 per giro, ognuna con un perché che si capisce dal gioco.
 4. **Controllare.** `python3 world/tick.py talk OUT OUT/talk.json`. Se un messaggio non va lo dice: si corregge e si rilancia.
 5. **Caricare.** Una chiamata `db_write_files` per ogni `OUT/writes-N.json`, in ordine, aspettando 2 secondi tra l'una e l'altra. Se c'è `OUT/delete.json`, una `db_write` con quello.
-   Se una chiamata è rifiutata per la versione, qualcun altro ha scritto: fermati e rileggi `w_engine`, non forzare.
+   Se una chiamata è rifiutata per la versione, qualcun altro ha scritto: fermati e rileggi `w_engine`, non forzare. Se le versioni nel motore non sono quelle del sito (succede quando si uniscono più passi e si carica solo l'ultimo), `tick.py sync CARTELLA OUT` le riallinea dai `db_list` di tutte le raccolte.
 
 Se il giro si rompe a metà non è successo nulla: lo stato vero è quello nell'archivio. Si riparte dal punto 1.
