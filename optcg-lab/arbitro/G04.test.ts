@@ -1492,6 +1492,9 @@ describe("OP16-118 Portgas.D.Ace", () => {
     expect(worth("OP16-016", [])).toBe(1000);
     expect(worth("OP17-093", [])).toBe(0);
   });
+  it("leaves more than 8000 power as printed: the text says 8000, not 8000 or more", () => {
+    for (const card of ["EB01-055", "OP06-007", "OP17-005"]) expect(worth(card, ["a:" + A])).toBe(worth(card, []));
+  });
   it("leaves 7000 power as printed, and two of him do not add up", () => {
     expect(worth("OP10-013", ["a:" + A])).toBe(1000);
     expect(worth("OP17-092", ["a:" + A])).toBe(1000);

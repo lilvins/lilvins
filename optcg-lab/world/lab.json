@@ -10,7 +10,7 @@
    "low": 78.8,
    "high": 82.2,
    "passed": true,
-   "what": "Allenata contro se stessa con dieci Leader, contro la rete di partenza"
+   "what": "La rete da sola, allenata contro se stessa con dieci Leader. Percentuale contro la rete di partenza, molto più debole"
   },
   {
    "id": "W con i piani di turno",
@@ -21,7 +21,7 @@
    "low": 54.0,
    "high": 65.2,
    "passed": true,
-   "what": "Prova più modi di giocare il turno prima di scegliere. È il bot dello sparring; nella ladder i bot giocano senza, per fare molte più partite"
+   "what": "La stessa W, che in più prova più modi di giocare il turno prima di scegliere. Percentuale contro W da sola: è la più forte che abbiamo. È il bot dello sparring e, in versione più leggera, quello di tutti i bot della ladder dalla sera del 29 dicembre"
   },
   {
    "id": "Controllo del letale",
@@ -57,6 +57,17 @@
    "high": 6.04,
    "games": 1600,
    "verdict": "incerta"
+  },
+  {
+   "id": "starve-behind",
+   "leader": null,
+   "foe": null,
+   "text": "Starvare solo quando si è sotto all'inizio, con sei mazzi control",
+   "diff": -0.2,
+   "low": -0.5,
+   "high": 0.0,
+   "games": 12000,
+   "verdict": "scartata"
   },
   {
    "id": "starve",
@@ -122,16 +133,8 @@
  },
  "running": [
   {
-   "what": "Ciclo di apprendimento: partite con tutti i 108 Leader e lezioni da un giocatore che guarda più avanti",
-   "since": 1798558500000
-  },
-  {
    "what": "Controllo di tutte le carte del pool sui testi ufficiali",
    "since": 1798556400000
-  },
-  {
-   "what": "Starvare solo quando conviene: un piano con condizioni, non una regola fissa",
-   "since": 1798558500000
   }
  ]
 }
