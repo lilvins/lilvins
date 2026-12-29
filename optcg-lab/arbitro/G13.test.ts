@@ -1021,7 +1021,8 @@ describe("OP10-111 Monkey.D.Luffy", () => {
     expect([hand(g, "p1"), sorted(bottom(g, 4)), deck(g, "p1")[0]]).toEqual([["a"], ["b", "c", "d", "e"], "z"]);
   });
   it("lets the player order the cards that go to the bottom", () => {
-    const g = set({ hand: [`k:${N}`], top: top5("0:OP14-008") });
+    // Four different cards: the engine asks no order for identical ones.
+    const g = set({ hand: [`k:${N}`], top: top5("0:OP14-008", "1:P-015", "2:EB01-005", "3:OP18-003") });
     play(g, "k");
     pick(g, "a");
     order(g, 3, 0, 1, 2);
