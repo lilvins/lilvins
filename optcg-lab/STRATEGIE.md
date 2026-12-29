@@ -2,7 +2,7 @@
 
 Ogni riga è un'**ipotesi**: entra nei bot solo se i numeri la confermano. Le fonti video sono indicate con l'identificativo YouTube; i testi non sono copiati qui. "Voce" è il nome in `tactics.json`: dove manca, la regola non è ancora traducibile con il formato di oggi.
 
-Fonti: **U** = le note dell'utente · **A** = VbLwfPzL4NU (guida Franky) · **B** = kQ0UGNFpmH0 (analisi del Franky che ha vinto il primo Regional OP18) · **C** = aSST6jUrP_M (intervista a chi gioca Franky nei tornei) · **D** = GEr3ERbT2OY (analisi Buggy) · **E** = sFbsCHI80dg (guida Buggy).
+Fonti: **U** = le note dell'utente · **A** = VbLwfPzL4NU (guida Franky) · **B** = kQ0UGNFpmH0 (analisi del Franky che ha vinto il primo Regional OP18) · **C** = aSST6jUrP_M (intervista a chi gioca Franky nei tornei) · **D** = GEr3ERbT2OY (analisi Buggy) · **E** = sFbsCHI80dg (guida Buggy) · **F** = Luq8P-HwM_4 (finale di un torneo giapponese, Franky contro Buggy, commentata).
 
 | # | Leader | Contro | Quando | Strategia | Perché dovrebbe funzionare | Fonte | Chi dice il contrario | Voce | Stato |
 |---|---|---|---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Fonti: **U** = le note dell'utente · **A** = VbLwfPzL4NU (guida Franky) · **B*
 | 10 | Franky | tutti | chiusura | Mini Merry prima, Thousand Sunny dopo, togliendo il DON!! dal Personaggio da rialzare | Un attacco da 7000 in più | B, C | | | da provare |
 | 11 | Franky | Gunko | sviluppo | Due Personaggi da 7000, non un 7000 e un 5000 | Il blocco di Gunko colpisce uno da 7000 e uno da 5000 | C | | | da provare |
 | 12 | Franky | Luffy rosso-viola | sempre | Restare a 6 DON!! | Spegne la combo avversaria | C | | | da provare |
-| 13 | Buggy | tutti | primi turni | Mulligan e ricerche per l'Alvida da 9 | È il motore: due corpi da 7000 senza perdere carte | D, E | | `hunt-alvida` | da provare |
+| 13 | Buggy | tutti | primi turni | Mulligan e ricerche per l'Alvida da 9 | È il motore: due corpi da 7000 senza perdere carte | D, E | | `hunt-alvida` | contro Franky −2,5 ±4,3 da primo, −2,5 ±4,3 da secondo (120 coppie ciascuno) |
 | 14 | Buggy | tutti | sempre | Personaggi prima, Alvida per ultima | Dopo Alvida non si giocano altri Personaggi | D, E | | | obbligata dalle regole: va controllato che la rete lo sappia |
 | 15 | Buggy | tutti | sempre | Attaccare per prima con Alvida | Spegne il bloccante prima degli altri attacchi | E | | | da provare |
 | 16 | Buggy | tutti | primi turni | Prendere le prime 2 o 3 Vite, senza counter | Mano più grande per i turni da 9 e 10 | D, E | | `take-life` | contro Franky +0,0 ±9,4 |
@@ -28,5 +28,9 @@ Fonti: **U** = le note dell'utente · **A** = VbLwfPzL4NU (guida Franky) · **B*
 | 20 | Buggy | mazzi con rimozioni | 5 DON!! | Alvida con Crocodile & Mihawk al posto di Mihawk | Una carta scartata salva un Personaggio | E, C | | | da provare |
 | 21 | Buggy | Franky | primi turni | Starvare: non attaccare il Leader finché ha 3 o più Vite | Franky riceve meno carte | U | A e B: Franky cerca comunque molto | `starve` | +1,4 ±11,9 |
 | 22 | tutti | tutti | sempre | Attaccare prima, giocare le carte dopo | L'avversario difende senza sapere cosa arriva | U, C (contro Spandam) | D: con Buggy i Personaggi vanno prima quando pescano | `attack-first` | Buggy contro Franky −5,6 ±8,5 |
+| 23 | Buggy | Franky | dado vinto | Scegliere di andare **secondo** | Franky da primo non può saltargli i 5 DON!! col Luffy da 4: a 6 DON!! l'abilità parte | F | D, E: Buggy va sempre primo | `go-second` in `world.ts` | esplorata: 18,3% da primo, 35,0% da secondo; misura finale in corso |
+| 24 | Franky | Buggy | 9 DON!! | Due Sanji & Pudding in campo, poi due Thousand Sunny nello stesso turno | I DON!! restituiti rientrano attivi: gli attacchi in più costano poco | A, F | | | da provare |
+| 25 | Franky | tutti | poche Vite | Tenere stage e Gum-Gum Giant e lasciare che l'avversario attacchi con tutto | Si ritrova senza bloccanti nel turno dopo | C, F | | | da provare |
+| 26 | Buggy | Franky | primi turni | Difendere presto le Vite invece di prenderle | Servono Vite per reggere il turno dei Thousand Sunny | F (scelta del giocatore, che ha perso) | D, E: prendere le prime 2 o 3 | `guard-life` | +0,0 ±9,4 |
 
 Da quasi tutte le fonti: contro Buggy, Franky vuole andare **secondo**; Buggy vuole andare **primo** contro tutti (56% da primo e 45% da secondo su circa 69.000 partite al simulatore, secondo E).

@@ -150,3 +150,5 @@ Le strategie sono dati (`optcg-lab/tactics.json`): una voce nuova arriva a tutti
 - **Misura finale (800 coppie nuove): criterio NON superato, di pochissimo.** Franky secondo contro Buggy vince l'80,1% senza la strategia e l'83,1% con: +3,0 punti, intervallo da −0,04 a +6,04. Il +20,8 della prova esplorativa era in gran parte fortuna. La misura non si ripete.
 - Il comportamento cambia davvero: il Luffy da 4 esce a 4 DON!! in 72 partite su 100 invece di 51. La rete lo cercava già da sola in metà dei casi.
 - Limite: vale per la rete sola contro la nostra Buggy, che contro Franky perde più di quanto perda nelle coppe. Una prova nuova ha senso solo in condizioni diverse e con un criterio nuovo: pilota più forte, oppure Buggy che gioca secondo le guide.
+
+**Buggy contro Franky, primo o secondo (29 dicembre 2026).** Esplorazione (120 partite per caso): 18,3% da primo, 35,0% da secondo. **Criterio, scritto prima della misura finale:** andare secondo è confermato, per la rete sola, se su 600 coppie nuove (stesse mescolate, liste da torneo miste) l'intervallo al 95% della differenza sta tutto sopra lo zero. Una sola misura.
