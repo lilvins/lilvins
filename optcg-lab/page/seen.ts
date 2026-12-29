@@ -1,11 +1,11 @@
 // What each search showed, and what a bot's move looks like from across the table.
-import { applyOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { applyOfferedAction, findOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
 import { cardName, say } from "./say.js";
 
 /** A search: the cards looked at, those the card allowed to take, those taken. Card numbers, in the deck's order. */
 export type Look = { source: string; cards: string[]; can: string[]; took: string[] };
-const run = (s: GameState, id: string) => { const a = getLegalActions(s, s.activePlayer).find((x) => x.actionId === id)!, r = applyOfferedAction(s, toGameAction(a, s.revision), a); return { a, events: r.events as readonly any[] }; };
+const run = (s: GameState, id: string) => { const a = findOfferedAction(getLegalActions(s, s.activePlayer), id)!, r = applyOfferedAction(s, toGameAction(a, s.revision), a); return { a, events: r.events as readonly any[] }; };
 const fromDeck = (a: LegalAction) => (a.type === "resolve-effect" && a.option.kind === "card" && a.option.zone === "deck" ? a.option.card : null);
 /** The search started by move `i` of a match, if there was one. */
 export function lookAt(states: readonly GameState[], actions: readonly string[], i: number): Look | null {
@@ -13,7 +13,7 @@ export function lookAt(states: readonly GameState[], actions: readonly string[],
   const source: string = shown.at(-1).sourceCardNumber, seat: PlayerId = shown.at(-1).visibleTo, cards = shown.filter((e) => e.sourceCardNumber === source).map((e) => e.cardNumber as string), can = new Map<string, string>(), took: string[] = [];
   for (let j = i + 1; j < actions.length; j++) { // the choices that follow, while they are still about this look
     const t = states[j]!; if (t.activePlayer !== seat || !t.pendingEffect) break; const legal = getLegalActions(t, seat), of = legal.filter((a) => a.type === "resolve-effect" && a.sourceCardNumber === source); if (!of.length) break;
-    for (const a of of) { const c = fromDeck(a); if (c) can.set(c.instanceId, c.cardNumber); } const c = fromDeck(legal.find((a) => a.actionId === actions[j])!); if (c) took.push(c.cardNumber); else if (can.size) break;
+    for (const a of of) { const c = fromDeck(a); if (c) can.set(c.instanceId, c.cardNumber); } const c = fromDeck(findOfferedAction(legal, actions[j]!)!); if (c) took.push(c.cardNumber); else if (can.size) break;
   }
   return who === seat || took.length || can.size ? { source, cards, can: [...can.values()], took } : null;
 }

@@ -1,5 +1,5 @@
 // The bot, off the page's own thread. The same file runs as the bot (which plays the engine) and as each of its helpers (which only run the network).
-import { applyOfferedAction, createGame, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import { resolveMatchDecks } from "@one-piece-sim/decks";
 import type { PlayerId } from "@one-piece-sim/protocol";
 import type { CompactDecision } from "../../../packages/agents/src/scorer/compact.js";
@@ -31,7 +31,7 @@ function follow(save: { config: any; actions: readonly string[] }): GameState[] 
   if (told?.key !== key) told = { key, actions: [], states: [createGame({ gameId: "g-1", ...resolveMatchDecks(config), seed: config.seed, startingPlayer: config.startingPlayer } as any)] };
   let same = 0; while (same < told.actions.length && same < save.actions.length && told.actions[same] === save.actions[same]) same++;
   told.actions.length = same; told.states.length = same + 1;
-  for (const id of save.actions.slice(same)) { const s = told.states.at(-1)!, a = getLegalActions(s, s.activePlayer).find((x) => x.actionId === id); if (!a) throw new Error(`mossa sconosciuta: ${id}`); told.states.push(applyOfferedAction(s, toGameAction(a, s.revision), a).state); told.actions.push(id); }
+  for (const id of save.actions.slice(same)) { const s = told.states.at(-1)!, a = findOfferedAction(getLegalActions(s, s.activePlayer), id); /* any order of the cards, not only the one offered */ if (!a) throw new Error(`mossa sconosciuta: ${id}`); told.states.push(applyOfferedAction(s, toGameAction(a, s.revision), a).state); told.actions.push(id); }
   return told.states;
 }
 const list = (config: any, p: PlayerId): Record<string, number> => config[p === "p1" ? "p1CustomDeck" : "p2CustomDeck"].cards;
@@ -50,13 +50,13 @@ function openHand(save: any, seat: PlayerId) {
   const states = follow(save), other: PlayerId = seat === "p1" ? "p2" : "p1"; if (states.at(-1)!.phase !== "finished") throw new Error("la partita non è finita");
   return save.actions.flatMap((id: string, index: number) => {
     const s = states[index]!, legal = getLegalActions(s, s.activePlayer), look = lookAt(states, save.actions, index); if (legal.length < 2 && !look) return []; const bot = s.activePlayer === seat, p = s.players[seat];
-    return [{ index, turn: s.turn, bot, text: say(s, legal.find((a) => a.actionId === id)!, bot ? "across" : "self"), hand: p.hand.map((c) => c.cardNumber), don: p.activeDon.length, life: [p.life.length, s.players[other].life.length], look }];
+    return [{ index, turn: s.turn, bot, text: say(s, findOfferedAction(legal, id)!, bot ? "across" : "self"), hand: p.hand.map((c) => c.cardNumber), don: p.activeDon.length, life: [p.life.length, s.players[other].life.length], look }];
   });
 }
 async function judge(save: any, seat: PlayerId, id: number, told: Told) {
   const states = follow(save), mine = save.actions.map((played: string, index: number) => ({ index, state: states[index]!, played })).filter((x: any) => x.state.activePlayer === seat && getLegalActions(x.state, seat).length > 1);
   const v = await review(net, mine, list(save.config, seat), `${save.config.seed}/review`, undefined, (done, of) => self.postMessage({ id, done, of }));
-  return { mistakes: v.map((x) => { const s = states[x.index]!; return { index: x.index, turn: x.turn, phase: s.phase, played: say(s, x.played.action, told), best: say(s, x.best.action, told), before: x.best.win, after: x.best.win - x.cost, cost: x.cost, margin: x.margin, why: why(s, x.played.action, x.best.action, x.played.after, x.best.after) }; }), choices: mine.map((x: any) => { const s: GameState = x.state, a = getLegalActions(s, seat).find((y) => y.actionId === x.played)!; return { index: x.index, turn: s.turn, text: say(s, a, told) }; }) };
+  return { mistakes: v.map((x) => { const s = states[x.index]!; return { index: x.index, turn: x.turn, phase: s.phase, played: say(s, x.played.action, told), best: say(s, x.best.action, told), before: x.best.win, after: x.best.win - x.cost, cost: x.cost, margin: x.margin, why: why(s, x.played.action, x.best.action, x.played.after, x.best.after) }; }), choices: mine.map((x: any) => { const s: GameState = x.state, a = findOfferedAction(getLegalActions(s, seat), x.played)!; return { index: x.index, turn: s.turn, text: say(s, a, told) }; }) };
 }
 async function answer(m: any) { const actionId = await move(m.save, m.level); return { id: m.id, actionId, told: publicly(follow(m.save).at(-1)!, actionId) }; }
 self.onmessage = async ({ data: m }: MessageEvent) => {
