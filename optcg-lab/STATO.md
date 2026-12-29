@@ -178,3 +178,5 @@ Quanto distano fra loro i giocatori veri non l'ho ancora misurato: il confronto 
 
 - Gli stili si vedono dalle mosse. Portati all'estremo, tre su cinque costano molto contro tutti i mazzi: solo faccia, solo campo e starvare sempre. Non dice che siano sbagliati in un matchup preciso.
 - **Livelli: criterio non superato.** Contro il forte, medio −2,2 (da −5,1 a +0,6) e debole −3,0 (da −7,1 a +1,1). La rete è troppo sicura: anche quando sceglie a caso fra le mosse plausibili ripete quasi sempre la preferita.
+
+**Livelli, secondo tentativo.** Quando sbaglia, il bot ora sceglie quasi alla pari fra tutte le mosse (probabilità elevate a 0,2). Prova esplorativa, 120 partite: errori nel 15% delle scelte −18,3 ±9,3, nel 30% −25,0 ±9,7. Scelti medio 6% e debole 15%. Stesso criterio di prima, 40 partite per Leader, seme nuovo, una volta sola: debole meno forte tutto sotto lo zero, medio in mezzo.
