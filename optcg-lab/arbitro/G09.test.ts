@@ -214,7 +214,7 @@ describe("EB05-061 Nami", () => {
     expect(board(z, "p1")).toEqual(["n"]);
   });
   it("is not for its own player's effects", () => {
-    const g = bare().withBoard("p1", [ch("n", "EB05-061"), ch("m", "FIX-001")]).withHand("p1", evs("OP05-059")).build();
+    const g = bare().withLeader("p1", "OP05-002").withBoard("p1", [ch("n", "EB05-061"), ch("m", "FIX-001")]).withHand("p1", evs("OP05-059")).build();
     hitBy(g, "e0", "m");
     expect(mayReplace(g)).toBe(false);
     expect(board(g, "p1")).toEqual(["n"]);

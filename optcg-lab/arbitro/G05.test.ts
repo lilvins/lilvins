@@ -1197,6 +1197,7 @@ describe("OP13-042 Edward.Newgate", () => {
     take(g, "h");
     for (let i = 0; i < 8 && offers(g).length > 0; i += 1) {
       if (offers(g).some((o) => /don-\d/.test(o))) mostDon(g);
+      else if (offers(g).includes("give-2")) take(g, "give-2");
       else if (offers(g).includes("m")) {
         expect(targets(g).filter((o) => ["m", "n", "o"].includes(o))).toEqual(["m", "n", "o"]);
         take(g, "m");

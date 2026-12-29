@@ -820,6 +820,9 @@ describe("ST30-014 Mr.3(Galdino)", () => {
   const mr3 = (split: Parameters<typeof dons>[2] = { rested: 5 }, rest = false) => dons(bare().withBoard("p1", [
     ch("m", "ST30-014", { rested: rest }), ch("a", "OP07-027"), ch("b", "ST30-013"), ch("five", "OP05-012"), ch("seven", "OP06-049"),
   ]), "p1", split).build();
+  /** How many to give: the most on offer. */
+  const asks = (g: Game) => offers(g).some((o) => o.startsWith("give-"));
+  const most = (g: Game) => take(g, offers(g).filter((o) => o.startsWith("give-")).sort().at(-1)!);
   /** Chooses both Characters, then the most DON!! each time it is asked. */
   const both = (g: Game) => {
     activate(g, "m");
@@ -828,7 +831,7 @@ describe("ST30-014 Mr.3(Galdino)", () => {
     for (let i = 0; i < 8 && offers(g).length > 0; i += 1) {
       const next = ["a", "b"].find((id) => offers(g).includes(id));
       if (next) take(g, next);
-      else if (offers(g).some((o) => o.startsWith("don-"))) allDon(g);
+      else if (asks(g)) most(g);
       else decline(g);
     }
   };
@@ -848,7 +851,7 @@ describe("ST30-014 Mr.3(Galdino)", () => {
     accept(g);
     expect(canDecline(g)).toBe(true);
     take(g, "b");
-    for (let i = 0; i < 4 && offers(g).length > 0; i += 1) offers(g).some((o) => o.startsWith("don-")) ? allDon(g) : decline(g);
+    for (let i = 0; i < 4 && offers(g).length > 0; i += 1) asks(g) ? most(g) : decline(g);
     expect([given(g, "a"), given(g, "b"), rested(g, "p1")]).toEqual([0, 2, 3]);
   });
   it("can give one each out of two", () => {
@@ -856,7 +859,7 @@ describe("ST30-014 Mr.3(Galdino)", () => {
     activate(g, "m");
     accept(g);
     for (let i = 0; i < 8 && offers(g).length > 0; i += 1) {
-      const next = ["don-1", "a", "b"].find((id) => offers(g).includes(id));
+      const next = ["give-1", "a", "b"].find((id) => offers(g).includes(id));
       if (next) take(g, next);
       else decline(g);
     }

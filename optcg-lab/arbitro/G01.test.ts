@@ -173,10 +173,11 @@ describe("OP14-079 Crocodile", () => {
     expect(board(g, "p2")).toEqual(["x", "y"]);
   });
   it("does not protect them in battle, nor its own side from its effects", () => {
-    const g = lead("OP14-079").withBoard("p1", [ch("a", "P-041"), ch("m", "FIX-001")]).withBoard("p2", [ch("x", "OP05-044", { rested: true })]).withHand("p1", cards("up:OP05-059")).build();
+    const g = lead("OP14-079").withBoard("p1", [ch("a", "P-041"), ch("m", "FIX-001")]).withBoard("p2", [ch("x", "OP05-044", { rested: true })]).withHand("p1", cards("up:OP18-057")).build();
     strike(g, "a", "x");
     expect(trash(g, "p2")).toEqual(["x"]);
     play(g, "up");
+    accept(g);
     choose(g, "m");
     expect(hand(g, "p1")).toEqual(["m"]);
   });
@@ -565,7 +566,7 @@ describe("OP11-001 Koby", () => {
     expect(canAttack(g, "n")).toBe(false);
     expect(canAttack(g, "old", L2)).toBe(true);
   });
-  const siege = (own: string, trashed: number, ev = "OP05-059") =>
+  const siege = (own: string, trashed: number, ev = "OP09-058") =>
     lead("OP11-001", "p2").withBoard("p1", [ch("n", own)]).withTrash("p1", cards(...Array.from({ length: trashed }, (_, i) => `t${i}:FIX-001`))).withHand("p2", cards(`e:${ev}`, `f:${ev}`));
   it("puts three cards of the trash under the deck to keep a Navy Character of 7000", () => {
     const g = siege("OP06-049", 4).build();
@@ -587,7 +588,7 @@ describe("OP11-001 Koby", () => {
     expect(hand(g, "p1")).toEqual(["n"]);
     expect(trash(g, "p1")).toHaveLength(3);
   });
-  it.each([["two cards in the trash", "OP06-049", 2, "OP05-059"], ["a base power of 8000", "OP12-045", 3, "OP09-058"], ["another type", "FIX-002", 3, "OP05-059"]])("cannot with %s", (_, own, n, ev) => {
+  it.each([["two cards in the trash", "OP06-049", 2, "OP09-058"], ["a base power of 8000", "OP12-045", 3, "OP09-058"], ["another type", "FIX-002", 3, "OP09-058"]])("cannot with %s", (_, own, n, ev) => {
     const g = siege(own, n, ev).build();
     play(g, "e");
     choose(g, "n");
@@ -749,7 +750,7 @@ describe("EB03-001 Nefeltari Vivi", () => {
     expect(board(g, "p1")).toEqual(["k"]);
   });
   it("saves from a K.O. by effect, not from a return to the hand", () => {
-    const g = siege("ST30-013", "h:FIX-001").withHand("p2", cards("up:OP05-059", "ko:OP12-038")).build();
+    const g = siege("ST30-013", "h:FIX-001").withHand("p2", cards("up:OP09-058", "ko:OP12-038")).build();
     play(g, "up");
     choose(g, "l");
     expect(mayReplace(g)).toBe(false);
@@ -1005,7 +1006,7 @@ describe("OP12-061 Donquixote Rosinante", () => {
     expect(trash(g, "p1")).toEqual(["k"]);
   });
   it("may decline, and does not stop a return to the hand", () => {
-    const g = siege("P-088").withHand("p2", cards("up:OP05-059")).build();
+    const g = siege("P-088").withHand("p2", cards("up:OP09-058")).build();
     strike(g, "a", "k");
     refuseReplacement(g);
     expect(trash(g, "p1")).toEqual(["k"]);
@@ -1124,7 +1125,7 @@ describe("OP18-001 Karoo", () => {
     expect(hand(g, "p1")).toEqual([top("p1")]);
   });
   it("draws nothing for another type, or a return to the hand", () => {
-    const g = karoo("p2").withBoard("p1", [ch("n", "FIX-001", { rested: true }), ch("a", "OP13-011")]).withHand("p2", cards("up:OP05-059")).build();
+    const g = karoo("p2").withBoard("p1", [ch("n", "FIX-001", { rested: true }), ch("a", "OP13-011")]).withHand("p2", cards("up:OP09-058")).build();
     strike(g, L2, "n");
     play(g, "up");
     choose(g, "a");
