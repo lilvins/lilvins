@@ -2,7 +2,7 @@
 import { applyOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
 import { Rng, imagine, knowledge, listWeights, type HandGuess } from "./imagine.js";
-import { DEFAULTS, offers, think, type SearchOptions } from "./search.js";
+import { DEFAULTS, offers, pick, think, type Mind, type SearchOptions } from "./search.js";
 import type { Player } from "./net-core.js";
 import { Belief, enough, front, look, March, type Line } from "./lethal.js";
 
@@ -13,8 +13,8 @@ export interface PlanOptions extends SearchOptions {
 }
 export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2 };
 type List = Record<string, number>;
-/** A choice of the player in a way to play the turn: what the table looked like, and which option was taken. */
-interface Point { seen: string; key: string }
+/** A choice of the player in a way to play the turn: what the table looked like, which option was taken, and how much the player likes it. */
+interface Point { seen: string; key: string; like: number }
 interface Way { points: Point[]; v: number[]; first: number; /** the line that tries to end the game now */ kill?: { first: number; line: Line; before: boolean } }
 export const planned = { searches: 0, followed: 0, changed: 0, runs: 0, kills: 0, strikes: 0 };
 const bare = (a: LegalAction) => a.actionId.slice(a.actionId.indexOf(":") + 1), step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
@@ -30,7 +30,9 @@ function table(s: GameState, viewer: PlayerId, off: readonly LegalAction[]): str
 export class Planner {
   private plan: Point[] = []; /** a win already proven: its DON!! are given without working it out again, until the attack */ private march?: { on: March; turn: number } | undefined;
   /** what the last search for a win this turn found: odds by the powers, odds on the engine, thousands of counter it asks */ said: { powers: number; engine: number; asks: number } | undefined;
-  constructor(readonly net: Player, readonly own: List, readonly opt: PlanOptions) {}
+  constructor(readonly net: Player, readonly own: List, readonly opt: PlanOptions, readonly mind?: Mind) {}
+  /** The network's odds; the player's own go through its plans. */
+  private async odds(s: GameState, viewer: PlayerId, d: any, off: readonly LegalAction[]) { const r = await this.net.score(d); return this.mind?.odds && s.activePlayer === viewer ? { ...r, probs: this.mind.odds(r.probs, off, s, viewer) as any as typeof r.probs } : r; }
   /** Plays the turn to its end: along `plan` as long as it can be followed, then with the network's favourite moves, or by chance when `rng` is given. */
   private async run(s: GameState, viewer: PlayerId, theirs: List, plan: readonly Point[] | undefined, first: LegalAction | undefined, rng?: Rng, line?: Line): Promise<{ points: Point[]; v: number; now?: boolean }> {
     const turn = s.turn, march = line && new March(line), stop = s.turn + this.opt.turns, points: Point[] = []; let left = [...(plan ?? [])]; planned.runs++;
@@ -47,8 +49,8 @@ export class Planner {
         // An option that is not there (another card was drawn, a target is gone) is left out of the plan; a question the plan did not expect is answered by the network.
         if (!a && keys) { if (s.phase === "main" && !s.pendingEffect) { while (left.length && !(a = keys.get(left[0]!.key))) left.shift(); if (a) left.shift(); } else if ((a = keys.get(left[0]!.key))) left.shift(); }
       }
-      if (!a) { const p = (await this.net.score(d)).probs; let i = 0; if (rng && mine) { let z = rng.unit(); while (i < off.length - 1 && (z -= p[i]!) > 0) i++; } else p.forEach((x, j) => { if (x > p[i]!) i = j; }); a = off[i]!; }
-      if (mine) points.push({ seen: table(s, viewer, off), key: keyOf(s, a) }); s = step(s, a);
+      if (!a) { const p = (await this.odds(s, viewer, d, off)).probs; let i = 0; if (rng && mine) { let z = rng.unit(); while (i < off.length - 1 && (z -= p[i]!) > 0) i++; } else p.forEach((x, j) => { if (x > p[i]!) i = j; }); a = off[i]!; }
+      if (mine) points.push({ seen: table(s, viewer, off), key: keyOf(s, a), like: this.mind?.like?.(s, viewer, off)?.(a) ?? 0 }); s = step(s, a);
     }
   }
   /** On with the network's favourite moves until the player has a free choice in the main phase again. */
@@ -74,13 +76,13 @@ export class Planner {
     const b = left[0]; return b && b.of ? { first: b.first, line: b.line, before: b.before, p: b.won / b.of } : undefined;
   }
   async choose(s: GameState, seed: string, guess?: HandGuess, legal: LegalAction[] = getLegalActions(s, s.activePlayer)): Promise<LegalAction> {
-    const viewer = s.activePlayer, o = this.opt; if (s.turnPlayerId !== viewer || s.phase === "mulligan") { this.plan = []; return (await think(this.net, s, this.own, seed, o, guess, legal)).action; }
+    const viewer = s.activePlayer, o = this.opt; if (s.turnPlayerId !== viewer || s.phase === "mulligan") { this.plan = []; return (await think(this.net, s, this.own, seed, o, guess, legal, this.mind)).action; }
     const { d, off } = offers(s, this.net, this.own); if (!d) return off[0]!;
     if (this.march) { const m = this.march, a = m.turn === s.turn && s.phase === "main" && !s.pendingEffect ? m.on.next(off, viewer) : undefined; if (a?.type !== "attach-don") this.march = undefined; if (a) return a; }
     if (this.plan.length) { const next = this.plan.shift()!; if (next.seen === table(s, viewer, off)) { const a = off.find((x) => keyOf(s, x) === next.key); if (a) { planned.followed++; return a; } } this.plan = []; }
-    const root = await this.net.score(d), order = off.map((_, i) => i).sort((a, b) => root.probs[b]! - root.probs[a]!); const near = o.kill > 0 && s.phase === "main" && !s.pendingEffect && enough(front(s, viewer, off), 1);
+    const root = await this.odds(s, viewer, d, off), order = off.map((_, i) => i).sort((a, b) => root.probs[b]! - root.probs[a]!); const near = o.kill > 0 && s.phase === "main" && !s.pendingEffect && enough(front(s, viewer, off), 1);
     if (!near && root.probs[order[0]!]! >= o.sure) return off[order[0]!]!;
-    planned.searches++; if (o.hand && root.feat) guess ??= this.net.hands?.guess(root.feat); const foe = s.players[viewer === "p1" ? "p2" : "p1"], k = knowledge(s, viewer, legal), w = listWeights(foe.leaderCardNumber, k.seen);
+    planned.searches++; if (o.hand && root.feat) guess ??= this.net.hands?.guess(root.feat); const foe = s.players[viewer === "p1" ? "p2" : "p1"], k = knowledge(s, viewer, legal, o.recall > 0), w = listWeights(foe.leaderCardNumber, k.seen);
     const world = (m: number) => { try { const z = imagine(s, viewer, legal, `${seed}/${s.revision}/${m}`, k, w, guess), f = z.players[viewer === "p1" ? "p2" : "p1"], list: List = {}; for (const c of [...f.board, ...(f.stage ? [f.stage] : []), ...f.trash, ...f.hand, ...f.deck, ...f.life]) list[c.cardNumber] = (list[c.cardNumber] ?? 0) + 1; return { z, list }; } catch { return; } };
     let ways: Way[] = [], m = 0; const names = off.map((a) => keyOf(s, a));
     while (!ways.length && m < 6) { // all the ways, in the same imagined position
@@ -105,6 +107,6 @@ export class Planner {
       if (ways.length < 2) break; ways = [...ways].sort((a, b) => worth(b) - worth(a)).slice(0, Math.max(2, keep)); if (!ways.includes(base)) ways.push(base); const kill = all.find((y) => y.kill); if (kill && !ways.includes(kill)) ways.push(kill);
       await Promise.all(Array.from({ length: worlds }, async () => { const x = world(m++); if (!x) return; const r = await Promise.all(ways.map((y) => (y.kill ? this.run(x.z, viewer, x.list, undefined, y.kill.before ? off[y.first] : undefined, undefined, y.kill.line) : this.run(x.z, viewer, x.list, y.points, undefined)).catch(() => undefined))); if (r.every((y) => y)) ways.forEach((y, i) => y.v.push(r[i]!.v)); }));
     }
-    const best = ways.reduce((a, b) => (worth(b) > worth(a) ? b : a)); if (best.first !== order[0]) planned.changed++; if (best.kill) planned.strikes++; this.plan = best.kill ? [] : best.points.slice(1); /* the winning line is worked out again after every answer */ return off[best.first]!;
+    let best = ways.reduce((a, b) => (worth(b) > worth(a) ? b : a)); if (this.mind?.like && !best.kill) { const rest = ways.filter((y) => !y.kill); best = rest[pick(rest.map(worth), rest.map((y) => y.points.reduce((n, p) => n + p.like, 0)), this.mind.near)]!; } if (best.first !== order[0]) planned.changed++; if (best.kill) planned.strikes++; this.plan = best.kill ? [] : best.points.slice(1); /* the winning line is worked out again after every answer */ return off[best.first]!;
   }
 }

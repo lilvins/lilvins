@@ -1,5 +1,5 @@
 {
-  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play.",
+  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play. 'off' marks a way to play that is only a style: carried to the extreme it costs games, so no bot proposes it as an idea. 'sure' marks a measured gain: in the world only those change how a bot plays; all the others are a taste, which settles choices the bot finds about as good as each other.",
   "tactics": {
     "face": {
       "it": "Attacca quasi sempre il Leader, non i Personaggi",
@@ -8,7 +8,8 @@
       "lean": {
         "face": 6,
         "board": -6
-      }
+      },
+      "off": true
     },
     "board": {
       "it": "Pulisce prima il campo, poi va sul Leader",
@@ -17,7 +18,17 @@
       "lean": {
         "board": 6,
         "face": -6
-      }
+      },
+      "off": true
+    },
+    "starve-behind": {
+      "it": "Ogni tanto starva: se è sotto all'inizio, fino al turno 8 lascia stare il Leader finché ha 3 o più Vite, a meno che l'attacco valga davvero la pena",
+      "say": "Behind on the table early with a control deck: leave the opponent's Life alone unless the attack is clearly right, and play normally again once level",
+      "source": "user; measured in PIANI.md: no gain (-0.2 on six control decks, 12000 games). Only for control decks, few bots, some matches",
+      "off": true,
+      "per": "match",
+      "when": { "foeLife": 3, "turnMax": 8, "edge": { "max": -1 } },
+      "lean": { "face": -3 }
     },
     "starve": {
       "it": "Starva: fino al turno 6 non attacca il Leader finché ha 3 o più Vite",
@@ -29,7 +40,8 @@
       },
       "lean": {
         "face": -14
-      }
+      },
+      "off": true
     },
     "attack-first": {
       "it": "Prima fa gli attacchi, poi gioca le carte",
@@ -51,7 +63,8 @@
       },
       "lean": {
         "guard": -10
-      }
+      },
+      "off": true
     },
     "guard-life": {
       "it": "Difende le Vite fin dall'inizio con counter e bloccanti",
@@ -62,7 +75,8 @@
       },
       "lean": {
         "guard": 6
-      }
+      },
+      "off": true
     },
     "hunt-luffy": {
       "it": "Contro Buggy, da secondo, tiene solo mani con il Luffy da 4 o con chi lo cerca",
@@ -135,6 +149,7 @@
       }
     },
     "buggy-second": {
+      "sure": true,
       "it": "Contro Franky sceglie di andare secondo",
       "say": "Buggy against Franky: choose to go second, so the 4-cost Luffy cannot take away the 5th DON!!",
       "source": "commentary of a final (video Luq8P-HwM_4); confirmed by world.ts, +11.0 points, 600 pairs",

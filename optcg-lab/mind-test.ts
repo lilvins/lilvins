@@ -1,6 +1,7 @@
 // mind-test.ts games [seed]: rule 1 for the bot that looks ahead. The same planner plays from the true position and from one where every card its player cannot see has been dealt again, from another likely list too: the moves must be the same, all game long.
 // Hidden cards keep their serial numbers, which the bot never reads as information: a deal that changes those too (hidden.ts) makes it lose the thread of a plan now and then, about 1 move in 200.
-import { applyOfferedAction, createGame, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { createGame, getLegalActions, type GameState } from "@one-piece-sim/engine-core";
+import { advance } from "./memory.js";
 import { Net } from "./net.js"; import { LEADERS } from "./meta.js"; import { FIELD, Rng, imagine, knowledge } from "./imagine.js"; import { PLAN, Planner } from "./plan.js";
 const [games = "10", seed = "mind"] = process.argv.slice(2), net = await Net.load(process.env.NET ?? process.env.MODEL!, 1, 32); let checked = 0, moved = 0, broken = 0; const leaks: string[] = [];
 async function play(g: number) {
@@ -13,7 +14,7 @@ async function play(g: number) {
       const known = [...knowledge(s, p, L).id].filter(([id, c]) => [...z.players[q].hand, ...z.players[q].deck, ...z.players[q].life, ...z.players[p].deck, ...z.players[p].life].some((v) => v.instanceId === id && v.cardNumber !== c)).length; if (known) broken++;
       if (x.actionId !== y.actionId) leaks.push(`${known ? `${known} KNOWN CARDS CHANGED ` : ""}game ${g} move ${k} (${s.phase}): ${x.summary?.slice(0, 90)} / ${y.summary?.slice(0, 90)}`); a = x;
     }
-    s = applyOfferedAction(s, toGameAction(a, s.revision), a).state;
+    s = advance(s, a);
   }
 }
 const todo = Array.from({ length: Number(games) }, (_, i) => i); await Promise.all(Array.from({ length: 4 }, async () => { for (let g; (g = todo.shift()) !== undefined; ) await play(g); }));
