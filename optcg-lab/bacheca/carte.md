@@ -1,0 +1,16 @@
+# Carte nuove: controllo del pool contro i testi ufficiali
+
+Ramo `claude/optcg-carte`. 2 Arbitri alla volta, solo testi, FAQ e regole. Ordine: 93 Leader, carte più presenti in `field.json`, resto. In tutto 1.912 carte in 49 lotti (dentro ci sono ancora le 105 buone del campione della chat principale: si tolgono quando arrivano i suoi test).
+
+| Lotto | Carte | Test | Falliti | Carte con difetti |
+|---|---|---|---|---|
+| G02 | 33 Leader | 166 | 7 | 4 |
+
+**I test falliti nei file G sono giusti: aspettano la correzione del motore, che parte dopo il push delle correzioni della chat principale.**
+
+- OP08-098: prende la Vita a ogni attacco anche se non gioca nessun Personaggio. Conta molto.
+- OP13-079: lo Stage iniziale viene scelto dal motore; l'effetto si può attivare anche senza niente da scartare.
+- OP05-002: offre un Personaggio il cui effetto è annullato. OP06-022: dà sempre 2 DON!!, mai 1.
+- Stesso schema da controllare: 2 carte per OP08-098, 21 per OP06-022.
+
+**Mi serve:** il push delle correzioni e dei test delle 120 carte del campione. P-116, P-146, P-149, P-163 non sono nell'elenco ufficiale inglese: restano non verificate.
