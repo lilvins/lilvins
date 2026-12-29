@@ -19,7 +19,7 @@ def fetch(kit, *cards):
     for c in cards:
         page = get(f"{SITE}cardlist/?freewords={c}").decode("utf8"); m = re.search(rf'<dl class="modalCol" id="{c}">.*?</dl>', page, re.S)
         if not m: print(c, "is not on the official site"); continue
-        part = lambda k: (lambda x: re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<br[^>]*>", "\n", x.group(1))))).strip() if x else "")(re.search(rf'<div class="{k}">\s*<h3>.*?</h3>(.*?)</div>', m.group(0), re.S))
+        part = lambda k: (lambda x: re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<(?!(?:Slash|Strike|Ranged|Special|Wisdom)>)[^>]+>", "", re.sub(r"<br[^>]*>", "\n", x.group(1))))).strip() if x else "")(re.search(rf'<div class="{k}">\s*<h3>.*?</h3>(.*?)</div>', m.group(0), re.S))
         effect, trigger = part("text"), part("trigger"); d["cards"][c] = {"effect": "" if effect == "-" else effect, "trigger": trigger}
         im = Image.open(io.BytesIO(get(f"{SITE}images/cardlist/card/{c}.png"))).convert("RGBA"); im.resize((420, round(420 * im.height / im.width)), Image.LANCZOS).save(f"{kit}/art/{c}.webp", quality=74, method=6)
         print(c, re.search(r'class="cardName">(.*?)<', m.group(0)).group(1), "| cost", part("cost"), "| power", part("power"), "| counter", part("counter"), "| type", part("feature"), "|", effect, "|", trigger); time.sleep(1)
