@@ -2,6 +2,7 @@
 // Nothing about the real hidden cards is used, not even which list the opponent brought (rule 1; checked by imagine-test.ts).
 import { readFileSync } from "node:fs";
 import { observe, type GameState } from "@one-piece-sim/engine-core";
+import { cardRegistry } from "@one-piece-sim/cards";
 import { nextInt, seedRng, type LegalAction, type PlayerId } from "@one-piece-sim/protocol";
 
 type List = Record<string, number>;
@@ -19,7 +20,7 @@ export class Rng {
 export interface Memory { id: Map<string, string>; mixed: { ids: string[]; cards: string[] }[] }
 /** What each player remembers in a position of a real game. A position without a note is played as if nothing had been kept in mind. */
 export const memories = new WeakMap<GameState, Partial<Record<PlayerId, Memory>>>();
-export interface Known extends Memory { seen: List }
+export interface Known extends Memory { seen: List; /** how far the opponent's list may be from the known ones: 0 = it is one of them */ brew?: number }
 /** `recall`: also the cards put under a deck, or seen and left there. Off: with it the bot won 46.4% ±2.7 against itself without (STATO.md). The opponent's hand is then read from the log.
  * What `viewer` can name: instance -> card for every hidden-zone card they have been shown, and how many copies of each card the opponent has shown in all. */
 export function knowledge(s: GameState, viewer: PlayerId, legal: readonly LegalAction[], recall = false): Known {
@@ -74,6 +75,24 @@ export function opponentPrior(leader: string, shown: readonly string[]): Map<str
   f.forEach(([, l], i) => { if (w[i]! > 1e-3) for (const [c, n] of Object.entries(l)) m!.set(c, (m!.get(c) ?? 0) + n * w[i]!); });
   if (priors.size > 20000) priors.clear(); priors.set(key, m); return m;
 }
+const near = new Map<string, [string, number][]>();
+/** Cards a deck builder could give this leader: those of its colours in any known list, the most played first in line, the rare ones never out of the question. */
+function choices(leader: string): [string, number][] {
+  let p = near.get(leader); if (p) return p; const col = (c: string) => ((cardRegistry.get(c) as any)?.colors ?? []) as string[], mine = col(leader), n = new Map<string, number>();
+  for (const [l, ls] of Object.entries(FIELD)) for (const c of new Set(ls.flatMap(([, x]) => Object.keys(x)))) if (col(c).some((x) => mine.includes(x))) n.set(c, (n.get(c) ?? 0) + (l === leader ? 3 : 1));
+  p = [...n].sort(([a], [b]) => (a < b ? -1 : 1)).map(([c, k]) => [c, 1 + k / 4]); near.set(leader, p); return p;
+}
+/** Turns some of the cards not seen yet into others the list was not known for. The more of the cards shown were a surprise, the more of the rest are. */
+function rebuild(left: string[], leader: string, list: List, seen: List, brew: number, rng: Rng): void {
+  const total = Object.values(seen).reduce((a, b) => a + b, 0), odd = Object.entries(seen).flatMap(([c, n]) => (n > (list[c] ?? 0) ? [c] : [])), extra = odd.reduce((a, c) => a + seen[c]! - (list[c] ?? 0), 0);
+  // Before anything is shown, 1 list in 2 is taken to be a known one; each surprise speaks against it.
+  const known = 0.5 * 0.88 ** -total; if (!extra && rng.unit() < known / (known + 0.5)) return; const share = Math.min(0.5, (brew * 12 + extra) / (12 + total)), pool = choices(leader), sum = pool.reduce((a, [, w]) => a + w, 0), have: List = { ...seen }; for (const c of left) have[c] = (have[c] ?? 0) + 1;
+  const put = (i: number, c: string) => { if ((have[c] ?? 0) >= 4) return false; have[left[i]!]!--; have[c] = (have[c] ?? 0) + 1; left[i] = c; return true; };
+  for (let i = 0; i < left.length; i++) {
+    if (rng.unit() >= share) continue; if (odd.length && rng.unit() < 0.4 && put(i, odd[rng.int(odd.length)]!)) continue;
+    let z = rng.unit() * sum, j = 0; while (j < pool.length - 1 && (z -= pool[j]![1]) > 0) j++; put(i, pool[j]![0]);
+  }
+}
 /** `hand(card, copies)`: relative weight of a card being in the opponent's hand rather than in the deck; 1 = no idea. */
 export type HandGuess = (card: string) => number;
 /** What hands.py learned: with the network's 256 numbers about a position, how much likelier each card is to be in the opponent's hand. */
@@ -94,7 +113,7 @@ export function imagine(s: GameState, viewer: PlayerId, legal: readonly LegalAct
   // Opponent's side: draw a list, take away what has been shown, deal the rest.
   const lists = FIELD[op.leaderCardNumber]; if (!lists) throw new Error(`no lists for ${op.leaderCardNumber}`);
   const w = weights ?? listWeights(op.leaderCardNumber, k.seen); let r = rng.unit(), at = 0; while (at < w.length - 1 && (r -= w[at]!) > 0) at++;
-  const left: string[] = []; for (const [c, n] of Object.entries(lists[at]![1])) for (let i = k.seen[c] ?? 0; i < n; i++) left.push(c);
+  const left: string[] = []; for (const [c, n] of Object.entries(lists[at]![1])) for (let i = k.seen[c] ?? 0; i < n; i++) left.push(c); if (k.brew) rebuild(left, op.leaderCardNumber, lists[at]![1], k.seen, k.brew, rng);
   const hidden = (cs: readonly { instanceId: string }[]) => cs.filter((c) => !told(c)).map((c) => c.instanceId);
   const hand = hidden(op.hand), rest = [...hidden(op.deck), ...hidden(op.life.filter((c) => !c.faceUp))];
   rng.shuffle(left); while (left.length < hand.length + rest.length) left.push(Object.keys(lists[at]![1])[rng.int(Object.keys(lists[at]![1]).length)]!);

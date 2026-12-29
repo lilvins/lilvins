@@ -415,4 +415,10 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - La perdita viene quasi tutta dalla lista: con 4-8 carte cambiate il bot perde circa 1,3 bit per carta. `hands.json` fuori dai dieci Leader non aiuta.
 - Le liste cambiate prendono carte a caso degli stessi colori: è un caso più duro di una lista fatta da un deck builder.
 
-**Controllo preliminare, in corso:** bot completo che conosce la lista vera dell'avversario contro il bot di oggi, 480 partite, tutti i Leader, liste cambiate, seme `gate7f31`. È una prova fuori dal repo, mai da pubblicare: dice quanto si può guadagnare al massimo indovinando la lista. Se l'intervallo non è tutto sopra il 50%, migliorare la lista difficilmente farà vincere di più.
+**Controllo preliminare:** bot completo che conosce la lista vera dell'avversario contro il bot di oggi, 480 partite, tutti i Leader, liste cambiate, seme `gate7f31`. È una prova fuori dal repo, mai da pubblicare: dice quanto si può guadagnare al massimo indovinando la lista. Se l'intervallo non è tutto sopra il 50%, migliorare la lista difficilmente farà vincere di più.
+
+**Esito del controllo: 50,8% ±2,8.** Anche con la lista vera il guadagno non si vede. Vale per le mani e i mazzi immaginati; la rete continuava a vedere la lista media di `field.json`. Quindi una sola correzione economica, niente di più.
+
+**Correzione (`rebuild` in `imagine.ts`, opzione `brew`):** la lista immaginata può contenere carte che le liste note non hanno, tante di più quante più carte mostrate sono state una sorpresa. Su semi di sviluppo (`dev1`, 240 partite) `brew=0.06` è il migliore di tre valori.
+
+**Prova finale, scritta prima di lanciarla:** `brew=0.06`; stima con 800 partite, seme `e2521c96c277f`; partite con 720 partite, seme `g958b28f97d5f`, `NEW=1 LEADERS=all LISTS=field`. La stima mette insieme i due gruppi con lista cambiata, e i due con lista nota.
