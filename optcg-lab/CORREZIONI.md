@@ -1,0 +1,16 @@
+# Le tre correzioni al modo di giocare
+
+Chieste dall'utente il 29 dicembre 2026, dopo `INDAGINE.md`. Solo per i bot del mondo: lo sparring online non cambia. In `plan.ts` sono tre opzioni, spente a 0:
+
+- `effect`: dentro un effetto del proprio turno, le altre opzioni (fino a 5) si guardano 3 turni avanti; la migliore si sceglie su `effect` posizioni immaginate e si gioca solo se su altre `2 × effect` è meglio di almeno 2 punti.
+- `late`: gli ultimi 3 modi di giocare il turno si rivalutano dopo la risposta avversaria (2 turni), su `late` posizioni nuove.
+- `proof`: la mossa preferita dalla rete si lascia solo se il piano scelto regge su `proof` posizioni nuove.
+
+## Criterio, scritto prima dei risultati (29 dicembre, 23:09 UTC)
+
+**Passo 1, per scartare.** Le 120 partite della conferma di `INDAGINE.md` rigiocate identiche (seme `831881df0778eb9d`); nelle 581 scelte con un prezzo, mano iniziale esclusa, si chiede la mossa al bot corretto. Valori fissati ora: `effect=4`, `late=6`, `proof=6`. Passa chi sceglie l'altra mossa in posizioni che valgono in tutto almeno 2 punti a partita per giocatore, con l'intervallo al 95% sopra lo zero.
+In più un controllo che `INDAGINE.md` non aveva: lo stesso bot di oggi con un altro seme (`seme`). In posizioni scelte perché lì il bot ha sbagliato, basta cambiare dado per sembrare migliori: conta quanto una correzione fa meglio del controllo. Se non fa meglio lo diciamo, anche se passa.
+
+**Passo 2, quello che decide.** Una sola sfida con `arena.ts`: il bot con tutte le correzioni passate, insieme, contro il bot di oggi. Dieci Leader, blocchi di 4, seme nuovo, 1.200 partite, nessuna sbirciata che faccia fermare prima. Passa se l'intervallo al 95% (sui blocchi) sta tutto sopra il 50%. Si misura anche quanto costa in tempo di calcolo.
+
+Se passa, si accende nel mondo per tutti i bot insieme, mai per qualcuno.

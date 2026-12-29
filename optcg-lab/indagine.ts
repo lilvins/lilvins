@@ -125,6 +125,27 @@ if (mode === "plan") {
   }
   const jobs = Array.from({ length: Number(games) }, (_, i) => i).filter((i) => i % of === sh && !had.has(i)); await Promise.all(Array.from({ length: Number(process.env.PAR ?? 2) }, async () => { for (let i; (i = jobs.shift()) !== undefined; ) await one(i).catch((e) => put({ t: "e", i, error: String(e?.stack ?? e).slice(0, 300) })); }));
 }
+if (mode === "again") {
+  // indagine.ts again SAVED.jsonl SEED ten|rest NAME=key:value,key:value ...: the games of `plan` played again as they were (the seed is enough), and in the turns with a choice that `plan` priced, changed planners asked too: which move would they play there? The game goes on with the move really played.
+  // One line per priced choice of my own turn: the price of the other move, and for each planner "same" (as played), "alt" (the other move that was priced) or "else". `ok` on the game's line: it came out as saved.
+  const [file, seed, group, ...specs] = arg as [string, string, string, ...string[]], LEVEL4 = { ...PLAN, ways: 16, second: 3, third: 6, worlds: 4 }, R = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)), G = R.filter((r) => r.t === "g").filter((_, j) => j % of === sh);
+  const kinds = specs.map((x) => { const [n, v] = x.split("="), o = Object.fromEntries((v ?? "").split(",").filter(Boolean).map((y) => { const [k, q] = y.split(":"); return [k, Number(q)]; })); return { n: n!, o: { ...LEVEL4, ...o }, salt: o.salt ? `#${o.salt}` : "" }; });
+  async function one(q: any) {
+    const g = start(seed, group, q.i), D = R.filter((r) => r.t === "d" && r.i === q.i && r.far && !r.hand), at = new Map<number, any>(D.map((r) => [r.k, r])), last = new Map<string, number>(); for (const r of D) { const w = `${r.snap.turn}/${r.p}`; last.set(w, Math.max(last.get(w) ?? 0, r.k)); }
+    let s = g.s; const mk = (o: typeof LEVEL4) => ({ p1: new Planner(net, g.own.p1, o), p2: new Planner(net, g.own.p2, o) }), P = mk(LEVEL4), V = kinds.map((k) => mk(k.o)), secs = kinds.map(() => 0), out: any[] = []; let n = 0, base = 0;
+    for (; s.phase !== "finished" && n < 3000; n++) { const me = s.activePlayer, L = getLegalActions(s, me); if (L.length < 2) { s = advance(s, L[0]!); continue; }
+      let t0 = performance.now(); const x = await P[me].choose(s, `${seed}-${q.i}`, undefined, L); base += performance.now() - t0;
+      if (s.turnPlayerId === me && (last.get(`${s.turn}/${me}`) ?? -1) >= n) {
+        const d = at.get(n), said: Record<string, string> = {};
+        for (const [j, k] of kinds.entries()) { t0 = performance.now(); const y = await V[j]![me].choose(s, `${seed}-${q.i}${k.salt}`, undefined, L); secs[j]! += performance.now() - t0; if (d) { const t = await ask(s, me, L, g.own[me]), b = brief(s, me, y), e = d.arms[1], pr = +t.probs![t.off.findIndex((a) => a.actionId === y.actionId)]!.toFixed(4); said[k.n] = y.actionId === x.actionId ? "same" : b.type === e.type && b.card === e.card && Math.abs(pr - e.prob) < 0.0002 ? "alt" : "else"; } }
+        if (d) out.push({ t: "a", i: q.i, k: n, cost: d.far.cost, weight: d.weight, type: d.arms.map((z: any) => z.type), here: x.type === d.arms[0].type, said });
+      }
+      s = advance(s, x);
+    }
+    for (const o of out) await put(o); await put({ t: "g", i: q.i, ok: s.turn === q.turns && s.winner === q.won, base: base / 1000, secs: secs.map((z) => z / 1000) });
+  }
+  await Promise.all(Array.from({ length: Number(process.env.PAR ?? 2) }, async () => { for (let q; (q = G.shift()); ) await one(q).catch((e) => put({ t: "e", i: q.i, error: String(e?.stack ?? e).slice(0, 300) })); })); console.error(JSON.stringify((await import("./plan.js")).planned));
+}
 if (mode === "errors") {
   // indagine.ts errors DIR LINES.jsonl prima|dopo|maratona [MAX]: the register's second pass. The moves osserva.ts found (LINES, its output; the first of each match, bot and kind) are judged with review.ts: the move played against the network's favourites,
   // in imagined positions (hidden cards dealt again), the pair chosen on 4 of them and priced on FAR others to the END of the game. One line per move: cost and margin in win chance, or none where the network would not consider anything else.
