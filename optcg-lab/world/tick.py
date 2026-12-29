@@ -87,7 +87,7 @@ class World:
         for a, z in b["hours"]:
             a += r.uniform(-0.5, 0.5); z += r.uniform(-0.5, 0.5); z += 24 if z <= a else 0
             if a <= h < z or a <= h + 24 < z: return r.random() > 0.08 # now and then somebody skips a day
-        return random.Random(f"{b['id']}/{int(t // (2 * HOUR))}").random() < 0.03
+        return random.Random(f"{b['id']}/{int(t // (2 * HOUR))}").random() < 0.3 # the reader wants a world that is alive at any hour: about one in three stays up
     def listed(self, leader, cards):
         """The shuffle starts from the cards in this order, so a list is always played in one order: the one it was first played in, the alphabet's if it is new."""
         d = self.decks.get(key(leader, cards)); return d["cards"] if d else dict(sorted(cards.items()))
