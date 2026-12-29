@@ -57,6 +57,72 @@
       "lean": {
         "guard": 6
       }
+    },
+    "hunt-luffy": {
+      "say": "Franky going second against Buggy: keep a hand only with the 4-cost Luffy or a card that finds it, take it from searches, play it on 4 DON!! so Buggy cannot use its Leader on 5",
+      "source": "user; deck breakdown of the first OP18 Regional winner (video kQ0UGNFpmH0); deck guide VbLwfPzL4NU",
+      "when": {
+        "leader": "OP18-021",
+        "foe": "OP09-042",
+        "second": true,
+        "turnMax": 5
+      },
+      "keep": [
+        "PRB02-005",
+        "EB02-017",
+        "OP18-038"
+      ],
+      "lean": {
+        "take:PRB02-005": 9,
+        "play:PRB02-005": 9
+      }
+    },
+    "hunt-luffy-hard": {
+      "say": "As hunt-luffy, but keep only a hand that already has the Luffy",
+      "source": "user; deck breakdown of the first OP18 Regional winner (video kQ0UGNFpmH0); deck guide VbLwfPzL4NU",
+      "when": {
+        "leader": "OP18-021",
+        "foe": "OP09-042",
+        "second": true,
+        "turnMax": 5
+      },
+      "keep": [
+        "PRB02-005"
+      ],
+      "lean": {
+        "take:PRB02-005": 9,
+        "play:PRB02-005": 9
+      }
+    },
+    "play-luffy": {
+      "say": "As hunt-luffy without touching the mulligan",
+      "source": "to separate the two halves of hunt-luffy",
+      "when": {
+        "leader": "OP18-021",
+        "foe": "OP09-042",
+        "second": true,
+        "turnMax": 5
+      },
+      "lean": {
+        "take:PRB02-005": 9,
+        "play:PRB02-005": 9
+      }
+    },
+    "hunt-alvida": {
+      "say": "Buggy: the 9-cost Alvida on the first Leader effect is the game; keep a hand only with it or a card that finds it",
+      "source": "Buggy breakdown (video GEr3ERbT2OY)",
+      "when": {
+        "leader": "OP09-042",
+        "turnMax": 6
+      },
+      "keep": [
+        "EB05-021",
+        "OP09-056",
+        "OP09-057"
+      ],
+      "lean": {
+        "take:EB05-021": 9
+      }
     }
   }
 }
