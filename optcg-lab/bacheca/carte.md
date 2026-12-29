@@ -10,7 +10,6 @@ Ramo `claude/optcg-carte`. 2 Arbitri alla volta, solo testi, FAQ e regole. Ordin
 | G04 | 40 più giocate | 179 | 5 | 5 |
 
 **I test falliti nei file G sono giusti: aspettano la correzione del motore, che parte dopo il push delle correzioni della chat principale.**
-
 - OP16-001: gli 8000 di potere valgono anche per Luffy (testo inglese; pagina giapponese ufficiale non raggiungibile da qui). ST38-001: non accetta i tipi "Former". OP13-002: niente scelta del bersaglio, il −2000 non cambia il potere vero. OP14-041: la Vita non si può rifiutare. EB03-001: conta un effetto annullato. OP17-020, ST38-001: offerti senza poter pagare.
 - EB01-001: i Personaggi Land of Wano senza Counter non danno mai +1000 (conta molto). OP07-001: non fa scegliere quanti e quali DON!! spostare (conta molto). OP05-001: salva tutti o nessuno. EB01-040, OP07-079: offerti senza poter pagare.
 - OP08-098: prende la Vita a ogni attacco anche se non gioca nessun Personaggio. Conta molto.
