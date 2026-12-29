@@ -1,7 +1,8 @@
 // arena.ts BOT_A BOT_B games [seed prefix]: bot against bot on the ten meta leaders. SHARD=i/n plays a part; prints one JSON line.
 // Games come in blocks of 4 with the same two lists and the same shuffles: each bot plays both lists, first and second.
 // bots: random | rules | net[:DIR] (its favourite move) | dice[:DIR] (by chance, as in training) | search[:key=value,...][@DIR] | plan[:key=value,...][@DIR] (whole turns). LEADERS=a,b keeps some leaders; LISTS=field draws real tournament lists instead of the average ones; PAIRS=all goes round every pairing in turn; HERO=leader puts that leader on one side of every game.
-import { applyOfferedAction, createGame, getLegalActions, observe, simulateAction, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { createGame, getLegalActions, observe, simulateAction, type GameState } from "@one-piece-sim/engine-core";
+import { advance } from "./memory.js";
 import { RegistryRulesAgent, acceptsSimulator } from "@one-piece-sim/agents/local";
 import type { LegalAction } from "@one-piece-sim/protocol";
 import { Net, choose } from "./net.js";
@@ -39,7 +40,7 @@ async function play(i: number) {
   while (s.phase !== "finished" && steps++ < 3000) {
     const p = s.activePlayer === "p1" ? 0 : 1, legal = getLegalActions(s, s.activePlayer);
     const a = legal.length === 1 ? legal[0]! : await bots[p ^ swap]!(s, legal, lists[p]!, rng, `${seed}/${i}/think`), m = legal.find((x) => x.actionId === a.actionId);
-    if (!m) throw new Error(`illegal move ${a.actionId}`); s = applyOfferedAction(s, toGameAction(m, s.revision), m).state; decisions++;
+    if (!m) throw new Error(`illegal move ${a.actionId}`); s = advance(s, m); decisions++;
   }
   turns += s.turn; if (s.phase !== "finished") unfinished++;
   const mine = swap ? "p2" : "p1"; out.push([block, two[swap]!, two[1 - swap]!, +((first === 1) === (mine === "p2")), s.winner === null ? 0.5 : s.winner === mine ? 1 : 0]);
