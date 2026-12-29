@@ -219,3 +219,11 @@ Una partita che non si rompe non prova che l'effetto sia giusto. **Controllo, sc
 - guadagno visto: intervallo al 95% tutto sopra il 50%;
 - la correzione si toglie se l'intervallo è tutto sotto il 50%;
 - altrimenti il guadagno è troppo piccolo per questa misura e la correzione resta, perché corregge un errore di logica.
+
+## Errori da persona per i bot medi e deboli (29 dicembre 2026)
+
+Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
+
+**Criterio, scritto prima della misura finale** (`levels.ts`, 1.600 partite con seme estratto al momento, una volta sola, Leader e liste presi dai bot del mondo, metà da primo, stesse mescolate per tutti; intervalli al 95%, le due partite con le stesse mescolate contano come una):
+1. forte meno medio e medio meno debole hanno entrambi l'intervallo tutto sopra lo zero;
+2. le mosse assurde a partita (`absurd.ts`, scritto da un agente che non conosceva i difetti) sono meno di quelle del vecchio sistema, sia per il medio sia per il debole, con l'intervallo della differenza tutto sotto lo zero.

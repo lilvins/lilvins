@@ -29,6 +29,7 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 | `force, off` | *(proposta, facoltativi)* forza su tutte le partite, media 1500, Bradley-Terry, e margine al 95%. Serve a dire chi è più forte: il punteggio premia chi ha vinto da poco |
 | `foes` | testo JSON `{ LEADER: [vinte, giocate] }`, fermo ad `at` |
 | `plans` | id delle strategie usate (`tactics.json`, campo `it` per il testo) |
+| `faults` | id dei difetti del bot (`faults.json`, campo `it` per il testo): 2 per il medio, 3 per il debole, nessuno per il forte |
 
 ## `w_play/Q` (Q = parte intera di ms / 900000: un quarto d'ora)
 `{ v:1, games: [ ... ] }`, le partite che iniziano in quel quarto d'ora:
@@ -37,6 +38,7 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 - `a` gioca come `p1`, `b` come `p2`. `first`, `won`: 0 per `a`, 1 per `b`. `da`, `db`: punti presi o persi (solo ranked).
 - `la`, `lb`: chiave della lista in `w_decks`. `seed` della partita = `id`.
 - `moves`: posto di ogni mossa tra quelle legali, o il suo id. `tape`: `[[mossa, turno, Vite a, Vite b, Personaggi a, Personaggi b], ...]`.
+- `slips` *(facoltativo)*: testo JSON `[[mossa, id del difetto], ...]`, le mosse sbagliate per un difetto (`faults.json`, campo `short` per nominarla). Come le mosse, si mostra solo quando la mossa si è vista. Chi cerca gli errori della rete salta queste mosse: sono volute.
 - La mossa `i` si vede a `start + i * pace`. `end` arriva 15 secondi dopo l'ultima.
 - Ogni partita ha anche `bot` (versione della rete) e `rules` (versione delle regole). La pagina è costruita con `__RULES__`: se è diversa la partita può non rigiocarsi, e si mostra solo `tape`.
 
