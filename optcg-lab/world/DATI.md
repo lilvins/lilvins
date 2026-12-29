@@ -8,8 +8,8 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 - Gli elenchi annidati (`moves`, `tape`, `hist`) sono testo JSON.
 
 ## `w_now/state`
-`{ v:1, at, until, start, placement, bots, bot, rules, season, seasonEnds, next: { id, title, at } | null }`
-`at`: quando è stato scritto. `until`: fin dove il mondo è già scritto. `start`: quando il mondo è nato. `placement`: partite di piazzamento giocate tutte insieme prima di aprire. `bot`: versione della rete.
+`{ v:1, at, until, start, placement, bots, bot, rules, season, seasonEnds, seasonStart, next: { id, title, at } | null, event: { id, title, start, end, turns, slot, played } | null }`
+`at`: quando è stato scritto. `until`: fin dove il mondo è già scritto. `start`: quando il mondo è nato. `placement`: partite di piazzamento giocate tutte insieme prima di aprire. `bot`: versione della rete. `seasonStart`: quando è cominciata la season in corso: una partita di ladder iniziata prima appartiene a quella vecchia e non entra nei conti di adesso. `event`: la maratona annunciata, in corso o appena finita; `played`: turni già scritti, anche se non ancora visti; `slot`: durata di un turno in ms.
 
 ## `w_people/N` (N da 0 a 7, il bot numero k sta in k % 8)
 `{ v:1, at, bots: [ ... ] }`, un bot per voce:
@@ -44,6 +44,18 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 - Ogni partita ha anche `bot` (versione della rete) e `rules` (versione delle regole). La pagina è costruita con `__RULES__`: se è diversa la partita può non rigiocarsi, e si mostra solo `tape`.
 
 Si tengono 5 giorni.
+
+Le partite della maratona sono `ranked` con in più `event` (id) e `round` (turno, da 1).
+
+## `w_seasons/N` e `w_seasons/N-K`
+Una season chiusa: `{ v:1, id, name, start, end, ranked, placement, rules, bot, table: [{ id, leader, elo, peak, games, won, force, off }] }`, dal primo all'ultimo. `ranked`: partite di ladder. La season di prova è la 0.
+I profili di allora stanno in `N-K` (K da 0 a 7, il bot numero k in k % 8): `{ v:1, season, bots: [{ id, plans, hist, last, foes, decks }] }`, stessi formati di `w_people`. Le partite restano in `w_play` e non scadono, come le loro liste.
+
+## `w_events/ID`
+Una maratona: `{ v:1, id, title, start, end, turns, block, slot, played, rounds: [{ n, start, end, games: [id di partita] }], final: [[id, punti, vinte, media dei punti degli avversari], ...] | null }`
+- Tutti i turni ci sono dall'inizio, con i loro orari: `games` si riempie a blocchi. Un turno, le sue partite e i loro nomi si mostrano da `start`; `final` da `end`.
+- La classifica durante la maratona è quella di sempre, da `hist`: tutti partono da 1500 con zero partite.
+- Se il calcolo ritarda, gli orari dei turni non ancora scritti possono spostarsi in avanti: si rilegge il documento.
 
 ## `w_decks/N` (N da 0 a 7)
 `{ v:1, decks: { CHIAVE: { leader, cards: { NUMERO: copie }, by, from, real, order? } } }`. L'archivio restituisce le carte in ordine alfabetico, ma la mescolata parte dall'ordine della lista: `order` (numeri separati da spazio) c'è quando è diverso, e senza la partita non si rigioca uguale. `real`: `true` se è una lista da torneo, `false` se l'ha fatta un bot. Il N di una chiave è la prima cifra esadecimale della chiave % 8.

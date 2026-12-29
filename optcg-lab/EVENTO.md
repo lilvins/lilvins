@@ -42,3 +42,14 @@ Classifica, partite e serie della season di prova vanno in archivio (`w_seasons/
 | Pagine: registro errori, archivio delle season, maratona; testo del resoconto | Replay |
 | Un terzo del calcolo ciascuna | Mondo, Livelli, Replay |
 Regole fisse di MONDO.md. Niente nomi di giocatori veri, niente testi delle carte, `games` e `lists` non si toccano.
+
+## Comandi (`world/tick.py`), nell'ordine
+`ENGINE` è sempre `w_engine` riletto dal sito: ogni passo che scrive documenti va caricato prima del successivo, se no le versioni non tornano.
+1. `season ENGINE OUT`: archivia e azzera. Si rifiuta se qualcosa di già scritto deve ancora succedere: o si aspetta, o prima `cut`.
+2. `event open ENGINE OUT --start MS`: annuncia la maratona e blocca liste e strategie di quel momento. Turni di 10 minuti (`--slot`), quindi 5 ore; le partite più lunghe si mostrano più svelte per starci. Da qui `next` si rifiuta fino alla fine.
+3. Per ognuno dei 6 blocchi: `event jobs ENGINE CARTELLA` fa gli accoppiamenti e tre pezzi da 135 partite. `--delay MIN` sposta in avanti i turni che restano, se si è in ritardo.
+4. Ogni macchina: `NET=KIT/net event play part-N.jsonl risultati-N.jsonl`. Se si ferma, lo stesso comando riprende da dov'era e rigioca solo le partite rotte, con le stesse mescolate.
+5. `event join ENGINE OUT CARTELLA/block.json risultati-1.jsonl risultati-2.jsonl risultati-3.jsonl`. Si rifiuta se manca una partita o se i pezzi vengono da regole, codice, rete o opzioni diverse.
+6. `world/event-check.py` sulle cartelle scritte: trenta partite a testa, nessun avversario ripetuto, somma dei punti ferma, orari, liste, classifica finale.
+
+Il blocco dopo si può accoppiare solo quando quello prima è unito, perché gli accoppiamenti usano i punti: i tre pezzi di un blocco vanno insieme, i blocchi in fila.
