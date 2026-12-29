@@ -1,0 +1,48 @@
+// One match between two bots of the world. Every bot is the same network with its own list, its own tactics (tactics.json) and its own strength. Nobody sees hidden cards: each choice is made from observe() and from the public table.
+// A match is kept as the place of each move among the legal ones: the page plays it again on the engine.
+import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import type { PlayerId } from "@one-piece-sim/protocol";
+import { table, type Net } from "./net.js";
+import { Rng } from "./imagine.js";
+import { kind, lean, read, strong, type Tactic } from "./tactics.js";
+
+export type List = Record<string, number>;
+export interface Side { id: string; leader: string; cards: List; tactics: string[]; /** in what share of its turns it follows its style (the first tactic); always, if left out */ trust?: number; level: string }
+/** How often a bot plays by feel instead of its favourite move, and how evenly it then picks among all its moves: the power given to the network's probabilities, 1 as they are, 0 all alike. LEVELS adds others for `check`. */
+export const SLIP: Record<string, readonly [often: number, power: number]> = { forte: [0, 1], medio: [0.06, 0.2], debole: [0.15, 0.2], ...JSON.parse(process.env.LEVELS ?? "{}") };
+export const deck = (leader: string, cards: List) => ({ leader, cards: Object.entries(cards).flatMap(([c, k]) => Array<string>(k).fill(c)) });
+export const book = read(process.env.LAB_HOME + "/tactics.json");
+export const waysOf = (names: readonly string[]): Tactic[] => names.map((t) => { if (!book[t]) throw new Error(`no tactic ${t}`); return book[t]!; });
+/** What a bot did in a match, to tell the styles apart by their moves. `soon`: counters and blocks with 3 Life or more. */
+const did = () => ({ early: 0, face: 0, board: 0, guard: 0, soon: 0, before: 0, change: 0, curve: {} as Record<string, number> });
+/** The winner of the die roll starts, unless one of its tactics says otherwise for this opponent. */
+const begins = (w: Side, o: Side): boolean => !waysOf(w.tactics).some((t) => t.start === "second" && (!t.when?.leader || t.when.leader === w.leader) && (!t.when?.foe || t.when.foe === o.leader));
+
+/** `starts` fixes who begins. `tape` is the table each time it changes: [move, turn, Life of a, Life of b, Characters of a, Characters of b]. */
+export async function bout(net: Net, a: Side, b: Side, id: string, starts?: Side) {
+  const r = new Rng(id), who = { p1: a, p2: b } as Record<PlayerId, Side>, die: PlayerId = r.int(2) ? "p2" : "p1", other: PlayerId = die === "p1" ? "p2" : "p1", first = starts ? (starts === a ? "p1" : "p2") : begins(who[die], who[other]) ? die : other;
+  const ways = { p1: waysOf(a.tactics), p2: waysOf(b.tactics) }, moves: (number | string)[] = [], tape: number[][] = [], c = { p1: did(), p2: did() };
+  const keen = new Map<string, boolean>(), now = (p: PlayerId, turn: number) => { const w = ways[p], k = `${p}${turn}`, t = who[p].trust; if (t === undefined) return w; if (!keen.has(k)) keen.set(k, new Rng(`${id}/${k}`).unit() < t); return keen.get(k) ? w : w.slice(1); };
+  let s = createGame({ gameId: "g", p1: deck(a.leader, a.cards), p2: deck(b.leader, b.cards), seed: id, startingPlayer: first } as any) as GameState;
+  const shot = () => { const { p1, p2 } = s.players, t = [moves.length, s.phase === "mulligan" ? 0 : s.turn, p1.life.length, p2.life.length, p1.board.length, p2.board.length], o = tape.at(-1); if (!o || t.slice(1).some((v, k) => v !== o[k + 1])) tape.push(t); }; shot();
+  for (let k = 0; s.phase !== "finished" && k < 1500; k++) {
+    const me = s.activePlayer, L = getLegalActions(s, me), t = c[me]; let x = L[0]!;
+    if (L.length > 1) {
+      const { d, off } = table(observe(s, me, undefined, L), net.rows, who[me].cards, L);
+      if (!d) x = off[0]!;
+      else {
+        let p = lean((await net.score(d)).probs, off, s, me, now(me, s.turn), L); const [often, power] = SLIP[who[me].level]!;
+        if (r.unit() < often) { p = p.map((q) => q ** power); let z = r.unit() * p.reduce((m, q) => m + q, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; x = off[i]!; } else x = off[p.indexOf(Math.max(...p))]!;
+      }
+    }
+    const q = kind(x, me);
+    if (q === "face") { t.face++; if (s.turn <= 6) t.early++; }
+    if (q === "board") t.board++;
+    if (q === "guard") { t.guard++; if (s.players[me].life.length >= 3) t.soon++; }
+    if (q === "develop" && L.some(strong)) t.before++;
+    if (x.type === "mulligan-decision" && x.decision !== "keep") t.change++;
+    if (x.type === "play-card") { const y = `${s.players[me].hand.find((h) => h.instanceId === x.cardInstanceId)!.cardNumber}@${(s.turn + 1) >> 1}`; t.curve[y] = (t.curve[y] ?? 0) + 1; }
+    const at = L.findIndex((y) => y.actionId === x.actionId); moves.push(at < 0 ? x.actionId : at); s = applyOfferedAction(s, toGameAction(x, s.revision), x).state; shot();
+  }
+  return { id, a: a.id, b: b.id, first: who[first].id, won: s.winner ? who[s.winner].id : null, turns: s.turn, life: [s.players.p1.life.length, s.players.p2.life.length], did: [c.p1, c.p2], moves, tape };
+}

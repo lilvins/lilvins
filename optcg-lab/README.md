@@ -17,6 +17,7 @@ python3 twin.py 1000 seme random       # stesse partite su open-optcg e sul cont
 ./tests.sh                             # test dell'Arbitro, poi quelli di open-optcg e i nostri (lungo; ONLY_REFEREE=1 per i soli test dell'Arbitro)
 ./run.sh hidden-test.ts 40             # il bot vede solo ciò che vedrebbe un giocatore? (esce con errore se no)
 ./run.sh mind-test.ts 10               # e il giocatore che pianifica i turni?
+./run.sh memory-test.ts 40             # cosa ricorda il bot delle carte finite sotto il mazzo, e solo ciò che un giocatore ricorderebbe
 ./run.sh imagine-test.ts 40            # e la ricerca in avanti? Le posizioni immaginate non devono dipendere dalle carte nascoste vere
 python3 arena.py net rules 400 seme    # bot contro bot sui 10 leader: random, rules (regole di open-optcg), net (la rete), search:worlds=4,... (rete e ricerca)
 ./run.sh parity.ts 100                 # la rete in ONNX sceglie come l'originale
@@ -37,6 +38,8 @@ In `twin.py`, una partita che differisce viene rigiocata con una ricerca più la
 - `rust.ts`: fa giocare un bot di `optcg-engine` sul tavolo di open-optcg.
 - `net.ts`, `export_onnx.py`, `parity.ts`: la rete `model-v71-ppo` di open-optcg in ONNX. I pesi non sono nel repo. `model.py`: la stessa rete in PyTorch, per allenarla.
 - `imagine.ts`, `imagine-test.ts`: posizioni possibili dal punto di vista di un giocatore, con una lista avversaria probabile. `search.ts`: la ricerca in avanti. `arena.ts`, `arena.py`: le partite tra bot.
+- `memory.ts`, `memory-test.ts`: le carte messe in fondo al mazzo, o guardate e lasciate lì, restano note con la loro posizione finché il mazzo non viene mescolato. Si aggiorna con `advance` a ogni mossa di una partita vera; chi fa giocare un bot che immagina deve usarla al posto di `applyOfferedAction`. `plan:recall=0` la spegne.
+- `what-if.ts`: una scelta di una partita salvata, ogni alternativa giocata fino in fondo dalle stesse posizioni immaginate.
 - `fastnet/`: la stessa rete scritta in C per i processori Intel con AMX: 0,7-0,9 ms a decisione contro 4-5 di ONNX. `core.h` è il calcolo, `fastnet.c` lo collega a Node, `train.c` aggiunge il gradiente per l'allenamento. Senza AMX, o con `SLOWNET=1`, si usa ONNX.
 - `selfplay.ts`, `ppo.py`, `fast.py`: l'allenamento per self-play contro una lega di versioni passate. `grad_test.py` controlla il gradiente contro PyTorch. Tre cose che contano: la versione salvata è la media dei pesi lungo il percorso (`slow`), parte delle partite segue per qualche turno abitudini casuali (`habit`: "gioca spesso questa carta", "non restituire mai DON!!") per scoprire strategie rare, e le liste sono variate di 1-4 carte (`twist`). `average.py` fa la media di più reti.
 - `ways` in `selfplay.ts`: ogni turno viene giocato in quattro modi dalla stessa posizione e i risultati si confrontano tra loro, così fortuna di pescata e stime sbagliate si annullano (`vine-test.ts` misura quanto).
@@ -48,7 +51,9 @@ In `twin.py`, una partita che differisce viene rigiocata con una ricerca più la
 - `review.ts`, `review-test.ts`: gli errori più costosi di una partita, e la prova con errori messi apposta. `page/`: la pagina per giocare contro il bot (`./run.sh page/build.ts RETE net.wasm sparring.html`), un file solo, senza connessione. Senza immagini le carte sono disegnate con numeri e testo (`page/proxy.ts`); i testi ufficiali ci finiscono solo con `--text`, per una copia personale. `page/page-test.mjs` la prova in un browser vero. A partita finita la pagina mostra anche la mano del bot a ogni sua scelta e può cercarne gli errori; Con `--online` si costruisce la versione da mettere su claude.ai come artifact: le partite si salvano da sole nel suo archivio (`page/cloud.ts`). `page/hand-test.mjs` controlla che sia proprio quella.
 - `page/decks.ts`, `page/editor.ts`: il deck builder della pagina. Si parte dalla lista scelta e si cambiano le copie; cosa è legale lo decide solo `validateDeck`. Le liste salvate stanno nel browser (`sparring.lists`) e, online, nella raccolta `lists` dell'archivio, separata da `games`: tra due copie vale l'ultima modificata, e una lista eliminata resta segnata `gone`. Il nome della lista è in `deck` accanto alla partita, mai in ciò che riceve il bot. Le carte fuori da quelle controllate si disegnano al momento, senza testo dell'effetto. `page/deck-test.mjs` lo prova in un browser su una pagina costruita con `--online` (`play`, `store`, `phone`: le tre parti, anche insieme).
 - Il sito centrale (mondo dei bot, sparring, lista dei lavori) si costruisce con `site.py`; come ci lavora una chat, e come scarica il bot, è in [SITO.md](SITO.md).
-- `cards.py`: porta nel sito le carte delle liste salvate, cioè immagine e testo dal sito ufficiale, e dice a quali mancano i test. `page/extra.ts` è l'elenco di quelle aggiunte così.
+- `field.json`: le liste di tutti i 108 Leader giocabili in Standard, le più vicine alla media per prime (`allists.ts` le raccoglie). `leaders.ts` li elenca; `built.ts` dice quali non hanno liste da torneo e usano un mazzo provvisorio nostro. Allenamento e misure restano sui dieci di `meta.ts`.
+- `fuzz.ts`: partite casuali con mazzi legali di ogni Leader, per trovare quello che si rompe.
+- `cards.py`: porta nel sito le carte delle liste salvate, cioè immagine e testo dal sito ufficiale, e dice a quali mancano i test.
 - `decks.py`, `deckgames.ts`, `deckinfo.ts`: la ricerca di liste migliori (fase 4).
 - `matrix.py`, `ladder.json`: i matchup del bot accanto a quelli dei giocatori veri (opdecks.xyz/winmatrix), e quanti di quelli giusti possono esserlo per caso.
 - `patches/rules.patch`: le nostre correzioni alle regole di open-optcg (MIT, stessa licenza dell'originale: `patches/LICENSE.open-optcg`). Contiene anche i test delle correzioni (`test/lab-*.test.ts`). I vecchi test di open-optcg spengono `ruleChecks`: hanno mazzi di poche carte e si aspettano che certe scelte vengano fatte al posto del giocatore.
@@ -93,6 +98,9 @@ Trovati confrontando i motori e con i test dell'Arbitro, poi controllati sui tes
 - `./run.sh colony.ts cups DA A SEME`: gioca le coppe (con `SHARD=0/4` … `3/4` in parallelo, 40 coppe in circa 8 minuti su 4 processori).
 - `python3 colony_pack.py CARTELLA COPPE.jsonl…`, poi `./run.sh page/world-build.ts CARTELLA`: la pagina con classifica, scheda di ogni bot e partite da rivedere. `node page/world-test.mjs CARTELLA PORTA` la prova e controlla che le partite rigiocate finiscano come registrate.
 - `./run.sh colony.ts check PARTITE 0 SEME` e `colony_check.py`: gli stili si vedono dalle mosse?
+
+- Mondo vivo (`page/mondo.ts`): ladder, partite, profili, gruppi, prove, chat, tornei, laboratorio, letti dalle raccolte `w_*` ([world/DATI.md](world/DATI.md)). `page/clock.ts` è l'unico punto da cui passano i dati e trattiene tutto ciò che non è ancora successo. Senza raccolte `w_*` il sito mostra la pagina di prima. Prova: `node page/mondo-test.mjs OUT PORTA [FOTO]`, su dati inventati da `page/fake-world.mjs`, che non vanno mai caricati nel sito.
+- Torneo in diretta: `world/guests.json` ha gli ospiti. Si gioca una coppa con `colony.ts cups 0 1 SEME BOT.json`, poi `./run.sh live.ts COPPA.jsonl BOT.json LIVE.json INIZIO_MS "TITOLO"` prepara il documento `live/now` del database del sito (`db_write_files`), che la pagina mostra a orario senza ricaricarsi. Prova: `node page/live-test.mjs OUT PORTA LIVE.json`.
 
 La forza dei bot si calcola su tutte le partite insieme, quindi non dipende dall'ordine. Quello che succede nel mondo è un'ipotesi sul gioco vero, non una prova.
 

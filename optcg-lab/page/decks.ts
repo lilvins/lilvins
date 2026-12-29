@@ -1,9 +1,9 @@
 // The person's own lists: kept in the browser and, online, in the page's store (collection "lists", apart from the matches). What is legal is decided by validateDeck alone.
 import { cardRegistry, type CardDefinition } from "@one-piece-sim/cards";
 import { parseDeckList, validateDeck } from "@one-piece-sim/decks";
-import { META } from "../meta.js";
+import { usual } from "../leaders.js";
 import { FIELD } from "../imagine.js";
-import { EXTRA } from "./extra.js"; import { FIXED } from "./lists.js";
+import { FIXED } from "./lists.js";
 import { cardName } from "./say.js";
 
 export type Cards = Record<string, number>;
@@ -11,9 +11,10 @@ export type Cards = Record<string, number>;
 export interface MyDeck { id: string; name: string; leader: string; cards: Cards; at: string; gone?: boolean }
 export const SIZE = 50;
 /** The list from the tournaments that the page uses for a leader. */
-export const base = (leader: string): Cards => ({ ...(FIXED[leader] ?? META[leader]!.list) });
-/** The cards the referee has tests for: those of META, and those of the lists asked for by name. */
-export const CHECKED = new Set([...Object.entries(META).flatMap(([l, m]) => [l, ...m.pool, ...Object.keys(m.list)]), ...Object.values(FIXED).flatMap((l) => Object.keys(l)), ...EXTRA]);
+export const base = (leader: string): Cards => ({ ...(FIXED[leader] ?? usual(leader)) });
+declare const __TRIED__: string[];
+/** The cards the referee has tests for (build.ts). */
+export const CHECKED = new Set(__TRIED__);
 
 const pools = new Map<string, CardDefinition[]>(), order = (a: CardDefinition, b: CardDefinition) => (a.cost ?? 0) - (b.cost ?? 0) || a.cardNumber.localeCompare(b.cardNumber);
 /** Every card that can go in a deck of this leader: one copy of it alone gives no error but the number of cards. */
@@ -42,7 +43,7 @@ export const problems = (d: { leader: string; cards: Cards }): string[] => valid
 export function read(text: string): { leader: string; cards: Cards } {
   let d; try { d = parseDeckList(text); } catch (e) { throw new Error(inItalian(e instanceof Error ? e.message : String(e))); }
   const cards = Object.fromEntries(Object.entries(d.cards).filter(([, n]) => n > 0)), unknown = Object.keys(cards).filter((n) => !cardRegistry.has(n)); if (unknown.length) throw new Error(`Non conosco ${unknown.join(", ")}.`);
-  if (!d.leader) throw new Error("Manca il Leader: aggiungi una riga come 1xOP09-042."); if (!FIELD[d.leader]) throw new Error("Per ora il bot conosce solo i dieci Leader dell'elenco: il tuo mazzo deve usarne uno.");
+  if (!d.leader) throw new Error("Manca il Leader: aggiungi una riga come 1xOP09-042."); if (!FIELD[d.leader]) throw new Error(`${d.leader} non è un Leader giocabile in Standard.`);
   return { leader: d.leader, cards };
 }
 export const newId = () => `d${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`;

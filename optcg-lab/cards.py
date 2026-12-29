@@ -2,7 +2,7 @@
 """cards.py: brings the cards of people's own lists into the site. It never puts texts or pictures in the repository: they go in KIT (see site.py).
   cards.py missing KIT LISTS.json   which cards of the lists lack a picture, the official text or the referee's tests. LISTS.json: what db_list of `lists` gives, any shape: every card number in it counts
   cards.py fetch KIT CARD…          takes the official picture and text of each card from en.onepiece-cardgame.com, and prints the text the tests are written from
-Then: tests in arbitro/D-liste.test.ts written from the text, the card in page/extra.ts, tests.sh, SITO.md for the site."""
+Then: tests in arbitro/D-liste.test.ts written from the text, in a describe named after the card, tests.sh, SITO.md for the site."""
 import html, io, json, os, re, sys, time, urllib.request
 here = os.path.dirname(os.path.abspath(__file__)); SITE = "https://en.onepiece-cardgame.com/"; CARD = r"\b(?:OP|EB|ST|PRB)\d{2}-\d{3}\b|\bP-\d{3}\b"
 get = lambda u: urllib.request.urlopen(u, timeout=30).read()

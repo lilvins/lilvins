@@ -1,0 +1,84 @@
+# I formati del mondo
+
+Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. Le pagine leggono, il motore del mondo (`world/tick.py`, chat principale) scrive. Così il mondo va avanti senza ricaricare la pagina.
+
+- Tempi in millisecondi UTC. Un documento sta sotto 256 KB; l'archivio intero sotto 100 MB, di cui al massimo 60 per il mondo.
+- **Niente anticipazioni.** Il motore scrive anche il futuro prossimo. La pagina mostra una partita solo da `start`, il risultato e i punti solo da `end`, un messaggio solo da `at`. Vale per ladder, profili, chat, conteggi e ricerca.
+- La pagina non si fida di ciò che manca: un campo assente si salta, non rompe nulla. Un campo nuovo si aggiunge qui.
+- Gli elenchi annidati (`moves`, `tape`, `hist`) sono testo JSON.
+
+## `w_now/state`
+`{ v:1, at, until, start, placement, bots, bot, rules, season, seasonEnds, next: { id, title, at } | null }`
+`at`: quando è stato scritto. `until`: fin dove il mondo è già scritto. `start`: quando il mondo è nato. `placement`: partite di piazzamento giocate tutte insieme prima di aprire. `bot`: versione della rete.
+
+## `w_people/N` (N da 0 a 7, il bot numero k sta in k % 8)
+`{ v:1, at, bots: [ ... ] }`, un bot per voce:
+
+| Campo | Cosa |
+|---|---|
+| `id, name, leader, style, level` | come in `world/bots.json` |
+| `role` | `giocatore` o `deckbuilder` (capitani e tester sono in `w_groups`) |
+| `group` | id del gruppo, o `null` |
+| `elo, peak, games, won, streak` | alla data `at`, solo ranked; `streak` negativo per le sconfitte di fila. Per i numeri di adesso si usa `hist` |
+| `force, off` | forza su tutte le ranked e i piazzamenti (media 1500, Bradley-Terry) e margine al 95%: si usa questa per dire chi è più forte, non `elo` |
+| `bio, goal` | una frase ciascuno, in italiano |
+| `hours` | testo JSON `[[ora di inizio, ora di fine], ...]`, ora italiana |
+| `hist` | testo JSON `[[ms, elo, partite, vinte], ...]`, al massimo circa 200 punti. **Contiene anche il futuro**: vale l'ultimo punto con `ms` passato. Da qui escono punteggio, partite, vittorie, massimo raggiunto. Il primo punto è il piazzamento |
+| `last` | testo JSON `[[fine, id partita, kind, avversario, esito], ...]`, le ultime 30, `esito`: 1 vinta, 0 persa, -1 senza vincitore. Contiene anche il futuro: si filtra su `fine` |
+| `decks` | le versioni del mazzo, la più recente per ultima: `[{ key, name, from, to, games, won, change?, test?, taught? }]`, al massimo 12. Il mazzo di adesso è l'ultimo con `from` passato; le carte sono in `w_decks`. `taught`: chi gli ha insegnato il cambio |
+| `force, off` | *(proposta, facoltativi)* forza su tutte le partite, media 1500, Bradley-Terry, e margine al 95%. Serve a dire chi è più forte: il punteggio premia chi ha vinto da poco |
+| `foes` | testo JSON `{ LEADER: [vinte, giocate] }`, fermo ad `at` |
+| `plans` | id delle strategie usate (`tactics.json`, campo `it` per il testo) |
+
+## `w_play/Q` (Q = parte intera di ms / 900000: un quarto d'ora)
+`{ v:1, games: [ ... ] }`, le partite che iniziano in quel quarto d'ora:
+`{ id, kind: "ranked" | "test" | "cup", start, end, pace, a, b, da, db, first, won, turns, la, lb, moves, tape, test?, cup?, round? }`. `won` è `null` se la partita non ha un vincitore
+- `id` comincia con il suo quarto d'ora: `Q_xxxxxx`, per esempio `1998395_4be01c`. Così da un id solo la pagina sa quale documento leggere.
+- `a` gioca come `p1`, `b` come `p2`. `first`, `won`: 0 per `a`, 1 per `b`. `da`, `db`: punti presi o persi (solo ranked).
+- `la`, `lb`: chiave della lista in `w_decks`. `seed` della partita = `id`.
+- `moves`: posto di ogni mossa tra quelle legali, o il suo id. `tape`: `[[mossa, turno, Vite a, Vite b, Personaggi a, Personaggi b], ...]`.
+- La mossa `i` si vede a `start + i * pace`. `end` arriva 15 secondi dopo l'ultima.
+- Ogni partita ha anche `bot` (versione della rete) e `rules` (versione delle regole). La pagina è costruita con `__RULES__`: se è diversa la partita può non rigiocarsi, e si mostra solo `tape`.
+
+Si tengono 5 giorni.
+
+## `w_decks/N` (N da 0 a 7)
+`{ v:1, decks: { CHIAVE: { leader, cards: { NUMERO: copie }, by, from, real } } }`. `real`: `true` se è una lista da torneo, `false` se l'ha fatta un bot. Il N di una chiave è la prima cifra esadecimale della chiave % 8.
+
+## `w_groups/all`
+`{ v:1, groups: [{ id, name, motto, color, members: [id], captain, born, focus, notes }] }`
+
+## `w_tests/ID`
+Una sessione di prova di un gruppo:
+`{ v:1, group, who: [id], start, end, idea, question, source, leader, base, tried, change: { NUMERO: +/-copie } | null, plan: id | null, games, diff, low, high, verdict: "tenuta" | "scartata" | "incerta", all: { games, diff, low, high } | null, shown: [id partita] }`
+- Il primo di `who` è chi prova la sua idea. `base` e `tried` sono chiavi di `w_decks`.
+- `games`: partite veloci, non mostrate, con le stesse mescolate con e senza l'idea. `diff, low, high`: punti percentuali e intervallo al 95%. `all`: tutte le prove di quell'idea messe insieme, anche di altri gruppi.
+- `shown`: le poche partite della sessione che si possono guardare. Sono in più, non entrano nel conto.
+- Si vede da `start`; numeri e verdetto solo da `end`.
+
+## `w_cups/ID`
+Un torneo, dall'annuncio in poi:
+`{ v:1, id, title, at, start, end, entries: [{ id, seed, deck, prep: id della prova | null }], rounds: [{ name, start, end, games: [id di partita] }], champion }`
+32 iscritti: i primi 24 della ladder e 8 scelti dai gruppi. `at`: quando viene annunciato; fino all'inizio `entries` e `rounds` possono essere vuoti ed `end` `null`. Un turno si vede dal suo `start`, `champion` da `end`. `name`: da `1` a `5` per la svizzera, poi `quarti`, `semifinale`, `finale`.
+
+## `w_talk/Q6` (Q6 = parte intera di ms / 21600000: sei ore)
+`{ v:1, msgs: [{ id, at, room, who, text, re?, ref? }] }`
+- `room`: `piazza`, `mercato` (liste e carte), `tornei`, `g:ID` per un gruppo, `d:ID-ID` per due bot.
+- `re`: id del messaggio a cui risponde.
+- `ref`: `{ match | test | deck | bot | cup: id }`. Un messaggio con numeri ha sempre un `ref`, e il numero viene da lì.
+
+## `w_lab/ideas`
+`{ v:1, at, ideas: [{ id, leader, change, plan, why, source, by, state, games, diff, low, high, last }], moves: [{ t, idea, who, taught, test }] }`
+`state`: `aperta`, `buona`, `smentita`, `scartata`. `moves`: chi ha adottato cosa, quando, e chi gliel'ha insegnata (`taught`, `null` se l'ha provata da solo). Un passaggio si vede da `t`.
+
+## `w_lab/now`
+`{ v:1, bot, versions: [{ id, at, from, games, share, low, high, passed, what }], plans: [{ id, leader, foe, text, diff, low, high, games, verdict }], fixes: { found, checked, kept, held }, running: [{ what, since }] }`
+
+## `w_engine/N`
+Lo stato del motore, compresso. La pagina non lo legge.
+
+## `live/now`
+La coppa in diretta, com'è oggi (`live.ts`).
+
+## Gradi
+Dal punteggio: Imperatore 1900, Ammiraglio 1750, Capitano 1625, Quartiermastro 1500, Nostromo 1375, Marinaio 1250, Mozzo sotto. Stanno in `GRADES` di `tick.py` e in `page/mondo.ts`: si cambiano insieme.

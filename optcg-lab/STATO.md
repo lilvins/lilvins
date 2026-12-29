@@ -197,3 +197,25 @@ Contro tutti i mazzi insieme da primo la gioca nel 76% delle partite. Quindi con
 
 - "Modifica lista" accanto al mazzo: copie, ricerca, filtri, curva dei costi, counter, più liste con un nome, importa ed esporta come testo. Il bot non ne sa nulla: continua a dedurre la lista dalle carte giocate.
 - Si possono giocare tutte le carte legali del motore per i dieci Leader; fuori dalle 210 con i test dell'Arbitro (le 209 e Hope) la pagina avvisa che gli effetti sono meno verificati. Cinque carte promo (P-116, P-146, P-149, P-157, P-162) la rete non le ha mai viste: il bot gioca lo stesso.
+
+## Tutto il pool nel mondo (29 dicembre 2026, in corso)
+
+Elenco ufficiale scaricato per intero: 3.004 carte, 151 Leader. Il motore ne aveva 2.388 vere. Le 616 che mancano hanno solo l'icona di blocco 1, fuori dallo Standard dal 1° aprile 2026: nessuna può entrare in un mazzo OP18, quindi restano fuori. L'unica mancante giocabile era il Leader PRB01-001, ora aggiunto con i suoi test.
+
+- **Pool Standard**: 2.280 carte, 111 Leader. Due Leader sono banditi (OP14-020, ST10-001) e P-117 non arriva a 50 carte ammesse: **108 giocabili**. Per 87 su 111 il progetto originale ha almeno una lista vera.
+- **Fatti stampati** (costo, potere, counter, colori, tipi, nome): uguali all'elenco ufficiale, tranne i tipi di ST23-004, da controllare.
+- **Test esistenti**: 2.085 delle 2.088 carte con un effetto compaiono nei test del progetto originale, circa 250 in quelli del nostro Arbitro.
+- **Partite casuali con mazzi legali di ogni Leader** (`fuzz.ts`): 3.214 partite hanno trovato due errori, che toccavano sei carte (il bersaglio "Personaggi o [Silvers Rayleigh]" e OP06-083 che manda KO se stessa). Corretti. Poi 2.620 partite e 409.149 mosse su semi nuovi senza errori.
+
+Una partita che non si rompe non prova che l'effetto sia giusto. **Controllo, scritto prima di farlo** (seme 02d958eaa9dacd19): 120 carte estratte a caso tra quelle con un effetto mai viste dall'Arbitro, 40 a testa per tre Arbitri che leggono solo i testi ufficiali. Ogni differenza vera si corregge. Con al massimo 2 carte sbagliate su 120 si controllano poi solo le carte presenti nelle liste del mondo; con 3 o più si controllano tutte le altre.
+
+## Il bot ricorda il fondo del mazzo (29 dicembre 2026)
+
+- **Difetto, trovato in una partita dell'utente:** quando immagina la posizione, il bot rimescolava tutto il proprio mazzo, anche le carte che aveva messo sotto lui. In quella posizione (31 carte nel mazzo, le ultime 11 messe da lui) dava il 49,4% a un OP18-027 nelle prossime 5 carte; il valore giusto è 39,5%.
+- **Correzione (`memory.ts`):** ogni giocatore ricorda le carte che ha messo sotto, o guardato e lasciato lì, con la loro posizione, e quelle dell'avversario finite sotto a carte scoperte. Un mescolamento cancella tutto; dove l'avversario sposta carte coperte, chi guarda dimentica.
+- **Prova:** `memory-test.ts`. `plan:recall=0` è il bot senza memoria.
+
+**Criterio, scritto prima della misura finale:** bot completo del sito (`ways=16,second=3,third=6,worlds=4`) con memoria contro lo stesso senza, stesse liste da torneo e stesse mescolate a blocchi di 4 partite: 240 partite con Franky da una parte, 240 con Buggy da una parte, 240 fra tutti i Leader. Semi estratti al momento, una volta sola, conta il totale delle 720.
+- guadagno visto: intervallo al 95% tutto sopra il 50%;
+- la correzione si toglie se l'intervallo è tutto sotto il 50%;
+- altrimenti il guadagno è troppo piccolo per questa misura e la correzione resta, perché corregge un errore di logica.

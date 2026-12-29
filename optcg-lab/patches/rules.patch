@@ -74,6 +74,18 @@ index d3ef67a..e0f85d1 100644
              break;
            default:
              break;
+diff --git a/packages/cards/src/generated-blocks.ts b/packages/cards/src/generated-blocks.ts
+index b331da1..8ab9271 100644
+--- a/packages/cards/src/generated-blocks.ts
++++ b/packages/cards/src/generated-blocks.ts
+@@ -2483,6 +2483,7 @@ export const cardBlockPrintings: Readonly<
+   "P-155": ["5"],
+   "P-157": ["5"],
+   "P-162": ["5"],
++  "PRB01-001": ["3"],
+   "PRB02-001": ["3"],
+   "PRB02-002": ["3"],
+   "PRB02-003": ["3"],
 diff --git a/packages/cards/src/index.ts b/packages/cards/src/index.ts
 index 07b31c3..29aeff7 100644
 --- a/packages/cards/src/index.ts
@@ -96,10 +108,10 @@ index 07b31c3..29aeff7 100644
    // Order matters: set spreads go last so duplicate cardNumbers keep set-level rarity and set-page rules over community/deck records.
 diff --git a/packages/cards/src/lab-cards.ts b/packages/cards/src/lab-cards.ts
 new file mode 100644
-index 0000000..4be6e17
+index 0000000..2d3a03e
 --- /dev/null
 +++ b/packages/cards/src/lab-cards.ts
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,93 @@
 +import type { CardRecord } from "./index.js";
 +
 +// Tournament cards the generated sets do not have. Facts from the official card list.
@@ -145,6 +157,50 @@ index 0000000..4be6e17
 +      addsDonFromDonDeck: false,
 +      eventConditionDependsOnPool: false,
 +      removalText: true,
++      advantageText: false,
++    },
++  },
++  {
++    cardNumber: "PRB01-001",
++    name: "Sanji",
++    category: "leader",
++    cost: 5,
++    power: 5000,
++    counter: null,
++    colors: ["Red"],
++    types: ["Straw Hat Crew"],
++    attribute: "Strike",
++    sourceMatch: true,
++    rules: {
++      keywords: [],
++      donRequirement: 0,
++      donDeckSize: 10,
++      hasTrigger: false,
++      hasCounterEvent: false,
++      hasPrintedEffect: true,
++      clauses: ["[Activate: Main]"],
++      tokens: ["[Activate: Main]", "[Once Per Turn]", "[On Play]", "[Rush]"],
++      nameAliases: [],
++      identityWildcard: false,
++      cannotAttack: false,
++      mentionsCannotAttack: false,
++      survivesEmptyDeck: false,
++      winsOnEmptyDeck: false,
++      deckTypeRestriction: "",
++      deckEventCostLimit: null,
++      deckCostLimit: null,
++      openingStageType: "",
++      searchRevealPublic: false,
++      clauseSummaries: {},
++      copyLimit: 4,
++      eventRestricted: false,
++      triggerIsDeadWeightDebuff: false,
++      buffsAllCharacters: false,
++      koClauseMentionsLife: false,
++      costBoosts: [],
++      addsDonFromDonDeck: false,
++      eventConditionDependsOnPool: false,
++      removalText: false,
 +      advantageText: false,
 +    },
 +  },
@@ -1260,7 +1316,7 @@ index 05ee063..33f1c67 100644
      state.endOfTurnDonActivation = [
        ...(state.endOfTurnDonActivation ?? []),
 diff --git a/packages/engine-core/src/mechanic-exec/modifiers.ts b/packages/engine-core/src/mechanic-exec/modifiers.ts
-index a335693..4756a71 100644
+index a335693..065c88d 100644
 --- a/packages/engine-core/src/mechanic-exec/modifiers.ts
 +++ b/packages/engine-core/src/mechanic-exec/modifiers.ts
 @@ -1,13 +1,20 @@
@@ -1286,7 +1342,7 @@ index a335693..4756a71 100644
  import {
    addBasePowerSetter,
    baseCardPower,
-@@ -24,6 +31,32 @@ import {
+@@ -24,6 +31,43 @@ import {
    type EffectStepHandler,
  } from "./helpers.js";
  
@@ -1295,13 +1351,24 @@ index a335693..4756a71 100644
 +  target: BattleTargetFilter | undefined,
 +): CardSelector {
 +  const { isLeader, anyOfTypes, anyOf, ...match } = target ?? {};
-+  if (anyOf) throw new Error("BATTLE_TARGET_ANY_OF_UNSUPPORTED");
 +  return {
 +    player: "self",
 +    zone: "board",
 +    ...(isLeader === false ? {} : { includeLeader: true }),
 +    ...match,
 +    ...(anyOfTypes ? { anyOf: anyOfTypes.map((type) => ({ type })) } : {}),
++    ...(anyOf
++      ? {
++          anyOf: anyOf.map((branch) => {
++            const { isLeader: leader, anyOfTypes: types, anyOf: more, ...rest } =
++              branch;
++            if (types || more) throw new Error("BATTLE_TARGET_TOO_DEEP");
++            return leader === undefined
++              ? rest
++              : { ...rest, category: leader ? "leader" : "character" };
++          }),
++        }
++      : {}),
 +  };
 +}
 +
@@ -1319,7 +1386,7 @@ index a335693..4756a71 100644
  export const modifiersHandlers: {
    [
      K in
-@@ -93,7 +126,7 @@ export const modifiersHandlers: {
+@@ -93,7 +137,7 @@ export const modifiersHandlers: {
  
      const targetPlayerId = resolvePlayer(execution.context, effect.player);
      const target = state.players[targetPlayerId];
@@ -1328,7 +1395,7 @@ index a335693..4756a71 100644
      if (effect.restriction === "cannot-activate-don-by-character") {
        target.cannotActivateDonByCharacterUntilTurn = until;
      } else if (effect.restriction === "leader-cannot-attack-characters") {
-@@ -143,6 +176,47 @@ export const modifiersHandlers: {
+@@ -143,6 +187,47 @@ export const modifiersHandlers: {
      const attack = state.activeAttack;
      const playerId = resolvePlayer(execution.context, effect.player);
      const participant = battleParticipant(state, playerId);
@@ -1376,7 +1443,7 @@ index a335693..4756a71 100644
      if (
        !attack ||
        !participant ||
-@@ -213,7 +287,11 @@ export const modifiersHandlers: {
+@@ -213,7 +298,11 @@ export const modifiersHandlers: {
          instanceId,
          {
            value: copied,
@@ -1389,7 +1456,7 @@ index a335693..4756a71 100644
          },
          db,
        );
-@@ -223,7 +301,11 @@ export const modifiersHandlers: {
+@@ -223,7 +312,11 @@ export const modifiersHandlers: {
    "set-base-power": (effect, ctx) => {
      const { state, execution, events, db } = ctx;
  
@@ -1402,7 +1469,7 @@ index a335693..4756a71 100644
      for (const instanceId of execution.bindings[effect.binding] ?? []) {
        const written = addBasePowerSetter(
          state,
-@@ -307,7 +389,11 @@ export const modifiersHandlers: {
+@@ -307,7 +400,11 @@ export const modifiersHandlers: {
      const { state, execution, events, db } = ctx;
  
      const playerId = resolvePlayer(execution.context, effect.player);
@@ -1415,7 +1482,7 @@ index a335693..4756a71 100644
      const written = addBasePowerSetter(
        state,
        `${playerId}-leader`,
-@@ -343,7 +429,10 @@ export const modifiersHandlers: {
+@@ -343,7 +440,10 @@ export const modifiersHandlers: {
          ) {
            throw new Error(`LEADER_RESTRICTION_UNSUPPORTED: ${instanceId}`);
          }
@@ -1427,7 +1494,7 @@ index a335693..4756a71 100644
          if (effect.restriction === "cannot-attack") {
            state.players[leaderPlayerId].leaderCannotAttackUntilTurn =
              expiresAtTurn;
-@@ -382,7 +471,10 @@ export const modifiersHandlers: {
+@@ -382,7 +482,10 @@ export const modifiersHandlers: {
        if (!ownerId || !target) {
          throw new Error(`MISSING_MECHANIC_CARD: ${instanceId}`);
        }
@@ -1439,7 +1506,7 @@ index a335693..4756a71 100644
        if (effect.restriction === "cannot-attack") {
          target.cannotAttackUntilTurn = expiresAtTurn;
          target.cannotAttackSourceCardNumber =
-@@ -511,7 +603,11 @@ export const modifiersHandlers: {
+@@ -511,7 +614,11 @@ export const modifiersHandlers: {
      const { state, execution, events } = ctx;
      const instanceIds = execution.bindings[effect.binding] ?? [];
  
@@ -1452,7 +1519,7 @@ index a335693..4756a71 100644
      for (const instanceId of instanceIds) {
        const leaderPlayerId = (["p1", "p2"] as const).find(
          (playerId) => instanceId === `${playerId}-leader`,
-@@ -645,7 +741,11 @@ export const modifiersHandlers: {
+@@ -645,7 +752,11 @@ export const modifiersHandlers: {
      const { state, execution } = ctx;
      const instanceIds = execution.bindings[effect.binding] ?? [];
  
@@ -1465,11 +1532,16 @@ index a335693..4756a71 100644
      for (const instanceId of instanceIds) {
        const target = [
          ...state.players.p1.board,
-@@ -691,7 +791,11 @@ export const modifiersHandlers: {
-       if (!ownerId || !target) {
-         throw new Error(`MISSING_MECHANIC_CARD: ${instanceId}`);
-       }
+@@ -688,10 +799,13 @@ export const modifiersHandlers: {
+               (card) => card.instanceId === instanceId,
+             )
+           : undefined;
+-      if (!ownerId || !target) {
+-        throw new Error(`MISSING_MECHANIC_CARD: ${instanceId}`);
+-      }
 -      const expiresAtTurn = state.turn + effect.expiresAfterTurns;
++      // It left the field to pay for its own effect (OP06-083 K.O.'ing itself).
++      if (!ownerId || !target) continue;
 +      const expiresAtTurn = ownTurnExpiry(
 +        state,
 +        execution,
@@ -1478,7 +1550,7 @@ index a335693..4756a71 100644
        negateEffects(state, instanceId, expiresAtTurn);
        events.push({
          type: "effect-negated",
-@@ -736,6 +840,7 @@ export const modifiersHandlers: {
+@@ -736,6 +850,7 @@ export const modifiersHandlers: {
        const modifier = {
          amount,
          expiresAtTurn,
@@ -2220,6 +2292,44 @@ index a6cea72..ba842c3 100644
    // Keep Opponent's Turn gate on Blocker too so observe() does not report Blocker on controller's own turn.
    {
      cardNumber: "ST31-003",
+diff --git a/packages/engine-core/src/mechanics/format.ts b/packages/engine-core/src/mechanics/format.ts
+index 95a6752..7b5bd82 100644
+--- a/packages/engine-core/src/mechanics/format.ts
++++ b/packages/engine-core/src/mechanics/format.ts
+@@ -146,4 +146,33 @@ export const formatMechanics: SetMechanics = {
+       },
+     ],
+   ],
++  activateMain: [
++    [
++      "PRB01-001",
++      {
++        oncePerTurn: true,
++        program: {
++          effect: {
++            kind: "choose",
++            selector: {
++              player: "self",
++              zone: "board",
++              category: "character",
++              lacksClause: "[On Play]",
++              maxCost: 8,
++            },
++            bind: "prb01-sanji-rush",
++            min: 0,
++            max: 1,
++            effect: {
++              kind: "grant-keyword",
++              binding: "prb01-sanji-rush",
++              keyword: "Rush",
++              expiresAfterTurns: 0,
++            },
++          },
++        },
++      },
++    ],
++  ],
+ };
 diff --git a/packages/engine-core/src/mechanics/op02.ts b/packages/engine-core/src/mechanics/op02.ts
 index 904d768..35f1494 100644
 --- a/packages/engine-core/src/mechanics/op02.ts
