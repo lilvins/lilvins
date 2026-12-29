@@ -8,8 +8,8 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 - Gli elenchi annidati (`moves`, `tape`, `hist`) sono testo JSON.
 
 ## `w_now/state`
-`{ v:1, at, until, bot, season, seasonEnds, next: { title, at } | null }`
-`at`: momento a cui si riferisce la classifica in `w_people`. `until`: fin dove il mondo è già scritto. `bot`: versione della rete.
+`{ v:1, at, until, start, placement, bots, bot, season, seasonEnds, next: { title, at } | null }`
+`at`: quando è stato scritto. `until`: fin dove il mondo è già scritto. `start`: quando il mondo è nato. `placement`: partite di piazzamento giocate tutte insieme prima di aprire. `bot`: versione della rete.
 
 ## `w_people/N` (N da 0 a 7, il bot numero k sta in k % 8)
 `{ v:1, at, bots: [ ... ] }`, un bot per voce:
@@ -17,23 +17,19 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 | Campo | Cosa |
 |---|---|
 | `id, name, leader, style, level` | come in `world/bots.json` |
-| `role` | `giocatore`, `deckbuilder`, `capitano`, `tester` |
+| `role` | `giocatore` o `deckbuilder` (capitani e tester sono in `w_groups`) |
 | `group` | id del gruppo, o `null` |
 | `bio, goal` | una frase ciascuno, in italiano |
 | `hours` | testo JSON `[[ora di inizio, ora di fine], ...]`, ora italiana |
-| `elo, peak, games, won, streak` | alla data `at` |
-| `hist` | testo JSON `[[ms, elo], ...]`, al massimo 200 punti |
-| `deck` | `{ key, name, cards: { NUMERO: copie } }`, il mazzo che porta adesso |
-| `decks` | i precedenti: `[{ key, name, from, to, games, won, why }]`, al massimo 12 |
-| `foes` | testo JSON `{ LEADER: [vinte, giocate] }` |
-| `plans` | id delle strategie usate (`tactics.json`) |
-| `last` | ultimi 20 id di partita |
-
-Punti di adesso = `elo` più i `da`/`db` delle partite con `end` tra `at` e adesso.
+| `hist` | testo JSON `[[ms, elo, partite, vinte], ...]`, al massimo circa 200 punti. **Contiene anche il futuro**: vale l'ultimo punto con `ms` passato. Da qui escono punteggio, partite, vittorie, massimo raggiunto. Il primo punto è il piazzamento |
+| `last` | testo JSON `[[fine, id partita, kind, avversario, esito], ...]`, le ultime 30, `esito`: 1 vinta, 0 persa, -1 senza vincitore. Contiene anche il futuro: si filtra su `fine` |
+| `decks` | le versioni del mazzo, la più recente per ultima: `[{ key, name, from, to, games, won, change?, test?, taught? }]`, al massimo 12. Il mazzo di adesso è l'ultimo con `from` passato; le carte sono in `w_decks`. `taught`: chi gli ha insegnato il cambio |
+| `foes` | testo JSON `{ LEADER: [vinte, giocate] }`, fermo ad `at` |
+| `plans` | id delle strategie usate (`tactics.json`, campo `it` per il testo) |
 
 ## `w_play/Q` (Q = parte intera di ms / 900000: un quarto d'ora)
 `{ v:1, bot, games: [ ... ] }`, le partite che iniziano in quel quarto d'ora:
-`{ id, kind: "ranked" | "test" | "cup", start, end, pace, a, b, da, db, first, won, turns, la, lb, moves, tape, test?, cup?, round? }`
+`{ id, kind: "ranked" | "test" | "cup", start, end, pace, a, b, da, db, first, won, turns, la, lb, moves, tape, test?, cup?, round? }`. `won` è `null` se la partita non ha un vincitore
 - `a` gioca come `p1`, `b` come `p2`. `first`, `won`: 0 per `a`, 1 per `b`. `da`, `db`: punti presi o persi (solo ranked).
 - `la`, `lb`: chiave della lista in `w_decks`. `seed` della partita = `id`.
 - `moves`: posto di ogni mossa tra quelle legali, o il suo id. `tape`: `[[mossa, turno, Vite a, Vite b, Personaggi a, Personaggi b], ...]`.
@@ -43,23 +39,36 @@ Punti di adesso = `elo` più i `da`/`db` delle partite con `end` tra `at` e ades
 Si tengono 5 giorni.
 
 ## `w_decks/N` (N da 0 a 7)
-`{ v:1, decks: { CHIAVE: { leader, cards, by, from, real } } }`. `real`: `true` se è una lista da torneo, `false` se l'ha fatta un bot. Il N di una chiave è la prima cifra esadecimale della chiave % 8.
+`{ v:1, decks: { CHIAVE: { leader, cards: { NUMERO: copie }, by, from, real } } }`. `real`: `true` se è una lista da torneo, `false` se l'ha fatta un bot. Il N di una chiave è la prima cifra esadecimale della chiave % 8.
 
 ## `w_groups/all`
 `{ v:1, groups: [{ id, name, motto, color, members: [id], captain, born, focus, notes }] }`
 
 ## `w_tests/ID`
 Una sessione di prova di un gruppo:
-`{ v:1, group, who: [id], start, end, question, base, tried, change: { NUMERO: +/-copie } | null, plan: id | null, foes: [LEADER], games, diff, low, high, verdict: "tenuta" | "scartata" | "incerta", next }`
-`diff, low, high`: punti percentuali e intervallo al 95%, stesse mescolate.
+`{ v:1, group, who: [id], start, end, idea, question, source, leader, base, tried, change: { NUMERO: +/-copie } | null, plan: id | null, games, diff, low, high, verdict: "tenuta" | "scartata" | "incerta", all: { games, diff, low, high } | null, shown: [id partita] }`
+- Il primo di `who` è chi prova la sua idea. `base` e `tried` sono chiavi di `w_decks`.
+- `games`: partite veloci, non mostrate, con le stesse mescolate con e senza l'idea. `diff, low, high`: punti percentuali e intervallo al 95%. `all`: tutte le prove di quell'idea messe insieme, anche di altri gruppi.
+- `shown`: le poche partite della sessione che si possono guardare. Sono in più, non entrano nel conto.
+- Si vede da `start`; numeri e verdetto solo da `end`.
 
 ## `w_talk/Q6` (Q6 = parte intera di ms / 21600000: sei ore)
 `{ v:1, msgs: [{ id, at, room, who, text, re?, ref? }] }`
 - `room`: `piazza`, `mercato` (liste e carte), `tornei`, `g:ID` per un gruppo, `d:ID-ID` per due bot.
 - `ref`: `{ match | test | deck | bot | cup: id }`. Un messaggio con numeri ha sempre un `ref`, e il numero viene da lì.
 
+## `w_lab/ideas`
+`{ v:1, at, ideas: [{ id, leader, change, plan, why, source, by, state, games, diff, low, high, last }], moves: [{ t, idea, who, taught, test }] }`
+`state`: `aperta`, `buona`, `smentita`, `scartata`. `moves`: chi ha adottato cosa, quando, e chi gliel'ha insegnata (`taught`, `null` se l'ha provata da solo). Un passaggio si vede da `t`.
+
 ## `w_lab/now`
 `{ v:1, bot, versions: [{ id, at, from, games, share, low, high, passed, what }], plans: [{ id, leader, foe, text, diff, low, high, games, verdict }], fixes: { found, checked, kept, held }, running: [{ what, since }] }`
 
+## `w_engine/N`
+Lo stato del motore, compresso. La pagina non lo legge.
+
 ## `live/now`
 La coppa in diretta, com'è oggi (`live.ts`).
+
+## Gradi
+Dal punteggio: sotto 1350 Mozzo, 1350 Pirata, 1450 Supernova, 1550 Flotta, 1650 Imperatore, 1750 Re dei Pirati. Le soglie stanno in `GRADES` di `tick.py`.
