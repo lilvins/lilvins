@@ -3,9 +3,11 @@ export type Cards = Record<string, number>;
 export interface Person { id: string; name: string; leader: string; style: string; level: string; role?: string; group?: string | null; bio?: string; goal?: string; hours?: string; hist: string; last?: string; force?: number; off?: number; decks?: Deck[]; foes?: string; plans?: string[] }
 export interface Deck { key: string; name: string; from: number; to: number | null; games: number; won: number; change?: Cards | null; test?: string | null; taught?: string | null }
 export type Past = [end: number, id: string, kind: string, foe: string, won: -1 | 0 | 1];
-interface RawGame { id: string; kind: "ranked" | "test" | "cup"; start: number; end: number; pace: number; a: string; b: string; da?: number; db?: number; first: 0 | 1; won: 0 | 1 | null; turns: number; la?: string; lb?: string; moves: string; tape: string; test?: string; cup?: string; round?: string }
+interface RawGame { id: string; kind: "ranked" | "test" | "cup"; start: number; end: number; pace: number; a: string; b: string; da?: number; db?: number; first: 0 | 1; won: 0 | 1 | null; turns: number; la?: string; lb?: string; moves: string; tape: string; test?: string; cup?: string; round?: string; rules?: string }
 /** A match as it may be shown now. What only the end tells is there only when `over`. */
 export interface Game { id: string; kind: RawGame["kind"]; start: number; a: string; b: string; first: 0 | 1; cup?: string; round?: string; test?: string; la?: string; lb?: string; over: boolean; turn: number; life: [number, number]; board: [number, number]; end?: number; won?: 0 | 1 | null; da?: number; db?: number; turns?: number }
+/** A match for the replay page (watch.ts), which plays it again: `moves` holds those to come too, and only `shown` of them may be seen now. `fits`: does it end as it was written? */
+export interface Reel { id: string; first: 0 | 1; la?: string; lb?: string; rules?: string; moves: (number | string)[]; shown: () => number; tape: () => number[][]; /** who won, once it is over: null if nobody did */ won: () => 0 | 1 | null | undefined; fits: (won: 0 | 1 | null, turns: number) => boolean }
 export interface Row extends Omit<Person, "hist" | "last"> { elo: number; games: number; won: number; peak: number; streak: number; line: [number, number, number, number][]; past: Past[]; pos: number; day: number; now: Game | null; here: boolean }
 export interface Message { id: string; at: number; room: string; who: string; text: string; re?: string; ref?: Partial<Record<"match" | "test" | "deck" | "bot" | "cup", string>> }
 export interface Test { id: string; group: string; who: string[]; start: number; question: string; leader?: string; source?: string; idea?: string; all?: { games: number; diff: number; low: number; high: number } | null; shown?: string[]; base?: string; tried?: string; change?: Cards | null; plan?: string | null; foes?: string[]; games: number; over: boolean; end?: number; diff?: number; low?: number; high?: number; verdict?: string; next?: string }
@@ -41,8 +43,10 @@ export class World {
     const { id, kind, start, a, b, first, cup, round, test, la, lb } = g, out = { id, kind, start, a, b, first, cup, round, test, la, lb, over, turn: at[1]!, life: [at[2]!, at[3]!], board: [at[4]!, at[5]!] }; return over ? { ...out, end: g.end, won: g.won, da: g.da, db: g.db, turns: g.turns } as Game : out as Game;
   }
   game(id: string): Game | null { const g = this.byId.get(id); return g ? this.show(g) : null; }
-  /** What the table needs to play a match again, only once it has begun. The moves are all there, `upTo` says how many may be shown now; `ends` is how it ended, to check that it was played again the same: neither is ever to be written on the page. */
-  script(id: string): { moves: (number | string)[]; first: 0 | 1; upTo: () => number; ends: number[] } | null { const g = this.byId.get(id); if (!g || this.now() < g.start) return null; return { moves: list<number | string>(g.moves), first: g.first, upTo: () => (this.now() >= g.end ? Infinity : Math.max(0, Math.floor((this.now() - g.start) / g.pace))), ends: this.tape(g).at(-1) ?? [] }; }
+  reel(id: string): Reel | null {
+    const g = this.byId.get(id); if (!g || this.now() < g.start) return null; const shown = () => Math.max(0, Math.floor((this.now() - g.start) / g.pace));
+    return { id: g.id, first: g.first, la: g.la, lb: g.lb, rules: g.rules, moves: list<number | string>(g.moves), shown, tape: () => { const n = this.now() >= g.end ? Infinity : shown(); return this.tape(g).filter((x) => x[0]! <= n); }, won: () => (this.now() >= g.end ? g.won : undefined), fits: (won, turns) => won === (g.won ?? null) && turns === g.turns };
+  }
   /** Every match begun by now among those loaded, the latest first. */
   games(): Game[] { return [...this.byId.values()].map((g) => this.show(g)).filter((g): g is Game => !!g).sort((x, y) => y.start - x.start || (x.id < y.id ? 1 : -1)); }
   /** The ladder at this moment. `hist` and `last` hold the near future too: only what is past is read. */
