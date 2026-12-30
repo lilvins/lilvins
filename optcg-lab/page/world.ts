@@ -161,11 +161,19 @@ async function wake() {
   void Promise.race([all, late]).then(async (ok) => { show(); if (ok === null && (await all)) show(); }); void all.then(() => { if (db) A.open(db); return listen(db); }).catch(() => undefined);
 }
 const OLD = /^#(match|cup|live|archivio)\b/;
-const P = plans({ app, esc, img, pic, foot, art, open: enlarge, filming: (v) => { view = v; } });
+/** Puts a saved match on the table, through the table's own "load a file" and "Riprendi": each time a new copy, so an earlier try is never touched. With another match on the table (kept in its list) the page starts again first. */
+const NEXT = "world.sit"; async function sit(game: { id: string }) {
+  if ((window as any).sparring?.store.game && !document.querySelector("input#load")) { try { sessionStorage.setItem(NEXT, JSON.stringify(game)); location.reload(); return; } catch { /* no memory here: the person sees the match that is on */ } }
+  const id = `${game.id}-${Date.now().toString(36)}`, save = JSON.stringify({ kind: "optcg-lab sparring", version: 1, games: [{ ...game, id, at: new Date().toISOString() }] }); location.hash = "#sparring";
+  const until = async <T extends Element>(q: string, more: () => boolean = () => true): Promise<T | null> => { for (let i = 0; i < 900; i++) { const e = document.querySelector<T>(q); if (e && more()) return e; if (i > 5 && location.hash !== "#sparring") return null; await new Promise((r) => setTimeout(r, 200)); } return null; };
+  const box = await until<HTMLInputElement>("input#load", () => document.querySelector<HTMLButtonElement>("#go")?.disabled === false); if (!box) return; const d = new DataTransfer(); d.items.add(new File([save], "partita.json", { type: "application/json" })); box.files = d.files; box.dispatchEvent(new Event("change")); (await until<HTMLElement>(`[data-open="${id}"]`))?.click();
+}
+const P = plans({ app, esc, img, pic, foot, art, open: enlarge, filming: (v) => { view = v; }, sit });
 function route() {
   stop(); stop = () => {}; M.leave(); A.leave(); P.leave(); arcShown = false; if (location.hash === "#sparring") return void sparring(); part("world"); if (/^#arc\b/.test(location.hash)) { scrollTo(0, 0); arcShown = A.go(location.hash); return; } if (/^#piani\b/.test(location.hash)) { scrollTo(0, 0); return void P.go(location.hash); } if (location.hash === "#lavori") { scrollTo(0, 0); return void jobs(); } if (location.hash === "#matchup") { scrollTo(0, 0); return void chart(); } if (!OLD.test(location.hash) && (waiting || M.world.ready)) { scrollTo(0, 0); if (waiting) { app.innerHTML = `<p class="in" role="status">Carico la ladder…</p>`; return; } if (M.go(location.hash)) return; } const [k, x, y, z] = location.hash.slice(1).split("-"), b = by.get(x ?? ""), m = W.matches.find((r) => r[0] === Number(x) && r[1] === Number(y)); scrollTo(0, 0);
   if (k === "live") { if (x) liveMatch(Number(x)); else onair(); } else if (k === "bot" && b) bot(b); else if (k === "cup" && W.cups.some((c) => c[0] === Number(x))) cup(Number(x)); else if (k === "match" && m) void match(m, z ?? ""); else home();
 }
 try {
   const r = await fetch("world.json"); if (!r.ok) throw new Error(`dati non trovati (${r.status})`); W = await r.json(); by = new Map(W.bots.map((b) => [b.id, b])); addEventListener("hashchange", route); void wake(); route();
+  try { const g = sessionStorage.getItem(NEXT); if (g) { sessionStorage.removeItem(NEXT); void sit(JSON.parse(g)); } } catch { /* nothing was waiting */ }
 } catch (e) { app.innerHTML = `<p class="in">Non riesco a caricare il mondo: ${esc(e instanceof Error ? e.message : String(e))}. Ricarica la pagina.</p>`; }

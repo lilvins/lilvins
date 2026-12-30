@@ -18,7 +18,7 @@
    "name": "Franky",
    "leader": "OP18-021"
   },
-  "state": "Scartato col bot veloce, il 30 dicembre: vince meno del bot a modo suo, anche nella versione corretta. Non ancora provato col bot che pianifica il turno.",
+  "state": "Da rifare. Nelle prove Luffy usava l'effetto del Leader prima di Nika, quindi la combo con Robin non è mai entrata: i numeri qui sotto non giudicano ancora il piano.",
   "lead": "Aggredire il Leader con attacchi da 6000 nei primi tre turni, poi Zoro e Roger uno dopo l'altro.",
   "when": "La mano da tenere: Nami e Zoro-Juurou, cioè Giuro.",
   "hand": [
@@ -207,6 +207,13 @@
    "Quando Franky è a 0 o 1 Vite e ha tre Personaggi grossi, tu continui a colpire solo il Leader o ne butti giù uno?",
    "Dopo i primi turni Giuro lo tieni fermo, o attacca ancora senza DON!! solo per rampare? Lasciarlo libero va 1,6 punti meglio che tenerlo fermo.",
    "Le partite 1 e 7 hanno le stesse carte: la prima persa col piano, la settima vinta dal bot a modo suo. Dove avresti giocato diversamente?"
+  ],
+  "tables": [
+   {
+    "title": "Il turno di Nika e Robin",
+    "text": "La partita 1, con Nika presa da Nami al turno 7 e nessun Giant in difesa. Giochi Luffy dal turno 9: 10 DON!!, 1 Vita, Franky a 8 DON!! e 2 Vite. Ogni volta si apre una copia nuova.",
+    "file": "luffy-franky-nika-turno-9.json"
+   }
   ]
  },
  "others": [

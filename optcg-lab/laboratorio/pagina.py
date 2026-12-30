@@ -18,7 +18,9 @@ def arm(a):
 P = W["plan"]; P["arms"] = [arm(a) for a in P["arms"]]
 for b in P["beat"]:
     if "arm" in b: m, e = piano.diff(D[b["arm"]], D[b.pop("against", "piano")]); b.pop("arm"); b["diff"] = [round(x, 1) for x in (m, m - e, m + e)]
-P["hero"]["cards"], P["foe"]["cards"] = lists; P["reels"] = []
+P["hero"]["cards"], P["foe"]["cards"] = lists
+for t in P.get("tables", []): t["game"] = json.load(open(f"{here}/posizioni/{t.pop('file')}"))["games"][0]
+ P["reels"] = []
 for n, x in enumerate(reels, 1):
     r = kept[x["i"], x["arm"]]; assert r["lists"] == lists; P["reels"].append(dict(n=n, won=r["w"] == 1, first=bool(r["first"]), turns=r["turns"], arm=W["arms"][x["arm"]], seed=r["seed"], moves=r["moves"], what=x["what"], look=x.get("look", [])))
 json.dump({"updated": W["updated"], "plans": [P], "others": W["others"]}, open(here + "/../piani.json", "w"), ensure_ascii=False, separators=(",", ":")); print(len(P["reels"]), "matches,", {k: len(v) for k, v in D.items()})
