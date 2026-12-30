@@ -8,3 +8,4 @@ Occhio: 30.000 partite (seme `occhio-dati`), 414.559 posizioni, 0 errori; una co
 
 ESAME, parti 6 e 7 di 12 (rete W, seme `esame`; codice uguale al ramo comune 787accd):
 - parte 6: `misure/notte/esame-6.jsonl.gz`, 96 righe su 96, errori 0, scored a 1398324, b 612480 (4 processi su 4); 07:12–07:41 UTC, tentativi 1 (ultimo PAR=10)
+- parte 7: `misure/notte/esame-7.jsonl.gz`, 96 righe su 96, errori 0, scored a 1351417, b 591475 (4 processi su 4); 07:41–08:06 UTC, tentativi 1 (ultimo PAR=10)
