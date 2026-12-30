@@ -1,15 +1,17 @@
 # Il giro del mondo
 
-Il mondo va avanti un giro alla volta. Ogni giro gioca le partite che mancano per arrivare a **3 ore da adesso**, scrive la chat e carica tutto nell'archivio del sito. Un giro ogni ora lascia due ore di margine: se uno salta, il sito continua a vivere.
+Il mondo va avanti un giro alla volta, **alla velocità del computer** (richiesta dell'utente, 30 dicembre 2026: "non ha senso che rallentiamo tutto per avere il mondo vivo… che sia sempre in tempo reale, così non dobbiamo aspettare"). Appena un giro è caricato, tutte le sue partite sono finite per chi guarda: punti già contati, partite come replay. `tick.py next` lo fa da solo spostando l'ora del mondo (`leaps` in `DATI.md`); non c'è più margine da tenere e saltare un giro non rompe niente.
 
-Dal 29 dicembre 2026 sera tutti i bot giocano al massimo: le partite che si vedono sul sito le gioca il bot che pianifica il turno (`PILOT` in `tick.py`), le prove veloci la sola rete. Una partita costa circa 43 secondi di processore, un'ora di mondo circa mezz'ora su 4 processori: durante il giro la macchina deve essere libera. Se il margine è sotto un'ora, si gioca un'ora alla volta (`--hours`) e si carica subito.
+**Mondo in diretta**, solo quando l'utente lo chiede: `next … --live` scrive le partite a orario, come prima. Allora serve margine: 1 ora e mezza scritta in anticipo e un giro ogni ora.
+
+Dal 29 dicembre 2026 sera tutti i bot giocano al massimo: le partite che si vedono sul sito le gioca il bot che pianifica il turno (`PILOT` in `tick.py`), le prove veloci la sola rete. Una partita costa circa 43 secondi di processore, un'ora di mondo circa mezz'ora su 4 processori: durante il giro la macchina deve essere libera.
 
 Per rigiocare partite già scritte ma non ancora viste: `tick.py cut ENGINE PLAY TALK CARTELLA --from MS`, poi `tick.py next CARTELLA OUT`. Le partite cominciate prima di quel momento restano com'erano.
 
 Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
 
 1. **Leggere.** `db_list` della raccolta `w_engine` con `as_file`, salvata in un file.
-2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 1.5`. L'ora del mondo corre avanti di 3 ore e mezza su quella vera (`ahead` nel motore, dopo il salto dell'utente alla fine della maratona): `tick.py` e la pagina ne tengono conto da soli. Stampa quante partite, quante insieme, da quanto era fermo.
+2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 1`. L'ora del mondo corre avanti di 3 ore e mezza su quella vera (`ahead` nel motore, dopo il salto dell'utente alla fine della maratona): `tick.py` e la pagina ne tengono conto da soli. Stampa quante partite, quante insieme, da quanto era fermo.
 3. **Parlare.** Leggi `OUT/facts.json`: cosa è successo, a chi, con che numeri, e come parla ognuno (`voice`). Scrivi `OUT/talk.json`:
 
    ```json
