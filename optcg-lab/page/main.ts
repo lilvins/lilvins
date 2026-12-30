@@ -182,7 +182,8 @@ function swapWindow() {
   };
   draw(); box.showModal();
 }
-function remember(k: Kept) { const i = games.findIndex((g) => g.id === k.id); if (i < 0) games.unshift(k); else games[i] = k; keep.set("games", games); if (!__CLAUDE__ || (k.result && !k.off)) cloud.save(k); /* against Claude nothing is written online before the end: it could read it */ }
+const shown = (k: Kept) => !__CLAUDE__ || (!!k.result && !k.off);
+function remember(k: Kept) { const i = games.findIndex((g) => g.id === k.id); if (i < 0) games.unshift(k); else games[i] = k; keep.set("games", games); if (shown(k)) cloud.save(k); /* against Claude nothing is written online before the end: it could read it */ }
 function sit(k: Kept, upTo = k.save.actions.length) {
   chair?.leave();  undo = [];   drawn(k); const g = new BrowserGameController(k.save.config); for (const a of k.save.actions.slice(0, upTo)) g.act(a); now = k; store.game = g;
   const fresh = initialBattleState(); Object.assign(battleState, fresh, { agentSession: battleState.agentSession + 1, workerSequence: battleState.workerSequence + 1, llmDebugRecords: battleState.llmDebugRecords }); detail.cardDetailCard = detail.cardDetailInstance = null; paint(); battle.render(); scrollTo(0, 0);
@@ -305,5 +306,5 @@ async function showHand(k: Kept) {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && store.game && battleState.mainSelection) { if (battleState.targetMode) battleState.targetMode = null; else battle.clearSelection(); battle.render(); } });
 Object.assign(window, { sparring: { store, battle, games: () => games, pilot: (save: SavedMatch, level: number) => ask<string>({ kind: "claude", ask: "pilot", save, level }) } }); /* for page-test.mjs */ loadBuiltInPrintedText();
 root.lang = "it"; paint(); showHome();
-if (__ONLINE__) { window.alert = (m?: unknown) => { const e = document.createElement("p"); e.className = "sp-toast"; e.role = "alert"; e.textContent = String(m); document.body.append(e); setTimeout(() => e.remove(), 8000); }; void cloud.open(() => games, (all) => { games = all; keep.set("games", games); if (!store.game && document.querySelector("#setup")) showHome(); }); if (!__CLAUDE__) /* Claude must not find the person's lists there */ void shelf.open(() => { if (!store.game && document.querySelector("#setup")) showHome(); }); }
+if (__ONLINE__) { window.alert = (m?: unknown) => { const e = document.createElement("p"); e.className = "sp-toast"; e.role = "alert"; e.textContent = String(m); document.body.append(e); setTimeout(() => e.remove(), 8000); }; void cloud.open(() => games.filter(shown), (all) => { const there = new Set(all.map((g) => g.id)); games = [...all, ...games.filter((g) => !there.has(g.id))].sort((a, b) => (a.at < b.at ? 1 : -1)); keep.set("games", games); if (!store.game && document.querySelector("#setup")) showHome(); }); if (!__CLAUDE__) /* Claude must not find the person's lists there */ void shelf.open(() => { if (!store.game && document.querySelector("#setup")) showHome(); }); }
 setTimeout(() => wake().catch((e) => { const b = document.querySelector("#go"); if (b) b.textContent = "Il bot non si è caricato"; note = `Il bot non si è caricato: ${e instanceof Error ? e.message : String(e)}. Ricarica la pagina.`; if (!store.game) showHome(); }), 30);
