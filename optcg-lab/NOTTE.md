@@ -110,6 +110,19 @@ Le 130 partite giocate per sbaglio da due computer sono uguali una per una.
 
 **Seconda misura, scritta prima dell'esame e giocata lo stesso (dalle 08:35 UTC): 800 partite contro il bot del mondo** (8 modi), seme `esame-mondo`, 7 parti (`P/7`), una per computer. Non cambia il verdetto: serve a decidere se vale la pena cambiare i bot del mondo, che pensano di meno. Stesse regole dell'esame: conto unico alla fine, niente percentuali parziali.
 
+**Esito della seconda misura (09:08 UTC): batte il bot del mondo, non nettamente.** **54,4%** (51,8–57,0) su 800 partite, 200 blocchi, 0 errori, contate una volta sola; da primo 55,0%, da secondo 53,8%. Calcolo: 12,07 milioni di domande contro 3,14, cioè **3,84 volte**. L'intervallo è tutto sopra il 50% ma non sopra il 52%, e la stima è sotto il 55%: per la regola scritta prima, "batte, non nettamente".
+
+Le due misure vanno lette insieme:
+
+| Avversario di stamattina | Risultato | Calcolo in più | Verdetto |
+|---|---|---|---|
+| sparring al livello massimo (16 modi) | 51,4% (49,3–53,5), 1.200 partite | 2,33 volte | non dimostrato |
+| bot del mondo (8 modi) | 54,4% (51,8–57,0), 800 partite | 3,84 volte | batte, non nettamente |
+
+- La prima resta la misura principale: era l'avversario più forte di stamattina, e contro quello il guadagno non è dimostrato.
+- La seconda dice che i bot del mondo giocherebbero meglio, ma una parte del vantaggio è solo tempo di calcolo: lo sparring di stamattina, senza niente di nuovo, contro lo stesso avversario aveva fatto 51,0% (47,7–54,3) con 1,7 volte il calcolo.
+- Costo per il mondo: con la stessa macchina, quasi quattro volte meno partite. Decide l'utente.
+
 ## Proposta: allenare la rete molto di più (da decidere con l'utente, niente è partito)
 
 Tutto l'allenamento per self-play fatto finora sono circa 490 giri da 65.000 decisioni: **33 milioni di decisioni**, 190.000 partite, su un computer da 4 processori (circa 1,5 milioni l'ora). Le ultime corse non miglioravano più, e in un giro solo il 6% circa del segnale era utile, il resto rumore (`STATO.md`). L'ipotesi: con giri molto più grandi il rumore cala e la rete riprende a crescere.

@@ -632,5 +632,6 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 
 - Provate dieci cose sul pianificatore, un giudice nuovo e 70 conferme di piani per incrocio (1.000 partite l'una). Nessun piano migliora in modo dimostrato: 29 sopra lo zero, 38 sotto, media −0,14 punti.
 - Con la rete W pensare di più rende circa un punto. Il limite è la rete.
+- Contro il bot del mondo, che pensa di meno: **54,4%** (51,8–57,0) su 800 partite, con 3,84 volte il calcolo. Batte, non nettamente.
 - Regola 1 rispettata: 80 scelte su 80 uguali con le carte coperte rimescolate.
 - Ai bot e allo sparring resta quello di stamattina.
