@@ -12,3 +12,4 @@
 - Sito, sezione Piani: ora ha dieci partite col piano nuovo, da guardare con l'utente.
 - 30 dicembre 2026: ST10-002 contro OP18-021 con la combo nell'ordine giusto: il piano sale da 34,0 a 40,7 (+6,7: 4,4; 9,0), ma resta 12,4 punti sotto il bot a modo suo (53,1), bot veloce, 1.000 partite.
 - 30 dicembre 2026: obiettivo dell'utente per la sezione Piani: una mappa di tutti i matchup, ogni incrocio con il suo studio turno per turno. Scritto in `laboratorio/README.md`.
+- 30 dicembre 2026: ST10-002 contro OP18-021, la versione del piano corretta guardando le partite: 34,9 contro 40,1 della precedente (−5,2: −8,2; −2,2) e 54,0 del bot a modo suo, bot veloce, 1.000 partite. Nuovo strumento `bivio.ts`: rigioca una partita da una scelta e confronta le due strade.
