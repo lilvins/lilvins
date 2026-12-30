@@ -39,3 +39,5 @@
 - `starve.ts` con `LOG=2` scrive anche che cosa ha giocato il ramo con il piano: serve a vedere se la carta entra.
 
 **Cinque piani mirati in prova nel mondo (30 dicembre 2026, 10:00 UTC).** I cinque confermati di `MATCHUP-RISULTATI.md` sono in `tactics.json` (`big-080-041`, `big-081-041`, `big-081-022`, `big-079-042`, `big-058-022`, con `when.leader` e `when.foe`). Li provano i gruppi dei bot con quei Leader, solo contro il Leader a cui servono (`world/tick.py`, `trial`). Nessuno li ha di serie, lo sparring non cambia. Alla principale: al prossimo aggiornamento della pagina entrano anche i loro nomi in italiano; fino ad allora nelle idee si legge la sigla.
+
+**I bot del mondo giocano come lo sparring al massimo**, dal giro delle 12:36 UTC del 30 dicembre 2026: `PILOT` di norma in `world/tick.py`. Costo misurato: 1,45 volte quello di prima (8 partite, 78 secondi contro 54). L'ora di mondo ci sta, quindi per ora nessuna partita in meno. Prove dei gruppi con la sola rete, partite già scritte intatte, `effect`, `late` e pianificatore dell'esame spenti fino alla sfida 100 contro 100.

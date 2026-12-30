@@ -6,7 +6,7 @@ Gli orari dei bot non contano più, così gioca chiunque a qualunque ora: a ogni
 
 **Mondo in diretta**, solo quando l'utente lo chiede: `next … --live` scrive le partite a orario, come prima. Allora serve margine: 1 ora e mezza scritta in anticipo e un giro ogni ora.
 
-Dal 29 dicembre 2026 sera tutti i bot giocano al massimo: le partite che si vedono sul sito le gioca il bot che pianifica il turno (`PILOT` in `tick.py`), le prove veloci la sola rete. Una partita costa circa 43 secondi di processore, un'ora di mondo circa mezz'ora su 4 processori: durante il giro la macchina deve essere libera.
+Dal 29 dicembre 2026 sera tutti i bot giocano al massimo: le partite che si vedono sul sito le gioca il bot che pianifica il turno (`PILOT` in `tick.py`), le prove veloci la sola rete. Dal giro delle 12:36 UTC del 30 dicembre pensano come lo sparring al livello massimo (`ways=16,second=3,third=6,worlds=4`, il `LEVEL4` di `page/bot-worker.ts`), ed è il valore di norma di `PILOT`. Costo misurato su 8 partite, le stesse nei due modi: 78 secondi invece di 54 su 4 processori, cioè 1,45 volte. Un'ora di mondo, prove comprese, prende circa 25-30 minuti: durante il giro la macchina deve essere libera.
 
 Per rigiocare partite già scritte ma non ancora viste: `tick.py cut ENGINE PLAY TALK CARTELLA --from MS`, poi `tick.py next CARTELLA OUT`. Le partite cominciate prima di quel momento restano com'erano.
 
