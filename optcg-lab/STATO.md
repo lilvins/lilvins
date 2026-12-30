@@ -462,6 +462,17 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 - Per il lavoro successivo si parte da G, non da H.
 - `maratona.py` ora toglie dall'allenamento le scelte di mulligan della maratona (`mulligan=0`, il nuovo valore di partenza: 4.405 righe in meno fra quelle che tengono ferma la rete e 485 fra le tenute fuori, provato su 100 passi). Con `mulligan=1` rifà le corse del 30 dicembre com'erano, ed è quello che usa `maratona.sh`.
 
+**Il secondo sguardo in partita: criterio, scritto il 30 dicembre alle 03:25 UTC, prima di giocare.** Chiesto dalla chat principale, che riferisce il sì dell'utente; è una delle leve di `NOTTE.md`.
+- *Che cosa fa `proof`, e che cosa è stato misurato.* `proof` guarda solo la prima mossa di un piano nuovo, la giudica alla fine del proprio turno e mette sulla bilancia anche le probabilità della rete. La misura di `maratona_secondo.py` è un'altra: ogni mossa del proprio turno diversa dalla preferita della rete, anche quelle dopo la prima di un piano che si sta seguendo; quello che resta del piano contro il gioco della rete da lì in poi; 4 posizioni nuove; previsione alla fine del proprio turno (peso 0,3) e di quello avversario (0,7); il cambio si fa solo se in media vince.
+- Quindi un'opzione nuova in `plan.ts`, **`look`**, spenta di norma, che fa questo. `proof` resta com'è: la sta provando la chat del mondo.
+- Regola 1 con `look=4` (`mind-test.ts`, 8 partite): 1.914 scelte da una posizione vera e da una con le carte nascoste ridistribuite, 0 mosse diverse.
+- *La misura* (`sguardo.py`). A: il pianificatore con `look=4`. B: il pianificatore com'è (8 modi). Stessa rete W, regole `3c2b58`. 1.200 partite: 600 fra i dieci Leader principali e 600 fra gli altri 98, come in `gate.py`. Blocchi di 4 con le stesse liste e le stesse mescolate (`sfida.ts`): ognuno gioca tutti e due i mazzi e ogni mazzo vince il dado una volta con ognuno; chi vince il dado comincia. Seme estratto al lancio, dopo questo commit.
+- **Passa se l'intervallo al 95% sui 300 blocchi sta tutto sopra il 50%.** Tutto sotto: peggiora. Altrimenti: non dimostrato. I due gruppi si riportano e non decidono.
+- Nessuno sguardo ai risultati prima della fine. Una misura sola, comunque vada.
+- Si riporta anche quanto calcolo costa (posizioni chieste alla rete da A e da B) e quante volte lo sguardo annulla un cambio.
+- Prima, 16 partite su un altro seme per vedere che funzioni: non contate.
+- Attesa, scritta prima: per scelta lo sguardo valeva +0,62 punti a cambio. Quanto fa in partite non si sa.
+
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
 Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
