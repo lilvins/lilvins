@@ -32,7 +32,7 @@
  },
  "keep": {
   "first": "In mano vince di più con EB05-033 (+11 ±8); di meno con OP17-074 (-12 ±9), OP09-078 (-11 ±9).",
-  "second": "Piano: tieni solo con EB04-007. In mano vince di più con EB01-061 (+12 ±8)."
+  "second": "Provato, non migliora: tenere solo con EB04-007. In mano vince di più con EB01-061 (+12 ±8)."
  },
  "first": {
   "curves": [
@@ -67,7 +67,7 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: niente (10%, vince 63%); turno 4: EB01-061+ST31-005 (10%, vince 85%); turno 6: OP01-016 (3%, vince 57%); turno 8: EB04-007+OP01-016 (6%, vince 83%); turno 10: P-107 (12%, vince 72%); turno 12: OP05-119 (11%, vince 72%)",
+    "say": "turno 2: niente (10%, vince 63%); turno 4: EB01-061+ST31-005 (10%, vince 85%); turno 8: EB04-007+OP01-016 (6%, vince 83%); turno 10: P-107 (12%, vince 72%); turno 12: OP05-119 (11%, vince 72%)",
     "plan": [],
     "from": "oggi"
    }
@@ -240,6 +240,7 @@
   "high": 1.4,
   "p": 0.67
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/ST10-002/OP18-060": "fff6fcc0ee9c",

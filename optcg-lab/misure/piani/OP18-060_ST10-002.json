@@ -315,6 +315,7 @@
   "final": null
  },
  "confirm": null,
+ "lists": [],
  "state": "descrizione",
  "seeds": {
   "base/ST10-002/OP18-060": "fff6fcc0ee9c",
