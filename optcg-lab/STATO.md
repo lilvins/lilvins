@@ -357,6 +357,23 @@ Giudizio, come scritto sopra: setaccio di 600 partite a variante contro W (`gate
 
 Giudizio identico e con gli stessi semi: setaccio di 600 partite, le due migliori alle 2.400 di sviluppo, con almeno il 51,5% un solo esame. `maratona.py` con `only98=1` (E, G), `least=0.05 by_gain=1 teach_share=0.125 stop=worth steps=1000` (F, G).
 
+**Secondo tentativo: nessuna variante arriva all'esame, ma G sta sopra W.** Stesse partite e stessi semi del primo.
+
+| variante | righe che insegnano | passo tenuto | setaccio, 600 partite | sviluppo, 2.400 partite | dieci Leader | altri 98 |
+|---|---|---|---|---|---|---|
+| E | 16.070 | 200 | 51,2% (48,5–53,8) | 50,8% (49,5–52,1) | 49,9% | 51,7% |
+| F | 9.018 | 900 | 51,0% (48,5–53,5) | | | |
+| G | 6.244 | 400 | 51,8% (49,4–54,3) | **51,2%** (50,1–52,4) | 51,0% | 51,4% |
+
+- G è la prima rete con l'intervallo di sviluppo tutto sopra il 50%, ma il 51,5% scritto prima non c'è: nessun esame.
+- E conferma la prima ipotesi a metà: senza insegnare con i dieci Leader la perdita di B lì sparisce (49,9% contro 47,7%) e con gli altri 98 resta un punto e mezzo, non dimostrato.
+- Quanto contano le partite in più (B allenata su un quarto, metà e tutte le partite, stessa misura sulle tenute fuori): l'errore migliore sulle mosse da imparare scende da 1,50 a 1,45 a 1,40, partendo da 1,77. Raddoppiare le partite dà poco: non è la quantità di dati a fermare la rete.
+
+**Terzo e ultimo tentativo, scritto il 30 dicembre alle 01:30 UTC, prima di allenare.** Ipotesi: una corsa sola si porta dietro del rumore, cioè scelte di W cambiate senza motivo e diverse a ogni corsa, mentre quello che impara dalle correzioni è lo stesso; la media dei pesi di più corse tiene il secondo e riduce il primo. Una sola variante:
+- **H**: media dei pesi di quattro corse di G con semi diversi (1, 2, 3, 4; la 1 è G), tutte di 400 passi come G.
+
+Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di sviluppo, con almeno il 51,5% un solo esame. Se non ci arriva resta W e ci si ferma.
+
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
 Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
