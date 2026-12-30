@@ -24,7 +24,7 @@ Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 **3. Aggiornare il sito.** Sempre in quest'ordine:
 
 1. rileggi `site.json` dal sito e lancia `python3 site.py check SITE.json`. Se dice STOP, qualcuno ha aggiornato il sito prima di te: unisci il suo commit, altrimenti cancelleresti il suo lavoro;
-2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring). Dal 29 dicembre lo sparring online si costruisce da `192acc8` e il resto dal ramo comune con `--front`: `192acc8` ha le regole e le liste nuove ma non le modifiche al bot ancora da misurare (memoria del fondo, analisi nuova). Quando una di queste passa la sua misura, entra anche lì;
+2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring). Dal 30 dicembre anche lo sparring si costruisce dal ramo comune: ha l'analisi nuova, le regole `3c2b58` con le 153 carte corrette, e lo stesso modo di giocare di prima. La memoria del fondo del mazzo resta spenta per il bot (`recall: 0` in `search.ts`, vinceva il 46,4%); la usa solo l'analisi, come quando è stata misurata;
 3. prova: `node page/site-test.mjs OUT PORTA`;
 4. guarda in `games` (`db_list`) se c'è una partita con mosse negli ultimi minuti: aggiornando, la pagina si ricarica. Le partite sono salvate, ma meglio aspettare che finisca;
 5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;

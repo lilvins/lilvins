@@ -456,3 +456,8 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - Lezioni che giudicano il turno intero: 48,25% [46,85–49,65], peggio della partenza.
 - Lezioni che giudicano una mossa per volta: 50,0% [48,74–51,26], nessuna differenza visibile.
 - La rete in uso resta W. Nessuna prova finale: il passo di sviluppo non è superato.
+
+**Analisi nuova nello sparring** (ok dell'utente, 30 dicembre 2026). Lo sparring online non si costruisce più da `192acc8` ma dal ramo comune.
+
+- Entrano l'analisi nuova e le regole `3c2b58` con le carte corrette. Le 7 partite vere finite si riaprono tutte come registrate.
+- Prima di costruire: `search.ts` aveva ancora la memoria del fondo accesa (`recall: 1`). Il mondo non la usava, perché `bout.ts` non prende note; lo sparring sì, e avrebbe giocato peggio. Ora è spenta.
