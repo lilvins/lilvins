@@ -314,5 +314,153 @@
   },
   "best3": "mano-robin",
   "final": "mano-robin"
+ },
+ "OP17-039/OP18-079": {
+  "round1": [
+   [
+    "cerca-OP17-049-secondo",
+    3.5
+   ],
+   [
+    "cerca-OP17-045-secondo",
+    3.2
+   ],
+   [
+    "kyo",
+    -0.8
+   ],
+   [
+    "linlin",
+    -3.2
+   ],
+   [
+    "pulisci",
+    -7.5
+   ],
+   [
+    "corsa",
+    -13.2
+   ],
+   [
+    "starva-avanti",
+    -14.0
+   ],
+   [
+    "starva",
+    -21.5
+   ]
+  ],
+  "best1": "cerca-OP17-049-secondo",
+  "round2": {
+   "theirs": "pulisci",
+   "mine": [
+    [
+     "cerca-OP17-045-secondo",
+     1.2
+    ],
+    [
+     "cerca-OP17-049-secondo",
+     0.5
+    ],
+    [
+     "kyo",
+     -2.5
+    ]
+   ]
+  },
+  "best2": "cerca-OP17-045-secondo",
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-OP17-049-secondo",
+     2.0
+    ],
+    [
+     "cerca-OP17-045-secondo",
+     0.0
+    ],
+    [
+     "kyo",
+     -4.5
+    ]
+   ]
+  },
+  "best3": "cerca-OP17-049-secondo",
+  "final": "cerca-OP17-049-secondo"
+ },
+ "OP18-079/OP17-039": {
+  "round1": [
+   [
+    "pulisci",
+    1.0
+   ],
+   [
+    "cerca-OP17-109-primo",
+    0.5
+   ],
+   [
+    "pudding",
+    -1.2
+   ],
+   [
+    "cerca-OP18-113-secondo",
+    -2.2
+   ],
+   [
+    "prendi",
+    -2.8
+   ],
+   [
+    "curva-jabra",
+    -3.2
+   ],
+   [
+    "curva-lucci",
+    -7.2
+   ],
+   [
+    "corsa",
+    -13.0
+   ]
+  ],
+  "best1": "pulisci",
+  "round2": {
+   "theirs": "cerca-OP17-049-secondo",
+   "mine": [
+    [
+     "pudding",
+     -0.8
+    ],
+    [
+     "cerca-OP17-109-primo",
+     -1.5
+    ],
+    [
+     "pulisci",
+     -4.5
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": "cerca-OP17-045-secondo",
+   "mine": [
+    [
+     "cerca-OP17-109-primo",
+     0.2
+    ],
+    [
+     "pulisci",
+     0.0
+    ],
+    [
+     "pudding",
+     -0.8
+    ]
+   ]
+  },
+  "best3": "cerca-OP17-109-primo",
+  "final": "cerca-OP17-109-primo"
  }
 }
