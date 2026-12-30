@@ -9,7 +9,6 @@ scored a, b (somma dei 4 processi): [4007866, 1989350]
   a first 47.5% of 200 | a second 45.5% of 200
   with the Leader on either side: EB05-010 42 (104), OP09-042 43 (60), OP13-001 43 (76), OP14-001 51 (92), OP15-058 58 (80), OP17-039 47 (88), OP18-021 39 (84), OP18-060 49 (76), OP18-079 45 (60), ST10-002 48 (80)
 scored a, b (somma dei 4 processi): [1817741, 1456893]
-## occhio 2: fermato (05:28 UTC)
-Fermato dalla chat principale durante i dati: l'occhio 1 in partita non ha guadagnato (50,2% su 400), l'occhio 2 non serve stanotte. Nessun allenamento; dati cancellati.
-## insieme-a (seme insieme-a-6e8db52c), fermata alle 240 con i<240 su richiesta: 318 partite in misure/notte/insieme-a.jsonl.gz, 0 errori
-240 con i<240 (complete) e 78 con i>=240 (le gioca anche notte-1: unire per i). Durata 1h24m (05:30:37-06:54:54 UTC). Percentuali non calcolate.
+## occhio 2: fermato (05:28 UTC): Fermato dalla chat principale durante i dati: l'occhio 1 in partita non ha guadagnato (50,2% su 400), l'occhio 2 non serve stanotte. Nessun allenamento; dati cancellati.
+## insieme-a (seme insieme-a-6e8db52c), fermata alle 240 con i<240 su richiesta: 318 partite in misure/notte/insieme-a.jsonl.gz, 0 errori: 240 con i<240 (complete) e 78 con i>=240 (le gioca anche notte-1: unire per i). Durata 1h24m (05:30:37-06:54:54 UTC). Percentuali non calcolate.
+## esame-4 (4/12): 96 partite (tutte quelle assegnate), 0 errori, scored [1478093, 612587]; misure/notte/esame-4.jsonl.gz
