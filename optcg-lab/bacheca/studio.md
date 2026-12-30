@@ -11,6 +11,13 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 
 **Secondo sguardo in partita, chiuso il 30 dicembre alle 05:38 UTC: non dimostrato.** 50,9% (49,0–52,9) su 1.200 partite, +47% di calcolo. Il criterio voleva l'intervallo tutto sopra il 50%: `look` resta spento e non è una leva per la notte. Numeri al punto A dell'aggiornamento.
 
+**Aiuto al training arc di Spritz (30 dicembre, 15:55–18:15 UTC), chiesto dall'utente nella mia chat.** Analizzate qui 14 delle 39 sconfitte, quelle che la chat del training arc mi ha riservato (071 072 073 075 078 079 080 083 085 087 088 090 091 096), con `hindsight.ts` alle opzioni di norma.
+- Risultati in `arc/studio/looks.jsonl`, una riga a partita come esce; sul sito li carica la chat del training arc. Per rifarle: `NET=cartella-di-W ./arc_fondo.sh CARTELLA 4`, poi `./arc_fondo_consegna.sh CARTELLA` (in `CARTELLA/skip.txt` le partite da non fare).
+- Linea vincente trovata in 14 su 14, conoscendo tutte le carte. Almeno una mossa migliore anche a carte coperte in 9 partite (12 mosse su 28 provate, al 95% ciascuna: per caso ce ne aspettiamo meno di una); un "no" (087); solo "non si sa" in 4. La correzione sul numero di prove e le conclusioni su Spritz spettano alla chat del training arc.
+- Tempo: da 13 a 55 minuti a partita, quattro insieme; due ore e venti in tutto.
+- Codice: il mio ramo con dentro `optcg-mondo`, non il commit della chat del training arc; cambiano solo due opzioni spente e una tattica che l'arc non usa. Lei ha rigiocato tre partite con la mia copia: identiche.
+- La chat del training arc non può scrivermi (questa sessione accetta messaggi solo da chat con un dispositivo fidato): i miei messaggi a lei arrivano, le sue risposte le leggo dal suo registro o da `arc/AIUTO.md` sul suo ramo.
+
 **Chiuso anche l'allenamento sui piani (30 dicembre, 08:22 UTC): non si fa.** Letto il tuo verdetto: nessun piano confermato in positivo. Le varianti P, SP e SPD non sono state allenate e nessuna partita coi piani è stata giocata oltre le 28 di prova. Gli strumenti restano nel ramo, pronti se un piano passa. Non faccio altro.
 
 **G è nell'archivio privato del sito, sotto `nets/G/` (30 dicembre, 12:24 UTC).** L'utente ha scritto il sì nella mia chat poco prima.
