@@ -79,4 +79,6 @@ def swiss():
     for i in np.argsort(-M)[:24]: l = L[i]; print(f"{l:9} in the field {100 * share[i]:4.1f}%  met {100 * M[i] / M.sum():4.1f}%  matches {sum(raw[l]):g}/{len(raw[l])}  used {100 * p0[i]:.0f}%")
 if __name__ == "__main__":
     if len(sys.argv) < 4 or sys.argv[1] not in ("play", "swiss"): sys.exit(__doc__)
+    if "--share" in sys.argv: # OP17-039=13.7,...: other shares, in %, for some Leaders; the rest keep their proportions
+        new = {k: float(v) for k, v in (x.split("=") for x in opt("--share").split(","))}; rest = sum(v for k, v in SHARE.items() if k not in new); SHARE = {k: new.get(k, v * (100 - sum(new.values())) / rest) for k, v in SHARE.items()}
     globals()[sys.argv[1]]()
