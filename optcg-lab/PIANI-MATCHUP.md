@@ -45,3 +45,20 @@ Una curva è una lista di voci per turno, con le scelte in ordine:
 - I tre appunti dell'utente su Franky contro Buggy non si suggeriscono: se escono da soli, bene (`MATCHUP.md`).
 - Repo pubblico: codici di carta, mai testi o immagini.
 - Si scrivono anche gli incroci persi e i piani bocciati. Un incrocio al 25% può restare al 25%: il piano dice come avere le migliori probabilità, non promette di vincerlo.
+
+## Partenza dei 36 incroci senza Buggy (30 dicembre 2026, 01:05 UTC)
+
+Tre chat, 12 incroci ciascuna (24 piani), da A a D. La principale fa E, F, il verdetto finale su tutti e la pagina.
+
+- **Gruppo 1** (`claude/optcg-piani-1`): OP17-039 contro OP18-021, OP17-039 contro OP18-060, OP17-039 contro EB05-010, OP18-021 contro OP15-058, OP18-021 contro OP14-001, ST10-002 contro OP15-058, ST10-002 contro OP14-001, OP15-058 contro OP18-060, OP15-058 contro EB05-010, OP18-060 contro OP14-001, OP13-001 contro OP14-001, OP14-001 contro EB05-010.
+- **Gruppo 2** (`claude/optcg-piani-2`): OP17-039 contro ST10-002, OP17-039 contro OP13-001, OP17-039 contro OP18-079, OP18-021 contro OP18-060, OP18-021 contro EB05-010, ST10-002 contro OP18-060, ST10-002 contro EB05-010, OP15-058 contro OP13-001, OP15-058 contro OP18-079, OP18-060 contro EB05-010, OP13-001 contro EB05-010, OP14-001 contro OP18-079.
+- **Gruppo 3** (`claude/optcg-piani-3`): OP17-039 contro OP15-058, OP17-039 contro OP14-001, OP18-021 contro ST10-002, OP18-021 contro OP13-001, OP18-021 contro OP18-079, ST10-002 contro OP13-001, ST10-002 contro OP18-079, OP15-058 contro OP14-001, OP18-060 contro OP13-001, OP18-060 contro OP18-079, OP13-001 contro OP18-079, EB05-010 contro OP18-079.
+
+**Come si consegna**, uguale per tutti, così i pezzi si uniscono da soli:
+
+- `misure/piani/EROE_NEMICO.base.jsonl.gz`, `.prova.jsonl.gz`, `.conferma.jsonl.gz`: le partite. Il seme di ogni fase si estrae al momento, si scrive prima di giocare e non si riusa.
+- `misure/piani/EROE_NEMICO.json`, uno per piano (due per incrocio): `{hero, foe, base: {n, win, first, second}, start: {go: "first"|"second"|"same", diff, low, high}, keep: {first: "…", second: "…"}, first: {curves: [{say, plan}], say}, second: {…}, tried: [{name, why, n, diff, low, high}], confirm: {name, n, diff, low, high, p}|null, state: "conferma"|"descrizione", seeds, rules, net}`. `plan` è la lista di voci pronta per `starve.ts`. `diff` in punti di vittoria su **tutte** le partite, a blocchi di mescolata.
+- `misure/piani/EROE_NEMICO.md`: la scheda che legge l'utente, in italiano semplice, dieci righe: dado, mano, prima, seconda e terza curva da primo e da secondo, strategia, numeri. Si scrive anche quando nessun piano migliora: allora descrive il gioco di oggi.
+- Il verdetto "buono" lo dà solo la principale, con Benjamini-Hochberg al 5% su **tutte** le conferme dei tre gruppi e di Buggy insieme: le chat consegnano `p` a due code e non chiamano buono niente.
+- Nessuno scrive `world/plans.json`: anche la chat Alvida ne prepara uno, dal suo giro largo. Li unisce la principale.
+- `carte mai giocate`: la rete non gioca mai certe carte (il Buggy da 10 in 904 partite). Una curva che ne contiene una va controllata: se in prova la carta non entra, il candidato non vale come giudizio sulla strategia e si scrive.
