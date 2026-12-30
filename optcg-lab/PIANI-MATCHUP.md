@@ -62,3 +62,5 @@ Tre chat, 12 incroci ciascuna (24 piani), da A a D. La principale fa E, F, il ve
 - Il verdetto "buono" lo dà solo la principale, con Benjamini-Hochberg al 5% su **tutte** le conferme dei tre gruppi e di Buggy insieme: le chat consegnano `p` a due code e non chiamano buono niente.
 - Nessuno scrive `world/plans.json`: anche la chat Alvida ne prepara uno, dal suo giro largo. Li unisce la principale.
 - `carte mai giocate`: la rete non gioca mai certe carte (il Buggy da 10 in 904 partite). Una curva che ne contiene una va controllata: se in prova la carta non entra, il candidato non vale come giudizio sulla strategia e si scrive.
+
+**Partite di base di Buggy** (fase A dei 9 incroci): le gioca la principale, seme `base-216ab15d`, estratto il 30 dicembre 2026 prima di giocare. Da B a D restano alla chat del mondo.
