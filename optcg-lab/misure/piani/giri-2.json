@@ -914,5 +914,149 @@
   },
   "best3": null,
   "final": null
+ },
+ "ST10-002/EB05-010": {
+  "round1": [
+   [
+    "cerca-EB04-007-secondo",
+    -1.2
+   ],
+   [
+    "combo-intera",
+    -2.8
+   ],
+   [
+    "corsa",
+    -3.0
+   ],
+   [
+    "cerca-P-107-secondo",
+    -3.0
+   ],
+   [
+    "roger",
+    -3.2
+   ],
+   [
+    "rampa",
+    -3.8
+   ],
+   [
+    "pulisci",
+    -4.2
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "law",
+   "mine": [
+    [
+     "cerca-EB04-007-secondo",
+     0.2
+    ],
+    [
+     "corsa",
+     -2.5
+    ],
+    [
+     "combo-intera",
+     -7.2
+    ]
+   ]
+  },
+  "best2": "cerca-EB04-007-secondo",
+  "round3": {
+   "theirs": "cerca-OP17-112-secondo",
+   "mine": [
+    [
+     "cerca-EB04-007-secondo",
+     -1.5
+    ],
+    [
+     "combo-intera",
+     -8.0
+    ],
+    [
+     "corsa",
+     -8.5
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "EB05-010/ST10-002": {
+  "round1": [
+   [
+    "law",
+    0.5
+   ],
+   [
+    "difendi",
+    0.2
+   ],
+   [
+    "cerca-OP17-112-secondo",
+    0.2
+   ],
+   [
+    "cerca-OP13-031-secondo",
+    -0.5
+   ],
+   [
+    "gloriosa-109",
+    -1.5
+   ],
+   [
+    "linlin",
+    -2.8
+   ],
+   [
+    "pulisci",
+    -2.8
+   ],
+   [
+    "corsa",
+    -3.0
+   ]
+  ],
+  "best1": "law",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-OP17-112-secondo",
+     0.5
+    ],
+    [
+     "difendi",
+     -0.8
+    ],
+    [
+     "law",
+     -2.8
+    ]
+   ]
+  },
+  "best2": "cerca-OP17-112-secondo",
+  "round3": {
+   "theirs": "cerca-EB04-007-secondo",
+   "mine": [
+    [
+     "cerca-OP17-112-secondo",
+     -0.8
+    ],
+    [
+     "law",
+     -1.2
+    ],
+    [
+     "difendi",
+     -4.0
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
  }
 }
