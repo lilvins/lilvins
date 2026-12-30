@@ -82,3 +82,8 @@ Il quadro: più modi non aiutano, un giudice migliore in media non aiuta, difend
 - **Fiducia: dentro, di misura.** `beta=20,gbeta=40` 51,2% (47,5–55,0) su 400 partite, senza calcolo in più. Per la regola scritta si aggiunge al bot scelto fra A e B.
 - **Sedici modi (`profondo`)**: 51,0% (47,7–54,3) su 400 partite contro il bot del mondo, 1,7 volte le domande. Lo sparring di stamattina, l'avversario dell'esame, è quindi al più poco più forte del bot del mondo.
 - **Piani, verdetto: nessuno confermato in positivo.** 88 lati su 90 consegnati (manca OP09-042 contro OP17-039), 70 conferme da 1.000 partite: 29 sopra lo zero, 38 sotto, media −0,14 punti. Corrette insieme al 5% ne resta una, ed è un piano che peggiora. Il bot dell'esame gioca **senza piani per incrocio**. È il risultato meno atteso della notte, e va detto: finché decide la rete di oggi, piegarle la mano con un piano scritto non la fa vincere di più.
+
+**Scelta (07:15 UTC).** Contro lo sparring di stamattina, 400 partite ciascuna: **A 53,8% (50,6–56,9)**, B 49,2% (45,1–53,4). Si sceglie A. "Mondi", buono a 8 modi (53,8%), a 16 modi non porta niente: un'altra leva che da sola sembrava valere e insieme no. Per la regola del terzo giro si aggiunge `beta=20,gbeta=40`; A con questa aggiunta non è stato provato insieme prima dell'esame.
+Le 130 partite giocate per sbaglio da due computer sono uguali una per una.
+
+**Bot dell'esame**: `ways=16,second=3,third=6,worlds=4,gworlds=8,gturns=2,look=4,beta=20,gbeta=40`, rete W, senza piani, contro `ways=16,second=3,third=6,worlds=4`, rete W. Partito alle 07:15 UTC su sette computer.
