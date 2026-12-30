@@ -304,6 +304,8 @@ class World:
 
     def run(self, end):
         """Minute by minute: finished players rest, meet a group or look for a ranked match."""
+        soon = [self.home[i]["id"] for i in {x["who"]: 0 for x in self.asks} if i in self.home]; soon = [g for g in self.groups if g["id"] in soon]; self.r.shuffle(soon)
+        for g in soon[:2]: g["next"] = min(g["next"], self.until + self.r.randint(5, 30) * MIN) # what somebody asked for in the chat is tried before long
         t = self.until; self.around = []; self.wait = []; ahead = 4 # no match is shorter than this many minutes, so those that start within it can be played together
         while t < end:
             todo = []
