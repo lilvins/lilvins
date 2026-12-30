@@ -146,12 +146,12 @@ export function solve(f: Front, holds: readonly Hold[], every = true): Line | un
   let from = 0; for (const [upTo, keep] of [[Math.min(4, holds.length), 60], [Math.min(16, holds.length), wide], [holds.length, 1]] as const) {
     for (const l of lines) for (let j = from; j < upTo; j++) if (!survives(l.order, f, holds[j]!)) l.won++; from = upTo;
     // Among equals: the most counter asked, then the fewest DON!! moved, so more is left if something goes wrong.
-    lines.sort((a, b) => b.won - a.won || ask(b) - ask(a) || a.give.reduce((x, y) => x + (y ? 1 : 0), 0) - b.give.reduce((x, y) => x + (y ? 1 : 0), 0)); lines = lines.slice(0, keep); if (keep === wide) next = lines.slice(0, 6);
+    lines.sort((a, b) => b.won - a.won || ask(b) - ask(a) || a.give.reduce((x, y) => x + (y ? 1 : 0), 0) - b.give.reduce((x, y) => x + (y ? 1 : 0), 0)); lines = lines.slice(0, keep); if (keep === wide) next = lines.slice(0, 6).map((l) => ({ ...l })); // copies: the count goes on for those that stay
     if (every && from < holds.length && keep === 60) { // every order of the best dozen ways to give out the DON!!
       const best = lines.slice(0, 12), now = new Set(lines.map((l) => l.order.map((x) => `${x.id}${x.again ?? ""}${x.over}`).join())); for (const b of best) for (const o of orders(b.order.map((x, i) => ({ x, g: b.give[i]! })), 240)) { const k = o.map((y) => `${y.x.id}${y.x.again ?? ""}${y.x.over}`).join(); if (now.has(k)) continue; now.add(k); const l = { order: o.map((y) => y.x), give: o.map((y) => y.g), won: 0 }; for (let j = 0; j < from; j++) if (!survives(l.order, f, holds[j]!)) l.won++; lines.push(l); }
     }
   }
-  const b = lines[0], more = next.filter((l) => l !== b).slice(0, 5).map((l) => ({ order: l.order, give: l.give, p: l.won / Math.min(16, holds.length), asks: ask(l) })); return b && { order: b.order, give: b.give, p: b.won / holds.length, asks: ask(b), more };
+  const b = lines[0], more = next.filter((l) => l.order !== b?.order).slice(0, 5).map((l) => ({ order: l.order, give: l.give, p: l.won / Math.min(16, holds.length), asks: ask(l) })); return b && { order: b.order, give: b.give, p: b.won / holds.length, asks: ask(b), more };
 }
 /** The next move of a line: the DON!! its first attacker still needs, or the attack. */
 export function firstMove(l: Line, legal: readonly LegalAction[], me: PlayerId): LegalAction | undefined {
@@ -175,7 +175,7 @@ export class Belief {
   constructor(readonly deals: { hand: string[]; life: string[]; deck: string[] }[], readonly probe?: Probe) {}
   static from(worlds: readonly GameState[], me: PlayerId): Belief { return new Belief(worlds.map((z) => { const f = z.players[other(me)], n = (cs: readonly { cardNumber: string }[]) => cs.map((c) => c.cardNumber); return { hand: n(f.hand), life: n(f.life), deck: n(f.deck) }; }), worlds[0] && new Probe(worlds[0], me)); }
   holds(s: GameState, me: PlayerId, most = 64, answers: readonly Guard[] = []): Hold[] {
-    const f = s.players[other(me)], g = guards(s, me, this.probe); return this.deals.slice(0, most).map((d, i) => { const h = d.hand.length === f.hand.length ? d.hand : new Rng(`belief/${i}/${f.hand.length}/${f.life.length}`).shuffle([...d.hand, ...d.deck.slice(0, Math.max(0, f.hand.length - d.hand.length))]).slice(0, f.hand.length); return { hand: [...h.map(g), ...answers], life: d.life.slice(-f.life.length || d.life.length).map(g) }; });
+    const f = s.players[other(me)], g = guards(s, me, this.probe); return this.deals.slice(0, most).map((d, i) => { const h = d.hand.length === f.hand.length ? d.hand : new Rng(`belief/${i}/${f.hand.length}/${f.life.length}`).shuffle([...d.hand, ...d.deck.slice(0, Math.max(0, f.hand.length - d.hand.length))]).slice(0, f.hand.length); return { hand: [...h.map(g), ...answers], life: d.life.slice(-f.life.length || d.life.length).map(g), deck: d.deck.slice(-8).map(g) }; });
   }
 }
 /** The best line from here and its odds. */
