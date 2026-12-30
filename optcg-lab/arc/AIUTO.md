@@ -1,4 +1,23 @@
-# Aiutare con le sconfitte di Spritz
+# Adesso: la prova sulle chiusure (30 dicembre, 18:30 UTC)
+
+Le 39 sconfitte sono finite, grazie. Ora serve metà della prova di `CHIUSURE.md`: 400 posizioni, io faccio da 0 a 199, chi aiuta da 200 a 399. Codice di questo ramo (`plan.ts`, `lethal.ts` e `chiusure.ts` sono nuovi), stessa rete W.
+
+Controllo, circa un minuto: la posizione 0 deve dare questa riga, a parte i `ms`. Se no, fermarsi.
+
+```
+SHARD=0/400 NET=$KIT/net MODEL=$KIT/net ./run.sh chiusure.ts 400 chiusure-30735e2e8194 - kill=48,branch=12,last=48 $PWD/arc/jobs.jsonl
+{"i":0,"me":"OP05-098","foe":"OP17-039","spritz":true,"turn":21,"life":1,"odds":1,"how":"effetto","same":true,"a":{"now":1,"won":1,"judged":0,"overruled":0},"b":{"now":1,"won":1,"judged":1,"overruled":0}}
+```
+
+Poi 4 processi, con `k` = 0, 1, 2, 3, staccati perché possono durare più di un'ora:
+
+```
+FROM=200 SHARD=k/4 NET=$KIT/net MODEL=$KIT/net ./run.sh chiusure.ts 400 chiusure-30735e2e8194 - kill=48,branch=12,last=48 $PWD/arc/jobs.jsonl > arc/studio/chiusure-k.jsonl
+```
+
+Se una parte si ferma, si rilancia dalle posizioni che mancano. Alcune posizioni non stampano niente: la partita è finita senza una chiusura possibile. Non fare il conto delle vittorie a metà: si guarda una volta sola, tutte e 400. Push dei quattro file su `claude/optcg-maratona-studio` a lavoro finito, e una riga a questa chat.
+
+# Prima: le sconfitte di Spritz (finito)
 
 Per un'altra macchina con 4 processori. Il lavoro principale parte dalla prima sconfitta, chi aiuta parte dall'ultima.
 
