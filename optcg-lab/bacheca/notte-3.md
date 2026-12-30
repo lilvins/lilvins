@@ -15,3 +15,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 ## piani-max parte P=2 (877489c, AT_ONCE=9): 144 righe, errori 0
 ## sfida parte 3/7 (6eb6253, G dd45d5e90defcce2, PAR=10): consegnata, 428 righe, errori 0, circa 126 minuti
 ## modi128 parte 3/7: partita alle 14:35 UTC (PAR=4, rete W)
+## spritz parte 3 (d379fa2): parziale alle 18:30 UTC, 766 righe, 15 partite chiuse, errori 0; manca 1 partita
