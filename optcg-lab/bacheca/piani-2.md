@@ -53,3 +53,4 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 **Sei DON!! contro ST10-002, parte 5 di 7**: **fermata, superata**. 60 righe su 114 tenute in `misure/notte/sei-don-5.parziale-non-contare.jsonl`: non contarle.
 
 **Il pianificatore guarda troppo vicino, parte 5 di 7**: partita alle 15:11 UTC, N = 3, poi 2, poi 5; rete G (`dd45d5e90defcce2`), 48 partite per ogni N, codice uguale al ramo comune.
+- **N=3: completa, 48 righe**, ognuna una volta sola, 0 errori, 23 minuti, 1 lanci. `scored [1426755, 276909] chiusure [1, 1, 1, 1]`. `misure/notte/lontano-3-5.jsonl.gz`.
