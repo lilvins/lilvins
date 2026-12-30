@@ -6,7 +6,7 @@ const loss = (s: Slip, num: (x: number) => string) => (typeof s.cost === "number
 export const marksOf = (l: Slip[], g: Game): Mark[] => l.filter((s) => s.bot === g.a || s.bot === g.b).map((s) => ({ move: s.move, seat: s.bot === g.a ? "p1" : "p2", played: s.did, best: s.better, why: [s.why, s.sure ? "" : "Da verificare."].filter(Boolean).join(" "), before: 0, after: 0, cost: loss(s, (x) => x.toLocaleString("it", { maximumFractionDigits: 1 })) }));
 /** How long, in the two largest units. */
 const left = (ms: number) => { const m = Math.max(0, Math.ceil(ms / 60_000)), h = Math.floor(m / 60), d = Math.floor(h / 24), say = (n: number, a: string, b: string) => `${n} ${n === 1 ? a : b}`; return d ? `${say(d, "giorno", "giorni")}${h % 24 ? ` e ${say(h % 24, "ora", "ore")}` : ""}` : h ? `${say(h, "ora", "ore")}${m % 60 ? ` e ${say(m % 60, "minuto", "minuti")}` : ""}` : say(m, "minuto", "minuti"); };
-const cap = (x: string) => x[0]!.toUpperCase() + x.slice(1), NEAR = 12 * 3_600_000, AFTER = 6 * 3_600_000;
+const cap = (x: string) => x[0]!.toUpperCase() + x.slice(1), NEAR = 12 * 3_600_000;
 export function evento(K: Kit) {
   const { E, w, set, fill, live, title, day, hour, num, sign, pct } = K, { app, esc, foot } = E, ask = (q: string) => app.querySelector<HTMLSelectElement>(q)!;
   // ---- the register
@@ -50,12 +50,12 @@ export function evento(K: Kit) {
   const follow = (id: string) => { if (!stars.delete(id)) stars.add(id); try { localStorage.setItem("optcg-segui", JSON.stringify([...stars])); } catch { /* not kept */ } };
   /** What the first page says of it: only when it is near, on, or just over. */
   function front(): string {
-    const cup = w.allCups().find((c) => c.best && (!c.over || w.now() - c.end! < AFTER)); return (cup ? top(cup) : "") + race();
+    const cup = w.allCups().find((c) => c.best && !c.over); return (cup ? top(cup) : "") + race();
   }
   /** The playoff after a marathon. */
   const top = (c: Cup): string => { const t = w.now(), L: Record<string, string> = { quarti: "quarti di finale", semifinale: "semifinali", finale: "finale" }; return `<div class="strip"><div class="in"><p><b>${esc(c.title)}</b> <span>${c.over ? `finita: ha vinto ${c.champion ? K.nick(c.champion) : ""}` : c.start > t ? `comincia fra ${left(c.start - t)}` : (L[c.rounds.at(-1)?.name ?? ""] ?? "in corso")}</span></p><a class="go" href="#torneo-${esc(c.id)}">${c.over ? "Tabellone" : c.start > t ? "Vedi" : "Guarda"}</a></div></div>`; };
   function race(): string {
-    const e = w.event(), t = w.now(); if (!e || e.start - t > NEAR || (e.over && t - e.end > AFTER)) return ""; const l = e.start <= t ? w.places(e) : [], text = t < e.start ? `comincia fra ${left(e.start - t)}` : e.over ? `finita: ha vinto ${l[0] ? K.nick(l[0].id) : ""}` : where(e, running(e).length);
+    const e = w.event(), t = w.now(); if (!e || e.start - t > NEAR || e.over) return ""; const l = e.start <= t ? w.places(e) : [], text = t < e.start ? `comincia fra ${left(e.start - t)}` : where(e, running(e).length);
     return `<div class="strip"><div class="in"><p><b>${esc(e.title)}</b> <span>${text}</span>${l.length && (e.over || l.some((p) => p.games)) ? `<small class="podium">${l.slice(0, 3).map((p) => `<span>${p.pos}. ${K.nick(p.id)} ${Math.round(p.elo)}</span>`).join(" ")}</small>` : ""}</p><a class="go" href="#maratona">${t < e.start ? "Vedi" : e.over ? "Classifica" : "Guarda"}</a></div></div>`;
   }
   const table = (g: Game, at: Map<string, number>) => { const one = (id: string) => `${K.nick(id)}${at.has(id) ? ` <small class="n">${at.get(id)}º</small>` : ""}`, L = (id: string) => { const p = w.person(id); return p ? esc(K.lead(p.leader)) : ""; }; return `<a href="#watch-${g.id}"><b class="on">${g.turn ? `Turno ${g.turn}` : "Mani"}</b><span>${one(g.a)} contro ${one(g.b)}<small>${L(g.a)} e ${L(g.b)}</small></span><span class="when">Vite ${g.life[0]}-${g.life[1]}</span></a>`; };

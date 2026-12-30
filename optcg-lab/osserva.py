@@ -13,13 +13,13 @@ SURE = {"win", "die", "spare", "hopeless"}; PLANS = "W con i piani di turno"; DA
 a = sys.argv[1:]; opt = lambda n, d=None: (a.pop(a.index(n) + 1), a.remove(n))[0] if n in a else d
 levels = json.load(open(opt("--levels"))) if "--levels" in a else {}; now = int(opt("--now", time.time() * 1000)); old = json.load(open(opt("--old"))) if "--old" in a else None; costs = {c["id"]: c for f in [opt("--costs")] if f for c in map(json.loads, open(f)) if "cost" in c}; lines, out = a
 R = [json.loads(l) for l in open(lines)]; G = {r["id"]: r for r in R if r["t"] == "g" and r.get("ok")}; E = [r for r in R if r["t"] == "e" and r["match"] in G]
-era = lambda g: "dopo" if g.get("pilot") == PLANS else "prima"; strong = lambda b: levels.get(b, {}).get("level", "forte") == "forte"
+era = lambda g: "maratona" if g.get("event") else "dopo" if g.get("pilot") == PLANS else "prima"; strong = lambda b: levels.get(b, {}).get("level", "forte") == "forte"
 one = collections.OrderedDict()
 for e in sorted(E, key=lambda e: (e["end"], e["match"], e["move"])):
     k = (e["match"], e["bot"], e["kind"])
     if k in one: one[k]["n"] += 1; continue
     one[k] = {"id": f"{e['match']}:{e['move']}", "match": e["match"], "move": e["move"], "turn": e["turn"], "bot": e["bot"], "leader": e["leader"], "kind": e["kind"], "did": e["did"], "better": e["better"], "why": KINDS[e["kind"]], "cost": None, "low": None, "high": None,
-              "sure": e["kind"] in SURE, "end": e["end"], "at": max(now, e["end"]), "n": 1, "era": era(G[e["match"]]), **({} if strong(e["bot"]) or era(G[e["match"]]) == "dopo" else {"level": levels[e["bot"]]["level"]}), **({"fault": e["fault"]} if e.get("fault") else {})}
+              "sure": e["kind"] in SURE, "end": e["end"], "at": max(now, e["end"]), "n": 1, "era": era(G[e["match"]]), **({} if strong(e["bot"]) or era(G[e["match"]]) != "prima" else {"level": levels[e["bot"]]["level"]}), **({"fault": e["fault"]} if e.get("fault") else {})}
 for x in one.values():
     c = costs.get(x["id"])
     if c: v, m = 100 * c.get("cost", 0), 100 * c.get("margin", 0); x.update(cost=round(v, 1), low=round(v - m, 1), high=round(v + m, 1)); x["sure"] = x["sure"] or v - m > 0
@@ -32,9 +32,10 @@ for d, l in days.items():
     json.dump(doc, open(f"{out}/w_errors_{d}.json", "w"), ensure_ascii=False, separators=(",", ":"))
 def count(games, errs):
     sides = [(g["id"], i, b) for g in games for i, b in enumerate((g["a"], g["b"]))]; n = len(errs); by = collections.Counter(e["kind"] for e in errs)
-    return {"games": len(games), "n": n, "rate": round(n / max(1, len(sides)), 3), "kinds": {k: round(v / max(1, len(sides)), 4) for k, v in by.items()}}
+    per = collections.Counter(e["match"] for e in errs); v = [per.get(g["id"], 0) / 2 for g in games]; m = sum(v) / max(1, len(v)); sd = (sum((x - m) ** 2 for x in v) / max(1, len(v) - 1)) ** 0.5
+    return {"games": len(games), "n": n, "rate": round(n / max(1, len(sides)), 3), "margin": round(1.96 * sd / max(1, len(v)) ** 0.5, 3), "kinds": {k: round(v / max(1, len(sides)), 4) for k, v in by.items()}}
 eras = []
-for name in ("prima", "dopo"):
+for name in ("prima", "dopo", "maratona"):
     g = [x for x in G.values() if era(x) == name]
     if not g: continue
     e = [x for x in E if era(G[x["match"]]) == name]; row = {"id": name, **count(g, e)}

@@ -13,7 +13,7 @@ export interface SearchOptions {
   /** no search when the network is this sure */ sure: number; /** moves the network finds less likely than this are not tried */ floor: number;
   /** 1 = when the opponent could be beaten this turn, try every move that may do it */ lethal: number;
   /** 1 = deal the opponent the hands they are likelier to hold, not any hand */ hand: number;
-  /** 1 = keep in mind the cards put under the deck, or seen and left there (memory.ts) */ recall: number;
+  /** 1 = keep in mind the cards put under the deck, or seen and left there (memory.ts). Off: with it the bot won 46.4% ±2.7 against itself without, 720 matches */ recall: number;
   /** share of the opponent's list taken to be new before seeing any of it (imagine.ts, rebuild); 0 = always one of the known lists */ brew: number;
 }
 /** What makes a bot itself. A plan moves the network's odds, and looking ahead can still overrule it; a taste only settles choices the bot finds about as good as each other. */
@@ -27,7 +27,7 @@ export function pick(score: readonly number[], like: readonly number[] | undefin
   let b = 0; score.forEach((x, i) => { if (x > score[b]!) b = i; }); if (!like) return b; const top = score[b]!;
   score.forEach((x, i) => { if (x >= top - near && (like[i]! > like[b]! || (like[i] === like[b] && x > score[b]!))) b = i; }); return b;
 }
-export const DEFAULTS: SearchOptions = { worlds: 3, moves: 4, turns: 1, more: 0, beta: 40, sure: 0.9, floor: 0.03, lethal: 0, hand: 1, recall: 0, brew: 0 };
+export const DEFAULTS: SearchOptions = { worlds: 3, moves: 4, turns: 1, more: 0, beta: 40, sure: 0.9, floor: 0.03, lethal: 0, hand: 1, recall: 0, brew: 0.06 };
 type List = Record<string, number>;
 export const offers = (s: GameState, net: Player, own: List) => table(observe(s, s.activePlayer), net.rows, own);
 const step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;

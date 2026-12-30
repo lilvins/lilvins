@@ -4,9 +4,9 @@ import { strict as assert } from "node:assert";
 import { createGame, getLegalActions, observe, type GameState } from "@one-piece-sim/engine-core";
 import { advance } from "./memory.js";
 import { LEADERS, META } from "./meta.js";
-import { FIELD, imagine, knowledge, Rng } from "./imagine.js";
+import { FIELD, imagine, knowledge, Rng } from "./imagine.js"; import { DEFAULTS } from "./search.js";
 import { compactDecision } from "../../packages/agents/src/scorer/compact.js";
-const BREW = Number(process.env.BREW ?? 0.06), n = Number(process.argv[2] ?? 40), [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number];
+const BREW = Number(process.env.BREW ?? DEFAULTS.brew), n = Number(process.argv[2] ?? 40), [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number];
 let checked = 0, other = 0, known = 0, failed = 0, offers = 0; const bad: Record<string, number> = {}, rows = new Map<string, number>();
 const deck = (l: string, x: Record<string, number>) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) });
 for (let i = sh; i < n; i += of) {

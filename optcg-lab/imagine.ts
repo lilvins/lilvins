@@ -50,6 +50,9 @@ export function knowledge(s: GameState, viewer: PlayerId, legal: readonly LegalA
     for (const v of Object.values(x)) looked(v);
   };
   if (s.pendingEffect) looked(s.pendingEffect);
+  // Cards picked one by one while searching the own deck: they were on offer with their names, and are no longer once picked.
+  const pick = (s.pendingEffect as any)?.playerId === viewer ? (s.pendingEffect as any).choice : undefined, own = new Set(s.players[viewer].deck.map((c) => c.instanceId));
+  if (pick?.kind === "cards" && pick.selector?.player === "self" && [pick.selector.zone].flat().includes("deck")) for (const i of pick.selected ?? []) if (own.has(i)) id.set(i, zone.get(i)!);
   for (const c of f.hand) if (held.has(c.instanceId)) id.set(c.instanceId, held.get(c.instanceId)!);
   const mixed: Memory["mixed"] = []; for (const [i, c] of kept?.id ?? []) if (!id.has(i)) id.set(i, c);
   for (const g of kept?.mixed ?? []) { const cards = [...g.cards], ids = g.ids.filter((i) => { const c = id.get(i); if (c) cards.splice(cards.indexOf(c), 1); return !c; }); if (ids.length) mixed.push({ ids, cards }); }

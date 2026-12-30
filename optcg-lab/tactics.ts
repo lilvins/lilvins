@@ -6,7 +6,8 @@ export type Kind = "face" | "board" | "develop" | "guard";
 export interface When { /** my Leader */ leader?: string; /** the opponent's Leader */ foe?: string; /** the opponent has at least this much Life */ foeLife?: number; /** I have at least this much Life */ life?: number; turnMin?: number; turnMax?: number; /** I went second */ second?: boolean; /** I still have an attack to make */ canAttack?: boolean; /** how far ahead I am on the table (`edge`) */ edge?: Edge }
 /** Holds while the difference between me and the opponent is between `min` and `max`, in bodies of 5000. The weights say what a point of Life and a card in hand are worth. */
 export interface Edge { max?: number; min?: number; life?: number; hand?: number }
-export interface Tactic { say: string; source: string; /** never offered to the bots of the world as an idea to try */ off?: true; /** the coin of a bot that follows this only sometimes (`trust`) is thrown once per "match" instead of every turn: a plan is kept or not made at all */ per?: "match"; when?: When; /** the turn to choose after winning the die roll */ start?: "first" | "second"; /** keep an opening hand only with one of these cards */ keep?: string[]; /** a Kind, or "play:CARD" (put it in play) and "take:CARD" (pick it when an effect offers cards) */ lean: Partial<Record<string, number>> }
+export interface Tactic { say: string; source: string; /** never offered to the bots of the world as an idea to try */ off?: true; /** the coin of a bot that follows this only sometimes (`trust`) is thrown once per "match" instead of every turn: a plan is kept or not made at all */ per?: "match"; when?: When; /** the turn to choose after winning the die roll */ start?: "first" | "second"; /** keep an opening hand only with one of these cards */ keep?: string[]; /** a Kind, or "play:CARD" (put it in play) and "take:CARD" (pick it when an effect offers cards) */ lean: Partial<Record<string, number>>;
+  /** stay active instead of attacking: my Characters with at least this printed power (or cost) that a Character or the Leader of the opponent could attack and beat in the next turn with at most `don` DON!! more. `by`: how much less such an attack is liked. `until`: no more once this card is on my side */ spare?: { power?: number; cost?: number; don: number; by: number; until?: string } }
 export const read = (file: string): Record<string, Tactic> => JSON.parse(readFileSync(file, "utf8")).tactics;
 export function kind(a: LegalAction, me: PlayerId): Kind | undefined {
   if (a.type === "attack") return a.targetInstanceId.endsWith("-leader") ? "face" : "board"; if (a.type === "play-card" || a.type === "activate-main") return "develop"; if (a.type === "counter" || a.type === "block" || a.type === "activate-counter-event") return "guard"; return;
@@ -23,6 +24,11 @@ export function edge(s: GameState, me: PlayerId, w: Edge = {}): number {
   const side = (p: GameState["players"][PlayerId]) => p.board.reduce((a, c) => a + Math.min(2, Math.max(0.4, ((cardRegistry.get(c.cardNumber) as any)?.power ?? 0) / 5000)), 0) + (w.life ?? 0.5) * p.life.length + (w.hand ?? 0.5) * p.hand.length;
   return side(s.players[me]) - side(s.players[me === "p1" ? "p2" : "p1"]);
 }
+/** Would the opponent beat this Character of mine in battle, once rested, with at most `don` DON!! more? Read from printed powers, as a player does at a glance. */
+export function exposed(s: GameState, me: PlayerId, id: string, w: NonNullable<Tactic["spare"]>): boolean {
+  const c = s.players[me].board.find((x) => x.instanceId === id); if (!c || (w.until && s.players[me].board.some((x) => x.cardNumber === w.until))) return false; const of = (n: string) => cardRegistry.get(n) as any, m = of(c.cardNumber), q = s.players[me === "p1" ? "p2" : "p1"]; if ((m?.power ?? 0) < (w.power ?? 0) || (m?.cost ?? 0) < (w.cost ?? 0)) return false;
+  return Math.max(of(q.leaderCardNumber)?.power ?? 0, ...q.board.map((x) => of(x.cardNumber)?.power ?? 0)) + 1000 * w.don >= (m?.power ?? 0);
+}
 export function holds(w: When | undefined, s: GameState, me: PlayerId, legal: readonly LegalAction[]): boolean {
   if (!w) return true; const p = s.players[me], q = s.players[me === "p1" ? "p2" : "p1"];
   if (w.edge) { const e = edge(s, me, w.edge); if ((w.edge.max !== undefined && e > w.edge.max) || (w.edge.min !== undefined && e < w.edge.min)) return false; }
@@ -31,7 +37,7 @@ export function holds(w: When | undefined, s: GameState, me: PlayerId, legal: re
 /** How much the tactics that hold now like a move, in natural-log units; nothing if none holds. */
 export function liking(s: GameState, me: PlayerId, tactics: readonly Tactic[], legal: readonly LegalAction[]): ((a: LegalAction) => number) | undefined {
   const on = tactics.filter((t) => holds(t.when, s, me, legal)); if (!on.length) return;
-  return (a) => { const k = kind(a, me), c = card(a, s, me); return on.reduce((x, t) => x + ((k && t.lean[k]) || 0) + ((c && t.lean[c]) || 0) + (a.type === "mulligan-decision" && t.keep ? (t.keep.some((y) => s.players[me].hand.some((h) => h.cardNumber === y)) === (a.decision === "keep") ? 9 : -9) : 0), 0); };
+  return (a) => { const k = kind(a, me), c = card(a, s, me); return on.reduce((x, t) => x + ((k && t.lean[k]) || 0) + ((c && t.lean[c]) || 0) - (t.spare && a.type === "attack" && exposed(s, me, a.attackerInstanceId, t.spare) ? t.spare.by : 0) + (a.type === "mulligan-decision" && t.keep ? (t.keep.some((y) => s.players[me].hand.some((h) => h.cardNumber === y)) === (a.decision === "keep") ? 9 : -9) : 0), 0); };
 }
 /** The network's liking for each move, leaned by the tactics that hold now. `probs` is not changed. */
 export function lean(probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId, tactics: readonly Tactic[], legal = off): number[] {

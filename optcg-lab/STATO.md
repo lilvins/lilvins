@@ -286,6 +286,54 @@ Due difetti di `review.ts`: guardava solo fino alla fine del turno, e dopo la mo
 
 Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le parti, e la rete non ha un buon piano di curva. Usa anche la stessa idea della nuova analisi, il migliore di due seguiti, quindi non è un giudice del tutto indipendente. Delle partite vere, il turno 10 del 29 dicembre era già stato guardato in una prova con 40 posizioni prima di finire il codice; niente è stato scelto in base a quello.
 
+**Risultato della prima versione: superato** (seme e9bad995edaa46a5, 14 partite, 138 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 71 | 33 |
+| Nel riferimento non costano niente | 32 (45%) | 7 (21%) |
+| Di queste, con la mossa giocata sicuramente migliore | 3 | 0 |
+| Costo vero medio di una segnalazione | 2,4 ±0,6 punti | 8,1 ±1,0 |
+| Costo vero totale trovato | 170 | 268 |
+| Errori apposta che costano davvero (7) trovati | 6 | 6 |
+| Errori sicuri nel riferimento (31) trovati | 21 | 18 |
+
+- Solo sulle sei partite vere: senza costo 16 su 35 contro 4 su 12; errori sicuri (12) trovati 9 contro 7. La nuova segnala molto meno, e qualche errore vero lo perde.
+- **Turno 10 del 29 dicembre.** Costo nel riferimento: mossa 144 −2,0 ±8,3; mossa 158 −8,0 ±6,9; mossa 159 −1,5 ±7,1. Nessuna delle tre è un errore dimostrato, e alla 158 la mossa giocata è migliore dell'alternativa. La nuova analisi non ne segnala nessuna. Che il turno fosse il migliore in assoluto resta non dimostrato.
+
+**Seconda versione.** Guardando un errore apposta perso (18,5 punti) è emerso un difetto: l'alternativa si sceglieva guardando 2 turni e si misurava a 3, e così veniva scelta quella sbagliata. Ora si sceglie allo stesso orizzonte, in due giri. Il codice è cambiato, quindi si rimisura: **stesso criterio**, 8 partite simulate nuove, seme estratto al momento, una volta sola, sul ramo unito a quello comune.
+
+**Risultato della seconda versione: superato** (seme db5a4541a6e4cf2e, 8 partite simulate, 79 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 41 | 20 |
+| Nel riferimento non costano niente | 17 (41%) | 0 |
+| Costo vero medio di una segnalazione | 9,8 ±0,8 punti | 21,1 ±1,4 |
+| Costo vero totale trovato | 402 | 422 |
+| Errori apposta che costano davvero (8) trovati | 7 | 8 |
+| Errori sicuri nel riferimento (17) trovati | 13 | 14 |
+
+- Zero su 20 non vuol dire mai: con 20 casi la quota vera può arrivare a circa il 14%. E qui gli errori sono grossi, messi apposta: nelle partite vere sono più piccoli e più difficili da vedere. La seconda versione non è stata rimisurata sulle partite vere.
+
+**Tempi nel browser** (stesse pagine, stesse regole, 4 processori; "uno solo" imita un telefono lento, un telefono vero non è stato provato).
+
+| Partita | | Vecchia | Nuova |
+|---|---|---|---|
+| Normale, 225 mosse | primo risultato / fine | 163 / 163 s | 456 / 581 s |
+| Lunga, 371 mosse | primo risultato / fine | 422 / 493 s | 278 / 1343 s |
+| Normale, un processore solo | primo risultato / fine | 452 / 452 s | 1334 / 1745 s |
+
+- Le verifiche a fine partita hanno un tempo massimo, quindi un apparecchio lento prova meno posizioni: nella partita normale un errore da 1,3 punti (110) è segnalato con 4 processori e non con uno. Sugli errori piccoli il verdetto può cambiare da un apparecchio all'altro.
+- **Turno 10 con la seconda versione:** 144, 158 e 159 non segnalate. In tutta la partita: 298, 46, 51 e 208, contro 11 della vecchia.
+
+**Il cacciatore di errori** (`hunt.ts`, primo giro sulla maratona, blocco 1, seme caccia-c506a067). 19 partite in 49 minuti su 3 processori, 225 scelte sospette guardate a 3 turni, 42 rigiudicate a fine partita in 256 posizioni nuove.
+- 7 errori con l'intervallo tutto sopra lo zero, da 3 a 39 punti; 5 volte il bot aveva ragione a non giocare la preferita della rete. Circa 9 errori e 6 conferme l'ora con 3 processori.
+- Per tipo, errori e conferme insieme: 6 difese, 2 giocate, 1 effetto, 1 attacco, 1 ordine, 1 fine turno. Troppo pochi per dire che uno si ripete: nessuna regola scritta.
+- Con 42 prove e intervalli al 95%, circa una delle 12 può essere fortuna. Le continuazioni le gioca la rete, che non ha un piano di curva: stesso limite dell'analisi.
+- Mulligan esclusi: nella maratona la mano era vuota. Le 135 partite della parte 1 si rigiocano uguali con le regole `3c2b58`.
+- Le correzioni sono in `fixes/`, `fixes.ts` le rigioca tutte (12 su 12). Le partite `held` (15%, scelte per nome) servono solo a misurare.
+
 ## Il sistema che impara (29 dicembre 2026, in corso)
 
 **Punto di partenza, semi di sviluppo.** La rete W contro la rete originale vince il 75,2% ±4,4 sui dieci Leader principali (400 partite) e il 63,3% ±2,1 sugli altri 98 (1.200 partite): fuori dai dieci ha imparato molto meno. Misure fatte prima della correzione delle liste di OP13-001 e OP18-060.
@@ -427,6 +475,22 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 
 **Prova finale, rifatta da capo:** stesso criterio e stesse dimensioni, `brew=0.06`, semi nuovi: stima `e89beffad11e1`, partite `g26263e3d06b8`. Prima di lanciarla si controlla che i file eseguiti siano quelli del repo.
 
+**Risultato: la correzione resta, ma nelle partite non si vede.**
+
+| Prova | Esito | Criterio |
+|---|---|---|
+| Stima, liste cambiate (400 partite) | +0,08 ±0,03 bit per carta | passata |
+| Stima, liste note (399 partite) | 0,00 ±0,01 | passata |
+| Partite, con contro senza (720) | 50,0% ±2,3 | guadagno troppo piccolo per vederlo |
+| Regola 1, con la correzione accesa | zero dipendenze | passata |
+
+- Recupera circa un ventesimo di ciò che si perde per non conoscere la lista (da 1,3 a 1,6 bit per carta).
+- `brew` ora parte da 0.06 per tutti i bot che cercano (`plan`, `search`); `brew=0` è il bot di prima. Il sito non è stato aggiornato.
+- Con il controllo preliminare (50,8% con la lista vera) vuol dire che questa strada, da sola, non fa vincere di più: ci si ferma qui.
+- Dopo la misura è stato corretto un difetto che c'era già, trovato da `mind-test.ts`: mentre si scelgono più carte dal proprio mazzo una alla volta (OP18-117, OP18-061), il bot immaginava altre carte al posto di quelle appena scelte. Il giocatore le ha viste (68 su 68 in 400 partite casuali), quindi ora restano. Vale per tutti i bot, con e senza `brew`; l'effetto sulle vittorie non è misurato.
+- `hidden-test` 6.759 posizioni, `imagine-test` 8.923, `mind-test` 4.211 su due semi: tutti a zero, a codice unito.
+- L'opzione `effect` di `plan.ts`, arrivata dal ramo comune e spenta, non usa `brew`: è stata misurata così.
+
 **La prima mano era vuota: corretto** (stessa riga di `7949ace` su `claude/optcg-fondo-mazzo`, qui senza il resto di quel ramo). Da `247358f` 107 Leader su 108 decidevano il mulligan con zero carte; i bot cambiavano sempre, e dopo il cambio la mano era giusta.
 
 - Sulle 1.682 partite nel sito (`world-check.ts`): prima ne finivano come registrate 1.251, ora 1.368. Risanate 117, tutte precedenti all'errore; nessuna nuova rottura. Quelle della maratona pubblicate, 1.215, tornano tutte. Le 314 che restano sono di prima di altre correzioni alle regole.
@@ -440,3 +504,22 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - Il primo lancio è stato interrotto dal limite di tempo prima di scrivere: nessun risultato visto, rigiocato da capo con altri mescolamenti.
 - Mulligan: nella maratona 966 scelte su 972 (un pezzo) erano un cambio; nelle finali 27 su 36. Ora la scelta c'è, ma cambiare tre mani su quattro è molto: **da misurare** se è giusto.
 - Otto bot e tre partite a serie non dicono chi è più forte: è uno spettacolo, non una misura.
+
+**La ladder riparte, con un mondo più vivo** (richiesta dell'utente, 29 dicembre 2026, ore 23:05 UTC). Richiesta riordinata in `world/MONDO-VIVO.md`.
+
+- La maratona esce dalla prima pagina e dal menu quando è finita; resta raggiungibile da Tornei.
+- L'ora del mondo corre 3 ore e mezza avanti a quella vera (`ahead`, `world/DATI.md`), perché l'utente ha saltato alla fine: la pagina mostra le ore vere.
+- Fuori orario resta sveglio un bot su tre invece del 3%: di notte erano in linea 22 su 162.
+- `world/dopogara.py` ricava da una maratona i fatti che i bot possono citare, ognuno con quante partite ha dietro. Per Leader reggono sopra il 50%: Rocks 67,4% [61,6–72,7], Franky 62,9% [56,1–69,1], Buggy 61,2% [55,9–66,3]. Limite: la prima mano era vuota, e la ladder abbina i forti fra loro.
+- Un giro usava un processore su quattro, perché le partite mostrate dopo le prove dei gruppi si giocavano una alla volta. Ora si giocano insieme alle ranked e un processo libero prende la partita successiva.
+
+**Confronto fra due modi di fare lezioni** (stesse partite, stesse dimensioni, 2.400 partite di sviluppo a testa contro la rete di partenza, 95%). Nessuno dei due la batte.
+
+- Lezioni che giudicano il turno intero: 48,25% [46,85–49,65], peggio della partenza.
+- Lezioni che giudicano una mossa per volta: 50,0% [48,74–51,26], nessuna differenza visibile.
+- La rete in uso resta W. Nessuna prova finale: il passo di sviluppo non è superato.
+
+**Analisi nuova nello sparring** (ok dell'utente, 30 dicembre 2026). Lo sparring online non si costruisce più da `192acc8` ma dal ramo comune.
+
+- Entrano l'analisi nuova e le regole `3c2b58` con le carte corrette. Le 7 partite vere finite si riaprono tutte come registrate.
+- Prima di costruire: `search.ts` aveva ancora la memoria del fondo accesa (`recall: 1`). Il mondo non la usava, perché `bout.ts` non prende note; lo sparring sì, e avrebbe giocato peggio. Ora è spenta.
