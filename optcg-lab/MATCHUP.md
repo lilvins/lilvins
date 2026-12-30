@@ -86,3 +86,11 @@ Scritto il 30 dicembre 2026, prima di giocarli. Giro `mirato2`, seme `3a63926dd0
 ## Seconda prova col bot che pianifica i turni
 
 Scritto il 30 dicembre 2026, prima di giocarla. Seme `37301590ae973032`, candidati `misure/candidati-pilota2.json`: i tre matchup confermati in `misure/conferma2-esito.txt`, 400 partite l'uno. Stesso bot e stesso criterio della prima prova: prima la media dei tre insieme (intervallo al 95%), poi ognuno con Benjamini-Hochberg al 5%. Si guarda una volta sola, a partite finite. `take` per OP11-022 non si rifà, come per OP15-058.
+
+## I tre piani nuovi al livello massimo
+
+Scritto il 30 dicembre 2026, prima di giocarla; chiesta dall'utente. Seme `da34d547abdb0342`, candidati `misure/candidati-massimo2.json`: i tre matchup confermati in `misure/pilota2-esito.txt`, 400 partite l'uno (non 200 come per i primi cinque: qui due guadagni attesi su tre sono di 4-5 punti).
+
+- Da tutte e due le parti il bot al livello massimo della prova dei primi cinque (`NOTTE.md`): `pilot.ts` con `PILOT="ways=16,second=3,third=6,worlds=4"`. Ogni partita due volte, senza e col piano, stesse liste e mescolate.
+- Prima la media dei tre insieme (intervallo al 95%), poi ognuno con Benjamini-Hochberg al 5% (`pilot.py`). Regge chi passa da solo. Chi non passa non è smentito, ma nei bot non si propone.
+- Si guarda una volta sola, a partite finite. La prova dei tempi ha altri semi e non conta. I piani entrano nei bot solo se lo decide l'utente.
