@@ -106,3 +106,7 @@ In ranked, letto dal sito alle 05:14 UTC, dopo 20-22 partite: Mojito 17/22 e 7º
 **Prossima prova, criterio scritto prima.** Tre liste Rocks per Daiquiri, scelte dal pilota del mondo e non dalla rete: quelle di `b09` e `b06` (che è anche la più giocata nei tornei veri) e la più lontana dalla sua fra quelle giocate più di una volta. Avversari: i primi 32 della ladder di adesso, senza i nostri. Seme nuovo, 96 partite a lista: servono solo a scegliere. La prima va alla conferma contro la lista di oggi: altro seme, 240 partite a testa, stesse mescolate, e contano solo quelle. Si cambia se l'intervallo al 95% della differenza sta tutto sopra lo zero.
 
 **Scelta** (seme `rocks-ddf795f02280`, 96 partite a lista, intervalli corretti per tre): la più lontana 57,3% [45,0–69,6], `b06` 53,1% [42,2–64,1], `b09` 51,0% [40,7–61,4]. Va alla conferma la più lontana: rispetto a oggi ha 2 OP08-051, 3 OP17-041 e 3 OP17-044 al posto di 4 OP17-050 e 4 OP17-052.
+
+**Conferma** (seme `rocks-conferma-53156fc01822`, 240 partite a testa): Daiquiri 46,2% [39,9–52,6], la lista lontana 52,9% [46,0–59,8]. Differenza **+6,7 [−1,0, +14,4]**: tocca lo zero, quindi **non si cambia**.
+
+**Seconda e ultima conferma, criterio scritto prima.** La differenza è abbastanza grande da meritare una prova più lunga, ma riprovare finché viene bene è un trucco: quindi una volta sola, seme nuovo, 480 partite a testa, contano solo le nuove e l'intervallo è corretto per due tentativi (97,5%). Si cambia se sta tutto sopra lo zero; se no Daiquiri resta com'è e con Rocks ho finito.
