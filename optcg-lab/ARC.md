@@ -14,3 +14,7 @@ Con 128 tentativi per scelta e le carte note, trovare una linea è facile: il nu
 **Domanda 2, poteva saperlo?** La mossa trovata contro quella giocata, nelle stesse posizioni con le carte coperte rimescolate, fino a fine partita. "Sì" se l'intervallo al 95% del guadagno sta tutto sopra lo zero; "no" se sta tutto sotto; altrimenti "non si sa". Con decine di prove qualche "sì" esce per caso: si scrive quanti ce ne aspettiamo, e quali reggono anche con la correzione di Holm.
 
 Se non si trova niente si scrive "non trovata" e quanto si è cercato.
+
+## Cambiato dopo aver misurato il costo, prima di analizzare la prima sconfitta
+
+Un tentativo fino a fine partita costa circa mezzo secondo di processore, e in una sconfitta Spritz ha un centinaio di scelte: 128 tentativi ciascuna sarebbero più di mezz'ora a sconfitta. I tentativi veloci si fermano quindi quando, almeno due turni dopo la scelta, la rete dà a uno dei due il 95% o più: conta quella previsione. Servono solo a proporre le mosse; a decidere resta la partita rigiocata per intero contro l'avversario vero.
