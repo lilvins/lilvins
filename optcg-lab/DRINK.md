@@ -110,3 +110,11 @@ In ranked, letto dal sito alle 05:14 UTC, dopo 20-22 partite: Mojito 17/22 e 7º
 **Conferma** (seme `rocks-conferma-53156fc01822`, 240 partite a testa): Daiquiri 46,2% [39,9–52,6], la lista lontana 52,9% [46,0–59,8]. Differenza **+6,7 [−1,0, +14,4]**: tocca lo zero, quindi **non si cambia**.
 
 **Seconda e ultima conferma, criterio scritto prima.** La differenza è abbastanza grande da meritare una prova più lunga, ma riprovare finché viene bene è un trucco: quindi una volta sola, seme nuovo, 480 partite a testa, contano solo le nuove e l'intervallo è corretto per due tentativi (97,5%). Si cambia se sta tutto sopra lo zero; se no Daiquiri resta com'è e con Rocks ho finito.
+
+**Seconda conferma** (seme `rocks-ultima-e359b46b2563`, 480 partite a testa): Daiquiri 46,7%, la lista lontana 52,5%. Differenza **+5,8 [−0,8, +12,5]** corretta per due tentativi: non passa, quindi **Daiquiri resta com'è**. Le due conferme insieme, 720 partite a testa, danno +6,1 [+1,5, +10,8] senza correzione: è probabile che la lista nuova sia meglio, ma quel conto non era il criterio scritto prima.
+
+## Negroni contro Buggy (30 dicembre 2026)
+
+In ranked 0 su 4 contro Buggy nelle prime 20 partite, 10 su 26 nella conferma: quasi tutte le sconfitte arrivano fra il turno 9 e il 14, cioè muore prima che i pezzi grossi scendano. Tre idee per i primi turni, sempre al posto di 2 OP18-108 e 2 OP18-115: quattro OP18-110 (cerca un CP a costo 1), quattro OP12-112 (scudo da 2000), quattro EB05-051 (a costo 3 riposa un Personaggio).
+
+**Criterio scritto prima.** Pilota del mondo, i primi 32 della ladder delle 09:00 circa senza i nostri. Scelta: seme nuovo, 96 partite a lista. La prima va alla conferma contro la lista di oggi: altro seme, 480 partite a testa, una volta sola, contano solo quelle. Si cambia se l'intervallo al 95% della differenza su tutto il campo sta sopra lo zero; il solo risultato con Buggy non basta.
