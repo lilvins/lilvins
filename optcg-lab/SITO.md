@@ -1,0 +1,49 @@
+# Il sito centrale
+
+Un solo sito privato per tutto il progetto One Piece: https://claude.ai/artifact/C1HDkJAUWwGzRdLsb16trV
+(slug `591e8563-4c0c-43da-8c0b-8496b0867b6a`).
+
+- **Mondo dei bot**, la prima pagina: `index.html`, da `page/world.ts`
+- **A che punto siamo**: `lavori.json`, la lista dei lavori
+- **Sparring**, con deck builder, analisi e partite salvate: `sparring.html`, da `page/main.ts`
+
+Non si creano altri siti: ogni novità entra qui.
+
+## Per una chat che deve lavorarci
+
+**1. Il codice.** Parti dal branch `claude/nice-goodall-fnxilz`, che è quello comune, e unisci `git fetch origin` prima di cominciare. Lavora sul branch assegnato alla tua sessione. Poi `./setup.sh`.
+
+**2. Il bot, le immagini, il mondo.** Non sono nel repo, stanno nel sito, in pezzi che una chat può scaricare. Con `read_file` dello slug qui sopra, usando `paths`:
+
+1. scarica `["site.json"]`;
+2. `python3 site.py batches SITE.json bot` stampa i gruppi di file da chiedere, uno per chiamata (`art` per le immagini, `world` per il mondo, `all` per tutto);
+3. `python3 site.py unpack CARTELLA_DEI_FILE_SCARICATI KIT` rimette tutto a posto. I nomi dei file scaricati non contano.
+
+Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
+
+**3. Aggiornare il sito.** Sempre in quest'ordine:
+
+1. rileggi `site.json` dal sito e lancia `python3 site.py check SITE.json`. Se dice STOP, qualcuno ha aggiornato il sito prima di te: unisci il suo commit, altrimenti cancelleresti il suo lavoro;
+2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring). Dal 30 dicembre anche lo sparring si costruisce dal ramo comune: ha l'analisi nuova, le regole `3c2b58` con le 153 carte corrette, e lo stesso modo di giocare di prima. La memoria del fondo del mazzo resta spenta per il bot (`recall: 0` in `search.ts`, vinceva il 46,4%); la usa solo l'analisi, come quando è stata misurata;
+3. prova: `node page/site-test.mjs OUT PORTA`;
+4. guarda in `games` (`db_list`) se c'è una partita con mosse negli ultimi minuti: aggiornando, la pagina si ricarica. Le partite sono salvate, ma meglio aspettare che finisca;
+5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;
+6. `python3 site.py changes SITE.json OUT` dà gli argomenti `files` e `remove` per `publish_files`, con `base_version` preso da `get_artifact`.
+
+## Carte nuove nelle liste salvate
+
+1. `db_list` della raccolta `lists`, salvata in un file, poi `python3 cards.py missing KIT FILE`: dice a quali carte mancano immagine, testo o test;
+2. `python3 cards.py fetch KIT CARTA…` prende immagine e testo dal sito ufficiale;
+3. i test in `arbitro/D-liste.test.ts` si scrivono dal testo ufficiale, prima di guardare il codice della carta: ogni parte del testo ha il suo test, anche quando NON deve funzionare. Se un test giusto fallisce, si corregge la regola, non il test;
+4. i test vanno in un `describe("NUMERO nome")`: è da lì che la pagina sa che la carta è controllata. Poi si aggiorna il sito come sopra.
+
+Una carta senza test resta segnata come non verificata nel deck builder.
+
+## Regole
+
+- Mai toccare la raccolta `games`: sono le partite vere. Quelle con `cancelled: true` sono annullate, non contarle.
+- Lo sparring online deve aprire tutte le partite salvate: dopo una correzione alle regole si rigiocano tutte prima di aggiornare.
+- `publish_files` rifiuta i file cambiati da un'altra chat dopo la tua ultima lettura: si rileggono e si confrontano, non si forza. Il 29 dicembre le immagini online erano migliori di quelle del kit.
+- L'archivio (`db`) restituisce le chiavi degli oggetti in ordine alfabetico: dove l'ordine conta, va scritto a parte.
+- Nel repo niente pesi, immagini, testi delle carte o nomi di giocatori.
+- Chi finisce o comincia un lavoro aggiorna `lavori.json`: è la lista che si legge nel sito. Chi non può scrivere a un'altra chat lascia lì quello che le serve.

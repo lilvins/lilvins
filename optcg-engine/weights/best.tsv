@@ -1,0 +1,71 @@
+# learned by self-play from 'learned_from_base.tsv': 60 rounds, 48 players, 800 games each
+play OP17-118 Rocks.D.Xebec	10.029
+play OP17-048 Shiki	8.839
+play OP17-040 Edward.Newgate	6.567
+play OP17-049 Charlotte Linlin	6.018
+play OP17-046 Gloriosa	1.355
+play OP17-042 Kaido	4.107
+play OP17-044 Captain John	5.303
+play OP17-054 Miss Buckingham Stussy	2.962
+play OP17-052 Don Marlon	3.192
+play OP17-045 Kyo	3.390
+play OP17-050 Streusen	-0.158
+play OP08-051 Buckin	-3.897
+play OP17-055 There's No Authority in the World That Lasts Forever!!!	1.117
+play OP17-056 Rocks Pirates	0.622
+play OP09-051 Buggy	9.101
+play EB05-021 Alvida	8.499
+play ST25-003 Crocodile & Mihawk	5.637
+play OP09-048 Dracule Mihawk	7.369
+play OP16-051 Mohji & Cabaji	3.247
+play OP16-056 Mr.3(Galdino)	4.908
+play ST25-005 Mohji	1.005
+play ST25-002 Cabaji	2.398
+play OP18-051 Mr.4 & Miss.MerryChristmas	-1.958
+play OP18-047 Mr.1(Daz.Bonez)	-2.408
+play OP09-056 Mr.3(Galdino)	-0.982
+play OP09-057 Cross Guild	0.002
+play OP18-059 I Pray For Your Success.	0.319
+play OP16-058 The Prisoners Are Rioting!!	2.222
+hold OP17-118 Rocks.D.Xebec	3.817
+hold OP17-048 Shiki	3.833
+hold OP17-040 Edward.Newgate	3.632
+hold OP17-049 Charlotte Linlin	2.810
+hold OP17-046 Gloriosa	0.001
+hold OP17-042 Kaido	0.736
+hold OP17-044 Captain John	-0.013
+hold OP17-054 Miss Buckingham Stussy	0.636
+hold OP17-052 Don Marlon	1.209
+hold OP17-045 Kyo	2.601
+hold OP17-050 Streusen	4.285
+hold OP08-051 Buckin	6.704
+hold OP17-055 There's No Authority in the World That Lasts Forever!!!	4.202
+hold OP17-056 Rocks Pirates	6.264
+hold OP09-051 Buggy	7.337
+hold EB05-021 Alvida	7.560
+hold ST25-003 Crocodile & Mihawk	3.059
+hold OP09-048 Dracule Mihawk	3.706
+hold OP16-051 Mohji & Cabaji	3.432
+hold OP16-056 Mr.3(Galdino)	3.311
+hold ST25-005 Mohji	3.643
+hold ST25-002 Cabaji	3.200
+hold OP18-051 Mr.4 & Miss.MerryChristmas	1.881
+hold OP18-047 Mr.1(Daz.Bonez)	3.294
+hold OP09-056 Mr.3(Galdino)	2.298
+hold OP09-057 Cross Guild	-2.522
+hold OP18-059 I Pray For Your Success.	-2.057
+hold OP16-058 The Prisoners Are Rioting!!	0.829
+early_leader_attack	-0.322
+face	2.678
+margin	0.188
+hit_char	0.553
+keep_blocker_home	0.226
+don_push	1.588
+guard_life	3.883
+max_counter	3.274
+save_char	3.813
+block_life	1.994
+protect	5.808
+linlin_trash_hand	5.189
+lock_with_galdino	1.311
+mulligan	0.741

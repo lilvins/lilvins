@@ -1,0 +1,9 @@
+[package]
+name = "optcg-engine"
+version = "0.1.0"
+edition = "2021"
+
+[profile.release]
+debug-assertions = false
+lto = true
+codegen-units = 1

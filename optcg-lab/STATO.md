@@ -1,0 +1,526 @@
+# Stato del progetto
+
+Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 28 dicembre 2026.
+
+| Fase | Criterio | Esito |
+|---|---|---|
+| 0. Scelta della base | tabella con numeri misurati | superato |
+| 1. Motore affidabile | 10.000 partite Rocks-Buggy senza differenze inspiegate | superato: 10.000 su 10.000 |
+| 2. Meta (10 leader) | ogni carta ha test dell'Arbitro, ogni leader passa la fase 1 | superato, con 5 correzioni nate dalle prove finali |
+| 3. Giocatore | batte la versione precedente; sfruttatore sotto il 60%; matchup entro 5 punti da quelli umani | **non superato**: i primi due criteri sì, i matchup no (13,3 punti) |
+
+## Fase 0: i due motori a confronto
+
+Rocks contro Buggy, stesse liste, stessa macchina (4 core, senza GPU).
+
+| | optcg-engine (Rust, nostro) | open-optcg (TypeScript, MIT) |
+|---|---|---|
+| Velocità, mosse casuali, 1 thread | 16.904 partite/s, 2,87 milioni di decisioni/s | circa 30 partite/s, 6.700 decisioni/s |
+| Velocità, bot a regole, 1 thread | 10.907 partite/s | circa 8 partite/s |
+| Carte e leader | 28 carte, 2 leader | 2.402 carte, 120 leader |
+| Errori di regole trovati dal confronto | 5, corretti | 7, corretti |
+| Bot migliore contro il bot a regole di open-optcg | 82,0% ±5,3 (200) | la loro rete: 99,3% ±0,7 (600) |
+| Scontro diretto tra i due bot migliori | 6,2% ±5,3 (80) | circa 94% |
+
+**Base scelta: open-optcg, con le nostre correzioni.**
+
+1. Copre già tutti i leader e tutte le carte del meta che ci servono; noi ne abbiamo 28.
+2. Riscriverle tutte da noi sarebbe lavoro già fatto: lì le coprono 419 file di test.
+3. La sua rete legge lista, carte visibili e mosse legali: è già la rete unica chiesta dalla fase 3.
+4. Quella rete batte il nostro bot migliore circa 94 volte su 100.
+5. Ha già un adattatore per OPlay contro la CPU, utile per la fase 5.
+6. È MIT: possiamo modificarlo e pubblicare le correzioni citando l'autore.
+7. Il difetto è la velocità: circa 500 volte più lento del nostro.
+8. Con una rete che impiega 13-16 ms a decisione, però, il collo di bottiglia è la rete e non il motore.
+9. Il nostro motore resta il controllo: scritto a parte, sbaglia in punti diversi e fa emergere gli errori.
+10. Se nella fase 3 la ricerca avrà bisogno di milioni di partite, il motore Rust può tornare utile come simulatore.
+
+## Fase 1: stesse partite, stato confrontato dopo ogni mossa
+
+- **10.000 partite identiche su 10.000**, 2.040.806 mosse confrontate: 5.000 a mosse casuali, 5.000 guidate dal bot a regole. Tutte le 30 carte usate; la più rara 4.122 volte.
+- Al tentativo precedente erano 9.999 su 10.000: la differenza era nel ponte tra i motori, non nelle regole.
+- Restano tre differenze innocue tra le mosse offerte, spiegate nel [README](README.md): 169.618 counter inutili nascosti, 38.236 eventi senza effetto, 547 offerte vuote.
+- Regola 1: 12 partite, 2.402 decisioni, 0 fughe di informazioni. La controprova, un bot che sbircia, viene scoperta.
+- La rete convertita in ONNX sceglie la stessa mossa dell'originale 150 volte su 150.
+
+## Fase 2: 10 leader, 209 carte
+
+Leader: Rocks, Buggy, Gunko, Franky, Luffy ST10, Spandam, Robin, Law, Enel, Luffy OP13, con le carte presenti in almeno il 10% delle loro liste da torneo.
+Il controllo è un secondo motore scritto da noi in Rust (`control/`) dai testi ufficiali. L'Arbitro ha scritto 891 test senza leggere il codice delle carte: passano tutti.
+
+| Prova (semi mai usati prima) | Partite identiche | Differenze |
+|---|---|---|
+| mosse casuali | 25.000 su 25.000 | 0 |
+| bot a regole, primo giro | 24.997 su 25.000 | 2 errori di open-optcg sul turno extra, 1 limite dello strumento |
+| bot a regole, secondo giro, dopo la correzione | 24.999 su 25.000 | 1 errore di open-optcg sugli effetti annullati |
+| turni extra forzati | 3.000 su 3.000 | 0 |
+| effetti annullati forzati, primo giro | 6.000 su 6.000 | un attacco offerto e vietato dalle regole (P-084), corretto |
+| effetti annullati forzati, secondo giro | 8.000 su 8.000 | 0 |
+| bot a regole, versione finale | 9.999 su 10.000 | 1 limite dello strumento |
+
+- In tutto circa 17.000 partite per leader, oltre 12 milioni di mosse confrontate. Sull'ultima versione del motore: 2.000 partite per leader, più quelle forzate.
+- "Limite dello strumento": troppe risposte possibili da seguire. Rigiocate con una ricerca più larga, le due partite risultano identiche. Nessuna differenza è rimasta senza spiegazione.
+- Suite completa di open-optcg con le nostre correzioni: restano 3 fallimenti (`browser-parity`, `strategy-profiles` ×2), presenti anche nel progetto originale non modificato.
+- OP02-121 è ammessa solo nella stampa ancora legale. Tre letture dubbie dei testi sono elencate nel [README](README.md).
+- Regola 1: anche la ricerca in avanti è controllata, 9.095 posizioni, 0 dipendenze dalle carte nascoste.
+
+## Fase 3: il giocatore (misurata, non superata)
+
+Come verrà misurato, deciso il 28 dicembre 2026 prima di vedere i risultati. I semi vengono sorteggiati al momento della misura e usati una volta sola; liste da torneo vere, entrambi i mazzi, metà partite da primo.
+
+| Criterio | Misura | Superato se |
+|---|---|---|
+| batte la versione precedente | rete nuova contro la rete di partenza della fase 2, 2.000 partite; bot completo (rete e ricerca) contro la stessa, 400 partite | intervallo al 95% tutto sopra il 50% |
+| sfruttatore dedicato | una copia della rete allenata solo contro il nostro bot, che resta fermo, per 100 giri da 65.000 decisioni; poi 2.000 partite | lo sfruttatore non supera il 60% |
+| matrice dei matchup | la rete contro sé stessa su tutte le 45 coppie di leader, almeno 200 partite ciascuna, accanto ai dati di `ladder.json` | distanza media al massimo 5 punti |
+| regola 1 | `hidden-test.ts`, `imagine-test.ts`, `mind-test.ts` | zero dipendenze dalle carte nascoste |
+
+### Misura finale, primo giro (28 dicembre 2026, semi estratti al momento)
+
+| Criterio | Risultato | Superato |
+|---|---|---|
+| batte la versione precedente | rete: 80,5% ±1,7 (2.000 partite); bot completo: 88,0% ±3,2 (400 partite) | sì |
+| sfruttatore dedicato | 50,6% ±1,7 (2.000 partite; 50,7% da primo, 50,5% da secondo) | sì |
+| matrice dei matchup | 13,3 punti di distanza media su 9.000 partite, 200 per coppia; correlazione 0,56 | **no**, ne servivano 5 |
+| regola 1 | 0 dipendenze su 7.358, 6.129 e 2.187 posizioni | sì |
+
+La matrice in dettaglio: 11 coppie su 45 sono entro 5 punti. Gli errori si concentrano su tre leader: Enel (20,2 punti di media) e Gunko (17,1) vincono troppo poco, Spandam (18,5) troppo; tra gli altri sette la distanza media è 8,1. Con 200 partite per coppia circa 4 punti sono rumore nostro, e i dati umani hanno il loro: il criterio chiede in pratica una matrice quasi perfetta. Non lo cambiamo: non è superato.
+
+Tre cose da sapere prima di usare questi numeri:
+
+- **Rispondere sempre 50% darebbe 9,4 punti, meno dei nostri 13,3.** La nostra matrice indovina spesso chi è favorito (correlazione 0,56) ma esagera di quanto: in media i nostri matchup stanno a 19,7 punti dal 50%, quelli umani a 12,0. Avvicinandola al 50% la distanza scenderebbe a 8,0: serve per leggerla, non per superare il criterio.
+- **Gli 11 matchup entro 5 punti non sono 11 matchup affidabili.** Rimescolando a caso i dati umani se ne otterrebbero in media 7,6, e 11 o più nell'11% dei casi: buona parte può essere fortuna. `matrix.py` ora lo calcola da solo.
+- **Lo sfruttatore era limitato**: 100 giri, circa 60.000 partite, partendo da una copia del bot, e contro la sola rete, senza la ricerca. Il risultato dice che con questi mezzi non trova un punto debole, non che non ne esistano.
+
+Misure lungo la strada, su semi di sviluppo (non sono la prova finale):
+
+| Versione | Distanza media dalla matrice umana (45 coppie, 100 partite ciascuna) | Testa a testa |
+|---|---|---|
+| rete di partenza | 20,8 punti | |
+| a/0040 | 16,4 | 68,9% ±2,5 contro la partenza (a/0032) |
+| p/0100 | 13,5 | 57,9% ±1,9 contro la media B |
+| v/0190 | 10,8 | 50,4% ±1,9 contro la media P |
+| v/0230 | 12,9 | 47,0% ±1,9 contro la media P |
+| W, media di P, q/0170, v/0180, v/0190 | 12,9 | 50,5% ±1,5 contro la media P |
+
+- Circa 5,8 punti di quella distanza sono solo rumore delle nostre 100 partite per coppia. Rispondere sempre 50% darebbe 9,4.
+- Il 10,8 di v/0190 era in parte fortuna: la versione dopo e la media tornano a 12,9. Da p/0060 in poi l'allenamento su questa macchina non migliora più, né nel testa a testa né nella matrice.
+- Provati senza guadagno, 1.600 partite ciascuno contro P: merito più lungo nel tempo (49,9% ±1,9), imparare dalle mosse d'esplorazione (51,2% ±1,9), meno casualità (51,0% ±1,8), ogni turno giocato in quattro modi (51,8%, 50,4% e poi 47,0%).
+- Il bot scelto per la misura finale è W con il giocatore che pianifica i turni. La stima della mano avversaria, riallenata per W, guadagna 0,80 ±0,03 bit a mano su partite nuove.
+- Il giocatore che pianifica i turni (`plan.ts`) batte la stessa rete senza pianificazione nel 59,6% ±5,6 (240 partite), con meno calcoli della ricerca di prima (58,0% ±4,5).
+- Enel vince il 31% contro il 49% degli umani anche con la ricerca accesa per entrambi: non è un errore di calcolo del singolo turno.
+
+## Cosa abbiamo imparato
+
+- Due motori scritti separatamente trovano errori che i test di ciascuno non vedono: 12 in tutto, uno molto pesante (Rocks pescava gratis a mano vuota).
+- Rocks contro Buggy tra i giocatori veri è 48,2%. Con il nostro bot è 64,2%, con la rete di open-optcg circa 35% (960 partite): nessuno dei due riproduce ancora il matchup reale.
+
+- Gli errori rimasti alla fine erano tutti in combinazioni rare (turno extra, due copie di cui una annullata): le partite normali li toccano una volta su 15.000 circa, forzare le situazioni li trova subito.
+- La rete riscritta in C per questo processore impiega 0,7-0,9 ms a decisione invece di 13-16: l'allenamento diventa possibile senza GPU.
+
+## Prossimo passo
+
+La matrice dei matchup non è superata dopo più di tre metodi diversi di allenamento, quindi la fase 3 si ferma qui e decide chi ha chiesto il progetto. Su questa macchina (4 processori) il segnale utile in un giro da 65.000 decisioni è circa il 6% del totale, il resto è rumore: per andare oltre servono molte più partite per giro, cioè una macchina più grande, oppure le partite vere contro una persona per trovare gli errori.
+
+Se si passa alla fase 4, si parte da Franky: è il mazzo che il bot gioca più vicino ai giocatori veri, con 6 matchup su 9 entro 5 punti (Rocks, Buggy, Luffy ST10, Luffy OP13, Robin, Law), cioè il 78% del campo pesato sulle quote reali. Enel, Gunko, Spandam e Luffy ST10 vanno lasciati per ultimi: lì un risultato sul mazzo misurerebbe soprattutto gli errori del bot.
+
+## Fase 4: i mazzi (in corso, provvisoria)
+
+Avviata il 29 dicembre 2026 su scelta dell'utente anche se la fase 3 non è superata. Criterio fissato prima di vedere i risultati, a partire da Franky:
+
+- Si cambiano da 1 a 4 carte della lista da torneo, scelte tra le 75 già controllate dall'Arbitro. Ogni variante affronta lo stesso campo (liste da torneo, quote reali dei leader) con le stesse mescolate.
+- La lista finalista è una sola, scelta prima della misura finale: 10.000 partite per lei e 10.000 per la lista di partenza, su un seme mai usato, una volta sola.
+- Superato se la differenza contro i sei avversari affidabili (Rocks, Buggy, Luffy ST10, Luffy OP13, Robin, Law) ha l'intervallo al 95% tutto sopra lo zero. Riportiamo anche la differenza contro tutto il campo.
+- Pilota: la rete senza ricerca, da entrambe le parti. Un miglioramento vale per come gioca il bot; va confermato con partite vere.
+- Dopo circa un'ora, prima di qualunque misura finale, la ricerca è ripartita: la lista di partenza è ora quella del 1º posto al regional di Parigi (12 dicembre 2026), che differisce per una sola carta dalla precedente. Criterio invariato, seme finale nuovo.
+
+## Pagina di sparring e letale (29 dicembre 2026)
+
+- La pagina online mostra ogni mossa del bot con la carta e una frase, usa il tavolo con le animazioni e, a fine partita, tutte le carte viste in ogni ricerca (prese, prendibili, non valide). Le immagini si aggiungono solo in locale (`--art`) e non stanno nel repo.
+- Liste fisse: Franky 1º a Parigi (12 dicembre), Buggy Top 4 a un regional del 29 novembre. Hope (EB02-031) è coperta da tre test nuovi dell'Arbitro sul testo ufficiale, ma non è nel motore di controllo e la rete non si è allenata a giocarla.
+- Letale: il bot non ha ancora un controllo dedicato. Il pianificatore prova 16 modi di giocare il turno in poche mani immaginate, quindi può mancare una linea vincente. Studiato OPTCGLab (optcglab.com): prova ogni ordine di attacco contro ogni mano possibile contata per counter 0/1000/2000, con difesa ottima. Per sua stessa dichiarazione non modella eventi counter, effetti delle carte e contrattacco. Da riprendere: ordini di attacco completi e mani pesate; da aggiungere, con il nostro motore: eventi counter, blocker, Trigger ed effetti veri.
+
+## Mondo simulato: prima strategia da confermare (29 dicembre 2026)
+
+Le strategie sono dati (`optcg-lab/tactics.json`): una voce nuova arriva a tutti i bot senza riallenare la rete. `world.ts` gioca le stesse partite con e senza la strategia.
+
+- **Prova esplorativa** (rete sola, 48 coppie, Franky secondo contro Buggy): cercare il Luffy da 4 con il mulligan e tenere solo mani che lo hanno già: +20,8 ±12,9 punti. Tenere anche mani con una carta che lo cerca: +12,5 ±13,7. Senza toccare il mulligan: +6,2 ±6,8.
+- **Prova esplorativa, Buggy contro Franky** (72 coppie per strategia): starvare +1,4 ±11,9; attaccare prima di giocare −5,6 ±8,5; solo faccia −9,7 ±11,0; solo board −2,8 ±10,9. Nessuna decisa.
+- **Criterio, scritto prima della misura finale:** `hunt-luffy-hard` è confermata, per la rete sola, se su 800 coppie con un seme mai usato l'intervallo al 95% della differenza sta tutto sopra lo zero. Una sola misura, senza ripeterla.
+- **Misura finale (800 coppie nuove): criterio NON superato, di pochissimo.** Franky secondo contro Buggy vince l'80,1% senza la strategia e l'83,1% con: +3,0 punti, intervallo da −0,04 a +6,04. Il +20,8 della prova esplorativa era in gran parte fortuna. La misura non si ripete.
+- Il comportamento cambia davvero: il Luffy da 4 esce a 4 DON!! in 72 partite su 100 invece di 51. La rete lo cercava già da sola in metà dei casi.
+- Limite: vale per la rete sola contro la nostra Buggy, che contro Franky perde più di quanto perda nelle coppe. Una prova nuova ha senso solo in condizioni diverse e con un criterio nuovo: pilota più forte, oppure Buggy che gioca secondo le guide.
+
+**Buggy contro Franky, primo o secondo (29 dicembre 2026).** Esplorazione (120 partite per caso): 18,3% da primo, 35,0% da secondo. **Criterio, scritto prima della misura finale:** andare secondo è confermato, per la rete sola, se su 600 coppie nuove (stesse mescolate, liste da torneo miste) l'intervallo al 95% della differenza sta tutto sopra lo zero. Una sola misura.
+- **Misura finale (600 coppie nuove): criterio superato.** La nostra Buggy contro Franky vince il 23,7% da prima e il 34,7% da seconda: **+11,0 punti, da +6,3 a +15,8**. È la prima strategia confermata. Vale per la rete sola; al simulatore pubblico Buggy, contro tutti i mazzi insieme, va meglio da prima (56% contro 45%), quindi non va estesa agli altri matchup.
+- **Difetto trovato giocando:** l'analisi dopo la partita giudicava i mulligan guardando avanti un solo turno, quindi contava i Personaggi in campo e non la curva. Ora una mano iniziale si giudica giocando le partite fino in fondo (`review.ts`, `opening.ts`).
+
+## Mondo dei bot: popolazione e stili (29 dicembre 2026)
+
+`world/bots.json` descrive 24 bot, uno per riga: Leader, lista vera da torneo, stile, tattiche, livello. Usano tutti la stessa rete, quindi una rete o una tattica migliore arriva a tutti senza riallenare. `colony.ts` li fa giocare in coppe da 5 turni alla svizzera più finali a otto; `colony_pack.py` e `page/world-build.ts` ne fanno la pagina.
+
+**Criterio, scritto prima della misura** (`colony.ts check`, 40 partite per Leader, 10 Leader, seme estratto al momento, una volta sola): con le stesse mescolate, ogni stile sposta la sua abitudine nella direzione dichiarata rispetto allo stesso bot senza stile, con intervallo al 95% corretto per 5 prove (z = 2,58) che non tocca lo zero:
+- aggressivo: meno attacchi ai Personaggi; controllo: più attacchi ai Personaggi; paziente: meno attacchi al Leader entro il turno 6; incassatore: meno counter e blocchi con 3 o più Vite; muro: più counter e blocchi con 3 o più Vite.
+- livelli: il debole vince meno del forte e il medio sta in mezzo, con l'intervallo della differenza debole meno forte tutto sotto lo zero.
+- nessuno stile sopra un terzo della popolazione (oggi 4 bot su 24 ciascuno).
+
+Quanto distano fra loro i giocatori veri non l'ho ancora misurato: il confronto con la realtà resta aperto.
+
+**Risultato** (400 partite per ogni riga, seme a02b768df42c943c):
+
+| Stile | Abitudine | Senza | Con | Differenza (99%) | | Vittorie con lo stile (95%) |
+|---|---|---|---|---|---|---|
+| aggressivo | attacchi ai Personaggi | 3,32 | 0,68 | da −3,12 a −2,16 | superato | −14,5 (da −19,2 a −9,8) |
+| controllo | attacchi ai Personaggi | 3,32 | 8,68 | da +4,78 a +5,94 | superato | −19,5 (da −24,2 a −14,8) |
+| paziente | attacchi al Leader entro il turno 6 | 2,46 | 0,00 | da −2,61 a −2,31 | superato | −14,2 (da −19,8 a −8,7) |
+| incassatore | difese con 3 o più Vite | 3,76 | 0,66 | da −3,54 a −2,66 | superato | −3,5 (da −7,5 a +0,5) |
+| muro | difese con 3 o più Vite | 3,76 | 6,90 | da +2,65 a +3,62 | superato | −2,2 (da −7,0 a +2,5) |
+
+- Gli stili si vedono dalle mosse. Portati all'estremo, tre su cinque costano molto contro tutti i mazzi: solo faccia, solo campo e starvare sempre. Non dice che siano sbagliati in un matchup preciso.
+- **Livelli: criterio non superato.** Contro il forte, medio −2,2 (da −5,1 a +0,6) e debole −3,0 (da −7,1 a +1,1). La rete è troppo sicura: anche quando sceglie a caso fra le mosse plausibili ripete quasi sempre la preferita.
+
+**Livelli, secondo tentativo.** Quando sbaglia, il bot ora sceglie quasi alla pari fra tutte le mosse (probabilità elevate a 0,2). Prova esplorativa, 120 partite: errori nel 15% delle scelte −18,3 ±9,3, nel 30% −25,0 ±9,7. Scelti medio 6% e debole 15%. Stesso criterio di prima, 40 partite per Leader, seme nuovo, una volta sola: debole meno forte tutto sotto lo zero, medio in mezzo.
+
+**Risultato: superato** (400 partite, seme 7d7b0aba7753eb05). Contro il forte: medio −5,2 (da −9,4 a −1,1), debole −16,0 (da −20,7 a −11,3). Fase 2 superata per stili, livelli e diversità; il confronto con la distanza fra giocatori veri resta da fare.
+
+## Buggy trova la sua carta chiave ma non la gioca (29 dicembre 2026)
+
+Osservazione sulle partite della stagione 1 (`colony_key.ts`, 5 bot Buggy, tutti gli stili): EB05-021 al terzo turno, quando servono 5 DON!!. Non è un confronto a mescolate uguali: mostra dove guardare, non quanto vale.
+
+| Contro Franky | Partite | Giocata entro il terzo turno | In mano, non giocata | Mai trovata |
+|---|---|---|---|---|
+| da primo | 80 | 39%, vince il 29% ±16 | 49%, vince il 21% ±13 | 13%, non vince mai |
+| da secondo | 70 | 91%, vince il 47% ±12 | 4% | 4% |
+
+Contro tutti i mazzi insieme da primo la gioca nel 76% delle partite. Quindi contro Franky, da primo, il problema non è trovarla ma avere i DON!! per giocarla.
+## Deck builder nella pagina (29 dicembre 2026)
+
+- "Modifica lista" accanto al mazzo: copie, ricerca, filtri, curva dei costi, counter, più liste con un nome, importa ed esporta come testo. Il bot non ne sa nulla: continua a dedurre la lista dalle carte giocate.
+- Si possono giocare tutte le carte legali del motore per i dieci Leader; fuori dalle 210 con i test dell'Arbitro (le 209 e Hope) la pagina avvisa che gli effetti sono meno verificati. Cinque carte promo (P-116, P-146, P-149, P-157, P-162) la rete non le ha mai viste: il bot gioca lo stesso.
+
+## Tutto il pool nel mondo (29 dicembre 2026, in corso)
+
+Elenco ufficiale scaricato per intero: 3.004 carte, 151 Leader. Il motore ne aveva 2.388 vere. Le 616 che mancano hanno solo l'icona di blocco 1, fuori dallo Standard dal 1° aprile 2026: nessuna può entrare in un mazzo OP18, quindi restano fuori. L'unica mancante giocabile era il Leader PRB01-001, ora aggiunto con i suoi test.
+
+- **Pool Standard**: 2.280 carte, 111 Leader. Due Leader sono banditi (OP14-020, ST10-001) e P-117 non arriva a 50 carte ammesse: **108 giocabili**. Per 87 su 111 il progetto originale ha almeno una lista vera.
+- **Fatti stampati** (costo, potere, counter, colori, tipi, nome): uguali all'elenco ufficiale, tranne i tipi di ST23-004, da controllare.
+- **Test esistenti**: 2.085 delle 2.088 carte con un effetto compaiono nei test del progetto originale, circa 250 in quelli del nostro Arbitro.
+- **Partite casuali con mazzi legali di ogni Leader** (`fuzz.ts`): 3.214 partite hanno trovato due errori, che toccavano sei carte (il bersaglio "Personaggi o [Silvers Rayleigh]" e OP06-083 che manda KO se stessa). Corretti. Poi 2.620 partite e 409.149 mosse su semi nuovi senza errori.
+
+Una partita che non si rompe non prova che l'effetto sia giusto. **Controllo, scritto prima di farlo** (seme 02d958eaa9dacd19): 120 carte estratte a caso tra quelle con un effetto mai viste dall'Arbitro, 40 a testa per tre Arbitri che leggono solo i testi ufficiali. Ogni differenza vera si corregge. Con al massimo 2 carte sbagliate su 120 si controllano poi solo le carte presenti nelle liste del mondo; con 3 o più si controllano tutte le altre.
+
+**Risultato del controllo: 14 carte sbagliate su 120.** Tre Arbitri, 597 prove, 21 fallite: OP10-088, ST20-003, OP09-093, OP13-046, OP12-036, OP12-113, OP11-079, EB01-030, OP06-011, EB03-020, ST22-015, EB04-010, OP14-105, OP14-068, EB02-053 (due di queste condividono lo stesso difetto). Il limite era 2, quindi **si controllano tutte le altre carte con un effetto**, circa 1.720. In proporzione ce ne sono ancora tra 120 e 320 con un difetto (intervallo al 95%), quasi sempre in casi rari. Prove: `arbitro/E1`, `E2`, `E3`.
+
+**Corrette tutte e 14**, più una trentina di carte con gli stessi difetti: costi offerti senza poterli pagare (22 carte), "Se X, A. Poi B" che faceva B anche senza X (regola 4-10-2), "fino a 1" senza poter scegliere 0, [On K.O.] che non partiva se il KO veniva da un effetto, DON!! dati a due carte in parti obbligate. Prove: E1, E2, E3 e F tutte passate, 3.760 partite casuali e 562.609 mosse senza errori. `effect-options-00..11` del progetto originale non finiscono mai nel loro limite di 300 secondi: controllate solo circa 160 coppie. Restano aperte le 40 carte con difetti trovate finora da G01-G10.
+
+**I 21 Leader senza liste da torneo.** Sei liste fatte da noi per ognuno, 64 partite ciascuna contro il campo vero, stesse mescolate. La migliore vince fra il 2% e il 19%. Controprova con mazzi da torneo, stesso esame: Buggy 48%, Luffy OP13-001 44%, Bonney OP13-100 33%. Quindi la misura funziona e quei mazzi sono deboli: renderli giocabili è il lavoro dei bot deck builder.
+
+**Coppie vietate.** Dal 27 novembre 2026 Bonney EB05-001 non può stare nello stesso mazzo con Luffy OP13-001 né con Law OP01-002. Il controllo del deck builder lo sapeva, ma 22 delle nostre 29 liste di Luffy OP13-001 erano di prima e la usavano ancora: tolte, ne restano 7 tutte con carte OP18. Tolte anche 3 liste di Gunko con OP02-121, fuori dallo Standard. `legal-test.ts` ora controlla ogni lista: 1.210 su 1.210 in regola. **Conseguenza:** le misure fatte prima di oggi con Luffy OP13-001 usavano in gran parte liste vietate.
+
+## Il bot ricorda il fondo del mazzo (29 dicembre 2026)
+
+- **Difetto, trovato in una partita dell'utente:** quando immagina la posizione, il bot rimescolava tutto il proprio mazzo, anche le carte che aveva messo sotto lui. In quella posizione (31 carte nel mazzo, le ultime 11 messe da lui) dava il 49,4% a un OP18-027 nelle prossime 5 carte; il valore giusto è 39,5%.
+- **Correzione (`memory.ts`):** ogni giocatore ricorda le carte che ha messo sotto, o guardato e lasciato lì, con la loro posizione, e quelle dell'avversario finite sotto a carte scoperte. Un mescolamento cancella tutto; dove l'avversario sposta carte coperte, chi guarda dimentica.
+- **Prova:** `memory-test.ts`. `plan:recall=0` è il bot senza memoria.
+
+**Criterio, scritto prima della misura finale:** bot completo del sito (`ways=16,second=3,third=6,worlds=4`) con memoria contro lo stesso senza, stesse liste da torneo e stesse mescolate a blocchi di 4 partite: 240 partite con Franky da una parte, 240 con Buggy da una parte, 240 fra tutti i Leader. Semi estratti al momento, una volta sola, conta il totale delle 720.
+- guadagno visto: intervallo al 95% tutto sopra il 50%;
+- la correzione si toglie se l'intervallo è tutto sotto il 50%;
+- altrimenti il guadagno è troppo piccolo per questa misura e la correzione resta, perché corregge un errore di logica.
+
+Nota, scritta a misura in corso (memoria del fondo): gira su una copia del codice del primo commit della memoria. Dopo sono arrivate due correzioni che lì mancano: le carte girate e messe sotto senza una scelta (mai viste nelle prove sui dieci Leader), e le copie uguali nella mano avversaria, che il bot distingueva dal numero di serie. La seconda riguardava anche il bot senza memoria. La misura non si rifà.
+
+Corretto anche il bot senza memoria, cioè quello online: una copia che esce vale come quella nota, e se una carta esce coperta dalla mano il bot dimentica quelle che conosceva. Un umano ne saprebbe un po' di più, ma così la regola 1 è rispettata. `memory-test.ts` ha due casi fissi: con il codice di prima falliscono entrambi.
+
+**Le due ricerche del turno 3 in cui è passato OP18-027** (`what-if.ts`, 1.500 posizioni immaginate per scelta, portate fino in fondo con la sola rete da entrambe le parti, senza calcolo; differenza rispetto alla carta presa in partita):
+- prima ricerca: preso OP18-076, 63,3%; OP18-027 +2,0 ±2,8, non deciso;
+- seconda ricerca: presa la carta scelta in partita, 63,7%; OP18-027 −5,4 ±2,7, quindi peggio.
+
+È una sola partita e vale per questo modo di giocare: chi pianifica meglio i turni da 5, 7 e 9 DON!! potrebbe ricavarne di più. Il modo di scegliere nelle ricerche non è stato toccato.
+
+## Il mondo vivo (29 dicembre 2026)
+
+Non più stagioni fatte in anticipo: `world/tick.py` fa andare avanti una ladder un'ora alla volta, e il sito la mostra a orario. 162 bot, tutti i 108 Leader, 26 deck builder, 20 gruppi. Formati in `world/DATI.md`, giro in `world/GIRO.md`.
+
+- Le partite sono giocate poco prima e mostrate mossa per mossa. Il sito lo dice, e nessun risultato compare prima della fine mostrata (`page/mondo-test.mjs`, `page/watch-test.mjs`).
+- Un'idea (una carta, un piano) si prova con 30 coppie di partite a mescolate uguali. Se promette passa a 120 coppie nuove, e si tiene solo se regge lì. Più idee prova un gruppo, più la soglia si alza.
+- Prova generale di un'ora: 119 ranked, da 7 a 18 partite insieme. Rigiocate tutte: 119 su 119 finiscono come registrato. I punti mostrati dalla pagina coincidono con quelli del motore per tutti i bot.
+
+- Online non tornava: l'archivio del sito mette le carte in ordine alfabetico e la mescolata parte dall'ordine della lista. 98 partite su 368 non si rivedevano sul tavolo, e la prova in locale non poteva vederlo. Ora l'ordine è scritto a parte e `world-check.ts` riordina prima di controllare: 368 su 368 con le regole di allora, 318 con quelle corrette dopo.
+
+## Altre misure (29 dicembre 2026)
+
+- **Controllo del letale:** quando può chiudere prova ogni ordine di attacco. 66,7% contro 64,7% senza: +2,0 ±4,7, quindi non dimostrato. In più il turno dura 49,6 secondi invece di 22,5. Resta spento.
+- **Due liste di Buggy a confronto:** quella dell'utente vince il 54,0%, quella da torneo il 57,2%: −3,1 ±3,8 su 768 coppie. Nessuna differenza dimostrata, con il bot ai comandi.
+- **Stagione 2 del vecchio mondo:** 40 coppe, 2.680 partite. Il primo ha vinto il 68,2% delle partite e 9 coppe.
+- **Velocità:** circa 20.000 partite all'ora con la rete sola su 4 processori liberi.
+- **Coppe online contro ladder umana** (`cups.json`, `ladder.json`): sui 25 matchup con almeno 30 partite distano in media 7,4 punti, e il solo caso ne spiega circa 5,3. Anche due fonti umane non arrivano al nostro obiettivo di 5: serve a leggere il criterio della fase 3, che resta com'è e non superato.
+
+## Analisi dopo la partita: si giudica il turno, non la mossa (29 dicembre 2026)
+
+Due difetti di `review.ts`: guardava solo fino alla fine del turno, e dopo la mossa faceva finire il turno alla rete. Una mossa che ne prepara un'altra sembrava un errore ogni volta che la rete non vedeva il piano.
+
+**Come funziona ora.**
+- Ogni mossa, quella giocata e le alternative, viene provata con due seguiti: il resto del turno vero della persona e quello che giocherebbe la rete. Vale il migliore dei due, per entrambe le parti. Se il turno era giusto e lo sbaglio era più avanti, viene indicata la scelta più avanti.
+- Nelle posizioni immaginate un passo del turno vero può non essere giocabile. Si salta e si fa il resto; quando non resta niente, continua la rete. Vale allo stesso modo per la mossa giocata e per le alternative.
+- La persona non viene giudicata con ciò che ha saputo dopo: mazzo, Vite e mano avversaria vengono rimescolati ogni volta, quindi il turno vero vale solo se funziona anche con altre pescate.
+- I due turni si scelgono su alcune posizioni e si misurano su altre, altrimenti la fortuna farebbe sembrare tutto un errore.
+- Si guardano 3 turni. I 5 casi più grossi si rigiocano fino a fine partita, e chi lì non costa niente esce dalla lista.
+- I 3 turni sono scelti su 45 scelte di partite simulate, tenute fuori dalla misura finale: a fine turno la rete vede meno della metà del costo vero, dal quinto turno in poi il rumore supera quello che si guadagna.
+
+**Criterio, scritto prima della misura finale** (`verify.ts`, semi estratti al momento, una volta sola). Vecchia e nuova analisi sulle stesse partite. Ogni scelta segnalata da una delle due, più 4 a caso per partita fra le altre, viene rigiudicata in 200 posizioni nuove fino a fine partita. Due gruppi: partite simulate nuove, con turni chiusi in anticipo apposta, e le sei partite vere già analizzate.
+- Meno falsi: la quota di segnalazioni che nel riferimento non costano niente (0 o meno) scende di almeno un terzo.
+- Niente di importante perso: il costo vero totale trovato è almeno il 90% di quello trovato dalla vecchia.
+- Gli errori messi apposta che costano davvero (riferimento sopra il margine) trovati dalla nuova non sono meno di quelli trovati dalla vecchia.
+
+Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le parti, e la rete non ha un buon piano di curva. Usa anche la stessa idea della nuova analisi, il migliore di due seguiti, quindi non è un giudice del tutto indipendente. Delle partite vere, il turno 10 del 29 dicembre era già stato guardato in una prova con 40 posizioni prima di finire il codice; niente è stato scelto in base a quello.
+
+**Risultato della prima versione: superato** (seme e9bad995edaa46a5, 14 partite, 138 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 71 | 33 |
+| Nel riferimento non costano niente | 32 (45%) | 7 (21%) |
+| Di queste, con la mossa giocata sicuramente migliore | 3 | 0 |
+| Costo vero medio di una segnalazione | 2,4 ±0,6 punti | 8,1 ±1,0 |
+| Costo vero totale trovato | 170 | 268 |
+| Errori apposta che costano davvero (7) trovati | 6 | 6 |
+| Errori sicuri nel riferimento (31) trovati | 21 | 18 |
+
+- Solo sulle sei partite vere: senza costo 16 su 35 contro 4 su 12; errori sicuri (12) trovati 9 contro 7. La nuova segnala molto meno, e qualche errore vero lo perde.
+- **Turno 10 del 29 dicembre.** Costo nel riferimento: mossa 144 −2,0 ±8,3; mossa 158 −8,0 ±6,9; mossa 159 −1,5 ±7,1. Nessuna delle tre è un errore dimostrato, e alla 158 la mossa giocata è migliore dell'alternativa. La nuova analisi non ne segnala nessuna. Che il turno fosse il migliore in assoluto resta non dimostrato.
+
+**Seconda versione.** Guardando un errore apposta perso (18,5 punti) è emerso un difetto: l'alternativa si sceglieva guardando 2 turni e si misurava a 3, e così veniva scelta quella sbagliata. Ora si sceglie allo stesso orizzonte, in due giri. Il codice è cambiato, quindi si rimisura: **stesso criterio**, 8 partite simulate nuove, seme estratto al momento, una volta sola, sul ramo unito a quello comune.
+
+**Risultato della seconda versione: superato** (seme db5a4541a6e4cf2e, 8 partite simulate, 79 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 41 | 20 |
+| Nel riferimento non costano niente | 17 (41%) | 0 |
+| Costo vero medio di una segnalazione | 9,8 ±0,8 punti | 21,1 ±1,4 |
+| Costo vero totale trovato | 402 | 422 |
+| Errori apposta che costano davvero (8) trovati | 7 | 8 |
+| Errori sicuri nel riferimento (17) trovati | 13 | 14 |
+
+- Zero su 20 non vuol dire mai: con 20 casi la quota vera può arrivare a circa il 14%. E qui gli errori sono grossi, messi apposta: nelle partite vere sono più piccoli e più difficili da vedere. La seconda versione non è stata rimisurata sulle partite vere.
+
+**Tempi nel browser** (stesse pagine, stesse regole, 4 processori; "uno solo" imita un telefono lento, un telefono vero non è stato provato).
+
+| Partita | | Vecchia | Nuova |
+|---|---|---|---|
+| Normale, 225 mosse | primo risultato / fine | 163 / 163 s | 456 / 581 s |
+| Lunga, 371 mosse | primo risultato / fine | 422 / 493 s | 278 / 1343 s |
+| Normale, un processore solo | primo risultato / fine | 452 / 452 s | 1334 / 1745 s |
+
+- Le verifiche a fine partita hanno un tempo massimo, quindi un apparecchio lento prova meno posizioni: nella partita normale un errore da 1,3 punti (110) è segnalato con 4 processori e non con uno. Sugli errori piccoli il verdetto può cambiare da un apparecchio all'altro.
+- **Turno 10 con la seconda versione:** 144, 158 e 159 non segnalate. In tutta la partita: 298, 46, 51 e 208, contro 11 della vecchia.
+
+**Il cacciatore di errori** (`hunt.ts`, primo giro sulla maratona, blocco 1, seme caccia-c506a067). 19 partite in 49 minuti su 3 processori, 225 scelte sospette guardate a 3 turni, 42 rigiudicate a fine partita in 256 posizioni nuove.
+- 7 errori con l'intervallo tutto sopra lo zero, da 3 a 39 punti; 5 volte il bot aveva ragione a non giocare la preferita della rete. Circa 9 errori e 6 conferme l'ora con 3 processori.
+- Per tipo, errori e conferme insieme: 6 difese, 2 giocate, 1 effetto, 1 attacco, 1 ordine, 1 fine turno. Troppo pochi per dire che uno si ripete: nessuna regola scritta.
+- Con 42 prove e intervalli al 95%, circa una delle 12 può essere fortuna. Le continuazioni le gioca la rete, che non ha un piano di curva: stesso limite dell'analisi.
+- Mulligan esclusi: nella maratona la mano era vuota. Le 135 partite della parte 1 si rigiocano uguali con le regole `3c2b58`.
+- Le correzioni sono in `fixes/`, `fixes.ts` le rigioca tutte (12 su 12). Le partite `held` (15%, scelte per nome) servono solo a misurare.
+
+## Il sistema che impara (29 dicembre 2026, in corso)
+
+**Punto di partenza, semi di sviluppo.** La rete W contro la rete originale vince il 75,2% ±4,4 sui dieci Leader principali (400 partite) e il 63,3% ±2,1 sugli altri 98 (1.200 partite): fuori dai dieci ha imparato molto meno. Misure fatte prima della correzione delle liste di OP13-001 e OP18-060.
+
+**Prima distillazione, troppo piccola per dire qualcosa.** 7.006 lezioni del maestro che guarda avanti; su 1.434 tenute da parte la rete allenata guadagna −0,03 ±0,07 punti per decisione secondo il maestro, e l'errore sul valore peggiora poco (da 0,193 a 0,199).
+
+**Le vecchie lezioni e W.** Nelle corse f, g, h e l (`ponder` in `selfplay.ts`) una delle due posizioni usate dal maestro era quella vera, con le carte nascoste vere. W ne discende: 0,4 P + 0,2 di q/0170, v/0180 e v/0190; P è la media di p/0060-0100; p è partita da B, che è la media di g/0228, g/finale, h/0240 e h/finale. La rete non ha mai visto carte nascoste quando sceglie, ma quei bersagli non rispettano la regola 1 come la intendiamo ora. Le lezioni nuove (`lessons.ts`) ridistribuiscono sempre, e `lessons-test.ts` lo controlla con un maestro che bara.
+
+**Esame di una versione nuova, scritto prima del primo esame** (`gate.py`). 6.000 partite su semi estratti al momento e mai riusati: 3.000 con entrambi i Leader fra i dieci, 3.000 con entrambi fra gli altri 98. Liste da torneo, blocchi da 4 partite con le stesse liste e mescolate, metà da primo, reti senza ricerca. La versione nuova diventa campione solo se:
+- sui due gruppi insieme l'intervallo sta tutto sopra il 50%;
+- in nessuno dei due gruppi la stima è sotto il 49%;
+- con nessuno dei dieci Leader principali è peggiore in modo significativo (intervallo al 95% tutto sotto il 50%).
+
+Quando si dà l'esame: solo se un controllo di sviluppo da 2.400 partite (semi suoi, mai quelli dell'esame) dà almeno il 51,5% in totale. Regola fissata dopo i controlli dei giri 10 e 20.
+
+**Self-play sui 108 Leader partendo da W, controlli di sviluppo contro W** (2.400 partite l'uno, metà fra i dieci, metà fra gli altri 98):
+
+| giro | totale | dieci | altri 98 |
+|---|---|---|---|
+| 10 | 50,8% (49,6–52,0) | 50,9% | 50,7% |
+| 20 | 50,8% (49,4–52,2) | 50,8% | 50,9% |
+
+Miglioramento non dimostrato. Il self-play si ferma al giro 21 e si passa alle lezioni, dagli stessi pesi.
+
+**Due maestri a confronto, a parità di ore** (regola scritta prima). Entrambi rimescolano sempre ciò che il giocatore non vede.
+- *Una mossa*: prova fino a 6 mosse nella stessa posizione immaginata e guarda come sta la rete a fine turno.
+- *Turno intero* (`ponderTurn`): prova fino a 12 modi di giocare tutto il turno, sceglie il migliore in alcune posizioni e lo giudica in altre 6. Ogni scelta diversa da quella della rete è giudicata da sola. Per le risposte nel turno avversario resta il maestro di una mossa.
+
+Un'ora di 3 processori per ciascuno, 50 minuti di lezioni e il resto di allenamento, dai pesi del giro 21, con le stesse impostazioni. Poi 2.400 partite di sviluppo contro quei pesi, con gli stessi semi per i due. Si tiene quello che vince di più. Se distano meno di 1,5 punti decide il guadagno medio sulle lezioni tenute da parte, di entrambi i maestri. Termine di paragone: un'ora di self-play, cioè circa 20 giri, ha dato +0,8 ±1,4 contro W.
+
+`lessons-test.ts` con tutti e due i maestri: 300 decisioni e 109 turni interi, 68 Leader, nessuna dipendenza dalle carte nascoste. Chi bara è stato scoperto in 272 decisioni su 300 e in 90 turni su 90.
+
+Più tentativi, più severità: al tentativo k l'intervallo lascia fuori 0,05 · 6 / (π² k²), quindi il primo è al 97%. Ogni tentativo, anche fallito, resta in `versions.json`. Un solo esame per candidata.
+
+**Allenamento sulle partite della maratona** (chiesto dall'utente; scritto il 29 dicembre prima che la maratona cominci).
+- Quando: a maratona finita. I bot restano gli stessi fino all'ultima partita.
+- Dati: le scelte delle 2.430 partite, giocate dal bot che pianifica il turno. Le mosse decise da un gusto fra mosse quasi uguali pesano zero o si ricalcolano senza gusto. Un decimo delle partite, scelto prima per id, resta fuori: serve solo a fermare l'allenamento.
+- Si parte da W. Il maestro è la mossa del pianificatore, non chi ha vinto. Regola 1: la rete riceve solo ciò che vedeva il giocatore.
+- Prova a parte, a parità di tempo: le lezioni di `lessons.ts`. Le due strade non si mescolano finché non si sa quanto vale ognuna.
+- Giudizio: 2.400 partite di sviluppo contro W; con almeno il 51,5% un solo esame, con la regola qui sopra. Nessuna partita della maratona conta come prova di forza.
+- Se non passa, ai bot resta W e il risultato si scrive lo stesso.
+- Limite già noto: 7.006 lezioni non avevano dato guadagno, e imitare il pianificatore può insegnarne anche gli errori.
+
+**Le varianti, scritte il 29 dicembre alle 21:08 UTC, prima di allenare.** Lo studio parte appena le partite sono calcolate (scelta dell'utente), ma fino alla fine della maratona sul sito non si tocca niente dei bot. Controllo dei dati e domande dello studio in `misure/maratona.md`: 2.430 partite rigiocate uguali su 2.430, 441.352 scelte, 42.639 (9,7%) in cui la mossa giocata non è la preferita di W.
+
+Comune a tutte (`maratona.py`):
+- Si parte da W. Le righe sono le scelte delle partite non tenute fuori; la rete riceve quello che vedeva il giocatore in quel momento, e nient'altro.
+- *Righe che insegnano*: il bersaglio è 0,8 sulla mossa da imparare e 0,2 sulle probabilità di W. *Righe che tengono fermo*: tutte le altre, con bersaglio le probabilità di W. È il vincolo: dove non c'è niente da imparare la rete deve restare W. Ogni gruppo di 512 righe è per metà del primo tipo e per metà del secondo, quindi una riga che insegna pesa circa dieci volte una che tiene fermo.
+- Leader: le righe che insegnano si estraggono con probabilità inversa a quante ne ha quel Leader, fra un terzo e tre volte la mediana.
+- Valore: bersaglio l'esito della partita per chi muove (+1, −1), su tutte le righe, con peso un quarto di quello della mossa. La mossa non impara mai dall'esito.
+- Mulligan cambiati: li decide solo un gusto, quindi tengono fermo.
+- Passo 3e-5, gradiente tagliato a 0,5, si usa la media dei pesi lungo il percorso, come in `learn.py`. Ogni 100 passi si misura sulla parte tenuta fuori: errore sulle righe che insegnano, distanza da W sulle altre, errore del valore sull'esito. Ci si ferma quando l'errore sulle righe che insegnano non scende più per tre misure di fila, e si tiene la misura migliore. Al massimo 2.000 passi.
+- Prima: 200 scelte imparate a memoria in pochi minuti. Se non ci riesce, c'è un errore nel codice.
+
+Le varianti:
+- **A**: insegna ogni scelta in cui la mossa del pianificatore non è la preferita di W, tranne quelle che un gusto può aver deciso (il bot ha un gusto e il gusto preferisce la mossa giocata): quelle pesano zero.
+- **B**, la candidata principale: come A, ma insegna solo le scelte in cui la mossa del pianificatore resta migliore rivalutata su carte coperte nuove (`maratona.ts judge`: 4 distribuzioni nuove di ciò che il giocatore non vedeva, il turno come è stato giocato contro il turno come lo giocherebbe W dallo stesso punto, poi W per entrambi fino alla fine del turno avversario; differenza media sopra zero). Qui il gusto non serve escluderlo: lo giudica la rivalutazione. Le scelte che non reggono tengono fermo.
+- **C**: B più le lezioni di `lessons.ts` fatte con W su partite nuove; un quarto delle righe che insegnano in ogni gruppo viene da lì, con il bersaglio di `learn.py`.
+- **D**, solo se serve: media dei pesi fra W e la migliore delle tre.
+
+Giudizio, come scritto sopra: setaccio di 600 partite a variante contro W (`gate.py dev`, seme `setaccio-m`), le due migliori alle 2.400 di sviluppo (seme `sviluppo-m`, mai quelli dell'esame), e con almeno il 51,5% un solo esame. In più, prima di dare la rete ai bot: 200 partite con il pianificatore sopra la rete nuova contro il pianificatore sopra W, stesse liste e mescolate; l'intervallo al 95% non deve stare tutto sotto il 50% (con 200 partite il margine è di circa 7 punti: è un controllo contro un peggioramento grosso, non una prova di guadagno).
+
+**Primo tentativo, 30 dicembre: nessuna variante arriva all'esame.** Tutte e tre si fermano al passo 300 (`maratona.py`; la misura è sulle 241 partite tenute fuori). Partite contro W con `gate.py dev`, reti senza ricerca.
+
+| variante | righe che insegnano | mossa del pianificatore indovinata, tenute fuori | scelte di W rimaste uguali | setaccio, 600 partite | sviluppo, 2.400 partite |
+|---|---|---|---|---|---|
+| A | 35.142 | 17,5% | 96,1% | 50,7% (47,9–53,4) | 50,0% (48,8–51,3) |
+| B | 23.850 | 20,3% | 95,9% | 50,7% (48,0–53,4) | **49,5%** (48,2–50,8) |
+| C | 23.850 + 11.533 lezioni | 17,4% | 96,8% | 49,7% (47,1–52,3) | |
+| D, media di W e B | | | | 50,0% (47,5–52,5) | |
+
+- B, la candidata principale, perde con i dieci Leader principali: 47,7% (45,9–49,5) su 1.200 partite, e nel setaccio 48,0%. Con gli altri 98 sta al 51,3% (49,5–53,2), non dimostrato. A è pari a W in tutti e due i gruppi.
+- Sulle scelte cambiate delle partite tenute fuori (4.370 con il verdetto del giudice) la rete B gioca la mossa del pianificatore nel 19% dei casi in cui il giudice la dà molto migliore (oltre 5 punti di vittoria) e nel 14% dei casi in cui la dà uguale o peggiore: non distingue le correzioni dagli errori. Intanto cambia il 4% delle scelte su cui pianificatore e W erano d'accordo, che sono dieci volte di più.
+- Le lezioni (C) e la media con W (D) non aggiungono niente.
+
+**Secondo tentativo, scritto il 30 dicembre alle 00:30 UTC, prima di allenare.** Due ipotesi dal primo: insegnare fa danno dove W è già forte (i dieci Leader), e la rete spreca il poco che impara su correzioni piccole o sbagliate. Regole comuni come sopra, salvo dove detto. Tre varianti:
+- **E**: B, ma con i dieci Leader principali non si insegna niente: tutte le loro scelte tengono fermo.
+- **F**: si insegnano solo le correzioni grosse, differenza media del giudice sopra 0,05 (2,5 punti di vittoria). Le righe che insegnano si estraggono in proporzione a quella differenza (fra 0,05 e 0,3) oltre che al Leader, e sono un ottavo di ogni gruppo di 512 invece di metà: il vincolo pesa di più. Ci si ferma su un'altra misura, sempre sulle partite tenute fuori: il valore secondo il giudice di ciò che la rete giocherebbe nelle scelte cambiate (la mossa del pianificatore vale la sua differenza, quella di W zero), quando non sale più per tre misure. Massimo 1.000 passi.
+- **G**: F, senza insegnare con i dieci Leader principali.
+
+Giudizio identico e con gli stessi semi: setaccio di 600 partite, le due migliori alle 2.400 di sviluppo, con almeno il 51,5% un solo esame. `maratona.py` con `only98=1` (E, G), `least=0.05 by_gain=1 teach_share=0.125 stop=worth steps=1000` (F, G).
+
+**Secondo tentativo: nessuna variante arriva all'esame, ma G sta sopra W.** Stesse partite e stessi semi del primo.
+
+| variante | righe che insegnano | passo tenuto | setaccio, 600 partite | sviluppo, 2.400 partite | dieci Leader | altri 98 |
+|---|---|---|---|---|---|---|
+| E | 16.070 | 200 | 51,2% (48,5–53,8) | 50,8% (49,5–52,1) | 49,9% | 51,7% |
+| F | 9.018 | 900 | 51,0% (48,5–53,5) | | | |
+| G | 6.244 | 400 | 51,8% (49,4–54,3) | **51,2%** (50,1–52,4) | 51,0% | 51,4% |
+
+- G è la prima rete con l'intervallo di sviluppo tutto sopra il 50%, ma il 51,5% scritto prima non c'è: nessun esame.
+- E conferma la prima ipotesi a metà: senza insegnare con i dieci Leader la perdita di B lì sparisce (49,9% contro 47,7%) e con gli altri 98 resta un punto e mezzo, non dimostrato.
+- Quanto contano le partite in più (B allenata su un quarto, metà e tutte le partite, stessa misura sulle tenute fuori): l'errore migliore sulle mosse da imparare scende da 1,50 a 1,45 a 1,40, partendo da 1,77. Raddoppiare le partite dà poco: non è la quantità di dati a fermare la rete.
+
+**Terzo e ultimo tentativo, scritto il 30 dicembre alle 01:30 UTC, prima di allenare.** Ipotesi: una corsa sola si porta dietro del rumore, cioè scelte di W cambiate senza motivo e diverse a ogni corsa, mentre quello che impara dalle correzioni è lo stesso; la media dei pesi di più corse tiene il secondo e riduce il primo. Una sola variante:
+- **H**: media dei pesi di quattro corse di G con semi diversi (1, 2, 3, 4; la 1 è G), tutte di 400 passi come G.
+
+Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di sviluppo, con almeno il 51,5% un solo esame. Se non ci arriva resta W e ci si ferma.
+
+## Errori da persona per i bot medi e deboli (29 dicembre 2026)
+
+Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
+
+**Criterio, scritto prima della misura finale** (`levels.ts`, 1.600 partite con seme estratto al momento, una volta sola, Leader e liste presi dai bot del mondo, metà da primo, stesse mescolate per tutti; intervalli al 95%, le due partite con le stesse mescolate contano come una):
+1. forte meno medio e medio meno debole hanno entrambi l'intervallo tutto sopra lo zero;
+2. le mosse assurde a partita (`absurd.ts`, scritto da un agente che non conosceva i difetti) sono meno di quelle del vecchio sistema, sia per il medio sia per il debole, con l'intervallo della differenza tutto sotto lo zero.
+
+**Risultato: superati tutti e due** (seme 55c36f0d5e4e2203, 1.600 partite per riga; il forte vince il 49,5%).
+
+| | Vittorie rispetto al forte | Mosse assurde a partita |
+|---|---|---|
+| forte | – | 0,10 |
+| medio, a caso (prima) | −5,1 (±1,8) | 0,31 |
+| medio, con difetti | −4,9 (±1,7) | 0,15 |
+| debole, a caso (prima) | −10,6 (±2,2) | 0,67 |
+| debole, con difetti | −15,1 (±2,3) | 0,24 |
+
+- Medio meno debole: 10,2 punti (da 8,1 a 12,3). Assurde, nuovo meno vecchio: medio −0,15 (da −0,19 a −0,11), debole −0,43 (da −0,48 a −0,37).
+- Il debole è più debole di prima (−4,5 punti, da −6,9 a −2,1); il medio è uguale (+0,1, da −2,0 a +2,3).
+- Restano 5 casi, fra forte, medio e debole, di turno chiuso con l'avversario a 0 Vite e un attacco possibile: li ho guardati, sono scelte della rete e non difetti.
+- Limiti: gioca la sola rete, senza stili; i difetti rari (mano tenuta, counter sprecato, letale non visto) scattano in media meno di 0,25 volte a partita sul totale dei deboli, perché li ha solo una parte dei bot e ci vuole l'occasione. La misura è stata fatta con le liste di prima dell'unione, che comprendevano poche liste ora vietate.
+- **Ripetuta dopo l'unione, con le regole corrette e le liste legali** (600 partite, seme 1b660d15a5b374a1): medio −7,3 (±3,2) dal forte, debole −16,8 (±4,2), medio meno debole 9,5 (da 6,1 a 12,9). Assurde a partita: forte 0,07, medio 0,12, debole 0,20, debole a caso 0,62. Regge.
+- Quella ripetizione ha trovato un crash (`MISSING_CARD`): "spreca i counter" guardava la potenza di un Personaggio attaccato e già uscito dal campo. Corretto; le 600 partite sono poi finite tutte, e le 184 già giocate nelle due parti interrotte sono identiche. `faults-test.ts` ora lo controlla.
+- **Un lettore alla cieca non li distingue ancora:** su 8 partite di bot deboli ha riconosciuto il sistema (difetti o caso) in 5. Troppo poche per dire qualcosa. "Sembrano persone" resta un'opinione, "fanno meno assurdità" è misurato.
+- Provati e scartati: "usa i counter troppo presto" da solo non cambiava quasi nulla (0,3 volte a partita), perché la rete difende già presto di suo; ora sta insieme a "scarta il counter più grosso".
+
+## DON!! solo a chi attacca subito dopo (29 dicembre 2026)
+
+Difetto visto in partita: il bot dà DON!! a X, poi attacca prima con Y. L'avversario sa già dove sono i DON!! e può spendere o tenere i counter di conseguenza; se intanto cambia qualcosa, i DON!! sono già impegnati. Script: `don.ts`, conti in `don.py`.
+
+**Quanto spesso** (120 partite di sviluppo, Leader e liste dei bot del mondo, rete sola): 7,6 DON!! dati a partita, di cui 0,75 a uno mentre poi attacca un altro (in 27 partite su 100) e 0,44 a una carta che non può attaccare (quasi sempre un DON!! che avanzava al primo turno). Le carte con [DON!! x1] e simili sono escluse: su di loro un DON!! fa altro.
+
+**La modifica (`both`).** Prima di dare un DON!! il bot guarda che cosa farebbe dopo: se dopo i DON!! attacca un altro, fa prima quell'attacco e tiene i DON!!. Non dà DON!! a chi non può attaccare. Tre versioni secondarie: solo la prima metà (`defer`), solo la seconda (`idle`), oppure chi ha ricevuto DON!! deve attaccare per primo (`commit`).
+
+**Criterio, scritto prima della misura finale.** 6.000 partite, seme estratto al momento, una volta sola; Leader e liste sorteggiati fra i 162 bot, rete sola da entrambe le parti, metà da primo, stesse mescolate; la differenza è su tutte le partite, anche quelle in cui non cambia niente.
+- `both` è confermata se il suo intervallo al 95% sta tutto sopra lo zero, scartata se sta tutto sotto; altrimenti il guadagno non si vede e lo si dice.
+- `defer`, `idle` e `commit` si riportano con l'intervallo corretto per 3 prove (z = 2,39) e non decidono niente da sole.
+- Se passa, vale per la rete senza ricerca: sul bot dello sparring, che pianifica il turno, va rimisurata.
+
+**Risultato: criterio non superato** (6.000 partite, seme b9bd9c211d2fb174; `misure/don-finale.jsonl.gz`, conti con `don.py`).
+
+| Versione | Partite in cui cambia qualcosa | Differenza su tutte le partite |
+|---|---|---|
+| **`both`**, la modifica | 47% | **+0,1 [−0,2, +0,5]** |
+| `defer`, prima l'attacco già deciso | 31% | 0,0 [−0,4, +0,3] |
+| `idle`, niente DON!! a chi non può attaccare | 26% | +0,1 [−0,1, +0,4] |
+| `commit`, chi ha DON!! attacca per primo | 42% | −0,7 [−1,2, −0,1] |
+
+- Il difetto c'è (0,86 DON!! a partita, in un terzo delle partite) ma a questo livello non costa niente di misurabile: al massimo mezzo punto. La modifica non entra, e sul bot dello sparring non si prova.
+- Limite: anche chi difende è la rete, che forse non sfrutta il vedere i DON!! in anticipo. Una persona potrebbe farlo; qui non è misurato.
+
+## Tutti i bot al massimo (29 dicembre 2026, sera)
+
+L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti voluti o tollerati: 68 bot su 162 avevano difetti apposta; 114 avevano uno stile che forzava le mosse (attaccare quasi solo il Leader costa 14,5 punti, pulire sempre il campo 19,5); e tutti giocavano la mossa preferita dalla rete, senza pianificare il turno.
+
+- Difetti tolti, tutti "forte". `faults.ts` resta per lo sparring e per rifare le misure vecchie.
+- Le partite che si vedono sul sito le gioca il pianificatore di turno (`plan.ts`, 8 modi), che batteva la rete da sola nel 59,6% ±5,6 con 16 modi. Con 8 modi non è misurato.
+- Costo, 16 partite su 4 processori: 173 s con 8 modi, 311 s con 16. Il mondo mostra circa 170 partite l'ora, quindi 8.
+- Una strategia cambia il gioco solo se ha un guadagno misurato (`sure`). Tutto il resto è gusto: decide solo fra mosse vicine alla migliore (`NEAR`: 0,7 sulla rete sola, 1,5 sul punteggio del pianificatore, circa un punto di vittorie).
+- Le partite già scritte e non ancora viste si rigiocano (`tick.py cut`).
+- **Da misurare:** quanto costano i gusti (`world/taste.py`, criterio in MATCHUP.md). Fino ad allora non si può dire che non costano niente.
+
+**La prima mano era vuota: corretto** (stessa riga di `7949ace` su `claude/optcg-fondo-mazzo`, qui senza il resto di quel ramo). Da `247358f` 107 Leader su 108 decidevano il mulligan con zero carte; i bot cambiavano sempre, e dopo il cambio la mano era giusta.
+
+- Sulle 1.682 partite nel sito (`world-check.ts`): prima ne finivano come registrate 1.251, ora 1.368. Risanate 117, tutte precedenti all'errore; nessuna nuova rottura. Quelle della maratona pubblicate, 1.215, tornano tutte. Le 314 che restano sono di prima di altre correzioni alle regole.
+- Lo sparring online non ha mai avuto l'errore: è costruito da `192acc8`.
+- Nessun test lo vedeva perché l'Arbitro gioca con `ruleChecks.everyChoice` spento. Ora c'è `arbitro/H-mano.test.ts`, che lo accende.
+- Cambia la firma delle regole, da `dc7f66` a `3c2b58`: i risultati di una maratona giocati prima e dopo non si uniscono.
+- Aperti, con e senza questa correzione: 11 test dell'Arbitro falliti in G33, G34, G36 e G38.
+
+**Fine della maratona e finali.** L'utente ha saltato alla fine: ha vinto Tramontana (Buggy), 23 su 30, davanti a Bonaccia (Franky) e Attivo (Rocks); quattro Rocks nei primi otto. Le finali, al meglio delle tre con le regole corrette (`3c2b58`), sono 18 partite, `world/playoff-check.py` senza errori.
+
+- Il primo lancio è stato interrotto dal limite di tempo prima di scrivere: nessun risultato visto, rigiocato da capo con altri mescolamenti.
+- Mulligan: nella maratona 966 scelte su 972 (un pezzo) erano un cambio; nelle finali 27 su 36. Ora la scelta c'è, ma cambiare tre mani su quattro è molto: **da misurare** se è giusto.
+- Otto bot e tre partite a serie non dicono chi è più forte: è uno spettacolo, non una misura.
+
+**La ladder riparte, con un mondo più vivo** (richiesta dell'utente, 29 dicembre 2026, ore 23:05 UTC). Richiesta riordinata in `world/MONDO-VIVO.md`.
+
+- La maratona esce dalla prima pagina e dal menu quando è finita; resta raggiungibile da Tornei.
+- L'ora del mondo corre 3 ore e mezza avanti a quella vera (`ahead`, `world/DATI.md`), perché l'utente ha saltato alla fine: la pagina mostra le ore vere.
+- Fuori orario resta sveglio un bot su tre invece del 3%: di notte erano in linea 22 su 162.
+- `world/dopogara.py` ricava da una maratona i fatti che i bot possono citare, ognuno con quante partite ha dietro. Per Leader reggono sopra il 50%: Rocks 67,4% [61,6–72,7], Franky 62,9% [56,1–69,1], Buggy 61,2% [55,9–66,3]. Limite: la prima mano era vuota, e la ladder abbina i forti fra loro.
+- Un giro usava un processore su quattro, perché le partite mostrate dopo le prove dei gruppi si giocavano una alla volta. Ora si giocano insieme alle ranked e un processo libero prende la partita successiva.
+
+**Confronto fra due modi di fare lezioni** (stesse partite, stesse dimensioni, 2.400 partite di sviluppo a testa contro la rete di partenza, 95%). Nessuno dei due la batte.
+
+- Lezioni che giudicano il turno intero: 48,25% [46,85–49,65], peggio della partenza.
+- Lezioni che giudicano una mossa per volta: 50,0% [48,74–51,26], nessuna differenza visibile.
+- La rete in uso resta W. Nessuna prova finale: il passo di sviluppo non è superato.
+
+**Analisi nuova nello sparring** (ok dell'utente, 30 dicembre 2026). Lo sparring online non si costruisce più da `192acc8` ma dal ramo comune.
+
+- Entrano l'analisi nuova e le regole `3c2b58` con le carte corrette. Le 7 partite vere finite si riaprono tutte come registrate.
+- Prima di costruire: `search.ts` aveva ancora la memoria del fondo accesa (`recall: 1`). Il mondo non la usava, perché `bout.ts` non prende note; lo sparring sì, e avrebbe giocato peggio. Ora è spenta.
+- **Online dalle 00:58 UTC del 30 dicembre** (`sparring.html` costruito da `c0c2455`, le altre pagine da `85dffb9`; le modifiche fra i due, per lo sparring, sono opzioni spente).
+- Prove: 7 partite vere su 7 come registrate; regola 1 su 1.825 posizioni, zero dipendenze; partita intera nella pagina, zero errori. Prima prova dell'analisi: due controlli falliti sulla partita 21, che non ha errori chiari e quindi niente da mostrare a metà; rifatta sulla 10, tutti passati.
+- Tempi con altre prove in corso sulla stessa macchina: 10 minuti, 16 e 22; primo errore a schermo dopo 1-5 minuti.
+
+## Le carte che decidono, trovate da sole (30 dicembre 2026)
+
+`cardini.py`, `THEIRS` e `liste.ts`: come i bot arrivano ai piani senza che li suggerisca l'utente (`PIANI-MATCHUP.md`, fase G). Alla cieca, su Buggy contro Franky, il metodo trova il Luffy da 4 e, fatto cercare a Franky, il dado passa da −0,2 ±6,0 a −11,4 ±5,9: Buggy deve andare seconda. È un incrocio solo e la risposta era già nota: sugli altri 44 il metodo è da provare. Poi il modello nuovo e la sfida 100 contro 100 (`SFIDA-MODELLI.md`).

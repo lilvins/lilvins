@@ -1,0 +1,69 @@
+# Un piano per ogni matchup
+
+Richiesta dell'utente, 29 dicembre 2026: ogni mazzo deve avere un piano contro ogni mazzo, e ogni giocatore il suo, diverso o uguale a quello degli altri. Starvare va verificato con molta attenzione, mazzo per mazzo e avversario per avversario. Nessun bot fa più errori apposta: due bot giocano in modo diverso solo quando le mosse valgono circa uguale.
+
+## Che cos'è un piano
+
+Per ogni coppia ordinata (chi gioca, contro chi), 108 × 108 Leader:
+
+| Voce | Da dove viene |
+|---|---|
+| `start` | vince di più da primo o da secondo |
+| `play` | al massimo uno dei modi di giocare qui sotto, solo se confermato |
+| `keep` | le carte che nella mano iniziale fanno vincere di più |
+| `shape` | come finisce di solito: turno, Vite rimaste, chi attacca di più. Serve a raccontarlo, non cambia le mosse |
+| `n`, `diff`, `low`, `high`, `state` | partite, guadagno in punti, intervallo, `confermato`, `scartato` o `da misurare` |
+
+Un piano confermato sposta le probabilità della rete (`Side.tactics`). Tutto il resto è gusto (`Side.taste`): decide solo fra mosse che per il bot valgono quasi uguale (`pick` in `search.ts`). Un gusto quindi non può far giocare una mossa cattiva.
+
+## I modi di giocare da provare
+
+Starvare è uno solo di nome, ma si gioca in modi diversi. Si provano tutti.
+
+1. `starve-6`: nessun attacco al Leader fino al turno 6 finché ha 3 o più Vite.
+2. `starve-lead`: nessun attacco al Leader finché non sono in vantaggio sul tavolo (`edge` almeno 1), poi si chiude. È la definizione dell'utente.
+3. `starve-leader-only`: il mio Leader non attacca il Leader avversario finché non sono in vantaggio; i Personaggi giocano normale.
+4. `starve-behind`: come in PIANI.md, spinta −3.
+5. `starve-big`: si starva solo finché l'avversario non ha i DON!! per la sua carta più cara, cioè nei turni prima.
+6. `race`: attaccare di più il Leader, spinta +3 (non +6).
+7. `control`: pulire di più il campo, spinta +3.
+8. `guard` e `take`: difendere prima le Vite o tenere la mano, spinta ±3.
+9. `attack-first`: prima gli attacchi, poi le carte.
+
+## Come si misura
+
+Partite a coppie, come `starve.ts`: ogni partita si gioca una volta senza piano; alla prima mossa che un piano cambierebbe si riparte da lì con il piano, stesse mescolate. La differenza è su **tutte** le partite. Liste prese da `field.json`, metà da primo.
+
+1. **Giro largo**, rete sola: 4 partite per ognuna delle 11.664 coppie. Una coppia da sola non dice niente, ma ogni Leader ha 432 partite come chi gioca e 432 come avversario. Si stima `effetto = modo + chi gioca + contro chi + coppia`, con la parte della coppia stretta verso zero (Bayes empirico).
+2. **Giro mirato**: le partite nuove vanno dove il guadagno stimato è più alto o più incerto, prima i Leader più giocati.
+3. **Conferma**, semi nuovi, una volta sola per ogni candidato: 400 partite di quella coppia.
+4. **Con il bot forte**: i candidati confermati più grandi si rifanno con `pilot` (il bot che pianifica i turni), perché la rete da sola può non saper sfruttare il vantaggio di chi starva.
+
+## Criterio, scritto prima di misurare
+
+- Un piano è **confermato** per una coppia solo se nella conferma l'intervallo sta tutto sopra lo zero dopo la correzione per il numero di candidati confermati in quel giro (Benjamini-Hochberg al 5%). Chi non passa resta `scartato` e non si riprova con altri semi.
+- Se un modo passa in media per un Leader contro tutti, ma non coppia per coppia, vale per quel Leader ovunque solo se la sua conferma (2.000 partite contro avversari sorteggiati) sta tutta sopra lo zero.
+- **Starvare**: il risultato si scrive per ogni modo, mazzo per mazzo, anche quando perde. "Non aiuta" si può dire solo per il giocatore con cui è stato provato.
+- **Gusti**: il bot con il suo gusto contro lo stesso senza, stesse mescolate. Va bene se l'estremo basso dell'intervallo sta sopra −1,5 punti su 6.000 partite con la rete sola. Altrimenti si stringe la soglia `NEAR`.
+- I tre appunti dell'utente su Franky e Buggy non si danno alla ricerca: se i piani giusti ci sono, deve trovarli da sola.
+
+## Formato
+
+Una riga JSON per partita, compressa in `misure/matchup-<giro>-<pezzo>.jsonl.gz`:
+`{"h": Leader di chi gioca, "f": avversario, "s": 1 se da primo, "w": 1|0|null, "t": turni, "l": [Vite mie, sue], "o": [mano iniziale tenuta], "p": {"starve-6": [w, turno in cui cambia], ...}}`. In `p` ci sono solo i modi che hanno cambiato almeno una mossa.
+
+`matchup.py` legge tutti i pezzi e scrive `world/plans.json`: `{"OP09-042": {"OP18-021": {...}}}`.
+
+## Come si lancia
+
+Aggiunto il 29 dicembre 2026, prima del giro largo. Il criterio qui sopra non è cambiato.
+
+- `matchup.ts` gioca, `modes.json` contiene i dieci modi. Seme del giro largo: `70e2863389c633b6`. Un terzo a testa, con SHARD 0/3, 1/3 e 2/3:
+  `NET=<rete> SHARD=0/3 AT_ONCE=20 nohup ./run.sh matchup.ts $PWD/misure largo 4 70e2863389c633b6 > <log> 2>&1 &`
+- Prima serve `./setup.sh`, che mette le regole di adesso. `misure/matchup-largo-<pezzo>.json` dice con quale rete, regole e modi si è giocato: i pezzi si sommano solo se coincidono. La rete ha sha256 che comincia per `4ecbf9c37dcc4de0`.
+- Lo stesso comando riprende da dove era rimasto. Un file nuovo ogni 12 minuti.
+- Costo misurato: circa 0,6 secondi a partita su 4 processori, con tutti i dieci modi. Un terzo del giro largo (15.552 partite) dura circa 3 ore.
+- `edge` conta corpi, mezza Vita e mezza carta in mano; "in vantaggio" vuol dire almeno 1. I modi 2, 3 e 5 smettono di trattenersi quando gli attaccanti pronti sono più delle Vite avversarie, cioè quando si può chiudere. Per `starve-big` la carta più cara è il Personaggio più caro che le liste di quel Leader giocano di solito, non la lista vera dell'avversario.
+- `matchup.py` legge i pezzi: `look`, `aim`, `pick`, `judge`, `plans` (istruzioni in testa al file). Provato su partite finte: con 40 candidati senza nessun effetto vero, un giro ne conferma almeno uno per sbaglio nel 2,7% dei casi.
+- Con 4 partite a coppia la stima del singolo matchup è molto debole, e può ingannare: sulle partite finte, in quattro modi su dieci i 100 matchup "migliori" sembravano guadagnare da 1 a 3 punti e in realtà non guadagnavano niente. Serve solo a scegliere dove guardare, mai a dire che un piano funziona.
+- Aggiunta più severa, decisa prima di vedere i risultati: anche i piani "per quel Leader ovunque" si correggono per il numero di candidati, non solo quelli coppia per coppia.

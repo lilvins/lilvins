@@ -1,0 +1,140 @@
+{
+ "about": "What the laboratory page shows besides what gate.py writes in versions.json. Only measured numbers, each one also in STATO.md.",
+ "versions": [
+  {
+   "id": "W",
+   "at": 1798484400000,
+   "from": "rete di partenza",
+   "games": 2000,
+   "share": 80.5,
+   "low": 78.8,
+   "high": 82.2,
+   "passed": true,
+   "what": "La rete da sola, allenata contro se stessa con dieci Leader. Percentuale contro la rete di partenza, molto più debole"
+  },
+  {
+   "id": "W con i piani di turno",
+   "at": 1798488000000,
+   "from": "W",
+   "games": 240,
+   "share": 59.6,
+   "low": 54.0,
+   "high": 65.2,
+   "passed": true,
+   "what": "La stessa W, che in più prova più modi di giocare il turno prima di scegliere. Percentuale contro W da sola: è la più forte che abbiamo. È il bot dello sparring e, in versione più leggera, quello di tutti i bot della ladder dalla sera del 29 dicembre"
+  },
+  {
+   "id": "Controllo del letale",
+   "at": 1798549200000,
+   "from": "W con i piani di turno",
+   "games": 0,
+   "share": 0,
+   "low": 0,
+   "high": 0,
+   "passed": false,
+   "what": "Cerca tutti gli ordini di attacco quando può chiudere: +2,0 punti, con un margine di 4,7. Non basta: resta spento"
+  }
+ ],
+ "plans": [
+  {
+   "id": "buggy-second",
+   "leader": "OP09-042",
+   "foe": "OP18-021",
+   "text": "Scegliere di andare secondo",
+   "diff": 11.0,
+   "low": 6.3,
+   "high": 15.8,
+   "games": 1200,
+   "verdict": "tenuta"
+  },
+  {
+   "id": "hunt-luffy-hard",
+   "leader": "OP18-021",
+   "foe": "OP09-042",
+   "text": "Da secondo, tenere solo mani con il Luffy da 4 e giocarlo a 4 DON!!",
+   "diff": 3.0,
+   "low": -0.04,
+   "high": 6.04,
+   "games": 1600,
+   "verdict": "incerta"
+  },
+  {
+   "id": "starve-behind",
+   "leader": null,
+   "foe": null,
+   "text": "Starvare solo quando si è sotto all'inizio, con sei mazzi control",
+   "diff": -0.2,
+   "low": -0.5,
+   "high": 0.0,
+   "games": 12000,
+   "verdict": "scartata"
+  },
+  {
+   "id": "starve",
+   "leader": null,
+   "foe": null,
+   "text": "Starvare sempre: niente attacchi al Leader fino al turno 6 finché ha 3 o più Vite",
+   "diff": -14.2,
+   "low": -19.8,
+   "high": -8.7,
+   "games": 800,
+   "verdict": "scartata"
+  },
+  {
+   "id": "face",
+   "leader": null,
+   "foe": null,
+   "text": "Attaccare quasi solo il Leader",
+   "diff": -14.5,
+   "low": -19.2,
+   "high": -9.8,
+   "games": 800,
+   "verdict": "scartata"
+  },
+  {
+   "id": "board",
+   "leader": null,
+   "foe": null,
+   "text": "Pulire sempre prima il campo",
+   "diff": -19.5,
+   "low": -24.2,
+   "high": -14.8,
+   "games": 800,
+   "verdict": "scartata"
+  },
+  {
+   "id": "guard-life",
+   "leader": null,
+   "foe": null,
+   "text": "Difendere le Vite dall'inizio con counter e blocker",
+   "diff": -2.2,
+   "low": -7.0,
+   "high": 2.5,
+   "games": 800,
+   "verdict": "incerta"
+  },
+  {
+   "id": "take-life",
+   "leader": null,
+   "foe": null,
+   "text": "Prendere i colpi finché ha 3 o più Vite e tenere la mano",
+   "diff": -3.5,
+   "low": -7.5,
+   "high": 0.5,
+   "games": 800,
+   "verdict": "incerta"
+  }
+ ],
+ "fixes": {
+  "found": 0,
+  "checked": 0,
+  "kept": 0,
+  "held": 0
+ },
+ "running": [
+  {
+   "what": "Controllo di tutte le carte del pool sui testi ufficiali",
+   "since": 1798556400000
+  }
+ ]
+}

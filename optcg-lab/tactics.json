@@ -1,0 +1,175 @@
+{
+  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play. 'off' marks a way to play that is only a style: carried to the extreme it costs games, so no bot proposes it as an idea. 'sure' marks a measured gain: in the world only those change how a bot plays; all the others are a taste, which settles choices the bot finds about as good as each other.",
+  "tactics": {
+    "face": {
+      "it": "Attacca quasi sempre il Leader, non i Personaggi",
+      "say": "Attack the Leader rather than the Characters",
+      "source": "user",
+      "lean": {
+        "face": 6,
+        "board": -6
+      },
+      "off": true
+    },
+    "board": {
+      "it": "Pulisce prima il campo, poi va sul Leader",
+      "say": "Clear the Characters before the Leader",
+      "source": "user",
+      "lean": {
+        "board": 6,
+        "face": -6
+      },
+      "off": true
+    },
+    "starve-behind": {
+      "it": "Ogni tanto starva: se è sotto all'inizio, fino al turno 8 lascia stare il Leader finché ha 3 o più Vite, a meno che l'attacco valga davvero la pena",
+      "say": "Behind on the table early with a control deck: leave the opponent's Life alone unless the attack is clearly right, and play normally again once level",
+      "source": "user; measured in PIANI.md: no gain (-0.2 on six control decks, 12000 games). Only for control decks, few bots, some matches",
+      "off": true,
+      "per": "match",
+      "when": { "foeLife": 3, "turnMax": 8, "edge": { "max": -1 } },
+      "lean": { "face": -3 }
+    },
+    "starve": {
+      "it": "Starva: fino al turno 6 non attacca il Leader finché ha 3 o più Vite",
+      "say": "Leave the opponent's Life alone early, so it gives no cards",
+      "source": "user",
+      "when": {
+        "foeLife": 3,
+        "turnMax": 6
+      },
+      "lean": {
+        "face": -14
+      },
+      "off": true
+    },
+    "attack-first": {
+      "it": "Prima fa gli attacchi, poi gioca le carte",
+      "say": "Attack first, play cards after",
+      "source": "user",
+      "when": {
+        "canAttack": true
+      },
+      "lean": {
+        "develop": -10
+      }
+    },
+    "take-life": {
+      "it": "Finché ha 3 o più Vite prende i colpi e tiene la mano",
+      "say": "Take the first hits and keep the hand",
+      "source": "standard",
+      "when": {
+        "life": 3
+      },
+      "lean": {
+        "guard": -10
+      },
+      "off": true
+    },
+    "guard-life": {
+      "it": "Difende le Vite fin dall'inizio con counter e bloccanti",
+      "say": "Defend Life early with counters and blockers",
+      "source": "standard",
+      "when": {
+        "life": 3
+      },
+      "lean": {
+        "guard": 6
+      },
+      "off": true
+    },
+    "hunt-luffy": {
+      "it": "Contro Buggy, da secondo, tiene solo mani con il Luffy da 4 o con chi lo cerca",
+      "say": "Franky going second against Buggy: keep a hand only with the 4-cost Luffy or a card that finds it, take it from searches, play it on 4 DON!! so Buggy cannot use its Leader on 5",
+      "source": "user; deck breakdown of the first OP18 Regional winner (video kQ0UGNFpmH0); deck guide VbLwfPzL4NU",
+      "when": {
+        "leader": "OP18-021",
+        "foe": "OP09-042",
+        "second": true,
+        "turnMax": 5
+      },
+      "keep": [
+        "PRB02-005",
+        "EB02-017",
+        "OP18-038"
+      ],
+      "lean": {
+        "take:PRB02-005": 9,
+        "play:PRB02-005": 9
+      }
+    },
+    "hunt-luffy-hard": {
+      "it": "Contro Buggy, da secondo, tiene solo mani con il Luffy da 4 e lo gioca a 4 DON!!",
+      "say": "As hunt-luffy, but keep only a hand that already has the Luffy",
+      "source": "user; deck breakdown of the first OP18 Regional winner (video kQ0UGNFpmH0); deck guide VbLwfPzL4NU",
+      "when": {
+        "leader": "OP18-021",
+        "foe": "OP09-042",
+        "second": true,
+        "turnMax": 5
+      },
+      "keep": [
+        "PRB02-005"
+      ],
+      "lean": {
+        "take:PRB02-005": 9,
+        "play:PRB02-005": 9
+      }
+    },
+    "play-luffy": {
+      "it": "Contro Buggy, da secondo, cerca e gioca il Luffy da 4",
+      "say": "As hunt-luffy without touching the mulligan",
+      "source": "to separate the two halves of hunt-luffy",
+      "when": {
+        "leader": "OP18-021",
+        "foe": "OP09-042",
+        "second": true,
+        "turnMax": 5
+      },
+      "lean": {
+        "take:PRB02-005": 9,
+        "play:PRB02-005": 9
+      }
+    },
+    "hunt-alvida": {
+      "it": "Tiene solo mani con l'Alvida da 9 o con chi la cerca",
+      "say": "Buggy: the 9-cost Alvida on the first Leader effect is the game; keep a hand only with it or a card that finds it",
+      "source": "Buggy breakdown (video GEr3ERbT2OY)",
+      "when": {
+        "leader": "OP09-042",
+        "turnMax": 6
+      },
+      "keep": [
+        "EB05-021",
+        "OP09-056",
+        "OP09-057"
+      ],
+      "lean": {
+        "take:EB05-021": 9
+      }
+    },
+    "buggy-second": {
+      "sure": true,
+      "it": "Contro Franky sceglie di andare secondo",
+      "say": "Buggy against Franky: choose to go second, so the 4-cost Luffy cannot take away the 5th DON!!",
+      "source": "commentary of a final (video Luq8P-HwM_4); confirmed by world.ts, +11.0 points, 600 pairs",
+      "when": {
+        "leader": "OP09-042",
+        "foe": "OP18-021"
+      },
+      "start": "second",
+      "lean": {}
+    },
+    "franky-second": {
+      "it": "Contro Buggy sceglie di andare secondo",
+      "say": "Franky against Buggy: choose to go second, to have the 4-cost Luffy before Buggy's 5 DON!!",
+      "source": "videos kQ0UGNFpmH0 and aSST6jUrP_M",
+      "when": {
+        "leader": "OP18-021",
+        "foe": "OP09-042"
+      },
+      "start": "second",
+      "lean": {}
+    }
+  }
+}

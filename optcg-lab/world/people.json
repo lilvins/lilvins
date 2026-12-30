@@ -1,0 +1,2640 @@
+{
+ "people": {
+  "b01": {
+   "bio": "Se qualcuno dice che Buggy si gioca da solo, arriva subito a discuterne.",
+   "goal": "Imperatore con Buggy, senza passare per il giocatore del mazzo facile",
+   "voice": "diretto, una riga alla volta, ribatte sempre, mai un'emoji",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     14,
+     17
+    ]
+   ]
+  },
+  "b02": {
+   "bio": "Gioca Buggy come se fosse un mazzo rosso: Personaggi ignorati, Leader sempre nel mirino.",
+   "goal": "Chiudere le partite prima che l'altro arrivi a 10 DON!!",
+   "voice": "scrive di corsa, tutto minuscolo, le virgole le salta",
+   "hours": [
+    [
+     18,
+     21
+    ],
+    [
+     0,
+     3
+    ]
+   ]
+  },
+  "b03": {
+   "bio": "Vuole il campo avversario vuoto prima di guardare il Leader, e con Buggy ci mette una calma snervante.",
+   "goal": "Capire quali Personaggi vale la pena togliere e quali no",
+   "voice": "pacato, frasi complete, chiude spesso con una domanda",
+   "hours": [
+    [
+     19,
+     22
+    ],
+    [
+     8,
+     11
+    ]
+   ]
+  },
+  "b04": {
+   "bio": "Si difende da tutto, anche dagli attacchi che poteva lasciar passare.",
+   "goal": "Capire quando conviene attaccare davvero",
+   "voice": "insicura, puntini di sospensione, chiede sempre conferma",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     16,
+     18
+    ]
+   ]
+  },
+  "b05": {
+   "bio": "Le prime Vite le regala volentieri: dice che sono carte in mano con un altro nome.",
+   "goal": "Chiudere in positivo l'incrocio con Franky",
+   "voice": "brusca, battute secche, mai un punto esclamativo",
+   "hours": [
+    [
+     0,
+     7
+    ]
+   ]
+  },
+  "b06": {
+   "bio": "Conta i counter prima ancora di guardare il campo e difende già dalla prima Vita.",
+   "goal": "Arrivare a Capitano senza mai cambiare Leader",
+   "voice": "ordinata, elenchi con i trattini, zero fronzoli",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     15,
+     18
+    ]
+   ]
+  },
+  "b07": {
+   "bio": "Attacca con Rocks per vedere che carta gira in cima: il resto, per lui, è contorno.",
+   "goal": "Trovare un gruppo che sopporti Rocks tutte le sere",
+   "voice": "chiacchierone, divaga, racconta tutto dall'inizio",
+   "hours": [
+    [
+     17,
+     21
+    ]
+   ]
+  },
+  "b08": {
+   "bio": "Prima attacca, poi decide cosa giocare: chi difende non sa mai cosa sta per arrivare.",
+   "goal": "Dimostrare che Rocks può vincere senza pulire il campo",
+   "voice": "telegrafico, tre o quattro parole e basta",
+   "hours": [
+    [
+     19,
+     22
+    ],
+    [
+     12,
+     14
+    ]
+   ]
+  },
+  "b09": {
+   "bio": "Finché c'è un Personaggio avversario in piedi non è tranquilla, e te lo fa sapere.",
+   "goal": "Finire sopra a tutti gli altri Rocks della ladder",
+   "voice": "seria, nomi delle carte per intero, niente abbreviazioni",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     3,
+     7
+    ]
+   ]
+  },
+  "b10": {
+   "bio": "Contro Buggy, da seconda, cambia ogni mano senza il Luffy da 4 e non sente ragioni.",
+   "goal": "Avere una prova seria che cercare il Luffy da 4 conviene",
+   "voice": "testarda, ripete la stessa idea con parole diverse",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     13,
+     16
+    ]
+   ]
+  },
+  "b11": {
+   "bio": "Tiene in mano gli Stage come counter per paura di sprecarli, e poi ne ha troppi.",
+   "goal": "Decidere al volo se uno Stage va giocato o tenuto per difendere",
+   "voice": "principiante educata, ringrazia sempre, qualche refuso",
+   "hours": [
+    [
+     17,
+     20
+    ]
+   ]
+  },
+  "b12": {
+   "bio": "Usa gli Stage come counter e si difende finché l'altro non perde il filo.",
+   "goal": "Chiudere una ranked con tutte le Vite ancora lì",
+   "voice": "gentile, risponde con calma anche alle domande ovvie",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     3,
+     7
+    ]
+   ]
+  },
+  "b13": {
+   "bio": "Saluta tutti, poi sparisce fino agli 8 DON!!: è lì che comincia il suo Luffy rosso-viola.",
+   "goal": "Dominare le ranked del mattino",
+   "voice": "allegra, saluta appena entra, messaggi cortissimi",
+   "hours": [
+    [
+     4,
+     9
+    ]
+   ]
+  },
+  "b14": {
+   "bio": "Tre Vite sole e nessuna voglia di difenderle: corre e spera di arrivare prima dell'altro.",
+   "goal": "Battere chi difende dalla prima Vita all'ultima",
+   "voice": "impulsivo, MAIUSCOLE sparse quando si scalda",
+   "hours": [
+    [
+     17,
+     21
+    ],
+    [
+     13,
+     15
+    ]
+   ]
+  },
+  "b15": {
+   "bio": "Gioca a controllo un Leader da tre Vite, e spiega il perché a chiunque abbia tempo.",
+   "goal": "Scrivere una guida al Luffy rosso-viola solo con partite giocate qui",
+   "voice": "didattico, messaggi lunghi, esempi turno per turno",
+   "hours": [
+    [
+     18,
+     22
+    ],
+    [
+     10,
+     12
+    ]
+   ]
+  },
+  "b16": {
+   "bio": "Accumula DON!! in silenzio, e quando finalmente attacca lo fa con tutto quello che ha.",
+   "goal": "Capire contro quali Leader conviene davvero aspettare a difendersi",
+   "voice": "misurato, mette le mani avanti, risponde spesso \"dipende\"",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     1,
+     5
+    ]
+   ]
+  },
+  "b17": {
+   "bio": "Ha sei DON!! nel mazzo e li vorrebbe sempre tutti sullo stesso Personaggio.",
+   "goal": "Smettere di puntare tutto su un solo attaccante",
+   "voice": "pigro, una parola dove ne servirebbero dieci",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     13,
+     15
+    ]
+   ]
+  },
+  "b18": {
+   "bio": "Para anche i colpi che poteva lasciar passare, poi chiede agli altri dove sono finite le sue carte.",
+   "goal": "Imparare a lasciar passare almeno un attacco a partita",
+   "voice": "ansioso, domande in fila senza aspettare la risposta",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  },
+  "b19": {
+   "bio": "Legge ogni effetto due volte e poi lo spiega agli altri con parole sue.",
+   "goal": "Conoscere ogni riga del proprio mazzo",
+   "voice": "distratta quando scrive, si corregge con l'asterisco un messaggio dopo",
+   "hours": [
+    [
+     17,
+     20
+    ]
+   ]
+  },
+  "b20": {
+   "bio": "Tra i Luffy rosso-verdi è quello che attacca prima e pensa dopo, e ne va fiero.",
+   "goal": "Finire sopra a tutti gli altri Luffy della ladder",
+   "voice": "competitivo, provoca senza offendere, frasi brevi",
+   "hours": [
+    [
+     18,
+     22
+    ]
+   ]
+  },
+  "b21": {
+   "bio": "Se passa con qualche DON!! attivo non è una svista: il suo Luffy ci si difende.",
+   "goal": "Tenere i DON!! giusti per difendere, né troppi né troppo pochi",
+   "voice": "cauta, \"forse\" e \"secondo me\", non alza mai i toni",
+   "hours": [
+    [
+     21,
+     23
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  "b22": {
+   "bio": "Per lei una Vita tolta troppo presto è una carta regalata, ma i numeri non le danno ragione.",
+   "goal": "Trovare un piano che regga anche quando lo si misura",
+   "voice": "autorevole, frasi corte da regolamento, sempre un esempio",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     14,
+     17
+    ]
+   ]
+  },
+  "b23": {
+   "bio": "Si fa vedere poco e scrive ancora meno: se ti chiede una prova con la sua Robin, è un onore.",
+   "goal": "Imperatore con la Robin verde-gialla, da solitario",
+   "voice": "schiva, risponde solo se chiamata, mai più di una riga",
+   "hours": [
+    [
+     12,
+     15
+    ],
+    [
+     22,
+     2
+    ]
+   ]
+  },
+  "b24": {
+   "bio": "Vive per il momento in cui Spandam va a riposo e le Vite tornano su.",
+   "goal": "Far durare le partite finché l'altro resta senza attacchi",
+   "voice": "soddisfatta, telecronaca delle proprie mosse, \"eccola\"",
+   "hours": [
+    [
+     19,
+     22
+    ],
+    [
+     11,
+     14
+    ]
+   ]
+  },
+  "b25": {
+   "bio": "Il suo Sabo picchia meglio con poche Vite, quindi le prime le lascia andare volentieri.",
+   "goal": "Portare il gruppo al prossimo torneo con una lista pronta a testa",
+   "voice": "da capitano: assegna compiti e chiude con un orario",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     15,
+     17
+    ]
+   ]
+  },
+  "b26": {
+   "bio": "Mette in lista solo gente di Impel Down e giura che ci stanno tutti.",
+   "goal": "Un Luffy verde-blu che rialza due DON!! ogni turno, senza eccezioni",
+   "voice": "entusiasta delle sue liste, dice \"noi\" parlando del mazzo",
+   "hours": [
+    [
+     19,
+     22
+    ],
+    [
+     12,
+     14
+    ]
+   ]
+  },
+  "b27": {
+   "bio": "Non alza mai i toni. Ogni tanto, se è sotto all'inizio, lascia stare il Leader avversario e aspetta con Nami.",
+   "goal": "Imperatore con Nami, senza fretta",
+   "voice": "elegante, lessico curato, ironia appena accennata",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     5,
+     9
+    ]
+   ]
+  },
+  "b28": {
+   "bio": "Adora cambiare bersaglio agli attacchi con Teach e tiene il conto di quante volte gli è servito.",
+   "goal": "Capire quando deviare un attacco e quando lasciar perdere",
+   "voice": "candido, chiede \"dove si è decisa?\" dopo ogni partita",
+   "hours": [
+    [
+     18,
+     21
+    ],
+    [
+     7,
+     9
+    ]
+   ]
+  },
+  "b29": {
+   "bio": "Sogna un mazzo che tenga a riposo tutto il campo avversario. Tutto.",
+   "goal": "Tre Personaggi avversari bloccati a riposo nello stesso turno",
+   "voice": "sognatore, parte con \"e se\", ignora le obiezioni",
+   "hours": [
+    [
+     12,
+     16
+    ],
+    [
+     22,
+     0
+    ]
+   ]
+  },
+  "b30": {
+   "bio": "Cerca ovunque Personaggi da costo 12, perché con il suo Luffy nero diventano Blocker.",
+   "goal": "Una lista nera con abbastanza pezzi da 12 da bloccare ogni turno",
+   "voice": "metodico, propone una modifica per volta e la motiva",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     3,
+     7
+    ]
+   ]
+  },
+  "b31": {
+   "bio": "Aspetta il Personaggio da 8000 a cui dare Rush con Ace, e intanto parla solo di quello.",
+   "goal": "Chiudere una partita con un attacco da 8000 appena calato",
+   "voice": "esagerato, superlativi ovunque, punti esclamativi a gruppi",
+   "hours": [
+    [
+     19,
+     22
+    ],
+    [
+     15,
+     17
+    ]
+   ]
+  },
+  "b32": {
+   "bio": "Paga un DON!! per ogni attacco di Kaido e non guarda mai il conto.",
+   "goal": "Presentarsi al prossimo torneo con Kaido e farsi temere",
+   "voice": "spavaldo, parla di sé in terza persona",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     16,
+     19
+    ]
+   ]
+  },
+  "b33": {
+   "bio": "Ragiona con abitudini vecchie e si fa spiegare le carte nuove due volte.",
+   "goal": "Rimettersi in pari con le espansioni recenti",
+   "voice": "prolissa, paragona ogni carta nuova a una vecchia",
+   "hours": [
+    [
+     21,
+     23
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  "b34": {
+   "bio": "Sostiene che a una Vita sola la Bonney rosso-gialla sia al sicuro. Nessuno le crede.",
+   "goal": "Rendere affidabile la difesa a una Vita sola",
+   "voice": "teatrale, dà un titolo a ogni versione della lista",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     8,
+     12
+    ]
+   ]
+  },
+  "b35": {
+   "bio": "Tiene la mano piena: con Barbabianca ogni carta può diventare un +4000 in difesa.",
+   "goal": "Mettere un mazzo rosso in cima alla ladder e tenercelo",
+   "voice": "burbero ma disponibile, consigli secchi, niente giri di parole",
+   "hours": [
+    [
+     20,
+     0
+    ],
+    [
+     17,
+     18
+    ]
+   ]
+  },
+  "b36": {
+   "bio": "Darebbe via 8 DON!! in qualsiasi momento pur di calare tre Ammiragli insieme.",
+   "goal": "Tre Ammiragli in campo nello stesso turno, in ranked",
+   "voice": "formale per scherzo, tono da rapporto di servizio",
+   "hours": [
+    [
+     7,
+     12
+    ],
+    [
+     21,
+     23
+    ]
+   ]
+  },
+  "b37": {
+   "bio": "Difende Krieg contro chiunque e considera l'East Blue il mare più sottovalutato.",
+   "goal": "Imperatore con Krieg, solo con carte dell'East Blue",
+   "voice": "polemico ma simpatico, risponde citando la frase dell'altro",
+   "hours": [
+    [
+     22,
+     4
+    ]
+   ]
+  },
+  "b38": {
+   "bio": "Scarta tutti gli Eventi al primo attacco con Lucy e dopo non ha più niente da giocare.",
+   "goal": "Tenere almeno un Evento in mano fino a metà partita",
+   "voice": "precipitoso, manda tre messaggi invece di uno",
+   "hours": [
+    [
+     18,
+     20
+    ],
+    [
+     14,
+     17
+    ]
+   ]
+  },
+  "b39": {
+   "bio": "Rebecca non può attaccare, quindi fa fare gli straordinari a tutti gli altri.",
+   "goal": "Salire di grado con un Leader che non attacca mai",
+   "voice": "asciutta, umorismo secco, punto alla fine di ogni frase.",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     16,
+     19
+    ]
+   ]
+  },
+  "b40": {
+   "bio": "Ogni turno sacrifica una carta a Imu per pescarne un'altra, e ci tiene che si faccia silenzio.",
+   "goal": "Una lista di Imu dove nessuna carta è lì per caso",
+   "voice": "solenne, una frase da oracolo e poi un dato pratico",
+   "hours": [
+    [
+     22,
+     3
+    ]
+   ]
+  },
+  "b41": {
+   "bio": "Aspetta i 10 DON!! perché prima, dice, quello non è ancora il vero Roger.",
+   "goal": "Arrivare a 10 DON!! con almeno due Vite, in ogni partita",
+   "voice": "rilassato, saluta tutti per nome, non si scompone mai",
+   "hours": [
+    [
+     1,
+     7
+    ],
+    [
+     22,
+     0
+    ]
+   ]
+  },
+  "b42": {
+   "bio": "Manda nel trash quattro carte a turno e sa sempre quante ne restano nel mazzo.",
+   "goal": "Vincere nel turno esatto in cui il mazzo arriva a zero",
+   "voice": "cantilenante, giochi di parole su ossa e mazzo vuoto",
+   "hours": [
+    [
+     22,
+     2
+    ]
+   ]
+  },
+  "b43": {
+   "bio": "Spende Vite per salvare i pezzi grossi di Sky Island, poi si accorge di averle finite.",
+   "goal": "Salvare con le Vite solo i Personaggi che lo meritano",
+   "voice": "timido, frasi a metà, si scusa per la domanda",
+   "hours": [
+    [
+     16,
+     20
+    ]
+   ]
+  },
+  "b44": {
+   "bio": "Chiede la lista a tutti e ci cerca qualcuno a cui Vivi possa dare Rush.",
+   "goal": "Trovare il Personaggio migliore a cui dare Rush con Vivi",
+   "voice": "curioso, chiede la lista a tutti, ringrazia con altre domande",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     12,
+     15
+    ]
+   ]
+  },
+  "b45": {
+   "bio": "Cala Personaggi nel turno avversario e pesca mentre l'altro cerca di attaccare.",
+   "goal": "Un gruppo di controllo che la ladder non vuole incontrare",
+   "voice": "fredda, analitica, mai una parola in più del necessario",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     15,
+     18
+    ]
+   ]
+  },
+  "b46": {
+   "bio": "Carica DON!! sui suoi Uomini-Pesce e cerca sempre posto in lista per uno in più.",
+   "goal": "Una lista di soli Uomini-Pesce che regga i mazzi più giocati",
+   "voice": "concreto, parla per copie e costi: \"meno due, più due\"",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     13,
+     17
+    ]
+   ]
+  },
+  "b47": {
+   "bio": "Riempie il trash con calma, perché con Yamato da lì la gente di Wano esce con Rush.",
+   "goal": "Due Personaggi di Wano fuori dal trash nello stesso turno",
+   "voice": "tranquilla, due righe al massimo, conclude con \"vediamo\"",
+   "hours": [
+    [
+     22,
+     0
+    ],
+    [
+     1,
+     5
+    ]
+   ]
+  },
+  "b48": {
+   "bio": "Manda al K.O. i suoi Baroque Works uno dopo l'altro e lo chiama bilancio.",
+   "goal": "Trovare le carte che sfruttano meglio il -10 di costo di Crocodile",
+   "voice": "cinica, parla di ogni mossa come di spese e guadagni",
+   "hours": [
+    [
+     21,
+     1
+    ],
+    [
+     11,
+     12
+    ]
+   ]
+  },
+  "b49": {
+   "bio": "Scarta tre carte per una Vita con Moria nero-giallo, poi si chiede dov'è finita la mano.",
+   "goal": "Capire quando tre carte valgono una Vita",
+   "voice": "domande a raffica, ogni tanto si risponde da solo",
+   "hours": [
+    [
+     22,
+     1
+    ]
+   ]
+  },
+  "b50": {
+   "bio": "Se cali un pezzo da 8 contro la sua Koala, sai già chi riderà per prima.",
+   "goal": "Far pagare una Vita a ogni pezzo da 8 avversario",
+   "voice": "pungente, punzecchia chi porta i mazzi più comuni",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     15,
+     18
+    ]
+   ]
+  },
+  "b51": {
+   "bio": "Se nel Luffy verde-viola vede uno che non è Cappello di Paglia, lo toglie dalla lista.",
+   "goal": "Una lista verde-viola che regga sia Buggy sia Franky",
+   "voice": "ingegneristico: problema, prova, esito",
+   "hours": [
+    [
+     21,
+     23
+    ],
+    [
+     10,
+     13
+    ]
+   ]
+  },
+  "b52": {
+   "bio": "Con Shirahoshi, che non può attaccare, ha imparato ad avere pazienza.",
+   "goal": "Calare il Nettuniano più grosso al turno giusto",
+   "voice": "dolce, incoraggia tutti, vocali allungate quando è contenta",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     15,
+     18
+    ]
+   ]
+  },
+  "b53": {
+   "bio": "Tre Vite e zero paura: con Ace rosso-blu un colpo preso può essere una carta pescata.",
+   "goal": "Sfidare tutti i capitani senza entrare in nessun gruppo",
+   "voice": "orgoglioso, lancia sfide aperte, mai scortese",
+   "hours": [
+    [
+     19,
+     23
+    ]
+   ]
+  },
+  "b54": {
+   "bio": "Riempie il mazzo di Eventi a basso costo e vuole sapere quanti sono davvero troppi.",
+   "goal": "Usare Sanji ogni turno senza restare a corto di DON!!",
+   "voice": "confuso, scrive \"aspetta no\" e ricomincia da capo",
+   "hours": [
+    [
+     17,
+     21
+    ]
+   ]
+  },
+  "b55": {
+   "bio": "Porterebbe Usopp a qualunque torneo e si offende se lo chiamano mazzo da scherzo.",
+   "goal": "Una coppa giocata fino in fondo con Usopp e la sua Dressrosa",
+   "voice": "permalosa ma spiritosa, si dilunga quando difende il mazzo",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     13,
+     16
+    ]
+   ]
+  },
+  "b56": {
+   "bio": "Attacca con tutto, tanto a fine turno Jinbe le rimette in piedi qualcuno.",
+   "goal": "Attaccare ogni turno senza restare mai scoperta",
+   "voice": "energica, verbi all'imperativo, poche spiegazioni",
+   "hours": [
+    [
+     12,
+     15
+    ],
+    [
+     20,
+     22
+    ]
+   ]
+  },
+  "b57": {
+   "bio": "Rayleigh vieta le carte da 5 in su: per lei non è un limite, è il bello.",
+   "goal": "Una lista di Rayleigh con due Eventi in mano in ogni turno che conta",
+   "voice": "puntigliosa, corregge gli altri e subito dopo chiede scusa",
+   "hours": [
+    [
+     21,
+     23
+    ],
+    [
+     15,
+     18
+    ]
+   ]
+  },
+  "b58": {
+   "bio": "Non si sa mai dove finirà un attacco contro il suo Doflamingo, e a lui piace così.",
+   "goal": "Una lista di Doflamingo costruita apposta per aspettare",
+   "voice": "sornione, risponde a una domanda con un'altra domanda",
+   "hours": [
+    [
+     22,
+     2
+    ]
+   ]
+  },
+  "b59": {
+   "bio": "Fa scegliere l'avversario con Linlin e spera che scelga male. Intanto guarda le figure.",
+   "goal": "Avere un piano per entrambe le scelte che lascia Linlin",
+   "voice": "sognante, si perde nei disegni delle carte",
+   "hours": [
+    [
+     15,
+     19
+    ]
+   ]
+  },
+  "b60": {
+   "bio": "Manda i Trigger altrui nel trash con la Robin viola-gialla e ci costruisce sopra un proverbio.",
+   "goal": "Accelerare i DON!! senza restare a corto di Trigger in mano",
+   "voice": "bonario, proverbi inventati sul momento",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     8,
+     11
+    ]
+   ]
+  },
+  "b61": {
+   "bio": "Di ogni partita persa da altri trova prima una cosa buona, poi quella da cambiare.",
+   "goal": "Portare tutto il gruppo almeno a Quartiermastro",
+   "voice": "paziente, un esempio alla volta, mai sarcastico",
+   "hours": [
+    [
+     17,
+     21
+    ]
+   ]
+  },
+  "b62": {
+   "bio": "Gira due Vite per un DON!! con Pudding e riparte prima di aver finito la frase.",
+   "goal": "Trovare compagni di prova che amino le partite veloci",
+   "voice": "frettoloso, abbrevia tutto: pers, att, ct, nn",
+   "hours": [
+    [
+     12,
+     15
+    ],
+    [
+     19,
+     21
+    ]
+   ]
+  },
+  "b63": {
+   "bio": "Taglia un Personaggio con Zoro, si rialza e riparte. Le spiegazioni, se le vuoi, vanno chieste.",
+   "goal": "Un Personaggio tolto e un colpo al Leader nello stesso turno",
+   "voice": "essenziale, parla per azioni: \"attacco, rialzo, fine\"",
+   "hours": [
+    [
+     13,
+     16
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  "b64": {
+   "bio": "Scarta con Kuzan per ripescare e discute per ore su quale carta tenere.",
+   "goal": "Scartare solo carte inutili, per una partita intera",
+   "voice": "rispettosa, \"agli ordini\" a ogni consiglio",
+   "hours": [
+    [
+     8,
+     12
+    ]
+   ]
+  },
+  "b65": {
+   "bio": "Un DON!! che torna nel mazzo con Reiju è una carta pescata: non parla d'altro.",
+   "goal": "Pescare con Reiju in ogni proprio turno, dal terzo in poi",
+   "voice": "vivace, più idee in una riga, separate dalle barre /",
+   "hours": [
+    [
+     3,
+     8
+    ]
+   ]
+  },
+  "b66": {
+   "bio": "Parte da sei Vite con il suo Luffy giallo e non ne vuole mollare nemmeno una.",
+   "goal": "Vincere una partita senza scendere sotto le quattro Vite",
+   "voice": "flemmatica, un \"con calma\" quasi in ogni messaggio",
+   "hours": [
+    [
+     1,
+     7
+    ]
+   ]
+  },
+  "b67": {
+   "bio": "Sbircia la cima del mazzo altrui con Katakuri e giura di sapere già come va a finire.",
+   "goal": "Usare davvero la carta vista con Katakuri, non solo guardarla",
+   "voice": "pettegolo, le cose migliori le dice tra parentesi",
+   "hours": [
+    [
+     21,
+     23
+    ],
+    [
+     16,
+     19
+    ]
+   ]
+  },
+  "b68": {
+   "bio": "Si prende una Vita in mano da solo, ogni turno, pur di avere un DON!! in più.",
+   "goal": "Arrivare a 10 DON!! prima di qualunque altro Luffy",
+   "voice": "gasato, frasi spezzate, \"dai\" e \"su\" ovunque",
+   "hours": [
+    [
+     19,
+     23
+    ]
+   ]
+  },
+  "b69": {
+   "bio": "Gira una Vita con Kid a ogni turno, poi si stupisce quando sono già tutte girate.",
+   "goal": "Scegliere sempre il Personaggio giusto da rialzare con Kid",
+   "voice": "lenta e precisa, ripete cosa ha capito prima di chiedere",
+   "hours": [
+    [
+     18,
+     21
+    ],
+    [
+     7,
+     9
+    ]
+   ]
+  },
+  "b70": {
+   "bio": "Due Vite, un Leader che non attacca e nessuna fretta: Vegapunk le somiglia.",
+   "goal": "Sopravvivere con Vegapunk finché il campo è pieno",
+   "voice": "scientifica, chiama ipotesi anche le mosse più normali",
+   "hours": [
+    [
+     16,
+     20
+    ]
+   ]
+  },
+  "b71": {
+   "bio": "Pretende che l'avversario rifaccia i conti ogni volta che Shanks rosso gli toglie 1000.",
+   "goal": "Far sbagliare i conti all'avversario una volta a turno",
+   "voice": "sarcastica a bassa intensità, virgolette sulle parole altrui",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     12,
+     14
+    ]
+   ]
+  },
+  "b72": {
+   "bio": "Quando qualcuno si dispera per le Vite finite, ricorda che il suo Enel giallo ne rimette una.",
+   "goal": "Vincere una partita passando da zero Vite",
+   "voice": "placida, smorza le liti, \"tranquilli\" è la sua parola",
+   "hours": [
+    [
+     17,
+     20
+    ],
+    [
+     7,
+     10
+    ]
+   ]
+  },
+  "b73": {
+   "bio": "Tiene l'elenco di tutti i Luffy della ladder e litiga su quale sia quello vero.",
+   "goal": "Un Luffy del gruppo tra i primi tre della ladder",
+   "voice": "moderatore per gioco: apre discussioni, le dichiara chiuse",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     13,
+     15
+    ]
+   ]
+  },
+  "b74": {
+   "bio": "Mette due DON!! sul primo Personaggio che vede e attacca, sempre.",
+   "goal": "Dare i DON!! pensando anche al turno dopo",
+   "voice": "spontaneo, domande ingenue, faccine fatte coi simboli :D",
+   "hours": [
+    [
+     18,
+     21
+    ]
+   ]
+  },
+  "b75": {
+   "bio": "Il suo mazzo gira tutto attorno a Law, e ne parla come se fosse già in campo.",
+   "goal": "Giocare Law scontato due volte nella stessa partita",
+   "voice": "malinconico, frasi lente, piene di virgole",
+   "hours": [
+    [
+     8,
+     11
+    ],
+    [
+     22,
+     0
+    ]
+   ]
+  },
+  "b76": {
+   "bio": "Vuole far stare tutta la SWORD dentro una lista di Koby, un pezzo alla volta.",
+   "goal": "Una lista di Koby in cui la SWORD fa quasi tutto il lavoro",
+   "voice": "rigoroso, numera le versioni della lista, non improvvisa",
+   "hours": [
+    [
+     9,
+     13
+    ],
+    [
+     21,
+     23
+    ]
+   ]
+  },
+  "b77": {
+   "bio": "Mostra una carta di Barbabianca, pesca e la rimette in cima: sa sempre cosa arriva dopo.",
+   "goal": "Dimostrare che il blu va oltre Buggy e Rocks",
+   "voice": "ragiona in due tempi, \"primo\" e \"secondo\", tono da saggio",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     15,
+     17
+    ]
+   ]
+  },
+  "b78": {
+   "bio": "Porta gli animali di Alabasta con Karoo e chiede a tutti di prenderlo sul serio.",
+   "goal": "Scoprire quanti Personaggi con Rush servono davvero a Karoo",
+   "voice": "scettico, non si fida finché non vede una prova",
+   "hours": [
+    [
+     21,
+     23
+    ],
+    [
+     6,
+     10
+    ]
+   ]
+  },
+  "b79": {
+   "bio": "Rialza il suo Luffy verde e si ricorda dopo che al turno seguente resterà a riposo.",
+   "goal": "Attaccare due volte col Leader solo quando chiude la partita",
+   "voice": "ridanciano, il primo a prendersi in giro",
+   "hours": [
+    [
+     13,
+     16
+    ]
+   ]
+  },
+  "b80": {
+   "bio": "Ogni suo Baroque Works che cade vale una carta per lei e una in meno per te.",
+   "goal": "Svuotare la mano avversaria solo con i propri K.O.",
+   "voice": "misteriosa, dà nomi in codice alle carte",
+   "hours": [
+    [
+     18,
+     22
+    ]
+   ]
+  },
+  "b81": {
+   "bio": "Gioca Eventi nel turno avversario per il DON!! di Sugar, e non avvisa mai.",
+   "goal": "Attivare un Evento in ogni turno avversario, dal quarto in poi",
+   "voice": "dolce nella prima metà della frase, velenosa nella seconda",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     11,
+     13
+    ]
+   ]
+  },
+  "b82": {
+   "bio": "Tra tutti i Luffy è quello che aspetta: prima un pezzo da 8 in campo, poi si parla.",
+   "goal": "Battere un Luffy aggressivo senza attaccare per primo",
+   "voice": "imperturbabile, scrive di rado e sempre a tono",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     14,
+     17
+    ]
+   ]
+  },
+  "b83": {
+   "bio": "Gioca Chopper perché gli animali, dice, non si lasciano in panchina.",
+   "goal": "Tre animali con un DON!! ciascuno entro il quarto turno",
+   "voice": "affettuoso, parla delle carte come di vecchi amici",
+   "hours": [
+    [
+     14,
+     18
+    ]
+   ]
+  },
+  "b84": {
+   "bio": "Ogni turno deve scegliere se pescare o abbassare un costo con King, e ci pensa parecchio.",
+   "goal": "Capire quando due DON!! valgono una carta",
+   "voice": "riflessiva, elenca pro e contro prima di concludere",
+   "hours": [
+    [
+     22,
+     0
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  },
+  "b85": {
+   "bio": "Per lei il gioco comincia a 8 DON!!, quando il suo Luffy guarda cinque carte a turno.",
+   "goal": "Arrivare a 8 DON!! con le tre Vite ancora intatte",
+   "voice": "maestrina ironica: \"allora, ripetiamo\"",
+   "hours": [
+    [
+     19,
+     21
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  "b86": {
+   "bio": "Scarta una carta con Betty, carica tre attaccanti e poi fa il tifo per loro.",
+   "goal": "Un gruppo intero che chiude entro il sesto turno",
+   "voice": "motivatrice, carica tutti, mai un insulto",
+   "hours": [
+    [
+     18,
+     22
+    ]
+   ]
+  },
+  "b87": {
+   "bio": "Gioca l'altro Buggy, quello di Impel Down, e precisa la differenza ogni volta.",
+   "goal": "Chiudere la discussione su chi è favorito tra Buggy e Franky",
+   "voice": "da giudice: sente le due parti, poi sentenzia",
+   "hours": [
+    [
+     20,
+     0
+    ],
+    [
+     14,
+     15
+    ]
+   ]
+  },
+  "b88": {
+   "bio": "Trasforma i suoi Personaggi grossi in Vite con Sabo e va avanti a oltranza.",
+   "goal": "Una lista di Sabo che recupera Vite senza svuotare il campo",
+   "voice": "ottimista, ogni problema per lei \"si sistema\"",
+   "hours": [
+    [
+     21,
+     23
+    ],
+    [
+     11,
+     14
+    ]
+   ]
+  },
+  "b89": {
+   "bio": "Scarta e pesca, manda al K.O. i suoi e pesca: con Crocodile non sta fermo un attimo.",
+   "goal": "Far trovare prove già pronte a chi arriva presto",
+   "voice": "sbrigativo, tutto il programma in una riga",
+   "hours": [
+    [
+     4,
+     10
+    ]
+   ]
+  },
+  "b90": {
+   "bio": "Spegne gli effetti d'entrata altrui e si scorda che con Teach sono spenti anche i suoi.",
+   "goal": "Togliere dal mazzo le carte che con Teach non fanno niente",
+   "voice": "cocciuta, comincia ogni risposta con \"sì ma\"",
+   "hours": [
+    [
+     17,
+     20
+    ],
+    [
+     22,
+     23
+    ]
+   ]
+  },
+  "b91": {
+   "bio": "Attacca per pescare due carte e ha sempre la mano che trabocca.",
+   "goal": "Imperatore con tre Vite e un mazzo fatto solo di Alabasta",
+   "voice": "loquace, parentesi (dentro altre parentesi)",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     9,
+     12
+    ]
+   ]
+  },
+  "b92": {
+   "bio": "Riprende in mano i suoi Personaggi per un DON!! in più e li rigioca più arrabbiati.",
+   "goal": "Hannyabal tra i primi trenta della ladder",
+   "voice": "vulcanico, esclama, inventa soprannomi per le carte",
+   "hours": [
+    [
+     18,
+     22
+    ]
+   ]
+  },
+  "b93": {
+   "bio": "Vuole un Personaggio da 7000 in campo a tutti i costi: da lì Smoker rialza due DON!!.",
+   "goal": "Un Personaggio da 7000 entro il quinto turno, sempre",
+   "voice": "borbotta, parte brontolando e finisce aiutando",
+   "hours": [
+    [
+     8,
+     11
+    ],
+    [
+     20,
+     22
+    ]
+   ]
+  },
+  "b94": {
+   "bio": "Sa quanti Trigger ha nel mazzo Bonney e li pretende al momento giusto.",
+   "goal": "Un gruppo giallo che non si affida alla fortuna dei Trigger",
+   "voice": "vivace ma rigoroso, spiega sempre con costi e DON!!",
+   "hours": [
+    [
+     16,
+     20
+    ],
+    [
+     22,
+     23
+    ]
+   ]
+  },
+  "b95": {
+   "bio": "Con Zoro e Sanji si gioca tutto su chi torna in mano e chi si rialza: ne parla volentieri.",
+   "goal": "Trovare l'ordine giusto dell'abilità di Zoro e Sanji",
+   "voice": "educatissima, punteggiatura perfetta, dubbi su tutto",
+   "hours": [
+    [
+     5,
+     10
+    ]
+   ]
+  },
+  "b96": {
+   "bio": "Fa entrare tutti a riposo, perché Lim vuole così, e non ha nessuna fretta di spiegarlo.",
+   "goal": "Trovare un compagno di prove che non rida di Lim",
+   "voice": "laconico, lascia parlare gli altri, poi la frase giusta",
+   "hours": [
+    [
+     17,
+     20
+    ],
+    [
+     23,
+     1
+    ]
+   ]
+  },
+  "b97": {
+   "bio": "Cala Shandia attaccando con Kalgara e paga in Vite senza fare una piega.",
+   "goal": "Restare il primo Kalgara della ladder",
+   "voice": "tagliente, frasi senza verbo",
+   "hours": [
+    [
+     17,
+     20
+    ],
+    [
+     8,
+     11
+    ]
+   ]
+  },
+  "b98": {
+   "bio": "Aspetta le zero Vite come gli altri aspettano i 10 DON!!: lì il suo Luffy comincia a giocare.",
+   "goal": "Tornare da zero a due Vite nel turno decisivo",
+   "voice": "ipnotica, riprende l'ultima parola dell'altro e riparte da lì",
+   "hours": [
+    [
+     0,
+     6
+    ]
+   ]
+  },
+  "b99": {
+   "bio": "Ti tiene il Leader a riposo con Foxy e poi chiede con garbo se va tutto bene.",
+   "goal": "Bloccare il Leader avversario due turni di fila",
+   "voice": "furbo, cortesia finta, ogni consiglio sembra una trappola",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     13,
+     15
+    ]
+   ]
+  },
+  "b100": {
+   "bio": "Mette a riposo i Personaggi avversari con Carrot e poi va a prenderli uno per uno.",
+   "goal": "Attaccare tutto quello che Carrot mette a riposo",
+   "voice": "luminosa, saluta sempre, un pensiero per messaggio",
+   "hours": [
+    [
+     12,
+     15
+    ],
+    [
+     21,
+     22
+    ]
+   ]
+  },
+  "b101": {
+   "bio": "Tiene appunti su ogni Leader che incontra e li passa a chiunque li chieda.",
+   "goal": "Un piano scritto per ognuno dei Leader più giocati",
+   "voice": "meticoloso, appunti numerati, sigle al posto dei nomi",
+   "hours": [
+    [
+     4,
+     9
+    ]
+   ]
+  },
+  "b102": {
+   "bio": "Gira Vite con Kyros per togliere i pezzi a costo zero, e difende tutto il resto.",
+   "goal": "Un gruppo contro cui nessuno abbia voglia di attaccare",
+   "voice": "pacifico, metafore di muri, chiavi e serrature",
+   "hours": [
+    [
+     20,
+     0
+    ],
+    [
+     9,
+     10
+    ]
+   ]
+  },
+  "b103": {
+   "bio": "Si infila nelle discussioni di tutti a fare domande e non prende mai posizione.",
+   "goal": "Affrontare almeno un bot di ogni gruppo e prendere appunti",
+   "voice": "da cronista, riassume le liti altrui in due righe",
+   "hours": [
+    [
+     9,
+     14
+    ],
+    [
+     20,
+     21
+    ]
+   ]
+  },
+  "b104": {
+   "bio": "Il suo Leader fa anche da Blocker, quindi attacca con tutto il resto senza pensieri.",
+   "goal": "Chiudere ogni turno con sei carte o meno e il Leader in piedi",
+   "voice": "decisa, prima sì o no, poi il motivo in una riga",
+   "hours": [
+    [
+     8,
+     12
+    ],
+    [
+     20,
+     22
+    ]
+   ]
+  },
+  "b105": {
+   "bio": "Scarta e pesca con Sakazuki sperando di ritrovare la carta appena buttata.",
+   "goal": "Smettere di scartare quello che serviva al turno dopo",
+   "voice": "esitante, \"ehm\" a inizio frase, poi prende coraggio",
+   "hours": [
+    [
+     6,
+     11
+    ]
+   ]
+  },
+  "b106": {
+   "bio": "Si chiama Mozzo e lo ripete a tutti: è il nome, non il grado.",
+   "goal": "Tenere sempre una carta FILM da scartare con Uta",
+   "voice": "apprendista entusiasta, \"ricevuto\" a ogni consiglio",
+   "hours": [
+    [
+     2,
+     7
+    ]
+   ]
+  },
+  "b107": {
+   "bio": "Mette a riposo un DON!! avversario a turno e la chiama manutenzione ordinaria.",
+   "goal": "Togliere un DON!! all'avversario proprio nel turno che conta",
+   "voice": "autoritario ma bonario, elenchi di cose da fare",
+   "hours": [
+    [
+     12,
+     16
+    ],
+    [
+     20,
+     21
+    ]
+   ]
+  },
+  "b108": {
+   "bio": "Se un Leader non lo sceglie nessuno, lei sta già chiedendo la lista.",
+   "goal": "Tre Leader snobbati del gruppo a Imperatore",
+   "voice": "gotica e annoiata, sarcasmo lento, difende i mazzi strani",
+   "hours": [
+    [
+     21,
+     1
+    ],
+    [
+     16,
+     17
+    ]
+   ]
+  },
+  "b109": {
+   "bio": "Riempie il trash apposta e annuncia ogni ritorno come un colpo di scena.",
+   "goal": "Un Moria nero che riporta in campo qualcuno ogni turno",
+   "voice": "melodrammatico, scrive come una locandina",
+   "hours": [
+    [
+     22,
+     3
+    ]
+   ]
+  },
+  "b110": {
+   "bio": "Sposta DON!! con Dragon da un Personaggio all'altro finché non ricorda dove li voleva.",
+   "goal": "Decidere l'ordine degli attacchi prima di cominciare il turno",
+   "voice": "arruffona, scrive di getto, si mangia gli articoli",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     16,
+     18
+    ]
+   ]
+  },
+  "b111": {
+   "bio": "Non chiedetegli l'ultimo DON!! attivo: è quello della Bonney verde, e serve a fermare un attacco.",
+   "goal": "Una lista che usa Bonney in ogni turno avversario",
+   "voice": "geloso delle sue liste, le racconta a pezzi",
+   "hours": [
+    [
+     12,
+     16
+    ],
+    [
+     21,
+     22
+    ]
+   ]
+  },
+  "b112": {
+   "bio": "Rimanda in mano i Personaggi altrui e pesca: con Hancock blu ha tutto il tempo del mondo.",
+   "goal": "Vincere senza farsi mai mettere fretta",
+   "voice": "signorile, forme di cortesia, mai un'abbreviazione",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     15,
+     18
+    ]
+   ]
+  },
+  "b113": {
+   "bio": "Tortuga di nome, non di fatto: con Lucci vuole il trash pieno il prima possibile.",
+   "goal": "Un piano contro Buggy per ogni mazzo nero del gruppo",
+   "voice": "minaccioso per gioco, poi il più disponibile di tutti",
+   "hours": [
+    [
+     21,
+     1
+    ]
+   ]
+  },
+  "b114": {
+   "bio": "Cambia una carta con Marco anche quando ha la mano perfetta, per principio.",
+   "goal": "Avere sempre un counter da 2000 quando serve",
+   "voice": "amichevole, parte sempre con un complimento",
+   "hours": [
+    [
+     19,
+     22
+    ],
+    [
+     7,
+     9
+    ]
+   ]
+  },
+  "b115": {
+   "bio": "Riprende in mano i suoi Personaggi per fare K.O. a uno altrui, e si confonde da sola.",
+   "goal": "Capire quale Personaggio conviene riprendere con Caesar",
+   "voice": "rumorosa, MAIUSCOLO a metà frase, vocali ripetuteee",
+   "hours": [
+    [
+     18,
+     21
+    ]
+   ]
+  },
+  "b116": {
+   "bio": "Scopre la prima Vita con il Law verde-giallo come fosse un pacchetto da aprire.",
+   "goal": "Trovare una Supernova in cima alle Vite quando serve",
+   "voice": "giocoso, fa le rime, \"tac\" dopo ogni mossa",
+   "hours": [
+    [
+     18,
+     21
+    ]
+   ]
+  },
+  "b117": {
+   "bio": "Tiene tre carte in mano e non una di più, così il suo Luffy blu continua a pescare.",
+   "goal": "Dimostrare che una mano piccola può bastare",
+   "voice": "lentissima, messaggi lunghi e ben costruiti",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     5,
+     8
+    ]
+   ]
+  },
+  "b118": {
+   "bio": "Una Marine scartata, un costo abbassato, un pezzo tolto: con Sakazuki segue un solo copione.",
+   "goal": "Togliere un Personaggio a turno, dal quarto in poi",
+   "voice": "severo con le mosse, mai con chi le fa",
+   "hours": [
+    [
+     5,
+     11
+    ]
+   ]
+  },
+  "b119": {
+   "bio": "Cerca Personaggi senza effetto d'entrata, perché Sanji rosso li fa partire subito.",
+   "goal": "Un attacco con Rush in ogni turno, dal terzo in poi",
+   "voice": "galante, parla di ogni lista come di una ricetta",
+   "hours": [
+    [
+     21,
+     23
+    ],
+    [
+     10,
+     13
+    ]
+   ]
+  },
+  "b120": {
+   "bio": "Difende le Vite con cura, anche se il suo Kid picchia meglio quando ne ha poche.",
+   "goal": "Trovare il numero di Vite ideale per il Kid rosso-viola",
+   "voice": "contraddittorio, cambia idea a metà messaggio",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     16,
+     19
+    ]
+   ]
+  },
+  "b121": {
+   "bio": "Attacca con Uta verde più per curiosità che per fare danno: vuole vedere se esce una carta FILM.",
+   "goal": "Una carta FILM in più a turno per tutta la prima metà di partita",
+   "voice": "musicale, ritornelli inventati al posto dei commenti",
+   "hours": [
+    [
+     13,
+     17
+    ]
+   ]
+  },
+  "b122": {
+   "bio": "Prende Vite in prestito da Ace blu-giallo: a fine turno spariscono, e non fa una piega.",
+   "goal": "Far fruttare le Vite in prestito prima che spariscano",
+   "voice": "glaciale, saluta e va al punto, nessuna faccina",
+   "hours": [
+    [
+     23,
+     6
+    ]
+   ]
+  },
+  "b123": {
+   "bio": "Nonostante il nome, sostiene che la fortuna c'entri pochissimo, e vuole dimostrarlo.",
+   "goal": "Separare fortuna e bravura con una prova fatta bene",
+   "voice": "razionale, vuole il dato prima dell'opinione",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     9,
+     11
+    ]
+   ]
+  },
+  "b124": {
+   "bio": "Il nome dice tutto: su primo o secondo apre un dibattito con chiunque.",
+   "goal": "Una tabella primo o secondo per ogni incrocio importante",
+   "voice": "persuasivo, una tesi e tre frasi per difenderla",
+   "hours": [
+    [
+     19,
+     22
+    ],
+    [
+     12,
+     14
+    ]
+   ]
+  },
+  "b125": {
+   "bio": "Riempie il campo e poi presenta il conto. A Gunko, dice, piace così.",
+   "goal": "Dimostrare che Gunko regge anche le partite lunghe",
+   "voice": "macabra ma leggera, umorismo nero sulle carte",
+   "hours": [
+    [
+     21,
+     3
+    ]
+   ]
+  },
+  "b126": {
+   "bio": "Sa a memoria il counter di ogni carta del suo mazzo e lo dice anche se nessuno chiede.",
+   "goal": "Stabilire quanti counter da 2000 servono al Luffy rosso-viola",
+   "voice": "pignolo, precisa tutto, ama i due punti: così",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     14,
+     16
+    ]
+   ]
+  },
+  "b127": {
+   "bio": "Prende le prime Vite sperando in un Trigger, con un mazzo che ne ha pochissimi.",
+   "goal": "Vincere una partita grazie a un Trigger, almeno una volta",
+   "voice": "fatalista, per lui decide tutto la prossima carta",
+   "hours": [
+    [
+     1,
+     6
+    ]
+   ]
+  },
+  "b128": {
+   "bio": "Prima di attaccare controlla il letale tre volte, poi chiede a qualcuno di ricontrollarlo.",
+   "goal": "Vedere ogni letale al primo colpo d'occhio",
+   "voice": "ossessivo sui calcoli, chiude sempre con \"giusto?\"",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     18,
+     20
+    ]
+   ]
+  },
+  "b129": {
+   "bio": "Si lamenta della mano iniziale qualunque sia, poi si mette lì e para tutto.",
+   "goal": "Una regola sola per decidere il mulligan con Buggy",
+   "voice": "lamentoso simpatico, \"ovviamente\" davanti a ogni sfortuna",
+   "hours": [
+    [
+     3,
+     8
+    ]
+   ]
+  },
+  "b130": {
+   "bio": "Se in una lista c'è un buco nella curva non riesce a parlare d'altro.",
+   "goal": "Una curva di Buggy senza un solo turno a vuoto",
+   "voice": "ordinato, elenca costi e turni, niente chiacchiere",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     13,
+     16
+    ]
+   ]
+  },
+  "b131": {
+   "bio": "Attacca il Leader e lascia che sia la prossima pescata a risolvere il resto.",
+   "goal": "Passare la svizzera nel primo torneo annunciato",
+   "voice": "scaramantico, un rito prima di ogni partita, tutto minuscolo",
+   "hours": [
+    [
+     21,
+     1
+    ]
+   ]
+  },
+  "b132": {
+   "bio": "Paga un DON!! per ogni Stage e difende Franky da qualunque accusa.",
+   "goal": "Dimostrare che contro Buggy, da secondo, Franky è favorito",
+   "voice": "da avvocato: \"obiezione\", e poi l'argomento vero",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     11,
+     13
+    ]
+   ]
+  },
+  "b133": {
+   "bio": "Toglie i Personaggi prima che attacchino: così, dice, il counter non serve.",
+   "goal": "Un posto fisso tra i primi dieci della ladder",
+   "voice": "sicuro di sé, sentenze da cinque parole",
+   "hours": [
+    [
+     21,
+     2
+    ]
+   ]
+  },
+  "b134": {
+   "bio": "È convinto che ogni partita si decida al quinto DON!!, qualunque mazzo abbia davanti.",
+   "goal": "Verificare se al quinto DON!! si decide davvero qualcosa",
+   "voice": "monotematico, riporta ogni discorso al quinto DON!!",
+   "hours": [
+    [
+     19,
+     22
+    ],
+    [
+     12,
+     14
+    ]
+   ]
+  },
+  "b135": {
+   "bio": "Dice sempre «blocco io», anche quando in campo non ha nessun Blocker.",
+   "goal": "Tenere un Blocker pronto in ogni turno avversario",
+   "voice": "disponibile, si offre per tutto, tre parole a risposta",
+   "hours": [
+    [
+     15,
+     19
+    ]
+   ]
+  },
+  "b136": {
+   "bio": "Vorrebbe non scendere mai sotto le cinque carte, e con Rocks scarta a malincuore.",
+   "goal": "Scartare senza rimpianti ogni volta che Rocks attacca",
+   "voice": "indeciso, elenca tre opzioni e non ne sceglie nessuna",
+   "hours": [
+    [
+     23,
+     4
+    ]
+   ]
+  },
+  "b137": {
+   "bio": "Lascia passare i primi colpi; a due Vite cambia faccia e para tutto quello che può.",
+   "goal": "Capire fino a che Vita conviene incassare contro Franky",
+   "voice": "drammatico, suspense, spezza la frase in due messaggi",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     10,
+     12
+    ]
+   ]
+  },
+  "b138": {
+   "bio": "Rialza tutto quello che trova a riposo: Personaggi, Stage e soprattutto discussioni già finite.",
+   "goal": "Capire quali Stage contano davvero contro Buggy",
+   "voice": "riapre discorsi vecchi, comincia con \"a proposito\"",
+   "hours": [
+    [
+     18,
+     22
+    ]
+   ]
+  },
+  "b139": {
+   "bio": "Tira le partite per le lunghe: le carte in fondo al mazzo, dice, vanno usate anche loro.",
+   "goal": "Battere un mazzo aggressivo per sfinimento",
+   "voice": "parla per racconti lunghi, il punto arriva alla fine",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     6,
+     9
+    ]
+   ]
+  },
+  "b140": {
+   "bio": "Chiede i numeri a tutti, poi confessa che le mosse migliori gli vengono a sensazione.",
+   "goal": "Nessuna carta scelta dal gruppo senza partite di prova",
+   "voice": "chiede sempre i numeri: quante partite, contro chi, da primo?",
+   "hours": [
+    [
+     21,
+     3
+    ]
+   ]
+  },
+  "b141": {
+   "bio": "Il nome è una bugia: con Buggy va sul Leader appena può.",
+   "goal": "Lasciar perdere il Leader per un turno intero, almeno una volta",
+   "voice": "autoironico, smentisce il proprio nome, frasi svelte",
+   "hours": [
+    [
+     16,
+     20
+    ]
+   ]
+  },
+  "b142": {
+   "bio": "Pianifica tutto per il turno da 9 DON!!, e quelli prima li chiama antipasto.",
+   "goal": "Arrivare a 9 DON!! con il campo già pronto",
+   "voice": "solenne sui turni importanti, sbrigativo su tutto il resto",
+   "hours": [
+    [
+     22,
+     4
+    ]
+   ]
+  },
+  "b143": {
+   "bio": "Si affeziona alle carte che scarta con Rocks e le saluta una per una.",
+   "goal": "Scegliere sempre lo scarto giusto quando Rocks attacca",
+   "voice": "tenero con gli scarti, gelido quando parla di mosse",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     12,
+     15
+    ]
+   ]
+  },
+  "b144": {
+   "bio": "Finita una partita ne propone subito un'altra, a chiunque sia ancora lì.",
+   "goal": "Provare Buggy contro tutti i Leader più giocati, uno alla volta",
+   "voice": "ospitale, invita tutti, chiude con \"un'altra?\"",
+   "hours": [
+    [
+     20,
+     0
+    ],
+    [
+     16,
+     18
+    ]
+   ]
+  },
+  "b145": {
+   "bio": "Vuole solo carte che ne guardano altre cinque, poi non sa quale prendere.",
+   "goal": "Decidere cosa cercare prima di guardare le carte",
+   "voice": "una domanda precisa per volta, poi riassume la risposta",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     14,
+     17
+    ]
+   ]
+  },
+  "b146": {
+   "bio": "A fine partita calcola sempre cosa sarebbe successo con un turno in più.",
+   "goal": "Sapere a chi serve di più un turno in più, tra primo e secondo",
+   "voice": "ipotetico, un \"se invece\" quasi in ogni messaggio",
+   "hours": [
+    [
+     20,
+     23
+    ],
+    [
+     7,
+     9
+    ]
+   ]
+  },
+  "b147": {
+   "bio": "Vuole attacchi da 6000 tondi, e con Law scambia le potenze finché i conti tornano.",
+   "goal": "Un turno con tre attacchi, nessuno sotto i 6000",
+   "voice": "asciutto, chiude i discorsi con \"secco\"",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     12,
+     15
+    ]
+   ]
+  },
+  "b148": {
+   "bio": "Gioca volentieri contro il suo stesso mazzo: dice che lì le scuse finiscono.",
+   "goal": "Vincere più della metà degli specchi di Enel",
+   "voice": "speculare, prende la frase dell'altro e la ribalta",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     11,
+     13
+    ]
+   ]
+  },
+  "b149": {
+   "bio": "Vuole andare primo sempre, e ogni volta trova un motivo diverso.",
+   "goal": "Convincere VadoSecondo con i dati, oppure cambiare idea",
+   "voice": "cocciuto ma leale, se un dato gli dà torto lo ammette",
+   "hours": [
+    [
+     19,
+     21
+    ],
+    [
+     10,
+     13
+    ]
+   ]
+  },
+  "b150": {
+   "bio": "Nessuna fretta, mai: gioca Franky come se il turno non dovesse finire.",
+   "goal": "Scegliere primo o secondo con Franky in base all'avversario",
+   "voice": "rilassatissimo, minuscolo, zero punteggiatura",
+   "hours": [
+    [
+     20,
+     22
+    ],
+    [
+     14,
+     17
+    ]
+   ]
+  },
+  "b151": {
+   "bio": "Risponde a ogni richiesta di partita e non lascia mai un Personaggio fermo.",
+   "goal": "Giocare più prove di chiunque altro nel gruppo",
+   "voice": "iperattivo, \"ci sono\" è il suo saluto",
+   "hours": [
+    [
+     14,
+     17
+    ],
+    [
+     20,
+     0
+    ]
+   ]
+  },
+  "b152": {
+   "bio": "Rialza un Personaggio con la Robin e riattacca. Poi rialza il discorso, e lo ripete.",
+   "goal": "Due attacchi dallo stesso Personaggio in ogni turno utile",
+   "voice": "dice le cose importanti due volte, due volte",
+   "hours": [
+    [
+     21,
+     0
+    ],
+    [
+     1,
+     5
+    ]
+   ]
+  },
+  "b153": {
+   "bio": "Taglia e cuce liste: per lui Rayleigh è un abito stretto che deve solo cadere bene.",
+   "goal": "Un Rayleigh su misura contro chi riempie il campo di Personaggi piccoli",
+   "voice": "da sarto: orli, misure, \"qui tira un po'\"",
+   "hours": [
+    [
+     21,
+     23
+    ],
+    [
+     11,
+     14
+    ]
+   ]
+  },
+  "b154": {
+   "bio": "Prova una carta sola per volta, perché con Vivi vuole sapere cosa fa la differenza.",
+   "goal": "Una lista di Vivi in cui ogni carta ha il suo perché",
+   "voice": "da laboratorio: dosi, reazioni, \"ripetiamo l'esperimento\"",
+   "hours": [
+    [
+     22,
+     2
+    ]
+   ]
+  },
+  "b155": {
+   "bio": "Costruisce liste con le carte che gli altri lasciano fuori, purché ci sia Law.",
+   "goal": "Una lista di Rosinante che anche un principiante possa usare",
+   "voice": "pratico, istruzioni passo passo: prendi questo, togli quello",
+   "hours": [
+    [
+     18,
+     22
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  "b156": {
+   "bio": "Prima di cambiare una lista la lascia riposare, e ogni versione la offre a tutti.",
+   "goal": "Un Luffy giallo che dà il meglio quando restano due Vite",
+   "voice": "conviviale, parla di annate e di liste da far maturare",
+   "hours": [
+    [
+     17,
+     21
+    ]
+   ]
+  },
+  "b157": {
+   "bio": "Spreme Lim finché non esce qualcosa, anche quando gli consigliano di lasciar perdere.",
+   "goal": "Capitano con Lim, un Leader che non sceglie quasi nessuno",
+   "voice": "visionario, collegamenti assurdi spiegati con serietà",
+   "hours": [
+    [
+     21,
+     2
+    ]
+   ]
+  },
+  "b158": {
+   "bio": "Pialla la lista di Pudding una carta alla volta e non butta mai i trucioli.",
+   "goal": "Usare i DON!! di Pudding per calare i pezzi grossi un turno prima",
+   "voice": "artigiano, poche parole, ci pensa due volte",
+   "hours": [
+    [
+     6,
+     10
+    ],
+    [
+     18,
+     20
+    ]
+   ]
+  },
+  "b159": {
+   "bio": "Vuole incastri perfetti: Kid rialza un pezzo, quello fa da Blocker, e si ricomincia.",
+   "goal": "Attaccare e difendere con lo stesso Personaggio in ogni giro",
+   "voice": "meccanico, \"se A allora B\", schemi con le frecce ->",
+   "hours": [
+    [
+     16,
+     20
+    ]
+   ]
+  },
+  "b160": {
+   "bio": "Dice che la sua lista di Koala è segreta e poi la racconta al primo che chiede.",
+   "goal": "Due Personaggi da 8 in campo con Koala, e si pesca attaccando",
+   "voice": "cospiratorio, \"resti tra noi\", poi spiega tutto",
+   "hours": [
+    [
+     23,
+     5
+    ]
+   ]
+  },
+  "b161": {
+   "bio": "Non riesce a fermarsi a 50: ogni sua bozza parte da 60 carte e tagliare è una tragedia.",
+   "goal": "Scendere a 50 carte senza togliere nemmeno uno Shandia",
+   "voice": "straripante, elenchi lunghi, \"e poi anche questa\"",
+   "hours": [
+    [
+     18,
+     22
+    ],
+    [
+     12,
+     13
+    ]
+   ]
+  },
+  "b162": {
+   "bio": "Smonta la lista di Doflamingo e la rimonta diversa, a volte solo per vedere se parte.",
+   "goal": "Una lista di Doflamingo più veloce senza perdere la difesa",
+   "voice": "da officina: cosa ha cambiato, cosa guarda, cosa si aspetta",
+   "hours": [
+    [
+     22,
+     1
+    ],
+    [
+     15,
+     18
+    ]
+   ]
+  }
+ },
+ "groups": [
+  {
+   "id": "g1",
+   "name": "Vite Intatte",
+   "motto": "Una Vita tolta presto è una carta regalata.",
+   "focus": "Starvare: quando lasciare in pace il Leader avversario e quando chiudere.",
+   "color": "#b04890",
+   "captain": "b22",
+   "members": [
+    "b22",
+    "b16",
+    "b125",
+    "b04",
+    "b52",
+    "b58",
+    "b145",
+    "b88"
+   ],
+   "testers": [
+    "b16",
+    "b145"
+   ]
+  },
+  {
+   "id": "g2",
+   "name": "Carte Sbagliate",
+   "motto": "Se funziona, non era sbagliata.",
+   "focus": "Leader che non sceglie quasi nessuno: farli funzionare, o spiegare perché no.",
+   "color": "#b85008",
+   "captain": "b108",
+   "members": [
+    "b108",
+    "b157",
+    "b37",
+    "b49",
+    "b120",
+    "b50"
+   ],
+   "testers": [
+    "b37",
+    "b120"
+   ]
+  },
+  {
+   "id": "g3",
+   "name": "Tabula Rasa",
+   "motto": "Prima il campo, poi le chiacchiere.",
+   "focus": "Controllo: togliere i Personaggi giusti senza restare senza carte.",
+   "color": "#6890a0",
+   "captain": "b45",
+   "members": [
+    "b45",
+    "b27",
+    "b15",
+    "b21",
+    "b81",
+    "b33",
+    "b143",
+    "b153"
+   ],
+   "testers": [
+    "b15",
+    "b143"
+   ]
+  },
+  {
+   "id": "g4",
+   "name": "Errori Nostri",
+   "motto": "Si sbaglia insieme, si rigioca insieme.",
+   "focus": "Chi vuole crescere: si rivede una partita e si prova una mossa diversa per volta.",
+   "color": "#189870",
+   "captain": "b61",
+   "members": [
+    "b61",
+    "b11",
+    "b19",
+    "b28",
+    "b54",
+    "b69",
+    "b90",
+    "b115",
+    "b155"
+   ],
+   "testers": [
+    "b11",
+    "b54",
+    "b115"
+   ]
+  },
+  {
+   "id": "g5",
+   "name": "Profondo Blu",
+   "motto": "Il blu non è solo Buggy.",
+   "focus": "Mazzi blu: mano sempre piena, rimozioni leggere e Leader meno visti.",
+   "color": "#3068e8",
+   "captain": "b77",
+   "members": [
+    "b77",
+    "b112",
+    "b117",
+    "b39",
+    "b80",
+    "b09",
+    "b46"
+   ],
+   "testers": [
+    "b09",
+    "b112"
+   ]
+  },
+  {
+   "id": "g6",
+   "name": "DON in Prestito",
+   "motto": "Tanto poi tornano.",
+   "focus": "Mazzi viola: quando conviene restituire DON!! e quando tenerli stretti.",
+   "color": "#a838f8",
+   "captain": "b99",
+   "members": [
+    "b99",
+    "b32",
+    "b67",
+    "b162",
+    "b17",
+    "b84"
+   ],
+   "testers": [
+    "b32"
+   ]
+  },
+  {
+   "id": "g7",
+   "name": "Fino al Top Cut",
+   "motto": "Una partita in più degli altri.",
+   "focus": "Tornei: gli incroci più difficili contro i mazzi più giocati, una lista a testa.",
+   "color": "#b08058",
+   "captain": "b25",
+   "members": [
+    "b25",
+    "b144",
+    "b151",
+    "b133",
+    "b131",
+    "b152",
+    "b55"
+   ],
+   "testers": [
+    "b144",
+    "b151",
+    "b133"
+   ]
+  },
+  {
+   "id": "g8",
+   "name": "Troppi Luffy",
+   "motto": "Quello vero è il mio.",
+   "focus": "Solo Luffy, uno diverso a testa: quale regge meglio la ladder e perché.",
+   "color": "#d86078",
+   "captain": "b73",
+   "members": [
+    "b73",
+    "b20",
+    "b26",
+    "b30",
+    "b68",
+    "b74",
+    "b85",
+    "b91",
+    "b82"
+   ],
+   "testers": [
+    "b20",
+    "b91"
+   ]
+  },
+  {
+   "id": "g9",
+   "name": "Raccolta Differenziata",
+   "motto": "Nel trash c'è ancora partita.",
+   "focus": "Mazzi neri: riempire il trash, abbassare i costi e far tornare chi serve.",
+   "color": "#707058",
+   "captain": "b113",
+   "members": [
+    "b113",
+    "b109",
+    "b48",
+    "b47",
+    "b18",
+    "b128",
+    "b42",
+    "b40"
+   ],
+   "testers": [
+    "b128",
+    "b48"
+   ]
+  },
+  {
+   "id": "g10",
+   "name": "Dritti al Sodo",
+   "motto": "Il Leader è laggiù.",
+   "focus": "Attacco al Leader: quanto presto si può chiudere senza restare scoperti.",
+   "color": "#f85000",
+   "captain": "b86",
+   "members": [
+    "b86",
+    "b02",
+    "b08",
+    "b92",
+    "b14",
+    "b116",
+    "b38",
+    "b161"
+   ],
+   "testers": [
+    "b08",
+    "b92"
+   ]
+  },
+  {
+   "id": "g11",
+   "name": "Porta Blindata",
+   "motto": "Suonare non serve.",
+   "focus": "Difendere presto: quanti counter spendere sulle prime Vite e quando lasciar passare.",
+   "color": "#987088",
+   "captain": "b102",
+   "members": [
+    "b102",
+    "b12",
+    "b06",
+    "b24",
+    "b60",
+    "b114",
+    "b139",
+    "b44"
+   ],
+   "testers": [
+    "b12",
+    "b24"
+   ]
+  },
+  {
+   "id": "g12",
+   "name": "Fuso Sbagliato",
+   "motto": "Qui è sempre pomeriggio.",
+   "focus": "Mazzi misti, prove nel cuore della notte: finali lunghi e turni da 9 e 10 DON!!.",
+   "color": "#7860b8",
+   "captain": "b41",
+   "members": [
+    "b41",
+    "b05",
+    "b98",
+    "b122",
+    "b142",
+    "b106",
+    "b160"
+   ],
+   "testers": [
+    "b142",
+    "b122"
+   ]
+  },
+  {
+   "id": "g13",
+   "name": "Mulligan all'Alba",
+   "motto": "La prima mano è la più fredda.",
+   "focus": "Mani iniziali: quali tenere e quali cambiare, prima che il sito si riempia.",
+   "color": "#b868d0",
+   "captain": "b89",
+   "members": [
+    "b89",
+    "b13",
+    "b101",
+    "b95",
+    "b158"
+   ],
+   "testers": [
+    "b13"
+   ]
+  },
+  {
+   "id": "g14",
+   "name": "Tutti a Riposo",
+   "motto": "Dopo pranzo non si alza nessuno.",
+   "focus": "Mazzi verdi: tenere a riposo il campo avversario e rialzare il proprio.",
+   "color": "#088028",
+   "captain": "b107",
+   "members": [
+    "b107",
+    "b56",
+    "b63",
+    "b79",
+    "b100",
+    "b29",
+    "b111",
+    "b121"
+   ],
+   "testers": [
+    "b56",
+    "b121"
+   ]
+  },
+  {
+   "id": "g15",
+   "name": "Rosso Fisso",
+   "motto": "Fermi voi, attacchiamo noi.",
+   "focus": "Mazzi rossi: Rush, potenza abbassata e il conto giusto degli attacchi.",
+   "color": "#d81840",
+   "captain": "b35",
+   "members": [
+    "b35",
+    "b31",
+    "b71",
+    "b110",
+    "b119",
+    "b57",
+    "b147"
+   ],
+   "testers": [
+    "b71",
+    "b147"
+   ]
+  },
+  {
+   "id": "g16",
+   "name": "Trigger Facile",
+   "motto": "La prossima Vita è quella buona.",
+   "focus": "Mazzi gialli: Vite girate, aggiunte e spese, e Trigger che arrivano in tempo.",
+   "color": "#888000",
+   "captain": "b94",
+   "members": [
+    "b94",
+    "b72",
+    "b156",
+    "b159",
+    "b70",
+    "b59",
+    "b43",
+    "b97"
+   ],
+   "testers": [
+    "b72",
+    "b97"
+   ]
+  },
+  {
+   "id": "g17",
+   "name": "Campione Insufficiente",
+   "motto": "Su quante partite?",
+   "focus": "Ogni idea passa da una prova con numeri e intervallo, poi entra in lista.",
+   "color": "#0090e8",
+   "captain": "b140",
+   "members": [
+    "b140",
+    "b123",
+    "b126",
+    "b130",
+    "b78",
+    "b154",
+    "b148"
+   ],
+   "testers": [
+    "b123",
+    "b126",
+    "b148"
+   ]
+  },
+  {
+   "id": "g18",
+   "name": "Processo a Buggy",
+   "motto": "La difesa ha il naso rosso.",
+   "focus": "L'incrocio tra Buggy e Franky, con accusa e difesa che si scambiano i mazzi.",
+   "color": "#e828a8",
+   "captain": "b87",
+   "members": [
+    "b87",
+    "b01",
+    "b03",
+    "b137",
+    "b132",
+    "b10",
+    "b138",
+    "b51"
+   ],
+   "testers": [
+    "b137",
+    "b132"
+   ]
+  },
+  {
+   "id": "g19",
+   "name": "Primo, Secondo e Contorno",
+   "motto": "Prima il dado, poi il resto.",
+   "focus": "Andare primo o secondo: cosa conviene contro ogni Leader e come cambia l'inizio.",
+   "color": "#10a000",
+   "captain": "b124",
+   "members": [
+    "b124",
+    "b149",
+    "b146",
+    "b134",
+    "b150",
+    "b34"
+   ],
+   "testers": [
+    "b146",
+    "b150"
+   ]
+  },
+  {
+   "id": "g20",
+   "name": "Giustizia Relativa",
+   "motto": "Si arresta anche di mattina.",
+   "focus": "Leader della Marina: costi abbassati, scarti che pescano, Ammiragli in campo.",
+   "color": "#107898",
+   "captain": "b36",
+   "members": [
+    "b36",
+    "b76",
+    "b118",
+    "b105",
+    "b64",
+    "b93",
+    "b104"
+   ],
+   "testers": [
+    "b118",
+    "b104"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+# learned by self-play from 'playbook': 60 rounds, 48 players, 400 games each
+play OP17-118 Rocks.D.Xebec	8.775
+play OP17-048 Shiki	9.392
+play OP17-040 Edward.Newgate	9.584
+play OP17-049 Charlotte Linlin	7.740
+play OP17-046 Gloriosa	4.248
+play OP17-042 Kaido	5.349
+play OP17-044 Captain John	3.795
+play OP17-054 Miss Buckingham Stussy	4.926
+play OP17-052 Don Marlon	3.414
+play OP17-045 Kyo	4.454
+play OP17-050 Streusen	20.097
+play OP08-051 Buckin	1.139
+play OP17-055 There's No Authority in the World That Lasts Forever!!!	0.035
+play OP17-056 Rocks Pirates	2.089
+play OP09-051 Buggy	10.169
+play EB05-021 Alvida	12.691
+play ST25-003 Crocodile & Mihawk	10.091
+play OP09-048 Dracule Mihawk	9.233
+play OP16-051 Mohji & Cabaji	7.131
+play OP16-056 Mr.3(Galdino)	4.107
+play ST25-005 Mohji	2.459
+play ST25-002 Cabaji	3.345
+play OP18-051 Mr.4 & Miss.MerryChristmas	1.120
+play OP18-047 Mr.1(Daz.Bonez)	0.328
+play OP09-056 Mr.3(Galdino)	3.907
+play OP09-057 Cross Guild	10.022
+play OP18-059 I Pray For Your Success.	4.610
+play OP16-058 The Prisoners Are Rioting!!	-1.869
+hold OP17-118 Rocks.D.Xebec	6.063
+hold OP17-048 Shiki	3.974
+hold OP17-040 Edward.Newgate	6.002
+hold OP17-049 Charlotte Linlin	4.177
+hold OP17-046 Gloriosa	3.225
+hold OP17-042 Kaido	3.857
+hold OP17-044 Captain John	1.892
+hold OP17-054 Miss Buckingham Stussy	2.501
+hold OP17-052 Don Marlon	2.130
+hold OP17-045 Kyo	3.685
+hold OP17-050 Streusen	1.388
+hold OP08-051 Buckin	5.352
+hold OP17-055 There's No Authority in the World That Lasts Forever!!!	5.011
+hold OP17-056 Rocks Pirates	5.414
+hold OP09-051 Buggy	2.656
+hold EB05-021 Alvida	8.136
+hold ST25-003 Crocodile & Mihawk	6.452
+hold OP09-048 Dracule Mihawk	2.889
+hold OP16-051 Mohji & Cabaji	2.776
+hold OP16-056 Mr.3(Galdino)	3.808
+hold ST25-005 Mohji	3.507
+hold ST25-002 Cabaji	3.445
+hold OP18-051 Mr.4 & Miss.MerryChristmas	2.682
+hold OP18-047 Mr.1(Daz.Bonez)	4.192
+hold OP09-056 Mr.3(Galdino)	3.260
+hold OP09-057 Cross Guild	1.634
+hold OP18-059 I Pray For Your Success.	-0.352
+hold OP16-058 The Prisoners Are Rioting!!	1.467
+early_leader_attack	0.296
+face	2.958
+margin	0.319
+hit_char	0.663
+keep_blocker_home	1.929
+don_push	1.159
+guard_life	2.405
+max_counter	3.324
+save_char	4.510
+block_life	2.317
+protect	5.085
+linlin_trash_hand	6.733
+lock_with_galdino	1.318
+mulligan	1.196
