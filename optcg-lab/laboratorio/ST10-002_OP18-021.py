@@ -57,3 +57,13 @@ third_trial = {"oggi": {}, "piano-corretto-giuro-fermo": {"plan": corrected(True
 if __name__ == "__main__": json.dump(third_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".3.json", "w"), indent=1, ensure_ascii=False)
 if __name__ == "__main__": json.dump(second_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".2.json", "w"), indent=1, ensure_ascii=False)
 if __name__ == "__main__": json.dump(arms, open(os.path.splitext(os.path.abspath(__file__))[0] + ".json", "w"), indent=1, ensure_ascii=False)
+# fourth trial: does Franky gain by being on 6 DON!!, or on 8 with Giant ready, when the 10-cost Luffy may come? Only a Luffy who really plays the combo can tell: the bot as it is, plus the combo in the right order and nothing else
+def combo(first): # first: he comes down before any attack, so that Giant has nothing to answer to
+    w = {"foeDon": 7, "hand": [NIKA, ROBIN], "don": {"min": 10}, "active": {"min": 10}}
+    return [t("the DON!! of the Leader waits for the 10-cost Luffy", {"hand": [NIKA, ROBIN], "foeDon": 7, "don": {"min": 10}}, {"act:" + LEAD: -30}), t("against 7 or more DON!!, with Robin in hand: the 10-cost Luffy", dict(w, **({} if first else {"canAttack": False})), {"put:" + NIKA: 34}, **({} if first else {"save": dict(card=NIKA, don=10, by=30)})),
+        t("then the DON!! of the Leader", {"hand": [ROBIN], "don": {"max": 0}}, {"act:" + LEAD: 30}), t("then Robin at once, before an attack lets Franky give DON!! back", {"hand": [ROBIN], "don": {"min": 1, "max": 4, "behind": 6}}, {"put:" + ROBIN: 34})]
+own_giant = f("Never end on 9 or more DON!! with Giant in hand: on 8, with a DON!! active for it, and Giant on the first attack", {"foeDon": 7, "hand": ["OP09-078"]}, purse=dict(max=6, by=2, worth=0.1, rescue=dict(card="OP09-078", max=8, by=8)))
+giants = {"-franky-sei-o-otto": [modes["giant-a"]], "-franky-giant-pronto": [modes["giant-r"]], "-franky-solo-con-giant": [own_giant]}
+# the combo without attacking first lost to the bot as it is in development (38% v 50% on 80 games), after the attacks it did not (51%): the Luffy of the trial attacks first
+fourth_trial = {"oggi": {}, "combo": {"plan": combo(False)}, **{"combo" + k: {"plan": combo(False), "foePlan": v} for k, v in giants.items()}}
+if __name__ == "__main__": json.dump(fourth_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".4.json", "w"), indent=1, ensure_ascii=False)
