@@ -41,3 +41,6 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 ## Risultati del setaccio
 
 - **Dado: fuori.** 50,7% (49,9–51,6) su 4.000 partite con la rete sola, sotto il 51% scritto prima. La scelta cambia chi comincia solo in 12 incroci su 33 e il guadagno atteso dalla tabella era circa un punto. Non si ritenta stanotte.
+- **Difesa: dentro.** 52,5% (49,1–55,9) su 400 partite; 2,2 volte le domande alla rete.
+- **Risposta: fuori.** `late=6` da solo 50,5% (47,0–54,0) su 400 partite, il doppio delle domande.
+- **Rete G: non c'è.** Sta sul computer della chat dello studio, che per caricarla sul sito aspetta il sì dell'utente. Se arriva dopo, si prova a parte. (Il 51,0% misurato va da 49,7 a 52,3: non dimostrato.)
