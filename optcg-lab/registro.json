@@ -70,23 +70,23 @@
   {
    "chi": "OP09-001",
    "contro": "OP11-022",
-   "nome": "starve-big",
-   "stato": "da provare col bot forte",
-   "nota": "+14,0 con la rete sola"
+   "nome": "big-001-022",
+   "stato": "nei bot",
+   "nota": "+11,0 (2,6-19,4) al livello massimo"
   },
   {
    "chi": "OP09-081",
    "contro": "ST21-001",
    "nome": "starve-big",
-   "stato": "da provare col bot forte",
-   "nota": "+7,5 con la rete sola"
+   "stato": "scartato",
+   "nota": "-1,0 (-7,8/+5,8) al livello massimo"
   },
   {
    "chi": "OP11-022",
    "contro": "OP11-022",
    "nome": "starve-6",
-   "stato": "da provare col bot forte",
-   "nota": "+7,0 con la rete sola"
+   "stato": "scartato",
+   "nota": "+3,5 (-1,7/+8,7) al livello massimo: non dimostrato"
   },
   {
    "chi": "OP11-022",
