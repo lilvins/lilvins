@@ -13,7 +13,7 @@ for h, f, v in jobs:
     t = time.time(); run = []; parts = [f"{here}/runs/{phase}/{name}.{i}.jsonl" for i in range(N)]
     for i, p in enumerate(parts):
         if whole(p, len(range(i, games, N))): continue
-        run.append(subprocess.Popen([here + "/run.sh", "starve.ts", h, f, str(games), S[f"{name}.{phase}"], os.path.abspath(v) if v else here + "/.work/none.json"], env={**os.environ, "LOG": "1", "SHARD": f"{i}/{N}"}, stdout=open(p, "w")))
+        run.append(subprocess.Popen([here + "/run.sh", "starve.ts", h, f, str(games), S[f"{name}.{phase}"], os.path.abspath(v) if v else here + "/.work/none.json"], env={**os.environ, "LOG": os.environ.get("LOG", "1"), "SHARD": f"{i}/{N}"}, stdout=open(p, "w")))
     if any([p.wait() for p in run]): sys.exit(f"{name}: a part failed")
     rows = [json.loads(l) for p in parts for l in open(p)]; bad = sum("error" in r for r in rows)
     if len(rows) != games: sys.exit(f"{name}: {len(rows)} games of {games}")
