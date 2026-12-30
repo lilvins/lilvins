@@ -209,6 +209,7 @@ class World:
         """What this bot would like to try: something asked in the chat, an idea of somebody else with the same Leader, a change seen in a real list, a plan."""
         r = self.r; mine = b["cards"]; seen = {i["id"] for i in self.ideas if b["id"] in i["tried"] and i["state"] != "aperta"}
         for a in self.asks:
+            if a["who"] == b["id"] and a.get("plan") in b["plans"] and self.proven(b, a["plan"]): self.asks.remove(a); break # it plays that way already: the two sides of the trial would be the same bot
             if a["who"] == b["id"]: self.asks.remove(a); return self.idea(b, a.get("change"), a.get("plan"), a.get("why"), "chiesto in chat")
         for i in sorted(self.ideas, key=lambda i: -i["sum"]):
             if i["leader"] == b["leader"] and i["id"] not in seen and i["state"] in ("aperta", "buona") and i["n"] and b["id"] not in i["holders"] and (i["change"] is None or changed(mine, i["change"])) and (i["plan"] is None or i["plan"] not in b["plans"]) and r.random() < 0.6: return i
@@ -279,7 +280,7 @@ class World:
         if b["id"] in i["holders"]: return
         i["holders"].append(b["id"]); old = b["decks"][-1]
         if i["change"]: old["to"] = t; b["cards"] = cards; b["decks"].append(dict(key=self.keep(b), name=f"{b['name']} v{len(b['decks']) + 1}", **{"from": t}, to=None, games=0, won=0, change=i["change"], test=test, taught=taught)); b["decks"] = b["decks"][-12:]
-        else: b["plans"] = plans
+        else: b["plans"] = list(dict.fromkeys(plans))
         self.moves.append(dict(t=t, idea=i["id"], who=b["id"], taught=taught, test=test)); self.fact(t + MIN, "adotta", [b["id"]] + ([taught] if taught else []), "g:" + self.home[b["id"]]["id"] if b["id"] in self.home else "mercato", leader=b["leader"], change=i["change"], plan=i["plan"], test=test, taught=taught, sure=i["state"] == "buona")
     def spread(self, t):
         """A good idea reaches those who play the same Leader: friends first, then whoever reads the market. Each of them checks that it fits the deck they have."""
