@@ -8,3 +8,4 @@
 - 18:04 UTC giudice Spritz parte 1/7 consegnata (script d379fa2): 16 partite, 802 righe, errori 0; lontano N=5 ripreso
 - 18:46 UTC lontano N=5 parte 1/7 consegnata: 64 righe, errori 0, circa 108 minuti di calcolo (pausa per il giudice Spritz esclusa)
 - 20:00 UTC primo o secondo turno-1 parti 0-3 di 16 consegnate: 3.300 partite a parte, errori 0, 29 minuti
+- 21:36 UTC esame primo o secondo turno-esame parti 0-3 di 4 consegnate: 5.000 partite a parte, errori 0, 48 minuti
