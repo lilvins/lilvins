@@ -1,0 +1,13 @@
+# Primo o secondo
+
+Chi vince il dado oggi va primo, salvo un piano che dica il contrario (`start: second` in `tactics.json`: per ora Buggy contro Franky e Franky contro Buggy). Le statistiche dei tornei e dei simulatori dicono che la scelta giusta cambia da incrocio a incrocio, e di molto. Qui si misura per il nostro bot.
+
+## Prova, scritta prima di giocare (30 dicembre 2026, 19:32 UTC)
+
+- I dieci Leader di `share.json` più ST38-001 e OP05-098: 66 incroci, senza gli specchi. Liste di `field.json`, sorteggiate come nel mondo.
+- 400 mescolate per incrocio, ognuna giocata due volte: una con il primo mazzo che comincia, una con il secondo. La rete da sola (G), la sua mossa preferita, da entrambi i lati, senza piani. Seme `turno-1`.
+- In un gioco a somma zero il vantaggio di cominciare è lo stesso per i due mazzi: se conviene andare secondi a uno, conviene anche all'altro. Per questo una prova vale per tutti e due.
+
+**Criterio.** Si sceglie di andare secondi solo dove l'intervallo sta tutto sotto lo zero dopo la correzione per 66 incroci (Benjamini-Hochberg al 5%). Gli incroci scelti si rigiocano con mescolate nuove (seme `turno-esame`, 400 per incrocio): resta chi è ancora sotto lo zero, e il guadagno che si scrive è quello dell'esame, non quello della prima prova. Poi 200 partite con il bot che pianifica i turni sugli incroci rimasti presi insieme: se l'intervallo sta tutto sopra lo zero, la regola non entra.
+
+**Limite.** Vale per come gioca il bot, non per come gioca una persona: dove il bot sa sfruttare male un turno, la scelta può essere diversa da quella dei tornei. Il confronto con le statistiche si fa dopo e si scrive solo il verso, perché quei numeri sono privati.

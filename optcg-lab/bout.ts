@@ -38,10 +38,10 @@ export async function bout(net: Net, a: Side, b: Side, id: string, starts?: Side
     const me = s.activePlayer, L = getLegalActions(s, me), t = c[me]; let x = L[0]!;
     if (L.length > 1 && heads) x = await heads[me].choose(s, `${id}/${me}`, undefined, L);
     else if (L.length > 1) {
-      const { d, off } = table(observe(s, me, undefined, L), net.rows, who[me].cards, L);
+      const mine = who[me].own?.net ?? net, { d, off } = table(observe(s, me, undefined, L), mine.rows, who[me].cards, L);
       if (!d) x = off[0]!;
       else {
-        let p = lean((await net.score(d)).probs, off, s, me, now(me, s.turn), L); const [often, power] = SLIP[who[me].level] ?? [0, 1], oops = clumsy[me].slip(p, off, s, me, L);
+        let p = lean((await mine.score(d)).probs, off, s, me, now(me, s.turn), L); const [often, power] = SLIP[who[me].level] ?? [0, 1], oops = clumsy[me].slip(p, off, s, me, L);
         if (oops) { x = oops.move; if (oops.first || !WHOLE.has(oops.fault)) slips.push([moves.length, oops.fault]); } else if (r.unit() < often) { p = p.map((q) => q ** power); let z = r.unit() * p.reduce((m, q) => m + q, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; x = off[i]!; } else { const like = liking(s, me, tastes[me], L); x = off[like ? pick(p.map((q) => Math.log(Math.max(q, 1e-6))), off.map(like), NEAR.net) : p.indexOf(Math.max(...p))]!; }
       }
     }
