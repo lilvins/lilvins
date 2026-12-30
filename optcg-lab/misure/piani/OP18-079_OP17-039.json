@@ -1,0 +1,255 @@
+{
+ "hero": "OP18-079",
+ "foe": "OP17-039",
+ "base": {
+  "n": 1000,
+  "win": 54.9,
+  "first": 43.4,
+  "second": 66.4
+ },
+ "start": {
+  "go": "second",
+  "diff": -21.8,
+  "low": -26.0,
+  "high": -17.6
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -23.0,
+  "low": -28.7,
+  "high": -17.3
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 56.7,
+  "first": 45.8,
+  "second": 67.6,
+  "diff": -21.8,
+  "low": -26.0,
+  "high": -17.6,
+  "p": 1e-24,
+  "go": "second"
+ },
+ "keep": {
+  "first": "Provato, non migliora: tenere solo con OP17-109. In mano vince di più con OP17-109 (+18 ±9).",
+  "second": "In mano vince di più con OP17-109 (+9 ±8)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (76%, vince 44%); turno 3: OP17-109 (60%, vince 52%); turno 5: niente (39%, vince 36%); turno 7: OP18-100 (55%, vince 42%); turno 9: OP16-119 (41%, vince 35%); turno 11: OP17-112 (42%, vince 48%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-110 (15%, vince 41%); turno 3: niente (30%, vince 32%); turno 5: OP17-109 (31%, vince 53%); turno 7: OP18-099 (29%, vince 49%); turno 9: OP17-114 (16%, vince 44%); turno 11: OP17-114 (10%, vince 24%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-108 (5%, vince 48%); turno 3: EB05-051 (7%, vince 20%); turno 5: EB05-051 (9%, vince 42%); turno 9: OP18-113 (14%, vince 61%); turno 11: OP16-119 (9%, vince 48%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Vai secondo. OP17-109 al secondo turno è già quello che fai: tenerlo di più non cambia niente. Non anticipare OP18-113 a tutti i costi: nelle partite di base vinceva di più, ma cercarlo e forzarlo ne perde (da −2 a −7 punti): era buona pescata. Non correre solo sul Leader (−13). OP16-119 e OP17-112 restano la chiusura."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (99%, vince 66%); turno 4: OP17-109 (48%, vince 69%); turno 6: OP18-100 (72%, vince 68%); turno 8: OP16-119 (51%, vince 69%); turno 10: OP17-112 (53%, vince 68%); turno 12: OP18-113 (20%, vince 73%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 4: niente (11%, vince 57%); turno 6: OP18-103 (8%, vince 69%); turno 8: OP18-100 (16%, vince 54%); turno 10: OP18-113 (14%, vince 76%); turno 12: OP17-112 (20%, vince 68%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 4: OP17-109+OP18-110 (11%, vince 58%); turno 6: OP17-109 (6%, vince 68%); turno 8: OP18-113 (15%, vince 83%); turno 10: OP16-119 (11%, vince 63%); turno 12: OP16-119 (18%, vince 72%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Vai secondo. OP17-109 al secondo turno è già quello che fai: tenerlo di più non cambia niente. Non anticipare OP18-113 a tutti i costi: nelle partite di base vinceva di più, ma cercarlo e forzarlo ne perde (da −2 a −7 punti): era buona pescata. Non correre solo sul Leader (−13). OP16-119 e OP17-112 restano la chiusura."
+ },
+ "tried": [
+  {
+   "name": "pudding",
+   "n": 400,
+   "changed": 14,
+   "diff": -1.2,
+   "low": -2.5,
+   "high": 0.0,
+   "p": 0.0572,
+   "why": "OP17-109 al secondo turno scarta una Trigger e pesca 3: in mano valeva +18 da primo e +9 da secondo"
+  },
+  {
+   "name": "curva-lucci",
+   "n": 400,
+   "changed": 89,
+   "diff": -7.2,
+   "low": -12.4,
+   "high": -2.1,
+   "p": 0.00599,
+   "why": "OP18-113 toglie una Vita entrando e una uscendo: prima di OP16-119, che ne aggiunge una sola a me"
+  },
+  {
+   "name": "curva-jabra",
+   "n": 400,
+   "changed": 78,
+   "diff": -3.2,
+   "low": -7.5,
+   "high": 1.0,
+   "p": 0.137,
+   "why": "OP18-103 da 8000: se Rocks lo toglie con OP17-046 no, ma se lo batte perde una Vita e io ne guadagno una"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -13.0,
+   "low": -18.2,
+   "high": -7.8,
+   "p": 8.02e-07,
+   "why": "OP18-113 e OP18-103 mangiano Vite: con gli attacchi sul Leader si chiude in cinque turni"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 99,
+   "diff": 1.0,
+   "low": -4.2,
+   "high": 6.2,
+   "p": 0.706,
+   "why": "Rocks difende scartando: senza OP17-040 e OP17-049 perde difesa e pescate"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 69,
+   "diff": -2.8,
+   "low": -7.0,
+   "high": 1.5,
+   "p": 0.203,
+   "why": "Le mie Vite sono Trigger che rimuovono fino a costo 8: conviene farsele prendere presto"
+  },
+  {
+   "name": "cerca-OP17-109-primo",
+   "n": 400,
+   "changed": 12,
+   "diff": 0.5,
+   "low": -0.9,
+   "high": 1.9,
+   "p": 0.48,
+   "why": "OP17-109 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-113-secondo",
+   "n": 400,
+   "changed": 40,
+   "diff": -2.2,
+   "low": -5.9,
+   "high": 1.4,
+   "p": 0.233,
+   "why": "OP18-113 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "pulisci",
+    1.0
+   ],
+   [
+    "cerca-OP17-109-primo",
+    0.5
+   ],
+   [
+    "pudding",
+    -1.2
+   ],
+   [
+    "cerca-OP18-113-secondo",
+    -2.2
+   ],
+   [
+    "prendi",
+    -2.8
+   ],
+   [
+    "curva-jabra",
+    -3.2
+   ],
+   [
+    "curva-lucci",
+    -7.2
+   ],
+   [
+    "corsa",
+    -13.0
+   ]
+  ],
+  "best1": "pulisci",
+  "round2": {
+   "theirs": "cerca-OP17-049-secondo",
+   "mine": [
+    [
+     "pudding",
+     -0.8
+    ],
+    [
+     "cerca-OP17-109-primo",
+     -1.5
+    ],
+    [
+     "pulisci",
+     -4.5
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": "cerca-OP17-045-secondo",
+   "mine": [
+    [
+     "cerca-OP17-109-primo",
+     0.2
+    ],
+    [
+     "pulisci",
+     0.0
+    ],
+    [
+     "pudding",
+     -0.8
+    ]
+   ]
+  },
+  "best3": "cerca-OP17-109-primo",
+  "final": "cerca-OP17-109-primo"
+ },
+ "confirm": {
+  "name": "cerca-OP17-109-primo",
+  "against": "cerca-OP17-049-secondo",
+  "n": 1000,
+  "changed": 10,
+  "diff": 0.2,
+  "low": -0.7,
+  "high": 1.1,
+  "p": 0.67
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "base/OP17-039/OP18-079": "474091710c8e",
+  "prova/OP18-079/OP17-039": "4aa8c25205b5",
+  "cardini/OP18-079/OP17-039": "8aa8e12c937d",
+  "giro2/OP18-079/OP17-039": "964f4393ee88",
+  "giro3/OP18-079/OP17-039": "fdba59219524",
+  "risposta/OP18-079/OP17-039": "4f931ca5ba07"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
