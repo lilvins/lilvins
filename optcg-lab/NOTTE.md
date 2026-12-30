@@ -250,6 +250,8 @@ Il vantaggio visto a fine turno non regge la risposta avversaria. Quasi metà (2
 
 **`calm` esce subito (15:35 UTC, nessuna partita della prova giocata).** Fermata a 65 partite, 422 posizioni: l'errore sale di 0,025 (0,005 / 0,044). L'ipotesi era sbagliata: quei DON!! dicono alla rete qualcosa di vero, in media. Sulla posizione di partenza `calm` da solo sceglie ancora Merry 10 volte su 10; `turns=2`, con e senza `calm`, sceglie Shark 10 su 10. Si prova quindi solo `turns=2`, `3` e `5`.
 
+**Conteggi, ognuno una volta sola con tutte e sette le parti, 400 partite, 0 errori.** `turns=3`: 50,7% (47,2–54,3), sotto il 51%. `turns=2`: **54,8%** (51,0–58,5), da primo 58,5%, da secondo 51,0% (18:20 UTC). `turns=5`: in corso. L'esame va alla percentuale più alta quando c'è anche quella; fino ad allora nei bot non cambia niente. Il 54,8% è il migliore di tre tentativi, quindi l'esame può dare meno.
+
 ## Rocks 10 tenuto e giocato, non usato come counter (30 dicembre, 17:20 UTC)
 
 Trovato dall'utente in una partita vinta contro un bot del mondo con `OP17-039`: al turno 10 il bot para con `OP17-118` pur avendo in mano due counter evento che bastavano, e il turno dopo aveva 10 DON!!.
@@ -261,3 +263,8 @@ Trovato dall'utente in una partita vinta contro un bot del mondo con `OP17-039`:
 **Prova**: la migliore dello sviluppo, una volta sola, seme `ten-prova-9f31c7`, 800 partite per incrocio (7.200). Entra fra i piani di serie di chi gioca `OP17-039` se tutto l'intervallo al 95% è sopra zero. Poi entra negli esempi per il prossimo allenamento della rete.
 
 **Esito dello sviluppo (16:48 UTC), peggio del previsto**, 3.600 partite, stesse mescolate con e senza: `ten-play` −1,06 ±0,88, `ten-keep` −1,25 ±1,04, `ten-hold` −2,56 ±1,17. Nessuna va alla prova. Giocarlo sempre è sbagliato: valeva 20 punti in quella posizione, non in generale. Si cerca quando conviene (`when.ts`: in posizioni sorteggiate, gli stessi mondi giocati fino in fondo lasciando fare alla rete, giocandolo subito, o a fine turno). Quello che se ne ricava è un'ipotesi nuova: si prova su semi nuovi, con lo stesso criterio.
+
+**Quando conviene, con `when.ts` (30 dicembre, 17:28 UTC).** 264 posizioni in cui il 10 si può giocare, 16 mescolate ciascuna, fino a fine partita, rete G da sola. Giocarlo per prima cosa quando la rete non lo farebbe toglie 13,8 punti (±4,8, 143 posizioni); quando lo giocherebbe comunque, cambia poco (−1,0 ±1,4). Nessun gruppo provato (vita, personaggi, mano, partita aperta) sta sopra zero, tranne "avversario con 0-2 personaggi", 13 posizioni, +3,8 ±11,3: non dice niente. La terza prova, giocarlo quando la rete chiuderebbe il turno, è uguale alla rete in tutte le posizioni: a quel punto i DON!! sono già spesi, quindi non misura nulla.
+Quindi nessuna regola sul 10. L'errore della partita stava nell'usarlo come counter in quella posizione, e un errore così si corregge con gli esempi (`SPRITZ.md`), non con una regola.
+
+**Sguardo lontano, esito dello sviluppo (20:48 UTC)**: `turns=2` **54,8%** (51,0–58,5), `turns=3` 50,7% (47,2–54,3), `turns=5` 48,0% (44,4–51,6). Peggio del previsto: guardare più lontano non aiuta di più, oltre i due turni il bot immagina male quello che succederà. All'esame va `turns=2`, 1.200 partite nuove, seme `lontano-esame` di `semi.json`, in sei parti. Costa: il bot interroga la rete circa tre volte di più.
