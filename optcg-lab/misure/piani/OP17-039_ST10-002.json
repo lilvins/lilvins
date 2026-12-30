@@ -558,6 +558,7 @@
   "high": 9.2,
   "p": 0.00383
  },
+ "lists": [],
  "confirmNoPlan": {
   "name": "curva-newgate",
   "against": null,

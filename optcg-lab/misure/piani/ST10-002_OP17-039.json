@@ -480,6 +480,7 @@
   "high": 6.7,
   "p": 0.0303
  },
+ "lists": [],
  "confirmNoPlan": {
   "name": "rampa-combo",
   "against": null,
