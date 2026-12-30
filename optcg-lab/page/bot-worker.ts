@@ -37,10 +37,10 @@ function follow(save: { config: any; actions: readonly string[] }): GameState[] 
 }
 const list = (config: any, p: PlayerId): Record<string, number> => config[p === "p1" ? "p1CustomDeck" : "p2CustomDeck"].cards;
 /** Level 1 and 2 play by chance, following the network's odds; 3 plays its favourite move; 4 tries whole turns before it plays one. */
-let mind: { key: string; planner: Planner } | undefined;
+let mind: { key: string; /** the moves it had seen: if they are not the beginning of the new ones, the person went back, and its plan is of no use */ seen: readonly string[]; planner: Planner } | undefined;
 async function move(save: any, level: number): Promise<string> {
   const s = follow(save).at(-1)!, own = list(save.config, s.activePlayer), seed = `${save.config.seed}/bot`;
-  if (level >= 4) { const key = `${seed}/${s.activePlayer}/${JSON.stringify(save.config.recordedShuffles ?? "")}`; if (mind?.key !== key) mind = { key, planner: new Planner(net, own, { ...PLAN, ...LEVEL4 }) }; return (await mind.planner.choose(s, seed)).actionId; }
+  if (level >= 4) { const key = `${seed}/${s.activePlayer}/${JSON.stringify(save.config.recordedShuffles ?? "")}`; const same = mind?.key === key && mind.seen.length <= save.actions.length && mind.seen.every((x, i) => x === save.actions[i]); if (!same) mind = { key, seen: [], planner: new Planner(net, own, { ...PLAN, ...LEVEL4 }) }; mind!.seen = [...save.actions]; return (await mind!.planner.choose(s, seed)).actionId; }
   const { d, off } = offers(s, net, own); if (!d) return off[0]!.actionId;
   const r = await net.score(d); if (level === 3) return off[r.probs.indexOf(Math.max(...r.probs))]!.actionId;
   const p = [...r.probs].map((x) => x ** (level === 1 ? 0.5 : 1)); let z = new Rng(`${seed}/${s.revision}`).unit() * p.reduce((a, b) => a + b, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; return off[i]!.actionId;
