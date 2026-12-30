@@ -19,8 +19,9 @@ export interface PlanOptions extends SearchOptions {
   /** the second look of misure/maratona.md, off at 0. Before any move of my turn that is not the network's favourite, the first of a new plan or a later one of a plan being followed: what is left of the plan against the network's own way from there,
    *  in this many new positions and to the end of the opponent's turn (the forecast after my turn weighs 0.3, the one after theirs 0.7). The move is made only if the plan still wins; otherwise the network's favourite is played and the plan is dropped.
    *  `proof` is another thing: only the first move of a new plan, judged at the end of my turn, with the network's odds in the scale. */ look: number;
+  /** 1: the forecast is asked with the DON!! given to the cards of the player whose turn is over taken back, rested, as they will be anyway: they no longer add power, but the network likes to see them there. 0 = as the table stands */ calm: number;
 }
-export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0 };
+export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0 };
 type List = Record<string, number>;
 /** A choice of the player in a way to play the turn: what the table looked like, which option was taken, and how much the player likes it. */
 interface Point { seen: string; key: string; like: number }
@@ -36,8 +37,13 @@ function table(s: GameState, viewer: PlayerId, off: readonly LegalAction[]): str
   const side = (p: PlayerId) => { const q = s.players[p] as any, c = (x: any) => [x.instanceId, x.cardNumber, x.rested ? 1 : 0, x.attachedDon?.length ?? x.attachedDon ?? 0]; return [q.board.map(c), q.stage ? c(q.stage) : 0, q.leaderRested ? 1 : 0, q.leaderAttachedDon?.length ?? q.leaderAttachedDon ?? 0, q.activeDon.length, q.restedDon.length, q.life.length, q.trash.length, p === viewer ? q.hand.map((x: any) => x.cardNumber).sort() : q.hand.length]; };
   return JSON.stringify([s.phase, s.turn, side("p1"), side("p2"), off.map((a) => keyOf(s, a))]);
 }
+/** The same position with the DON!! given to the cards of the player who is not in their turn taken back, rested. */
+export function calm(s: GameState): GameState {
+  const p = s.turnPlayerId === "p1" ? "p2" : "p1", q = s.players[p]; if (s.phase !== "main" || (!q.leaderAttachedDon.length && !q.board.some((c) => c.attachedDon?.length))) return s; // in a battle they may still count
+  const z = structuredClone(s) as any, x = z.players[p]; x.restedDon.push(...x.leaderAttachedDon.splice(0), ...x.board.flatMap((c: any) => c.attachedDon?.splice(0) ?? [])); return z;
+}
 /** A position reached while playing ahead, kept for as long as the decision lasts: many ways to play a turn start with the same moves, and there the moves on offer, the network's answer and the next position are worked out once. Changes nothing in what is chosen. */
-interface Spot { s: GameState; of?: ReturnType<typeof offers>; says?: Promise<Score>; ends?: Promise<Score>; seen?: string; next: Map<string, Spot> }
+interface Spot { s: GameState; of?: ReturnType<typeof offers>; says?: Promise<Score>; ends?: Promise<Score>; rests?: Promise<Score>; seen?: string; next: Map<string, Spot> }
 export class Planner {
   private spots = new WeakMap<GameState, Spot>();
   private spot(s: GameState): Spot { let x = this.spots.get(s); if (!x) this.spots.set(s, (x = { s, next: new Map() })); return x; }
@@ -56,7 +62,8 @@ export class Planner {
       const mine = s.activePlayer === viewer, { d, off } = (x.of ??= offers(s, this.net, mine ? this.own : theirs));
       if (!d) { x = this.go(x, off[0]!); continue; }
       const says = async () => { const r = await (x.says ??= this.net.score(d)); return mine && this.mind?.odds ? this.mind.odds(r.probs, off, s, viewer) : r.probs; };
-      const tells = async () => { const v = (await (this.net.eye ? (x.ends ??= this.net.eye.score(d)) : (x.says ??= this.net.score(d)))).value; return (mine ? v : -v) - (this.mind?.toll?.(s, viewer) ?? 0); };
+      const tells = async () => { const z = this.opt.calm ? calm(s) : s, t = z === s ? undefined : offers(z, this.net, mine ? this.own : theirs).d; if (t) { const v = (await (x.rests ??= (this.net.eye ?? this.net).score(t))).value; return (mine ? v : -v) - (this.mind?.toll?.(s, viewer) ?? 0); }
+        const v = (await (this.net.eye ? (x.ends ??= this.net.eye.score(d)) : (x.says ??= this.net.score(d)))).value; return (mine ? v : -v) - (this.mind?.toll?.(s, viewer) ?? 0); };
       if (lam !== undefined && early === undefined && s.turn > turn && s.turn < stop) early = await tells(); // with `lam`: the forecast when my turn has ended counts too, the last one weighs `lam`
       if (s.turn >= stop || n > 150 * ahead) { const v = await tells(); return { points, v: early === undefined || lam === undefined ? v : (1 - lam) * early + lam * v }; }
       let a: LegalAction | undefined;

@@ -1,0 +1,1198 @@
+{
+ "seed": "f5cf1cbc2bd19185",
+ "pilot": "ways=16,second=3,third=6,worlds=4",
+ "me": "b164",
+ "sides": {
+  "b164": {
+   "id": "b164",
+   "name": "Spritz",
+   "leader": "OP05-098",
+   "cards": {
+    "EB04-058": 3,
+    "EB05-059": 3,
+    "OP06-115": 4,
+    "OP07-107": 4,
+    "OP11-106": 4,
+    "OP15-103": 4,
+    "OP16-119": 4,
+    "OP17-102": 4,
+    "OP17-107": 4,
+    "OP17-109": 4,
+    "OP17-112": 4,
+    "OP17-113": 4,
+    "OP17-114": 4
+   },
+   "tactics": [],
+   "taste": [],
+   "level": "forte",
+   "faults": []
+  },
+  "b06": {
+   "id": "b06",
+   "name": "Bussola",
+   "leader": "OP17-039",
+   "cards": {
+    "OP08-051": 4,
+    "OP17-040": 4,
+    "OP17-042": 3,
+    "OP17-044": 3,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-052": 4,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [
+    "guard-life"
+   ],
+   "level": "forte",
+   "faults": []
+  },
+  "b08": {
+   "id": "b08",
+   "name": "Sestante",
+   "leader": "OP17-039",
+   "cards": {
+    "OP08-051": 3,
+    "OP17-040": 4,
+    "OP17-042": 3,
+    "OP17-044": 2,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-050": 2,
+    "OP17-052": 4,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [
+    "face",
+    "attack-first"
+   ],
+   "level": "forte",
+   "faults": []
+  },
+  "b140": {
+   "id": "b140",
+   "name": "ContaLeCarte",
+   "leader": "OP17-039",
+   "cards": {
+    "EB05-028": 1,
+    "OP08-051": 3,
+    "OP17-040": 4,
+    "OP17-042": 2,
+    "OP17-044": 2,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-050": 2,
+    "OP17-052": 4,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [],
+   "level": "forte",
+   "faults": []
+  },
+  "b136": {
+   "id": "b136",
+   "name": "ManoPiena",
+   "leader": "OP17-039",
+   "cards": {
+    "OP08-051": 3,
+    "OP17-040": 4,
+    "OP17-042": 2,
+    "OP17-044": 3,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-050": 2,
+    "OP17-052": 4,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [],
+   "level": "forte",
+   "faults": []
+  },
+  "b143": {
+   "id": "b143",
+   "name": "Scartino",
+   "leader": "OP17-039",
+   "cards": {
+    "OP08-051": 4,
+    "OP17-040": 4,
+    "OP17-041": 2,
+    "OP17-042": 2,
+    "OP17-044": 2,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-052": 4,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [
+    "board"
+   ],
+   "level": "forte",
+   "faults": []
+  },
+  "b09": {
+   "id": "b09",
+   "name": "Ancora",
+   "leader": "OP17-039",
+   "cards": {
+    "OP08-051": 4,
+    "OP17-040": 4,
+    "OP17-042": 2,
+    "OP17-044": 2,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-050": 2,
+    "OP17-052": 4,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [
+    "board"
+   ],
+   "level": "forte",
+   "faults": []
+  },
+  "b146": {
+   "id": "b146",
+   "name": "TurnoExtra",
+   "leader": "OP17-039",
+   "cards": {
+    "OP08-051": 3,
+    "OP17-040": 4,
+    "OP17-042": 2,
+    "OP17-044": 3,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-050": 3,
+    "OP17-052": 3,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [],
+   "level": "forte",
+   "faults": []
+  },
+  "b151": {
+   "id": "b151",
+   "name": "Attivo",
+   "leader": "OP17-039",
+   "cards": {
+    "EB05-028": 1,
+    "OP08-051": 2,
+    "OP17-040": 4,
+    "OP17-042": 2,
+    "OP17-044": 2,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-050": 3,
+    "OP17-052": 4,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [
+    "face"
+   ],
+   "level": "forte",
+   "faults": []
+  },
+  "b165": {
+   "id": "b165",
+   "name": "Daiquiri",
+   "leader": "OP17-039",
+   "cards": {
+    "OP08-051": 2,
+    "OP17-040": 4,
+    "OP17-042": 4,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-050": 4,
+    "OP17-052": 4,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [],
+   "level": "forte",
+   "faults": []
+  },
+  "b07": {
+   "id": "b07",
+   "name": "Timone",
+   "leader": "OP17-039",
+   "cards": {
+    "OP08-051": 4,
+    "OP17-040": 4,
+    "OP17-042": 2,
+    "OP17-045": 4,
+    "OP17-046": 4,
+    "OP17-048": 4,
+    "OP17-049": 4,
+    "OP17-050": 4,
+    "OP17-052": 4,
+    "OP17-054": 4,
+    "OP17-055": 4,
+    "OP17-056": 4,
+    "OP17-118": 4
+   },
+   "tactics": [],
+   "taste": [],
+   "level": "forte",
+   "faults": []
+  },
+  "b138": {
+   "id": "b138",
+   "name": "Rianimatore",
+   "leader": "OP18-021",
+   "cards": {
+    "EB02-017": 4,
+    "EB02-035": 3,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP18-027": 3,
+    "OP18-031": 2,
+    "OP18-034": 4,
+    "OP18-038": 3,
+    "OP18-061": 4,
+    "OP18-072": 3,
+    "OP18-075": 4,
+    "OP18-076": 4,
+    "OP18-077": 3,
+    "OP18-078": 3,
+    "PRB02-005": 3
+   },
+   "tactics": [
+    "franky-second"
+   ],
+   "taste": [],
+   "level": "forte",
+   "faults": []
+  },
+  "b11": {
+   "id": "b11",
+   "name": "Gomena",
+   "leader": "OP18-021",
+   "cards": {
+    "EB02-017": 4,
+    "EB02-035": 3,
+    "EB02-061": 1,
+    "OP09-078": 4,
+    "OP15-078": 4,
+    "OP18-027": 4,
+    "OP18-031": 2,
+    "OP18-034": 4,
+    "OP18-038": 2,
+    "OP18-061": 4,
+    "OP18-072": 2,
+    "OP18-075": 4,
+    "OP18-076": 4,
+    "OP18-077": 3,
+    "OP18-078": 2,
+    "PRB02-005": 3
+   },
+   "tactics": [
+    "franky-second"
+   ],
+   "taste": [
+    "take-life"
+   ],
+   "level": "forte",
+   "faults": []
+  },
+  "b133": {
+   "id": "b133",
+   "name": "Senzacounter",
+   "leader": "OP18-021",
+   "cards": {
+    "EB02-017": 4,
+    "OP08-067": 4,
+    "OP09-078": 3,
+    "OP15-078": 3,
+    "OP18-027": 4,
+    "OP18-029": 2,
+    "OP18-034": 4,
+    "OP18-038": 2,
+    "OP18-061": 4,
+    "OP18-070": 1,
+    "OP18-072": 3,
+    "OP18-075": 2,
+    "OP18-076": 4,
+    "OP18-077": 4,
+    "OP18-078": 4,
+    "OP18-118": 2
+   },
+   "tactics": [
+    "franky-second"
+   ],
+   "taste": [
+    "board"
+   ],
+   "level": "forte",
+   "faults": []
+  },
+  "b12": {
+   "id": "b12",
+   "name": "Bonaccia",
+   "leader": "OP18-021",
+   "cards": {
+    "EB02-017": 4,
+    "EB02-035": 3,
+    "OP09-078": 4,
+    "OP15-078": 4,
+    "OP18-027": 4,
+    "OP18-031": 2,
+    "OP18-034": 4,
+    "OP18-038": 2,
+    "OP18-061": 4,
+    "OP18-072": 2,
+    "OP18-075": 4,
+    "OP18-076": 4,
+    "OP18-077": 3,
+    "OP18-078": 3,
+    "PRB02-005": 3
+   },
+   "tactics": [],
+   "taste": [
+    "guard-life",
+    "attack-first"
+   ],
+   "level": "forte",
+   "faults": []
+  },
+  "b150": {
+   "id": "b150",
+   "name": "Riposato",
+   "leader": "OP18-021",
+   "cards": {
+    "EB02-017": 4,
+    "EB02-035": 4,
+    "OP09-078": 4,
+    "OP15-078": 4,
+    "OP18-027": 4,
+    "OP18-034": 4,
+    "OP18-038": 2,
+    "OP18-061": 4,
+    "OP18-072": 2,
+    "OP18-075": 4,
+    "OP18-076": 4,
+    "OP18-077": 2,
+    "OP18-078": 4,
+    "PRB02-005": 4
+   },
+   "tactics": [
+    "franky-second"
+   ],
+   "taste": [],
+   "level": "forte",
+   "faults": []
+  },
+  "b10": {
+   "id": "b10",
+   "name": "Polena",
+   "leader": "OP18-021",
+   "cards": {
+    "EB02-017": 4,
+    "EB02-035": 3,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP18-027": 4,
+    "OP18-031": 2,
+    "OP18-034": 4,
+    "OP18-038": 2,
+    "OP18-061": 4,
+    "OP18-072": 2,
+    "OP18-075": 4,
+    "OP18-076": 4,
+    "OP18-077": 3,
+    "OP18-078": 3,
+    "PRB02-005": 4
+   },
+   "tactics": [
+    "franky-second"
+   ],
+   "taste": [
+    "take-life",
+    "hunt-luffy-hard"
+   ],
+   "level": "forte",
+   "faults": []
+  },
+  "b132": {
+   "id": "b132",
+   "name": "DonMenoUno",
+   "leader": "OP18-021",
+   "cards": {
+    "EB02-017": 4,
+    "EB02-061": 1,
+    "OP08-067": 4,
+    "OP09-078": 4,
+    "OP17-022": 2,
+    "OP18-027": 2,
+    "OP18-034": 4,
+    "OP18-061": 4,
+    "OP18-066": 2,
+    "OP18-072": 4,
+    "OP18-075": 4,
+    "OP18-076": 4,
+    "OP18-077": 4,
+    "OP18-078": 4,
+    "OP18-118": 3
+   },
+   "tactics": [
+    "franky-second"
+   ],
+   "taste": [],
+   "level": "forte",
+   "faults": []
+  }
+ },
+ "games": [
+  {
+   "foe": "b136",
+   "first": 0,
+   "vs": "rocks",
+   "n": 0,
+   "id": "arc-f5cf1c-000"
+  },
+  {
+   "foe": "b133",
+   "first": 1,
+   "vs": "franky",
+   "n": 1,
+   "id": "arc-f5cf1c-001"
+  },
+  {
+   "foe": "b06",
+   "first": 1,
+   "vs": "rocks",
+   "n": 2,
+   "id": "arc-f5cf1c-002"
+  },
+  {
+   "foe": "b11",
+   "first": 0,
+   "vs": "franky",
+   "n": 3,
+   "id": "arc-f5cf1c-003"
+  },
+  {
+   "foe": "b143",
+   "first": 0,
+   "vs": "rocks",
+   "n": 4,
+   "id": "arc-f5cf1c-004"
+  },
+  {
+   "foe": "b138",
+   "first": 0,
+   "vs": "franky",
+   "n": 5,
+   "id": "arc-f5cf1c-005"
+  },
+  {
+   "foe": "b07",
+   "first": 0,
+   "vs": "rocks",
+   "n": 6,
+   "id": "arc-f5cf1c-006"
+  },
+  {
+   "foe": "b133",
+   "first": 1,
+   "vs": "franky",
+   "n": 7,
+   "id": "arc-f5cf1c-007"
+  },
+  {
+   "foe": "b143",
+   "first": 1,
+   "vs": "rocks",
+   "n": 8,
+   "id": "arc-f5cf1c-008"
+  },
+  {
+   "foe": "b133",
+   "first": 0,
+   "vs": "franky",
+   "n": 9,
+   "id": "arc-f5cf1c-009"
+  },
+  {
+   "foe": "b143",
+   "first": 1,
+   "vs": "rocks",
+   "n": 10,
+   "id": "arc-f5cf1c-010"
+  },
+  {
+   "foe": "b12",
+   "first": 0,
+   "vs": "franky",
+   "n": 11,
+   "id": "arc-f5cf1c-011"
+  },
+  {
+   "foe": "b06",
+   "first": 1,
+   "vs": "rocks",
+   "n": 12,
+   "id": "arc-f5cf1c-012"
+  },
+  {
+   "foe": "b12",
+   "first": 1,
+   "vs": "franky",
+   "n": 13,
+   "id": "arc-f5cf1c-013"
+  },
+  {
+   "foe": "b06",
+   "first": 1,
+   "vs": "rocks",
+   "n": 14,
+   "id": "arc-f5cf1c-014"
+  },
+  {
+   "foe": "b132",
+   "first": 1,
+   "vs": "franky",
+   "n": 15,
+   "id": "arc-f5cf1c-015"
+  },
+  {
+   "foe": "b143",
+   "first": 0,
+   "vs": "rocks",
+   "n": 16,
+   "id": "arc-f5cf1c-016"
+  },
+  {
+   "foe": "b133",
+   "first": 1,
+   "vs": "franky",
+   "n": 17,
+   "id": "arc-f5cf1c-017"
+  },
+  {
+   "foe": "b140",
+   "first": 1,
+   "vs": "rocks",
+   "n": 18,
+   "id": "arc-f5cf1c-018"
+  },
+  {
+   "foe": "b150",
+   "first": 0,
+   "vs": "franky",
+   "n": 19,
+   "id": "arc-f5cf1c-019"
+  },
+  {
+   "foe": "b136",
+   "first": 0,
+   "vs": "rocks",
+   "n": 20,
+   "id": "arc-f5cf1c-020"
+  },
+  {
+   "foe": "b11",
+   "first": 1,
+   "vs": "franky",
+   "n": 21,
+   "id": "arc-f5cf1c-021"
+  },
+  {
+   "foe": "b136",
+   "first": 1,
+   "vs": "rocks",
+   "n": 22,
+   "id": "arc-f5cf1c-022"
+  },
+  {
+   "foe": "b133",
+   "first": 0,
+   "vs": "franky",
+   "n": 23,
+   "id": "arc-f5cf1c-023"
+  },
+  {
+   "foe": "b140",
+   "first": 0,
+   "vs": "rocks",
+   "n": 24,
+   "id": "arc-f5cf1c-024"
+  },
+  {
+   "foe": "b132",
+   "first": 0,
+   "vs": "franky",
+   "n": 25,
+   "id": "arc-f5cf1c-025"
+  },
+  {
+   "foe": "b146",
+   "first": 1,
+   "vs": "rocks",
+   "n": 26,
+   "id": "arc-f5cf1c-026"
+  },
+  {
+   "foe": "b132",
+   "first": 1,
+   "vs": "franky",
+   "n": 27,
+   "id": "arc-f5cf1c-027"
+  },
+  {
+   "foe": "b146",
+   "first": 0,
+   "vs": "rocks",
+   "n": 28,
+   "id": "arc-f5cf1c-028"
+  },
+  {
+   "foe": "b132",
+   "first": 1,
+   "vs": "franky",
+   "n": 29,
+   "id": "arc-f5cf1c-029"
+  },
+  {
+   "foe": "b08",
+   "first": 1,
+   "vs": "rocks",
+   "n": 30,
+   "id": "arc-f5cf1c-030"
+  },
+  {
+   "foe": "b12",
+   "first": 1,
+   "vs": "franky",
+   "n": 31,
+   "id": "arc-f5cf1c-031"
+  },
+  {
+   "foe": "b151",
+   "first": 1,
+   "vs": "rocks",
+   "n": 32,
+   "id": "arc-f5cf1c-032"
+  },
+  {
+   "foe": "b133",
+   "first": 0,
+   "vs": "franky",
+   "n": 33,
+   "id": "arc-f5cf1c-033"
+  },
+  {
+   "foe": "b08",
+   "first": 1,
+   "vs": "rocks",
+   "n": 34,
+   "id": "arc-f5cf1c-034"
+  },
+  {
+   "foe": "b12",
+   "first": 1,
+   "vs": "franky",
+   "n": 35,
+   "id": "arc-f5cf1c-035"
+  },
+  {
+   "foe": "b165",
+   "first": 0,
+   "vs": "rocks",
+   "n": 36,
+   "id": "arc-f5cf1c-036"
+  },
+  {
+   "foe": "b138",
+   "first": 1,
+   "vs": "franky",
+   "n": 37,
+   "id": "arc-f5cf1c-037"
+  },
+  {
+   "foe": "b136",
+   "first": 1,
+   "vs": "rocks",
+   "n": 38,
+   "id": "arc-f5cf1c-038"
+  },
+  {
+   "foe": "b150",
+   "first": 1,
+   "vs": "franky",
+   "n": 39,
+   "id": "arc-f5cf1c-039"
+  },
+  {
+   "foe": "b07",
+   "first": 1,
+   "vs": "rocks",
+   "n": 40,
+   "id": "arc-f5cf1c-040"
+  },
+  {
+   "foe": "b138",
+   "first": 0,
+   "vs": "franky",
+   "n": 41,
+   "id": "arc-f5cf1c-041"
+  },
+  {
+   "foe": "b09",
+   "first": 0,
+   "vs": "rocks",
+   "n": 42,
+   "id": "arc-f5cf1c-042"
+  },
+  {
+   "foe": "b12",
+   "first": 1,
+   "vs": "franky",
+   "n": 43,
+   "id": "arc-f5cf1c-043"
+  },
+  {
+   "foe": "b143",
+   "first": 0,
+   "vs": "rocks",
+   "n": 44,
+   "id": "arc-f5cf1c-044"
+  },
+  {
+   "foe": "b150",
+   "first": 0,
+   "vs": "franky",
+   "n": 45,
+   "id": "arc-f5cf1c-045"
+  },
+  {
+   "foe": "b07",
+   "first": 0,
+   "vs": "rocks",
+   "n": 46,
+   "id": "arc-f5cf1c-046"
+  },
+  {
+   "foe": "b138",
+   "first": 0,
+   "vs": "franky",
+   "n": 47,
+   "id": "arc-f5cf1c-047"
+  },
+  {
+   "foe": "b136",
+   "first": 0,
+   "vs": "rocks",
+   "n": 48,
+   "id": "arc-f5cf1c-048"
+  },
+  {
+   "foe": "b10",
+   "first": 1,
+   "vs": "franky",
+   "n": 49,
+   "id": "arc-f5cf1c-049"
+  },
+  {
+   "foe": "b08",
+   "first": 0,
+   "vs": "rocks",
+   "n": 50,
+   "id": "arc-f5cf1c-050"
+  },
+  {
+   "foe": "b11",
+   "first": 0,
+   "vs": "franky",
+   "n": 51,
+   "id": "arc-f5cf1c-051"
+  },
+  {
+   "foe": "b06",
+   "first": 0,
+   "vs": "rocks",
+   "n": 52,
+   "id": "arc-f5cf1c-052"
+  },
+  {
+   "foe": "b12",
+   "first": 0,
+   "vs": "franky",
+   "n": 53,
+   "id": "arc-f5cf1c-053"
+  },
+  {
+   "foe": "b146",
+   "first": 1,
+   "vs": "rocks",
+   "n": 54,
+   "id": "arc-f5cf1c-054"
+  },
+  {
+   "foe": "b10",
+   "first": 1,
+   "vs": "franky",
+   "n": 55,
+   "id": "arc-f5cf1c-055"
+  },
+  {
+   "foe": "b146",
+   "first": 0,
+   "vs": "rocks",
+   "n": 56,
+   "id": "arc-f5cf1c-056"
+  },
+  {
+   "foe": "b133",
+   "first": 0,
+   "vs": "franky",
+   "n": 57,
+   "id": "arc-f5cf1c-057"
+  },
+  {
+   "foe": "b140",
+   "first": 1,
+   "vs": "rocks",
+   "n": 58,
+   "id": "arc-f5cf1c-058"
+  },
+  {
+   "foe": "b132",
+   "first": 0,
+   "vs": "franky",
+   "n": 59,
+   "id": "arc-f5cf1c-059"
+  },
+  {
+   "foe": "b165",
+   "first": 0,
+   "vs": "rocks",
+   "n": 60,
+   "id": "arc-f5cf1c-060"
+  },
+  {
+   "foe": "b138",
+   "first": 1,
+   "vs": "franky",
+   "n": 61,
+   "id": "arc-f5cf1c-061"
+  },
+  {
+   "foe": "b140",
+   "first": 1,
+   "vs": "rocks",
+   "n": 62,
+   "id": "arc-f5cf1c-062"
+  },
+  {
+   "foe": "b150",
+   "first": 1,
+   "vs": "franky",
+   "n": 63,
+   "id": "arc-f5cf1c-063"
+  },
+  {
+   "foe": "b143",
+   "first": 1,
+   "vs": "rocks",
+   "n": 64,
+   "id": "arc-f5cf1c-064"
+  },
+  {
+   "foe": "b150",
+   "first": 0,
+   "vs": "franky",
+   "n": 65,
+   "id": "arc-f5cf1c-065"
+  },
+  {
+   "foe": "b151",
+   "first": 0,
+   "vs": "rocks",
+   "n": 66,
+   "id": "arc-f5cf1c-066"
+  },
+  {
+   "foe": "b132",
+   "first": 0,
+   "vs": "franky",
+   "n": 67,
+   "id": "arc-f5cf1c-067"
+  },
+  {
+   "foe": "b09",
+   "first": 0,
+   "vs": "rocks",
+   "n": 68,
+   "id": "arc-f5cf1c-068"
+  },
+  {
+   "foe": "b12",
+   "first": 0,
+   "vs": "franky",
+   "n": 69,
+   "id": "arc-f5cf1c-069"
+  },
+  {
+   "foe": "b136",
+   "first": 1,
+   "vs": "rocks",
+   "n": 70,
+   "id": "arc-f5cf1c-070"
+  },
+  {
+   "foe": "b12",
+   "first": 0,
+   "vs": "franky",
+   "n": 71,
+   "id": "arc-f5cf1c-071"
+  },
+  {
+   "foe": "b09",
+   "first": 1,
+   "vs": "rocks",
+   "n": 72,
+   "id": "arc-f5cf1c-072"
+  },
+  {
+   "foe": "b133",
+   "first": 1,
+   "vs": "franky",
+   "n": 73,
+   "id": "arc-f5cf1c-073"
+  },
+  {
+   "foe": "b06",
+   "first": 0,
+   "vs": "rocks",
+   "n": 74,
+   "id": "arc-f5cf1c-074"
+  },
+  {
+   "foe": "b138",
+   "first": 0,
+   "vs": "franky",
+   "n": 75,
+   "id": "arc-f5cf1c-075"
+  },
+  {
+   "foe": "b140",
+   "first": 0,
+   "vs": "rocks",
+   "n": 76,
+   "id": "arc-f5cf1c-076"
+  },
+  {
+   "foe": "b10",
+   "first": 0,
+   "vs": "franky",
+   "n": 77,
+   "id": "arc-f5cf1c-077"
+  },
+  {
+   "foe": "b165",
+   "first": 1,
+   "vs": "rocks",
+   "n": 78,
+   "id": "arc-f5cf1c-078"
+  },
+  {
+   "foe": "b10",
+   "first": 0,
+   "vs": "franky",
+   "n": 79,
+   "id": "arc-f5cf1c-079"
+  },
+  {
+   "foe": "b151",
+   "first": 0,
+   "vs": "rocks",
+   "n": 80,
+   "id": "arc-f5cf1c-080"
+  },
+  {
+   "foe": "b150",
+   "first": 1,
+   "vs": "franky",
+   "n": 81,
+   "id": "arc-f5cf1c-081"
+  },
+  {
+   "foe": "b165",
+   "first": 1,
+   "vs": "rocks",
+   "n": 82,
+   "id": "arc-f5cf1c-082"
+  },
+  {
+   "foe": "b11",
+   "first": 1,
+   "vs": "franky",
+   "n": 83,
+   "id": "arc-f5cf1c-083"
+  },
+  {
+   "foe": "b08",
+   "first": 0,
+   "vs": "rocks",
+   "n": 84,
+   "id": "arc-f5cf1c-084"
+  },
+  {
+   "foe": "b11",
+   "first": 0,
+   "vs": "franky",
+   "n": 85,
+   "id": "arc-f5cf1c-085"
+  },
+  {
+   "foe": "b151",
+   "first": 1,
+   "vs": "rocks",
+   "n": 86,
+   "id": "arc-f5cf1c-086"
+  },
+  {
+   "foe": "b10",
+   "first": 0,
+   "vs": "franky",
+   "n": 87,
+   "id": "arc-f5cf1c-087"
+  },
+  {
+   "foe": "b07",
+   "first": 1,
+   "vs": "rocks",
+   "n": 88,
+   "id": "arc-f5cf1c-088"
+  },
+  {
+   "foe": "b138",
+   "first": 1,
+   "vs": "franky",
+   "n": 89,
+   "id": "arc-f5cf1c-089"
+  },
+  {
+   "foe": "b09",
+   "first": 1,
+   "vs": "rocks",
+   "n": 90,
+   "id": "arc-f5cf1c-090"
+  },
+  {
+   "foe": "b138",
+   "first": 1,
+   "vs": "franky",
+   "n": 91,
+   "id": "arc-f5cf1c-091"
+  },
+  {
+   "foe": "b08",
+   "first": 1,
+   "vs": "rocks",
+   "n": 92,
+   "id": "arc-f5cf1c-092"
+  },
+  {
+   "foe": "b11",
+   "first": 1,
+   "vs": "franky",
+   "n": 93,
+   "id": "arc-f5cf1c-093"
+  },
+  {
+   "foe": "b140",
+   "first": 0,
+   "vs": "rocks",
+   "n": 94,
+   "id": "arc-f5cf1c-094"
+  },
+  {
+   "foe": "b11",
+   "first": 0,
+   "vs": "franky",
+   "n": 95,
+   "id": "arc-f5cf1c-095"
+  },
+  {
+   "foe": "b06",
+   "first": 0,
+   "vs": "rocks",
+   "n": 96,
+   "id": "arc-f5cf1c-096"
+  },
+  {
+   "foe": "b11",
+   "first": 1,
+   "vs": "franky",
+   "n": 97,
+   "id": "arc-f5cf1c-097"
+  },
+  {
+   "foe": "b08",
+   "first": 0,
+   "vs": "rocks",
+   "n": 98,
+   "id": "arc-f5cf1c-098"
+  },
+  {
+   "foe": "b10",
+   "first": 1,
+   "vs": "franky",
+   "n": 99,
+   "id": "arc-f5cf1c-099"
+  }
+ ]
+}

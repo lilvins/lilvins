@@ -23,8 +23,8 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 
 | Nome | Stato | Nota |
 |---|---|---|
-| W | in uso | la rete di tutti i bot e dello sparring |
-| G | in prova | la migliore dello studio: 51,2% contro W (50,1-52,4); gioca nella sfida 100 contro 100 |
+| W | di riserva | la rete di prima |
+| G | in uso | vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4) |
 | H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
 
 ## Piloti, cioè come il bot usa la rete per pensare
@@ -32,8 +32,8 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Nome | Stato | Nota |
 |---|---|---|
 | vecchio bot del sito | termine di paragone | 8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida |
-| sparring al massimo | in uso | 16 modi, 4 mondi, due riprove |
-| bot dell'esame | in prova | 51,4% contro lo sparring al massimo (49,3-53,5), 54,4% contro il vecchio (51,8-57,0); pensa circa 3,8 volte più del vecchio; nella sfida |
+| sparring al massimo | in uso | sparring e bot del mondo: 16 modi, 4 mondi, due riprove |
+| pilota della sfida | vince, non ancora nel mondo | 53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora |
 | 128 modi | in prova | 400 partite contro lo sparring al massimo; va avanti da 52% |
 
 ## Piani di incrocio

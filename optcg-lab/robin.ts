@@ -22,14 +22,16 @@ if (what === "turn") {
   const [n, seed, foe, pilot] = arg as [string, string, string, string?], [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number], jobs = Array.from({ length: Number(n) }, (_, i) => i).filter((i) => i % of === sh), draw = (l: string, r: Rng) => { let z = r.int(FIELD[l]!.reduce((a, x) => a + x[0], 0)); return FIELD[l]!.find(([k]) => (z -= k) < 0)![1]; }, deck = (l: string, x: any) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k as number).fill(c)) });
   await Promise.all(Array.from({ length: Number(process.env.PAR ?? 16) }, async () => { for (let i; (i = jobs.shift()) !== undefined; ) {
     const r = new Rng(`${seed}/${i >> 1}`), ways = { p1: plans(process.env.LUFFY), p2: plans(process.env.FOEPLAN) }, mind = (p: PlayerId): Mind => ({ near: 0, nearNet: 0, ...(ways[p].length ? { odds: (q, off, s, me) => lean(q, off, s, me, ways[me]), toll: (s, me) => toll(s, me, ways[me]) } : {}) }), a = draw("ST10-002", r), b = draw(foe, r); let s = createGame({ gameId: "g", p1: deck("ST10-002", a), p2: deck(foe, b), seed: `${seed}/${i >> 1}`, startingPlayer: i & 1 ? "p2" : "p1" } as any) as GameState; const heads = pilot !== undefined ? { p1: new Planner(net, a, pilotOf(pilot), mind("p1")), p2: new Planner(net, b, pilotOf(pilot), mind("p2")) } : undefined;
-    const ends: number[] = [], robin: [number, number, number, number][] = []; let big = -1, bigFoe = -1;
+    const ends: number[] = [], robin: [number, number, number, number][] = []; const stops: [number, number, number, number][] = [], giant: [number, number, number][] = []; let big = -1, bigFoe = -1, hits = 0;
     for (let k = 0; s.phase !== "finished" && k < 3000; k++) {
       const p = s.activePlayer, L = getLegalActions(s, p); let x = L[0]!; if (L.length > 1) { if (heads) x = await heads[p].choose(s, `${seed}/${i}/${p}`, undefined, L); else { const { d, off } = table(observe(s, p, undefined, L), net.rows, p === "p1" ? a : b, L); if (d) { const q = lean((await net.score(d)).probs, off, s, p, ways[p], L); x = off[q.indexOf(Math.max(...q))]!; } else x = off[0]!; } }
       const was = s, card = x.type === "play-card" ? s.players[p].hand.find((h) => h.instanceId === x.cardInstanceId)?.cardNumber : ""; s = applyOfferedAction(s, toGameAction(x, s.revision), x).state;
       if (p === "p1" && card === "EB05-033") robin.push([was.turn, dons(s.players.p1), dons(s.players.p2), dons(s.players.p2) - dons(s.players.p1) >= 6 ? 1 : 0]);
+      if (was.turnPlayerId === "p1" && x.type === "attack") hits++; if (was.turn !== s.turn) hits = 0; if (p === "p2" && x.type === "activate-counter-event" && x.sourceCardNumber === "OP09-078") giant.push([was.turn, dons(was.players.p2), hits]);
+      if (was.turn !== s.turn && was.turnPlayerId === "p2") stops.push([dons(was.players.p2), dons(was.players.p1), was.players.p2.hand.some((h) => h.cardNumber === "OP09-078") ? 1 : 0, was.players.p2.activeDon.length]);
       if (dons(was.players.p1) >= 10 && dons(s.players.p1) === 0) { big = was.turn; bigFoe = dons(s.players.p2); }
       if (was.turn !== s.turn && was.turnPlayerId === "p2") ends.push(dons(was.players.p2), dons(was.players.p1));
     }
-    console.log(JSON.stringify({ i, w: s.winner === "p1" ? 1 : s.winner === "p2" ? 0 : 0.5, turns: s.turn, robin, big, bigFoe, ends }));
+    console.log(JSON.stringify({ i, w: s.winner === "p1" ? 1 : s.winner === "p2" ? 0 : 0.5, turns: s.turn, robin, big, bigFoe, ends, stops, giant }));
   } }));
 } process.exit(0);
