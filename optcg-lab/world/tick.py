@@ -502,7 +502,8 @@ def talk(out, file):
         x = {k: a.get(k) for k in ("who", "change", "plan", "why")}
         if x not in W.asks: W.asks.append(x)
     if B: B.close()
-    W.docs = {p: v - 1 for p, v in W.docs.items() if v > 0 and os.path.exists(f"{out}/{p.replace('/', '__')}.json")} | {p: v for p, v in W.docs.items() if not os.path.exists(f"{out}/{p.replace('/', '__')}.json")}
+    if "--after" not in sys.argv: # --after: the round is on the site already, and only the chat is still to go
+        W.docs = {p: v - 1 for p, v in W.docs.items() if v > 0 and os.path.exists(f"{out}/{p.replace('/', '__')}.json")} | {p: v for p, v in W.docs.items() if not os.path.exists(f"{out}/{p.replace('/', '__')}.json")}
     return W, got
 
 
