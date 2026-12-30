@@ -445,7 +445,7 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 - Il guadagno è tutto nel proprio turno: da +1,16 a +1,94 (+0,78 ±0,24). In difesa niente: +3,31 e +3,30.
 - I cambi che il secondo sguardo boccia (37%) valgono −1,67 ±0,55 sulle altre quattro distribuzioni: sono errori veri del pianificatore e si riconoscono prima di farli.
 - Costo: meno di mezzo secondo di processore a scelta cambiata, 8,7 a giocatore per partita, contro circa 19 s: meno di un quarto di tempo in più.
-- Limite: è una stima per scelta, fatta con lo stesso tipo di giudice che decide; i punti per scelta non si sommano in vittorie. Va misurata in partita: pianificatore con il secondo sguardo contro il pianificatore com'è, partite mai viste, entrambi i mazzi, metà da primo. 1.200 partite sono circa quattro ore su questa macchina (16 partite fra due pianificatori: 152 s). Criterio, da scrivere prima di giocare: intervallo al 95% tutto sopra il 50%.
+- Limite: è una stima per scelta, fatta con lo stesso tipo di giudice che decide; i punti per scelta non si sommano in vittorie. Va misurata in partita: pianificatore con il secondo sguardo contro il pianificatore com'è, partite mai viste, entrambi i mazzi, metà da primo. 1.200 partite sono circa quattro ore su questa macchina (16 partite fra due pianificatori: 152 s). Criterio, da scrivere prima di giocare: intervallo al 95% tutto sopra il 50%. **Misurata il 30 dicembre: non dimostrato, 50,9% (49,0–52,9) su 1.200 partite; vedi "Risultato" più sotto.**
 
 **Le regole dei confronti: nota del 30 dicembre, 02:45 UTC.** Quattro messaggi della chat principale sono rimasti in coda e sono stati letti solo a lavoro chiuso; i primi due erano delle 21:12 e delle 21:50 UTC del 29. Chiedevano di giocare setaccio, sviluppo ed esame con le regole corrette `3c2b58`, in cui il mulligan si decide vedendo la mano. Non è stato fatto: tutti i confronti di questa sezione sono con le regole della maratona, `dc7f66`, W e candidata sullo stesso motore, cioè in un mondo in cui tutti cambiano la prima mano. Non sono mescolati con altro.
 - Nelle righe di allenamento il mulligan non insegna mai una mossa, perché non cambia mai. Ma le sue 4.890 scelte (1,1%) stavano fra quelle che tengono ferma la rete e nel valore: il peso zero chiesto non c'era.
@@ -475,6 +475,15 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 
 **Misura lanciata alle 03:11 UTC.** Seme `sguardo-59dc025ab25a21d5`; `sguardo.py run CARTELLA SEME 600`, riprende da dove si è fermata con lo stesso comando. Risultato atteso verso le 07:00 UTC.
 - La prova di 16 partite (seme `prova-sguardo-16`, non contate): 114 sguardi, 7 a partita, 49 cambi annullati (43%). Posizioni chieste alla rete: 111.942 con lo sguardo, 71.955 senza. **Costa il 56% di calcolo in più**: avevo stimato meno di un quarto, ed era sbagliato.
+
+**Risultato, 30 dicembre alle 05:38 UTC: non dimostrato. Il secondo sguardo non passa.**
+- 1.200 partite, 300 blocchi, 0 errori: **50,9% (49,0–52,9)**. L'intervallo comprende il 50%, e il criterio lo voleva tutto sopra.
+- I due gruppi, che non decidono: fra i dieci Leader principali 50,7% (47,8–53,6) su 600 partite; fra gli altri 98, 51,2% (48,5–53,8) su 600.
+- Da primo 49,5% di 600 partite, da secondo 52,3% di 600.
+- Costo: 7.614.590 posizioni chieste alla rete con lo sguardo, 5.173.616 senza: **+47,2% di calcolo**. 8.408 sguardi, 7,0 a partita; 3.599 cambi annullati (43%), come nella prova.
+- Tempi: 5.933 secondi il primo gruppo, con le prove delle partite coi piani sulla stessa macchina; 2.873 il secondo, a macchina libera. Finita alle 05:37 UTC, quasi un'ora e mezza prima del previsto.
+- Che cosa vuol dire. Il guadagno per scelta (+0,62 punti a cambio) non è diventato vittorie che 1.200 partite sappiano vedere: la misura distingue differenze da due punti in su, e un punto, se c'è, resta dentro l'intervallo. Con quattro volte le partite (4.800) l'intervallo sarebbe di ±1 punto, e sarebbe un'altra misura con un altro criterio: questa era una sola e non si ripete.
+- Quindi `look` resta spento (lo è di norma). Non è una leva per la notte: metà del calcolo in più per un guadagno non dimostrato. La prossima mossa indicata più sopra è stata provata e non ha retto in partita.
 
 **G rifatta da capo non è lo stesso file** (30 dicembre, 03:22 UTC). Stesse righe, stesso giudizio, stesso seme, stesso comando: al passo 0 i numeri sono identici, al passo 400 no (valore sulle partite tenute fuori 0,3274 contro 0,3294; somma sha256 diversa). Con due processori le somme si fanno in un ordine che cambia da una corsa all'altra, e in 400 passi la differenza cresce. Quindi:
 - la somma `836908c0…c145ba` riconosce il file di G che sta in questo contenitore, non una G rifatta;
