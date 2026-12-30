@@ -12,3 +12,4 @@ scored [a, b], somma dei 4 processi: [2538111, 1528100]
 ## esame parte 10/12 (787accd, PAR=10): 96 righe (non 100: il mod 48 dà 4 blocchi in meno), errori 0, mai ripartita
 scored [a, b], somma dei 4 processi: [1482040, 609336]
 ## esame-mondo parte 2/7 (8da6159, PAR=10): 112 righe, errori 0, scored [a, b] somma dei 4 processi: [1761877, 456690]
+## piani-max parte P=2 (877489c, AT_ONCE=9): 144 righe, errori 0
