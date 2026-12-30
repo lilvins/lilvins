@@ -6,7 +6,7 @@
 #   judge     every changed choice on new deals (4 processes, two hours)
 #   study     the counts of misure/maratona.md
 #   lessons   45 minutes of lessons.ts, for variant C
-#   train V   variant A, B, C (first attempt), E, F, G (second) -> DATA/V/best
+#   train V   variant A, B, C (first attempt), E, F, G (second) -> DATA/V/best. As they were trained on 30 December: rows scanned with the marathon's rules (dc7f66: this branch at 8200f20), seed 1, mulligan rows among those that hold
 #   H         third attempt: three more runs of G with other seeds, 400 steps each, and the average of the four -> DATA/H/best
 #   follow    how often each network trained so far plays the planner's move where the judge confirms it
 #   sieve V   600 games against W
@@ -23,8 +23,8 @@ case $1 in
   lessons) "$here/run.sh" lessons.ts "{\"out\":\"$D/lezioni\",\"net\":\"$NET\",\"cpu\":2700,\"seed\":\"maratona-c\"}";;
   train) big="least=0.05 by_gain=1 teach_share=0.125 stop=worth steps=1000"
     case $2 in A|B|C) v=$2; o="";; E) v=B; o="only98=1";; F) v=B; o="$big";; G) v=B; o="only98=1 $big";; *) echo "no variant $2"; exit 1;; esac
-    python3 "$here/maratona.py" "$D/$2" variant="$v" rows="$D/scan" judge="$D/judge" lessons="$D/lezioni" threads="${THREADS:-2}" $o;;
-  H) for sd in 2 3 4; do python3 "$here/maratona.py" "$D/G$sd" variant=B rows="$D/scan" judge="$D/judge" threads="${THREADS:-4}" only98=1 least=0.05 by_gain=1 teach_share=0.125 stop=worth steps=400 patience=99 seed=$sd; done
+    python3 "$here/maratona.py" "$D/$2" variant="$v" rows="$D/scan" judge="$D/judge" lessons="$D/lezioni" threads="${THREADS:-2}" mulligan=1 $o;;
+  H) for sd in 2 3 4; do python3 "$here/maratona.py" "$D/G$sd" variant=B rows="$D/scan" judge="$D/judge" threads="${THREADS:-4}" only98=1 least=0.05 by_gain=1 teach_share=0.125 stop=worth steps=400 patience=99 seed=$sd mulligan=1; done
     mkdir -p "$D/H/best"; python3 "$here/average.py" "$D/H/best" "$D/G/at/00400" "$D/G2/at/00400" "$D/G3/at/00400" "$D/G4/at/00400"; cp "$NET/hands.json" "$D/H/best/";;
   second) for r in 0 16 32 48; do "$here/run.sh" maratona.ts "{\"mode\":\"judge\",\"out\":\"$D/judge8\",\"dirs\":$dirs,\"shard\":\"$r/64\",\"deals\":8,\"raw\":1}" > "$D/judge8-$r.txt" 2> "$D/judge8-$r.log" & done; wait
     python3 "$here/maratona_secondo.py" "$D/scan" "$D/judge8";;

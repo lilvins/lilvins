@@ -432,10 +432,11 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 - Nessun esame dato, `versions.json` non creato, nessun file di rete caricato. I 162 bot e lo sparring restano su W.
 
 **L'ostacolo più probabile: la rete non riconosce, da quello che vede della posizione, dove il pianificatore ha ragione.** Le prove, tutte sulle partite tenute fuori (4.370 scelte cambiate e giudicate):
-- Dopo l'allenamento la rete gioca la mossa del pianificatore circa una volta su sei: A 17,4%, B 17,9%, C 15,5%, G 17%.
+- Dopo l'allenamento la rete gioca la mossa del pianificatore circa una volta su sei: A 17,4%, B 17,9%, C 15,5%. G, che impara solo le correzioni grandi dei 98 Leader, gioca il 17% di quelle e il 10,3% di tutte.
 - Non cresce con le partite: la ricetta di G su un quarto, metà e tutte (1.524, 3.191, 6.244 righe che insegnano) dà 15%, 18%, 17%. Non cresce con i passi: il valore di F è fermo da 400 a 1.000. Non cresce con più corse: H.
 - Distingue poco le correzioni giuste dalle sbagliate: B gioca la mossa del pianificatore nel 20,5% dei casi in cui il giudice la conferma e nel 13,6% di quelli in cui no; G nel 15% e nel 7–9%.
 - Il conto torna con le partite: seguire sempre il pianificatore varrebbe +1,56 punti a scelta cambiata, le reti allenate ne prendono fra 0,24 e 0,33, un quinto. In partita il meglio è G, +1,2 punti (50,1–52,4), sotto la soglia.
+- In difesa le segue un po' di più che nel proprio turno, ma sempre poco: G 15,0% contro 9,1%, B 23,8% contro 16,4%. Le correzioni di difesa che il giudice conferma (398 su 879, in media +8,8 punti l'una) G le gioca nel 19,1% dei casi, B nel 26,6%.
 - Lettura, non dimostrata: le correzioni nascono dal guardare avanti (il turno provato fino in fondo, la risposta dell'avversario su carte nascoste estratte) e non da qualcosa che si legge nella posizione. Le più grandi sono in difesa e vanno nei due sensi: da passare a bloccare +5,3 punti (a 0 Vite +15,9), da bloccare a passare +4,7 (a 0 Vite +10,1), da evento contro a passare +5,6. W para sia troppo sia troppo poco, e quale delle due dipende dal seguito.
 
 **Una sola prossima mossa: il secondo sguardo nel pianificatore.** Non tocca la rete. Misurata per scelta, non ancora in partita (`maratona.sh second`, `maratona_secondo.py`, 30 dicembre 02:24 UTC).
@@ -449,6 +450,17 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 **Le regole dei confronti: nota del 30 dicembre, 02:45 UTC.** Quattro messaggi della chat principale sono rimasti in coda e sono stati letti solo a lavoro chiuso; i primi due erano delle 21:12 e delle 21:50 UTC del 29. Chiedevano di giocare setaccio, sviluppo ed esame con le regole corrette `3c2b58`, in cui il mulligan si decide vedendo la mano. Non è stato fatto: tutti i confronti di questa sezione sono con le regole della maratona, `dc7f66`, W e candidata sullo stesso motore, cioè in un mondo in cui tutti cambiano la prima mano. Non sono mescolati con altro.
 - Nelle righe di allenamento il mulligan non insegna mai una mossa, perché non cambia mai. Ma le sue 4.890 scelte (1,1%) stavano fra quelle che tengono ferma la rete e nel valore: il peso zero chiesto non c'era.
 - **Rimisura, scritta prima di giocarla.** G e H contro W, 2.400 partite di sviluppo con lo stesso seme (`sviluppo-m`), regole `3c2b58`. Non è un quarto tentativo e non apre l'esame: i tre tentativi sono chiusi e resta W qualunque numero esca. Serve a sapere se il verdetto regge con le regole corrette e da quale rete parte il lavoro successivo (`SFIDA-MODELLI.md`). Un numero peggiore si scrive.
+
+**Rimisura fatta (30 dicembre, 02:48 UTC): il verdetto regge.** Regole `3c2b58`, 2.400 partite, stesso seme.
+
+| rete | sviluppo, regole corrette | dieci Leader | altri 98 | con le regole della maratona |
+|---|---|---|---|---|
+| G | 51,0% (49,7–52,3) | 51,1% | 50,9% | 51,2% (50,1–52,4) |
+| H | 50,6% (49,4–51,9) | 51,1% | 50,2% | 50,9% (49,7–52,0) |
+
+- Con il mulligan deciso vedendo la mano G e H restano dov'erano: un punto sopra W o meno, e ora l'intervallo di G tocca il 50%. Nessuna arriva al 51,5%. Resta W.
+- Per il lavoro successivo si parte da G, non da H.
+- `maratona.py` ora toglie dall'allenamento le scelte di mulligan della maratona (`mulligan=0`, il nuovo valore di partenza: 4.405 righe in meno fra quelle che tengono ferma la rete e 485 fra le tenute fuori, provato su 100 passi). Con `mulligan=1` rifà le corse del 30 dicembre com'erano, ed è quello che usa `maratona.sh`.
 
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
