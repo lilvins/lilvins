@@ -87,3 +87,23 @@ Il quadro: più modi non aiutano, un giudice migliore in media non aiuta, difend
 Le 130 partite giocate per sbaglio da due computer sono uguali una per una.
 
 **Bot dell'esame**: `ways=16,second=3,third=6,worlds=4,gworlds=8,gturns=2,look=4,beta=20,gbeta=40`, rete W, senza piani, contro `ways=16,second=3,third=6,worlds=4`, rete W. Partito alle 07:15 UTC su sette computer.
+
+## Esito dell'esame (08:25 UTC): non dimostrato
+
+| | Risultato |
+|---|---|
+| Bot nuovo contro sparring di stamattina | **51,4%** (49,3–53,5), 1.200 partite, 300 blocchi da 4 |
+| Da primo / da secondo | 50,3% / 52,5%, 600 partite ciascuno |
+| Calcolo | 17,84 milioni di domande alla rete contro 7,65: **2,33 volte** |
+| Controlli | 1.200 partite distinte, nessuna mancante o doppia, 0 errori; contate una volta sola |
+
+**Verdetto, con la regola scritta prima: non dimostrato.** L'intervallo comprende il 50%. "Nettamente" voleva almeno 55% e tutto sopra il 52%: è lontano, e un vantaggio di 5 punti è escluso dai numeri. Peggio del previsto: nelle partite di prova lo stesso bot, senza `beta`, aveva fatto 53,8%.
+
+- **Perché la prova diceva di più.** A era la migliore fra tante, scelta sulle stesse 400 partite che la misuravano: una parte di quel 3,8 era fortuna. Per questo l'esame era su partite nuove.
+- **Regola 1, bot esatto dell'esame**: 80 scelte con le carte coperte rimescolate (40 qualunque, 40 solo in difesa), 80 uguali.
+- **Limiti.** `look=4` non ha una prova sua; A con `beta=20` non era stato provato insieme prima; i piani non c'entrano, perché nessuno è stato confermato.
+- **I Leader** vanno da 46% (OP13-001) a 56% (EB05-010) con 192–296 partite l'uno: non è una differenza da leggere, l'errore su ciascuno è di circa 6 punti.
+
+**Che cosa ha insegnato la notte.** Con la stessa rete il pianificatore è vicino al suo tetto: il doppio dei modi dà 51,0%, 2,33 volte il calcolo speso nei punti scelti meglio dà 51,4%. Un giudice con meno errore (`occhio-1`) non ha dato partite, i piani scritti nemmeno, la rete dello studio (G) circa un punto e non dimostrato. Quasi tutto quello che si guadagna pensando di più è già preso: per un salto netto serve una rete che giochi meglio, cioè molte più partite di allenamento di quante ne faccia un computer da 4 processori (`STATO.md`, "Prossimo passo").
+
+**Non cambia niente da solo**: sparring e sito restano col bot di stamattina finché non decide l'utente.

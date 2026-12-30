@@ -625,3 +625,12 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 ## Le carte che decidono, trovate da sole (30 dicembre 2026)
 
 `cardini.py`, `THEIRS` e `liste.ts`: come i bot arrivano ai piani senza che li suggerisca l'utente (`PIANI-MATCHUP.md`, fase G). Alla cieca, su Buggy contro Franky, il metodo trova il Luffy da 4 e, fatto cercare a Franky, il dado passa da −0,2 ±6,0 a −11,4 ±5,9: Buggy deve andare seconda. È un incrocio solo e la risposta era già nota: sugli altri 44 il metodo è da provare. Poi il modello nuovo e la sfida 100 contro 100 (`SFIDA-MODELLI.md`).
+
+## La notte del 30 dicembre 2026: un bot che batta nettamente quello di stamattina
+
+**Non riuscito.** Esame su 1.200 partite nuove, criterio scritto prima (`NOTTE.md`): il bot nuovo fa **51,4%** (49,3–53,5) contro lo sparring al livello massimo, con 2,33 volte il calcolo. Non dimostrato; "nettamente" chiedeva 55%.
+
+- Provate undici cose sul pianificatore, un giudice nuovo e 70 conferme di piani per incrocio (1.000 partite l'una). Nessun piano migliora in modo dimostrato: 29 sopra lo zero, 38 sotto, media −0,14 punti.
+- Con la rete W pensare di più rende circa un punto. Il limite è la rete.
+- Regola 1 rispettata: 80 scelte su 80 uguali con le carte coperte rimescolate.
+- Ai bot e allo sparring resta quello di stamattina.
