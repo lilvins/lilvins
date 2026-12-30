@@ -487,6 +487,7 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 
 **G rifatta da capo non è lo stesso file** (30 dicembre, 03:22 UTC). Stesse righe, stesso giudizio, stesso seme, stesso comando: al passo 0 i numeri sono identici, al passo 400 no (valore sulle partite tenute fuori 0,3274 contro 0,3294; somma sha256 diversa). Con due processori le somme si fanno in un ordine che cambia da una corsa all'altra, e in 400 passi la differenza cresce. Quindi:
 - la somma `836908c0…c145ba` riconosce il file di G che sta in questo contenitore, non una G rifatta;
+- dal 30 dicembre alle 12:24 UTC quel file sta anche nell'archivio privato del sito, sotto `nets/G/`, in sei pezzi fatti con `rete.py pack` (pesi `dd45d5e90defcce2`), caricati con il sì dell'utente; `rete.py unpack` lo ricompone;
 - una G rifatta è una sorella: stesso metodo, stessi numeri fino alla seconda cifra. Le quattro corse di H lo sono allo stesso modo. Il 51,0% (49,7–52,3) è misurato su G; per una sorella vale come attesa, non come misura.
 - Per rifarla in tre quarti d'ora invece di tre ore il giudizio della maratona ora è nel repo: `misure/maratona-giudizio.jsonl.gz` (42.639 righe di numeri, mezzo megabyte) e `maratona.sh judged`.
 
