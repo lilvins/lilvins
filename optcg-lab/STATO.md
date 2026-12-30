@@ -337,6 +337,26 @@ Le varianti:
 
 Giudizio, come scritto sopra: setaccio di 600 partite a variante contro W (`gate.py dev`, seme `setaccio-m`), le due migliori alle 2.400 di sviluppo (seme `sviluppo-m`, mai quelli dell'esame), e con almeno il 51,5% un solo esame. In più, prima di dare la rete ai bot: 200 partite con il pianificatore sopra la rete nuova contro il pianificatore sopra W, stesse liste e mescolate; l'intervallo al 95% non deve stare tutto sotto il 50% (con 200 partite il margine è di circa 7 punti: è un controllo contro un peggioramento grosso, non una prova di guadagno).
 
+**Primo tentativo, 30 dicembre: nessuna variante arriva all'esame.** Tutte e tre si fermano al passo 300 (`maratona.py`; la misura è sulle 241 partite tenute fuori). Partite contro W con `gate.py dev`, reti senza ricerca.
+
+| variante | righe che insegnano | mossa del pianificatore indovinata, tenute fuori | scelte di W rimaste uguali | setaccio, 600 partite | sviluppo, 2.400 partite |
+|---|---|---|---|---|---|
+| A | 35.142 | 17,5% | 96,1% | 50,7% (47,9–53,4) | 50,0% (48,8–51,3) |
+| B | 23.850 | 20,3% | 95,9% | 50,7% (48,0–53,4) | **49,5%** (48,2–50,8) |
+| C | 23.850 + 11.533 lezioni | 17,4% | 96,8% | 49,7% (47,1–52,3) | |
+| D, media di W e B | | | | 50,0% (47,5–52,5) | |
+
+- B, la candidata principale, perde con i dieci Leader principali: 47,7% (45,9–49,5) su 1.200 partite, e nel setaccio 48,0%. Con gli altri 98 sta al 51,3% (49,5–53,2), non dimostrato. A è pari a W in tutti e due i gruppi.
+- Sulle scelte cambiate delle partite tenute fuori (4.370 con il verdetto del giudice) la rete B gioca la mossa del pianificatore nel 19% dei casi in cui il giudice la dà molto migliore (oltre 5 punti di vittoria) e nel 14% dei casi in cui la dà uguale o peggiore: non distingue le correzioni dagli errori. Intanto cambia il 4% delle scelte su cui pianificatore e W erano d'accordo, che sono dieci volte di più.
+- Le lezioni (C) e la media con W (D) non aggiungono niente.
+
+**Secondo tentativo, scritto il 30 dicembre alle 00:35 UTC, prima di allenare.** Due ipotesi dal primo: insegnare fa danno dove W è già forte (i dieci Leader), e la rete spreca il poco che impara su correzioni piccole o sbagliate. Regole comuni come sopra, salvo dove detto. Tre varianti:
+- **E**: B, ma con i dieci Leader principali non si insegna niente: tutte le loro scelte tengono fermo.
+- **F**: si insegnano solo le correzioni grosse, differenza media del giudice sopra 0,05 (2,5 punti di vittoria). Le righe che insegnano si estraggono in proporzione a quella differenza (fra 0,05 e 0,3) oltre che al Leader, e sono un ottavo di ogni gruppo di 512 invece di metà: il vincolo pesa di più. Ci si ferma su un'altra misura, sempre sulle partite tenute fuori: il valore secondo il giudice di ciò che la rete giocherebbe nelle scelte cambiate (la mossa del pianificatore vale la sua differenza, quella di W zero), quando non sale più per tre misure. Massimo 1.000 passi.
+- **G**: F, senza insegnare con i dieci Leader principali.
+
+Giudizio identico e con gli stessi semi: setaccio di 600 partite, le due migliori alle 2.400 di sviluppo, con almeno il 51,5% un solo esame. `maratona.py` con `only98=1` (E, G), `least=0.05 by_gain=1 teach_share=0.125 stop=worth steps=1000` (F, G).
+
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
 Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
