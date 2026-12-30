@@ -280,6 +280,40 @@
      "by": 8
     }
    }
+  },
+  "ten-play": {
+   "say": "Rocks.D.Xebec OP17-118 is played as soon as it can be",
+   "source": "user, from a match against this deck; NOTTE.md",
+   "when": {
+    "leader": "OP17-039"
+   },
+   "lean": {
+    "put:OP17-118": 9
+   }
+  },
+  "ten-keep": {
+   "say": "ten-play, and it is not spent as a counter or a discard while there is another way",
+   "source": "user, from a match against this deck; NOTTE.md",
+   "when": {
+    "leader": "OP17-039"
+   },
+   "lean": {
+    "put:OP17-118": 9,
+    "spend:OP17-118": -3,
+    "drop:OP17-118": -3
+   }
+  },
+  "ten-hold": {
+   "say": "ten-play, and it is almost never spent as a counter or a discard",
+   "source": "user, from a match against this deck; NOTTE.md",
+   "when": {
+    "leader": "OP17-039"
+   },
+   "lean": {
+    "put:OP17-118": 9,
+    "spend:OP17-118": -8,
+    "drop:OP17-118": -8
+   }
   }
  }
 }

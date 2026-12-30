@@ -249,3 +249,13 @@ Il vantaggio visto a fine turno non regge la risposta avversaria. Quasi metà (2
 **Prima**: `tilt.ts`, 800 partite della sola rete. Se il voto coi DON!! ripresi sbaglia più di quello di adesso (errore quadratico medio sull'esito), `calm` esce.
 
 **`calm` esce subito (15:35 UTC, nessuna partita della prova giocata).** Fermata a 65 partite, 422 posizioni: l'errore sale di 0,025 (0,005 / 0,044). L'ipotesi era sbagliata: quei DON!! dicono alla rete qualcosa di vero, in media. Sulla posizione di partenza `calm` da solo sceglie ancora Merry 10 volte su 10; `turns=2`, con e senza `calm`, sceglie Shark 10 su 10. Si prova quindi solo `turns=2`, `3` e `5`.
+
+## Rocks 10 tenuto e giocato, non usato come counter (30 dicembre, 17:20 UTC)
+
+Trovato dall'utente in una partita vinta contro un bot del mondo con `OP17-039`: al turno 10 il bot para con `OP17-118` pur avendo in mano due counter evento che bastavano, e il turno dopo aveva 10 DON!!.
+- **In quella posizione** (`lines.ts`, stesse mani immaginate, rete sola): parare con i due eventi al posto del 10, −0,3 ±1,8 su 600; ma solo perché poi la rete non lo cala (0 volte su 100). Tenerlo e giocarlo il turno dopo: circa +20 punti (74% → 94%, 100 mondi; +22 in un primo giro da 80). Il primo giro diceva "mai giocato" per un errore di conteggio dello script: corretto e rifatto.
+- **In partite intere** (`neglect.ts`, 248 partite): giocabile in 245 turni, giocato in 94 (38%), usato 417 volte come counter.
+- Scartare `OP17-040` per pagare gli effetti, altra segnalazione: al turno 12 scartare un evento al suo posto dà +6,7 ±4,6 (240 mondi, il migliore di quattro confronti); al turno 11 niente di chiaro. Per ora solo un indizio.
+
+**Regole provate**: `ten-play` (si gioca appena si può), `ten-keep` (in più, di rado counter o scarto), `ten-hold` (in più, quasi mai counter o scarto). Sviluppo: rete sola contro nove Leader comuni, seme `ten-dev-1`, 400 partite per incrocio.
+**Prova**: la migliore dello sviluppo, una volta sola, seme `ten-prova-9f31c7`, 800 partite per incrocio (7.200). Entra fra i piani di serie di chi gioca `OP17-039` se tutto l'intervallo al 95% è sopra zero. Poi entra negli esempi per il prossimo allenamento della rete.
