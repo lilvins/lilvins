@@ -1,6 +1,7 @@
 # Piani per incrocio, gruppo 1
 
-- **Sei DON!! contro ST10-002, parte 6 di 7**: partita alle 14:39 UTC con `robin-seven`, in 4 pezzi (6, 13, 20 e 27 di 28: le stesse righe di 6/7). Risultati non guardati.
+- **Lontano (turns=3, poi 2, poi 5), parte 6 di 7**: partita alle 15:11 UTC, rete G (dd45d5e90defcce2). Risultati non guardati.
+- **Sei DON!! contro ST10-002, parte 6 di 7**: fermata su richiesta (superata), righe tenute da parte e non contate.
 - **Sfida 100 contro 100, parte 6 di 7**: **finita**, `misure/cento/parte-6.jsonl`, 428 righe su 428, 0 errori, 95 minuti, PAR=10, rete G verificata (dd45d5e90defcce2). Risultati non guardati. 
 - **128 modi, parte 6 di 7**: finita, `misure/notte/modi128-6.jsonl.gz`, 48 righe su 48, 0 errori, 33 minuti, PAR=4, `scored` a 1461887, b 281158. Risultati non guardati.
 - **Piani al livello massimo, parte 5 di 7**: finita alle 09:59 UTC. `misure/notte/piani-max-5.jsonl.gz`: 140 righe su 140 previste, 0 errori, 0 partite senza vincitore. Risultati non guardati. Computer libero.
