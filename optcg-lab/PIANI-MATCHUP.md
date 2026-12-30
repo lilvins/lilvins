@@ -64,3 +64,17 @@ Tre chat, 12 incroci ciascuna (24 piani), da A a D. La principale fa E, F, il ve
 - `carte mai giocate`: la rete non gioca mai certe carte (il Buggy da 10 in 904 partite). Una curva che ne contiene una va controllata: se in prova la carta non entra, il candidato non vale come giudizio sulla strategia e si scrive.
 
 **Partite di base di Buggy** (fase A dei 9 incroci): le gioca la principale, seme `base-216ab15d`, estratto il 30 dicembre 2026 prima di giocare. Da B a D restano alla chat del mondo.
+
+## Fase G: far trovare i piani ai bot, senza che li suggerisca l'utente (30 dicembre 2026)
+
+Richiesta dell'utente: "cerca di capire come far arrivare a quel livello tutti i bot, non solo quando intervengo io".
+
+**Che cosa mancava.** Buggy contro Franky: la media dice che il dado non conta (−0,2 ±5,4). Dentro la media, se Buggy comincia e Franky mette PRB02-005 al secondo turno Buggy vince l'11%, altrimenti il 48%; se Buggy va seconda, 37%. La carta arriva nel 30% delle partite perché la rete non la cerca, e proprio al 30% i due casi si pareggiano. Un giocatore la cerca. Due difetti del metodo, validi per ogni incrocio: la media nasconde le carte che decidono, e l'avversario non ha un piano.
+
+1. **Le carte che decidono.** `python3 cardini.py FILE.base.jsonl.gz [--plans OUT.json]`: per ogni mazzo, da primo e da secondo, le carte il cui arrivo sposta la partita, quante volte arrivano, e come cambia il dado se l'altro le cerca. Corretto per il numero di carte guardate. Provato alla cieca su Buggy contro Franky: trova da solo PRB02-005 (Franky, 89% contro 52%) ed EB05-021 (Buggy, 55% contro 13%). Con `--plans` scrive un candidato per ogni carta: cercarla, prenderla, giocarla. **Vale per entrambi i mazzi**: chi la possiede la cerca, l'altro sceglie il dado e il gioco sapendo che arriva.
+2. **Risposta a risposta.** `THEIRS=PIANO.json ./run.sh starve.ts …`: l'avversario gioca il suo piano in tutte le partite, con e senza il nostro. Giro 1: contro nessun piano (è la fase C). Giro 2: i tre migliori di ogni mazzo contro il migliore dell'altro. Giro 3: di nuovo, se il migliore è cambiato. Al massimo tre giri, 400 partite a candidato, mescolate nuove a ogni giro.
+3. **Il dado si decide solo qui**: primo contro secondo con tutti e due i piani in gioco, 1.000 partite nuove. Il dado della fase A resta scritto come "senza piani".
+4. **Conferma** (fase D) contro l'avversario col suo piano, non contro quello senza. Chi ha già confermato contro nessun piano tiene quel numero e aggiunge questo.
+5. **Alla rete.** I piani confermati entrano nelle partite di allenamento, da tutte e due le parti: così la rete impara a cercare le carte e ad aspettarsele, anche con mazzi mai studiati. È un esperimento, si misura come gli altri (chat dello studio).
+
+Limite: una carta giocata presto nelle partite vinte può essere solo una buona pescata. `cardini.py` propone, decide la prova con le stesse mescolate.
