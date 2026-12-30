@@ -1,0 +1,478 @@
+{
+ "hero": "OP18-060",
+ "foe": "OP18-021",
+ "base": {
+  "n": 1000,
+  "win": 36.7,
+  "first": 33.0,
+  "second": 40.4
+ },
+ "start": {
+  "go": "second",
+  "diff": -9.4,
+  "low": -13.3,
+  "high": -5.5
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -7.4,
+  "low": -13.0,
+  "high": -1.8
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 34.4,
+  "first": 29.7,
+  "second": 39.1,
+  "diff": -9.4,
+  "low": -13.3,
+  "high": -5.5,
+  "p": 1.91e-06,
+  "go": "second"
+ },
+ "keep": {
+  "first": "Piano: tieni solo con OP18-084, OP18-097. In mano vince di più con OP18-084 (+12 ±8), OP18-097 (+9 ±8).",
+  "second": "Piano: tieni solo con OP18-084, OP18-097. In mano vince di più con OP18-084 (+14 ±9); di meno con OP18-119 (-11 ±9)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: (); turno 3: ()",
+    "plan": [
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP18-084",
+       "OP18-097"
+      ]
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP18-084",
+       "OP18-097"
+      ]
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     }
+    ],
+    "from": "piano"
+   },
+   {
+    "say": "turno 1: (); turno 3: ()",
+    "plan": [],
+    "from": "piano"
+   },
+   {
+    "say": "turno 1: OP18-084 (40%, vince 35%); turno 3: niente (24%, vince 20%); turno 5: OP18-083+OP18-093 (25%, vince 46%); turno 7: OP18-064+OP18-085+OP18-119 (25%, vince 42%); turno 9: OP18-064+OP18-065 (37%, vince 40%); turno 11: OP18-064+OP18-065 (20%, vince 34%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-097 (39%, vince 38%); turno 3: OP18-097 (17%, vince 40%); turno 5: OP18-088 (16%, vince 38%); turno 7: OP18-064+OP18-119 (18%, vince 46%); turno 9: OP18-064+OP18-119 (8%, vince 37%); turno 11: OP18-064 (13%, vince 35%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: niente (21%, vince 19%); turno 3: OP18-084+OP18-097 (17%, vince 31%); turno 5: OP18-064 (14%, vince 17%); turno 7: OP18-083+OP18-093 (6%, vince 25%); turno 9: OP18-065+OP18-083+OP18-093 (7%, vince 38%); turno 11: OP18-083+OP18-093 (9%, vince 23%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: ()",
+    "plan": [
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP18-084",
+       "OP18-097"
+      ]
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP18-084",
+       "OP18-097"
+      ]
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     }
+    ],
+    "from": "piano"
+   },
+   {
+    "say": "turno 2: ()",
+    "plan": [],
+    "from": "piano"
+   },
+   {
+    "say": "turno 2: OP18-084+OP18-097 (34%, vince 49%); turno 4: OP18-088 (25%, vince 46%); turno 6: OP18-083+OP18-093 (12%, vince 45%); turno 8: OP18-064+OP18-085+OP18-119 (33%, vince 49%); turno 10: OP18-064+OP18-065 (36%, vince 55%); turno 12: OP18-064+OP18-065 (29%, vince 60%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP18-097 (24%, vince 36%); turno 4: OP18-083+OP18-093 (22%, vince 47%); turno 6: OP18-088 (12%, vince 43%); turno 8: OP18-064+OP18-119 (15%, vince 35%); turno 10: OP18-064 (8%, vince 41%); turno 12: OP18-064+OP18-084 (11%, vince 65%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP18-084 (18%, vince 40%); turno 4: OP18-064 (13%, vince 44%); turno 6: OP18-083+OP18-084+OP18-093 (10%, vince 44%); turno 8: OP18-083+OP18-093 (5%, vince 42%); turno 10: OP18-065+OP18-083+OP18-093 (7%, vince 39%); turno 12: OP18-083+OP18-093 (8%, vince 50%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "cercatori",
+   "n": 400,
+   "changed": 20,
+   "diff": 0.5,
+   "low": -1.7,
+   "high": 2.7,
+   "p": 0.655,
+   "why": "Senza OP18-084 o OP18-097 al primo turno vince il 19%: tenere solo mani con uno dei due"
+  },
+  {
+   "name": "curva-83",
+   "n": 400,
+   "changed": 97,
+   "diff": -3.2,
+   "low": -8.2,
+   "high": 1.7,
+   "p": 0.195,
+   "why": "OP18-083 porta un bloccante da 3000 dal cimitero e fa pescare 2: il terzo turno con OP18-064 vinceva il 17%"
+  },
+  {
+   "name": "sommers-tardi",
+   "n": 400,
+   "changed": 66,
+   "diff": -1.5,
+   "low": -4.8,
+   "high": 1.8,
+   "p": 0.366,
+   "why": "OP18-088 toglie un Personaggio solo con 6 DON!!: prima di allora OP18-083 o OP18-064"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 98,
+   "diff": 0.0,
+   "low": -3.9,
+   "high": 3.9,
+   "p": 1.0,
+   "why": "Bloccanti e counter da 2000 in quantità: arrivare a OP18-119 e OP18-065 con più Vite"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -7.2,
+   "low": -11.8,
+   "high": -2.7,
+   "p": 0.0019,
+   "why": "Franky cresce coi turni: colpire il Leader finché i suoi stage non sono pronti"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 82,
+   "diff": 1.0,
+   "low": -2.8,
+   "high": 4.8,
+   "p": 0.606,
+   "why": "Tenere la mano per gli scarti di OP18-083 e OP18-119, che tornano dal cimitero"
+  },
+  {
+   "name": "cerca-OP18-097-primo",
+   "n": 400,
+   "changed": 35,
+   "diff": -0.5,
+   "low": -4.0,
+   "high": 3.0,
+   "p": 0.782,
+   "why": "OP18-097 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-119-primo",
+   "n": 400,
+   "changed": 40,
+   "diff": -1.0,
+   "low": -4.7,
+   "high": 2.7,
+   "p": 0.594,
+   "why": "OP18-119 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-093-primo",
+   "n": 400,
+   "changed": 31,
+   "diff": -1.8,
+   "low": -4.8,
+   "high": 1.3,
+   "p": 0.262,
+   "why": "OP18-093 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-084-primo",
+   "n": 400,
+   "changed": 28,
+   "diff": -2.0,
+   "low": -4.7,
+   "high": 0.7,
+   "p": 0.143,
+   "why": "OP18-084 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-084-secondo",
+   "n": 400,
+   "changed": 28,
+   "diff": 2.5,
+   "low": 0.1,
+   "high": 4.9,
+   "p": 0.0396,
+   "why": "OP18-084 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-119-secondo",
+   "n": 400,
+   "changed": 44,
+   "diff": -0.8,
+   "low": -4.0,
+   "high": 2.5,
+   "p": 0.648,
+   "why": "OP18-119 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-OP18-084-secondo",
+    2.5
+   ],
+   [
+    "prendi",
+    1.0
+   ],
+   [
+    "cercatori",
+    0.5
+   ],
+   [
+    "difendi",
+    0.0
+   ],
+   [
+    "cerca-OP18-097-primo",
+    -0.5
+   ],
+   [
+    "cerca-OP18-119-secondo",
+    -0.8
+   ],
+   [
+    "cerca-OP18-119-primo",
+    -1.0
+   ],
+   [
+    "sommers-tardi",
+    -1.5
+   ],
+   [
+    "cerca-OP18-093-primo",
+    -1.8
+   ],
+   [
+    "cerca-OP18-084-primo",
+    -2.0
+   ],
+   [
+    "curva-83",
+    -3.2
+   ],
+   [
+    "corsa",
+    -7.2
+   ]
+  ],
+  "best1": "cerca-OP18-084-secondo",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-OP18-084-secondo",
+     1.2
+    ],
+    [
+     "cercatori",
+     0.2
+    ],
+    [
+     "prendi",
+     -1.0
+    ]
+   ]
+  },
+  "best2": "cerca-OP18-084-secondo",
+  "round3": {
+   "theirs": "squalo",
+   "mine": [
+    [
+     "cercatori",
+     1.2
+    ],
+    [
+     "cerca-OP18-084-secondo",
+     0.2
+    ],
+    [
+     "prendi",
+     -0.5
+    ]
+   ]
+  },
+  "best3": "cercatori",
+  "final": "cercatori"
+ },
+ "confirm": {
+  "name": "cercatori",
+  "against": "squalo",
+  "n": 1000,
+  "changed": 22,
+  "diff": -1.6,
+  "low": -3.3,
+  "high": 0.1,
+  "p": 0.0622
+ },
+ "state": "conferma",
+ "seeds": {
+  "base/OP18-021/OP18-060": "2a63c1531649",
+  "prova/OP18-060/OP18-021": "8a9092dbe443",
+  "cardini/OP18-060/OP18-021": "f1e355b38681",
+  "giro2/OP18-060/OP18-021": "b6f0a2191cf4",
+  "giro3/OP18-060/OP18-021": "6c58ef1a8219",
+  "risposta/OP18-060/OP18-021": "caef503071dd"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
