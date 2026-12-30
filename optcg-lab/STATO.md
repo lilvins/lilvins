@@ -473,6 +473,47 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 - Prima, 16 partite su un altro seme per vedere che funzioni: non contate.
 - Attesa, scritta prima: per scelta lo sguardo valeva +0,62 punti a cambio. Quanto fa in partite non si sa.
 
+**Misura lanciata alle 03:11 UTC.** Seme `sguardo-59dc025ab25a21d5`; `sguardo.py run CARTELLA SEME 600`, riprende da dove si è fermata con lo stesso comando. Risultato atteso verso le 07:00 UTC.
+- La prova di 16 partite (seme `prova-sguardo-16`, non contate): 114 sguardi, 7 a partita, 49 cambi annullati (43%). Posizioni chieste alla rete: 111.942 con lo sguardo, 71.955 senza. **Costa il 56% di calcolo in più**: avevo stimato meno di un quarto, ed era sbagliato.
+
+**G rifatta da capo non è lo stesso file** (30 dicembre, 03:22 UTC). Stesse righe, stesso giudizio, stesso seme, stesso comando: al passo 0 i numeri sono identici, al passo 400 no (valore sulle partite tenute fuori 0,3274 contro 0,3294; somma sha256 diversa). Con due processori le somme si fanno in un ordine che cambia da una corsa all'altra, e in 400 passi la differenza cresce. Quindi:
+- la somma `836908c0…c145ba` riconosce il file di G che sta in questo contenitore, non una G rifatta;
+- una G rifatta è una sorella: stesso metodo, stessi numeri fino alla seconda cifra. Le quattro corse di H lo sono allo stesso modo. Il 51,0% (49,7–52,3) è misurato su G; per una sorella vale come attesa, non come misura.
+- Per rifarla in tre quarti d'ora invece di tre ore il giudizio della maratona ora è nel repo: `misure/maratona-giudizio.jsonl.gz` (42.639 righe di numeri, mezzo megabyte) e `maratona.sh judged`.
+
+**Strumenti per le partite coi piani** (30 dicembre, 03:40 UTC; provati, niente allenato).
+- `piani-partite.ts`: partite in cui tutti e due giocano il piano del proprio incrocio (`misure/piani/`): le sue tattiche pesano sulle probabilità della rete, mano iniziale compresa, il dado lo sceglie il piano, sopra c'è il pianificatore com'è sul sito. Incroci estratti fra quelli in cui almeno uno ha un piano non vuoto (oggi 8), liste da torneo. Le partite escono nella forma di quelle del mondo.
+- `maratona.ts scan` le rigioca e segna, scelta per scelta, se il piano sposta la preferita della rete e se il bot ha giocato quella mossa (colonna `lean`).
+- `maratona.ts judge` con `open=24` giudica anche le mani iniziali: tenere e cambiare, giocati fino in fondo dalla rete su 24 distribuzioni nuove di tutto quello che il giocatore non vede. Una mano sola non si giudica (lo scarto fra una distribuzione e l'altra è di 40–75 punti): si giudicano tutte insieme.
+- `maratona.py plans=CARTELLA` le legge per allenare; `hands=tell` conta e basta. Con le righe della maratona da sole dà gli stessi dati di prima (6.244 righe che insegnano, stessi numeri al passo 0).
+- Un comando: `maratona.sh piani 600`.
+- Regola 1 sui dati nuovi, mani iniziali comprese (`maratona.ts test` con `open=24`): in corso mentre scrivo, il risultato segue.
+
+*Prova: 24 partite, 8 incroci, seme `piani-200`.* Rigiocate uguali 24 su 24. 5.624 scelte, 437 cambiate, tutte giudicate.
+
+| | scelte cambiate | valore medio (punti) | confermate (almeno 2,5) |
+|---|---|---|---|
+| mosse dei piani, proprio turno | 28 | −1,4 ±2,3 | 3 |
+| mosse dei piani, turno avversario | 2 | −1,3 | 0 |
+| mani iniziali decise dal piano | 7 su 48 | −4,8 ±11,3 | non si giudicano una per una |
+| cambi del pianificatore, proprio turno | 324 | +2,4 ±1,1 | 98 |
+| cambi del pianificatore, turno avversario | 76 | +4,7 ±3,0 | 32 |
+
+- **Le mosse dei piani sono poche**: il piano sposta la preferita della rete 1,8 volte a partita e il bot la gioca 1,5 volte (1,25 mosse e 0,3 mani iniziali). Su 600 partite: circa 750 mosse e 175 mani iniziali.
+- Di 30 mosse dei piani il giudice ne conferma 3. Se resta così, 600 partite danno circa 75 righe che insegnano, contro le 6.244 di G. È una prova di 24 partite e non dice se i piani sono buoni: il giudice guarda due turni avanti con la rete, e un piano può pagare più tardi.
+- Limite della conta: vede solo dove il piano cambia la mossa preferita. Dove cambia soltanto quello che il pianificatore esplora, non si vede.
+- Tempi con la misura dello sguardo in corso: 25 secondi a partita, 16 secondi per rigiocarle, 4 minuti e mezzo di giudizio. A macchina libera 600 partite sono circa un'ora e mezza più mezz'ora di giudizio.
+
+**Varianti, scritte il 30 dicembre alle 03:40 UTC, prima di allenare** (`SFIDA-MODELLI.md`, punto 1). Si allena solo quando la chat principale dice che i piani sono confermati. Tutte partono da W con il metodo di G: insegna una correzione solo se il giudice la conferma per almeno 2,5 punti, un ottavo di ogni gruppo insegna e il resto tiene ferma la rete, scelta del passo sul valore misurato nelle partite tenute fuori. Le scelte di mulligan della maratona non pesano.
+1. **S, solo studio**: è G, già allenata e misurata. Non si rifà.
+2. **P, solo piani**: insegnano solo le mosse dei piani confermate dal giudice, anche con i dieci Leader principali. Le scelte della maratona e il resto delle partite coi piani tengono ferma la rete.
+3. **SP, studio e piani**: le correzioni di G più quelle di P. Un quarto delle righe che insegnano viene dai piani, perché altrimenti sarebbero una su cento.
+4. **SPD, con più peso alla difesa**: come SP, ma una correzione nel turno avversario (blocchi, counter) è estratta il doppio delle volte.
+
+- *Mani iniziali.* Entrano in P, SP e SPD solo se, giudicate tutte insieme, valgono più di zero con l'intervallo al 95% tutto sopra. Altrimenti no, e si scrive.
+- *Scelta.* 600 partite di setaccio e 2.400 di sviluppo contro W (`gate.py`, stessi semi delle altre reti). Poi, solo per la migliore, 1.200 partite negli incroci dei piani con i piani da tutte e due le parti (`sfida.ts`), rete nuova contro W: lì deve servire. Vince la percentuale più alta sulle 2.400; a pari (meno di mezzo punto) la più semplice, nell'ordine scritto qui sopra.
+- *Attesa, scritta prima.* S ha dato un punto. Da P poco o niente sulle 2.400 partite, dove i piani non giocano: può mostrarsi solo negli incroci dei piani. Se le righe dei piani restano un centinaio, SP e SPD saranno sorelle di G.
+
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
 Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
