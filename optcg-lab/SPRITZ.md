@@ -1,6 +1,6 @@
 # Allenare la rete sulle partite di Spritz
 
-Chiesto dall'utente il 30 dicembre: usare proprio queste 100 partite (39 vinte, 61 perse, metà contro Rocks e metà contro Franky) per rendere più forte la rete quando gioca un mazzo giallo, e almeno Spritz. Criterio scritto alle 17:35 UTC, prima di giudicare le scelte e di allenare.
+Chiesto dall'utente il 30 dicembre: usare proprio queste 100 partite (39 vinte, 61 perse, metà contro Rocks e metà contro Franky) per rendere più forte la rete quando gioca un mazzo giallo, e almeno Spritz. Criterio scritto alle 17:20 UTC, prima di giudicare le scelte e di allenare.
 
 ## Che cosa insegna e che cosa no
 - **Non insegna chi ha vinto**, e nemmeno la linea trovata col senno di poi (`ARC.md`). Delle 20 sconfitte già studiate, in 11 la mossa trovata resta giusta rimescolando le carte coperte, in 2 è sbagliata, in 7 non si sa.
@@ -19,7 +19,7 @@ Partite nuove, la rete nuova contro G nelle stesse partite: stesso mazzo giallo,
 3. **Altri gialli**: 2.400 partite con gli altri Leader gialli del mondo, seme `gialli-esame`. Stessa soglia per darla anche a loro.
 4. Prima di metterla nei bot: 200 partite con il pianificatore; se l'intervallo sta tutto sotto zero non entra.
 
-## Varianti, scritte il 30 dicembre alle 18:10 UTC, prima di allenare
+## Varianti, scritte il 30 dicembre alle 17:59 UTC, prima di allenare
 Controllo superato: 100 correzioni imparate a memoria in 40 passi.
 - **S1**, la ricetta di G: le correzioni sono un ottavo di ogni gruppo di 512 scelte, il resto tiene ferma la rete.
 - **S2**: le correzioni sono metà di ogni gruppo.
