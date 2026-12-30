@@ -104,7 +104,7 @@ Le 130 partite giocate per sbaglio da due computer sono uguali una per una.
 - **Limiti.** `look=4` non ha una prova sua; A con `beta=20` non era stato provato insieme prima; i piani non c'entrano, perché nessuno è stato confermato.
 - **I Leader** vanno da 46% (OP13-001) a 56% (EB05-010) con 192–296 partite l'uno: non è una differenza da leggere, l'errore su ciascuno è di circa 6 punti.
 
-**Che cosa ha insegnato la notte.** Con la stessa rete il pianificatore è vicino al suo tetto: il doppio dei modi dà 51,0%, 2,33 volte il calcolo speso nei punti scelti meglio dà 51,4%. Un giudice con meno errore (`occhio-1`) non ha dato partite, i piani scritti nemmeno, la rete dello studio (G) circa un punto e non dimostrato. Quasi tutto quello che si guadagna pensando di più è già preso: per un salto netto serve una rete che giochi meglio, cioè molte più partite di allenamento di quante ne faccia un computer da 4 processori (`STATO.md`, "Prossimo passo").
+**Che cosa ha insegnato la notte.** Con la stessa rete il pianificatore è vicino al suo tetto: il doppio dei modi dà 51,0%, 2,33 volte il calcolo speso nei punti scelti meglio dà 51,4%. Un giudice con meno errore (`occhio-1`) non ha dato partite, i 90 piani fra i dieci mazzi principali nemmeno (ma vedi la correzione più sotto), la rete dello studio (G) circa un punto e non dimostrato. Quasi tutto quello che si guadagna pensando di più è già preso: per un salto netto serve una rete che giochi meglio, cioè molte più partite di allenamento di quante ne faccia un computer da 4 processori (`STATO.md`, "Prossimo passo").
 
 **Non cambia niente da solo**: sparring e sito restano col bot di stamattina finché non decide l'utente.
 
@@ -122,6 +122,18 @@ Le due misure vanno lette insieme:
 - La prima resta la misura principale: era l'avversario più forte di stamattina, e contro quello il guadagno non è dimostrato.
 - La seconda dice che i bot del mondo giocherebbero meglio, ma una parte del vantaggio è solo tempo di calcolo: lo sparring di stamattina, senza niente di nuovo, contro lo stesso avversario aveva fatto 51,0% (47,7–54,3) con 1,7 volte il calcolo.
 - Costo per il mondo: con la stessa macchina, quasi quattro volte meno partite. Decide l'utente.
+
+## Correzione sui piani e prova al livello massimo (scritta alle 09:25 UTC, prima di giocarla)
+
+Più sopra c'è scritto che i piani "non danno partite". **È vero solo per i 90 piani provati fra i dieci mazzi principali.** La chat dei matchup, cercando fra tutti i Leader, ne ha trovati cinque che reggono anche col bot che pianifica i turni (`MATCHUP-RISULTATI.md`): i sette candidati insieme fanno +8,9 punti (6,3–11,5) su 1.400 partite, verdetto ricalcolato qui dalle partite grezze. Il modo è sempre lo stesso, `starve-big`: niente attacchi al Leader finché l'altro non ha i DON!! per la sua carta più cara. In media su tutti gli incroci lo stesso modo costa 16 punti: vale solo dove è confermato. Uno dei cinque è fra i dieci mazzi principali (OP18-079 contro OP09-042).
+
+Quella prova usava il bot a 8 modi. Qui si chiede se i piani reggono **al livello massimo dello sparring di stamattina**, da tutte e due le parti.
+
+- I cinque confermati (`misure/candidati-piani-max.json`), 200 partite l'uno, ognuna giocata due volte con le stesse liste e mescolate: senza piano e col piano. `pilot.ts` con `PILOT="ways=16,second=3,third=6,worlds=4"`, rete W, seme `piani-max` in `semi.json`.
+- **Domanda principale**: la media dei cinque insieme. Reggono se l'intervallo al 95% sta tutto sopra lo zero; non reggono se sta tutto sotto; altrimenti non si sa.
+- Poi uno per uno, Benjamini-Hochberg al 5% sui cinque (`pilot.py`). Chi non passa da solo non è smentito: con 200 partite l'errore è di circa 8 punti.
+- Un conto solo, a partite finite. Il guadagno riguarda questi cinque incroci e non il bot in generale.
+- Se reggono, entrano nel bot nuovo della sfida 100 contro 100 per i loro incroci.
 
 ## Proposta: allenare la rete molto di più (da decidere con l'utente, niente è partito)
 
