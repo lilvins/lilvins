@@ -4,3 +4,4 @@
 - 15:05 UTC consegnata la parte 1/7 dei 128 modi: 64 righe, errori 0, 73 minuti in due riprese (un processo chiuso per memoria, 16 partite rigiocate), scored [a, b] [1921823, 369069], misure/notte/modi128-1.jsonl.gz
 - 15:11 UTC sei-don parte 1 fermata perché superata: righe tenute in misure/notte/sei-don-1.jsonl (4), da non contare
 - 15:51 UTC lontano N=3 parte 1/7 consegnata: 64 righe, errori 0, 39 minuti (rete G, PAR=10)
+- 16:16 UTC lontano N=2 parte 1/7 consegnata: 64 righe, errori 0, 24 minuti
