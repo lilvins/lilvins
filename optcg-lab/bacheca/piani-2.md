@@ -48,4 +48,4 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 
 **Sfida 100 contro 100, parte 5 di 7**: partita alle 12:30 UTC, 214 coppie (428 partite), PAR=10, rete G verificata (`dd45d5e90defcce2`), codice uguale al ramo comune.
 **128 modi, parte 5 di 7**: parte da sola subito dopo, 48 partite, PAR=4.
-**ATTENZIONE**: `misure/cento/parte-5.jsonl` è spinto **ancora parziale** (la partita è in corso), come copia di sicurezza. Non contarlo finché qui sotto non c'è scritto "completa, 428 righe".
+**Sfida, parte 5 di 7: completa, 428 righe**, ognuna una volta sola, 0 errori, 78 minuti, nessun processo caduto. `misure/cento/parte-5.jsonl` è il file definitivo (sostituisce la copia parziale da 288 righe). I 128 modi stanno girando.
