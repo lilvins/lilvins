@@ -13,6 +13,7 @@ Richiesta dell'utente (30 dicembre 2026): un conto sempre ordinato di bot e pian
 
 ## Prossima unificazione
 
+- Controllare che i quattro piani dimostrati siano tutti online: il 30 dicembre alle 13:52 UTC c'era solo `big-080-041`; mancavano a b32 e b90, li deve dare `tick.py next` dal giro orario.
 - Chiudere la sfida 100 contro 100: dice se rete G e pilota dell'esame entrano.
 - Contare 128 modi, sei DON!!, Robin e Merry Christmas, nell'ordine in cui finiscono.
 - Unire i rami `optcg-alvida`, `vigilant-fermat`, `optcg-mondo`, `sparring-deck-builder`, `optcg-spritz`, `optcg-carte`, `optcg-drink`, dopo la prova di Robin.

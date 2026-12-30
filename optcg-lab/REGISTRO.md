@@ -11,7 +11,8 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Liste diverse | 166 |
 | Bot diversi per Leader, lista e modo di giocare | 166 |
 | Cervelli: reti / piloti | 3 / 4 |
-| Piani di incrocio nei bot | 4 |
+| Piani di incrocio dimostrati, dati ai bot | 4 |
+| Di questi, già arrivati online | 1 |
 | Piani in prova | 3 |
 | Piani buoni con la rete sola, da provare col bot forte | 4 |
 | Piani scartati dopo una prima conferma | 1 |
