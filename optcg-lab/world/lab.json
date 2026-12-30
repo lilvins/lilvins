@@ -33,6 +33,17 @@
    "high": 0,
    "passed": false,
    "what": "Cerca tutti gli ordini di attacco quando può chiudere: +2,0 punti, con un margine di 4,7. Non basta: resta spento"
+  },
+  {
+   "id": "G con i piani di turno",
+   "at": 1798643400000,
+   "from": "W con i piani di turno",
+   "games": 3000,
+   "share": 53.2,
+   "low": 52.1,
+   "high": 54.3,
+   "passed": true,
+   "what": "La rete G al posto di W. Ha vinto la sfida dei 100 contro i bot di prima, dove però pensava anche più a lungo e usava i piani per gli incroci: quanto venga dalla sola rete non è misurato. Qui pensa come lo sparring al massimo"
   }
  ],
  "plans": [
