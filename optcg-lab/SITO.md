@@ -21,6 +21,8 @@ Non si creano altri siti: ogni novità entra qui.
 
 Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 
+**Reti proprie.** `world/nets.json` dice quali bot (o Leader) giocano con una rete loro invece di quella comune; oggi solo Spritz (b164) con `S2`. I pesi sono nel sito in `nets/NOME/`: si scaricano i sei file con `read_file` e `python3 rete.py unpack SCARICATI KIT/nets/NOME`. Poi `NETS=KIT/nets` per `world/tick.py`: senza, il giro si ferma invece di usare la rete sbagliata. Prova della pagina: `node page/net-page-test.mjs OUT misure/spritz/deck.json b164`.
+
 **3. Aggiornare il sito.** Sempre in quest'ordine:
 
 1. rileggi `site.json` dal sito e lancia `python3 site.py check SITE.json`. Se dice STOP, qualcuno ha aggiornato il sito prima di te: unisci il suo commit, altrimenti cancelleresti il suo lavoro;
