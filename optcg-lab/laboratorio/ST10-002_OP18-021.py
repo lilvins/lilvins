@@ -44,5 +44,16 @@ arms = {"oggi": {}, "piano": {"plan": plan()}, "piano-salva": {"plan": plan() + 
 # letting Zoro-Juurou go is not an arm: the bot already never saves him, 40 games out of 40 were the same
 # after the first trial had begun: one rule at a time on other shuffles, only "turn 2: then Zoro-Juurou" did harm (-19 on 53 games). The same plan without it, the bot chooses the ramp of turn 2
 second_trial = {"oggi": {}, "piano-senza-giuro-2": {"plan": [r for r in plan() if r["say"] != "turn 2: then Zoro-Juurou"]}}
+# third trial: the plan as the user corrected it. Zoro-Juurou hits for 6000 only in the first three turns; from the fourth the curve comes before everything
+def corrected(still):
+    early, late = [dict(second=x, turnMax=own(3, x)) for x in (False, True)], [dict(second=x, turnMin=own(4, x)) for x in (False, True)]
+    out = [r for r in plan() if r["say"] not in ("and the turn does not end while somebody can still hit it", "Zoro with fewer DON!!", "the ramp of the Leader, when there is one") and not r["say"].startswith("from the fourth turn a big")]
+    out += [t("in the first three turns nobody who can attack stays back", dict(w, canAttack=True), {"pass": -9}) for w in early]
+    out += [t("the ramp of the Leader comes first: it pays the curve", {}, {"act:" + LEAD: 30})]
+    out += [t("the curve before everything: Roger with 10 DON!!, Zoro otherwise; with Franky on 0 Life the bot is free to close", dict(w, foeLife=1, don={"min": 10}), {"put:" + ROGER: 27, "put:" + ZORO: 26}) for w in late]
+    out += [t("Zoro with fewer DON!!", dict(w, foeLife=1, don={"max": 9}), {"put:" + ZORO: 26, "put:" + ROGER: 12}) for w in late]
+    return out + ([t("after the first three turns Zoro-Juurou does not attack", w, {"hit:" + JUUROU: -16}) for w in late] if still else [])
+third_trial = {"oggi": {}, "piano-corretto-giuro-fermo": {"plan": corrected(True)}, "piano-corretto-giuro-libero": {"plan": corrected(False)}}
+if __name__ == "__main__": json.dump(third_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".3.json", "w"), indent=1, ensure_ascii=False)
 if __name__ == "__main__": json.dump(second_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".2.json", "w"), indent=1, ensure_ascii=False)
 if __name__ == "__main__": json.dump(arms, open(os.path.splitext(os.path.abspath(__file__))[0] + ".json", "w"), indent=1, ensure_ascii=False)
