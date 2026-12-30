@@ -56,3 +56,5 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 - **N=3: completa, 48 righe**, ognuna una volta sola, 0 errori, 23 minuti, 1 lanci. `scored [1426755, 276909] chiusure [1, 1, 1, 1]`. `misure/notte/lontano-3-5.jsonl.gz`.
 - **N=2: completa, 48 righe**, ognuna una volta sola, 0 errori, 17 minuti, 1 lanci. `scored [903923, 283159] chiusure [1, 1, 1, 1]`. `misure/notte/lontano-2-5.jsonl.gz`.
 - **N=5: completa, 48 righe**, ognuna una volta sola, 0 errori, 46 minuti, 1 lanci. `scored [2566068, 282545] chiusure [1, 1, 1, 1]`. `misure/notte/lontano-5-5.jsonl.gz`.
+
+**Partite di Spritz, giudice delle scelte, parte 5 di 7** (`school.sh 5`): partita alle 17:21 UTC, rete G (`dd45d5e90defcce2`), patch delle regole `3c2b58`.
