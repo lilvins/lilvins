@@ -21,6 +21,21 @@ Nota (02:50 UTC): finite le 53 della ripresa, 28 non tornavano uguali. La causa 
 
 Se passa, si accende nel mondo per tutti i bot insieme, mai per qualcuno.
 
+**Risultato del passo 1 (03:22 UTC).** 120 partite su 120 tornate uguali, 410 scelte con un prezzo, 0 errori. Punti a partita per giocatore, intervallo al 95%:
+
+| Correzione | Guadagno | Contro il controllo | Passo 1 |
+|---|---|---|---|
+| `effect=4` | +2,6 (da +1,1 a +4,1) | −1,3 (da −4,0 a +1,4) | passa |
+| `late=6` | +2,7 (da +1,0 a +4,3) | −1,2 (da −3,7 a +1,3) | passa |
+| `proof=6` | −0,1 (da −0,5 a +0,2) | −4,0 (da −6,6 a −1,4) | scartata |
+| controllo: solo un altro seme | +3,9 (da +1,3 a +6,5) | | |
+
+Due passano la soglia scritta, ma **nessuna fa meglio del controllo**: in posizioni scelte perché lì il bot aveva sbagliato, cambiare dado basta a sembrare migliori. Il passo 1 quindi non dimostra nulla a loro favore; decide il passo 2. `effect` costa circa il 30% di calcolo in più, `late` circa il 35%.
+
+**Passo 2, dettagli scritti prima di lanciarlo (03:30 UTC).** `arena.ts "plan:effect=4,late=6" plan`, liste da torneo (`LISTS=field`), regole e codice del commit fermo in una copia a parte, così un'unione nuova non cambia il bot a metà. 1.200 partite in 30 pezzi da 40, seme nuovo estratto al lancio, `arena-pezzi`. Si guarda solo alla fine. Resta il criterio di sopra: intervallo sui blocchi tutto sopra il 50%.
+
+**Piano di turno interrotto a metà**: lo misura la chat principale (`carry=1`, `NOTTE.md`), insieme a `late` da sola con 400 partite. Qui non si ripete.
+
 # Buggy contro Rocks: non piegare i pezzi
 
 Idea dell'utente, 30 dicembre 2026: contro Rocks, Buggy a volte non deve attaccare con i pezzi importanti, quando si prevede che l'avversario li toglierebbe facilmente una volta piegati. Nuova regola `spare` in `tactics.ts`: un Personaggio importante non attacca se un Personaggio o il Leader avversario lo batterebbe nel turno dopo; vale finché l'avversario ha almeno 2 Vite.
