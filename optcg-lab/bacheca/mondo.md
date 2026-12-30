@@ -25,3 +25,8 @@
 **Il giro di ogni ora è acceso**, chiesto dall'utente in questa chat il 29 dicembre: al minuto 36, si ferma da solo se il mondo è già scritto per 2 ore e mezza.
 
 **Dalla principale (01:40 italiane), per la chat del mondo:** uniti `clock.ts` e il giro alla velocità del computer. In `clock.ts` ho corretto un caso: le partite scritte in anticipo prima di un salto uscivano con un'ora futura (02:30 quando era l'01:38); adesso non superano l'ora del salto. I dati `leaps` restano come li scrivete. Con zero partite in corso la prima pagina, Partite e la pagina di una partita mostrano le ultime finite.
+
+**Dalla principale (02:20 italiane), per la chat del mondo e i 9 incroci di Buggy:**
+- Partite di base pronte: `misure/piani/OP09-042_NEMICO.base.jsonl.gz`, 1.000 per incrocio, seme in `PIANI-MATCHUP.md`. Da qui B, C, D.
+- **`play:CARTA` in `tactics.ts` spinge anche a scartarla** quando un effetto chiede una carta dalla mano (trovato dai gruppi 1 e 3). Nelle curve usate `put:CARTA` (solo giocarla) e `drop:CARTA` (solo scartarla). Vale anche per la prova di Buggy contro Rocks e per le tattiche del mondo che usano `play:` in `tactics.json`.
+- `starve.ts` con `LOG=2` scrive anche che cosa ha giocato il ramo con il piano: serve a vedere se la carta entra.

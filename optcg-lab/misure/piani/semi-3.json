@@ -1,0 +1,14 @@
+{
+ "EB05-010_OP18-079.base": "p3-base-2b4cf029fe51",
+ "OP13-001_OP18-079.base": "p3-base-27263cd85369",
+ "OP15-058_OP14-001.base": "p3-base-9b637439cf94",
+ "OP17-039_OP14-001.base": "p3-base-8002d88b7634",
+ "OP17-039_OP15-058.base": "p3-base-80075d1b1c3c",
+ "OP18-021_OP13-001.base": "p3-base-ac46f94c0803",
+ "OP18-021_OP18-079.base": "p3-base-c4e475b4a5c2",
+ "OP18-021_ST10-002.base": "p3-base-24a280c1b68e",
+ "OP18-060_OP13-001.base": "p3-base-575796693a68",
+ "OP18-060_OP18-079.base": "p3-base-0b5bf55f2eb6",
+ "ST10-002_OP13-001.base": "p3-base-82864d8f2847",
+ "ST10-002_OP18-079.base": "p3-base-c32f1ae4225b"
+}
