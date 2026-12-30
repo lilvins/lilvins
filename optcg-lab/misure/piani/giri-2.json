@@ -1,0 +1,146 @@
+{
+ "OP17-039/ST10-002": {
+  "round1": [
+   [
+    "curva-newgate",
+    4.2
+   ],
+   [
+    "mano-newgate",
+    2.2
+   ],
+   [
+    "curva-gloriosa",
+    2.2
+   ],
+   [
+    "cerca-OP17-040-secondo",
+    1.2
+   ],
+   [
+    "cerca-OP17-040-primo",
+    -0.2
+   ],
+   [
+    "prendi",
+    -0.8
+   ],
+   [
+    "pulisci",
+    -6.0
+   ],
+   [
+    "corsa",
+    -7.2
+   ]
+  ],
+  "best1": "curva-newgate",
+  "round2": {
+   "theirs": "rampa-combo",
+   "mine": [
+    [
+     "curva-gloriosa",
+     2.0
+    ],
+    [
+     "curva-newgate",
+     1.8
+    ],
+    [
+     "mano-newgate",
+     0.0
+    ]
+   ]
+  },
+  "best2": "curva-gloriosa",
+  "round3": {
+   "theirs": "combo",
+   "mine": [
+    [
+     "curva-gloriosa",
+     5.8
+    ],
+    [
+     "curva-newgate",
+     5.0
+    ],
+    [
+     "mano-newgate",
+     4.8
+    ]
+   ]
+  },
+  "best3": "curva-gloriosa",
+  "final": "curva-gloriosa"
+ },
+ "ST10-002/OP17-039": {
+  "round1": [
+   [
+    "rampa-combo",
+    4.2
+   ],
+   [
+    "combo",
+    2.8
+   ],
+   [
+    "combo-intera",
+    2.5
+   ],
+   [
+    "cerca-EB04-007-secondo",
+    1.0
+   ],
+   [
+    "rampa",
+    0.2
+   ],
+   [
+    "pulisci",
+    -3.0
+   ],
+   [
+    "difendi",
+    -6.0
+   ]
+  ],
+  "best1": "rampa-combo",
+  "round2": {
+   "theirs": "curva-newgate",
+   "mine": [
+    [
+     "combo",
+     2.2
+    ],
+    [
+     "rampa-combo",
+     1.2
+    ],
+    [
+     "combo-intera",
+     0.0
+    ]
+   ]
+  },
+  "best2": "combo",
+  "round3": {
+   "theirs": "curva-gloriosa",
+   "mine": [
+    [
+     "rampa-combo",
+     3.2
+    ],
+    [
+     "combo-intera",
+     1.0
+    ],
+    [
+     "combo",
+     0.0
+    ]
+   ]
+  },
+  "best3": "rampa-combo",
+  "final": "rampa-combo"
+ }
+}
