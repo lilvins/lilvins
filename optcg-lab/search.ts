@@ -19,6 +19,7 @@ export interface SearchOptions {
 export interface Mind {
   /** the odds of my moves, after the plans for this match */ odds?(probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId): number[];
   /** how much I like a move, whatever it is worth */ like?(s: GameState, me: PlayerId, off: readonly LegalAction[]): ((a: LegalAction) => number) | undefined;
+  /** what my plans take away from a position in which my turn has just ended, on the scale of the network's value */ toll?(s: GameState, me: PlayerId): number;
   /** moves this close to the best after looking ahead, on the scale `worth` gives, are as good */ near: number; /** the same where only the network's odds are read, in natural-log units */ nearNet: number;
 }
 /** The place of the best score, or of the best liked among those within `near` of it. */

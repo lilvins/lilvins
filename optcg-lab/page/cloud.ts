@@ -1,14 +1,14 @@
 // The matches in the page's own store when it is published as a claude.ai artifact, so that they follow the person from device to device and Claude can read them (collection "games").
 // Opened as a plain file there is no store, and everything stays in the browser.
-export interface Stored { id: string; at: string; save: { config: any; actions: readonly string[] }; result: string | null; level: number; /** called off by the person; it can be put back */ off?: boolean }
+export interface Stored { id: string; at: string; save: { config: any; actions: readonly string[] }; result: string | null; level: number; /** called off by the person; it can be put back */ off?: boolean; swaps?: number; /** times it was taken back to the start of a turn, or forward again */ rev?: number }
 type Doc = { exists: boolean; data(): any }; type Db = { doc(p: string): { set(d: object): Promise<void> }; collection(p: string): { limit(n: number): { get(): Promise<{ docs: Doc[]; metadata: { fromCache: boolean } }> } } };
 export type State = "none" | "wait" | "ok" | "bad";
-const key = (id: string) => id.replace(/[^A-Za-z0-9_-]/g, "-"), more = (a: Stored, b: Stored) => (a.result ? 1 : 0) - (b.result ? 1 : 0) || a.save.actions.length - b.save.actions.length || JSON.stringify(a).length - JSON.stringify(b).length;
+const key = (id: string) => id.replace(/[^A-Za-z0-9_-]/g, "-"), more = (a: Stored, b: Stored) => (a.rev ?? 0) - (b.rev ?? 0) || (a.result ? 1 : 0) - (b.result ? 1 : 0) || a.save.actions.length - b.save.actions.length || (a.swaps ?? 0) - (b.swaps ?? 0) || JSON.stringify(a).length - JSON.stringify(b).length;
 export class Cloud<T extends Stored> {
   state: State = "none"; private db: Db | null = null; private due = new Map<string, T>(); private sent = new Map<string, string>(); private busy = false; private timer = 0;
   constructor(private told: (s: State) => void) {}
   private be(s: State) { if (s !== this.state) { this.state = s; this.told(s); } }
-  /** Joins the matches kept here with those in the store: of each, the copy that got further. */
+  /** Joins the matches kept here with those in the store: of each, the copy taken back to the start of a turn more often, then the one that got further. */
   async open(here: () => T[], put: (all: T[]) => void) {
     const claude = (window as any).claude; if (!claude?.use) return; this.be("wait");
     try {
@@ -19,7 +19,7 @@ export class Cloud<T extends Stored> {
     } catch { this.be("bad"); }
   }
   /** Soon after the last move, or at once when the match is over. One write at a time. */
-  save(g: T, now = false) { if (!this.db) return; this.due.set(g.id, g); clearTimeout(this.timer); this.timer = window.setTimeout(() => void this.send(), now || g.result || g.off ? 50 : 8000); }
+  save(g: T, now = false) { if (!this.db) return; this.due.set(g.id, g); clearTimeout(this.timer); this.timer = window.setTimeout(() => void this.send(), now || g.result || g.off || (g.swaps && this.sent.get(g.id)?.includes(`"swaps":${g.swaps}`) !== true) || (g.rev && this.sent.get(g.id)?.includes(`"rev":${g.rev}`) !== true) ? 50 : 8000); }
   private async send() {
     if (this.busy || !this.db) return; this.busy = true;
     try {
