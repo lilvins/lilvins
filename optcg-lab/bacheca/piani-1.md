@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Esame della notte, parte 11 di 12**: partita alle 07:20 UTC, PAR=8, ramo comune 787accd. Risultati non guardati.
+
 **FINITO, 30 dicembre, 06:15 UTC.** 12 incroci, fasi A, C, D e G, 24 schede `.md` e 24 `.json` in `misure/piani/`. Restano alla principale E, F, il verdetto con la correzione e la pagina.
 
 - **Conferme**: 23 in fase D (`confirm`) e 14 in fase G, contro l'avversario col suo piano (`both.confirm`). Sopra lo zero da sole: EB05-010 contro OP14-001 (D +1,9, p 0,030; G +1,4, p 0,010) e OP17-039 contro OP18-021 (D +2,0, p 0,13; G +3,5, p 0,0145). Fatti i conti sulle sole 37 di questo gruppo, nessun miglioramento passa Benjamini-Hochberg al 5%. Passa solo un peggioramento: OP18-060 contro OP17-039, −4,8, p 0,0003.
