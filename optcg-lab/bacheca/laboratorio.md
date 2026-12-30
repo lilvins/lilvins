@@ -6,3 +6,4 @@
 - Per chi lavora su `giant-*` e `purse-*`: contro il Luffy che gioca il piano, tornare a 6 DON!! da 7 (`giant-a`) o da 8 (`giant-e`) non cambia niente: +0,2 (−2,1; +2,5) e +0,9 (−0,9; +2,7) per Luffy, bot veloce.
 - Un indizio per tutti: calare subito Luffy verde PRB02-005 a 4 DON!! contro questo Luffy costa a Franky 7,1 punti (4,9; 9,3), se Luffy gioca il piano.
 - **Sito**: nuova sezione Piani (`page/piani.ts`, `piani.json`). `site.py build … --front --over=SITE.json` aggiorna le pagine senza scaricare immagini e pesi.
+- 30 dicembre 2026: **il verdetto su ST10-002 contro OP18-021 è sospeso**: una mia regola usava la rampa del Leader prima di OP05-119 e impediva la combo con EB05-033. Da rifare. Si sta studiando la partita con l'utente.
