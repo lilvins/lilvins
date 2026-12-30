@@ -142,5 +142,177 @@
   },
   "best3": "rampa-combo",
   "final": "rampa-combo"
+ },
+ "OP17-039/OP13-001": {
+  "round1": [
+   [
+    "cerca-OP17-049-primo",
+    2.2
+   ],
+   [
+    "mano",
+    0.5
+   ],
+   [
+    "cerca-OP17-048-secondo",
+    0.2
+   ],
+   [
+    "cerca-OP17-045-secondo",
+    0.0
+   ],
+   [
+    "curva-newgate",
+    -0.5
+   ],
+   [
+    "curva-shiki",
+    -1.2
+   ],
+   [
+    "chiudi",
+    -4.8
+   ],
+   [
+    "corsa",
+    -6.0
+   ],
+   [
+    "pulisci",
+    -8.8
+   ]
+  ],
+  "best1": "cerca-OP17-049-primo",
+  "round2": {
+   "theirs": "robin",
+   "mine": [
+    [
+     "mano",
+     8.2
+    ],
+    [
+     "cerca-OP17-048-secondo",
+     4.0
+    ],
+    [
+     "cerca-OP17-049-primo",
+     2.8
+    ]
+   ]
+  },
+  "best2": "mano",
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-OP17-049-primo",
+     1.8
+    ],
+    [
+     "mano",
+     1.0
+    ],
+    [
+     "cerca-OP17-048-secondo",
+     0.0
+    ]
+   ]
+  },
+  "best3": "cerca-OP17-049-primo",
+  "final": "cerca-OP17-049-primo"
+ },
+ "OP13-001/OP17-039": {
+  "round1": [
+   [
+    "robin",
+    4.0
+   ],
+   [
+    "mano-robin",
+    3.0
+   ],
+   [
+    "cerca-OP18-031-secondo",
+    0.5
+   ],
+   [
+    "cerca-ST31-005-secondo",
+    -0.8
+   ],
+   [
+    "curva-franky",
+    -1.0
+   ],
+   [
+    "cerca-OP18-031-primo",
+    -2.2
+   ],
+   [
+    "cerca-ST31-005-primo",
+    -2.5
+   ],
+   [
+    "difendi",
+    -3.2
+   ],
+   [
+    "nami-tardi",
+    -3.5
+   ],
+   [
+    "cerca-OP18-034-secondo",
+    -3.5
+   ],
+   [
+    "cerca-EB04-007-secondo",
+    -4.0
+   ],
+   [
+    "cerca-OP18-034-primo",
+    -4.5
+   ],
+   [
+    "corsa",
+    -12.8
+   ]
+  ],
+  "best1": "robin",
+  "round2": {
+   "theirs": "cerca-OP17-049-primo",
+   "mine": [
+    [
+     "cerca-OP18-031-secondo",
+     -1.0
+    ],
+    [
+     "mano-robin",
+     -3.2
+    ],
+    [
+     "robin",
+     -3.5
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": "mano",
+   "mine": [
+    [
+     "mano-robin",
+     4.8
+    ],
+    [
+     "cerca-OP18-031-secondo",
+     4.5
+    ],
+    [
+     "robin",
+     2.8
+    ]
+   ]
+  },
+  "best3": "mano-robin",
+  "final": "mano-robin"
  }
 }
