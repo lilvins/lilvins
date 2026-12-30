@@ -3,6 +3,7 @@
 //   and OUT/rows-I-NNNN.{json,bin}: what the network saw at each choice, in the format of lessons.ts with the move made in `pick`, for maratona.py. The result of the match goes in `z` for the value only.
 // judge: every choice where the move made is not the network's favourite (mulligans apart) is tried again on `deals` new deals of what the player could not see: the turn as it was played from there on, against the network's own way
 //   from the same point, both then played on by the network until `turns` turns have ended. OUT/judge-I.jsonl: [match, move, deals, mean difference, spread, mean of the network's way]. Rule 1: nothing of the real hidden cards is used.
+//   With "raw":1 the difference of every deal follows: with "deals":8 the first four are the same deals as before and the other four are new, to see what a second look is worth.
 // die: the choices absurd.ts calls "die" (the last blow let through with a Blocker that would have stopped it): the block played instead, on `deals` new deals, and then the network for both to the end of the match. OUT/die-I.jsonl: [match, move, deals, wins, W's forecast].
 // test: rule 1 for the judge and for what the network is shown, on `want` choices taken by chance (`share` of the changed ones): see `check`. Exit 1 if anything depends on a card the player could not see.
 // A tenth of the matches, chosen by id (`held`), is never trained on.
@@ -14,7 +15,7 @@ import { Net, table } from "./net.js"; import { flatten } from "./net-core.js";
 import { deck, waysOf, type Side } from "./bout.js"; import { kind, liking } from "./tactics.js"; import { absurd } from "./absurd.js"; import { ALL } from "./leaders.js";
 import { imagine, knowledge, listWeights } from "./imagine.js"; import { offers } from "./search.js"; import { follows, nameOf } from "./lessons.js";
 
-const cfg = { mode: "scan", out: "", dirs: [] as string[], shard: "0/1", par: 12, chunk: 2048, /** judge */ deals: 4, turns: 2, lam: 0.7, only: 0, /** test */ want: 300, share: 0.02, ...JSON.parse(process.argv[2] ?? "{}") };
+const cfg = { mode: "scan", out: "", dirs: [] as string[], shard: "0/1", par: 12, chunk: 2048, /** judge */ deals: 4, turns: 2, lam: 0.7, only: 0, /** judge: every deal's difference after the four numbers */ raw: 0, /** test */ want: 300, share: 0.02, ...JSON.parse(process.argv[2] ?? "{}") };
 const [sh, of] = cfg.shard.split("/").map(Number) as [number, number]; mkdirSync(cfg.out, { recursive: true });
 export const codeOf = (id: string) => parseInt(createHash("sha256").update(id).digest("hex").slice(0, 7), 16), heldOut = (id: string) => codeOf(id) % 10 === 0;
 const TYPES = ["mulligan-decision", "play-card", "resolve-effect", "attach-don", "activate-main", "attack", "block", "counter", "activate-counter-event", "resolve-trigger", "pass"], PHASES = ["mulligan", "main", "block", "counter", "trigger", "finished"];
@@ -63,7 +64,7 @@ async function judge(s0: GameState, L: LegalAction[], me: PlayerId, own: Record<
   const kn = knowledge(s0, me, L, true), w = listWeights(s0.players[me === "p1" ? "p2" : "p1"].leaderCardNumber, kn.seen), guess = feat ? net.hands?.guess(feat) : undefined, got: ([number, number] | undefined)[] = [];
   await Promise.all(Array.from({ length: cfg.deals }, async (_, j) => { try { const z = deal(s0, me, L, `judge/${id}/${j}`, kn, w, guess), [a, b] = await Promise.all([run(z, me, own, plan, cfg.turns, cfg.lam), run(z, me, own, [], cfg.turns, cfg.lam)]); got[j] = [a - b, b]; } catch { counts.broken++; } }));
   const ok = got.filter((x): x is [number, number] => !!x), ds = ok.map((x) => x[0]), base = ok.map((x) => x[1]); if (!ds.length) return undefined;
-  const md = ds.reduce((x, y) => x + y, 0) / ds.length, sd = ds.length > 1 ? Math.sqrt(ds.reduce((x, y) => x + (y - md) ** 2, 0) / (ds.length - 1)) : 0; return [ds.length, +md.toFixed(5), +sd.toFixed(5), +(base.reduce((x, y) => x + y, 0) / base.length).toFixed(5)];
+  const md = ds.reduce((x, y) => x + y, 0) / ds.length, sd = ds.length > 1 ? Math.sqrt(ds.reduce((x, y) => x + (y - md) ** 2, 0) / (ds.length - 1)) : 0; return [ds.length, +md.toFixed(5), +sd.toFixed(5), +(base.reduce((x, y) => x + y, 0) / base.length).toFixed(5), ...(cfg.raw ? got.map((x) => (x ? +x[0].toFixed(5) : NaN)) : [])] as any;
 }
 // ---- test: rule 1 for what is learnt from these matches. The same choice from the true position and from one where every card its player cannot see has been dealt again, from another likely list too:
 // what the network sees, the moves offered and the judge's numbers must be the same to the last digit. Counter-proof: a judge that looks at the true cards instead of dealing again must be caught.
