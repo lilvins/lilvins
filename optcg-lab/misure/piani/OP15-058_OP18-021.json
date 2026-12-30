@@ -567,7 +567,30 @@
    "low": 0.0,
    "high": 0.0,
    "win": 13.0
-  }
+  },
+  "enters": [
+   {
+    "second": false,
+    "turn": 3,
+    "card": "OP15-067",
+    "today": 29,
+    "plan": 39
+   },
+   {
+    "second": false,
+    "turn": 5,
+    "card": "OP15-118",
+    "today": 55,
+    "plan": 55
+   },
+   {
+    "second": false,
+    "turn": 7,
+    "card": "OP15-118",
+    "today": 63,
+    "plan": 63
+   }
+  ]
  },
  "state": "conferma",
  "plan": [
@@ -628,8 +651,36 @@
    }
   }
  ],
+ "both": {
+  "plan": "oggi / oggi",
+  "theirs": "pulire / luffy-catena",
+  "entries": [],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "enel-subito / oggi",
+    "n": 400,
+    "diff": -1.0,
+    "low": -3.4,
+    "high": 1.4,
+    "first": -2.0,
+    "second": 0.0
+   }
+  ],
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 7.1,
+   "low": 3.8,
+   "high": 10.4,
+   "first": 23.3,
+   "second": 16.2
+  }
+ },
  "seeds": {
   "conferma": "9fa2eacc8c4a7d74",
+  "confermag": "b52d5b821d7e71f8",
+  "giro2": "583613089178d04c",
   "prova": "51ec5d8b6b4034e9",
   "base": "3728e7bbe45f0c21"
  },
