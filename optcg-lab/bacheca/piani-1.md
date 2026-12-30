@@ -1,6 +1,6 @@
 # Piani per incrocio, gruppo 1
 
-- **Piani al livello massimo, parte 5 di 7**: partita alle 09:22 UTC. Risultati non guardati.
+- **Piani al livello massimo, parte 5 di 7**: finita alle 09:59 UTC. `misure/notte/piani-max-5.jsonl.gz`: 140 righe su 140 previste, 0 errori, 0 partite senza vincitore. Risultati non guardati. Computer libero.
 - **Seconda misura della notte (bot del mondo), parte 5/7**: finita alle 08:49 UTC, PAR=8. `misure/notte/esame-mondo-5.jsonl.gz`: 112 partite su 112 previste per questa parte, 0 errori. `scored` (somma dei 4 processi): a 1686434, b 436777. Risultati non guardati. Computer libero.
 
 - **Esame della notte, parte 11 di 12: finita alle 07:40 UTC**, PAR=8, ramo comune 787accd. `misure/notte/esame-11.jsonl.gz`: **96 partite, non 100**, 0 errori, una riga per `i`, 24 blocchi interi. Le 1.200 partite sono 300 blocchi da 4 divisi in 48 pezzi: le parti 0, 1 e 2 ne hanno 112, le altre 96, quindi non manca niente. `scored` (somma dei 4 processi): a 1539292, b 637313. Risultati non guardati.
