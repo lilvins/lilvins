@@ -8,3 +8,5 @@
 - Franky contro Buggy: gli appunti dell'utente non si suggeriscono. PRB02-005 è entrata fra i candidati perché l'ha trovata `cardini.py` dalle partite di base, non gli appunti.
 - **Fase G**: poi i tre migliori di ogni lato contro il migliore dell'altro (`THEIRS`), conferma e dado contro l'avversario che gioca il suo piano.
 - Il piano dei 7000 fermi contro Rocks ha una prova sua (`CORREZIONI.md`).
+
+**Cambio prima di ogni prova** (30 dicembre 2026, 01:50 UTC, nessuna partita di prova ancora giocata): gli otto incroci diversi da OP17-039 li fa la chat principale con `piani4.py tutto`, cioè con la regola dei gruppi (`rounds` in `piani2_consegna.py`): i tre migliori candidati di ogni mazzo contro il migliore dell'altro, conferma su 1.000 partite nuove dell'ultimo migliore se sopra lo zero, contro l'avversario col suo piano. Un candidato intero, non un lato da uno e un lato dall'altro. Così tutti e 45 gli incroci hanno la stessa regola.
