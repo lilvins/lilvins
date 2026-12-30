@@ -1,0 +1,40 @@
+# Un bot che batta nettamente quello di stamattina
+
+Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere un modello (incluso modello di base + piani) che batte quello che avevamo stamattina nettamente".
+
+**Quello di stamattina**: rete W, pianificatore, nessun piano di incrocio, chi vince il dado comincia sempre. Ne esistono due: il bot del mondo (`pilot` vuoto, cioè 8 modi di giocare il turno) e quello dello sparring al livello massimo (`ways=16,second=3,third=6,worlds=4`), più lento e atteso più forte.
+
+**Quello nuovo**: rete, piani, dado e pianificatore insieme. Ogni leva è spenta di norma nel codice e si prova da sola:
+
+| leva | che cosa cambia | prova |
+|---|---|---|
+| dado | va secondo dove conviene (`dado.py`, 1.000 partite di base a incrocio) | rete sola, 4.000 partite |
+| piani | i piani confermati dai gruppi | rete sola, poi bot intero |
+| rete | G al posto di W | già misurata: 51,2% (50,1–52,4) |
+| mano iniziale | `open=16`: tenere e cambiare giocati fino in fondo | rete sola |
+| difesa | `gworlds=8,gturns=2`: più posizioni e un turno in più nel turno avversario | pianificatore, 400 partite |
+| risposta | `late=6`: gli ultimi tre modi giudicati dopo la risposta avversaria | pianificatore, 400 partite |
+| filo | `carry=1`: quello che resta di un piano di turno interrotto resta fra le scelte | pianificatore, 400 partite |
+| profondità | 16 modi invece di 8 | pianificatore, 400 partite |
+| innesto | `grow=8`: 8 modi nuovi nati dai migliori (un pezzo del piano, poi qualcosa d'altro, poi il resto): altro ordine, un attacco in più o in meno | pianificatore, 400 partite |
+| occhio | una seconda rete che dice solo chi sta vincendo, W allenata sui risultati di 30.000 partite nuove (`occhio.ts`, `occhio.py`), letta alla fine di ogni turno immaginato | errore sulle partite tenute fuori, poi pianificatore, 400 partite |
+| dubbio | `sure=0.97`: ci pensa anche quando la rete è sicura al 90-97% | pianificatore, 400 partite |
+| secondo sguardo | `proof=4` | la misura della chat dello studio, 1.200 partite |
+
+**Setaccio** (scritto prima dei risultati). `sfida.ts`: i dieci Leader principali, liste da torneo, blocchi di 4 partite con le stesse mescolate, ogni sistema gioca tutti e due i mazzi e ogni mazzo vince il dado una volta con ognuno. Con 400 partite il margine è di 4-5 punti: serve a scegliere, non a dimostrare. Entra nel bot nuovo chi sta ad almeno il **51%**. I numeri del setaccio non si citano come guadagni.
+
+**Esame**, su mescolate mai usate e una volta sola per avversario: il bot nuovo intero contro quello di stamattina.
+1. Contro lo sparring al livello massimo, il più forte che avevamo: 1.200 partite.
+2. Contro il bot del mondo: 800 partite, se c'è tempo.
+
+**Nettamente** vuol dire almeno il **55%** con l'intervallo al 95% tutto sopra il **52%**. Intervallo sopra il 50% ma non così: "batte, non nettamente". Altrimenti: non dimostrato. Si riporta anche quanto calcolo usa in più: una parte del guadagno può essere solo tempo.
+
+**Che cosa non cambia**: la sfida 100 contro 100 (`SFIDA-MODELLI.md`) si gioca dopo, con la rete allenata anche sui piani. Lì i vecchi restano quelli di stamattina in tutto; le leve passate le hanno solo i nuovi (prima il secondo sguardo era previsto per tutti e due i gruppi: cambiato con questa richiesta, prima di ogni partita della sfida). Il bot dello sparring e quelli del sito non cambiano da soli: si decide con l'utente.
+
+**Aggiunte alle 03:00 UTC, prima di ogni loro partita**: innesto, occhio e dubbio, stessa regola del 51%. L'occhio va in prova solo se il suo errore sulle partite tenute fuori è più basso di quello di W con l'intervallo al 95% tutto da una parte. Con nove leve e 400 partite l'una qualcuna passerà per fortuna: per questo conta solo l'esame.
+
+**Due bot al posto di uno**: se tutte le leve insieme pensano più del doppio dello sparring di stamattina, l'esame resta uno (il bot intero), ma il rapporto dice quanto calcolo ha usato.
+
+## Risultati del setaccio
+
+- **Dado: fuori.** 50,7% (49,9–51,6) su 4.000 partite con la rete sola, sotto il 51% scritto prima. La scelta cambia chi comincia solo in 12 incroci su 33 e il guadagno atteso dalla tabella era circa un punto. Non si ritenta stanotte.

@@ -33,7 +33,7 @@ def today(S, first):
         C = collections.defaultdict(list)
         for s in Q:
             if len(s[3]) > t: C["+".join(sorted(s[3][t])) or "niente"].append(s[0])
-        n = sum(map(len, C.values())); o.append([(k, round(100 * len(v) / n), round(rate(v))) for k, v in sorted(C.items(), key=lambda x: -len(x[1]))[:3]] if n >= 50 else [])
+        n = sum(map(len, C.values())); o.append([(k, round(100 * len(v) / n), round(rate(v))) for k, v in sorted(C.items(), key=lambda x: -len(x[1]))[:3]] if n >= 50 else []); o[-1] = [x for i, x in enumerate(o[-1]) if i == 0 or x[1] >= 5]
     return o
 def table(phase="prova"):
     C = load(out + "/candidati-2.json", {})
@@ -91,7 +91,7 @@ def lists(h, f, name, foe, D):
     return o
 def curves(plan, second):
     e = [x for x in plan if any(k.startswith("put:") for k in x["lean"]) and x["when"].get("second") in (None, second) and "turnMin" in x["when"] and x["when"].get("turnMin") == x["when"].get("turnMax")]
-    return [[(x["when"]["turnMin"], y[0][4:]) for x in e for y in [sorted(x["lean"].items(), key=lambda z: -z[1])[i:i + 1]] if y] for i in range(3)]
+    return [[(x["when"]["turnMin"], y[0][0][4:]) for x in e for y in [sorted(x["lean"].items(), key=lambda z: -z[1])[i:i + 1]] if y] for i in range(3)]
 def deliver(only):
     G, alone, words, seeds = (load(f"{out}/{x}-2.json", {}) for x in ("giri", "scelti", "testi", "semi"))
     for h, f in PLANS:
@@ -109,7 +109,7 @@ def deliver(only):
         turns = lambda c: "; ".join(f"turno {t}: {x}" for t, x in c); md = {}
         for seat, sec in (("first", False), ("second", True)):
             H = hands(S, not sec); good = [f"{c} ({a:+d} ±{e})" for a, e, c in H if a > e][:4]; bad = [f"{c} ({a:+d} ±{e})" for a, e, c in H[::-1] if -a > e][:3]; forced = next((x["keep"] for x in plan if x.get("keep") and x["when"].get("second") in (None, sec)), None)
-            o["keep"][seat] = ("Piano: tieni solo con " + ", ".join(forced) + ". " if forced else "") + ("In mano vince di più con " + ", ".join(good) if good else "Nessuna carta sposta in modo chiaro") + ("; di meno con " + ", ".join(bad) if bad else "") + "."
+            o["keep"][seat] = (("Piano: tieni solo con " if conf and conf["low"] > 0 else "Provato, non migliora: tenere solo con ") + ", ".join(forced) + ". " if forced else "") + ("In mano vince di più con " + ", ".join(good) if good else "Nessuna carta sposta in modo chiaro") + ("; di meno con " + ", ".join(bad) if bad else "") + "."
             T = today(S, not sec); now = [[(2 * t + (2 if sec else 1), x[i]) for t, x in enumerate(T) if len(x) > i] for i in range(3)]; own = [c for c in curves(plan, sec) if c]
             o[seat] = {"curves": [{"say": turns(c), "plan": plan if i == 0 else [], "from": "piano"} for i, c in enumerate(own)] + [{"say": "; ".join(f"turno {t}: {x[0]} ({x[1]}%, vince {x[2]}%)" for t, x in c), "plan": [], "from": "oggi"} for c in now], "say": w}; md[seat] = o[seat]["curves"]
         o["tried"] = [{**t, "why": every(h, f)[t["name"]]["why"]} for t in tried(h, f)]; o["rounds"] = g; o["confirm"] = conf; o["lists"] = lists(h, f, name, foe, D)
@@ -118,7 +118,7 @@ def deliver(only):
         json.dump(o, open(f"{out}/{h}_{f}.json", "w"), indent=1, ensure_ascii=False)
         go = {"first": "vai primo", "second": "vai secondo", "same": "è uguale"}; L = [f"# {h} contro {f}", "", (f"**Dado**: {go[both['go']]}. Con i piani in gioco, da primo invece che da secondo {both['diff']:+.1f} punti [{both['low']:+.1f}, {both['high']:+.1f}] su {both['n']} partite: vince {both['first']}% da primo, {both['second']}% da secondo. " if both else f"**Dado**: {go[st['go']]}. ") + f"Senza piani {st['diff']:+.1f} [{st['low']:+.1f}, {st['high']:+.1f}].", "", f"**Oggi**: vince {o['base']['win']}% su {len(S)} partite, {o['base']['first']}% da primo e {o['base']['second']}% da secondo.", ""]
         for seat, it in (("first", "primo"), ("second", "secondo")):
-            L += [f"**Da {it}, mano**: {o['keep'][seat]}", ""] + [f"- {'Piano, ' if c['from'] == 'piano' else 'Oggi, '}{n} curva: {c['say']}" for src in ("piano", "oggi") for n, c in zip(("prima", "seconda", "terza"), [c for c in md[seat] if c["from"] == src])] + [""]
+            L += [f"**Da {it}, mano**: {o['keep'][seat]}", ""] + [f"- {('Piano, ' if conf and conf['low'] > 0 else 'Piano provato, non migliora, ') if c['from'] == 'piano' else 'Oggi, '}{n} curva: {c['say']}" for src in ("piano", "oggi") for n, c in zip(("prima", "seconda", "terza"), [c for c in md[seat] if c["from"] == src])] + [""]
         L += [f"**Strategia**: {w}", "", "**Provati** contro nessun piano (400 partite ciascuno): " + "; ".join(f"{t['name']} {t['diff']:+.1f} [{t['low']:+.1f}, {t['high']:+.1f}]" for t in o["tried"]) + ".", ""]
         L += [f"**Conferma** su {conf['n']} partite nuove, contro {('il suo piano ' + foe) if foe else 'il gioco di oggi, perché nessun suo piano era sopra lo zero'}: {name} {conf['diff']:+.1f} punti [{conf['low']:+.1f}, {conf['high']:+.1f}], p {conf['p']}. " + ("Sopra lo zero prima della correzione: il verdetto lo dà la principale." if conf["low"] > 0 else "**Non migliora**: resta il gioco di oggi.") if conf else "**Nessuna conferma**: contro il piano avversario nessun candidato era sopra lo zero, resta il gioco di oggi."]
         for x in o["lists"]: L += ["", f"**Liste**: {x['card']} manca nel {x['missing']}% delle liste di {x['deck']}." + "".join(f" Dove {w} il piano vale {x[k]['diff']:+.1f} [{x[k]['low']:+.1f}, {x[k]['high']:+.1f}] su {x[k]['n']}." for k, w in (("with", "c'è"), ("without", "non c'è")) if k in x)]
