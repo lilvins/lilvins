@@ -19,17 +19,19 @@ Richiesta dell'utente (30 dicembre 2026): finiti i piani, creare il modello nuov
 
 *Varianti*, al massimo quattro, da scrivere in `STATO.md` prima di allenare: solo studio, solo piani, studio e piani, studio e piani con più peso alla difesa. La migliore si sceglie sulle partite di sviluppo, mai su quelle della sfida.
 
-*Il secondo sguardo*, la prossima mossa indicata dallo studio: il pianificatore tiene un cambio solo se regge su posizioni nuove. Stimato +39% a scelta cambiata, tutto nel proprio turno; in partita non è misurato. In `plan.ts` c'è già, spento: è l'opzione `proof`, una delle tre di `CORREZIONI.md`.
+*Il secondo sguardo*, la prossima mossa indicata dallo studio: il pianificatore tiene un cambio solo se regge su posizioni nuove. Stimato +39% a scelta cambiata, tutto nel proprio turno; in partita lo misura da solo la chat dello studio (1.200 partite, criterio scritto prima; sì dell'utente il 30 dicembre). Se passa vale per tutti e due i gruppi. In `plan.ts` c'è già, spento: è l'opzione `proof`, una delle tre di `CORREZIONI.md`.
 
 *Il pianificatore*, a parte: sei mosse assurde su dieci nascono da un suo piano di turno interrotto a metà (DON!! già dati, attacchi a vuoto). È un difetto suo, la rete nuova non lo corregge: va sistemato e misurato da solo. Se passa vale per tutti e due i gruppi, così non falsa la sfida.
 
-**2. I bot.** 100 dei 162 bot del mondo, estratti a sorte con un seme scritto prima. Ognuno ha un gemello: stesso mazzo, stesso stile, stessa forza (il pianificatore, come sul sito). I nuovi hanno la rete nuova e i piani confermati per i loro incroci; i vecchi restano come sono oggi. Per sapere quanto viene dalla rete e quanto dai piani, 1.000 partite a parte: rete nuova senza piani contro i vecchi. Non decidono la sfida.
+**2. I bot.** 100 dei 162 bot del mondo, estratti a sorte con un seme scritto prima. Ognuno ha un gemello: stesso mazzo, stesso stile, stessa forza (il pianificatore, come sul sito). I nuovi hanno la rete nuova e i piani confermati per i loro incroci; i vecchi hanno W e nessun piano di incrocio. Per sapere quanto viene dalla rete e quanto dai piani, 1.000 partite a parte: rete nuova senza piani contro i vecchi. Non decidono la sfida.
 
 **3. Le partite.** 1.500 accoppiamenti, ognuno giocato due volte con le stesse mescolate e lo stesso primo di turno: nuovo col mazzo A contro vecchio col mazzo B, poi il contrario. In tutto 3.000 partite, 30 per bot, metà da primo. Così mazzi, fortuna e dado si pareggiano. Semi estratti al momento e usati una volta sola.
 
-**4. Chi vince.** Il nuovo è **più forte** se l'intervallo al 95% della sua percentuale, calcolato sulle coppie, sta tutto sopra il 50%; **più debole** se sta tutto sotto; altrimenti **pari**. Il margine atteso è di circa 2 punti. Una sfida sola: se il risultato non piace non si rigioca.
+**4. Chi vince.** Deciso dall'utente il 30 dicembre 2026, prima dell'allenamento e di ogni partita della sfida: "se il nuovo modello vince 1% in più dei game è comunque meglio di niente". Due domande separate, tutte e due con una sfida sola che non si rigioca:
+- **Si adotta?** Sì se il nuovo vince almeno il **51%** delle 3.000 partite.
+- **È dimostrato?** Più forte se l'intervallo al 95%, calcolato sulle coppie, sta tutto sopra il 50%; più debole se sta tutto sotto; altrimenti non dimostrato. Il margine atteso è di circa 2 punti: un 51% si adotta, ma può essere fortuna e si scrive così.
 
-**5. Dopo.** Il nuovo passa a tutti i bot e allo sparring solo se vince la sfida e supera anche l'esame di `gate.py`. Altrimenti resta W. La sfida si gioca comunque con la migliore rete nuova, anche se non ha superato l'esame, e il sito lo dice.
+**5. Dopo.** Se si adotta, il nuovo (rete e piani) passa a tutti i bot e la rete allo sparring. L'esame di `gate.py` (51,5%) non blocca più l'adozione: si dà lo stesso e si riporta. Resta un freno solo: se con i dieci Leader principali o con gli altri il nuovo è più debole in modo dimostrato, si chiede all'utente prima di cambiare. W resta conservata come ritorno. La sfida si gioca comunque con la migliore rete nuova.
 
 **6. Sul sito.** Pagina della sfida: punteggio delle due squadre, classifica dei 200, le partite da rivedere, i mazzi dove il nuovo migliora e dove peggiora (corretti per il numero di mazzi).
 
