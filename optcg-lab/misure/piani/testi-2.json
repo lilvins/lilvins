@@ -10,7 +10,8 @@
   "EB05-010": "Vai secondo e gioca come oggi: vinci circa il 69% e nessuno dei sette piani provati aggiunge qualcosa. OP01-016 e ST31-005 all'inizio, rampa se arriva, EB04-007 al terzo turno, poi P-107 o il turno doppio. Forzare il turno doppio, la rampa o P-107 costa da 3 a 8 punti a seconda del giro."
  },
  "OP13-001": {
-  "OP17-039": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti) e non forzare OP14-031 dal turno 7 (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034."
+  "OP17-039": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti) e non forzare OP14-031 dal turno 7 (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034.",
+  "OP15-058": "Vai PRIMO: vinci il 92%, da secondo il 68%. Curva di oggi: OP13-027 al terzo turno, OP18-034 al quarto, OP18-118 al quinto. Non correre sul Leader (−5,5). Un'idea rimasta aperta: da secondo, non giocare OP18-031 nei primi turni ha dato +2,2, +3,5 e 0,0 nei tre giri; per la regola scritta prima non è andata in conferma, quindi non si può dire che funzioni."
  },
  "OP18-079": {
   "OP17-039": "Vai secondo. OP17-109 al secondo turno è già quello che fai: tenerlo di più non cambia niente. Non anticipare OP18-113 a tutti i costi: nelle partite di base vinceva di più, ma cercarlo e forzarlo ne perde (da −2 a −7 punti): era buona pescata. Non correre solo sul Leader (−13). OP16-119 e OP17-112 restano la chiusura."
@@ -26,5 +27,8 @@
  "EB05-010": {
   "OP18-021": "Vai secondo. EB05-052 al secondo turno ed EB05-055 al terzo sono la curva giusta e la fai già: cercarle di più non aggiunge niente. Non legarti a OP13-031 ed EB05-016 (−5), non correre sul Leader (−9,5) e non pensare solo ai suoi corpi (−7): scegli l'attacco volta per volta.",
   "ST10-002": "Incrocio sfavorevole (circa 31%). Vai secondo. Nessuno degli otto piani provati lo migliora: OP17-112 e OP13-031 in campo vincevano di più nelle partite di base, ma cercarli non rende. Curva di oggi: OP17-109 o EB05-052, poi EB05-016 con EB05-055. Tieni OP17-112 se ti arriva, senza cambiare mano per averlo."
+ },
+ "OP15-058": {
+  "OP13-001": "Il dado decide quasi tutto: vai PRIMO. Da primo vinci circa il 32%, da secondo l'8%. OP15-118 al terzo turno è la carta della partita e lo cerchi già: insistere non aggiunge niente. Non correre sul Leader (−8) e non inseguire i Personaggi (−6): scegli volta per volta. Resta un incrocio molto sfavorevole."
  }
 }

@@ -31,7 +31,7 @@
   "go": "first"
  },
  "keep": {
-  "first": "Piano: tieni solo con OP15-118. In mano vince di più con OP15-118 (+24 ±8), OP15-071 (+18 ±13); di meno con OP15-075 (-9 ±8).",
+  "first": "Provato, non migliora: tenere solo con OP15-118. In mano vince di più con OP15-118 (+24 ±8), OP15-071 (+18 ±13); di meno con OP15-075 (-9 ±8).",
   "second": "In mano vince di più con OP12-071 (+6 ±5)."
  },
  "first": {
@@ -42,17 +42,17 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP15-061 (26%, vince 36%); turno 3: OP15-067 (15%, vince 36%); turno 5: OP15-061+OP15-118 (4%, vince 38%); turno 7: OP10-067 (4%, vince 45%); turno 9: ST10-010 (9%, vince 36%); turno 11: OP09-072 (10%, vince 34%)",
+    "say": "turno 1: OP15-061 (26%, vince 36%); turno 3: OP15-067 (15%, vince 36%); turno 9: ST10-010 (9%, vince 36%); turno 11: OP09-072 (10%, vince 34%)",
     "plan": [],
     "from": "oggi"
    },
    {
-    "say": "turno 1: niente (12%, vince 27%); turno 3: OP15-061 (10%, vince 30%); turno 5: OP12-071+OP15-118 (3%, vince 53%); turno 7: OP15-060 (3%, vince 50%); turno 9: OP12-063 (6%, vince 53%); turno 11: OP12-063 (7%, vince 56%)",
+    "say": "turno 1: niente (12%, vince 27%); turno 3: OP15-061 (10%, vince 30%); turno 9: OP12-063 (6%, vince 53%); turno 11: OP12-063 (7%, vince 56%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Il dado decide quasi tutto: vai PRIMO. Da primo vinci circa il 32%, da secondo l'8%. OP15-118 al terzo turno è la carta della partita e lo cerchi già: insistere non aggiunge niente. Non correre sul Leader (−8) e non inseguire i Personaggi (−6): scegli volta per volta. Resta un incrocio molto sfavorevole."
  },
  "second": {
   "curves": [
@@ -67,12 +67,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: niente (9%, vince 0%); turno 4: OP15-067 (9%, vince 9%); turno 6: OP12-071+OP15-118 (7%, vince 0%); turno 8: OP15-067+OP15-118 (10%, vince 6%); turno 10: OP12-063 (4%, vince 10%); turno 12: OP12-063 (6%, vince 17%)",
+    "say": "turno 2: niente (9%, vince 0%); turno 4: OP15-067 (9%, vince 9%); turno 6: OP12-071+OP15-118 (7%, vince 0%); turno 8: OP15-067+OP15-118 (10%, vince 6%); turno 12: OP12-063 (6%, vince 17%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Il dado decide quasi tutto: vai PRIMO. Da primo vinci circa il 32%, da secondo l'8%. OP15-118 al terzo turno è la carta della partita e lo cerchi già: insistere non aggiunge niente. Non correre sul Leader (−8) e non inseguire i Personaggi (−6): scegli volta per volta. Resta un incrocio molto sfavorevole."
  },
  "tried": [
   {
@@ -222,6 +222,7 @@
   "high": 1.7,
   "p": 0.398
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/OP15-058/OP13-001": "99abf9e61ed5",

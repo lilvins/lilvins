@@ -52,7 +52,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai PRIMO: vinci il 92%, da secondo il 68%. Curva di oggi: OP13-027 al terzo turno, OP18-034 al quarto, OP18-118 al quinto. Non correre sul Leader (−5,5). Un'idea rimasta aperta: da secondo, non giocare OP18-031 nei primi turni ha dato +2,2, +3,5 e 0,0 nei tre giri; per la regola scritta prima non è andata in conferma, quindi non si può dire che funzioni."
  },
  "second": {
   "curves": [
@@ -67,12 +67,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: niente (6%, vince 62%); turno 4: ST31-005 (12%, vince 73%); turno 6: OP13-027+ST31-005 (8%, vince 59%); turno 8: OP13-027+OP18-034 (11%, vince 74%); turno 10: OP17-022 (4%, vince 63%); turno 12: OP14-031 (11%, vince 89%)",
+    "say": "turno 2: niente (6%, vince 62%); turno 4: ST31-005 (12%, vince 73%); turno 6: OP13-027+ST31-005 (8%, vince 59%); turno 8: OP13-027+OP18-034 (11%, vince 74%); turno 12: OP14-031 (11%, vince 89%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai PRIMO: vinci il 92%, da secondo il 68%. Curva di oggi: OP13-027 al terzo turno, OP18-034 al quarto, OP18-118 al quinto. Non correre sul Leader (−5,5). Un'idea rimasta aperta: da secondo, non giocare OP18-031 nei primi turni ha dato +2,2, +3,5 e 0,0 nei tre giri; per la regola scritta prima non è andata in conferma, quindi non si può dire che funzioni."
  },
  "tried": [
   {
@@ -245,6 +245,7 @@
   "final": null
  },
  "confirm": null,
+ "lists": [],
  "state": "descrizione",
  "seeds": {
   "base/OP15-058/OP13-001": "99abf9e61ed5",
