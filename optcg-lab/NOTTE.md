@@ -16,6 +16,10 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 | risposta | `late=6`: gli ultimi tre modi giudicati dopo la risposta avversaria | pianificatore, 400 partite |
 | filo | `carry=1`: quello che resta di un piano di turno interrotto resta fra le scelte | pianificatore, 400 partite |
 | profondità | 16 modi invece di 8 | pianificatore, 400 partite |
+| innesto | `grow=8`: 8 modi nuovi nati dai migliori (un pezzo del piano, poi qualcosa d'altro, poi il resto): altro ordine, un attacco in più o in meno | pianificatore, 400 partite |
+| occhio | una seconda rete che dice solo chi sta vincendo, W allenata sui risultati di 30.000 partite nuove (`occhio.ts`, `occhio.py`), letta alla fine di ogni turno immaginato | errore sulle partite tenute fuori, poi pianificatore, 400 partite |
+| dubbio | `sure=0.97`: ci pensa anche quando la rete è sicura al 90-97% | pianificatore, 400 partite |
+| mondi | `second=6,third=12`: ogni modo giudicato in più posizioni immaginate | pianificatore, 400 partite |
 | secondo sguardo | `proof=4` | la misura della chat dello studio, 1.200 partite |
 
 **Setaccio** (scritto prima dei risultati). `sfida.ts`: i dieci Leader principali, liste da torneo, blocchi di 4 partite con le stesse mescolate, ogni sistema gioca tutti e due i mazzi e ogni mazzo vince il dado una volta con ognuno. Con 400 partite il margine è di 4-5 punti: serve a scegliere, non a dimostrare. Entra nel bot nuovo chi sta ad almeno il **51%**. I numeri del setaccio non si citano come guadagni.
@@ -27,3 +31,26 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 **Nettamente** vuol dire almeno il **55%** con l'intervallo al 95% tutto sopra il **52%**. Intervallo sopra il 50% ma non così: "batte, non nettamente". Altrimenti: non dimostrato. Si riporta anche quanto calcolo usa in più: una parte del guadagno può essere solo tempo.
 
 **Che cosa non cambia**: la sfida 100 contro 100 (`SFIDA-MODELLI.md`) si gioca dopo, con la rete allenata anche sui piani. Lì i vecchi restano quelli di stamattina in tutto; le leve passate le hanno solo i nuovi (prima il secondo sguardo era previsto per tutti e due i gruppi: cambiato con questa richiesta, prima di ogni partita della sfida). Il bot dello sparring e quelli del sito non cambiano da soli: si decide con l'utente.
+
+**Aggiunte alle 03:00 UTC, prima di ogni loro partita**: innesto, occhio e dubbio, stessa regola del 51%. L'occhio va in prova solo se il suo errore sulle partite tenute fuori è più basso di quello di W con l'intervallo al 95% tutto da una parte. Con nove leve e 400 partite l'una qualcuna passerà per fortuna: per questo conta solo l'esame.
+
+**Aggiunta alle 03:40 UTC, prima delle sue partite**: mondi. La chat del mondo ha visto che nelle scelte sbagliate basta cambiare seme per guadagnare 3,9 punti a partita (`CORREZIONI.md`): il pianificatore decide con troppo rumore. La stessa chat gioca 1.200 partite di `effect=4,late=6` contro il bot di oggi: valgono anche qui, con il suo criterio (intervallo sopra il 50%).
+
+**Due bot al posto di uno**: se tutte le leve insieme pensano più del doppio dello sparring di stamattina, l'esame resta uno (il bot intero), ma il rapporto dice quanto calcolo ha usato.
+
+## Risultati del setaccio
+
+- **Dado: fuori.** 50,7% (49,9–51,6) su 4.000 partite con la rete sola, sotto il 51% scritto prima. La scelta cambia chi comincia solo in 12 incroci su 33 e il guadagno atteso dalla tabella era circa un punto. Non si ritenta stanotte.
+- **Difesa: dentro.** 52,5% (49,1–55,9) su 400 partite; 2,2 volte le domande alla rete.
+- **Risposta: fuori.** `late=6` da solo 50,5% (47,0–54,0) su 400 partite, il doppio delle domande.
+- **Rete G: non c'è.** Sta sul computer della chat dello studio, che per caricarla sul sito aspetta il sì dell'utente. Se arriva dopo, si prova a parte. (Il 51,0% misurato va da 49,7 a 52,3: non dimostrato.)
+- **Filo: fuori.** `carry=1` 50,2% (46,3–54,2) su 400 partite.
+- **Dubbio: fuori.** `sure=0.97` 49,2% (45,6–52,9) su 400 partite.
+- **Innesto: fuori.** `grow=8` 46,5% (42,3–50,7) su 400 partite: provare più modi di giocare il turno peggiora. Lettura, non dimostrata: chi giudica le posizioni sbaglia, e più modi si provano più facilmente vince quello su cui sbaglia di più. Se è così conta la qualità del giudizio (occhio, mondi), non il numero di modi, e anche i 16 modi vanno guardati con sospetto (`profondo`).
+- **Occhio, allenamento:** sulle 1.453 partite tenute fuori l'errore scende da 0,6505 a 0,6164 (differenza 0,0341, da 0,0242 a 0,0440). Il meglio è dopo un solo giro dei dati: con più partite può scendere ancora. La prova in partita è in corso.
+
+## Secondo giro, scritto alle 05:05 UTC
+
+1. **Occhio 2**: lo stesso allenamento che riparte dall'occhio 1 su 36.000 partite nuove (`occhio.py init=`). Prende il posto dell'occhio 1 solo se sulle partite nuove tenute fuori il suo errore è più basso con l'intervallo tutto da una parte.
+2. **Insieme**: tutto quello che è dentro finora (difesa, occhio) sul pianificatore dello sparring a 16 modi, contro lo sparring di stamattina, 400 partite di sviluppo. Serve a vedere se le leve si sommano, non a dimostrare.
+3. **Esame** come scritto sopra, una volta sola, col bot scelto prima di cominciarlo. L'occhio passa da un computer all'altro nel sito privato, dove sta già la rete (`rete.py`).

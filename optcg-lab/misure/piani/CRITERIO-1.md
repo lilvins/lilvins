@@ -20,3 +20,5 @@ Poi, finita la C: giri 2 e 3 contro il piano dell'avversario, conferma contro l'
 - **Giro 3**: si rifà solo se il piano scelto dell'altro mazzo è cambiato rispetto a quello affrontato. Poi basta.
 - **Conferma G**: 1.000 partite nuove, una volta sola, contro l'avversario col suo piano scelto. Si riporta accanto alla conferma D, senza sostituirla.
 - **Dado**: dalle stesse 1.000 partite, primo contro secondo a parità di mescolata, con tutti e due i piani in gioco. Se l'intervallo al 95% contiene lo zero si scrive "è uguale".
+
+**Nota, 01:55 UTC.** `imbloccabile` (OP17-039 contro OP18-060) non ha cambiato nessuna delle 400 partite: gli Eventi usati dalla mano sono mosse di un altro tipo, che `put:` non vedeva. Non è un giudizio sulla strategia. Corretto in `tactics.ts` prima di giocare gli altri due candidati con Eventi (`gamma-knife`, `drago-gelo`); `imbloccabile` si riprova nel giro 2 della fase G.

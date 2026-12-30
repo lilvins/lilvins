@@ -21,7 +21,9 @@ function card(a: LegalAction, s: GameState, me: PlayerId): string | undefined {
 }
 /** As `card`, but it tells a card put in play from one thrown away: "play:CARD" also likes discarding CARD when an effect asks for a card from hand. "put:CARD" is only played, "drop:CARD" only discarded. Off unless a tactic uses these names. */
 function fate(a: LegalAction, s: GameState, me: PlayerId): string | undefined {
-  if (a.type === "play-card") return "put:" + name(s, me, a.cardInstanceId); const x = a as any; return a.type === "resolve-effect" && x.option?.kind === "card" && x.option.owner === "self" && x.option.zone === "hand" ? (x.destination?.zone === "trash" ? "drop:" : "put:") + x.optionCardNumber : undefined;
+  if (a.type === "play-card") return "put:" + name(s, me, a.cardInstanceId);
+  if (a.type === "activate-main") { const h = s.players[me].hand.find((y) => y.instanceId === a.sourceInstanceId); return h && "put:" + h.cardNumber; } // an Event used from hand is an activate-main
+  const x = a as any; return a.type === "resolve-effect" && x.option?.kind === "card" && x.option.owner === "self" && x.option.zone === "hand" ? (x.destination?.zone === "trash" ? "drop:" : "put:") + x.optionCardNumber : undefined;
 }
 /** Bodies in play, Life and cards in hand, mine minus theirs. A body counts by its printed power: 0.4 for a small one, 2 for 10000 or more. Only what both players see. */
 export function edge(s: GameState, me: PlayerId, w: Edge = {}): number {

@@ -1,0 +1,13 @@
+# Notte 2: prove di calcolo (sfida.ts, a = leva, b = come stamattina)
+
+## risposta (400 partite, seme risposta-1922b152)
+400 games in full blocks: 50.5% [47.0, 54.0]; errors 0; games not in a full block 0
+  a first 47.5% of 200 | a second 53.5% of 200
+  with the Leader on either side: EB05-010 50 (56), OP09-042 52 (88), OP13-001 46 (56), OP14-001 53 (88), OP15-058 49 (76), OP17-039 46 (80), OP18-021 51 (96), OP18-060 51 (72), OP18-079 52 (84), ST10-002 51 (104)
+scored a, b (somma dei 4 processi): [4007866, 1989350]
+
+## innesto (grow=8, 400 partite, seme innesto-c80b0feb)
+400 games in full blocks: 46.5% [42.3, 50.7]; errors 0; games not in a full block 0
+  a first 47.5% of 200 | a second 45.5% of 200
+  with the Leader on either side: EB05-010 42 (104), OP09-042 43 (60), OP13-001 43 (76), OP14-001 51 (92), OP15-058 58 (80), OP17-039 47 (88), OP18-021 39 (84), OP18-060 49 (76), OP18-079 45 (60), ST10-002 48 (80)
+scored a, b (somma dei 4 processi): [1817741, 1456893]

@@ -1,0 +1,15 @@
+# Notte 1: chat di solo calcolo
+## difesa (`gworlds=8,gturns=2`), 400 partite, seme difesa-1bb734f5
+```
+400 games in full blocks: 52.5% [49.1, 55.9]; errors 0; games not in a full block 0
+  a first 49.5% of 200 | a second 55.5% of 200
+  with the Leader on either side: EB05-010 50 (100), OP09-042 50 (80), OP13-001 51 (100), OP14-001 50 (52), OP15-058 56 (100), OP17-039 55 (60), OP18-021 53 (64), OP18-060 57 (72), OP18-079 55 (84), ST10-002 49 (88)
+scored, somma dei 4 processi [a, b]: [4378767, 1975441]
+```
+## filo (`carry=1`), 400 partite, seme filo-587af15f (dopo aver unito il ramo comune; difesa era prima)
+```
+400 games in full blocks: 50.2% [46.3, 54.2]; errors 0; games not in a full block 0
+  a first 50.5% of 200 | a second 50.0% of 200
+  with the Leader on either side: EB05-010 51 (104), OP09-042 50 (64), OP13-001 56 (52), OP14-001 50 (88), OP15-058 49 (112), OP17-039 45 (92), OP18-021 49 (68), OP18-060 54 (68), OP18-079 54 (72), ST10-002 49 (80)
+scored, somma dei 4 processi [a, b]: [1573939, 1537740]
+```
