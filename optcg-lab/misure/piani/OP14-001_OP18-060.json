@@ -1,0 +1,677 @@
+{
+ "hero": "OP14-001",
+ "foe": "OP18-060",
+ "base": {
+  "n": 1000,
+  "win": 53.7,
+  "first": 59.0,
+  "second": 48.4
+ },
+ "start": {
+  "go": "first",
+  "diff": 10.6,
+  "low": 4.9,
+  "high": 16.3
+ },
+ "keep": {
+  "first": "In mano pesano di più: Jewelry Bonney (EB05-001) +16, Koby (OP15-009) +10, Basil Hawkins (OP14-010) +9; di meno: Roux (PRB02-003) -12, Newgate (OP17-005) -12 (±10 punti: solo un'indicazione)",
+  "second": "In mano pesano di più: Jewelry Bonney (EB05-001) +13, Newgate (OP17-005) +10, Bartolomeo (OP14-011) +7; di meno: Trafalgar Law (OP14-009) -7, Cavendish (OP14-004) -11 (±10 punti: solo un'indicazione)"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 1: Luffy (OP14-013); turno 3: Urouge (OP14-002), poi Luffy (OP14-013); turno 5: Jewelry Bonney (EB05-001), poi Roux (PRB02-003), poi Urouge (OP14-002); turno 7: Jewelry Bonney (EB05-001), poi Roux (PRB02-003), poi Luffy (OP14-013); turno 9: Trafalgar Law (OP14-009), poi Jewelry Bonney (EB05-001), poi Luffy (OP14-013); turno 11: Newgate (OP17-005), poi Jewelry Bonney (EB05-001), poi Roux (PRB02-003)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-013": 12
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:OP14-013": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:PRB02-003": 9,
+       "put:OP14-002": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:PRB02-003": 9,
+       "put:OP14-013": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:EB05-001": 9,
+       "put:OP14-013": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:EB05-001": 9,
+       "put:PRB02-003": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "bonney. turno 1: Luffy (OP14-013); turno 3: Urouge (OP14-002), poi Luffy (OP14-013); turno 5: Jewelry Bonney (EB05-001); turno 7: Jewelry Bonney (EB05-001), poi Roux (PRB02-003); turno 9: Trafalgar Law (OP14-009), poi Jewelry Bonney (EB05-001); turno 11: Newgate (OP17-005), poi Trafalgar Law (OP14-009)",
+    "plan": [
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-013": 12
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:OP14-013": 9
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:EB05-001": 9
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:OP14-009": 9
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-001": 9
+      }
+     }
+    ],
+    "trial": -3.5
+   },
+   {
+    "say": "finale-grosso. turno 9: Trafalgar Law (OP14-009); turno 11: Newgate (OP17-005), poi Trafalgar Law (OP14-009)",
+    "plan": [
+     {
+      "say": "finale-grosso",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-009": 12
+      }
+     },
+     {
+      "say": "finale-grosso",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:OP14-009": 9
+      }
+     },
+     {
+      "say": "finale-grosso",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060"
+      },
+      "lean": {
+       "drop:OP17-005": -10,
+       "drop:OP14-009": -10
+      }
+     }
+    ],
+    "trial": -8.5
+   }
+  ],
+  "say": "Luffy da 1 all'1, Urouge al 3, Bonney al 5: con lei si vince il 67%, senza il 21%. Bonney ancora al 7, Law da 9 al 9."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 2: Luffy (OP14-013), poi Basil Hawkins (OP14-010), poi Nefeltari Vivi (OP18-011); turno 4: Urouge (OP14-002), poi Luffy (OP14-013), poi Roux (PRB02-003); turno 6: Jewelry Bonney (EB05-001), poi Roux (PRB02-003), poi Urouge (OP14-002); turno 8: Jewelry Bonney (EB05-001), poi Roux (PRB02-003), poi Luffy (OP14-013); turno 10: Newgate (OP17-005), poi Trafalgar Law (OP14-009), poi Jewelry Bonney (EB05-001); turno 12: Newgate (OP17-005), poi Jewelry Bonney (EB05-001), poi Trafalgar Law (OP14-009)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-013": 12,
+       "put:OP14-010": 9,
+       "put:OP18-011": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:OP14-013": 9,
+       "put:PRB02-003": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:PRB02-003": 9,
+       "put:OP14-002": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:PRB02-003": 9,
+       "put:OP14-013": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:OP14-009": 9,
+       "put:EB05-001": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:EB05-001": 9,
+       "put:OP14-009": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "bonney. turno 2: Luffy (OP14-013); turno 4: Urouge (OP14-002), poi Luffy (OP14-013); turno 6: Jewelry Bonney (EB05-001); turno 8: Jewelry Bonney (EB05-001), poi Roux (PRB02-003); turno 10: Trafalgar Law (OP14-009), poi Newgate (OP17-005)",
+    "plan": [
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-013": 12
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:OP14-013": 9
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:OP17-005": 9
+      }
+     },
+     {
+      "say": "bonney",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-001": 9
+      }
+     }
+    ],
+    "trial": -2.0
+   },
+   {
+    "say": "finale-grosso. turno 10: Trafalgar Law (OP14-009), poi Newgate (OP17-005); turno 12: Newgate (OP17-005), poi Trafalgar Law (OP14-009)",
+    "plan": [
+     {
+      "say": "finale-grosso",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:OP17-005": 9
+      }
+     },
+     {
+      "say": "finale-grosso",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:OP14-009": 9
+      }
+     },
+     {
+      "say": "finale-grosso",
+      "source": "piani",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-060"
+      },
+      "lean": {
+       "drop:OP17-005": -10,
+       "drop:OP14-009": -10
+      }
+     }
+    ],
+    "trial": -8.0
+   }
+  ],
+  "say": "Luffy da 1 al 2, Urouge al 4, Bonney al 6 e all'8, Law da 9 al 10 se c'è (64% con lui, 44% senza)."
+ },
+ "strategy": "Nessuno degli otto piani provati va sopra lo zero, quindi non c'è stata conferma: il gioco di oggi è già il migliore trovato. Correre sul Leader è l'errore più grosso (−10); non scartare mai Law da 9 e Newgate costa 8 punti, perché bloccano la mano nei turni della Bonney.",
+ "tried": [
+  {
+   "name": "bonney",
+   "why": "Bonney a 5 e ancora al turno dopo: Gunko toglie un pezzo per volta, tre corpi in un turno lo superano",
+   "n": 400,
+   "diff": -2.8,
+   "low": -6.2,
+   "high": 0.7,
+   "first": {
+    "diff": -3.5,
+    "low": -8.0,
+    "high": 1.0
+   },
+   "second": {
+    "diff": -2.0,
+    "low": -7.0,
+    "high": 3.0
+   }
+  },
+  {
+   "name": "correre",
+   "why": "Ciò che va KO torna dal cimitero: gli attacchi valgono solo sul Leader",
+   "n": 400,
+   "diff": -10.0,
+   "low": -14.9,
+   "high": -5.1,
+   "first": {
+    "diff": -13.5,
+    "low": -19.7,
+    "high": -7.3
+   },
+   "second": {
+    "diff": -6.5,
+    "low": -14.1,
+    "high": 1.1
+   }
+  },
+  {
+   "name": "pulire-presto",
+   "why": "Fino al turno 6 Gunko ha solo corpi piccoli che non tornano da soli: Urouge e Rakuyo li tolgono e il motore si ferma",
+   "n": 400,
+   "diff": -0.2,
+   "low": -1.1,
+   "high": 0.6,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -0.5,
+    "low": -2.2,
+    "high": 1.2
+   }
+  },
+  {
+   "name": "tieni-bonney",
+   "why": "Bonney o chi la cerca nella mano iniziale",
+   "n": 400,
+   "diff": -1.0,
+   "low": -4.2,
+   "high": 2.2,
+   "first": {
+    "diff": -0.5,
+    "low": -4.8,
+    "high": 3.8
+   },
+   "second": {
+    "diff": -1.5,
+    "low": -5.0,
+    "high": 2.0
+   }
+  },
+  {
+   "name": "finale-grosso",
+   "why": "Law da 9 e Newgate da 10 superano Shamrock da 9000: non si scartano",
+   "n": 400,
+   "diff": -8.2,
+   "low": -12.0,
+   "high": -4.5,
+   "first": {
+    "diff": -8.5,
+    "low": -13.1,
+    "high": -3.9
+   },
+   "second": {
+    "diff": -8.0,
+    "low": -13.8,
+    "high": -2.2
+   }
+  },
+  {
+   "name": "incassare",
+   "why": "I counter da 2000 servono quando attacca Shamrock: prima si prendono i colpi",
+   "n": 400,
+   "diff": -1.5,
+   "low": -5.9,
+   "high": 2.9,
+   "first": {
+    "diff": -0.5,
+    "low": -5.8,
+    "high": 4.8
+   },
+   "second": {
+    "diff": -2.5,
+    "low": -9.4,
+    "high": 4.4
+   }
+  },
+  {
+   "name": "cerca-EB05-001-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -2.2,
+   "low": -4.5,
+   "high": -0.0,
+   "first": {
+    "diff": -4.5,
+    "low": -9.0,
+    "high": -0.0
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-EB05-001-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -1.0,
+   "low": -3.7,
+   "high": 1.7,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -2.0,
+    "low": -7.4,
+    "high": 3.4
+   }
+  }
+ ],
+ "confirm": null,
+ "state": "descrizione",
+ "plan": [],
+ "seeds": {
+  "prova": "c055d4ac2a6ac6e8",
+  "base": "db2eff1eb7099219"
+ },
+ "rules": "cda6b02",
+ "net": "sito 591e8563, kit/net"
+}

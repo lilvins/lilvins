@@ -857,6 +857,8 @@
  "seeds": {
   "base": "5e7f8313e26ac631",
   "conferma": "97a1d1d3af810ee8",
+  "giro2": "1ceff7c860acf855",
+  "giro3": "67fda0450b6cb989",
   "prova": "10eb4f7f87d314c1"
  },
  "rules": "cda6b02",

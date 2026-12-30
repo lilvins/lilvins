@@ -747,9 +747,119 @@
    }
   }
  ],
+ "both": {
+  "plan": "cerca-OP17-049-primo / pulire-presto",
+  "theirs": "oggi / oggi",
+  "entries": [
+   {
+    "say": "look for OP17-049, the card that decides this pairing",
+    "source": "cardini",
+    "when": {
+     "leader": "OP17-039",
+     "foe": "OP18-060",
+     "second": false
+    },
+    "keep": [
+     "OP17-049"
+    ],
+    "lean": {
+     "take:OP17-049": 9
+    }
+   },
+   {
+    "say": "and play it as soon as it can be",
+    "source": "cardini",
+    "when": {
+     "leader": "OP17-039",
+     "foe": "OP18-060",
+     "second": false,
+     "turnMax": 5
+    },
+    "lean": {
+     "put:OP17-049": 9
+    }
+   },
+   {
+    "say": "pulire-presto",
+    "source": "piani",
+    "when": {
+     "leader": "OP17-039",
+     "foe": "OP18-060",
+     "turnMax": 7,
+     "second": true
+    },
+    "lean": {
+     "board": 4
+    }
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "non-uccidere / cerca-OP17-045-secondo",
+    "n": 400,
+    "diff": -2.0,
+    "low": -6.2,
+    "high": 2.2,
+    "first": -3.0,
+    "second": -1.0
+   },
+   {
+    "round": 2,
+    "name": "pulire-presto / pulire-presto",
+    "n": 400,
+    "diff": 0.0,
+    "low": -2.0,
+    "high": 2.0,
+    "first": -0.5,
+    "second": 0.5
+   },
+   {
+    "round": 2,
+    "name": "cerca-OP17-049-primo / oggi",
+    "n": 400,
+    "diff": 0.2,
+    "low": -2.7,
+    "high": 3.2,
+    "first": 0.5,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "imbloccabile / imbloccabile",
+    "n": 400,
+    "diff": -5.5,
+    "low": -8.2,
+    "high": -2.8,
+    "first": -6.5,
+    "second": -4.5
+   }
+  ],
+  "confirm": {
+   "name": "cerca-OP17-049-primo / pulire-presto",
+   "n": 1000,
+   "diff": 1.4,
+   "low": -0.6,
+   "high": 3.4,
+   "p": 0.174,
+   "first": 2.0,
+   "second": 0.8
+  },
+  "start": {
+   "go": "second",
+   "n": 2000,
+   "diff": -7.2,
+   "low": -11.4,
+   "high": -3.0,
+   "first": 51.6,
+   "second": 58.8
+  }
+ },
  "seeds": {
   "base": "6bc683f1716ea376",
   "conferma": "886b7dcfe9378ace",
+  "confermag": "24d55c7e5e208256",
+  "giro2": "41c79dfbb14a90c4",
   "prova": "8e21c53de30324e7"
  },
  "rules": "cda6b02",

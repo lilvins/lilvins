@@ -652,8 +652,111 @@
    }
   }
  ],
+ "both": {
+  "plan": "incassare / oggi",
+  "theirs": "oggi / vite-chiuse",
+  "entries": [
+   {
+    "say": "incassare",
+    "source": "piani",
+    "when": {
+     "leader": "EB05-010",
+     "foe": "OP17-039",
+     "life": 3,
+     "second": false
+    },
+    "lean": {
+     "guard": -4
+    }
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "cerca-EB05-016-primo / oggi",
+    "n": 400,
+    "diff": -7.2,
+    "low": -11.3,
+    "high": -3.2,
+    "first": -14.5,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "incassare / oggi",
+    "n": 400,
+    "diff": -0.5,
+    "low": -3.3,
+    "high": 2.3,
+    "first": -1.0,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "pudding-robin / oggi",
+    "n": 400,
+    "diff": -4.8,
+    "low": -8.1,
+    "high": -1.4,
+    "first": -9.5,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "cerca-EB05-016-primo / oggi",
+    "n": 400,
+    "diff": 0.5,
+    "low": -3.6,
+    "high": 4.6,
+    "first": 1.0,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "incassare / oggi",
+    "n": 400,
+    "diff": 3.0,
+    "low": -0.2,
+    "high": 6.2,
+    "first": 6.0,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "pudding-robin / oggi",
+    "n": 400,
+    "diff": 1.2,
+    "low": -2.0,
+    "high": 4.5,
+    "first": 2.5,
+    "second": 0.0
+   }
+  ],
+  "confirm": {
+   "name": "incassare / oggi",
+   "n": 1000,
+   "diff": -1.0,
+   "low": -2.9,
+   "high": 0.9,
+   "p": 0.307,
+   "first": -2.0,
+   "second": 0.0
+  },
+  "start": {
+   "go": "same",
+   "n": 2000,
+   "diff": 1.9,
+   "low": -2.3,
+   "high": 6.1,
+   "first": 53.9,
+   "second": 52.0
+  }
+ },
  "seeds": {
   "conferma": "aa87516a20e3cf6f",
+  "confermag": "9d506374dcf1cf3d",
+  "giro2": "1e681372463b2587",
+  "giro3": "26d667a80434ce93",
   "prova": "df7fcd29a7f0cf9c",
   "base": "d2099745a2409cfd"
  },

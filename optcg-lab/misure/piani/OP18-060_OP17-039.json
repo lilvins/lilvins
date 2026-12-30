@@ -850,9 +850,88 @@
    }
   }
  ],
+ "both": {
+  "plan": "oggi / oggi",
+  "theirs": "cerca-OP17-049-primo / pulire-presto",
+  "entries": [],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "tieni-motore / cerca-OP18-097-secondo",
+    "n": 400,
+    "diff": -4.5,
+    "low": -8.8,
+    "high": -0.2,
+    "first": -5.0,
+    "second": -4.0
+   },
+   {
+    "round": 2,
+    "name": "cerca-OP18-119-primo / oggi",
+    "n": 400,
+    "diff": -3.5,
+    "low": -7.2,
+    "high": 0.2,
+    "first": -7.0,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "cerca-OP18-097-primo / oggi",
+    "n": 400,
+    "diff": -4.5,
+    "low": -8.0,
+    "high": -1.0,
+    "first": -9.0,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "tieni-motore / cerca-OP18-097-secondo",
+    "n": 400,
+    "diff": -6.8,
+    "low": -10.7,
+    "high": -2.8,
+    "first": -5.0,
+    "second": -8.5
+   },
+   {
+    "round": 3,
+    "name": "cerca-OP18-119-primo / oggi",
+    "n": 400,
+    "diff": -2.8,
+    "low": -6.7,
+    "high": 1.2,
+    "first": -5.5,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "cerca-OP18-097-primo / oggi",
+    "n": 400,
+    "diff": -1.0,
+    "low": -4.7,
+    "high": 2.7,
+    "first": -2.0,
+    "second": 0.0
+   }
+  ],
+  "start": {
+   "go": "second",
+   "n": 2000,
+   "diff": -7.2,
+   "low": -11.4,
+   "high": -3.0,
+   "first": 41.2,
+   "second": 48.4
+  }
+ },
  "seeds": {
   "base": "6bc683f1716ea376",
   "conferma": "9188a556a85ca16d",
+  "confermag": "3847d83aadb7a279",
+  "giro2": "73cded9b73c48429",
+  "giro3": "401acdacd847ef70",
   "prova": "509e11bd1ae838d0"
  },
  "rules": "cda6b02",
