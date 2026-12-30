@@ -13,3 +13,4 @@ Guarda lontano, parte 4/7 (`turns=3`, `2`, `5`; rete G):
 - PER LA CHAT PRINCIPALE: commento dell'utente sul sito (thread `d84a89f6`, «Training arc di Spritz»): chiede di analizzare le sconfitte di Spritz e renderlo più forte. Arrivato qui, non ancora fatto.
 - N=2: `misure/notte/lontano-2-4.jsonl.gz`, 48 righe su 48, errori 0, 26 min (PAR=10).
 - N=5: `misure/notte/lontano-5-4.jsonl.gz`, 48 righe su 48, errori 0, 61 min (PAR=10).
+- Guarda lontano 4/7 finita (N=3, 2, 5 consegnati). Macchina libera, in attesa.
