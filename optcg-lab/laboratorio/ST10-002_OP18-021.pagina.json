@@ -1,0 +1,190 @@
+{
+ "updated": "Aggiornato il 30 dicembre 2026.",
+ "arms": {
+  "oggi": "Il bot gioca a modo suo",
+  "piano": "Il piano intero",
+  "piano-salva": "Il piano, salvando Giuro",
+  "piano-tutti-attacchi": "Il piano, rimandando Zoro",
+  "solo-turno-3": "Solo il terzo turno del piano",
+  "franky-sei-da-7": "Il piano, con Franky che torna a 6 DON!!"
+ },
+ "plan": {
+  "id": "luffyfranky",
+  "title": "Luffy contro Franky",
+  "hero": {
+   "name": "Luffy",
+   "leader": "ST10-002"
+  },
+  "foe": {
+   "name": "Franky",
+   "leader": "OP18-021"
+  },
+  "state": "Provato",
+  "lead": "TESTO",
+  "when": "La mano da tenere: Nami e Zoro-Juurou, Giuro.",
+  "hand": [
+   "OP01-016",
+   "OP05-067"
+  ],
+  "how": "TESTO",
+  "curves": [
+   {
+    "name": "Da primo",
+    "turns": [
+     {
+      "t": "Turno 1",
+      "text": "testo",
+      "cards": [
+       "OP01-016",
+       "EB04-002"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Da secondo",
+    "turns": [
+     {
+      "t": "Turno 1",
+      "text": "testo",
+      "cards": [
+       "OP01-016"
+      ]
+     }
+    ]
+   }
+  ],
+  "rules": [
+   "regola"
+  ],
+  "arms": [
+   {
+    "arm": "oggi",
+    "name": "A modo suo"
+   },
+   {
+    "arm": "piano",
+    "name": "Il piano intero"
+   },
+   {
+    "arm": "solo-turno-3",
+    "name": "Solo il terzo turno"
+   }
+  ],
+  "answers": [
+   {
+    "q": "d",
+    "a": "r"
+   }
+  ],
+  "beat": [
+   {
+    "name": "Tornare a 6",
+    "text": "testo.",
+    "arm": "franky-sei-da-7"
+   }
+  ],
+  "gains": [
+   "g"
+  ],
+  "loses": [
+   "p"
+  ],
+  "open": [
+   "o"
+  ]
+ },
+ "others": [
+  {
+   "who": "ST10-002",
+   "foe": "gli altri nove mazzi",
+   "title": "Robin al momento giusto",
+   "state": "Già nei bot",
+   "text": "Dopo la combo, con 1 DON!! contro 7, cala Robin prima di prendere un altro DON!!, che la spegnerebbe. +0,4 punti in media, +1,8 contro Franky."
+  },
+  {
+   "who": "ST10-002",
+   "foe": "gli altri nove mazzi",
+   "title": "Robin sempre per prima",
+   "state": "Scartato",
+   "text": "−1,8 punti: forzarla sempre fa perdere, serve solo contro 7 DON!! esatti."
+  },
+  {
+   "who": "OP18-021",
+   "foe": "ST10-002",
+   "title": "Tornare a 6 DON!!",
+   "state": "In prova",
+   "text": "Franky chiude a 6 DON!!, o a 8 con Giant in mano, nel turno prima di una possibile Nika, così Robin non si accende."
+  },
+  {
+   "who": "OP09-081",
+   "foe": "OP11-022",
+   "title": "Aspettare",
+   "state": "Già nei bot",
+   "text": "Aspetta ad attaccare il Leader finché l'altro non ha i DON!! per la sua carta più cara. +14 punti col bot più forte."
+  },
+  {
+   "who": "OP16-080",
+   "foe": "OP14-041",
+   "title": "Aspettare",
+   "state": "Già nei bot",
+   "text": "Lo stesso piano. +13,5 punti."
+  },
+  {
+   "who": "OP09-081",
+   "foe": "OP14-041",
+   "title": "Aspettare",
+   "state": "Già nei bot",
+   "text": "Lo stesso piano. +12 punti."
+  },
+  {
+   "who": "OP17-058",
+   "foe": "OP11-022",
+   "title": "Aspettare",
+   "state": "Già nei bot",
+   "text": "Lo stesso piano. +7 punti."
+  },
+  {
+   "who": "OP09-001",
+   "foe": "OP11-022",
+   "title": "Aspettare",
+   "state": "Da provare col bot forte",
+   "text": "Lo stesso piano. +14 punti col bot veloce."
+  },
+  {
+   "who": "OP09-042",
+   "foe": "OP18-021",
+   "title": "Merry Christmas al momento giusto",
+   "state": "In prova",
+   "text": "Una carta che il bot non giocava quasi mai. +5 punti col bot veloce, su una sola lista."
+  },
+  {
+   "who": "OP09-081",
+   "foe": "ST21-001",
+   "title": "Aspettare",
+   "state": "Da provare col bot forte",
+   "text": "Lo stesso piano. +7,5 punti col bot veloce."
+  },
+  {
+   "who": "OP11-022",
+   "foe": "OP11-022",
+   "title": "Non attaccare il Leader fino al turno 6",
+   "state": "Da provare col bot forte",
+   "text": "Vale finché l'altro ha 3 o più Vite. +7 punti col bot veloce."
+  },
+  {
+   "who": "OP11-022",
+   "foe": "tutti",
+   "title": "Prendere i primi colpi e tenere la mano",
+   "state": "Da provare col bot forte",
+   "text": "+2,8 punti col bot veloce."
+  },
+  {
+   "who": "OP18-079",
+   "foe": "OP09-042",
+   "title": "Aspettare",
+   "state": "Scartato",
+   "text": "Nessuna differenza: +0,5 punti, fra −6,6 e +7,6."
+  }
+ ]
+}

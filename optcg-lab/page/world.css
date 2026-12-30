@@ -64,5 +64,5 @@ dialog{border:0;padding:16px;border-radius:10px;background:var(--bg);color:var(-
 .tree{max-width:900px;margin-bottom:16px}.tree li{padding:14px 0;border-bottom:1px solid var(--rule)}.tree p{margin:0 0 6px}.tree p b{font-size:18px}.tree .lvl b{font-size:inherit}.tree .when2{font-weight:600;color:var(--soft)}
 /* the plans studied with the user */
 .plan{display:grid;grid-template-columns:52px 52px minmax(0,1fr);gap:8px;align-items:start;padding:16px 0;border-block:1px solid var(--rule);text-decoration:none}.plan>span{padding-left:8px;max-width:70ch}.plan>span b{display:block;font-size:20px}.plan small{display:block;margin-bottom:4px}.plan:hover b{color:var(--red)}
-.duo .faces{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arms{min-width:640px}.arms small{display:block}.arms td+td,.arms th+th{width:auto;padding-left:14px;white-space:nowrap}.arms td{vertical-align:top}.curves{margin:24px 0 8px}.tree .hand{--w:56px;margin-top:6px}
+.duo .faces{display:grid;grid-template-columns:1fr 1fr;gap:8px;--w:100%}.arms{min-width:640px}.arms small{display:block}.arms td+td,.arms th+th{width:auto;padding-left:14px;white-space:nowrap}.arms td{vertical-align:top}.curves{margin:24px 0 8px}.tree .hand{--w:56px;margin-top:6px}
 @media(max-width:640px){.duo .faces{grid-template-columns:1fr}}

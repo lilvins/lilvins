@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """site.py: the central site (one private claude.ai artifact) and the kit that lets any chat rebuild it and run the bot. SITO.md says how to use it.
-  site.py build KIT OUT [--front]   makes the site's files in OUT from KIT (and this checkout); --front leaves the sparring table as it is in OUT
+  site.py build KIT OUT [--front] [--over=SITE.json]   makes the site's files in OUT from KIT (and this checkout); --front leaves the sparring table as it is in OUT; --over keeps, as they are online, the art, weights and kit files that are not in OUT: no need to download the pictures to change the front pages
   site.py batches SITE.json [bot|art|world|all]   the files to ask the artifact for, in groups a chat can read in one call
   site.py unpack DOWNLOADS KIT      puts the files a chat has downloaded, whatever their names, back into KIT
   site.py check SITE.json           is what is online already inside this checkout? If not, says what to merge first
@@ -26,7 +26,8 @@ def build(kit, out, *flags):
         run("page/build.ts", kit + "/net", kit + "/net.wasm", out + "/sparring.html", "--online", text, f"--art={kit}/art")
         m = load(kit + "/net/scorer-model.json"); m.pop("data"); save(out + "/kit/model.json", m); save(out + "/kit/hands.json", open(kit + "/net/hands.json", "rb").read()); save(out + "/kit/net.wasm", open(kit + "/net.wasm", "rb").read()); save(out + "/kit/printed.json", open(kit + "/printed.json", "rb").read())
     shutil.rmtree(out + "/cups", ignore_errors=True); shutil.copytree(kit + "/world/cups", out + "/cups"); shutil.copy(kit + "/world/world.json", out); shutil.copy(here + "/lavori.json", out); shutil.copy(here + "/tabellone.json", out); shutil.copy(here + "/piani.json", out); run("page/world-build.ts", out, text)
-    commit = git("rev-parse", "HEAD").stdout.strip(); save(out + "/site.json", {"commit": commit, "files": facts(out)}); print(len(files(out)) + 1, "files, from", commit[:7])
+    over = next((x[7:] for x in flags if x.startswith("--over=")), None); kept = {f: v for f, v in load(over)["files"].items() if f.startswith(("art", "weights/", "kit/", "sparring.html"))} if over else {}
+    commit = git("rev-parse", "HEAD").stdout.strip(); save(out + "/site.json", {"commit": commit, "files": {**kept, **facts(out)}}); print(len(files(out)) + 1, "files, from", commit[:7])
 KIND = {"bot": ("weights/", "kit/"), "art": ("art/",), "world": ("world.json", "cups/"), "all": ("weights/", "kit/", "art/", "world.json", "cups/")}
 def batches(site, what="all"):
     out, size = [[]], 0

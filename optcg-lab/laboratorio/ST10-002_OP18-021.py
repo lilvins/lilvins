@@ -42,4 +42,7 @@ foe = {"franky-sei-da-7": [modes["giant-a"]], "franky-sei-da-8": [modes["giant-e
     "franky-luffy-verde": [f("the 4-cost green Luffy as soon as there are 4 DON!!", {"don": {"min": 4, "max": 6}}, lean={"put:PRB02-005": 14})]}
 arms = {"oggi": {}, "piano": {"plan": plan()}, "piano-salva": {"plan": plan() + save(10)}, "piano-tutti-attacchi": {"plan": plan(sixth="attack")}, "solo-turno-3": {"plan": third}, **{k: {"plan": plan(), "foePlan": v} for k, v in foe.items()}}
 # letting Zoro-Juurou go is not an arm: the bot already never saves him, 40 games out of 40 were the same
+# after the first trial had begun: one rule at a time on other shuffles, only "turn 2: then Zoro-Juurou" did harm (-19 on 53 games). The same plan without it, the bot chooses the ramp of turn 2
+second_trial = {"oggi": {}, "piano-senza-giuro-2": {"plan": [r for r in plan() if r["say"] != "turn 2: then Zoro-Juurou"]}}
+if __name__ == "__main__": json.dump(second_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".2.json", "w"), indent=1, ensure_ascii=False)
 if __name__ == "__main__": json.dump(arms, open(os.path.splitext(os.path.abspath(__file__))[0] + ".json", "w"), indent=1, ensure_ascii=False)
