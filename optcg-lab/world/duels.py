@@ -1,8 +1,9 @@
 # duels.py ENGINE OUT HERO FOE...: best of 3 of one bot against each of the others, all with the planner; who lost the last one chooses who begins
 import sys,json,random;sys.path.insert(0,'world')
 import tick
-W=tick.World(tick.engine(sys.argv[1]));hero=W.by[sys.argv[3]];S=[dict(foe=W.by[x],won=[0,0],games=[],lost=None) for x in sys.argv[4:]]
+W=tick.World(tick.engine(sys.argv[1]));hero=W.by[sys.argv[3]];S=[dict(foe=W.by[x],won=[0,0],games=[],lost=None) for x in sys.argv[4:] if x[:2]!='--']
 side={x['foe']['id']:W.side(x['foe']) for x in S};side[hero['id']]=W.side(hero);B=tick.Bench(4)
+if '--common' in sys.argv: sys.argv.remove('--common');side[hero['id']].pop('net',None) # the common network instead of its own, on the same shuffles
 def first(x,y): return not any(k.get("start")=="second" and (k.get("when") or {}).get("foe",y["leader"])==y["leader"] and (k.get("when") or {}).get("leader",x["leader"])==x["leader"] for p in side[x["id"]]["tactics"] for k in [tick.BOOK[p] if isinstance(p,str) else p])
 out=open(sys.argv[2],'w');n=0
 while (go:=[s for s in S if max(s['won'])<2]):
