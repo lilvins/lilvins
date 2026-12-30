@@ -643,7 +643,7 @@ def event(what, a, opt, now):
                     while out_ < 4 and not todo.empty():
                         try: j = todo.get_nowait()
                         except queue.Empty: break
-                        w.stdin.write(dump({k: v for k, v in j.items() if k != "pilot"} if "--net" in a else dict(j, pilot=PILOT)) + "\n"); w.stdin.flush(); out_ += 1
+                        w.stdin.write(dump(dict(j, pilot="net" if "--net" in a else PILOT)) + "\n"); w.stdin.flush(); out_ += 1
                     if not out_: return
                     x = json.loads(w.stdout.readline()); x.pop("did", None); out_ -= 1
                     with lock:
