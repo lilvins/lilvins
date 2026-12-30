@@ -80,3 +80,18 @@ def right(rules):
     return [r for r in rules if not r["say"].startswith(gone)] + combo(False) + [t("the ramp of the Leader pays the curve, below 10 DON!!", {"don": {"min": 1, "max": 9}}, {"act:" + LEAD: 25}), t("but on 9 DON!! with the combo in hand it waits: the combo needs it after the 10-cost Luffy", {"hand": [NIKA, ROBIN], "foeDon": 7, "don": {"min": 9, "max": 9}}, {"act:" + LEAD: -60})]
 sixth_trial = {"oggi": {}, "piano": {"plan": plan()}, "piano-combo-giusta": {"plan": right(plan())}, "corretto-combo-giusta": {"plan": right(corrected(False))}}
 if __name__ == "__main__": json.dump(sixth_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".6.json", "w"), indent=1, ensure_ascii=False)
+# the plan as it stands after going through a match with the user, move by move: in the first turns the Leader attacks first, so that Franky decides without knowing where the DON!! go; from the fourth turn the curve; the combo in the right order
+def new_plan():
+    early = ("turn 2: 6000 at the Leader", "turn 2: then Zoro-Juurou", "DON!! on the attackers", "turn 3: ")
+    out = [r for r in right(corrected(False)) if not r["say"].startswith(early) and not r["say"].startswith(("against 7 or more DON!!, with Robin", "the DON!! of the Leader waits"))]
+    for x in (False, True):
+        out += [t("turn 2: the Leader attacks for 6000 first", at(2, x), arm=dict(cards=["leader"], power=6000, by=26)), t("turn 2: Zoro-Juurou after the attack, never before", dict(at(2, x), canAttack=False), {"put:" + JUUROU: 20, "put:" + YAMATO: 6}), t("turn 2: Zoro-Juurou waits for the attack", dict(at(2, x), canAttack=True), {"put:" + JUUROU: -20})]
+    order = ["leader", JUUROU, NAMI, BONNEY, ZORO, ROGER, NIKA, YAMATO, ROBIN]
+    load = lambda w: t("turn 3: 6000 each: the Leader, then Zoro-Juurou, then the others", w, arm=dict(cards=order, power=6000, least=5000, by=22))
+    out += [load(at(3, False)), t("turn 3, going second: the Leader, then Zoro-Juurou without DON!!, for the seventh DON!!", dict(at(3, True), hand=[ZORO], active={"min": 6}), arm=dict(cards=["leader", JUUROU], power=0, by=24)), t("then the 7-cost Zoro", at(3, True), {"put:" + ZORO: 18}), load(dict(at(3, True), active={"max": 5})), load(dict(at(3, True), lacks=[ZORO]))]
+    w = {"hand": [NIKA, ROBIN], "don": {"min": 10}, "active": {"min": 10}}
+    out += [t("the DON!! of the Leader waits for the 10-cost Luffy", {"hand": [NIKA, ROBIN], "foeDon": 7, "don": {"min": 10}}, {"act:" + LEAD: -60}),
+        t("Franky on 7 or 8 DON!!: the 10-cost Luffy before any attack, or Giant takes Franky to 6 and Robin is off", dict(w, foeDon=7, foeDonMax=8), {"put:" + NIKA: 60}),
+        t("Franky on 9 or 10 DON!!: everybody attacks first, Giant is not enough", dict(w, foeDon=9), save=dict(card=NIKA, don=10, by=40)), t("then the 10-cost Luffy", dict(w, foeDon=9, canAttack=False), {"put:" + NIKA: 60})]
+    return out
+if __name__ == "__main__": json.dump({"piano-nuovo": {"plan": new_plan()}}, open(os.path.splitext(os.path.abspath(__file__))[0] + ".nuovo.json", "w"), indent=1, ensure_ascii=False)

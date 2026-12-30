@@ -8,3 +8,5 @@
 - **Sito**: nuova sezione Piani (`page/piani.ts`, `piani.json`). `site.py build … --front --over=SITE.json` aggiorna le pagine senza scaricare immagini e pesi.
 - 30 dicembre 2026: **il verdetto su ST10-002 contro OP18-021 è sospeso**: una mia regola usava la rampa del Leader prima di OP05-119 e impediva la combo con EB05-033. Da rifare. Si sta studiando la partita con l'utente.
 - 30 dicembre 2026: il "non cambia niente" su `giant-a` e `giant-e` non vale, quel Luffy non faceva la combo. Rifatto con un Luffy che la fa, bot veloce, 1.000 partite: `giant-a` −1,2 (−3,4; +1,0) per Luffy, `giant-r` +0,1 (−1,2; +1,4), non dimostrati. Più severa, Franky evita la combo ma perde 18-23 punti. Nel turno chiave però 9 DON!! invece di 8 costano a Franky più di 50 punti (`piu-don.ts`, una posizione).
+- 30 dicembre 2026: Franky che restituisce DON!! e non li riprende quando Luffy può arrivare a 10: scartato col bot veloce, perde 7,6 punti (4,9; 10,3) nella versione stretta e 10,2 (7,2; 13,2) in quella larga. Il bot oggi li riprende sempre (192 volte su 192).
+- Sito, sezione Piani: ora ha dieci partite col piano nuovo, da guardare con l'utente.
