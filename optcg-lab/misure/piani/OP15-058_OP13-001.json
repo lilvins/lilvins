@@ -1,0 +1,235 @@
+{
+ "hero": "OP15-058",
+ "foe": "OP13-001",
+ "base": {
+  "n": 1000,
+  "win": 20.2,
+  "first": 32.4,
+  "second": 8.0
+ },
+ "start": {
+  "go": "first",
+  "diff": 22.4,
+  "low": 18.0,
+  "high": 26.8
+ },
+ "startNoPlans": {
+  "go": "first",
+  "diff": 24.4,
+  "low": 19.6,
+  "high": 29.2
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 19.4,
+  "first": 30.6,
+  "second": 8.2,
+  "diff": 22.4,
+  "low": 18.0,
+  "high": 26.8,
+  "p": 3.02e-23,
+  "go": "first"
+ },
+ "keep": {
+  "first": "Piano: tieni solo con OP15-118. In mano vince di più con OP15-118 (+24 ±8), OP15-071 (+18 ±13); di meno con OP15-075 (-9 ±8).",
+  "second": "In mano vince di più con OP12-071 (+6 ±5)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: OP12-071 (40%, vince 33%); turno 3: niente (16%, vince 29%); turno 5: OP15-118 (59%, vince 41%); turno 7: OP15-118 (47%, vince 41%); turno 9: OP15-118 (24%, vince 36%); turno 11: OP15-118 (12%, vince 26%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP15-061 (26%, vince 36%); turno 3: OP15-067 (15%, vince 36%); turno 5: OP15-061+OP15-118 (4%, vince 38%); turno 7: OP10-067 (4%, vince 45%); turno 9: ST10-010 (9%, vince 36%); turno 11: OP09-072 (10%, vince 34%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: niente (12%, vince 27%); turno 3: OP15-061 (10%, vince 30%); turno 5: OP12-071+OP15-118 (3%, vince 53%); turno 7: OP15-060 (3%, vince 50%); turno 9: OP12-063 (6%, vince 53%); turno 11: OP12-063 (7%, vince 56%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP12-071+OP15-061 (17%, vince 6%); turno 4: niente (15%, vince 9%); turno 6: OP15-118 (46%, vince 10%); turno 8: OP15-118 (27%, vince 10%); turno 10: OP15-118 (12%, vince 22%); turno 12: OP15-118 (7%, vince 21%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP12-071+OP15-067 (9%, vince 11%); turno 4: OP15-071 (12%, vince 12%); turno 6: OP15-061+OP15-118 (13%, vince 11%); turno 8: OP12-071+OP15-118 (12%, vince 7%); turno 10: OP12-071+OP15-118 (5%, vince 4%); turno 12: OP09-072 (7%, vince 18%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (9%, vince 0%); turno 4: OP15-067 (9%, vince 9%); turno 6: OP12-071+OP15-118 (7%, vince 0%); turno 8: OP15-067+OP15-118 (10%, vince 6%); turno 10: OP12-063 (4%, vince 10%); turno 12: OP12-063 (6%, vince 17%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "mano-enel",
+   "n": 400,
+   "changed": 40,
+   "diff": 0.2,
+   "low": -2.1,
+   "high": 2.6,
+   "p": 0.835,
+   "why": "OP15-118 in mano valeva +24 da primo: è l'unico corpo che regge i suoi 7000 e non può essere rimosso"
+  },
+  {
+   "name": "holly",
+   "n": 400,
+   "changed": 32,
+   "diff": -0.8,
+   "low": -3.1,
+   "high": 1.6,
+   "p": 0.532,
+   "why": "OP15-071 rende OP15-061 un doppio attacco da 6000 nel suo turno: al secondo turno vinceva il 64% contro il 32% di media. Mette fretta prima che i suoi DON!! difendano"
+  },
+  {
+   "name": "curva-enel",
+   "n": 400,
+   "changed": 53,
+   "diff": -0.2,
+   "low": -2.6,
+   "high": 2.1,
+   "p": 0.835,
+   "why": "OP12-071 cerca gli Eventi, poi un OP15-118 per turno: più corpi da 10000 di quanti ne possa sdraiare"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -7.8,
+   "low": -11.7,
+   "high": -3.8,
+   "p": 0.000144,
+   "why": "Coi DON!! fermi a 6 la partita lunga è persa: tutto sul Leader finché spende DON!! per giocare"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -6.2,
+   "low": -10.4,
+   "high": -2.1,
+   "p": 0.00327,
+   "why": "OP18-031 e i cercatori sono piccoli: OP15-075 e gli attacchi li tolgono, e restano meno attaccanti"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 98,
+   "diff": -1.2,
+   "low": -4.8,
+   "high": 2.3,
+   "p": 0.484,
+   "why": "Gli Eventi in mano danno +2000 l'uno: difendere le Vite e vincere con OP15-118"
+  },
+  {
+   "name": "cerca-OP15-118-primo",
+   "n": 400,
+   "changed": 13,
+   "diff": -0.2,
+   "low": -2.0,
+   "high": 1.5,
+   "p": 0.782,
+   "why": "OP15-118 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP15-071-primo",
+   "n": 400,
+   "changed": 24,
+   "diff": -2.2,
+   "low": -5.1,
+   "high": 0.6,
+   "p": 0.116,
+   "why": "OP15-071 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "mano-enel",
+    0.2
+   ],
+   [
+    "curva-enel",
+    -0.2
+   ],
+   [
+    "cerca-OP15-118-primo",
+    -0.2
+   ],
+   [
+    "holly",
+    -0.8
+   ],
+   [
+    "difendi",
+    -1.2
+   ],
+   [
+    "cerca-OP15-071-primo",
+    -2.2
+   ],
+   [
+    "pulisci",
+    -6.2
+   ],
+   [
+    "corsa",
+    -7.8
+   ]
+  ],
+  "best1": "mano-enel",
+  "round2": {
+   "theirs": "senza-robin",
+   "mine": [
+    [
+     "cerca-OP15-118-primo",
+     0.2
+    ],
+    [
+     "curva-enel",
+     -0.8
+    ],
+    [
+     "mano-enel",
+     -1.2
+    ]
+   ]
+  },
+  "best2": "cerca-OP15-118-primo",
+  "final": "cerca-OP15-118-primo"
+ },
+ "confirm": {
+  "name": "cerca-OP15-118-primo",
+  "against": null,
+  "n": 1000,
+  "changed": 17,
+  "diff": 0.5,
+  "low": -0.7,
+  "high": 1.7,
+  "p": 0.398
+ },
+ "state": "conferma",
+ "seeds": {
+  "base/OP15-058/OP13-001": "99abf9e61ed5",
+  "prova/OP15-058/OP13-001": "425b871d84a6",
+  "cardini/OP15-058/OP13-001": "a6f0ece9770d",
+  "giro2/OP15-058/OP13-001": "438e1185e857",
+  "risposta/OP15-058/OP13-001": "7441da415678"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

@@ -1,0 +1,258 @@
+{
+ "hero": "OP13-001",
+ "foe": "OP15-058",
+ "base": {
+  "n": 1000,
+  "win": 79.8,
+  "first": 92.0,
+  "second": 67.6
+ },
+ "start": {
+  "go": "first",
+  "diff": 22.4,
+  "low": 18.0,
+  "high": 26.8
+ },
+ "startNoPlans": {
+  "go": "first",
+  "diff": 24.4,
+  "low": 19.6,
+  "high": 29.2
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 80.6,
+  "first": 91.8,
+  "second": 69.4,
+  "diff": 22.4,
+  "low": 18.0,
+  "high": 26.8,
+  "p": 3.02e-23,
+  "go": "first"
+ },
+ "keep": {
+  "first": "In mano vince di più con ST31-005 (+6 ±5).",
+  "second": "In mano vince di più con ST21-003 (+18 ±10); di meno con OP18-031 (-15 ±9)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: ST31-005 (49%, vince 95%); turno 3: niente (20%, vince 87%); turno 5: OP13-027 (71%, vince 94%); turno 7: OP13-027+OP18-034 (26%, vince 97%); turno 9: OP18-118 (41%, vince 96%); turno 11: EB04-007 (40%, vince 95%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: EB02-017 (24%, vince 89%); turno 3: OP01-016 (13%, vince 88%); turno 5: OP13-027+ST31-005 (10%, vince 90%); turno 7: EB04-007 (18%, vince 84%); turno 9: EB04-007 (22%, vince 89%); turno 11: OP18-118 (18%, vince 94%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP01-016 (15%, vince 90%); turno 3: OP01-016+ST31-005 (13%, vince 95%); turno 5: OP18-031 (5%, vince 81%); turno 7: OP13-027+OP18-031 (11%, vince 98%); turno 9: ST31-004 (8%, vince 100%); turno 11: OP17-022 (6%, vince 96%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: EB02-017+ST31-005 (33%, vince 69%); turno 4: OP18-031 (46%, vince 60%); turno 6: OP13-027+OP18-034 (48%, vince 72%); turno 8: EB04-007 (33%, vince 68%); turno 10: EB04-007 (38%, vince 72%); turno 12: EB04-007 (39%, vince 76%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP01-016+ST31-005 (22%, vince 71%); turno 4: niente (15%, vince 76%); turno 6: OP13-027 (25%, vince 65%); turno 8: OP13-027 (12%, vince 64%); turno 10: OP18-118 (30%, vince 80%); turno 12: OP18-118 (13%, vince 88%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (6%, vince 62%); turno 4: ST31-005 (12%, vince 73%); turno 6: OP13-027+ST31-005 (8%, vince 59%); turno 8: OP13-027+OP18-034 (11%, vince 74%); turno 10: OP17-022 (4%, vince 63%); turno 12: OP14-031 (11%, vince 89%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "curva-7000",
+   "n": 400,
+   "changed": 94,
+   "diff": -2.8,
+   "low": -7.5,
+   "high": 2.0,
+   "p": 0.254,
+   "why": "Enel ha corpi da 2000 fino a OP15-118: OP13-027 e OP18-034 da 7000 li vincono tutti. Da secondo niente OP18-031, che in mano valeva -15: Enel non rimuove quasi niente"
+  },
+  {
+   "name": "senza-robin",
+   "n": 400,
+   "changed": 26,
+   "diff": 2.2,
+   "low": -0.7,
+   "high": 5.2,
+   "p": 0.138,
+   "why": "Solo la parte su OP18-031: protegge da rimozioni che Enel non ha, meglio cercare al suo posto"
+  },
+  {
+   "name": "blocca-enel",
+   "n": 400,
+   "changed": 56,
+   "diff": -0.2,
+   "low": -2.0,
+   "high": 1.5,
+   "p": 0.782,
+   "why": "OP18-118 impedisce a OP15-118 di sdraiarsi, cioè di attaccare: cercarlo e giocarlo a 9 DON!!"
+  },
+  {
+   "name": "zoro-roger",
+   "n": 400,
+   "changed": 74,
+   "diff": -2.2,
+   "low": -5.2,
+   "high": 0.7,
+   "p": 0.138,
+   "why": "EB04-007 ottiene di attaccare subito i Personaggi quando Enel ha il suo da 8000 stampati, e il Leader difende a +2000"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -5.5,
+   "low": -9.5,
+   "high": -1.5,
+   "p": 0.0076,
+   "why": "OP15-118 non si toglie e batterlo costa troppo: ignorarlo e colpire il Leader"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 67,
+   "diff": -0.8,
+   "low": -2.8,
+   "high": 1.3,
+   "p": 0.467,
+   "why": "I suoi attacchi sono pochi e piccoli: con i DON!! se ne ferma la maggior parte"
+  },
+  {
+   "name": "cerca-ST31-005-primo",
+   "n": 400,
+   "changed": 34,
+   "diff": -2.2,
+   "low": -4.5,
+   "high": -0.0,
+   "p": 0.0479,
+   "why": "ST31-005 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-ST31-005-secondo",
+   "n": 400,
+   "changed": 36,
+   "diff": -1.5,
+   "low": -4.8,
+   "high": 1.8,
+   "p": 0.366,
+   "why": "ST31-005 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-ST21-003-secondo",
+   "n": 400,
+   "changed": 34,
+   "diff": -2.5,
+   "low": -6.1,
+   "high": 1.1,
+   "p": 0.173,
+   "why": "ST21-003 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "senza-robin",
+    2.2
+   ],
+   [
+    "blocca-enel",
+    -0.2
+   ],
+   [
+    "difendi",
+    -0.8
+   ],
+   [
+    "cerca-ST31-005-secondo",
+    -1.5
+   ],
+   [
+    "zoro-roger",
+    -2.2
+   ],
+   [
+    "cerca-ST31-005-primo",
+    -2.2
+   ],
+   [
+    "cerca-ST21-003-secondo",
+    -2.5
+   ],
+   [
+    "curva-7000",
+    -2.8
+   ],
+   [
+    "corsa",
+    -5.5
+   ]
+  ],
+  "best1": "senza-robin",
+  "round2": {
+   "theirs": "mano-enel",
+   "mine": [
+    [
+     "senza-robin",
+     3.5
+    ],
+    [
+     "blocca-enel",
+     -0.5
+    ],
+    [
+     "difendi",
+     -3.2
+    ]
+   ]
+  },
+  "best2": "senza-robin",
+  "round3": {
+   "theirs": "cerca-OP15-118-primo",
+   "mine": [
+    [
+     "senza-robin",
+     0.0
+    ],
+    [
+     "difendi",
+     -0.2
+    ],
+    [
+     "blocca-enel",
+     -1.0
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "confirm": null,
+ "state": "descrizione",
+ "seeds": {
+  "base/OP15-058/OP13-001": "99abf9e61ed5",
+  "prova/OP13-001/OP15-058": "6b94e3d94d7a",
+  "cardini/OP13-001/OP15-058": "ee36ca737f81",
+  "giro2/OP13-001/OP15-058": "f2032d6f685d",
+  "giro3/OP13-001/OP15-058": "062dbb35a5a2"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
