@@ -15,3 +15,4 @@ Guarda lontano, parte 4/7 (`turns=3`, `2`, `5`; rete G):
 - N=5: `misure/notte/lontano-5-4.jsonl.gz`, 48 righe su 48, errori 0, 61 min (PAR=10).
 - Guarda lontano 4/7 finita (N=3, 2, 5 consegnati). Macchina libera, in attesa.
 - Spritz, giudice 4/7 (`school.ts` di `d379fa2`, rete G): `misure/spritz/judge-4.jsonl.gz`, 569 righe, 12 partite su 12, errori 0.
+- Primo o secondo, parti 8-11 di 16: `misure/turno/turno-1-{8..11}.jsonl.gz`, 4 × 3300 partite, errori 0, 30 min (rete G). Non contate.
