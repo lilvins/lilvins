@@ -637,16 +637,37 @@
     }
    },
    {
-    "say": "no 10-cost Luffy while Franky is on 6 DON!! or fewer and has more than 2 Life: Robin would do nothing",
+    "say": "on 9 DON!! the combo is for the next turn: the DON!! of the Leader does not pay the 10-cost Luffy",
     "source": "user",
     "when": {
      "leader": "ST10-002",
      "foe": "OP18-021",
-     "foeLife": 3,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "foeDonMax": 8,
+     "don": {
+      "min": 9,
+      "max": 9
+     }
+    },
+    "lean": {
+     "act:ST10-002": -60
+    }
+   },
+   {
+    "say": "no 10-cost Luffy while Franky is on 6 DON!! or fewer, unless it is to close: Robin would do nothing",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeLife": 2,
      "foeDonMax": 6
     },
     "lean": {
-     "put:OP05-119": -16
+     "put:OP05-119": -30
     }
    }
   ]
