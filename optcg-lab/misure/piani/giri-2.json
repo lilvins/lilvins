@@ -1672,5 +1672,139 @@
   },
   "best3": "mano-52",
   "final": "mano-52"
+ },
+ "OP14-001/OP18-079": {
+  "round1": [
+   [
+    "cerca-EB05-001-primo",
+    0.0
+   ],
+   [
+    "mano-bonney",
+    -2.0
+   ],
+   [
+    "cerca-OP15-009-primo",
+    -2.0
+   ],
+   [
+    "pulisci",
+    -2.5
+   ],
+   [
+    "cerca-EB05-001-secondo",
+    -3.0
+   ],
+   [
+    "newgate-4",
+    -3.8
+   ],
+   [
+    "cerca-OP15-009-secondo",
+    -4.0
+   ],
+   [
+    "bonney-koby",
+    -5.8
+   ],
+   [
+    "corsa",
+    -14.8
+   ],
+   [
+    "starva",
+    -17.0
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "cerca-OP18-113-secondo",
+   "mine": [
+    [
+     "mano-bonney",
+     -0.2
+    ],
+    [
+     "cerca-EB05-001-primo",
+     -3.5
+    ],
+    [
+     "cerca-OP15-009-primo",
+     -4.8
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "mano-bonney",
+     0.8
+    ],
+    [
+     "cerca-EB05-001-primo",
+     0.0
+    ],
+    [
+     "cerca-OP15-009-primo",
+     -3.5
+    ]
+   ]
+  },
+  "best3": "mano-bonney",
+  "final": "mano-bonney"
+ },
+ "OP18-079/OP14-001": {
+  "round1": [
+   [
+    "cerca-OP18-113-secondo",
+    0.8
+   ],
+   [
+    "curva-lucci",
+    -0.2
+   ],
+   [
+    "senza-teach",
+    -1.0
+   ],
+   [
+    "blueno",
+    -1.5
+   ],
+   [
+    "pulisci",
+    -2.2
+   ],
+   [
+    "prendi",
+    -3.2
+   ],
+   [
+    "corsa",
+    -7.5
+   ]
+  ],
+  "best1": "cerca-OP18-113-secondo",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "senza-teach",
+     0.0
+    ],
+    [
+     "cerca-OP18-113-secondo",
+     -2.0
+    ],
+    [
+     "curva-lucci",
+     -4.2
+    ]
+   ]
+  },
+  "best2": null,
+  "final": null
  }
 }
