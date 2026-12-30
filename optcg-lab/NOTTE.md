@@ -19,6 +19,7 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 | innesto | `grow=8`: 8 modi nuovi nati dai migliori (un pezzo del piano, poi qualcosa d'altro, poi il resto): altro ordine, un attacco in più o in meno | pianificatore, 400 partite |
 | occhio | una seconda rete che dice solo chi sta vincendo, W allenata sui risultati di 30.000 partite nuove (`occhio.ts`, `occhio.py`), letta alla fine di ogni turno immaginato | errore sulle partite tenute fuori, poi pianificatore, 400 partite |
 | dubbio | `sure=0.97`: ci pensa anche quando la rete è sicura al 90-97% | pianificatore, 400 partite |
+| mondi | `second=6,third=12`: ogni modo giudicato in più posizioni immaginate | pianificatore, 400 partite |
 | secondo sguardo | `proof=4` | la misura della chat dello studio, 1.200 partite |
 
 **Setaccio** (scritto prima dei risultati). `sfida.ts`: i dieci Leader principali, liste da torneo, blocchi di 4 partite con le stesse mescolate, ogni sistema gioca tutti e due i mazzi e ogni mazzo vince il dado una volta con ognuno. Con 400 partite il margine è di 4-5 punti: serve a scegliere, non a dimostrare. Entra nel bot nuovo chi sta ad almeno il **51%**. I numeri del setaccio non si citano come guadagni.
@@ -32,6 +33,8 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 **Che cosa non cambia**: la sfida 100 contro 100 (`SFIDA-MODELLI.md`) si gioca dopo, con la rete allenata anche sui piani. Lì i vecchi restano quelli di stamattina in tutto; le leve passate le hanno solo i nuovi (prima il secondo sguardo era previsto per tutti e due i gruppi: cambiato con questa richiesta, prima di ogni partita della sfida). Il bot dello sparring e quelli del sito non cambiano da soli: si decide con l'utente.
 
 **Aggiunte alle 03:00 UTC, prima di ogni loro partita**: innesto, occhio e dubbio, stessa regola del 51%. L'occhio va in prova solo se il suo errore sulle partite tenute fuori è più basso di quello di W con l'intervallo al 95% tutto da una parte. Con nove leve e 400 partite l'una qualcuna passerà per fortuna: per questo conta solo l'esame.
+
+**Aggiunta alle 03:40 UTC, prima delle sue partite**: mondi. La chat del mondo ha visto che nelle scelte sbagliate basta cambiare seme per guadagnare 3,9 punti a partita (`CORREZIONI.md`): il pianificatore decide con troppo rumore. La stessa chat gioca 1.200 partite di `effect=4,late=6` contro il bot di oggi: valgono anche qui, con il suo criterio (intervallo sopra il 50%).
 
 **Due bot al posto di uno**: se tutte le leve insieme pensano più del doppio dello sparring di stamattina, l'esame resta uno (il bot intero), ma il rapporto dice quanto calcolo ha usato.
 
