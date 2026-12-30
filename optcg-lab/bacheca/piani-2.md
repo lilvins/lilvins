@@ -55,3 +55,4 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 **Il pianificatore guarda troppo vicino, parte 5 di 7**: partita alle 15:11 UTC, N = 3, poi 2, poi 5; rete G (`dd45d5e90defcce2`), 48 partite per ogni N, codice uguale al ramo comune.
 - **N=3: completa, 48 righe**, ognuna una volta sola, 0 errori, 23 minuti, 1 lanci. `scored [1426755, 276909] chiusure [1, 1, 1, 1]`. `misure/notte/lontano-3-5.jsonl.gz`.
 - **N=2: completa, 48 righe**, ognuna una volta sola, 0 errori, 17 minuti, 1 lanci. `scored [903923, 283159] chiusure [1, 1, 1, 1]`. `misure/notte/lontano-2-5.jsonl.gz`.
+- **N=5: completa, 48 righe**, ognuna una volta sola, 0 errori, 46 minuti, 1 lanci. `scored [2566068, 282545] chiusure [1, 1, 1, 1]`. `misure/notte/lontano-5-5.jsonl.gz`.
