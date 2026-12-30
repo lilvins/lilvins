@@ -2,6 +2,8 @@
 
 Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 28 dicembre 2026.
 
+Quanti bot e quanti piani ci sono: `REGISTRO.md`. Come si unisce tutto ogni giorno: `UNIFICAZIONE.md`.
+
 | Fase | Criterio | Esito |
 |---|---|---|
 | 0. Scelta della base | tabella con numeri misurati | superato |
