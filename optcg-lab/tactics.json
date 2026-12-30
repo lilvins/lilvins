@@ -104,7 +104,8 @@
       "lean": {
         "take:PRB02-005": 9,
         "play:PRB02-005": 9
-      }
+      },
+      "shown": false
     },
     "hunt-luffy-hard": {
       "it": "Contro Buggy, da secondo, tiene solo mani con il Luffy da 4 e lo gioca a 4 DON!!",
@@ -122,7 +123,8 @@
       "lean": {
         "take:PRB02-005": 9,
         "play:PRB02-005": 9
-      }
+      },
+      "shown": false
     },
     "play-luffy": {
       "it": "Contro Buggy, da secondo, cerca e gioca il Luffy da 4",
@@ -137,7 +139,8 @@
       "lean": {
         "take:PRB02-005": 9,
         "play:PRB02-005": 9
-      }
+      },
+      "shown": false
     },
     "hunt-alvida": {
       "it": "Tiene solo mani con l'Alvida da 9 o con chi la cerca",
@@ -154,7 +157,8 @@
       ],
       "lean": {
         "take:EB05-021": 9
-      }
+      },
+      "shown": false
     },
     "buggy-second": {
       "sure": true,

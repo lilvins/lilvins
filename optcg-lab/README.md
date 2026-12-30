@@ -12,12 +12,15 @@ Progetto amatoriale, non affiliato a Bandai. Lo stato dei lavori è in [STATO.md
 
 ## Prove
 
+**Regola: ogni partita la gioca il bot più forte che abbiamo**, anche nelle prove da migliaia di partite. Oggi è `ways=16,second=3,third=6,worlds=4` (`STRONG` in `bout.ts`), ed è quello che usano `bench.ts`, `prova.ts`, `piano.ts`, `pair.ts`, `pilot.ts` e `turno.py` se non si scrive altro. Una partita costa circa 40 secondi di processore, quindi se ne giocano meno e si sceglie meglio che cosa provare. `PILOT=net` chiede apposta la rete da sola: serve solo per i controlli tecnici, mai per decidere. I risultati ottenuti con la rete da sola sono indizi: prima di entrare in un bot si rigiocano col bot forte.
+
 ```sh
 python3 twin.py 1000 seme random       # stesse partite su open-optcg e sul controllo, i 10 leader del meta, stato confrontato dopo ogni mossa ("rules" = partite più sensate)
 ./tests.sh                             # test dell'Arbitro, poi quelli di open-optcg e i nostri (lungo; ONLY_REFEREE=1 per i soli test dell'Arbitro)
 ./run.sh hidden-test.ts 40             # il bot vede solo ciò che vedrebbe un giocatore? (esce con errore se no)
 ./run.sh mind-test.ts 10               # e il giocatore che pianifica i turni?
 ./run.sh memory-test.ts 40             # cosa ricorda il bot delle carte finite sotto il mazzo, e solo ciò che un giocatore ricorderebbe
+./run.sh scordate.ts 40                # quante delle carte cercate e mostrate l'avversario tiene a mente
 ./run.sh imagine-test.ts 40            # e la ricerca in avanti? Le posizioni immaginate non devono dipendere dalle carte nascoste vere
 python3 arena.py net rules 400 seme    # bot contro bot sui 10 leader: random, rules (regole di open-optcg), net (la rete), search:worlds=4,... (rete e ricerca)
 ./run.sh parity.ts 100                 # la rete in ONNX sceglie come l'originale
