@@ -21,10 +21,12 @@ Non si creano altri siti: ogni novità entra qui.
 
 Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 
+**Reti proprie.** `world/nets.json` dice quali bot (o Leader) giocano con una rete loro invece di quella comune; oggi solo Spritz (b164) con `S2`. I pesi sono nel sito in `nets/NOME/`: si scaricano i sei file con `read_file` e `python3 rete.py unpack SCARICATI KIT/nets/NOME`. Poi `NETS=KIT/nets` per `world/tick.py`: senza, il giro si ferma invece di usare la rete sbagliata. Prova della pagina: `node page/net-page-test.mjs OUT misure/spritz/deck.json b164`.
+
 **3. Aggiornare il sito.** Sempre in quest'ordine:
 
 1. rileggi `site.json` dal sito e lancia `python3 site.py check SITE.json`. Se dice STOP, qualcuno ha aggiornato il sito prima di te: unisci il suo commit, altrimenti cancelleresti il suo lavoro;
-2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring). Dal 30 dicembre anche lo sparring si costruisce dal ramo comune: ha l'analisi nuova, le regole `3c2b58` con le 153 carte corrette, e lo stesso modo di giocare di prima. La memoria del fondo del mazzo resta spenta per il bot (`recall: 0` in `search.ts`, vinceva il 46,4%); la usa solo l'analisi, come quando è stata misurata;
+2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring). Con `--front --over=SITE.json` e una cartella OUT che ha solo `art.json` non serve scaricare immagini, pesi e sparring: restano quelli online. Dal 30 dicembre anche lo sparring si costruisce dal ramo comune: ha l'analisi nuova, le regole `3c2b58` con le 153 carte corrette, e lo stesso modo di giocare di prima. La memoria del fondo del mazzo resta spenta per il bot (`recall: 0` in `search.ts`, vinceva il 46,4%); la usa solo l'analisi, come quando è stata misurata;
 3. prova: `node page/site-test.mjs OUT PORTA`;
 4. guarda in `games` (`db_list`) se c'è una partita con mosse negli ultimi minuti: aggiornando, la pagina si ricarica. Le partite sono salvate, ma meglio aspettare che finisca;
 5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;
