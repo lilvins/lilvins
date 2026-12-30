@@ -6,6 +6,7 @@ Aggiornato il 30 dicembre 2026. Criterio in [MATCHUP.md](MATCHUP.md). Una partit
 
 - **Starvare sempre non conviene**: in media, su tutti i mazzi, costa da 7 a 16 punti secondo la variante.
 - **In alcuni matchup conviene, e molto.** Cinque piani hanno passato due prove con semi nuovi, la rete sola e il bot che pianifica i turni. Il modo è sempre `starve-big`: niente attacchi al Leader finché l'altro non ha i DON!! per la sua carta più cara.
+- **Secondo giro** (500 matchup nuovi, poi 66 candidati): ne passano quattro, per ora con la rete sola.
 - Quasi tutti i matchup sono ancora da misurare. "Non aiuta" vale solo per i giocatori con cui è stato provato.
 
 ## Confermati
@@ -26,6 +27,21 @@ Aggiornato il 30 dicembre 2026. Criterio in [MATCHUP.md](MATCHUP.md). Una partit
 Gli intervalli sono corretti per il numero di candidati (68 nella prima prova, 7 nella seconda). La seconda prova è la stima più onesta: i sette erano stati scelti perché andavano bene nella prima.
 
 Il bot della seconda prova è più debole del livello 4 del sito. Tutte le partite sono fra bot: contro persone non è misurato.
+
+## Seconda conferma
+
+66 candidati nuovi, 36.000 partite, 0 errori, rete sola. Ne passano quattro; gli altri 62 sono scartati, e tutti i numeri sono in `misure/conferma2-esito.txt`.
+
+| Chi gioca | Contro | Modo | Rete sola | Bot che pianifica |
+|---|---|---|---|---|
+| OP09-001 | OP11-022 | `starve-big` | +14,0 [+5,6, +22,4], 400 partite | in corso |
+| OP09-081 | ST21-001 | `starve-big` | +7,5 [+0,1, +14,9], 400 partite | in corso |
+| OP11-022 | OP11-022 | `starve-6` | +7,0 [+2,8, +11,2], 400 partite | in corso |
+| OP11-022 | tutti | `take` | +2,8 [+0,7, +4,9], 2.000 partite | non provato |
+
+- OP09-081 contro ST21-001 passa per un soffio: è il più fragile.
+- Contro OP11-022 starvare ha passato la conferma con la rete sola per cinque Leader, lui compreso (uno, EB03-001, da solo non è passato col bot che pianifica).
+- Scartato vuol dire "non provato", non "dannoso": con 400 partite un guadagno di 5 punti spesso non si distingue dal caso.
 
 ## Perché conviene proprio lì (esplorativo)
 

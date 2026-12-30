@@ -82,3 +82,7 @@ Scritto il 30 dicembre 2026, prima di giocarla. Script `pilot.ts`, seme `6913d0f
 ## Secondo giro mirato e seconda conferma
 
 Scritto il 30 dicembre 2026, prima di giocarli. Giro `mirato2`, seme `3a63926dd0008e18`: 500 matchup nuovi fra i 60 Leader più giocati, 40 partite l'uno (`misure/candidati-mirato2.json`). Poi `conferma2`, semi `d808f05bda684d50` e `5a463106013528c3`: 60 matchup da 400 partite e al massimo 6 Leader "ovunque" da 2.000. Stesso criterio della prima; i candidati già provati non si riprovano.
+
+## Seconda prova col bot che pianifica i turni
+
+Scritto il 30 dicembre 2026, prima di giocarla. Seme `37301590ae973032`, candidati `misure/candidati-pilota2.json`: i tre matchup confermati in `misure/conferma2-esito.txt`, 400 partite l'uno. Stesso bot e stesso criterio della prima prova: prima la media dei tre insieme (intervallo al 95%), poi ognuno con Benjamini-Hochberg al 5%. Si guarda una volta sola, a partite finite. `take` per OP11-022 non si rifà, come per OP15-058.
