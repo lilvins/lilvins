@@ -78,3 +78,7 @@ Scritto il 30 dicembre 2026, prima di giocarla. Script `pilot.ts`, seme `6913d0f
 - Matchup per matchup: Benjamini-Hochberg al 5% sui sette. Con 200 partite l'errore è circa 8 punti, quindi un matchup che non passa qui non è smentito.
 - Si guarda una volta sola, a partite finite. Le 30 partite di prova del costo hanno un altro seme e non contano.
 - `take` per OP15-058 non si rifà: con +2 punti servirebbero migliaia di partite.
+
+## Secondo giro mirato e seconda conferma
+
+Scritto il 30 dicembre 2026, prima di giocarli. Giro `mirato2`, seme `3a63926dd0008e18`: 500 matchup nuovi fra i 60 Leader più giocati, 40 partite l'uno (`misure/candidati-mirato2.json`). Poi `conferma2`, semi `d808f05bda684d50` e `5a463106013528c3`: 60 matchup da 400 partite e al massimo 6 Leader "ovunque" da 2.000. Stesso criterio della prima; i candidati già provati non si riprovano.

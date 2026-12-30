@@ -1,0 +1,9 @@
+1400 games, 0 errors
+all pairs together: +8.9 [+6.3, +11.5]
+confermato  OP16-080 v OP14-041 starve-big  43.0% -> 59.0%  +16.0 [+7.1, +24.9]  attacks on the Leader to turn 6: 1.8 -> 0.2  200 games
+confermato  OP09-081 v OP11-022 starve-big  11.5% -> 24.5%  +13.0 [+6.4, +19.6]  attacks on the Leader to turn 6: 1.5 -> 0.0  200 games
+confermato  OP09-081 v OP14-041 starve-big  20.5% -> 32.0%  +11.5 [+2.3, +20.7]  attacks on the Leader to turn 6: 1.7 -> 0.0  200 games
+confermato  OP18-079 v OP09-042 starve-big  31.5% -> 41.0%  +9.5 [+1.6, +17.4]  attacks on the Leader to turn 6: 1.3 -> 0.0  200 games
+confermato  OP17-058 v OP11-022 starve-big  78.5% -> 86.0%  +7.5 [+1.8, +13.2]  attacks on the Leader to turn 6: 1.7 -> 0.4  200 games
+scartato    OP09-081 v OP09-042 starve-6    3.0% -> 5.5%  +2.5 [-1.3, +6.3]  attacks on the Leader to turn 6: 2.0 -> 0.0  200 games
+scartato    EB03-001 v OP11-022 starve-big  49.0% -> 51.5%  +2.5 [-5.6, +10.6]  attacks on the Leader to turn 6: 2.2 -> 0.4  200 games
