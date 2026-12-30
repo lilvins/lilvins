@@ -19,9 +19,9 @@ Richiesta dell'utente (30 dicembre 2026): finiti i piani, creare il modello nuov
 
 *Varianti*, al massimo quattro, da scrivere in `STATO.md` prima di allenare: solo studio, solo piani, studio e piani, studio e piani con più peso alla difesa. La migliore si sceglie sulle partite di sviluppo, mai su quelle della sfida.
 
-*Il secondo sguardo*, la prossima mossa indicata dallo studio: il pianificatore tiene un cambio solo se regge su posizioni nuove. Stimato +39% a scelta cambiata, tutto nel proprio turno; in partita lo misura da solo la chat dello studio (1.200 partite, criterio scritto prima; sì dell'utente il 30 dicembre). Se passa vale per tutti e due i gruppi. In `plan.ts` c'è già, spento: è l'opzione `proof`, una delle tre di `CORREZIONI.md`.
+*Il secondo sguardo*, la prossima mossa indicata dallo studio: il pianificatore tiene un cambio solo se regge su posizioni nuove. Stimato +39% a scelta cambiata, tutto nel proprio turno; in partita lo misura da solo la chat dello studio (1.200 partite, criterio scritto prima; sì dell'utente il 30 dicembre). Se passa l'hanno solo i nuovi: i vecchi restano il bot di stamattina in tutto (`NOTTE.md`). In `plan.ts` c'è già, spento: è l'opzione `proof`, una delle tre di `CORREZIONI.md`.
 
-*Il pianificatore*, a parte: sei mosse assurde su dieci nascono da un suo piano di turno interrotto a metà (DON!! già dati, attacchi a vuoto). È un difetto suo, la rete nuova non lo corregge: va sistemato e misurato da solo. Se passa vale per tutti e due i gruppi, così non falsa la sfida.
+*Il pianificatore*, a parte: sei mosse assurde su dieci nascono da un suo piano di turno interrotto a metà (DON!! già dati, attacchi a vuoto). È un difetto suo, la rete nuova non lo corregge: va sistemato e misurato da solo. Anche questa, se passa, va solo ai nuovi (`NOTTE.md`).
 
 **2. I bot.** 100 dei 162 bot del mondo, estratti a sorte con un seme scritto prima. Ognuno ha un gemello: stesso mazzo, stesso stile, stessa forza (il pianificatore, come sul sito). I nuovi hanno la rete nuova e i piani confermati per i loro incroci; i vecchi hanno W e nessun piano di incrocio. Per sapere quanto viene dalla rete e quanto dai piani, 1.000 partite a parte: rete nuova senza piani contro i vecchi. Non decidono la sfida.
 
