@@ -14,3 +14,5 @@ Chiesto dall'utente il 30 dicembre 2026, dopo le nove sfide coi primi dieci. Cri
 **Come si decide.** S2 è migliorata se l'intervallo al 95% della differenza sta tutto sopra zero; con 180 coppie si vedono solo differenze di circa 8 punti o più. Una chiusura entra se il suo intervallo al 97,5% (due prove) sta tutto sopra zero. Se la migliore fa almeno +3 ma l'intervallo tocca lo zero, si gioca una conferma sola su 300 mescolate nuove, che conta da sola. Altrimenti resta fuori. Lo sparring non cambia.
 
 **A parte, subito**: le stesse nove sfide al meglio di tre rigiocate con G, stessi mescolamenti. Con così poche partite è un racconto, non una prova.
+
+**Aggiunta delle 23:05 UTC del 30 dicembre**, a prova iniziata (48 partite giocate, nessuna percentuale guardata): dalle 22:55 UTC il bot più forte guarda anche due turni avanti (`turns=2`), ma costa 3,2 volte tanto. Questa prova finisce col pianificatore con cui è cominciata, uguale per tutte le versioni; se una passa, la conferma si gioca col bot nuovo.

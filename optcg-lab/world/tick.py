@@ -27,7 +27,7 @@ load = lambda p: json.load(open(p))
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 FIELD = load(LAB + "/field.json"); BOOK = load(LAB + "/tactics.json")["tactics"]
 PLANS = load(HERE + "/plans.json") if os.path.exists(HERE + "/plans.json") else {} # what matchup.py found, Leader by Leader
-PILOT = os.environ.get("PILOT", "ways=16,second=3,third=6,worlds=4") # like the site's sparring at its highest level (LEVEL4 in page/bot-worker.ts), as the user wants; the pilot that won the challenge of the 100 thinks 2.3 times longer and an hour of world would no longer fit in an hour (SFIDA-MODELLI.md); the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the trials of the groups too, since the evening of 30 December 2026
+PILOT = os.environ.get("PILOT", "ways=16,second=3,third=6,worlds=4,turns=2") # like the site's sparring at its highest level (LEVEL4 in page/bot-worker.ts), as the user wants; the pilot that won the challenge of the 100 thinks 2.3 times longer and an hour of world would no longer fit in an hour (SFIDA-MODELLI.md); the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the trials of the groups too, since the evening of 30 December 2026
 NETS = load(HERE + "/nets.json") if os.path.exists(HERE + "/nets.json") else {} # networks of their own: name -> {leaders, bots, weights}. Their folders are $NETS/NAME, taken from nets/NAME/ of the site (rete.py unpack)
 def own_net(b):
     """The folder of the network this bot plays with, None for the common one. A network that should be there and is not stops the world: nobody plays with the wrong one unnoticed."""
@@ -86,6 +86,7 @@ LIVE = "--live" in sys.argv # matches at their hour, for a reader who watches: t
 QUOTA = 0 # `next --ranked N`: a crowd. Everybody is on the ladder, the groups wait, and the round ends after N ranked matches
 BEST = None # with `--top N` only the first N of the ladder play
 FIT = 0 # with `--fit S` a match is shown in at most S seconds and the next one comes soon
+SHARE = float(os.environ.get("SHARE", "0.4")) # with --live, how many of those who would be around come: the strongest bot plays about 95 matches an hour here, and few matches played well are worth more than many (the user, 30 December 2026)
 AHEAD = 0 # by how much the time of the world runs ahead of the real one, since the reader skipped to the end of a marathon: every hour written in the documents is the world's
 def rome(ms):
     """The hour of the day in Italy, with minutes, without needing the time zone files."""
@@ -110,6 +111,7 @@ class World:
         if self.event and self.event["start"] <= t < self.event["end"]: return True # a crowd or a marathon: nobody misses it
         if not LIVE: # as fast as the computer the hour means nothing: about one in three, new names every hour of world, and always whoever has just arrived or waits to try something
             return b["games"] < 20 or any(x["who"] == b["id"] for x in self.asks) or random.Random(f"{b['id']}/{int(t // HOUR)}").random() < 0.3
+        if not any(x["who"] == b["id"] for x in self.asks) and random.Random(f"{b['id']}/share/{int(t // (3 * HOUR))}").random() >= SHARE: return False
         r = random.Random(f"{b['id']}/{int((t - AHEAD + HOUR) // DAY)}"); h = rome(t)
         for a, z in b["hours"]:
             a += r.uniform(-0.5, 0.5); z += r.uniform(-0.5, 0.5); z += 24 if z <= a else 0
@@ -205,8 +207,8 @@ class World:
             for w, me in (("0", old), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=int(w == "1" and die == "second") if die and foes else i % 2, lean=True, pilot=PILOT))
         won = [0.5 if m["won"] is None else 1 - m["won"] for m in self.bench.play(jobs)]
         return [won[2 * i + 1] - won[2 * i] for i in range(n)]
-    # The trials are played by the strongest bot as every other match (the user's rule, 30 December 2026). It plans whole turns: about 300 matches an hour on four cores, dozens of times slower than the network alone, so there are fewer of them and an idea grows over several rounds
-    PAIRS, HOURLY, CONFIRM = 30, int(os.environ.get("HOURLY", "45")), 120 # pairs of matches: one trial, all the trials of an hour of the world, a confirmation; fixed before the first was played
+    # The trials are played by the strongest bot as every other match (the user's rule, 30 December 2026). It plans whole turns: about 95 matches an hour on four cores, so there are fewer of them and an idea grows over several rounds
+    PAIRS, HOURLY, CONFIRM = 20, int(os.environ.get("HOURLY", "10")), 120 # pairs of matches: one trial, all the trials of an hour of the world, a confirmation; fixed before the first was played
     def confirm(self, b, i, new, name, old=None):
         """A first measure that looks good may be luck: with a dozen trials a round, some are. The idea is played again on new shuffles, which count alone from here on. It is good only if their whole 95% interval is above zero."""
         d = self.trial(b, new, self.CONFIRM, name, old); self.room = self.__dict__.get("room", 0) - self.CONFIRM; i["pilot"] = PILOT; i["n"], i["sum"], i["sq"] = len(d), sum(d), sum(x * x for x in d); m, low, high = self.span(i); i["looks"] = 1; i["sure"] = low > 0
@@ -224,7 +226,7 @@ class World:
             self.later.append([T, "idea", dict({k: i[k] for k in ("id", "leader", "change", "plan", "why", "source", "by", "state")}, last=T, **data)])
     def going(self, b):
         """An idea for its Leader that looks good so far and has too few matches to say: it goes on before anything new is begun."""
-        return next((i for i in sorted(self.ideas, key=lambda i: -i["n"]) if i["leader"] == b["leader"] and i["state"] == "aperta" and i.get("pilot") == PILOT and 0 < i["n"] < 180 and i["sum"] > 0 and b["id"] not in i["holders"] and (i["change"] is None or changed(b["cards"], i["change"])) and (i["plan"] is None or i["plan"] not in b["plans"])), None)
+        return next((i for i in sorted(self.ideas, key=lambda i: ("conf" not in i, -i["n"])) if i["leader"] == b["leader"] and i["state"] == "aperta" and i.get("pilot") == PILOT and ("conf" in i or 0 < i["n"] < 180 and i["sum"] > 0) and b["id"] not in i["holders"] and (i["change"] is None or changed(b["cards"], i["change"])) and (i["plan"] is None or i["plan"] not in b["plans"])), None)
     def think(self, b):
         """What this bot would like to try: something asked in the chat, an idea of somebody else with the same Leader, a change seen in a real list, a plan."""
         r = self.r; mine = b["cards"]; seen = {i["id"] for i in self.ideas if b["id"] in i["tried"] and i["state"] != "aperta"}
@@ -269,13 +271,19 @@ class World:
         cards = changed(b["cards"], i["change"]) if i["change"] else b["cards"]; plans = b["plans"] + [i["plan"]] if i["plan"] else b["plans"]
         if cards is None or (i["change"] and self.bench.legal(b["leader"], cards)): i["state"] = "impossibile"; return False
         T = "t" + secrets.token_hex(4); new = self.side(b, cards, plans, i["plan"]); self.room -= self.PAIRS; fresh = self.trial(b, new, self.PAIRS, f"{T}b")
-        i["n"] += len(fresh); i["sum"] += sum(fresh); i["sq"] += sum(x * x for x in fresh); i["tried"].append(b["id"]); m, low, high = self.span(i)
+        if "conf" in i: # a confirmation goes on over several rounds, on its own shuffles, and is judged once, when it is whole
+            i["conf"] += fresh; done = len(i["conf"]) >= self.CONFIRM
+            if done: c = i.pop("conf"); i.update(n=0, sum=0.0, sq=0.0, looks=0); fresh = c
+        else: done = None
+        if done is not False: i["n"] += len(fresh); i["sum"] += sum(fresh); i["sq"] += sum(x * x for x in fresh)
+        i["tried"].append(b["id"]); m, low, high = self.span(i)
         look = fresh
         sm = sum(look) / len(look); sh = 1.96 * float(np.std(look, ddof=1)) / math.sqrt(len(look)); looks = i["looks"] = i.get("looks", 0) + 1; z = {1: 1.0, 2: 1.15, 3: 1.25}.get(looks, 1.35) # looking again and again finds good news by chance: the bar rises
         half = (high - low) / 2; good = fresh and m - z * half > 0; bad = not fresh or (i["n"] >= 360 and high < 0.03) or high < 0
-        if good and not i.get("sure"):
-            look = self.confirm(b, i, new, f"{T}c"); m, low, high = self.span(i); sm = sum(look) / len(look); sh = 1.96 * float(np.std(look, ddof=1)) / math.sqrt(len(look)); good, bad = low > 0, high < 0
-        verdict = "tenuta" if good else "scartata" if bad else "incerta"; i["state"] = "buona" if good else "smentita" if (fresh and high < 0) else i["state"] if fresh else "scartata"
+        if done: good = low > 0; bad = not good; i["sure"] = good
+        elif done is False: good = bad = False
+        elif good and not i.get("sure"): good = False; i["conf"] = []
+        verdict = "tenuta" if good else "scartata" if bad else "incerta"; i["state"] = "buona" if good else "smentita" if (fresh and high < 0) else "scartata" if done else i["state"] if fresh else "scartata"
         who = [b] + here[1:self.r.choice([2, 3, 4])]; start = t = max(t, *(x["busy"] for x in who)); at = t + self.r.randint(60, 180) * 1000
         # the matches to watch are played later, together with the ranked ones of these minutes: each has its place in time before it is known how long the one before lasts
         foes = [who[1 + k % (len(who) - 1)] for k in range(self.r.choice([1, 2, 2, 3]))]; jobs = [dict(id=self.seed(at + k * 8 * MIN), a=new, b=self.side(p), pilot=PILOT) for k, p in enumerate(foes)]
