@@ -31,13 +31,13 @@
   "go": "second"
  },
  "keep": {
-  "first": "Piano: tieni solo con OP18-084, OP18-097. In mano vince di più con OP18-084 (+12 ±8), OP18-097 (+9 ±8).",
-  "second": "Piano: tieni solo con OP18-084, OP18-097. In mano vince di più con OP18-084 (+14 ±9); di meno con OP18-119 (-11 ±9)."
+  "first": "Provato, non migliora: tenere solo con OP18-084, OP18-097. In mano vince di più con OP18-084 (+12 ±8), OP18-097 (+9 ±8).",
+  "second": "Provato, non migliora: tenere solo con OP18-084, OP18-097. In mano vince di più con OP18-084 (+14 ±9); di meno con OP18-119 (-11 ±9)."
  },
  "first": {
   "curves": [
    {
-    "say": "turno 1: (); turno 3: ()",
+    "say": "turno 1: OP18-097; turno 3: OP18-097",
     "plan": [
      {
       "say": "cercatori",
@@ -116,7 +116,7 @@
     "from": "piano"
    },
    {
-    "say": "turno 1: (); turno 3: ()",
+    "say": "turno 1: OP18-084; turno 3: OP18-084",
     "plan": [],
     "from": "piano"
    },
@@ -136,12 +136,12 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo. OP18-084 o OP18-097 al primo turno sono la partenza giusta, ma tieni anche mani buone senza: il cambio duro per averli, in conferma, è costato 1,6 punti. Non correre sul Leader (−7). Curva di oggi: cercatori, OP18-083 o OP18-088, poi OP18-119 e OP18-065."
  },
  "second": {
   "curves": [
    {
-    "say": "turno 2: ()",
+    "say": "turno 2: OP18-097",
     "plan": [
      {
       "say": "cercatori",
@@ -220,7 +220,7 @@
     "from": "piano"
    },
    {
-    "say": "turno 2: ()",
+    "say": "turno 2: OP18-084",
     "plan": [],
     "from": "piano"
    },
@@ -240,7 +240,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo. OP18-084 o OP18-097 al primo turno sono la partenza giusta, ma tieni anche mani buone senza: il cambio duro per averli, in conferma, è costato 1,6 punti. Non correre sul Leader (−7). Curva di oggi: cercatori, OP18-083 o OP18-088, poi OP18-119 e OP18-065."
  },
  "tried": [
   {
@@ -464,6 +464,7 @@
   "high": 0.1,
   "p": 0.0622
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/OP18-021/OP18-060": "2a63c1531649",

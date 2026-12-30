@@ -47,12 +47,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP09-069 (1%, vince 67%); turno 3: EB02-017+OP18-061 (14%, vince 56%); turno 5: OP18-027+OP18-061 (8%, vince 58%); turno 7: OP18-034+OP18-072 (11%, vince 39%); turno 9: EB02-035+OP18-034 (7%, vince 67%); turno 11: EB02-061 (10%, vince 71%)",
+    "say": "turno 3: EB02-017+OP18-061 (14%, vince 56%); turno 5: OP18-027+OP18-061 (8%, vince 58%); turno 7: OP18-034+OP18-072 (11%, vince 39%); turno 9: EB02-035+OP18-034 (7%, vince 67%); turno 11: EB02-061 (10%, vince 71%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo. EB02-035 in mano sembra vincere la partita (+27 da primo), ma cambiare mano per cercarlo ne perde 7: tieni le mani buone anche senza. Gioca come oggi: OP18-061 o EB02-017 per cercare, poi OP18-034 che porta un secondo corpo. Correre solo sul Leader non aiuta (−4, non decisa)."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo. EB02-035 in mano sembra vincere la partita (+27 da primo), ma cambiare mano per cercarlo ne perde 7: tieni le mani buone anche senza. Gioca come oggi: OP18-061 o EB02-017 per cercare, poi OP18-034 che porta un secondo corpo. Correre solo sul Leader non aiuta (−4, non decisa)."
  },
  "tried": [
   {
@@ -236,6 +236,7 @@
   "high": 1.2,
   "p": 0.706
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/OP18-021/OP18-060": "2a63c1531649",
