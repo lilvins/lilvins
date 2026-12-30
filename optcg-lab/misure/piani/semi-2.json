@@ -11,8 +11,10 @@
  "base/OP18-060/EB05-010": "903ded84e3f3",
  "base/ST10-002/EB05-010": "e9dfd539949f",
  "base/ST10-002/OP18-060": "fff6fcc0ee9c",
+ "cardini/OP17-039/ST10-002": "24444387b973",
  "conferma/OP17-039/ST10-002": "5a75a75a1ce6",
  "conferma/ST10-002/OP17-039": "2b55e6cf7754",
+ "prova/OP17-039/OP13-001": "2bf46ce51c51",
  "prova/OP17-039/ST10-002": "a19143404fb1",
  "prova/ST10-002/OP17-039": "4b80b6bc39d9"
 }
