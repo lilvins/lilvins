@@ -7,3 +7,4 @@ Occhio: 30.000 partite (seme `occhio-dati`), 414.559 posizioni, 0 errori; una co
 `insieme-b`: `misure/notte/insieme-b.jsonl.gz`, 228 righe grezze (le 176 con `i`<176 più 52; 0 errori), 1h40, fermata come chiesto (senza `scored`). Parte 0 morta per memoria con 16 partite insieme, ripresa con `PAR=6`.
 
 ESAME, parti 6 e 7 di 12 (rete W, seme `esame`; codice uguale al ramo comune 787accd):
+- parte 6: `misure/notte/esame-6.jsonl.gz`, 96 righe su 96, errori 0, scored a 1398324, b 612480 (4 processi su 4); 07:12–07:41 UTC, tentativi 1 (ultimo PAR=10)
