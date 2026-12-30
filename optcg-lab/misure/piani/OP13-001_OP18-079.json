@@ -1,0 +1,724 @@
+{
+ "hero": "OP13-001",
+ "foe": "OP18-079",
+ "base": {
+  "n": 1000,
+  "win": 12.4,
+  "first": 9.6,
+  "second": 15.2
+ },
+ "start": {
+  "go": "second",
+  "diff": -7.1,
+  "low": -9.7,
+  "high": -4.5,
+  "n": 2000,
+  "win": 11.2,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": -5.6,
+   "low": -9.5,
+   "high": -1.7
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP13-027; vale meno con OP14-031, OP05-038",
+  "second": "tieni la mano con OP18-034; vale meno con ST21-003"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: ST31-005 (48%) → niente (20%) → OP13-027 (58%) → OP13-027 + OP18-034 (24%) → OP18-118 (38%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "ST31-005, OP13-027, OP18-034, OP18-118. T1: ST31-005 o EB02-017 → T3: OP01-016 o EB02-017 → T5: OP13-027 → T7: OP18-034 o EB04-007 → T9: OP18-118",
+    "plan": [
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:EB02-017": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-118": 12
+      }
+     }
+    ],
+    "diff": -7.0,
+    "low": -11.5,
+    "high": -2.5,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "ST31-005",
+     48,
+     10
+    ],
+    [
+     "EB02-017",
+     23,
+     13
+    ],
+    [
+     "OP01-016",
+     15,
+     7
+    ]
+   ],
+   [
+    [
+     "niente",
+     20,
+     5
+    ],
+    [
+     "OP01-016 + ST31-005",
+     13,
+     11
+    ],
+    [
+     "OP01-016",
+     9,
+     6
+    ]
+   ],
+   [
+    [
+     "OP13-027",
+     58,
+     11
+    ],
+    [
+     "OP13-027 + ST31-005",
+     14,
+     8
+    ],
+    [
+     "OP01-016 + OP13-027",
+     5,
+     4
+    ]
+   ],
+   [
+    [
+     "OP13-027 + OP18-034",
+     24,
+     10
+    ],
+    [
+     "OP18-031 + OP18-034",
+     13,
+     7
+    ],
+    [
+     "OP13-027 + OP18-031",
+     8,
+     10
+    ]
+   ],
+   [
+    [
+     "OP18-118",
+     38,
+     12
+    ],
+    [
+     "ST31-004",
+     11,
+     8
+    ],
+    [
+     "EB04-007",
+     10,
+     10
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: EB02-017 + ST31-005 (34%) → OP18-031 (46%) → OP13-027 + OP18-034 (41%) → OP13-027 + OP18-034 (11%) → OP18-118 (32%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "ST31-005, OP13-027, OP18-034, OP18-118. T2: ST31-005 o OP01-016 → T4: OP18-031 → T6: OP18-034 o OP13-027 → T8: OP18-034 o EB04-007 → T10: OP17-022 o OP18-118",
+    "plan": [
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB02-017": 6
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-022": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ],
+    "diff": -6.0,
+    "low": -11.7,
+    "high": -0.3,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: da primo tieni solo mani con una fra ST31-005 OP13-027 EB02-017; da secondo con una fra ST31-005 OP18-034 OP13-027. Perché: una partenza lenta qui perde sempre",
+  "today": [
+   [
+    [
+     "EB02-017 + ST31-005",
+     34,
+     14
+    ],
+    [
+     "OP01-016 + ST31-005",
+     21,
+     21
+    ],
+    [
+     "EB02-017 + OP01-016",
+     7,
+     17
+    ]
+   ],
+   [
+    [
+     "OP18-031",
+     46,
+     17
+    ],
+    [
+     "niente",
+     13,
+     12
+    ],
+    [
+     "OP01-016 + ST31-005",
+     10,
+     12
+    ]
+   ],
+   [
+    [
+     "OP13-027 + OP18-034",
+     41,
+     16
+    ],
+    [
+     "OP13-027",
+     13,
+     16
+    ],
+    [
+     "OP13-027 + OP18-034 + ST31-005",
+     12,
+     16
+    ]
+   ],
+   [
+    [
+     "OP13-027 + OP18-034",
+     11,
+     29
+    ],
+    [
+     "OP13-027 + OP13-027",
+     11,
+     19
+    ],
+    [
+     "EB04-007",
+     9,
+     16
+    ]
+   ],
+   [
+    [
+     "OP18-118",
+     32,
+     19
+    ],
+    [
+     "ST31-004",
+     12,
+     15
+    ],
+    [
+     "EB04-007",
+     9,
+     9
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "Da primo tieni solo mani con una fra ST31-005 13-027 EB02-017; da secondo con una fra ST31-005 18-034 13-027",
+   "source": "piani-3",
+   "when": {
+    "leader": "OP13-001",
+    "foe": "OP18-079",
+    "second": true,
+    "turnMax": 1
+   },
+   "keep": [
+    "ST31-005",
+    "OP18-034",
+    "OP13-027"
+   ],
+   "lean": {}
+  }
+ ],
+ "against": [
+  null,
+  "mano"
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "OP13-027 e OP18-034 il prima possibile: Spandam al turno 6 comincia a mettere corpi da 7000",
+   "say": "ST31-005, OP13-027, OP18-034, OP18-118",
+   "against": null,
+   "n": 400,
+   "diff": -6.5,
+   "low": -10.1,
+   "high": -2.9,
+   "p": 0.00035,
+   "first": {
+    "n": 200,
+    "diff": -7.0,
+    "low": -11.5,
+    "high": -2.5,
+    "p": 0.00232
+   },
+   "second": {
+    "n": 200,
+    "diff": -6.0,
+    "low": -11.7,
+    "high": -0.3,
+    "p": 0.03799
+   },
+   "entered": "ST31-005@1 46/46; EB02-017@1 25/25; OP01-016@3 40/41; EB02-017@3 34/37; ST31-005@3 47/43; OP13-027@5 90/90; OP18-034@7 70/70; EB04-007@7 18/2; OP18-118@9 49/43; ST31-005@2 63/72; OP01-016@2 40/28; EB02-017@2 29/49; OP18-031@4 53/54; OP18-034@6 68/65; OP13-027@6 87/88; OP18-034@8 31/29; EB04-007@8 46/14; OP17-022@10 9/6; OP18-118@10 54/48",
+   "valid": true
+  },
+  {
+   "name": "tutto-in-un-turno",
+   "round": "prova",
+   "why": "OP17-022 gira tutti i Personaggi e attacca subito: le Vite si tolgono insieme, senza dare il tempo di rimetterle",
+   "say": "OP17-022 a 10 DON!!, ST31-004 se manca",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -1.7,
+   "high": 0.7,
+   "p": 0.41461,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -2.4,
+    "high": 0.4,
+    "p": 0.15625
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -2.4,
+    "high": 2.4,
+    "p": 1.0
+   },
+   "entered": "OP17-022@10- 60/33; ST31-004@10- 68/51",
+   "valid": true
+  },
+  {
+   "name": "nami-in-difesa",
+   "round": "prova",
+   "why": "OP14-031 gira due corpi da 8 o meno: OP18-113 e OP16-119 non attaccano, e il Leader ha 5 DON!! in difesa",
+   "say": "Dal turno 7 gioca OP14-031 per finire il turno con 5 DON!! attivi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -4.8,
+   "high": -0.2,
+   "p": 0.03146,
+   "first": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -7.7,
+    "high": -1.3,
+    "p": 0.00581
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -4.0,
+    "high": 3.0,
+    "p": 0.782
+   },
+   "entered": "OP14-031@7- 100/64",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Spandam rimette Vite dal turno 6: vanno tolte prima",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -5.0,
+   "low": -8.5,
+   "high": -1.5,
+   "p": 0.00567,
+   "first": {
+    "n": 200,
+    "diff": -5.5,
+    "low": -9.9,
+    "high": -1.1,
+    "p": 0.01511
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -9.8,
+    "high": 0.8,
+    "p": 0.09318
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "aspetta",
+   "round": "prova",
+   "why": "Ogni Vita può essere un effetto gratis: prima i corpi, poi le Vite in un turno solo",
+   "say": "Fino al turno 8 non attaccare il Leader finché ha 3 o più Vite",
+   "against": null,
+   "n": 400,
+   "diff": -8.8,
+   "low": -12.3,
+   "high": -5.2,
+   "p": 0.0,
+   "first": {
+    "n": 200,
+    "diff": -10.5,
+    "low": -14.8,
+    "high": -6.2,
+    "p": 0.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -7.0,
+    "low": -12.8,
+    "high": -1.2,
+    "p": 0.01828
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "I corpi di Spandam costano 6-8 e uno a turno: toglierne uno è togliergli il turno",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": -1.2,
+   "low": -4.1,
+   "high": 1.6,
+   "p": 0.38438,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -5.0,
+    "high": 2.0,
+    "p": 0.40574
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -5.4,
+    "high": 3.4,
+    "p": 0.65537
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "senza-EB04-007",
+   "round": "prova",
+   "why": "Le Vite di Spandam mettono in fondo un costo 8 o meno: OP18-118 da 9 resta, EB04-007 no",
+   "say": "OP18-118 al posto di EB04-007 dal turno 9",
+   "against": null,
+   "n": 400,
+   "diff": -6.0,
+   "low": -9.0,
+   "high": -3.0,
+   "p": 9e-05,
+   "first": {
+    "n": 200,
+    "diff": -6.0,
+    "low": -9.8,
+    "high": -2.2,
+    "p": 0.0022
+   },
+   "second": {
+    "n": 200,
+    "diff": -6.0,
+    "low": -10.5,
+    "high": -1.5,
+    "p": 0.00946
+   },
+   "entered": "EB04-007@9- 18/100",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Una partenza lenta qui perde sempre",
+   "say": "Da primo tieni solo mani con una fra ST31-005 OP13-027 EB02-017; da secondo con una fra ST31-005 OP18-034 OP13-027",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -3.0,
+   "high": 2.0,
+   "p": 0.6955,
+   "first": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -5.1,
+    "high": 1.1,
+    "p": 0.20522
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -2.9,
+    "high": 4.9,
+    "p": 0.61774
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-ST31-005-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 11%, senza il 1%, e oggi arriva solo nel 85% delle partite",
+   "say": "Da primo cerca ST31-005 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.8,
+   "low": -4.9,
+   "high": -0.6,
+   "p": 0.01052,
+   "first": {
+    "n": 200,
+    "diff": -5.5,
+    "low": -9.7,
+    "high": -1.3,
+    "p": 0.01052
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "Una partenza lenta qui perde sempre",
+   "against": [
+    "prendi-colpi",
+    "mano"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 1.0,
+   "low": -1.7,
+   "high": 3.7,
+   "p": 0.46547
+  },
+  {
+   "name": "mano",
+   "round": "giro3",
+   "why": "Una partenza lenta qui perde sempre",
+   "against": [
+    null,
+    "mano"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.5,
+   "low": -3.0,
+   "high": 2.0,
+   "p": 0.69519
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": null,
+   "second": "mano"
+  },
+  "n": 1000,
+  "diff": 0.0,
+  "low": -1.1,
+  "high": 1.1,
+  "p": 1.0
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-d14db278fa34",
+  "giro2": "p3-giro2-d5d0cc06e047",
+  "giro3": "p3-giro3-b46997e0b206",
+  "conferma": "p3-conferma-6e81c68774e1",
+  "base": "p3-base-27263cd85369"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {
+   "OP18-110": 41
+  }
+ }
+}
