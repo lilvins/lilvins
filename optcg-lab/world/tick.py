@@ -27,6 +27,18 @@ dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 FIELD = load(LAB + "/field.json"); BOOK = load(LAB + "/tactics.json")["tactics"]
 PLANS = load(HERE + "/plans.json") if os.path.exists(HERE + "/plans.json") else {} # what matchup.py found, Leader by Leader
 PILOT = os.environ.get("PILOT", "ways=16,second=3,third=6,worlds=4") # like the site's sparring at its highest level (LEVEL4 in page/bot-worker.ts), as the user wants; the pilot that won the challenge of the 100 thinks 2.3 times longer and an hour of world would no longer fit in an hour (SFIDA-MODELLI.md); the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the quick ones of the trials by the network alone
+NETS = load(HERE + "/nets.json") if os.path.exists(HERE + "/nets.json") else {} # networks of their own: name -> {leaders, bots, weights}. Their folders are $NETS/NAME, taken from nets/NAME/ of the site (rete.py unpack)
+def own_net(b):
+    """The folder of the network this bot plays with, None for the common one. A network that should be there and is not stops the world: nobody plays with the wrong one unnoticed."""
+    n = next((n for n, x in NETS.items() if b["id"] in x.get("bots", []) or b["leader"] in x.get("leaders", [])), None)
+    if n is None: return None
+    d = os.path.abspath(os.path.join(os.environ.get("NETS") or sys.exit(f"{b['id']} plays with the network {n}: set NETS to the folder that holds it (SITO.md)"), n)); f = d + "/scorer-model.json"
+    if d not in SEEN:
+        have = hashlib.sha256(base64.b64decode(load(f)["data"])).hexdigest()[:16] if os.path.exists(f) else "nothing"
+        if have != NETS[n]["weights"]: sys.exit(f"network {n}: {have} in {d}, wanted {NETS[n]['weights']}")
+        SEEN.add(d)
+    return d
+SEEN = set()
 GRADES = [(-9999, "Mozzo"), (1250, "Marinaio"), (1375, "Nostromo"), (1500, "Quartiermastro"), (1625, "Capitano"), (1750, "Ammiraglio"), (1900, "Imperatore")] # as in page/mondo.ts
 grade = lambda e: [g for m, g in GRADES if e >= m][-1]
 
@@ -115,7 +127,7 @@ class World:
     def side(self, b, cards=None, plans=None, trying=None):
         """Everybody plays as well as the bot can: nobody errs on purpose. `trying`: a plan being measured, which must change the play to be measured at all."""
         plans = b["plans"] if plans is None else plans; does = [p for p in plans if p == trying or self.proven(b, p)]
-        return dict(id=b["id"], leader=b["leader"], cards=self.listed(b["leader"], cards or b["cards"]), tactics=[self.own.get(p, p) for p in does], taste=[self.own.get(p, p) for p in plans if p not in does], level="forte", faults=[])
+        return dict(id=b["id"], leader=b["leader"], cards=self.listed(b["leader"], cards or b["cards"]), tactics=[self.own.get(p, p) for p in does], taste=[self.own.get(p, p) for p in plans if p not in does], level="forte", faults=[], **({"net": d} if (d := own_net(b)) else {}))
     def keep(self, b, cards=None):
         c = cards or b["cards"]; k = key(b["leader"], c)
         if k not in self.decks: self.decks[k] = dict(leader=b["leader"], cards=self.listed(b["leader"], c), by=b["id"], real=any(key(b["leader"], x[1]) == k for x in FIELD[b["leader"]]), **{"from": self.now})
@@ -606,6 +618,7 @@ def meet(W, had, n):
 def stamp(net):
     """What must be the same on every machine that plays a part."""
     d = os.environ["NET"]; h = hashlib.sha1(); [h.update(open(f, "rb").read()) for f in ([d] if os.path.isfile(d) else sorted(f for f in glob.glob(d + "/*") if os.path.isfile(f)))]
+    h.update(dump(NETS).encode()) if NETS else None
     for f in ("bout.ts", "plan.ts", "search.ts", "tactics.ts", "tactics.json"): h.update(open(f"{LAB}/{f}", "rb").read())
     return dict(rules=RULES, code=h.hexdigest()[:10], pilot=None if net else PILOT)
 def event(what, a, opt, now):

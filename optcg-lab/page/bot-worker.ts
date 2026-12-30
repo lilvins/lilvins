@@ -24,7 +24,7 @@ class PoolNet implements Player {
     }
   }
 }
-let net: PoolNet;
+let net: PoolNet; /** networks some decks play with instead of the common one (world/nets.json), once they have been fetched */ const nets = new Map<string, PoolNet>();
 /** The game as far as it has been told, move by move. */
 let told: { key: string; actions: string[]; states: GameState[] } | undefined;
 function follow(save: { config: any; actions: readonly string[] }): GameState[] {
@@ -38,13 +38,15 @@ function follow(save: { config: any; actions: readonly string[] }): GameState[] 
 const list = (config: any, p: PlayerId): Record<string, number> => config[p === "p1" ? "p1CustomDeck" : "p2CustomDeck"].cards;
 /** Level 1 and 2 play by chance, following the network's odds; 3 plays its favourite move; 4 tries whole turns before it plays one. */
 let mind: { key: string; /** the moves it had seen: if they are not the beginning of the new ones, the person went back, and its plan is of no use */ seen: readonly string[]; planner: Planner } | undefined;
-async function move(save: any, level: number): Promise<string> {
+async function move(save: any, level: number, name?: string): Promise<string> {
+  const net = name ? nets.get(name) : common(); if (!net) throw new Error(`rete ${name} non caricata`);
   const s = follow(save).at(-1)!, own = list(save.config, s.activePlayer), seed = `${save.config.seed}/bot`;
-  if (level >= 4) { const key = `${seed}/${s.activePlayer}/${JSON.stringify(save.config.recordedShuffles ?? "")}`; const same = mind?.key === key && mind.seen.length <= save.actions.length && mind.seen.every((x, i) => x === save.actions[i]); if (!same) mind = { key, seen: [], planner: new Planner(net, own, { ...PLAN, ...LEVEL4 }) }; mind!.seen = [...save.actions]; return (await mind!.planner.choose(s, seed)).actionId; }
+  if (level >= 4) { const key = `${name ?? ""}/${seed}/${s.activePlayer}/${JSON.stringify(save.config.recordedShuffles ?? "")}`; const same = mind?.key === key && mind.seen.length <= save.actions.length && mind.seen.every((x, i) => x === save.actions[i]); if (!same) mind = { key, seen: [], planner: new Planner(net, own, { ...PLAN, ...LEVEL4 }) }; mind!.seen = [...save.actions]; return (await mind!.planner.choose(s, seed)).actionId; }
   const { d, off } = offers(s, net, own); if (!d) return off[0]!.actionId;
   const r = await net.score(d); if (level === 3) return off[r.probs.indexOf(Math.max(...r.probs))]!.actionId;
   const p = [...r.probs].map((x) => x ** (level === 1 ? 0.5 : 1)); let z = new Rng(`${seed}/${s.revision}`).unit() * p.reduce((a, b) => a + b, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; return off[i]!.actionId;
 }
+const common = () => net;
 const LEVEL4 = { ways: 16, second: 3, third: 6, worlds: 4 };
 /** After the match only: every choice made in it, with the hand held at that moment by the player at `seat` (the bot). */
 function openHand(save: any, seat: PlayerId) {
@@ -62,10 +64,10 @@ async function judge(save: any, seat: PlayerId, id: number, told: Told) {
 /** The network for an analysis: it waits while the bot has a move to make in a match. */
 let moving: Promise<unknown> | undefined;
 const calm: Player = { get rows() { return net.rows; }, get hands() { return net.hands; }, async score(d) { while (moving) await moving; return net.score(d); } };
-async function answer(m: any) { const due = move(m.save, m.level), wait = (moving = due.catch(() => undefined)); let actionId: string; try { actionId = await due; } finally { if (moving === wait) moving = undefined; } return { id: m.id, actionId, told: publicly(follow(m.save).at(-1)!, actionId) }; }
+async function answer(m: any) { const due = move(m.save, m.level, m.net), wait = (moving = due.catch(() => undefined)); let actionId: string; try { actionId = await due; } finally { if (moving === wait) moving = undefined; } return { id: m.id, actionId, told: publicly(follow(m.save).at(-1)!, actionId) }; }
 self.onmessage = async ({ data: m }: MessageEvent) => {
   if (m.kind === "helper") { const w = await WasmNet.load(m.wasm, m.pack, m.raw), port: MessagePort = m.port; port.onmessage = ({ data }) => port.postMessage(w.runBatch(data)); port.postMessage("ready"); return; }
-  if (m.kind === "bot") { await Promise.all(m.ports.map((p: MessagePort) => new Promise<void>((ok) => (p.onmessage = () => ok())))); net = new PoolNet(m.ports, rowsOf(m.pack as Pack), widths(m.pack), m.hands ? new HandModel(m.hands) : undefined); self.postMessage({ ready: m.ports.length }); return; }
+  if (m.kind === "bot") { await Promise.all(m.ports.map((p: MessagePort) => new Promise<void>((ok) => (p.onmessage = () => ok())))); const x = new PoolNet(m.ports, rowsOf(m.pack as Pack), widths(m.pack), m.hands ? new HandModel(m.hands) : undefined); if (m.name) nets.set(m.name, x); else net = x; self.postMessage({ ready: m.ports.length, name: m.name }); return; }
   try { self.postMessage(m.kind === "hands" ? { id: m.id, review: openHand(m.save, m.seat) } : m.kind === "review" ? { id: m.id, review: await judge(m.save, m.seat, m.id, m.told ?? "self") } : await answer(m)); }
   catch (e) { self.postMessage({ id: m.id, error: e instanceof Error ? e.message : String(e) }); }
 };
