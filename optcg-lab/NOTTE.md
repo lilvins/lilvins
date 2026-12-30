@@ -107,3 +107,5 @@ Le 130 partite giocate per sbaglio da due computer sono uguali una per una.
 **Che cosa ha insegnato la notte.** Con la stessa rete il pianificatore è vicino al suo tetto: il doppio dei modi dà 51,0%, 2,33 volte il calcolo speso nei punti scelti meglio dà 51,4%. Un giudice con meno errore (`occhio-1`) non ha dato partite, i piani scritti nemmeno, la rete dello studio (G) circa un punto e non dimostrato. Quasi tutto quello che si guadagna pensando di più è già preso: per un salto netto serve una rete che giochi meglio, cioè molte più partite di allenamento di quante ne faccia un computer da 4 processori (`STATO.md`, "Prossimo passo").
 
 **Non cambia niente da solo**: sparring e sito restano col bot di stamattina finché non decide l'utente.
+
+**Seconda misura, scritta prima dell'esame e giocata lo stesso (dalle 08:35 UTC): 800 partite contro il bot del mondo** (8 modi), seme `esame-mondo`, 7 parti (`P/7`), una per computer. Non cambia il verdetto: serve a decidere se vale la pena cambiare i bot del mondo, che pensano di meno. Stesse regole dell'esame: conto unico alla fine, niente percentuali parziali.

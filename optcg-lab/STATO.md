@@ -630,7 +630,7 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 
 **Non riuscito.** Esame su 1.200 partite nuove, criterio scritto prima (`NOTTE.md`): il bot nuovo fa **51,4%** (49,3–53,5) contro lo sparring al livello massimo, con 2,33 volte il calcolo. Non dimostrato; "nettamente" chiedeva 55%.
 
-- Provate undici cose sul pianificatore, un giudice nuovo e 70 conferme di piani per incrocio (1.000 partite l'una). Nessun piano migliora in modo dimostrato: 29 sopra lo zero, 38 sotto, media −0,14 punti.
+- Provate dieci cose sul pianificatore, un giudice nuovo e 70 conferme di piani per incrocio (1.000 partite l'una). Nessun piano migliora in modo dimostrato: 29 sopra lo zero, 38 sotto, media −0,14 punti.
 - Con la rete W pensare di più rende circa un punto. Il limite è la rete.
 - Regola 1 rispettata: 80 scelte su 80 uguali con le carte coperte rimescolate.
 - Ai bot e allo sparring resta quello di stamattina.
