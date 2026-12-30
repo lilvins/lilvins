@@ -11,3 +11,4 @@
 - 30 dicembre 2026: Franky che restituisce DON!! e non li riprende quando Luffy può arrivare a 10: scartato col bot veloce, perde 7,6 punti (4,9; 10,3) nella versione stretta e 10,2 (7,2; 13,2) in quella larga. Il bot oggi li riprende sempre (192 volte su 192).
 - Sito, sezione Piani: ora ha dieci partite col piano nuovo, da guardare con l'utente.
 - 30 dicembre 2026: ST10-002 contro OP18-021 con la combo nell'ordine giusto: il piano sale da 34,0 a 40,7 (+6,7: 4,4; 9,0), ma resta 12,4 punti sotto il bot a modo suo (53,1), bot veloce, 1.000 partite.
+- 30 dicembre 2026: obiettivo dell'utente per la sezione Piani: una mappa di tutti i matchup, ogni incrocio con il suo studio turno per turno. Scritto in `laboratorio/README.md`.

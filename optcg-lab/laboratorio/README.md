@@ -28,3 +28,7 @@ Gli strumenti di `claude/vigilant-fermat-bzr44n` (`menu.ts`, `prova.ts`, `posizi
 ## Una pagina per ogni piano
 
 Il sito ha la sezione **Piani** (`page/piani.ts`, prova in `page/piani-test.mjs`): legge `piani.json`, fatto da `pagina.py` con le righe delle prove (`MOVES=1`), i testi `CHI_CONTRO.pagina.json` e le partite scelte `CHI_CONTRO.partite.json`. Un'altra chat può aggiungere un piano nello stesso modo.
+
+## Dove si vuole arrivare (dall'utente, 30 dicembre 2026)
+
+Una mappa grande di tutti i matchup: ogni incrocio apre il suo studio, con il piano spiegato turno per turno, da primo e da secondo, che cresce a ogni partita guardata insieme. Ogni studio dice sempre quanto è provato: idea, in studio, regge col bot veloce, regge col bot forte, scartato. ST10-002 contro OP18-021 è il modello.
