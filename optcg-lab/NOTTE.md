@@ -109,3 +109,17 @@ Le 130 partite giocate per sbaglio da due computer sono uguali una per una.
 **Non cambia niente da solo**: sparring e sito restano col bot di stamattina finché non decide l'utente.
 
 **Seconda misura, scritta prima dell'esame e giocata lo stesso (dalle 08:35 UTC): 800 partite contro il bot del mondo** (8 modi), seme `esame-mondo`, 7 parti (`P/7`), una per computer. Non cambia il verdetto: serve a decidere se vale la pena cambiare i bot del mondo, che pensano di meno. Stesse regole dell'esame: conto unico alla fine, niente percentuali parziali.
+
+## Proposta: allenare la rete molto di più (da decidere con l'utente, niente è partito)
+
+Tutto l'allenamento per self-play fatto finora sono circa 490 giri da 65.000 decisioni: **33 milioni di decisioni**, 190.000 partite, su un computer da 4 processori (circa 1,5 milioni l'ora). Le ultime corse non miglioravano più, e in un giro solo il 6% circa del segnale era utile, il resto rumore (`STATO.md`). L'ipotesi: con giri molto più grandi il rumore cala e la rete riprende a crescere.
+
+| Strada | Decisioni | Costo | Durata |
+|---|---|---|---|
+| i 7 computer di queste chat, pesi mediati fra loro a intervalli | circa 80 milioni in una notte, 2,5 volte tutto il fatto | zero | 8 ore |
+| una macchina a noleggio da 96 processori (AWS m7i.24xlarge) | circa 360 milioni, 11 volte tutto il fatto | 4,84 dollari l'ora a listino, 1,35–1,60 a prezzo variabile: da 15 a 50 dollari | 10 ore |
+
+- **Guadagno atteso: non lo sappiamo.** L'unico dato è un'ora di self-play da W su un computer: +0,8 ±1,4 punti. La strada gratis serve a vedere se l'ipotesi regge prima di spendere.
+- Le stime di velocità della macchina a noleggio sono in proporzione ai processori, non misurate.
+- Criterio, lo stesso di sempre: 2.400 partite di sviluppo contro W con almeno il 51,5%, poi un solo esame. Se non passa, resta W e non si spende.
+- I pesi devono passare da un computer all'altro per l'archivio privato del sito: serve il sì dell'utente. Mai nel repo, che è pubblico.
