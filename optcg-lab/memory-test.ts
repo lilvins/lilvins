@@ -3,7 +3,7 @@
 // 3. A shuffle leaves nothing. 4. The odds of a draw count only the cards that can still come.
 // memory-test.ts FILE.json MOVE CARD: a saved match; how often CARD is in the next 5 cards at that move, as imagined with and without memory.
 import { strict as assert } from "node:assert"; import { readFileSync } from "node:fs";
-import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, observe, searchRevealIsPublic, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import { resolveMatchDecks } from "@one-piece-sim/decks"; import type { LegalAction, PlayerId } from "@one-piece-sim/protocol"; import { FIELD, Rng, imagine, knowledge, memories } from "./imagine.js"; import { advance, remember } from "./memory.js";
 const [what = "40", b = "memory", card = ""] = process.argv.slice(2), sides = ["p1", "p2"] as const, step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
 /** How often one of `n` cards on top of the deck is `c`, in positions imagined for the player. */
@@ -18,7 +18,7 @@ if (what.endsWith(".json")) {
   for (const id of actions.slice(0, Number(b))) s = advance(s, findOfferedAction(getLegalActions(s, s.activePlayer), id)!);
   const v = s.activePlayer, d = s.players[v].deck, m = memories.get(s)![v]!; console.log(JSON.stringify({ turn: s.turn, player: v, deck: d.length, life: s.players[v].life.length, placed: d.map((x) => (m.id.has(x.instanceId) ? m.id.get(x.instanceId) : "?")).join(" "), without: odds(s, v, card, 5, false, 4000), with: odds(s, v, card, 5, true, 4000), right: exact(s, v, card, 5) }, null, 1)); process.exit(0);
 }
-const every = Object.keys(FIELD), n = { moves: 0, twins: 0, orders: 0, spied: 0, own: 0, ownKnown: 0, foePublic: 0, taken: 0, copies: 0, dropped: 0, kept: 0, groups: 0, shuffles: 0, odds: 0 }, bad: Record<string, number> = {}, fail = (m: string) => { bad[m.slice(0, 220)] = (bad[m.slice(0, 220)] ?? 0) + 1; };
+const every = Object.keys(FIELD), n = { moves: 0, twins: 0, orders: 0, spied: 0, own: 0, ownKnown: 0, foePublic: 0, taken: 0, copies: 0, dropped: 0, kept: 0, shown: 0, groups: 0, shuffles: 0, odds: 0 }, bad: Record<string, number> = {}, fail = (m: string) => { bad[m.slice(0, 220)] = (bad[m.slice(0, 220)] ?? 0) + 1; };
 const deck = (l: string, x: Record<string, number>) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) });
 const view = (s: GameState, v: PlayerId) => { const { stateHash, ...o } = observe(s, v, undefined, getLegalActions(s, v)) as any; return JSON.stringify(o); };
 /** What is remembered, by place and not by serial number. */
@@ -58,6 +58,8 @@ for (let i = 0; i < Number(what); i++) {
       if (s.phase === "mulligan") continue;
       // Cards the opponent took face up are still known in hand, unless a copy of them has been played.
       for (const [x, c] of knowledge(t, v, getLegalActions(t, v), false).id) if (t.players[q].hand.some((y) => y.instanceId === x)) { n.taken++; if (!m.id.has(x)) { n.copies++; if (![...t.players[q].board, ...t.players[q].trash].some((y) => y.cardNumber === c) && t.players[q].stage?.cardNumber !== c) { n.dropped++; fail("forgets a card taken face up"); } } }
+      // Cards the opponent searched and had to show.
+      for (const e of t.events.slice(s.events.length) as any[]) if (e.type === "card-revealed" && e.playerId === q && e.visibleTo === undefined && searchRevealIsPublic(e.sourceCardNumber) && !s.players[q].hand.some((y) => y.cardNumber === e.cardNumber) && t.players[q].hand.some((y) => y.cardNumber === e.cardNumber)) { n.shown++; if (![...m.id].some(([x, c]) => c === e.cardNumber && t.players[q].hand.some((y) => y.instanceId === x))) fail(`forgets a card shown by ${e.sourceCardNumber}`); }
       // Rule 1: another position that looks the same.
       const seen = view(t, v), mine = told(t, v); if (k % 3 === 0) try { const z = imagine(s, v, getLegalActions(s, v), `${b}${i}/${k}`), y = getLegalActions(z, p).find((x) => x.actionId === a.actionId); if (y) { const u = step(z, y); if (view(u, v) === seen) { n.twins++; remember(z, u); if (told(u, v) !== mine) fail(`depends on hidden cards: ${(a as any).summary?.slice(0, 80)}`); } } } catch (e) { if (!/INVALID|MISSING/.test(String(e))) throw e; }
       // ... and another choice of the opponent that looks the same.
@@ -72,4 +74,4 @@ for (let i = 0; i < Number(what); i++) {
     s = t;
   }
 }
-console.log(JSON.stringify({ ...n, bad }, null, 1)); assert.ok(n.own > 0 && n.twins > 0 && n.shuffles > 0 && n.odds > 0, "nothing was tried"); process.exit(Object.keys(bad).length ? 1 : 0);
+console.log(JSON.stringify({ ...n, bad }, null, 1)); assert.ok(n.own > 0 && n.shown > 0 && n.twins > 0 && n.shuffles > 0 && n.odds > 0, "nothing was tried"); process.exit(Object.keys(bad).length ? 1 : 0);
