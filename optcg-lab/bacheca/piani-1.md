@@ -1,6 +1,6 @@
 # Piani per incrocio, gruppo 1
 
-- **Lontano, turns=5, parte 6 di 7**: finita, `misure/notte/lontano-5-6.jsonl.gz`, 48 righe su 48, 0 errori, 50 minuti più 68 per 12 partite riprese con PAR=4 dopo un processo chiuso per memoria, rete G, `scored` a 3124694, b 353798. Risultati non guardati.
+- **Lontano, turns=5, parte 6 di 7**: finita, `misure/notte/lontano-5-6.jsonl.gz`, 48 righe su 48, 0 errori, 50 minuti più 68 (di cui 25 in pausa) per 12 partite riprese con PAR=4 dopo un processo chiuso per memoria, rete G, `scored` a 3124694, b 353798. Risultati non guardati.
 - **Partite di Spritz come lezioni (`school.sh`), parte 6 di 7**: finita alle 17:45 UTC, `misure/spritz/judge-6.jsonl.gz`, 490 righe, 12 partite su 12, 0 errori, nessuna partita finita in altro modo, `school.ts` di d379fa2, rete G, regole 3c2b58. 7 righe fatte prima della correzione (fuori dalla fase principale) tenute da `school-keep.py`. Tolte dal file le frasi `did` e `better`, che contenevano nomi di carte: le mosse sono in `played` e `alternatives`. Risultati non guardati.
 - **Lontano, turns=2, parte 6 di 7**: finita, `misure/notte/lontano-2-6.jsonl.gz`, 48 righe su 48, 0 errori, 20 minuti, rete G, `scored` a 1035078, b 350735. Risultati non guardati.
 - **Lontano, turns=3, parte 6 di 7**: finita, `misure/notte/lontano-3-6.jsonl.gz`, 48 righe su 48, 0 errori, 33 minuti, rete G, `scored` a 1845962, b 370553. Risultati non guardati.
