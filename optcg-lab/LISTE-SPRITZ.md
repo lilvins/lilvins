@@ -16,3 +16,14 @@ Avversari: i 32 bot più in alto nella ladder di adesso con almeno 20 partite, s
 4. Se non regge si scrive, e si riparte dal punto 2 con altre liste, al massimo tre giri. Ogni conferma in più si paga: con il giro G l'intervallo è corretto per G confronti.
 
 Le liste del sito le scrive la chat della ladder: il cambio si concorda con lei.
+
+## Esito della prova larga (30 dicembre 2026, 21:14 UTC)
+
+18.048 partite, 0 rotte. Punti per una copia in più, regressione, sola rete: `arc/liste-larga.txt`. Le 8 liste migliori del modello (`arc/liste-strette.json`) tolgono tutte le 4 OP16-119 e mettono 4 OP15-117; poi cambiano solo 2 copie. Il modello promette circa +10 punti a tutte, ma è la migliore scelta sugli stessi dati e con la sola rete: ci si aspetta meno.
+
+## Cambio di piano, scritto prima di giocare (21:16 UTC)
+
+La prova stretta si salta. Le 8 liste differiscono fra loro di 2 copie e 0,8 punti previsti: 96 partite a testa (circa ±10 punti) non le distinguono. Si va alla conferma con `s1` (−4 OP16-119, +4 OP15-117, −2 EB04-058, +2 OP17-106) contro la lista di oggi.
+- Bot vero da tutte e due le parti (`--plan`), stessi 32 avversari, stesse mescolate, metà da primo, seme nuovo `conferma-be99a36adc62`.
+- **600 partite a testa** invece di 400, perché manca la prova stretta. Si guarda una volta sola, alla fine.
+- Si propone il cambio se l'intervallo al 95% della differenza a coppie sta tutto sopra lo zero. È il giro 1; restano al massimo altri due giri, con l'intervallo corretto.
