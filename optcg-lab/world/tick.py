@@ -206,7 +206,7 @@ class World:
         won = [0.5 if m["won"] is None else 1 - m["won"] for m in self.bench.play(jobs)]
         return [won[2 * i + 1] - won[2 * i] for i in range(n)]
     # The trials are played by the strongest bot as every other match (the user's rule, 30 December 2026). It plans whole turns: about 300 matches an hour on four cores, dozens of times slower than the network alone, so there are fewer of them and an idea grows over several rounds
-    PAIRS, HOURLY, CONFIRM = 30, 45, 120 # pairs of matches: one trial, all the trials of an hour of the world, a confirmation; fixed before the first was played
+    PAIRS, HOURLY, CONFIRM = 30, int(os.environ.get("HOURLY", "45")), 120 # pairs of matches: one trial, all the trials of an hour of the world, a confirmation; fixed before the first was played
     def confirm(self, b, i, new, name, old=None):
         """A first measure that looks good may be luck: with a dozen trials a round, some are. The idea is played again on new shuffles, which count alone from here on. It is good only if their whole 95% interval is above zero."""
         d = self.trial(b, new, self.CONFIRM, name, old); self.room = self.__dict__.get("room", 0) - self.CONFIRM; i["pilot"] = PILOT; i["n"], i["sum"], i["sq"] = len(d), sum(d), sum(x * x for x in d); m, low, high = self.span(i); i["looks"] = 1; i["sure"] = low > 0
