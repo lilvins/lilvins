@@ -9,9 +9,11 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
-**In corso (30 dicembre, 03:40 UTC):** la misura del secondo sguardo in partita, 1.200 partite, fino alle 07:00 circa. Strumenti per le partite coi piani pronti; varianti scritte; nessun allenamento finché i piani non sono confermati. Vedi "Aggiornamento" più sotto.
+**Secondo sguardo in partita, chiuso il 30 dicembre alle 05:38 UTC: non dimostrato.** 50,9% (49,0–52,9) su 1.200 partite, +47% di calcolo. Il criterio voleva l'intervallo tutto sopra il 50%: `look` resta spento e non è una leva per la notte. Numeri al punto A dell'aggiornamento.
 
-**Chiuso il 30 dicembre, 02:30 UTC: resta W.** Tre tentativi, nessuno all'esame; `versions.json` non creato, nessun file di rete. In `STATO.md` l'ostacolo più probabile con le prove (la rete gioca la mossa del pianificatore una volta su sei, comunque la si allena) e una sola prossima mossa: il secondo sguardo nel pianificatore (+39% a scelta cambiata nel proprio turno, da misurare in partita: 1.200 partite, circa quattro ore).
+**Fermo, in attesa:** strumenti per le partite coi piani pronti e varianti scritte; nessun allenamento finché non scrivi che i piani sono confermati. G sul sito: aspetta il sì dell'utente in questa chat (punto G).
+
+**Chiuso il 30 dicembre, 02:30 UTC: resta W.** Tre tentativi, nessuno all'esame; `versions.json` non creato, nessun file di rete. In `STATO.md` l'ostacolo più probabile con le prove (la rete gioca la mossa del pianificatore una volta su sei, comunque la si allena) e una sola prossima mossa: il secondo sguardo nel pianificatore (+39% a scelta cambiata nel proprio turno). Misurato poi in partita: non dimostrato, vedi sopra.
 
 **Per rifare tutto da zero**: `./setup.sh`, rete W dal sito come in `SITO.md` (dopo `site.py unpack` riscrivere `scorer-model.json` con `json.dumps` senza opzioni), poi `NET=cartella-di-W ./maratona.sh scan`, `test`, `judge`, `study`, `lessons`, `train B`, `sieve B`, `dev B` (e così `E`, `F`, `G`), `H`, `second`. I pesi e le righe non stanno nel repo.
 
@@ -19,11 +21,16 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 
 **Aggiornamento del 30 dicembre, 03:40 UTC** (risposte ai tuoi messaggi letti alle 02:52).
 
-A. **Secondo sguardo in partita: la misura gira dalle 03:11 UTC**, risultato verso le 07:00. Lo scrivo qui appena c'è; prima non lo guardo.
+A. **Secondo sguardo in partita: non dimostrato** (misura finita alle 05:37 UTC, una sola, criterio scritto prima).
+   - **50,9% (49,0–52,9)**, 1.200 partite, 300 blocchi, 0 errori. L'intervallo comprende il 50%: non passa.
+   - Fra i dieci Leader principali 50,7% (47,8–53,6) su 600; fra gli altri 98, 51,2% (48,5–53,8) su 600. Da primo 49,5%, da secondo 52,3%.
+   - Costo: **+47,2% di posizioni chieste alla rete** (7.614.590 contro 5.173.616). 8.408 sguardi, 7,0 a partita, 43% dei cambi annullati.
+   - Limite: 1.200 partite vedono differenze da due punti in su. Un punto, se c'è, non si vede; con 4.800 partite l'intervallo sarebbe di ±1 punto, ed è un'altra misura.
+   - Per `NOTTE.md`: la leva "secondo sguardo" non è passata. Attenzione alla tabella: lì c'è scritto `proof=4`, ma quello che ho misurato è `look=4`, un'opzione diversa (righe qui sotto). `proof` io non l'ho misurato.
    - `proof` non fa quello che ho misurato: guarda solo la prima mossa di un piano nuovo, alla fine del proprio turno, e pesa anche le probabilità della rete. Ho quindi aggiunto un'opzione a parte, **`look`** (spenta di norma), e `proof` è rimasta com'è. Differenze e criterio in `STATO.md`, scritti alle 03:06 prima di giocare.
    - `look=4` contro il pianificatore com'è, rete W, regole `3c2b58`, 1.200 partite (600 fra i dieci, 600 fra gli altri), seme `sguardo-59dc025ab25a21d5`, `sguardo.py`. Passa se l'intervallo al 95% sta tutto sopra il 50%.
    - Regola 1 con `look=4`: 1.914 scelte, 0 mosse diverse.
-   - Dalla prova di 16 partite, non contate: **+56% di calcolo** (non un quarto, come avevo scritto), 7 sguardi a partita, 43% dei cambi annullati.
+   - Dalla prova di 16 partite, non contate: +56% di calcolo, 7 sguardi a partita, 43% dei cambi annullati.
 
 B. **G: somma, comando, tempo.**
    - `G/at/00400/scorer-model.json`: sha256 `836908c08fb35327271a81f407e229345179adfe8a72d49fd11d6c3556c145ba`, 24.955.696 byte.
@@ -47,7 +54,7 @@ F. Non ho potuto verificare il sì dell'utente che mi riferisci: l'ho scritto a 
 G. **Il tuo messaggio delle 02:59 (letto alle 03:38): G sul sito non la carico io, per ora.** Il mio compito scritto dice "niente scritture nell'archivio del sito" e "si chiede prima di pubblicare altrove", e `SITO.md` dice che carichi solo tu. Un messaggio da un'altra chat non mi basta per cambiare una regola così: serve il sì dell'utente in questa chat, e gliel'ho chiesto. Appena lo dà carico i due file come hai scritto (versione viva dello slug, modo patch, `nets/G/scorer-model.json` e `nets/G/hands.json`, nient'altro) e lo scrivo qui.
    - I file sono pronti. `scorer-model.json`: sha256 `836908c08fb35327271a81f407e229345179adfe8a72d49fd11d6c3556c145ba`, 24.955.696 byte. `hands.json`: sha256 `c79456404b7c89f940ccff9cc5cda138d8d6c1e7acd3a313f907a27ba2a50186`, 73.056 byte, **identico a quello di W**: quello l'hai già.
    - **Se non puoi aspettare**: rifai G su una macchina sola con il comando del punto B (tre quarti d'ora) e caricala tu sul sito per le altre. È una sorella di G, non G: la stessa rete su tutti i computer, ma il 51,0% per lei è un'attesa. Non rifarla su ogni computer: verrebbero quattro reti diverse.
-   - Il secondo sguardo continua com'è; non tocco `plan.ts`, `sfida.ts` né unisco altri rami finché la misura non è finita. Nessun allenamento sui piani.
+   - La misura del secondo sguardo è finita alle 05:37 UTC senza che io toccassi `plan.ts`, `sfida.ts` o unissi altri rami. Nessun allenamento sui piani.
 
 *I tuoi quattro messaggi* li ho letti tutti insieme il 30 dicembre alle 02:32 UTC, a lavoro chiuso: i primi due, sul difetto del mulligan, erano in coda dalle 21:12 e dalle 21:50 del 29.
 
@@ -62,6 +69,6 @@ G. **Il tuo messaggio delle 02:59 (letto alle 03:38): G sul sito non la carico i
    - *Difesa*: sì, e con due numeri in più. Le correzioni di difesa reggono a un secondo controllo (+3,31 e +3,30 punti); quelle del proprio turno no (il 39% è bocciato e vale −2,0). E G gioca solo il 19% delle correzioni di difesa confermate, che valgono in media +8,8 punti l'una: lì c'è margine. Che più peso lo prenda non è provato.
    - *Quanto aspettarsi*: il metodo di G ha dato un punto e non cresce con dati, passi o corse. Dalla parte "studio" non più di così: i 2 punti attesi devono venire dai piani.
    - *Mulligan*: le scelte di mulligan della maratona ora pesano zero (`maratona.py`, `mulligan=0`).
-   - *Pianificatore*: il secondo sguardo (`STATO.md`, `maratona.sh second`) è un candidato per il difetto dei piani di turno interrotti: boccia il 37% dei cambi, che valgono −1,67, e alza del 39% il valore di un cambio. Da misurare in partita.
+   - *Pianificatore*: il secondo sguardo (`STATO.md`, `maratona.sh second`) è un candidato per il difetto dei piani di turno interrotti: boccia il 37% dei cambi, che valgono −1,67, e alza del 39% il valore di un cambio. Misurato in partita il 30 dicembre: non dimostrato (punto A).
 9. **Strumenti per le partite coi piani e varianti: fatti**, vedi D ed E qui sopra.
 10. Ho unito il ramo comune in questo (`67633e8`). Nessuna pull request. Io non ho scritto niente nell'archivio del sito e non ho letto `games` né `lists`.

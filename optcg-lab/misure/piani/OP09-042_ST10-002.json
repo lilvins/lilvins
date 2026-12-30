@@ -1,0 +1,285 @@
+{
+ "hero": "OP09-042",
+ "foe": "ST10-002",
+ "base": {
+  "n": 1000,
+  "win": 56.4,
+  "first": 59.2,
+  "second": 53.6
+ },
+ "start": {
+  "go": "same",
+  "diff": 1.4,
+  "low": -4.5,
+  "high": 7.3
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": 5.6,
+  "low": -0.2,
+  "high": 11.4
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 55.9,
+  "first": 56.6,
+  "second": 55.2,
+  "diff": 1.4,
+  "low": -4.5,
+  "high": 7.3,
+  "p": 0.641,
+  "go": "same"
+ },
+ "keep": {
+  "first": "In mano vince di più con ST25-003 (+14 ±9), EB05-021 (+10 ±9); di meno con OP06-058 (-18 ±16).",
+  "second": "Nessuna carta sposta in modo chiaro; di meno con ST25-004 (-16 ±14)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (69%, vince 60%); turno 3: niente (77%, vince 59%); turno 5: EB05-021+OP09-048 (55%, vince 67%); turno 7: EB05-021+OP09-048 (40%, vince 71%); turno 9: EB05-021+OP09-048 (22%, vince 67%); turno 11: OP16-056 (35%, vince 71%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-056 (28%, vince 58%); turno 3: OP09-056 (22%, vince 59%); turno 5: EB05-021+ST25-003 (16%, vince 63%); turno 7: EB05-021+ST25-003 (17%, vince 66%); turno 9: OP16-056 (19%, vince 61%); turno 11: EB05-021+OP09-048+OP16-056 (13%, vince 44%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-060 (2%, vince 38%); turno 3: OP09-056+OP09-056 (1%, vince 50%); turno 5: ST25-002+ST25-003 (4%, vince 29%); turno 7: OP09-048 (6%, vince 37%); turno 9: EB05-021+OP09-048+OP16-056 (11%, vince 39%); turno 11: EB05-021+OP09-048 (12%, vince 42%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (50%, vince 53%); turno 4: niente (41%, vince 52%); turno 6: EB05-021+OP09-048 (74%, vince 60%); turno 8: EB05-021+OP09-048 (49%, vince 56%); turno 10: OP16-056 (26%, vince 64%); turno 12: OP16-056 (21%, vince 56%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP09-056 (41%, vince 55%); turno 4: OP16-056 (28%, vince 52%); turno 6: EB05-021+ST25-003 (13%, vince 55%); turno 8: EB05-021+ST25-003 (16%, vince 53%); turno 10: niente (21%, vince 39%); turno 12: EB05-021+OP09-048 (18%, vince 43%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP09-056+OP09-056 (4%, vince 38%); turno 4: OP09-056 (18%, vince 65%); turno 6: ST25-002+ST25-003 (2%, vince 60%); turno 8: EB05-021+OP09-048+OP09-056 (9%, vince 58%); turno 10: EB05-021+OP09-048 (17%, vince 59%); turno 12: EB05-021+OP09-048+OP16-056 (14%, vince 46%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "dieci",
+   "n": 400,
+   "changed": 26,
+   "diff": -9.0,
+   "low": -12.4,
+   "high": -5.6,
+   "p": 1.9e-07,
+   "why": "La rete non gioca mai OP09-051: con quattro corpi da 5 o piu' resta in campo, e' un 12000 che toglie un Personaggio"
+  },
+  {
+   "name": "mano-alvida",
+   "n": 400,
+   "changed": 18,
+   "diff": 2.8,
+   "low": -0.2,
+   "high": 5.7,
+   "p": 0.0689,
+   "why": "EB05-021 e' il motore: tenere una mano che ce l'ha o che lo cerca, e sceglierlo a ogni ricerca"
+  },
+  {
+   "name": "curva",
+   "n": 400,
+   "changed": 84,
+   "diff": -11.0,
+   "low": -16.0,
+   "high": -6.0,
+   "p": 1.43e-05,
+   "why": "Con OP09-048 vinceva il 67 e il 60%, con ST25-003 il 63 e il 55. Al quinto turno OP16-056, poi OP09-051 quando puo' restare"
+  },
+  {
+   "name": "curva-e-mano",
+   "n": 400,
+   "changed": 86,
+   "diff": -10.0,
+   "low": -15.1,
+   "high": -4.9,
+   "p": 0.000106,
+   "why": "Le tre cose insieme: mano, curva e OP09-051"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 96,
+   "diff": -2.0,
+   "low": -6.7,
+   "high": 2.7,
+   "p": 0.399,
+   "why": "Il turno doppio arriva a 10 DON!!: chiudere prima"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 97,
+   "diff": -2.5,
+   "low": -6.7,
+   "high": 1.7,
+   "p": 0.245,
+   "why": "I rampatori da 1000 si battono gratis e il turno doppio arriva dopo"
+  },
+  {
+   "name": "cerca EB05-021 da primo",
+   "n": 400,
+   "changed": 14,
+   "diff": -0.8,
+   "low": -3.0,
+   "high": 1.5,
+   "p": 0.513,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP09-048 da primo",
+   "n": 400,
+   "changed": 40,
+   "diff": -6.5,
+   "low": -10.1,
+   "high": -2.9,
+   "p": 0.00035,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca ST25-003 da primo",
+   "n": 400,
+   "changed": 42,
+   "diff": -4.2,
+   "low": -8.0,
+   "high": -0.5,
+   "p": 0.028,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca EB05-021 da secondo",
+   "n": 400,
+   "changed": 14,
+   "diff": -0.2,
+   "low": -2.4,
+   "high": 1.9,
+   "p": 0.819,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP09-048 da secondo",
+   "n": 400,
+   "changed": 34,
+   "diff": 0.5,
+   "low": -3.0,
+   "high": 4.0,
+   "p": 0.778,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "mano-alvida",
+    2.8
+   ],
+   [
+    "cerca OP09-048 da secondo",
+    0.5
+   ],
+   [
+    "cerca EB05-021 da secondo",
+    -0.2
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -0.8
+   ],
+   [
+    "corsa",
+    -2.0
+   ],
+   [
+    "pulisci",
+    -2.5
+   ],
+   [
+    "cerca ST25-003 da primo",
+    -4.2
+   ],
+   [
+    "cerca OP09-048 da primo",
+    -6.5
+   ],
+   [
+    "dieci",
+    -9.0
+   ],
+   [
+    "curva-e-mano",
+    -10.0
+   ],
+   [
+    "curva",
+    -11.0
+   ]
+  ],
+  "best1": "mano-alvida",
+  "round2": {
+   "theirs": "cerca EB04-007 da secondo",
+   "mine": [
+    [
+     "mano-alvida",
+     1.5
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -1.5
+    ],
+    [
+     "cerca OP09-048 da secondo",
+     -3.5
+    ]
+   ]
+  },
+  "best2": "mano-alvida",
+  "round3": {
+   "theirs": "cerca EB01-061 da secondo",
+   "mine": [
+    [
+     "mano-alvida",
+     -0.5
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -2.0
+    ],
+    [
+     "cerca OP09-048 da secondo",
+     -3.0
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "confirm": null,
+ "lists": [],
+ "state": "descrizione",
+ "seeds": {
+  "prova/OP09-042/ST10-002": "d8e189e47b5f",
+  "giro2/OP09-042/ST10-002": "20f1989f37f4",
+  "giro3/OP09-042/ST10-002": "161c9c37c674"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

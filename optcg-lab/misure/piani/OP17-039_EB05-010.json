@@ -706,7 +706,8 @@
    "low": -4.8,
    "high": 2.4,
    "win": 45.8
-  }
+  },
+  "enters": []
  },
  "state": "conferma",
  "plan": [
@@ -754,9 +755,84 @@
    }
   }
  ],
+ "both": {
+  "plan": "oggi / vite-chiuse",
+  "theirs": "incassare / oggi",
+  "entries": [
+   {
+    "say": "vite-chiuse",
+    "source": "piani",
+    "when": {
+     "leader": "OP17-039",
+     "foe": "EB05-010",
+     "foeLife": 3,
+     "turnMax": 6,
+     "second": true
+    },
+    "lean": {
+     "face": -3,
+     "board": 2
+    }
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "cerca-OP17-049-primo / vite-chiuse",
+    "n": 400,
+    "diff": 0.0,
+    "low": -4.3,
+    "high": 4.3,
+    "first": -0.5,
+    "second": 0.5
+   },
+   {
+    "round": 2,
+    "name": "john-scudo / oggi",
+    "n": 400,
+    "diff": -3.0,
+    "low": -6.4,
+    "high": 0.4,
+    "first": -6.0,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "shiki-presto / oggi",
+    "n": 400,
+    "diff": -2.5,
+    "low": -6.4,
+    "high": 1.4,
+    "first": -5.0,
+    "second": 0.0
+   }
+  ],
+  "confirm": {
+   "name": "oggi / vite-chiuse",
+   "n": 1000,
+   "diff": -1.6,
+   "low": -3.3,
+   "high": 0.1,
+   "p": 0.073,
+   "first": 0.0,
+   "second": -3.2,
+   "enters": []
+  },
+  "start": {
+   "go": "same",
+   "n": 2000,
+   "diff": 1.9,
+   "low": -2.3,
+   "high": 6.1,
+   "first": 48.0,
+   "second": 46.1
+  }
+ },
  "seeds": {
   "base": "d2099745a2409cfd",
   "conferma": "368e5d2456d7f760",
+  "confermag": "c8267a29329dc31d",
+  "giro2": "4568de9374da38ec",
   "prova": "cb17dc7fdbab9cea"
  },
  "rules": "cda6b02",

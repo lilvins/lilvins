@@ -69,3 +69,16 @@ Il quadro: più modi non aiutano, un giudice migliore in media non aiuta, difend
 | insieme B | difesa + `look=4` + mondi, a 16 modi | contro lo sparring di stamattina, 400 partite |
 
 **Scelta del bot per l'esame**: fra A e B quello con la percentuale più alta; a pari merito (meno di un punto) quello che calcola meno. `beta=20` si aggiunge se la sua prova dà almeno il 51%. Se nessuno dei due arriva al 51% l'esame non si gioca stanotte e si scrive perché. La prova `insieme` con l'occhio, già partita, finisce come controllo e non sceglie niente.
+
+**Piani, stato alle 05:35 UTC.** 65 conferme consegnate su circa 90. Corrette tutte insieme (Benjamini-Hochberg al 5%) ne passa una sola, e il suo piano **peggiora** (OP18-060 contro OP17-039, −4,8). Nessun piano in positivo regge: il migliore, `curva-gloriosa` di OP17-039 contro ST10-002, dà +5,5 (1,8–9,2) con p 0,004, e servirebbe 0,0015. Se resta così, per il criterio scritto in PIANI-MATCHUP.md il bot dell'esame gioca senza piani per incrocio, e il guadagno può venire solo dal pianificatore.
+
+**Setaccio, seguito (06:05 UTC).**
+- **Mondi: dentro.** `second=6,third=12` 53,8% (49,9–57,6) su 400 partite, 1,7 volte le domande alla rete.
+- **Secondo sguardo: da solo non dimostrato.** `look=4` 50,9% (49,0–52,9) su 1.200 partite, +47% di calcolo; il criterio della chat dello studio voleva l'intervallo tutto sopra il 50%. In A e B c'è già, perché il terzo giro è stato scritto e lanciato prima di questo numero. La regola di scelta non cambia: si sceglie fra A e B, e l'esame giudica il bot intero, non le singole leve. Va detto nel resoconto che questa parte non ha una prova sua.
+
+**Esame, come si gioca** (scritto alle 06:05 UTC, prima di sapere chi vince fra A e B). `misure/notte/esame.spec.json` riceve il bot scelto; 1.200 partite, seme `esame` in `semi.json`, divise in 12 parti (`sfida.py run … P/12`): due a ogni computer veloce, una a quello lento. Nessuno guarda percentuali parziali; il conto si fa una volta sola sulle 1.200 partite. Una partita con un errore del motore si rigioca una volta; se sbaglia ancora si toglie il suo blocco e si dice quanti sono.
+
+**Setaccio, chiusura (06:50 UTC).**
+- **Fiducia: dentro, di misura.** `beta=20,gbeta=40` 51,2% (47,5–55,0) su 400 partite, senza calcolo in più. Per la regola scritta si aggiunge al bot scelto fra A e B.
+- **Sedici modi (`profondo`)**: 51,0% (47,7–54,3) su 400 partite contro il bot del mondo, 1,7 volte le domande. Lo sparring di stamattina, l'avversario dell'esame, è quindi al più poco più forte del bot del mondo.
+- **Piani, verdetto: nessuno confermato in positivo.** 88 lati su 90 consegnati (manca OP09-042 contro OP17-039), 70 conferme da 1.000 partite: 29 sopra lo zero, 38 sotto, media −0,14 punti. Corrette insieme al 5% ne resta una, ed è un piano che peggiora. Il bot dell'esame gioca **senza piani per incrocio**. È il risultato meno atteso della notte, e va detto: finché decide la rete di oggi, piegarle la mano con un piano scritto non la fa vincere di più.

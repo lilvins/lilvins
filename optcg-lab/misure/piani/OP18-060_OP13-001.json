@@ -1,0 +1,991 @@
+{
+ "hero": "OP18-060",
+ "foe": "OP13-001",
+ "base": {
+  "n": 1000,
+  "win": 21.0,
+  "first": 23.8,
+  "second": 18.2
+ },
+ "start": {
+  "go": "first",
+  "diff": 11.2,
+  "low": 7.9,
+  "high": 14.5,
+  "n": 2000,
+  "win": 20.1,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": 5.6,
+   "low": 0.9,
+   "high": 10.3
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP18-097, OP18-084",
+  "second": "nessuna carta si stacca dalle altre: tieni come oggi"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP18-097 (43%) → OP18-097 (18%) → OP18-083 + OP18-093 (27%) → OP18-064 + OP18-085 + OP18-119 (21%) → OP18-064 + OP18-065 (39%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-088 prima di OP18-083, poi OP18-119. T1: OP18-084 o OP18-097 → T3: OP18-097 o OP18-084 → T5: OP18-088 o OP18-083 → T7: OP18-119 o OP18-088",
+    "plan": [
+     {
+      "say": "18-088 prima di 18-083, poi 18-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "18-088 prima di 18-083, poi 18-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "18-088 prima di 18-083, poi 18-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-088": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "18-088 prima di 18-083, poi 18-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     }
+    ],
+    "diff": -1.5,
+    "low": -5.5,
+    "high": 2.5,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP18-097 e OP18-084 subito, OP18-083 con OP18-093, OP18-119, OP18-065. T1: OP18-097 o OP18-084 → T3: OP18-084 o OP18-097 → T5: OP18-083 o OP18-088 → T7: OP18-119 o OP18-083 → T9: OP18-065 o OP18-119 → T11: OP18-065",
+    "plan": [
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-119": 9
+      }
+     },
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP18-065": 12
+      }
+     }
+    ],
+    "diff": -4.0,
+    "low": -9.5,
+    "high": 1.5,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: da primo tieni solo mani con una fra OP18-097 OP18-084; da secondo con una fra OP18-097 OP18-084. Perché: lo sconto o chi riempie gli scarti: senza, il mazzo parte al turno 5",
+  "today": [
+   [
+    [
+     "OP18-097",
+     43,
+     32
+    ],
+    [
+     "OP18-084",
+     36,
+     23
+    ],
+    [
+     "niente",
+     16,
+     9
+    ]
+   ],
+   [
+    [
+     "OP18-097",
+     18,
+     19
+    ],
+    [
+     "niente",
+     16,
+     18
+    ],
+    [
+     "OP18-084 + OP18-097",
+     15,
+     28
+    ]
+   ],
+   [
+    [
+     "OP18-083 + OP18-093",
+     27,
+     29
+    ],
+    [
+     "OP18-088",
+     13,
+     20
+    ],
+    [
+     "OP18-083 + OP18-084 + OP18-093",
+     11,
+     23
+    ]
+   ],
+   [
+    [
+     "OP18-064 + OP18-085 + OP18-119",
+     21,
+     38
+    ],
+    [
+     "OP18-083 + OP18-085 + OP18-093 + OP18-119",
+     12,
+     42
+    ],
+    [
+     "OP18-064 + OP18-119",
+     12,
+     26
+    ]
+   ],
+   [
+    [
+     "OP18-064 + OP18-065",
+     39,
+     27
+    ],
+    [
+     "OP18-064 + OP18-085 + OP18-119",
+     7,
+     28
+    ],
+    [
+     "OP13-089 + OP18-065",
+     6,
+     34
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP18-084 + OP18-097 (37%) → OP18-083 + OP18-093 (31%) → OP18-083 + OP18-093 (11%) → OP18-064 + OP18-085 + OP18-119 (24%) → OP18-064 + OP18-065 (41%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-097 e OP18-084 subito, OP18-083 con OP18-093, OP18-119, OP18-065. T2: OP18-097 o OP18-084 → T4: OP18-083 o OP18-088 → T6: OP18-083 o OP18-088 → T8: OP18-119 → T10: OP18-065",
+    "plan": [
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12
+      }
+     },
+     {
+      "say": "18-097 e 18-084 subito, 18-083 con 18-093, 18-119, 18-065",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-065": 12
+      }
+     }
+    ],
+    "diff": -2.0,
+    "low": -7.2,
+    "high": 3.2,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP18-088 prima di OP18-083, poi OP18-119. T2: OP18-084 o OP18-097 → T4: OP18-088 o OP18-064 → T6: OP18-088 o OP18-083 → T8: OP18-119",
+    "plan": [
+     {
+      "say": "18-088 prima di 18-083, poi 18-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "18-088 prima di 18-083, poi 18-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-088": 12,
+       "put:OP18-064": 9
+      }
+     },
+     {
+      "say": "18-088 prima di 18-083, poi 18-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-088": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "18-088 prima di 18-083, poi 18-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12
+      }
+     }
+    ],
+    "diff": -5.0,
+    "low": -9.1,
+    "high": -0.9,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "OP18-084 + OP18-097",
+     37,
+     23
+    ],
+    [
+     "OP18-097",
+     19,
+     15
+    ],
+    [
+     "OP18-084",
+     16,
+     19
+    ]
+   ],
+   [
+    [
+     "OP18-083 + OP18-093",
+     31,
+     20
+    ],
+    [
+     "OP18-088",
+     24,
+     22
+    ],
+    [
+     "OP18-064",
+     11,
+     11
+    ]
+   ],
+   [
+    [
+     "OP18-083 + OP18-093",
+     11,
+     19
+    ],
+    [
+     "OP18-083 + OP18-084 + OP18-093",
+     10,
+     18
+    ],
+    [
+     "OP18-088",
+     10,
+     14
+    ]
+   ],
+   [
+    [
+     "OP18-064 + OP18-085 + OP18-119",
+     24,
+     23
+    ],
+    [
+     "OP18-064 + OP18-119",
+     12,
+     21
+    ],
+    [
+     "OP18-083 + OP18-085 + OP18-093 + OP18-119",
+     12,
+     20
+    ]
+   ],
+   [
+    [
+     "OP18-064 + OP18-065",
+     41,
+     20
+    ],
+    [
+     "OP18-065 + OP18-083 + OP18-093",
+     8,
+     23
+    ],
+    [
+     "OP13-091 + OP18-065",
+     7,
+     19
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "Da primo tieni solo mani con una fra 18-097 18-084; da secondo con una fra 18-097 18-084",
+   "source": "piani-3",
+   "when": {
+    "leader": "OP18-060",
+    "foe": "OP13-001",
+    "second": false,
+    "turnMax": 1
+   },
+   "keep": [
+    "OP18-097",
+    "OP18-084"
+   ],
+   "lean": {}
+  }
+ ],
+ "against": [
+  null,
+  null
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "OP18-093 blocca un attacco e resta in campo: Luffy deve girare DON!! per passare",
+   "say": "OP18-097 e OP18-084 subito, OP18-083 con OP18-093, OP18-119, OP18-065",
+   "against": null,
+   "n": 400,
+   "diff": -3.0,
+   "low": -6.7,
+   "high": 0.7,
+   "p": 0.11375,
+   "first": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -9.5,
+    "high": 1.5,
+    "p": 0.15625
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -7.2,
+    "high": 3.2,
+    "p": 0.45018
+   },
+   "entered": "OP18-097@1 45/44; OP18-084@1 34/36; OP18-084@3 54/57; OP18-097@3 50/44; OP18-083@5 70/54; OP18-088@5 12/20; OP18-119@7 66/70; OP18-083@7 44/38; OP18-065@9 54/52; OP18-119@9 25/24; OP18-065@11 39/34; OP18-097@2 61/61; OP18-084@2 66/66; OP18-083@4 49/32; OP18-088@4 22/30; OP18-083@6 55/40; OP18-088@6 28/32; OP18-119@8 88/85; OP18-065@10 72/72",
+   "valid": true
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "OP18-088 fa K.O. a 4 o meno: OP18-031 e chi cerca, che sono la difesa di Luffy",
+   "say": "OP18-088 prima di OP18-083, poi OP18-119",
+   "against": null,
+   "n": 400,
+   "diff": -3.2,
+   "low": -6.1,
+   "high": -0.4,
+   "p": 0.0265,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -5.5,
+    "high": 2.5,
+    "p": 0.46738
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -9.1,
+    "high": -0.9,
+    "p": 0.0171
+   },
+   "entered": "OP18-084@1 58/31; OP18-097@1 23/50; OP18-097@3 77/52; OP18-084@3 54/65; OP18-088@5 15/21; OP18-083@5 77/60; OP18-119@7 81/82; OP18-088@7 16/12; OP18-084@2 66/66; OP18-097@2 59/69; OP18-088@4 26/30; OP18-064@4 22/12; OP18-088@6 25/32; OP18-083@6 61/38; OP18-119@8 92/88",
+   "valid": true
+  },
+  {
+   "name": "torna-in-campo",
+   "round": "prova",
+   "why": "OP18-096 rimette un costo 6 per 4 DON!! e fa pescare 2 al Leader: due giocate nello stesso turno",
+   "say": "Dal turno 7 gioca OP18-096",
+   "against": null,
+   "n": 400,
+   "diff": -1.0,
+   "low": -2.7,
+   "high": 0.7,
+   "p": 0.24782,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -1.2,
+    "high": 2.2,
+    "p": 0.56435
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -5.4,
+    "high": 0.4,
+    "p": 0.0941
+   },
+   "entered": "OP18-096@7- 0/0",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Lo sconto o chi riempie gli scarti: senza, il mazzo parte al turno 5",
+   "say": "Da primo tieni solo mani con una fra OP18-097 OP18-084; da secondo con una fra OP18-097 OP18-084",
+   "against": null,
+   "n": 400,
+   "diff": 0.5,
+   "low": -1.3,
+   "high": 2.3,
+   "p": 0.59364,
+   "first": {
+    "n": 200,
+    "diff": 2.0,
+    "low": -1.1,
+    "high": 5.1,
+    "p": 0.20522
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -3.8,
+    "high": 1.8,
+    "p": 0.48005
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Luffy difende girando DON!!: attaccare sempre il Leader glieli toglie dal turno dopo",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": 1.8,
+   "low": -2.0,
+   "high": 5.5,
+   "p": 0.35401,
+   "first": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -3.8,
+    "high": 5.8,
+    "p": 0.68372
+   },
+   "second": {
+    "n": 200,
+    "diff": 2.5,
+    "low": -2.4,
+    "high": 7.4,
+    "p": 0.31731
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "OP13-027 e OP18-031 rialzano DON!!: tolti quelli finisce la difesa",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": -1.8,
+   "low": -4.9,
+   "high": 1.4,
+   "p": 0.27406,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -4.9,
+    "high": 2.9,
+    "p": 0.61774
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -6.8,
+    "high": 1.8,
+    "p": 0.25097
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "difendi",
+   "round": "prova",
+   "why": "OP18-085, OP18-088 e OP18-093 sono counter da 2000: il mazzo può difendersi e vincere tardi",
+   "say": "Spendi counter e bloccanti più volentieri",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -3.6,
+   "high": 2.6,
+   "p": 0.75237,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -5.4,
+    "high": 3.4,
+    "p": 0.65537
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -4.4,
+    "high": 4.4,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP18-119-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 33%, senza il 6%, e oggi arriva solo nel 65% delle partite",
+   "say": "Da primo cerca OP18-119 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -5.5,
+   "high": 0.5,
+   "p": 0.10333,
+   "first": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -11.0,
+    "high": 1.0,
+    "p": 0.10333
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP18-097-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 26%, senza il 3%, e oggi arriva solo nel 92% delle partite",
+   "say": "Da primo cerca OP18-097 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 1.5,
+   "low": -1.0,
+   "high": 4.0,
+   "p": 0.23886,
+   "first": {
+    "n": 200,
+    "diff": 3.0,
+    "low": -2.0,
+    "high": 8.0,
+    "p": 0.23886
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP18-119-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 20%, senza il 7%, e oggi arriva solo nel 86% delle partite",
+   "say": "Da secondo cerca OP18-119 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -5.2,
+   "high": 0.2,
+   "p": 0.06628,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -10.3,
+    "high": 0.3,
+    "p": 0.06628
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP18-097-primo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 4 vince il 26%, senza il 3%, e oggi arriva solo nel 92% delle partite",
+   "against": [
+    "lascia-i-personaggi",
+    "lascia-i-personaggi"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.5,
+   "low": -4.0,
+   "high": 5.0,
+   "p": 0.82945
+  },
+  {
+   "name": "corri",
+   "round": "giro2",
+   "why": "Luffy difende girando DON!!: attaccare sempre il Leader glieli toglie dal turno dopo",
+   "against": [
+    "lascia-i-personaggi",
+    "lascia-i-personaggi"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -1.0,
+   "low": -4.8,
+   "high": 2.8,
+   "p": 0.60591
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "Lo sconto o chi riempie gli scarti: senza, il mazzo parte al turno 5",
+   "against": [
+    "lascia-i-personaggi",
+    "lascia-i-personaggi"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 2.5,
+   "low": 0.4,
+   "high": 4.6,
+   "p": 0.01776
+  },
+  {
+   "name": "corri",
+   "round": "giro2",
+   "why": "Luffy difende girando DON!!: attaccare sempre il Leader glieli toglie dal turno dopo",
+   "against": [
+    "lascia-i-personaggi",
+    "lascia-i-personaggi"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 1.2,
+   "low": -3.0,
+   "high": 5.5,
+   "p": 0.56403
+  },
+  {
+   "name": "cerca-OP18-097-primo",
+   "round": "giro3",
+   "why": "in campo entro il suo turno 4 vince il 26%, senza il 3%, e oggi arriva solo nel 92% delle partite",
+   "against": [
+    "lascia-i-personaggi",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -3.0,
+   "low": -7.3,
+   "high": 1.3,
+   "p": 0.16819
+  },
+  {
+   "name": "corri",
+   "round": "giro3",
+   "why": "Luffy difende girando DON!!: attaccare sempre il Leader glieli toglie dal turno dopo",
+   "against": [
+    "lascia-i-personaggi",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -1.2,
+   "low": -4.8,
+   "high": 2.3,
+   "p": 0.49249
+  },
+  {
+   "name": "mano",
+   "round": "giro3",
+   "why": "Lo sconto o chi riempie gli scarti: senza, il mazzo parte al turno 5",
+   "against": [
+    "lascia-i-personaggi",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.2,
+   "low": -2.0,
+   "high": 1.5,
+   "p": 0.78176
+  },
+  {
+   "name": "corri",
+   "round": "giro3",
+   "why": "Luffy difende girando DON!!: attaccare sempre il Leader glieli toglie dal turno dopo",
+   "against": [
+    "lascia-i-personaggi",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -1.5,
+   "low": -5.8,
+   "high": 2.8,
+   "p": 0.49158
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": "mano",
+   "second": null
+  },
+  "n": 1000,
+  "diff": 0.2,
+  "low": -0.7,
+  "high": 1.1,
+  "p": 0.67007
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-f226582be181",
+  "giro2": "p3-giro2-736064e48419",
+  "giro3": "p3-giro3-62d33c73ae3d",
+  "conferma": "p3-conferma-18fa1257cee2",
+  "base": "p3-base-575796693a68"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "hero": "OP18-079",
+ "foe": "OP15-058",
+ "base": {
+  "n": 1000,
+  "win": 70.7,
+  "first": 67.0,
+  "second": 74.4
+ },
+ "start": {
+  "go": "same",
+  "diff": -1.9,
+  "low": -5.5,
+  "high": 1.7
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -7.4,
+  "low": -12.5,
+  "high": -2.3
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 70.0,
+  "first": 69.1,
+  "second": 71.0,
+  "diff": -1.9,
+  "low": -5.5,
+  "high": 1.7,
+  "p": 0.305,
+  "go": "same"
+ },
+ "keep": {
+  "first": "In mano vince di più con OP17-109 (+9 ±8); di meno con OP18-103 (-11 ±9).",
+  "second": "In mano vince di più con OP17-109 (+13 ±8)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (79%, vince 66%); turno 3: OP17-109 (63%, vince 71%); turno 5: niente (48%, vince 57%); turno 7: OP18-100 (41%, vince 70%); turno 9: OP16-119 (34%, vince 63%); turno 11: OP17-112 (53%, vince 73%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-110 (13%, vince 66%); turno 3: niente (32%, vince 61%); turno 5: OP17-109 (34%, vince 82%); turno 7: OP18-099 (40%, vince 66%); turno 9: OP18-113 (19%, vince 82%); turno 11: OP16-119 (13%, vince 64%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP13-113 (5%, vince 82%); turno 5: EB05-051 (7%, vince 51%); turno 7: OP18-103 (5%, vince 52%); turno 9: OP18-100 (12%, vince 70%); turno 11: OP18-113 (10%, vince 76%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Sei favorito (circa 71%). Prendere le prime Vite invece di difenderle ha dato +2,2, +3,5 e +3,2 nei tre giri, ma in conferma +1,5 con un margine che comprende lo zero: non basta per dire che funziona. OP17-109 al secondo turno, poi OP18-100, OP18-113 o OP16-119, OP17-112. Non correre solo sul Leader (−8) né solo sui Personaggi (−7,5)."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (100%, vince 74%); turno 4: OP17-109 (54%, vince 78%); turno 6: OP18-100 (70%, vince 76%); turno 8: OP16-119 (39%, vince 73%); turno 10: OP17-112 (52%, vince 80%); turno 12: OP17-112 (26%, vince 86%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 4: niente (18%, vince 64%); turno 6: OP18-103 (10%, vince 79%); turno 8: OP18-113 (21%, vince 88%); turno 10: OP16-119 (13%, vince 75%); turno 12: OP16-119 (15%, vince 74%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 4: OP17-109+OP18-110 (11%, vince 78%); turno 6: OP17-109 (7%, vince 74%); turno 8: OP18-100 (14%, vince 71%); turno 10: OP18-113 (11%, vince 78%); turno 12: OP18-113 (14%, vince 88%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Sei favorito (circa 71%). Prendere le prime Vite invece di difenderle ha dato +2,2, +3,5 e +3,2 nei tre giri, ma in conferma +1,5 con un margine che comprende lo zero: non basta per dire che funziona. OP17-109 al secondo turno, poi OP18-100, OP18-113 o OP16-119, OP17-112. Non correre solo sul Leader (−8) né solo sui Personaggi (−7,5)."
+ },
+ "tried": [
+  {
+   "name": "curva-lucci",
+   "n": 400,
+   "changed": 66,
+   "diff": 3.5,
+   "low": 0.2,
+   "high": 6.8,
+   "p": 0.0374,
+   "why": "OP18-113 vinceva l'82% e l'88% contro il 63% e il 73% di OP16-119 nello stesso turno: toglie una Vita senza passare dai suoi counter da 2000"
+  },
+  {
+   "name": "pudding",
+   "n": 400,
+   "changed": 14,
+   "diff": 0.5,
+   "low": -1.7,
+   "high": 2.7,
+   "p": 0.655,
+   "why": "OP17-109 al secondo turno e di nuovo al terzo (82%): pescare 3 due volte prima dei pezzi grossi"
+  },
+  {
+   "name": "mano-lucci",
+   "n": 400,
+   "changed": 40,
+   "diff": 1.8,
+   "low": -1.8,
+   "high": 5.3,
+   "p": 0.336,
+   "why": "Solo la mano: OP17-109 per pescare o OP18-113 per chiudere"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -8.2,
+   "low": -12.6,
+   "high": -3.9,
+   "p": 0.000224,
+   "why": "OP15-118 non si rimuove e batterlo costa troppo: ignorarlo e colpire il Leader"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 95,
+   "diff": 2.2,
+   "low": -2.0,
+   "high": 6.5,
+   "p": 0.299,
+   "why": "Gli attacchi di Enel sono piccoli e le mie Vite sono Trigger: prenderle e tenere la mano"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -7.5,
+   "low": -12.2,
+   "high": -2.8,
+   "p": 0.00176,
+   "why": "OP15-061 e OP15-067 fanno i danni presto: toglierli lascia solo OP15-118"
+  },
+  {
+   "name": "cerca-OP18-113-secondo",
+   "n": 400,
+   "changed": 38,
+   "diff": -3.5,
+   "low": -7.1,
+   "high": 0.1,
+   "p": 0.0551,
+   "why": "OP18-113 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP17-109-secondo",
+   "n": 400,
+   "changed": 8,
+   "diff": -0.2,
+   "low": -1.9,
+   "high": 1.4,
+   "p": 0.764,
+   "why": "OP17-109 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "curva-lucci",
+    3.5
+   ],
+   [
+    "prendi",
+    2.2
+   ],
+   [
+    "mano-lucci",
+    1.8
+   ],
+   [
+    "pudding",
+    0.5
+   ],
+   [
+    "cerca-OP17-109-secondo",
+    -0.2
+   ],
+   [
+    "cerca-OP18-113-secondo",
+    -3.5
+   ],
+   [
+    "pulisci",
+    -7.5
+   ],
+   [
+    "corsa",
+    -8.2
+   ]
+  ],
+  "best1": "curva-lucci",
+  "round2": {
+   "theirs": "cerca-OP15-118-secondo",
+   "mine": [
+    [
+     "prendi",
+     3.5
+    ],
+    [
+     "curva-lucci",
+     0.8
+    ],
+    [
+     "mano-lucci",
+     0.5
+    ]
+   ]
+  },
+  "best2": "prendi",
+  "round3": {
+   "theirs": "cerca-OP15-118-primo",
+   "mine": [
+    [
+     "prendi",
+     3.2
+    ],
+    [
+     "mano-lucci",
+     0.8
+    ],
+    [
+     "curva-lucci",
+     -0.5
+    ]
+   ]
+  },
+  "best3": "prendi",
+  "final": "prendi"
+ },
+ "confirm": {
+  "name": "prendi",
+  "against": "cerca-OP15-118-secondo",
+  "n": 1000,
+  "changed": 96,
+  "diff": 1.5,
+  "low": -1.5,
+  "high": 4.5,
+  "p": 0.326
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "base/OP15-058/OP18-079": "cf702c811ed1",
+  "prova/OP18-079/OP15-058": "c6af4bc277e4",
+  "cardini/OP18-079/OP15-058": "3a8469a3f5f3",
+  "giro2/OP18-079/OP15-058": "ad9ce9c53474",
+  "giro3/OP18-079/OP15-058": "903e1413a7df",
+  "risposta/OP18-079/OP15-058": "6e05eb59d049"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

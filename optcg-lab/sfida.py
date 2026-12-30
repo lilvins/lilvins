@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sfida.py FILES...: the result of sfida.ts, system a against b: win rate with a 95% interval over blocks of 4 games (same lists, same shuffles), first and second, by Leader. sfida.py run SPEC.json GAMES SEED OUTDIR plays it with 4 processes and can be stopped and taken up again."""
+"""sfida.py FILES...: the result of sfida.ts, system a against b: win rate with a 95% interval over blocks of 4 games (same lists, same shuffles), first and second, by Leader. sfida.py run SPEC.json GAMES SEED OUTDIR [P/N] plays it with 4 processes and can be stopped and taken up again; P/N (from 0) plays only that part of the same games, for N computers: then `sfida.py` on all their files together."""
 import collections, json, math, os, subprocess, sys
 def tell(files):
     R = {}; bad = 0
@@ -22,9 +22,9 @@ def tell(files):
     print("  with the Leader on either side:", ", ".join(f"{k} {100 * sum(v) / len(v):.0f} ({len(v)})" for k, v in sorted(L.items())))
 if __name__ == "__main__":
     if sys.argv[1] == "run":
-        spec, n, seed, out = sys.argv[2:6]; os.makedirs(out, exist_ok=True); here = os.path.dirname(os.path.abspath(__file__)); ps = []
+        spec, n, seed, out = sys.argv[2:6]; part, of = map(int, (sys.argv[6] if len(sys.argv) > 6 else "0/1").split("/")); assert 0 <= part < of; os.makedirs(out, exist_ok=True); here = os.path.dirname(os.path.abspath(__file__)); ps = []
         for k in range(4):
-            f = f"{out}/{k}.jsonl"; ps.append(subprocess.Popen([here + "/run.sh", "sfida.ts", os.path.abspath(spec), n, seed], env={**os.environ, "SHARD": f"{k}/4", "DONE": os.path.abspath(f)}, stdout=open(f, "a"), stderr=open(f"{out}/{k}.err", "a")))
+            f = f"{out}/{k}.jsonl"; ps.append(subprocess.Popen([here + "/run.sh", "sfida.ts", os.path.abspath(spec), n, seed], env={**os.environ, "SHARD": f"{4 * part + k}/{4 * of}", "DONE": os.path.abspath(f)}, stdout=open(f, "a"), stderr=open(f"{out}/{k}.err", "a")))
         for p in ps: p.wait()
         tell([f"{out}/{k}.jsonl" for k in range(4)]); os.system(f"tail -qn1 {out}/*.err")
     else: tell(sys.argv[1:])

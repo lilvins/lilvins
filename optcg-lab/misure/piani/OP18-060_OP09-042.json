@@ -1,0 +1,262 @@
+{
+ "hero": "OP18-060",
+ "foe": "OP09-042",
+ "base": {
+  "n": 1000,
+  "win": 14.7,
+  "first": 18.4,
+  "second": 11.0
+ },
+ "start": {
+  "go": "first",
+  "diff": 5.4,
+  "low": 2.6,
+  "high": 8.2
+ },
+ "startNoPlans": {
+  "go": "first",
+  "diff": 7.4,
+  "low": 3.8,
+  "high": 11.0
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 14.0,
+  "first": 16.7,
+  "second": 11.3,
+  "diff": 5.4,
+  "low": 2.6,
+  "high": 8.2,
+  "p": 0.000203,
+  "go": "first"
+ },
+ "keep": {
+  "first": "Piano: tieni solo con OP18-084. In mano vince di più con OP18-084 (+11 ±7).",
+  "second": "Nessuna carta sposta in modo chiaro."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: OP18-084 (44%, vince 24%); turno 3: OP18-084+OP18-097 (18%, vince 22%); turno 5: OP18-083+OP18-093 (25%, vince 23%); turno 7: OP18-064+OP18-085+OP18-119 (31%, vince 28%); turno 9: OP18-064+OP18-065 (42%, vince 21%); turno 11: OP18-064+OP18-065 (30%, vince 15%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-097 (36%, vince 18%); turno 3: OP18-097 (15%, vince 21%); turno 5: OP18-088 (13%, vince 16%); turno 7: OP18-064+OP18-119 (16%, vince 15%); turno 9: OP18-065+OP18-083+OP18-093 (8%, vince 28%); turno 11: OP18-064+OP18-084 (10%, vince 32%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: niente (15%, vince 9%); turno 3: niente (13%, vince 8%); turno 5: OP18-064 (10%, vince 10%); turno 7: OP18-085+OP18-088+OP18-119 (6%, vince 52%); turno 9: OP18-064+OP18-085+OP18-119 (7%, vince 22%); turno 11: OP18-064+OP18-119 (7%, vince 27%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP18-084+OP18-097 (41%, vince 11%); turno 4: OP18-083+OP18-093 (34%, vince 15%); turno 6: OP18-083+OP18-093 (11%, vince 7%); turno 8: OP18-064+OP18-085+OP18-119 (33%, vince 14%); turno 10: OP18-064+OP18-065 (37%, vince 14%); turno 12: OP18-064+OP18-065 (26%, vince 28%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP18-097 (17%, vince 11%); turno 4: OP18-088 (25%, vince 9%); turno 6: OP18-083+OP18-084+OP18-093 (11%, vince 17%); turno 8: OP18-064+OP18-119 (17%, vince 14%); turno 10: OP18-065+OP18-083+OP18-093 (7%, vince 9%); turno 12: OP18-064+OP18-084 (9%, vince 31%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP18-084 (15%, vince 10%); turno 4: OP18-064 (11%, vince 12%); turno 6: OP18-088 (7%, vince 8%); turno 8: OP18-064+OP18-085+OP18-085+OP18-119 (5%, vince 0%); turno 10: OP13-091+OP18-065 (6%, vince 8%); turno 12: OP18-064 (6%, vince 22%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "cercatori",
+   "n": 400,
+   "changed": 35,
+   "diff": 1.0,
+   "low": -1.0,
+   "high": 3.0,
+   "p": 0.317,
+   "why": "Senza OP18-084 o OP18-097 al primo turno vinceva il 9%, con OP18-084 il 24"
+  },
+  {
+   "name": "curva-83",
+   "n": 400,
+   "changed": 95,
+   "diff": -1.5,
+   "low": -4.4,
+   "high": 1.4,
+   "p": 0.303,
+   "why": "OP18-083 con OP18-093 al terzo turno vinceva il 23 e al secondo da secondo il 15%, meglio di OP18-088"
+  },
+  {
+   "name": "sommers",
+   "n": 400,
+   "changed": 87,
+   "diff": -1.8,
+   "low": -4.1,
+   "high": 0.6,
+   "p": 0.143,
+   "why": "Al quarto turno OP18-088 con OP18-119 vinceva il 52% contro il 15 di OP18-064: toglie un corpo mentre ne entra un altro"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 95,
+   "diff": -0.5,
+   "low": -2.9,
+   "high": 1.9,
+   "p": 0.684,
+   "why": "Bloccanti e counter: arrivare a OP18-065 con piu' Vite"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -1.2,
+   "low": -4.3,
+   "high": 1.8,
+   "p": 0.424,
+   "why": "Buggy ha pochi counter dopo EB05-021"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": 1.2,
+   "low": -1.9,
+   "high": 4.4,
+   "p": 0.435,
+   "why": "Un 7000 per turno e' tutto quello che Buggy ha"
+  },
+  {
+   "name": "cerca OP18-084 da primo",
+   "n": 400,
+   "changed": 32,
+   "diff": -0.2,
+   "low": -2.3,
+   "high": 1.8,
+   "p": 0.809,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP18-119 da primo",
+   "n": 400,
+   "changed": 44,
+   "diff": -1.5,
+   "low": -3.7,
+   "high": 0.7,
+   "p": 0.179,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP18-093 da primo",
+   "n": 400,
+   "changed": 33,
+   "diff": -5.0,
+   "low": -7.8,
+   "high": -2.2,
+   "p": 0.000421,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP18-097 da primo",
+   "n": 400,
+   "changed": 38,
+   "diff": -1.5,
+   "low": -4.1,
+   "high": 1.1,
+   "p": 0.256,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "pulisci",
+    1.2
+   ],
+   [
+    "cercatori",
+    1.0
+   ],
+   [
+    "cerca OP18-084 da primo",
+    -0.2
+   ],
+   [
+    "difendi",
+    -0.5
+   ],
+   [
+    "corsa",
+    -1.2
+   ],
+   [
+    "curva-83",
+    -1.5
+   ],
+   [
+    "cerca OP18-119 da primo",
+    -1.5
+   ],
+   [
+    "cerca OP18-097 da primo",
+    -1.5
+   ],
+   [
+    "sommers",
+    -1.8
+   ],
+   [
+    "cerca OP18-093 da primo",
+    -5.0
+   ]
+  ],
+  "best1": "pulisci",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca OP18-084 da primo",
+     0.2
+    ],
+    [
+     "pulisci",
+     -0.8
+    ],
+    [
+     "cercatori",
+     -1.8
+    ]
+   ]
+  },
+  "best2": "cerca OP18-084 da primo",
+  "final": "cerca OP18-084 da primo"
+ },
+ "confirm": {
+  "name": "cerca OP18-084 da primo",
+  "against": "cerca EB05-021 da primo",
+  "n": 1000,
+  "changed": 32,
+  "diff": -0.6,
+  "low": -1.9,
+  "high": 0.7,
+  "p": 0.366
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "prova/OP18-060/OP09-042": "464f03863440",
+  "giro2/OP18-060/OP09-042": "0a8fe6ce4f40",
+  "risposta/OP18-060/OP09-042": "9dffdb7bfd9b"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
