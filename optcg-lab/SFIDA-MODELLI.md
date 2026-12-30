@@ -49,3 +49,13 @@ Richiesta dell'utente (30 dicembre 2026): finiti i piani, creare il modello nuov
 - **I piani qui quasi non contano.** Nel mondo c'è un solo bot per ciascuno dei Leader dei quattro piani confermati: in un'estrazione di prova l'incrocio giusto capita in una partita su 3.000. La sfida misura quindi rete e pianificatore; quanto valgono i piani lo dice la loro prova (`NOTTE.md`). Scritto prima di giocare, perché nessuno legga il risultato della sfida come un giudizio sui piani.
 
 **Partenza (30 dicembre, 12:30 UTC).** L'utente ha dato il sì, G è arrivata intatta (somma `dd45d5e90defcce2`). Seme estratto ora, in `misure/cento/coppie.json`. Sette parti, una per computer: `misure/cento/parte-P.jsonl`. Si conta una volta sola, quando ci sono tutte.
+
+## Esito (30 dicembre 2026, 14:36 UTC): il nuovo vince, dimostrato
+
+3.000 partite in 1.500 coppie, 0 errori, contate una volta sola: **53,2% (52,1-54,3)**. Si adotta (almeno 51%) ed è più forte in modo dimostrato. `misure/cento/esito.txt`.
+
+- Stesso mazzo in mano al nuovo e al vecchio (`cento_gruppi.py`): con i dieci mazzi principali 52,4% (51,0-53,8), con gli altri 53,5% (52,6-54,4). Nessun gruppo più debole, quindi il freno non scatta. Fra due dei dieci, 120 coppie: 50,4% (45,9-55,0), non si sa.
+- Nessun Leader da solo ha una differenza che regga alla correzione per 78 Leader (30-90 coppie l'uno).
+- **Contro chi**: i vecchi erano il bot del sito del 30 dicembre mattina (8 modi). Il sito giocava già al livello dello sparring al massimo: contro quello, il pilota nuovo con la rete W aveva fatto 51,4% (49,3-53,5), non dimostrato. Il salto rispetto a ieri sera è quindi più piccolo di 3,2 punti e non è misurato.
+- Il nuovo guarda 4,06 volte più posizioni. I piani non c'entrano: nessuna partita aveva il suo incrocio.
+- **Adozione**: rete G subito ai bot del mondo e allo sparring; W resta conservata. Il pilota nuovo **non ancora** nel mondo: pensa 2,33 volte più di quello di adesso, un giro da 34 minuti ne prenderebbe circa 80 e non starebbe nell'ora. Meno partite, giri più radi o pilota di adesso: decide l'utente.
