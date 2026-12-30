@@ -1520,5 +1520,157 @@
   },
   "best3": "cerca-EB05-052-secondo",
   "final": "cerca-EB05-052-secondo"
+ },
+ "OP13-001/EB05-010": {
+  "round1": [
+   [
+    "curva-franky",
+    0.8
+   ],
+   [
+    "zoro-prima",
+    -0.2
+   ],
+   [
+    "cercatori",
+    -0.8
+   ],
+   [
+    "cerca-OP13-027-secondo",
+    -1.2
+   ],
+   [
+    "cerca-OP01-016-primo",
+    -1.5
+   ],
+   [
+    "corsa",
+    -1.8
+   ],
+   [
+    "pulisci",
+    -2.5
+   ],
+   [
+    "cerca-ST31-005-secondo",
+    -2.5
+   ],
+   [
+    "cerca-ST21-003-secondo",
+    -2.5
+   ],
+   [
+    "cerca-ST31-005-primo",
+    -2.8
+   ],
+   [
+    "difendi",
+    -3.2
+   ]
+  ],
+  "best1": "curva-franky",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "zoro-prima",
+     0.8
+    ],
+    [
+     "cercatori",
+     -1.0
+    ],
+    [
+     "curva-franky",
+     -1.8
+    ]
+   ]
+  },
+  "best2": "zoro-prima",
+  "round3": {
+   "theirs": "prendi",
+   "mine": [
+    [
+     "curva-franky",
+     0.2
+    ],
+    [
+     "zoro-prima",
+     -0.5
+    ],
+    [
+     "cercatori",
+     -4.0
+    ]
+   ]
+  },
+  "best3": "curva-franky",
+  "final": "curva-franky"
+ },
+ "EB05-010/OP13-001": {
+  "round1": [
+   [
+    "linlin-shanks",
+    -0.5
+   ],
+   [
+    "mano-52",
+    -1.0
+   ],
+   [
+    "prendi",
+    -1.0
+   ],
+   [
+    "robin-52",
+    -1.5
+   ],
+   [
+    "corsa",
+    -4.2
+   ],
+   [
+    "pulisci",
+    -4.2
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "curva-franky",
+   "mine": [
+    [
+     "prendi",
+     2.5
+    ],
+    [
+     "mano-52",
+     -1.2
+    ],
+    [
+     "linlin-shanks",
+     -4.5
+    ]
+   ]
+  },
+  "best2": "prendi",
+  "round3": {
+   "theirs": "zoro-prima",
+   "mine": [
+    [
+     "mano-52",
+     1.2
+    ],
+    [
+     "prendi",
+     0.5
+    ],
+    [
+     "linlin-shanks",
+     -3.2
+    ]
+   ]
+  },
+  "best3": "mano-52",
+  "final": "mano-52"
  }
 }
