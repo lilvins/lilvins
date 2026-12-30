@@ -136,6 +136,21 @@ Quella prova usava il bot a 8 modi. Qui si chiede se i piani reggono **al livell
 - Un conto solo, a partite finite. Il guadagno riguarda questi cinque incroci e non il bot in generale.
 - Se reggono, entrano nel bot nuovo della sfida 100 contro 100 per i loro incroci.
 
+**Esito (10:15 UTC): reggono.** 1.000 coppie di partite, 0 errori, contate una volta sola. I cinque insieme: **+9,4 punti** (6,2–12,6). Uno per uno (`misure/notte/piani-max-esito.txt`):
+
+| Chi gioca | Contro | Vittorie senza → col piano | Punti | |
+|---|---|---|---|---|
+| OP09-081 | OP11-022 | 12,5% → 26,5% | +14,0 (6,8–21,2) | confermato |
+| OP16-080 | OP14-041 | 47,5% → 61,0% | +13,5 (4,3–22,7) | confermato |
+| OP09-081 | OP14-041 | 15,5% → 27,5% | +12,0 (4,3–19,7) | confermato |
+| OP17-058 | OP11-022 | 81,5% → 88,5% | +7,0 (1,3–12,7) | confermato |
+| OP18-079 | OP09-042 | 39,0% → 39,5% | +0,5 (−6,6–7,6) | **non regge a questo livello** |
+
+- È il primo pezzo della notte che regge su partite nuove e al livello massimo: **in questi quattro incroci il bot col piano batte nettamente lo stesso bot senza**. Non dice niente sugli altri incroci.
+- Quello caduto era l'unico fra i dieci mazzi principali: lì la notte non ha trovato nessun piano che aiuti.
+- Tutti e quattro hanno per avversario OP11-022 o OP14-041. La chat dei matchup non ha visto errori gravi dei bot con quei due mazzi, ma ha letto solo quattro partite: un difetto non è escluso. Contro persone non è misurato.
+- I quattro entrano nel bot nuovo della sfida 100 contro 100.
+
 ## Proposta: allenare la rete molto di più (da decidere con l'utente, niente è partito)
 
 Tutto l'allenamento per self-play fatto finora sono circa 490 giri da 65.000 decisioni: **33 milioni di decisioni**, 190.000 partite, su un computer da 4 processori (circa 1,5 milioni l'ora). Le ultime corse non miglioravano più, e in un giro solo il 6% circa del segnale era utile, il resto rumore (`STATO.md`). L'ipotesi: con giri molto più grandi il rumore cala e la rete riprende a crescere.

@@ -36,3 +36,9 @@ Richiesta dell'utente (30 dicembre 2026): finiti i piani, creare il modello nuov
 **6. Sul sito.** Pagina della sfida: punteggio delle due squadre, classifica dei 200, le partite da rivedere, i mazzi dove il nuovo migliora e dove peggiora (corretti per il numero di mazzi).
 
 **Stato** (30 dicembre, 02:40 UTC): studio unito e chiuso. Mancano i piani confermati dei 45 incroci e l'allenamento. Le reti dello studio hanno battuto W di poco o per niente: che il nuovo sia più forte non è scontato.
+
+**Stato aggiornato (30 dicembre, 10:20 UTC), prima di ogni partita della sfida.** Che cosa c'è nel modello nuovo:
+- **Pianificatore**: quello dell'esame (`misure/notte/esame.spec.json`): 51,4% (49,3–53,5) contro lo sparring al massimo, 54,4% (51,8–57,0) contro il bot del mondo, che è il bot dei vecchi.
+- **Piani**: i quattro confermati due volte (`NOTTE.md`), solo nei loro incroci. Nessuno dei 90 provati fra i dieci mazzi principali. Se la chat dei matchup ne conferma altri prima dell'inizio, entrano con la stessa regola: confermati su partite nuove e poi al livello massimo.
+- **Rete**: G, la migliore dello studio. Niente allenamento sulle partite coi piani: insegnerebbero troppo poco (`bacheca/studio.md`, punto D). G deve arrivare ai computer che giocano dall'archivio privato del sito: serve il sì dell'utente. Se dice di no si gioca con W e lo si scrive.
+- **Il calcolo non è pari**: i nuovi pensano circa 3,8 volte di più. Va scritto accanto al risultato.
