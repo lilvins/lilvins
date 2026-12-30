@@ -8,7 +8,7 @@
 import collections, itertools, json, math, os, random, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 WHO = "OP09-042 OP17-039 OP18-021 ST10-002 OP15-058 OP18-060 OP13-001 OP14-001 EB05-010 OP18-079 ST38-001 OP05-098".split() # the ten of share.json, and two played a lot today that are not among them
-PAIRS = list(itertools.combinations(WHO, 2))
+PAIRS = [tuple(x.split("/")) for x in open(os.environ["ONLY"]).read().split()] if "ONLY" in os.environ else list(itertools.combinations(WHO, 2)) # ONLY=FILE: just these, A/B one a line
 
 def jobs(seed, games, part, done=None):
     field = json.load(open(HERE + "/field.json")); p, of = map(int, part.split("/")); have = set()
