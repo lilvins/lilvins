@@ -11,3 +11,5 @@ Durata circa 2 ore e 50 minuti con 4 processi (processore senza AMX: rete a 8 bi
   Leader (un lato o l'altro): EB05-010 55 (60), OP09-042 53 (68), OP13-001 45 (60), OP14-001 55 (104), OP15-058 48 (80), OP17-039 50 (80), OP18-021 49 (80), OP18-060 47 (108), OP18-079 57 (92), ST10-002 51 (68)
 scored [a, b], somma dei 4 processi: [2538111, 1528100]
 Giocata dopo l'unione del ramo comune (ff3791f); 16 partite di prova identiche a prima. Durata 1 ora e 10.
+## esame parte 10/12 (787accd, PAR=10): 96 righe (non 100: il mod 48 dà 4 blocchi in meno), errori 0, mai ripartita
+scored [a, b], somma dei 4 processi: [1482040, 609336]
