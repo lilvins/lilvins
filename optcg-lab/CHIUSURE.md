@@ -40,3 +40,9 @@ Non basta una regola su Linlin: sulle prime 28 scelte con l'avversario a 1 o 2 V
 - Le partite intere previste in caso di successo non si giocano.
 
 **Il caso di Linlin con le altre correzioni che esistono già** (mossa 201, solo per capire, non è una prova): `effect=4` e `effect=4,late=6` si prendono la Vita per sé 4 volte su 4; `turns=2`, `3` e `5` (la prova "guarda troppo vicino" della chat principale) 12 su 12. `turns=2,kill=48,branch=12` toglie la Vita all'avversario e attacca il Leader 2 volte su 4. Guardare più avanti quindi non basta: serve anche provare le risposte agli effetti.
+
+# La combinazione: chiusure più due turni avanti (scritto il 30 dicembre 2026, 22:35 UTC, prima di giocare)
+
+Chiesta dall'utente ("Prova la combinazione"), prima della lista di Spritz. Da qui in poi valgono la rete di adesso (G; Spritz con la sua, S2) e la regola "ogni partita col bot più forte": gioca sempre il bot che pianifica, dalle due parti.
+
+**Passo 1, verifica corta.** La mossa 201 di `241df2f163771f8f`, 32 semi, quattro bot: quello del mondo, `turns=2`, `turns=2,kill=48,branch=12`, e lo stesso con `last=48`. Si conta quante volte toglie la Vita all'avversario e attacca il Leader con almeno 3 dei 5 attacchi. La combinazione migliore va al passo 2 se lo fa almeno 16 volte su 32; con 8 o meno ci si ferma e si cerca perché; in mezzo si va avanti dicendolo.
