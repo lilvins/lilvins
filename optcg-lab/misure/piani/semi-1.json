@@ -1,5 +1,14 @@
 {
+ "OP13-001_OP14-001.base": "a703bd5f1ec9c126",
+ "OP14-001_EB05-010.base": "59165e2d76d94d76",
+ "OP15-058_EB05-010.base": "f29db4abbaa686b2",
+ "OP15-058_OP18-060.base": "cdffc90790ad4b96",
  "OP17-039_EB05-010.base": "d2099745a2409cfd",
  "OP17-039_OP18-021.base": "79a258749c46f551",
- "OP17-039_OP18-060.base": "6bc683f1716ea376"
+ "OP17-039_OP18-060.base": "6bc683f1716ea376",
+ "OP18-021_OP14-001.base": "5e7f8313e26ac631",
+ "OP18-021_OP15-058.base": "3728e7bbe45f0c21",
+ "OP18-060_OP14-001.base": "db2eff1eb7099219",
+ "ST10-002_OP14-001.base": "c63aac4d2bb1d539",
+ "ST10-002_OP15-058.base": "19c8f701e8493df5"
 }
