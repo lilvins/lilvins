@@ -1,0 +1,1014 @@
+{
+ "hero": "EB05-010",
+ "foe": "OP18-079",
+ "base": {
+  "n": 1000,
+  "win": 54.7,
+  "first": 42.4,
+  "second": 67.0
+ },
+ "start": {
+  "go": "second",
+  "diff": -22.5,
+  "low": -26.6,
+  "high": -18.4,
+  "n": 2000,
+  "win": 52.0,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": -24.6,
+   "low": -30.4,
+   "high": -18.8
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP17-109",
+  "second": "tieni la mano con EB05-050; vale meno con EB05-057"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "Cerca, OP17-109, EB05-055, EB05-016 con EB05-055, OP17-022. T1: EB05-050 o OP13-113 → T3: OP17-109 → T5: EB05-055 o EB05-052 → T7: EB05-016 → T9: EB05-055 o OP17-114 → T11: OP17-022 o OP17-112",
+    "plan": [
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12
+      }
+     },
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-022": 12,
+       "put:OP17-112": 9
+      }
+     }
+    ],
+    "diff": 2.0,
+    "low": -5.1,
+    "high": 9.1,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "La curva che gioca oggi: niente (41%) → OP17-109 (60%) → EB05-055 (73%) → EB05-016 + EB05-055 (17%) → OP17-114 (18%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-031 al turno 4 o 5, poi EB05-016. T3: OP17-109 → T5: OP18-031 o EB05-055 → T7: EB05-016",
+    "plan": [
+     {
+      "say": "18-031 al turno 4 o 5, poi EB05-016",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "18-031 al turno 4 o 5, poi EB05-016",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-031": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "18-031 al turno 4 o 5, poi EB05-016",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12
+      }
+     }
+    ],
+    "diff": 0.0,
+    "low": -7.5,
+    "high": 7.5,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: attacca più spesso i Personaggi girati. Perché: il Leader rialza un attaccante a turno: può togliere un corpo e colpire lo stesso",
+  "today": [
+   [
+    [
+     "niente",
+     41,
+     39
+    ],
+    [
+     "EB05-050",
+     32,
+     42
+    ],
+    [
+     "OP13-113",
+     27,
+     48
+    ]
+   ],
+   [
+    [
+     "OP17-109",
+     60,
+     49
+    ],
+    [
+     "niente",
+     39,
+     33
+    ],
+    [
+     "OP13-113",
+     1,
+     50
+    ]
+   ],
+   [
+    [
+     "EB05-055",
+     73,
+     45
+    ],
+    [
+     "EB05-052",
+     13,
+     33
+    ],
+    [
+     "EB05-052 + OP13-113",
+     3,
+     6
+    ]
+   ],
+   [
+    [
+     "EB05-016 + EB05-055",
+     17,
+     45
+    ],
+    [
+     "EB05-052 + OP17-109",
+     9,
+     40
+    ],
+    [
+     "EB05-055",
+     8,
+     39
+    ]
+   ],
+   [
+    [
+     "OP17-114",
+     18,
+     42
+    ],
+    [
+     "EB05-055 + OP17-109",
+     6,
+     48
+    ],
+    [
+     "OP16-119",
+     5,
+     24
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: niente (35%) → EB05-052 (51%) → EB05-016 + EB05-055 (35%) → EB05-055 + OP17-109 (27%) → OP17-022 (42%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "Cerca, OP17-109, EB05-055, EB05-016 con EB05-055, OP17-022. T2: EB05-050 o OP13-113 → T4: EB05-052 o OP17-109 → T6: EB05-016 o EB05-055 → T8: EB05-055 o EB05-016 → T10: OP17-022 o OP17-112",
+    "plan": [
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "Cerca, 17-109, EB05-055, EB05-016 con EB05-055, 17-022",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-022": 12,
+       "put:OP17-112": 9
+      }
+     }
+    ],
+    "diff": -1.0,
+    "low": -8.9,
+    "high": 6.9,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP18-031 al turno 4 o 5, poi EB05-016. T4: OP18-031 o OP17-109 → T6: EB05-016 o EB05-055 → T8: EB05-055",
+    "plan": [
+     {
+      "say": "18-031 al turno 4 o 5, poi EB05-016",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "18-031 al turno 4 o 5, poi EB05-016",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "18-031 al turno 4 o 5, poi EB05-016",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-055": 12
+      }
+     }
+    ],
+    "diff": -1.0,
+    "low": -8.2,
+    "high": 6.2,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: attacca più spesso i Personaggi girati. Perché: il Leader rialza un attaccante a turno: può togliere un corpo e colpire lo stesso",
+  "today": [
+   [
+    [
+     "niente",
+     35,
+     60
+    ],
+    [
+     "OP13-113",
+     23,
+     63
+    ],
+    [
+     "EB05-050",
+     16,
+     77
+    ]
+   ],
+   [
+    [
+     "EB05-052",
+     51,
+     67
+    ],
+    [
+     "OP17-109",
+     20,
+     75
+    ],
+    [
+     "OP13-113 + OP17-109",
+     7,
+     67
+    ]
+   ],
+   [
+    [
+     "EB05-016 + EB05-055",
+     35,
+     70
+    ],
+    [
+     "EB05-055",
+     26,
+     66
+    ],
+    [
+     "EB05-055 + OP13-031",
+     11,
+     62
+    ]
+   ],
+   [
+    [
+     "EB05-055 + OP17-109",
+     27,
+     80
+    ],
+    [
+     "EB05-016 + EB05-055",
+     13,
+     64
+    ],
+    [
+     "EB05-055",
+     7,
+     64
+    ]
+   ],
+   [
+    [
+     "OP17-022",
+     42,
+     73
+    ],
+    [
+     "OP17-112",
+     28,
+     71
+    ],
+    [
+     "OP17-114",
+     3,
+     57
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "Attacca più spesso i Personaggi girati",
+   "source": "piani-3",
+   "when": {
+    "leader": "EB05-010",
+    "foe": "OP18-079"
+   },
+   "lean": {
+    "board": 3
+   }
+  }
+ ],
+ "against": [
+  null,
+  null
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "EB05-055 mette Vite come Spandam e EB05-016 ne porta un'altra: si pareggia fino a OP17-022",
+   "say": "Cerca, OP17-109, EB05-055, EB05-016 con EB05-055, OP17-022",
+   "against": null,
+   "n": 400,
+   "diff": 0.5,
+   "low": -4.9,
+   "high": 5.9,
+   "p": 0.85666,
+   "first": {
+    "n": 200,
+    "diff": 2.0,
+    "low": -5.1,
+    "high": 9.1,
+    "p": 0.57976
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -8.9,
+    "high": 6.9,
+    "p": 0.80304
+   },
+   "entered": "EB05-050@1 32/32; OP13-113@1 30/30; OP17-109@3 58/54; EB05-055@5 70/69; EB05-052@5 22/22; EB05-016@7 64/44; EB05-055@9 36/40; OP17-114@9 40/26; OP17-022@11 46/28; OP17-112@11 29/29; EB05-050@2 32/32; OP13-113@2 41/41; EB05-052@4 58/58; OP17-109@4 32/28; EB05-016@6 56/46; EB05-055@6 76/76; EB05-055@8 60/60; EB05-016@8 23/22; OP17-022@10 49/40; OP17-112@10 32/34",
+   "valid": true
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "OP18-031 si gira al posto del Personaggio che una Vita di Spandam toglierebbe, e rialza un DON!!",
+   "say": "OP18-031 al turno 4 o 5, poi EB05-016",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -5.5,
+   "high": 4.5,
+   "p": 0.84489,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -7.5,
+    "high": 7.5,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -8.2,
+    "high": 6.2,
+    "p": 0.78598
+   },
+   "entered": "OP17-109@3 61/55; OP18-031@5 10/1; EB05-055@5 73/72; EB05-016@7 66/46; OP18-031@4 13/7; OP17-109@4 31/29; EB05-016@6 57/49; EB05-055@6 78/78; EB05-055@8 64/63",
+   "valid": true
+  },
+  {
+   "name": "due-tempi",
+   "round": "prova",
+   "why": "OP17-109 insieme a EB05-055 cambia una carta con tre e rimette una Vita: si allunga la partita a favore di chi ha OP17-022",
+   "say": "Al turno 8 o 9 EB05-055 con OP17-109",
+   "against": null,
+   "n": 400,
+   "diff": -1.0,
+   "low": -5.4,
+   "high": 3.4,
+   "p": 0.65933,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -6.5,
+    "high": 6.5,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -8.7,
+    "high": 4.7,
+    "p": 0.55599
+   },
+   "entered": "EB05-055@8-9 67/57; OP17-109@8-9 76/53",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Chi pesca al primo o secondo turno",
+   "say": "Da primo tieni solo mani con una fra OP17-109 EB05-050 OP13-113; da secondo con una fra EB05-050 OP17-109 OP13-113",
+   "against": null,
+   "n": 400,
+   "diff": -0.2,
+   "low": -3.2,
+   "high": 2.7,
+   "p": 0.86973,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -5.5,
+    "high": 2.5,
+    "p": 0.46738
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -3.4,
+    "high": 5.4,
+    "p": 0.65537
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Robin colpisce prima di Spandam se va secondo",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -5.2,
+   "low": -10.6,
+   "high": 0.1,
+   "p": 0.05666,
+   "first": {
+    "n": 200,
+    "diff": -7.5,
+    "low": -15.4,
+    "high": 0.4,
+    "p": 0.06119
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -11.2,
+    "high": 5.2,
+    "p": 0.47383
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "aspetta",
+   "round": "prova",
+   "why": "Le Vite di Spandam sono effetti: toglierle insieme col turno di OP17-022",
+   "say": "Fino al turno 8 non attaccare il Leader finché ha 3 o più Vite",
+   "against": null,
+   "n": 400,
+   "diff": -27.5,
+   "low": -33.5,
+   "high": -21.5,
+   "p": 0.0,
+   "first": {
+    "n": 200,
+    "diff": -21.5,
+    "low": -29.3,
+    "high": -13.7,
+    "p": 0.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -33.5,
+    "low": -42.8,
+    "high": -24.2,
+    "p": 0.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "Il Leader rialza un attaccante a turno: può togliere un corpo e colpire lo stesso",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": 5.0,
+   "low": 0.3,
+   "high": 9.7,
+   "p": 0.03753,
+   "first": {
+    "n": 200,
+    "diff": 5.0,
+    "low": -1.3,
+    "high": 11.3,
+    "p": 0.12152
+   },
+   "second": {
+    "n": 200,
+    "diff": 5.0,
+    "low": -2.2,
+    "high": 12.2,
+    "p": 0.17265
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "tieni-17-114",
+   "round": "prova",
+   "why": "8 DON!! per un 4000: in mano è un counter, nelle Vite entra gratis",
+   "say": "Non giocare OP17-114 dalla mano",
+   "against": null,
+   "n": 400,
+   "diff": -5.0,
+   "low": -8.7,
+   "high": -1.3,
+   "p": 0.00768,
+   "first": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -9.1,
+    "high": 2.1,
+    "p": 0.22245
+   },
+   "second": {
+    "n": 200,
+    "diff": -6.5,
+    "low": -10.9,
+    "high": -2.1,
+    "p": 0.00387
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-109-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 49%, senza il 32%, e oggi arriva solo nel 61% delle partite",
+   "say": "Da primo cerca OP17-109 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -1.0,
+   "low": -4.7,
+   "high": 2.7,
+   "p": 0.59364,
+   "first": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -9.3,
+    "high": 5.3,
+    "p": 0.59364
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP18-031-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 82%, senza il 65%, e oggi arriva solo nel 11% delle partite",
+   "say": "Da secondo cerca OP18-031 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -4.3,
+   "high": 3.3,
+   "p": 0.79672,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -8.6,
+    "high": 6.6,
+    "p": 0.79672
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-EB05-050-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 1 vince il 75%, senza il 62%, e oggi arriva solo nel 38% delle partite",
+   "say": "Da secondo cerca EB05-050 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 1.0,
+   "low": -2.3,
+   "high": 4.3,
+   "p": 0.55599,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 2.0,
+    "low": -4.7,
+    "high": 8.7,
+    "p": 0.55599
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "giro2",
+   "why": "Il Leader rialza un attaccante a turno: può togliere un corpo e colpire lo stesso",
+   "against": [
+    "lascia-i-personaggi",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.2,
+   "low": -4.7,
+   "high": 4.2,
+   "p": 0.91164
+  },
+  {
+   "name": "campo",
+   "round": "giro2",
+   "why": "Il Leader rialza un attaccante a turno: può togliere un corpo e colpire lo stesso",
+   "against": [
+    "lascia-i-personaggi",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -2.2,
+   "low": -6.9,
+   "high": 2.4,
+   "p": 0.34551
+  },
+  {
+   "name": "curva-1",
+   "round": "giro2",
+   "why": "EB05-055 mette Vite come Spandam e EB05-016 ne porta un'altra: si pareggia fino a OP17-022",
+   "against": [
+    "lascia-i-personaggi",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -9.0,
+   "low": -14.7,
+   "high": -3.3,
+   "p": 0.00195
+  },
+  {
+   "name": "cerca-EB05-050-secondo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 1 vince il 75%, senza il 62%, e oggi arriva solo nel 38% delle partite",
+   "against": [
+    "lascia-i-personaggi",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -2.0,
+   "low": -7.0,
+   "high": 3.0,
+   "p": 0.42851
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "Chi pesca al primo o secondo turno",
+   "against": [
+    "lascia-i-personaggi",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 0.8,
+   "low": -2.0,
+   "high": 3.5,
+   "p": 0.59034
+  },
+  {
+   "name": "campo",
+   "round": "giro3",
+   "why": "Il Leader rialza un attaccante a turno: può togliere un corpo e colpire lo stesso",
+   "against": [
+    null,
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -1.5,
+   "low": -5.7,
+   "high": 2.7,
+   "p": 0.47978
+  },
+  {
+   "name": "campo",
+   "round": "giro3",
+   "why": "Il Leader rialza un attaccante a turno: può togliere un corpo e colpire lo stesso",
+   "against": [
+    null,
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 2.2,
+   "low": -2.7,
+   "high": 7.2,
+   "p": 0.37532
+  },
+  {
+   "name": "curva-1",
+   "round": "giro3",
+   "why": "EB05-055 mette Vite come Spandam e EB05-016 ne porta un'altra: si pareggia fino a OP17-022",
+   "against": [
+    null,
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -6.5,
+   "low": -11.7,
+   "high": -1.3,
+   "p": 0.01515
+  },
+  {
+   "name": "cerca-EB05-050-secondo",
+   "round": "giro3",
+   "why": "in campo entro il suo turno 1 vince il 75%, senza il 62%, e oggi arriva solo nel 38% delle partite",
+   "against": [
+    null,
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 2.2,
+   "low": -2.6,
+   "high": 7.1,
+   "p": 0.36092
+  },
+  {
+   "name": "mano",
+   "round": "giro3",
+   "why": "Chi pesca al primo o secondo turno",
+   "against": [
+    null,
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -1.0,
+   "low": -3.9,
+   "high": 1.9,
+   "p": 0.50528
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": "campo",
+   "second": "campo"
+  },
+  "n": 1000,
+  "diff": -0.8,
+  "low": -3.8,
+  "high": 2.2,
+  "p": 0.59651
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-fc32b80a53d4",
+  "giro2": "p3-giro2-47dc48ec26f9",
+  "giro3": "p3-giro3-4b9397af980f",
+  "conferma": "p3-conferma-5563f6526fca",
+  "base": "p3-base-2b4cf029fe51"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}
