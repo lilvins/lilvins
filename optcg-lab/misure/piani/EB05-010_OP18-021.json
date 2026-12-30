@@ -1,0 +1,268 @@
+{
+ "hero": "EB05-010",
+ "foe": "OP18-021",
+ "base": {
+  "n": 1000,
+  "win": 42.5,
+  "first": 34.4,
+  "second": 50.6
+ },
+ "start": {
+  "go": "second",
+  "diff": -22.9,
+  "low": -26.9,
+  "high": -18.9
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -16.2,
+  "low": -21.9,
+  "high": -10.5
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 42.6,
+  "first": 31.2,
+  "second": 54.1,
+  "diff": -22.9,
+  "low": -26.9,
+  "high": -18.9,
+  "p": 2.55e-29,
+  "go": "second"
+ },
+ "keep": {
+  "first": "Nessuna carta sposta in modo chiaro; di meno con OP18-031 (-13 ±11).",
+  "second": "Piano: tieni solo con EB05-055. In mano vince di più con EB05-052 (+17 ±9), OP13-031 (+14 ±13)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (42%, vince 30%); turno 3: OP17-109 (59%, vince 37%); turno 5: EB05-052 (40%, vince 38%); turno 7: EB05-055 (28%, vince 39%); turno 9: OP17-114 (35%, vince 29%); turno 11: OP17-114 (18%, vince 24%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: EB05-050 (31%, vince 38%); turno 3: niente (38%, vince 30%); turno 5: EB05-055 (38%, vince 37%); turno 7: EB05-016+EB05-055 (19%, vince 43%); turno 9: EB04-058 (13%, vince 36%); turno 11: EB04-058 (16%, vince 36%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP13-113 (27%, vince 38%); turno 3: OP13-113 (2%, vince 44%); turno 5: OP17-109 (7%, vince 33%); turno 7: EB05-055+OP13-031 (11%, vince 34%); turno 9: EB05-055 (11%, vince 35%); turno 11: OP17-022 (12%, vince 61%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (37%, vince 47%); turno 4: EB05-052 (54%, vince 60%); turno 6: EB05-016+EB05-055 (30%, vince 60%); turno 8: OP17-114 (27%, vince 42%); turno 10: EB04-058 (16%, vince 44%); turno 12: OP17-022 (29%, vince 73%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP13-113 (21%, vince 57%); turno 4: OP17-109 (24%, vince 40%); turno 6: EB05-055 (28%, vince 46%); turno 8: EB05-055 (20%, vince 54%); turno 10: OP17-114 (15%, vince 54%); turno 12: EB04-058 (14%, vince 69%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB05-050 (19%, vince 54%); turno 4: OP13-113+OP17-109 (6%, vince 38%); turno 6: EB05-055+OP13-031 (14%, vince 61%); turno 8: EB04-058 (9%, vince 66%); turno 10: OP17-112 (9%, vince 72%); turno 12: OP17-114 (10%, vince 56%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "gloriosa",
+   "n": 400,
+   "changed": 76,
+   "diff": -2.2,
+   "low": -6.9,
+   "high": 2.4,
+   "p": 0.34,
+   "why": "EB05-052 da 6000 salva una Vita quando serve: da secondo in mano valeva +17. Da primo EB05-055"
+  },
+  {
+   "name": "robin-nami",
+   "n": 400,
+   "changed": 82,
+   "diff": -5.2,
+   "low": -9.7,
+   "high": -0.8,
+   "p": 0.0213,
+   "why": "EB05-016 porta EB05-055 gratis: due corpi da 6000 e una Vita nello stesso turno"
+  },
+  {
+   "name": "shanks",
+   "n": 400,
+   "changed": 38,
+   "diff": -1.8,
+   "low": -3.9,
+   "high": 0.4,
+   "p": 0.107,
+   "why": "OP17-022 appena si arriva a 10 DON!!: sdraia tutto e attacca subito; OP17-114 al suo posto vinceva poco"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -9.5,
+   "low": -13.7,
+   "high": -5.3,
+   "p": 8.87e-06,
+   "why": "Franky pesca ogni turno: la partita lunga è sua"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 60,
+   "diff": -0.5,
+   "low": -4.3,
+   "high": 3.3,
+   "p": 0.797,
+   "why": "Con 2 Vite o meno le mie Trigger giocano Personaggi gratis: farsi prendere le prime"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -6.8,
+   "low": -10.5,
+   "high": -3.0,
+   "p": 0.000473,
+   "why": "I suoi 7000 attaccano due volte coi suoi stage: tolti dal campo gli stage non servono"
+  },
+  {
+   "name": "cerca-EB05-052-secondo",
+   "n": 400,
+   "changed": 28,
+   "diff": 1.8,
+   "low": -1.1,
+   "high": 4.6,
+   "p": 0.222,
+   "why": "EB05-052 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-EB05-055-secondo",
+   "n": 400,
+   "changed": 32,
+   "diff": 0.2,
+   "low": -2.2,
+   "high": 2.7,
+   "p": 0.842,
+   "why": "EB05-055 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-EB05-016-secondo",
+   "n": 400,
+   "changed": 42,
+   "diff": -1.2,
+   "low": -4.8,
+   "high": 2.3,
+   "p": 0.493,
+   "why": "EB05-016 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-EB05-052-secondo",
+    1.8
+   ],
+   [
+    "cerca-EB05-055-secondo",
+    0.2
+   ],
+   [
+    "prendi",
+    -0.5
+   ],
+   [
+    "cerca-EB05-016-secondo",
+    -1.2
+   ],
+   [
+    "shanks",
+    -1.8
+   ],
+   [
+    "gloriosa",
+    -2.2
+   ],
+   [
+    "robin-nami",
+    -5.2
+   ],
+   [
+    "pulisci",
+    -6.8
+   ],
+   [
+    "corsa",
+    -9.5
+   ]
+  ],
+  "best1": "cerca-EB05-052-secondo",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-EB05-052-secondo",
+     2.5
+    ],
+    [
+     "cerca-EB05-055-secondo",
+     1.5
+    ],
+    [
+     "prendi",
+     1.0
+    ]
+   ]
+  },
+  "best2": "cerca-EB05-052-secondo",
+  "round3": {
+   "theirs": "cerca-EB02-035-primo",
+   "mine": [
+    [
+     "cerca-EB05-055-secondo",
+     0.2
+    ],
+    [
+     "cerca-EB05-052-secondo",
+     -1.0
+    ],
+    [
+     "prendi",
+     -2.2
+    ]
+   ]
+  },
+  "best3": "cerca-EB05-055-secondo",
+  "final": "cerca-EB05-055-secondo"
+ },
+ "confirm": {
+  "name": "cerca-EB05-055-secondo",
+  "against": "cerca-EB02-035-primo",
+  "n": 1000,
+  "changed": 30,
+  "diff": -0.2,
+  "low": -2.1,
+  "high": 1.7,
+  "p": 0.84
+ },
+ "state": "conferma",
+ "seeds": {
+  "base/OP18-021/EB05-010": "6d33797d026d",
+  "prova/EB05-010/OP18-021": "ad6030bcf4f1",
+  "cardini/EB05-010/OP18-021": "3303ea744c56",
+  "giro2/EB05-010/OP18-021": "c15883a9ec81",
+  "giro3/EB05-010/OP18-021": "fffa8e0cb0e6",
+  "risposta/EB05-010/OP18-021": "8ff3800a4674"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

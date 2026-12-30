@@ -1,0 +1,221 @@
+{
+ "hero": "OP18-021",
+ "foe": "EB05-010",
+ "base": {
+  "n": 1000,
+  "win": 57.5,
+  "first": 49.4,
+  "second": 65.6
+ },
+ "start": {
+  "go": "second",
+  "diff": -22.9,
+  "low": -26.9,
+  "high": -18.9
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -16.2,
+  "low": -21.9,
+  "high": -10.5
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 57.4,
+  "first": 45.9,
+  "second": 68.8,
+  "diff": -22.9,
+  "low": -26.9,
+  "high": -18.9,
+  "p": 2.55e-29,
+  "go": "second"
+ },
+ "keep": {
+  "first": "Piano: tieni solo con EB02-035. In mano vince di più con EB02-035 (+19 ±10); di meno con OP18-034 (-11 ±9).",
+  "second": "Nessuna carta sposta in modo chiaro."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (56%, vince 49%); turno 3: OP18-061 (45%, vince 52%); turno 5: EB02-035 (45%, vince 60%); turno 7: OP18-027+OP18-034+OP18-061 (15%, vince 65%); turno 9: OP18-118 (11%, vince 42%); turno 11: OP18-027 (20%, vince 49%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: EB02-017 (43%, vince 51%); turno 3: niente (28%, vince 46%); turno 5: OP18-027 (11%, vince 41%); turno 7: OP18-027+OP18-034 (15%, vince 47%); turno 9: OP18-027 (10%, vince 49%); turno 11: EB02-061 (12%, vince 65%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-069 (1%, vince 43%); turno 3: EB02-017 (11%, vince 46%); turno 5: OP18-027+OP18-061 (9%, vince 47%); turno 7: EB02-035+OP18-034 (13%, vince 54%); turno 9: OP18-027+OP18-034 (8%, vince 62%); turno 11: OP18-061 (8%, vince 44%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP18-061 (53%, vince 65%); turno 4: PRB02-005 (27%, vince 66%); turno 6: EB02-035+OP18-034 (37%, vince 70%); turno 8: OP18-027+OP18-034 (18%, vince 65%); turno 10: OP18-027 (19%, vince 69%); turno 12: OP18-027 (22%, vince 65%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB02-017 (24%, vince 67%); turno 4: niente (13%, vince 63%); turno 6: OP18-027+OP18-034 (14%, vince 62%); turno 8: EB02-035+OP18-034 (8%, vince 62%); turno 10: EB02-061 (11%, vince 62%); turno 12: EB02-061 (18%, vince 75%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (14%, vince 65%); turno 4: OP18-031 (12%, vince 73%); turno 6: OP18-027+OP18-034+OP18-061 (9%, vince 80%); turno 8: OP18-027+OP18-034+OP18-061 (7%, vince 76%); turno 10: OP18-118 (10%, vince 67%); turno 12: OP18-118 (11%, vince 30%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "sanji-pudding",
+   "n": 400,
+   "changed": 88,
+   "diff": -3.0,
+   "low": -8.6,
+   "high": 2.6,
+   "p": 0.292,
+   "why": "EB02-035 al terzo turno: 7000 contro i suoi 6000, valeva +18 in mano da primo"
+  },
+  {
+   "name": "mano-sanji",
+   "n": 400,
+   "changed": 75,
+   "diff": -1.2,
+   "low": -6.7,
+   "high": 4.2,
+   "p": 0.653,
+   "why": "Solo mano e ricerche, per separarle dalla curva"
+  },
+  {
+   "name": "luffy-6",
+   "n": 400,
+   "changed": 18,
+   "diff": -2.2,
+   "low": -4.3,
+   "high": -0.2,
+   "p": 0.0275,
+   "why": "EB02-061 entra con rapidità, si rialza e riprende una Vita: con 3 Vite o meno chiude"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -5.5,
+   "low": -10.6,
+   "high": -0.4,
+   "p": 0.0344,
+   "why": "Se batto i suoi Personaggi il Leader si rimette una Vita: attaccare il Leader e lasciarli stare"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 99,
+   "diff": -2.5,
+   "low": -7.3,
+   "high": 2.3,
+   "p": 0.307,
+   "why": "Il contrario della corsa: la Vita la rimette una volta per turno, ma i corpi li perde"
+  },
+  {
+   "name": "squalo",
+   "n": 400,
+   "changed": 18,
+   "diff": -0.5,
+   "low": -2.5,
+   "high": 1.5,
+   "p": 0.618,
+   "why": "OP18-076 presto contro attacchi da 6000 e 7000"
+  },
+  {
+   "name": "cerca-EB02-035-primo",
+   "n": 400,
+   "changed": 28,
+   "diff": -0.2,
+   "low": -3.7,
+   "high": 3.2,
+   "p": 0.887,
+   "why": "EB02-035 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-EB02-035-primo",
+    -0.2
+   ],
+   [
+    "squalo",
+    -0.5
+   ],
+   [
+    "mano-sanji",
+    -1.2
+   ],
+   [
+    "luffy-6",
+    -2.2
+   ],
+   [
+    "pulisci",
+    -2.5
+   ],
+   [
+    "sanji-pudding",
+    -3.0
+   ],
+   [
+    "corsa",
+    -5.5
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "cerca-EB05-052-secondo",
+   "mine": [
+    [
+     "cerca-EB02-035-primo",
+     1.8
+    ],
+    [
+     "squalo",
+     0.5
+    ],
+    [
+     "mano-sanji",
+     -5.5
+    ]
+   ]
+  },
+  "best2": "cerca-EB02-035-primo",
+  "final": "cerca-EB02-035-primo"
+ },
+ "confirm": {
+  "name": "cerca-EB02-035-primo",
+  "against": "cerca-EB05-055-secondo",
+  "n": 1000,
+  "changed": 32,
+  "diff": -0.6,
+  "low": -2.9,
+  "high": 1.7,
+  "p": 0.604
+ },
+ "state": "conferma",
+ "seeds": {
+  "base/OP18-021/EB05-010": "6d33797d026d",
+  "prova/OP18-021/EB05-010": "9bc769dcc6de",
+  "cardini/OP18-021/EB05-010": "cd8c864ee84c",
+  "giro2/OP18-021/EB05-010": "ce1f160bad4d",
+  "risposta/OP18-021/EB05-010": "fccd70cf0e1c"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
