@@ -462,5 +462,155 @@
   },
   "best3": "cerca-OP17-109-primo",
   "final": "cerca-OP17-109-primo"
+ },
+ "OP18-021/OP18-060": {
+  "round1": [
+   [
+    "cerca-EB02-035-primo",
+    -0.2
+   ],
+   [
+    "squalo",
+    -0.5
+   ],
+   [
+    "prendi",
+    -1.0
+   ],
+   [
+    "cerca-EB02-035-secondo",
+    -1.0
+   ],
+   [
+    "curva-27",
+    -1.2
+   ],
+   [
+    "cerca-OP18-027-primo",
+    -2.2
+   ],
+   [
+    "corsa",
+    -4.0
+   ],
+   [
+    "sanji-pudding",
+    -5.5
+   ],
+   [
+    "mano-sanji",
+    -7.2
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "cerca-OP18-084-secondo",
+   "mine": [
+    [
+     "squalo",
+     0.2
+    ],
+    [
+     "prendi",
+     -0.8
+    ],
+    [
+     "cerca-EB02-035-primo",
+     -1.8
+    ]
+   ]
+  },
+  "best2": "squalo",
+  "final": "squalo"
+ },
+ "OP18-060/OP18-021": {
+  "round1": [
+   [
+    "cerca-OP18-084-secondo",
+    2.5
+   ],
+   [
+    "prendi",
+    1.0
+   ],
+   [
+    "cercatori",
+    0.5
+   ],
+   [
+    "difendi",
+    0.0
+   ],
+   [
+    "cerca-OP18-097-primo",
+    -0.5
+   ],
+   [
+    "cerca-OP18-119-secondo",
+    -0.8
+   ],
+   [
+    "cerca-OP18-119-primo",
+    -1.0
+   ],
+   [
+    "sommers-tardi",
+    -1.5
+   ],
+   [
+    "cerca-OP18-093-primo",
+    -1.8
+   ],
+   [
+    "cerca-OP18-084-primo",
+    -2.0
+   ],
+   [
+    "curva-83",
+    -3.2
+   ],
+   [
+    "corsa",
+    -7.2
+   ]
+  ],
+  "best1": "cerca-OP18-084-secondo",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-OP18-084-secondo",
+     1.2
+    ],
+    [
+     "cercatori",
+     0.2
+    ],
+    [
+     "prendi",
+     -1.0
+    ]
+   ]
+  },
+  "best2": "cerca-OP18-084-secondo",
+  "round3": {
+   "theirs": "squalo",
+   "mine": [
+    [
+     "cercatori",
+     1.2
+    ],
+    [
+     "cerca-OP18-084-secondo",
+     0.2
+    ],
+    [
+     "prendi",
+     -0.5
+    ]
+   ]
+  },
+  "best3": "cercatori",
+  "final": "cercatori"
  }
 }
