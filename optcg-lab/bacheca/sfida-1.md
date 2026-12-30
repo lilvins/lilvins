@@ -2,3 +2,4 @@
 - 12:31 UTC partita la parte 1 di 7 (cento.py play 1/7, rete W contro G, somma dd45d5e90defcce2, PAR=10)
 - 13:51 UTC consegnata la parte 1/7: 430 righe, errori 0, 81 minuti, misure/cento/parte-1.jsonl; partita la parte 1/7 dei 128 modi (PAR=4)
 - 15:05 UTC consegnata la parte 1/7 dei 128 modi: 64 righe, errori 0, 73 minuti in due riprese (un processo chiuso per memoria, 16 partite rigiocate), scored [a, b] [1921823, 369069], misure/notte/modi128-1.jsonl.gz
+- 15:11 UTC sei-don parte 1 fermata perché superata: righe tenute in misure/notte/sei-don-1.jsonl (4), da non contare
