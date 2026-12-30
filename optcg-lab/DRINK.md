@@ -40,22 +40,22 @@ Scritte dopo un solo setaccio: la lista più vicina alla media di ognuno dei 108
 
 ## Risultati delle prove (30 dicembre 2026)
 
-**Setaccio, sola rete.** 108 Leader, poi 166 liste del campo e 460 varianti mie: circa 27.000 partite. Serve a scartare, non a dire quanto è forte un mazzo.
+**Setaccio, sola rete.** 108 Leader, poi 166 liste del campo e 460 varianti mie: circa 35.000 partite. Serve a scartare, non a dire quanto è forte un mazzo.
 
 **Prova col pilota del mondo**, 40 partite a lista contro i primi 32, stesse mescolate (intervallo al 95%, non corretto per le 8 liste):
 
 | Lista | Vinte |
 |---|---|
-| Enel OP05-098, mia | 65,8% [50,7–80,9] |
-| Rocks OP17-039, la lista migliore della maratona | 63,2% [48,5–77,8] |
+| Enel OP05-098, mia | 62,5% [46,8–78,2] |
+| Rocks OP17-039, la lista migliore della maratona | 60,0% [44,8–75,2] |
 | Spandam OP18-079, mia | 60,0% [40,4–79,6] |
-| Buggy OP09-042, la lista che ha vinto la maratona | 55,3% [37,1–73,5] |
+| Buggy OP09-042, la lista che ha vinto la maratona | 52,5% [34,4–70,6] |
 | Bonney EB04-001 | 47,5% [34,2–60,8] |
 | Sabo OP13-004 | 45,0% [29,3–60,7] |
 | Robin EB05-010 | 45,0% [29,3–60,7] |
 | Luffy OP13-001, mia | 37,5% [20,3–54,7] |
 
-I numeri sono stati letti a 317 partite su 320: ultime tre escluse dalla tabella, la scelta non dipende da quelle.
+Nessun intervallo sta tutto sopra il 50%: la prova ha scelto, non ha dimostrato.
 
 **Che cosa è andato peggio del previsto**
 - **Hancock EB05-028, l'idea su cui contavo di più, non funziona.** Mani da 9 carte se ne vedono tante, eppure ogni copia ha tolto circa un punto in Rocks e in Crocodile.
