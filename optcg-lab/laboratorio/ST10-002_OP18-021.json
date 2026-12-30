@@ -1021,7 +1021,585 @@
    }
   ]
  },
- "piano-lascia": {
+ "piano-tutti-attacchi": {
+  "plan": [
+   {
+    "say": "only the Leader is attacked",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021"
+    },
+    "lean": {
+     "board": -14
+    }
+   },
+   {
+    "say": "and the turn does not end while somebody can still hit it",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "canAttack": true
+    },
+    "lean": {
+     "pass": -9
+    }
+   },
+   {
+    "say": "the ramp of the Leader, when there is one",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021"
+    },
+    "lean": {
+     "act:ST10-002": 20
+    }
+   },
+   {
+    "say": "searchers look for Zoro-Juurou first, if he is not here yet",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "lacks": [
+      "OP05-067"
+     ],
+     "turnMax": 5
+    },
+    "lean": {
+     "take:OP05-067": 12,
+     "take:EB04-007": 7
+    }
+   },
+   {
+    "say": "then for the 7-cost Zoro",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "lacks": [
+      "EB04-007"
+     ]
+    },
+    "lean": {
+     "take:EB04-007": 9
+    }
+   },
+   {
+    "say": "no 10-cost Luffy while Franky has more than 2 Life, without Robin",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeLife": 3,
+     "lacks": [
+      "EB05-033"
+     ]
+    },
+    "lean": {
+     "put:OP05-119": -16
+    }
+   },
+   {
+    "say": "no 10-cost Luffy while Franky stays on 6 DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeLife": 3,
+     "foeDonMax": 6
+    },
+    "lean": {
+     "put:OP05-119": -16
+    }
+   },
+   {
+    "say": "against 7 or more DON!!: the 10-cost Luffy, the DON!! of the Leader, Robin at once",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     }
+    },
+    "lean": {},
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 22
+    }
+   },
+   {
+    "say": "everybody attacks first, then he comes down",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "active": {
+      "min": 10
+     },
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-119": 22
+    }
+   },
+   {
+    "say": "Robin before the DON!! that would switch her off",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 1,
+      "behind": 6
+     },
+     "foeDonMax": 7
+    },
+    "lean": {
+     "put:EB05-033": 20
+    }
+   },
+   {
+    "say": "Robin as soon as she works",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "max": 4,
+      "behind": 6
+     }
+    },
+    "lean": {
+     "put:EB05-033": 10
+    }
+   },
+   {
+    "say": "keep a hand with a searcher or with Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false
+    },
+    "lean": {},
+    "keep": [
+     "OP01-016",
+     "EB04-002",
+     "OP05-067"
+    ]
+   },
+   {
+    "say": "turn 1: a searcher",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 1,
+     "turnMax": 1
+    },
+    "lean": {
+     "put:OP01-016": 14,
+     "put:EB04-002": 13
+    }
+   },
+   {
+    "say": "turn 2: 6000 at the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader"
+     ],
+     "power": 6000,
+     "by": 17
+    }
+   },
+   {
+    "say": "turn 2: then Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3
+    },
+    "lean": {
+     "put:OP05-067": 15,
+     "put:OP17-074": 6
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 5,
+     "turnMax": 5
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "from the fourth turn a big body every turn: Roger with 10 DON!!, Zoro otherwise",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 7,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "put:P-107": 18,
+     "put:EB04-007": 17
+    }
+   },
+   {
+    "say": "Zoro with fewer DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 7,
+     "don": {
+      "max": 9
+     }
+    },
+    "lean": {
+     "put:EB04-007": 18,
+     "put:P-107": 8
+    }
+   },
+   {
+    "say": "keep a hand with a searcher or with Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true
+    },
+    "lean": {},
+    "keep": [
+     "OP01-016",
+     "EB04-002",
+     "OP05-067"
+    ]
+   },
+   {
+    "say": "turn 1: a searcher",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 2,
+     "turnMax": 2
+    },
+    "lean": {
+     "put:OP01-016": 14,
+     "put:EB04-002": 13
+    }
+   },
+   {
+    "say": "turn 2: 6000 at the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader"
+     ],
+     "power": 6000,
+     "by": 17
+    }
+   },
+   {
+    "say": "turn 2: then Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4
+    },
+    "lean": {
+     "put:OP05-067": 15,
+     "put:OP17-074": 6
+    }
+   },
+   {
+    "say": "turn 3: no 7-cost Zoro yet",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6
+    },
+    "lean": {
+     "put:EB04-007": -16
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "from the fourth turn a big body every turn: Roger with 10 DON!!, Zoro otherwise",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 8,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "put:P-107": 18,
+     "put:EB04-007": 17
+    }
+   },
+   {
+    "say": "Zoro with fewer DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 8,
+     "don": {
+      "max": 9
+     }
+    },
+    "lean": {
+     "put:EB04-007": 18,
+     "put:P-107": 8
+    }
+   }
+  ]
+ },
+ "solo-turno-3": {
+  "plan": [
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 5,
+     "turnMax": 5
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "turn 3: Zoro-Juurou attacks without DON!!, for the seventh DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "hand": [
+      "EB04-007"
+     ],
+     "active": {
+      "min": 6
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067"
+     ],
+     "power": 0,
+     "by": 16
+    }
+   },
+   {
+    "say": "turn 3: then the 7-cost Zoro",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6
+    },
+    "lean": {
+     "put:EB04-007": 18
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "active": {
+      "max": 5
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "lacks": [
+      "EB04-007"
+     ]
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   }
+  ]
+ },
+ "franky-sei-da-7": {
   "plan": [
    {
     "say": "only the Leader is attacked",
@@ -1522,23 +2100,31 @@
      "put:EB04-007": 18,
      "put:P-107": 8
     }
-   },
+   }
+  ],
+  "foePlan": [
    {
-    "say": "Zoro-Juurou attacked: let go",
+    "say": "Once the opponent can reach 10 DON!! next turn, end the turn on 6 DON!! or fewer, or on 8 with Gum-Gum Giant OP09-078 in hand and an active DON!! for it, and then use it on their first attack: Robin EB05-033 never finds the opponent 6 ahead",
     "source": "user",
     "when": {
-     "leader": "ST10-002",
-     "foe": "OP18-021"
+     "foe": "ST10-002",
+     "foeDon": 7
     },
     "lean": {},
-    "rescue": {
-     "card": "OP05-067",
-     "by": -16
+    "purse": {
+     "max": 6,
+     "by": 2,
+     "worth": 0.1,
+     "rescue": {
+      "card": "OP09-078",
+      "max": 8,
+      "by": 8
+     }
     }
    }
   ]
  },
- "piano-tutti-attacchi": {
+ "franky-sei-da-8": {
   "plan": [
    {
     "say": "only the Leader is attacked",
@@ -1906,7 +2492,32 @@
     }
    },
    {
-    "say": "turn 3: no 7-cost Zoro yet",
+    "say": "turn 3: Zoro-Juurou attacks without DON!!, for the seventh DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "hand": [
+      "EB04-007"
+     ],
+     "active": {
+      "min": 6
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067"
+     ],
+     "power": 0,
+     "by": 16
+    }
+   },
+   {
+    "say": "turn 3: then the 7-cost Zoro",
     "source": "user",
     "when": {
      "leader": "ST10-002",
@@ -1916,7 +2527,7 @@
      "turnMax": 6
     },
     "lean": {
-     "put:EB04-007": -16
+     "put:EB04-007": 18
     }
    },
    {
@@ -1927,7 +2538,41 @@
      "foe": "OP18-021",
      "second": true,
      "turnMin": 6,
-     "turnMax": 6
+     "turnMax": 6,
+     "active": {
+      "max": 5
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "lacks": [
+      "EB04-007"
+     ]
     },
     "lean": {},
     "arm": {
@@ -1979,6 +2624,1065 @@
     "lean": {
      "put:EB04-007": 18,
      "put:P-107": 8
+    }
+   }
+  ],
+  "foePlan": [
+   {
+    "say": "giant-a, only from 8 DON!! on the other side (10 next turn) and milder: a DON!! is given back where it costs little",
+    "source": "user",
+    "when": {
+     "foe": "ST10-002",
+     "foeDon": 8
+    },
+    "lean": {},
+    "purse": {
+     "max": 6,
+     "by": 1,
+     "worth": 0.05,
+     "rescue": {
+      "card": "OP09-078",
+      "max": 8,
+      "by": 8
+     }
+    }
+   }
+  ]
+ },
+ "franky-attacca-giuro": {
+  "plan": [
+   {
+    "say": "only the Leader is attacked",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021"
+    },
+    "lean": {
+     "board": -14
+    }
+   },
+   {
+    "say": "and the turn does not end while somebody can still hit it",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "canAttack": true
+    },
+    "lean": {
+     "pass": -9
+    }
+   },
+   {
+    "say": "the ramp of the Leader, when there is one",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021"
+    },
+    "lean": {
+     "act:ST10-002": 20
+    }
+   },
+   {
+    "say": "searchers look for Zoro-Juurou first, if he is not here yet",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "lacks": [
+      "OP05-067"
+     ],
+     "turnMax": 5
+    },
+    "lean": {
+     "take:OP05-067": 12,
+     "take:EB04-007": 7
+    }
+   },
+   {
+    "say": "then for the 7-cost Zoro",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "lacks": [
+      "EB04-007"
+     ]
+    },
+    "lean": {
+     "take:EB04-007": 9
+    }
+   },
+   {
+    "say": "no 10-cost Luffy while Franky has more than 2 Life, without Robin",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeLife": 3,
+     "lacks": [
+      "EB05-033"
+     ]
+    },
+    "lean": {
+     "put:OP05-119": -16
+    }
+   },
+   {
+    "say": "no 10-cost Luffy while Franky stays on 6 DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeLife": 3,
+     "foeDonMax": 6
+    },
+    "lean": {
+     "put:OP05-119": -16
+    }
+   },
+   {
+    "say": "against 7 or more DON!!: the 10-cost Luffy, the DON!! of the Leader, Robin at once",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     }
+    },
+    "lean": {},
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 22
+    }
+   },
+   {
+    "say": "everybody attacks first, then he comes down",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "active": {
+      "min": 10
+     },
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-119": 22
+    }
+   },
+   {
+    "say": "Robin before the DON!! that would switch her off",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 1,
+      "behind": 6
+     },
+     "foeDonMax": 7
+    },
+    "lean": {
+     "put:EB05-033": 20
+    }
+   },
+   {
+    "say": "Robin as soon as she works",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "max": 4,
+      "behind": 6
+     }
+    },
+    "lean": {
+     "put:EB05-033": 10
+    }
+   },
+   {
+    "say": "keep a hand with a searcher or with Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false
+    },
+    "lean": {},
+    "keep": [
+     "OP01-016",
+     "EB04-002",
+     "OP05-067"
+    ]
+   },
+   {
+    "say": "turn 1: a searcher",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 1,
+     "turnMax": 1
+    },
+    "lean": {
+     "put:OP01-016": 14,
+     "put:EB04-002": 13
+    }
+   },
+   {
+    "say": "turn 2: 6000 at the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader"
+     ],
+     "power": 6000,
+     "by": 17
+    }
+   },
+   {
+    "say": "turn 2: then Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3
+    },
+    "lean": {
+     "put:OP05-067": 15,
+     "put:OP17-074": 6
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 5,
+     "turnMax": 5
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "from the fourth turn a big body every turn: Roger with 10 DON!!, Zoro otherwise",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 7,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "put:P-107": 18,
+     "put:EB04-007": 17
+    }
+   },
+   {
+    "say": "Zoro with fewer DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 7,
+     "don": {
+      "max": 9
+     }
+    },
+    "lean": {
+     "put:EB04-007": 18,
+     "put:P-107": 8
+    }
+   },
+   {
+    "say": "keep a hand with a searcher or with Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true
+    },
+    "lean": {},
+    "keep": [
+     "OP01-016",
+     "EB04-002",
+     "OP05-067"
+    ]
+   },
+   {
+    "say": "turn 1: a searcher",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 2,
+     "turnMax": 2
+    },
+    "lean": {
+     "put:OP01-016": 14,
+     "put:EB04-002": 13
+    }
+   },
+   {
+    "say": "turn 2: 6000 at the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader"
+     ],
+     "power": 6000,
+     "by": 17
+    }
+   },
+   {
+    "say": "turn 2: then Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4
+    },
+    "lean": {
+     "put:OP05-067": 15,
+     "put:OP17-074": 6
+    }
+   },
+   {
+    "say": "turn 3: Zoro-Juurou attacks without DON!!, for the seventh DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "hand": [
+      "EB04-007"
+     ],
+     "active": {
+      "min": 6
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067"
+     ],
+     "power": 0,
+     "by": 16
+    }
+   },
+   {
+    "say": "turn 3: then the 7-cost Zoro",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6
+    },
+    "lean": {
+     "put:EB04-007": 18
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "active": {
+      "max": 5
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "lacks": [
+      "EB04-007"
+     ]
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "from the fourth turn a big body every turn: Roger with 10 DON!!, Zoro otherwise",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 8,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "put:P-107": 18,
+     "put:EB04-007": 17
+    }
+   },
+   {
+    "say": "Zoro with fewer DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 8,
+     "don": {
+      "max": 9
+     }
+    },
+    "lean": {
+     "put:EB04-007": 18,
+     "put:P-107": 8
+    }
+   }
+  ],
+  "foePlan": [
+   {
+    "say": "Zoro-Juurou is attacked as soon as he is rested",
+    "source": "user",
+    "when": {
+     "leader": "OP18-021",
+     "foe": "ST10-002"
+    },
+    "lean": {
+     "aim:OP05-067": 10
+    }
+   }
+  ]
+ },
+ "franky-luffy-verde": {
+  "plan": [
+   {
+    "say": "only the Leader is attacked",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021"
+    },
+    "lean": {
+     "board": -14
+    }
+   },
+   {
+    "say": "and the turn does not end while somebody can still hit it",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "canAttack": true
+    },
+    "lean": {
+     "pass": -9
+    }
+   },
+   {
+    "say": "the ramp of the Leader, when there is one",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021"
+    },
+    "lean": {
+     "act:ST10-002": 20
+    }
+   },
+   {
+    "say": "searchers look for Zoro-Juurou first, if he is not here yet",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "lacks": [
+      "OP05-067"
+     ],
+     "turnMax": 5
+    },
+    "lean": {
+     "take:OP05-067": 12,
+     "take:EB04-007": 7
+    }
+   },
+   {
+    "say": "then for the 7-cost Zoro",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "lacks": [
+      "EB04-007"
+     ]
+    },
+    "lean": {
+     "take:EB04-007": 9
+    }
+   },
+   {
+    "say": "no 10-cost Luffy while Franky has more than 2 Life, without Robin",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeLife": 3,
+     "lacks": [
+      "EB05-033"
+     ]
+    },
+    "lean": {
+     "put:OP05-119": -16
+    }
+   },
+   {
+    "say": "no 10-cost Luffy while Franky stays on 6 DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeLife": 3,
+     "foeDonMax": 6
+    },
+    "lean": {
+     "put:OP05-119": -16
+    }
+   },
+   {
+    "say": "against 7 or more DON!!: the 10-cost Luffy, the DON!! of the Leader, Robin at once",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     }
+    },
+    "lean": {},
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 22
+    }
+   },
+   {
+    "say": "everybody attacks first, then he comes down",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "active": {
+      "min": 10
+     },
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-119": 22
+    }
+   },
+   {
+    "say": "Robin before the DON!! that would switch her off",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 1,
+      "behind": 6
+     },
+     "foeDonMax": 7
+    },
+    "lean": {
+     "put:EB05-033": 20
+    }
+   },
+   {
+    "say": "Robin as soon as she works",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "max": 4,
+      "behind": 6
+     }
+    },
+    "lean": {
+     "put:EB05-033": 10
+    }
+   },
+   {
+    "say": "keep a hand with a searcher or with Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false
+    },
+    "lean": {},
+    "keep": [
+     "OP01-016",
+     "EB04-002",
+     "OP05-067"
+    ]
+   },
+   {
+    "say": "turn 1: a searcher",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 1,
+     "turnMax": 1
+    },
+    "lean": {
+     "put:OP01-016": 14,
+     "put:EB04-002": 13
+    }
+   },
+   {
+    "say": "turn 2: 6000 at the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader"
+     ],
+     "power": 6000,
+     "by": 17
+    }
+   },
+   {
+    "say": "turn 2: then Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3
+    },
+    "lean": {
+     "put:OP05-067": 15,
+     "put:OP17-074": 6
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 5,
+     "turnMax": 5
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "from the fourth turn a big body every turn: Roger with 10 DON!!, Zoro otherwise",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 7,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "put:P-107": 18,
+     "put:EB04-007": 17
+    }
+   },
+   {
+    "say": "Zoro with fewer DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 7,
+     "don": {
+      "max": 9
+     }
+    },
+    "lean": {
+     "put:EB04-007": 18,
+     "put:P-107": 8
+    }
+   },
+   {
+    "say": "keep a hand with a searcher or with Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true
+    },
+    "lean": {},
+    "keep": [
+     "OP01-016",
+     "EB04-002",
+     "OP05-067"
+    ]
+   },
+   {
+    "say": "turn 1: a searcher",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 2,
+     "turnMax": 2
+    },
+    "lean": {
+     "put:OP01-016": 14,
+     "put:EB04-002": 13
+    }
+   },
+   {
+    "say": "turn 2: 6000 at the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader"
+     ],
+     "power": 6000,
+     "by": 17
+    }
+   },
+   {
+    "say": "turn 2: then Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4
+    },
+    "lean": {
+     "put:OP05-067": 15,
+     "put:OP17-074": 6
+    }
+   },
+   {
+    "say": "turn 3: Zoro-Juurou attacks without DON!!, for the seventh DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "hand": [
+      "EB04-007"
+     ],
+     "active": {
+      "min": 6
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067"
+     ],
+     "power": 0,
+     "by": 16
+    }
+   },
+   {
+    "say": "turn 3: then the 7-cost Zoro",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6
+    },
+    "lean": {
+     "put:EB04-007": 18
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "active": {
+      "max": 5
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "DON!! on the attackers, 6000 each, Zoro-Juurou first because he gives one back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "lacks": [
+      "EB04-007"
+     ]
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "leader",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 14
+    }
+   },
+   {
+    "say": "from the fourth turn a big body every turn: Roger with 10 DON!!, Zoro otherwise",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 8,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "put:P-107": 18,
+     "put:EB04-007": 17
+    }
+   },
+   {
+    "say": "Zoro with fewer DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 8,
+     "don": {
+      "max": 9
+     }
+    },
+    "lean": {
+     "put:EB04-007": 18,
+     "put:P-107": 8
+    }
+   }
+  ],
+  "foePlan": [
+   {
+    "say": "the 4-cost green Luffy as soon as there are 4 DON!!",
+    "source": "user",
+    "when": {
+     "leader": "OP18-021",
+     "foe": "ST10-002",
+     "don": {
+      "min": 4,
+      "max": 6
+     }
+    },
+    "lean": {
+     "put:PRB02-005": 14
     }
    }
   ]

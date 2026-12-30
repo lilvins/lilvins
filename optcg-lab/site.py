@@ -25,7 +25,7 @@ def build(kit, out, *flags):
         for d in ("weights", "art"): shutil.rmtree(f"{out}/{d}", ignore_errors=True)
         run("page/build.ts", kit + "/net", kit + "/net.wasm", out + "/sparring.html", "--online", text, f"--art={kit}/art")
         m = load(kit + "/net/scorer-model.json"); m.pop("data"); save(out + "/kit/model.json", m); save(out + "/kit/hands.json", open(kit + "/net/hands.json", "rb").read()); save(out + "/kit/net.wasm", open(kit + "/net.wasm", "rb").read()); save(out + "/kit/printed.json", open(kit + "/printed.json", "rb").read())
-    shutil.rmtree(out + "/cups", ignore_errors=True); shutil.copytree(kit + "/world/cups", out + "/cups"); shutil.copy(kit + "/world/world.json", out); shutil.copy(here + "/lavori.json", out); shutil.copy(here + "/tabellone.json", out); run("page/world-build.ts", out, text)
+    shutil.rmtree(out + "/cups", ignore_errors=True); shutil.copytree(kit + "/world/cups", out + "/cups"); shutil.copy(kit + "/world/world.json", out); shutil.copy(here + "/lavori.json", out); shutil.copy(here + "/tabellone.json", out); shutil.copy(here + "/piani.json", out); run("page/world-build.ts", out, text)
     commit = git("rev-parse", "HEAD").stdout.strip(); save(out + "/site.json", {"commit": commit, "files": facts(out)}); print(len(files(out)) + 1, "files, from", commit[:7])
 KIND = {"bot": ("weights/", "kit/"), "art": ("art/",), "world": ("world.json", "cups/"), "all": ("weights/", "kit/", "art/", "world.json", "cups/")}
 def batches(site, what="all"):

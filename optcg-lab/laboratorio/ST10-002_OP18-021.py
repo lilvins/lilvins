@@ -26,7 +26,20 @@ def curve(second, sixth="zoro"):
     elif sixth == "zoro": c += [t("turn 3: Zoro-Juurou attacks without DON!!, for the seventh DON!!", dict(at(3, True), hand=[ZORO], active={"min": 6}), arm=dict(cards=[JUUROU], power=0, by=16)), t("turn 3: then the 7-cost Zoro", at(3, True), {"put:" + ZORO: 18}), load(dict(at(3, True), active={"max": 5})), load(dict(at(3, True), lacks=[ZORO]))]
     else: c += [t("turn 3: no 7-cost Zoro yet", at(3, True), {"put:" + ZORO: -16}), load(at(3, True))]
     return c + [t("from the fourth turn a big body every turn: Roger with 10 DON!!, Zoro otherwise", dict(second=second, turnMin=own(4, second), don={"min": 10}), big), t("Zoro with fewer DON!!", dict(second=second, turnMin=own(4, second), don={"max": 9}), {"put:" + ZORO: 18, "put:" + ROGER: 8})]
-plan = lambda **k: always + curve(False) + curve(True, **k)
+def closing(life): # "Nika in closing, for the double turn": everybody attacks without DON!!, then the 10-cost Luffy and his second turn
+    w = {"foeLifeMax": life, "hand": [NIKA], "don": {"min": 10}, "active": {"min": 10}}
+    return [t(f"Franky on {life} Life or less: attack first, 10 DON!! kept for the 10-cost Luffy", w, save=dict(card=NIKA, don=10, by=30)), t("then the 10-cost Luffy, for the second turn", dict(w, canAttack=False), {"put:" + NIKA: 34})]
+def free(rules): # the same plan, but from the fourth turn the bot picks by itself whom to attack
+    return [r for r in rules if r["say"] != "only the Leader is attacked"] + [t("only the Leader is attacked, in the first three turns", dict(second=x, turnMax=own(3, x)), {"board": -14}) for x in (False, True)]
+plan = lambda close=None, **k: always + curve(False) + curve(True, **k) + (closing(close) if close is not None else []) # a forced closing was no better in development: the bot chooses the turn for the 10-cost Luffy, once Franky has 2 Life or less
 save = lambda by: [t("Zoro-Juurou attacked: " + ("saved" if by > 0 else "let go"), None, rescue=dict(card=JUUROU, by=by))]
-arms = {"oggi": {}, "piano": {"plan": plan()}, "piano-salva": {"plan": plan() + save(10)}, "piano-lascia": {"plan": plan() + save(-16)}, "piano-tutti-attacchi": {"plan": plan(sixth="attack")}}
-json.dump(arms, open(os.path.splitext(os.path.abspath(__file__))[0] + ".json", "w"), indent=1, ensure_ascii=False)
+third = [r for r in curve(False) + curve(True) if r["when"].get("turnMin") in (5, 6) and r["when"].get("turnMax") == r["when"]["turnMin"]]
+# the other side of the table: what Franky OP18-021 can do against the plan
+modes = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modes.json"))); modes = modes.get("tactics", modes)
+def f(say, when, **x): return dict(say=say, source="user", when=dict(leader="OP18-021", foe=LEAD, **when), **{"lean": {}, **x})
+foe = {"franky-sei-da-7": [modes["giant-a"]], "franky-sei-da-8": [modes["giant-e"]],
+    "franky-attacca-giuro": [f("Zoro-Juurou is attacked as soon as he is rested", {}, lean={"aim:" + JUUROU: 10})],
+    "franky-luffy-verde": [f("the 4-cost green Luffy as soon as there are 4 DON!!", {"don": {"min": 4, "max": 6}}, lean={"put:PRB02-005": 14})]}
+arms = {"oggi": {}, "piano": {"plan": plan()}, "piano-salva": {"plan": plan() + save(10)}, "piano-tutti-attacchi": {"plan": plan(sixth="attack")}, "solo-turno-3": {"plan": third}, **{k: {"plan": plan(), "foePlan": v} for k, v in foe.items()}}
+# letting Zoro-Juurou go is not an arm: the bot already never saves him, 40 games out of 40 were the same
+if __name__ == "__main__": json.dump(arms, open(os.path.splitext(os.path.abspath(__file__))[0] + ".json", "w"), indent=1, ensure_ascii=False)
