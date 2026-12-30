@@ -25,12 +25,12 @@
   {
    "nome": "sparring al massimo",
    "stato": "in uso",
-   "nota": "lo sparring: 16 modi, 4 mondi, due riprove"
+   "nota": "sparring e bot del mondo: 16 modi, 4 mondi, due riprove"
   },
   {
    "nome": "pilota della sfida",
-   "stato": "in uso",
-   "nota": "i bot del mondo: 53,2% con la rete G contro il vecchio bot del sito; circa 4 volte il suo calcolo"
+   "stato": "vince, non ancora nel mondo",
+   "nota": "53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora"
   },
   {
    "nome": "128 modi",

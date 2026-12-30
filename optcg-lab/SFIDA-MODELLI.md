@@ -58,4 +58,4 @@ Richiesta dell'utente (30 dicembre 2026): finiti i piani, creare il modello nuov
 - Nessun Leader da solo ha una differenza che regga alla correzione per 78 Leader (30-90 coppie l'uno).
 - **Contro chi**: i vecchi erano il bot del sito del 30 dicembre mattina (8 modi). Il sito giocava già al livello dello sparring al massimo: contro quello, il pilota nuovo con la rete W aveva fatto 51,4% (49,3-53,5), non dimostrato. Il salto rispetto a ieri sera è quindi più piccolo di 3,2 punti e non è misurato.
 - Il nuovo guarda 4,06 volte più posizioni. I piani non c'entrano: nessuna partita aveva il suo incrocio.
-- **Adozione**, come scritto al punto 5: rete G e pilota ai bot del mondo, rete G allo sparring. W resta conservata.
+- **Adozione**: rete G subito ai bot del mondo e allo sparring; W resta conservata. Il pilota nuovo **non ancora** nel mondo: pensa 2,33 volte più di quello di adesso, un giro da 34 minuti ne prenderebbe circa 80 e non starebbe nell'ora. Meno partite, giri più radi o pilota di adesso: decide l'utente.
