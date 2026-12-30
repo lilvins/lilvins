@@ -15,3 +15,7 @@ Scelta su 12 posizioni immaginate (`SEL`), giudizio su altre 24 (`EVAL`).
 Aggiunto alle 03:18 UTC, dopo aver visto i risultati di 1 e 2 e prima di giocare queste partite:
 
 4. **Vince più partite intere** se, con la lista dell'utente, sempre da seconda, la rete che in ogni turno con Merry Christmas usabile sceglie fra il suo turno e quello con la carta (`menu.ts`, 12 posizioni per scegliere e 20 nuove per confermare) fa meglio della rete e basta sulle stesse 240 mescolate, intervallo al 95% tutto sopra zero. Seme C-ac731e4d.
+
+Aggiunto alle 03:38 UTC, prima di giocarla:
+
+5. **Vale per altri mazzi**: i quattro Leader più giocati senza Buggy, ognuno contro il successivo (OP17-039 contro OP15-058, OP15-058 contro OP18-021, OP18-021 contro ST10-002, ST10-002 contro OP17-039), liste da torneo, da secondi, un turno qualsiasi dal 4 in poi, 60 posizioni a incrocio. Il menu è scritto dal programma, solo carte (`BLIND=cards`), 12 posizioni per scegliere e 24 nuove per giudicare. Funziona se il guadagno di tutte le 240 insieme sta sopra zero, intervallo compreso. Seme D-624d5cf2. Le singole carte trovate sono solo indizi.
