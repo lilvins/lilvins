@@ -18,4 +18,6 @@ Chi vince il dado oggi va primo, salvo un piano che dica il contrario (`start: s
 
 Confronto con le statistiche dei giocatori, solo il verso: su 18 incroci grandi **17 vanno dalla stessa parte**. L'unico diverso è OP18-079 contro OP15-058, poche partite da una parte e intervallo sopra lo zero dall'altra.
 
+Con le statistiche di tutti e 66 gli incroci, arrivate dopo (solo il verso, i numeri sono privati): **58 su 66** dalla stessa parte, e **47 su 47** dove la nostra prova è sicura. Gli 8 diversi sono tutti dentro il caso da almeno una delle due parti. Quindi la scelta del turno da sola non dà un vantaggio su chi le statistiche le legge: è solo non regalarlo.
+
 Esame in corso: i 25 scelti, seme `turno-esame`, 400 mescolate nuove l'uno.
