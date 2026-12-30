@@ -1,0 +1,61 @@
+{"id":"arc-f5cf1c-000","won":0,"steps":[{"move":307,"turn":17,"when":null,"v":0,"did":"dare 1 DON!! al suo Leader","better":"giocare Borsalino","about":"DON!!","known":{"n":256,"did":30.5,"better":99.2,"diff":68.8,"low":63.1,"high":74.4,"z":23.68543856465402}},{"move":344,"turn":18,"when":"attaccare il Leader avversario con il suo Leader (5000)","v":3,"did":"usare Borsalino come counter (+1000)","better":"non usare (altri) counter","about":"counter","known":{"n":256,"did":14.5,"better":96.1,"diff":81.6,"low":76.9,"high":86.4,"z":33.67396873272834}}]}
+{"id":"arc-f5cf1c-001","won":0,"steps":[{"move":16,"turn":3,"when":null,"v":0,"did":"non usare (altri) counter","better":"usare Charlotte Oven come counter (+1000)","about":"counter","known":{"n":256,"did":75.8,"better":76.2,"diff":0.4,"low":-6.2,"high":6.9,"z":0.11681545298541969}}]}
+{"id":"arc-f5cf1c-002","won":1,"steps":[]}
+{"id":"arc-f5cf1c-003","won":1,"steps":[]}
+{"id":"arc-f5cf1c-004","won":0,"steps":[{"move":139,"turn":11,"when":null,"v":0,"did":"attaccare il Leader avversario con Sweet 3 Generals (8000)","better":"chiudere il turno","about":"attaccare o no","known":{"n":256,"did":69.1,"better":75.4,"diff":6.3,"low":-0.9,"high":13.4,"z":1.7120264258353668}}]}
+{"id":"arc-f5cf1c-005","won":1,"steps":[]}
+{"id":"arc-f5cf1c-006","won":0,"steps":[{"move":177,"turn":12,"when":null,"v":0,"did":"usare Zeus come counter (+2000)","better":"non usare (altri) counter","about":"counter","known":{"n":256,"did":57.4,"better":79.3,"diff":21.9,"low":14.3,"high":29.5,"z":5.653009971610738}},{"move":242,"turn":14,"when":"giocare Gloriosa","v":2,"did":"usare Charlotte Pudding come counter (+1000)","better":"usare Franky come counter (+2000)","about":"counter","known":{"n":256,"did":77.7,"better":77.7,"diff":0,"low":0,"high":0,"z":0}}]}
+{"id":"arc-f5cf1c-007","won":1,"steps":[]}
+{"id":"arc-f5cf1c-008","won":1,"steps":[]}
+{"id":"arc-f5cf1c-009","won":1,"steps":[]}
+{"id":"arc-f5cf1c-010","won":0,"steps":[{"move":205,"turn":13,"when":null,"v":0,"did":"usare Franky come counter (+2000)","better":"non usare (altri) counter","about":"counter","known":{"n":256,"did":91.8,"better":98,"diff":6.3,"low":2.6,"high":9.9,"z":3.329708173660138}},{"move":260,"turn":15,"when":"attaccare Charlotte Linlin avversario con Rocks.D.Xebec (12000)","v":3,"did":"attivare il Trigger di Charlotte Pudding","better":"prendere Charlotte Pudding in mano","about":"effetto in difesa","known":{"n":256,"did":98.8,"better":95.3,"diff":-3.5,"low":-5.8,"high":-1.3,"z":-3.0481958558643343}}]}
+{"id":"arc-f5cf1c-011","won":1,"steps":[]}
+{"id":"arc-f5cf1c-012","won":1,"steps":[]}
+{"id":"arc-f5cf1c-013","won":1,"steps":[]}
+{"id":"arc-f5cf1c-014","won":1,"steps":[]}
+{"id":"arc-f5cf1c-015","won":1,"steps":[]}
+{"id":"arc-f5cf1c-016","won":1,"steps":[]}
+{"id":"arc-f5cf1c-017","won":1,"steps":[]}
+{"id":"arc-f5cf1c-018","won":0,"steps":[{"move":6,"turn":2,"when":null,"v":0,"did":"giocare Streusen","better":"dare 1 DON!! al suo Leader","about":"DON!!","known":{"n":256,"did":77.3,"better":77.7,"diff":0.4,"low":-6.3,"high":7.1,"z":0.11374066451870463}},{"move":79,"turn":8,"when":"attaccare Charlotte Pudding avversario con Charlotte Linlin (7000)","v":1,"did":"effetto di Marshall.D.Teach: scegliere Marshall.D.Teach","better":"effetto di Marshall.D.Teach: scegliere Charlotte Pudding","about":"scelta di un effetto","known":{"n":256,"did":74.6,"better":85.5,"diff":10.9,"low":4.4,"high":17.5,"z":3.272146218315433}},{"move":274,"turn":15,"when":"effetto di Rocks.D.Xebec: scegliere Don Marlon","v":3,"did":"usare Franky come counter (+2000)","better":"non usare (altri) counter","about":"counter","known":{"n":256,"did":89.5,"better":100,"diff":10.5,"low":6.8,"high":14.3,"z":5.483201818591589}}]}
+{"id":"arc-f5cf1c-019","won":1,"steps":[]}
+{"id":"arc-f5cf1c-020","won":0,"steps":[{"move":134,"turn":11,"when":null,"v":0,"did":"attaccare il Leader avversario con Charlotte Daifuku (8000)","better":"attaccare il Leader avversario con il suo Leader (5000)","about":"bersaglio o attaccante","known":{"n":256,"did":78.1,"better":78.1,"diff":0,"low":-1.9,"high":1.9,"z":0}}]}
+{"id":"arc-f5cf1c-021","won":1,"steps":[]}
+{"id":"arc-f5cf1c-022","won":1,"steps":[]}
+{"id":"arc-f5cf1c-023","won":0,"steps":[{"move":43,"turn":5,"when":null,"v":0,"did":"effetto di Charlotte Pudding: scegliere Charlotte Pudding!!","better":"effetto di Charlotte Pudding: scegliere Marshall.D.Teach","about":"scelta di un effetto","known":{"n":256,"did":50.4,"better":59,"diff":8.6,"low":0.9,"high":16.3,"z":2.1944991318821327}},{"move":68,"turn":6,"when":"effetto di Zoro & Sogeking: scegliere Charlotte Pudding avversario","v":1,"did":"non usare (altri) counter","better":"usare Genbo come counter (+1000)","about":"counter","known":{"n":256,"did":73.4,"better":67.6,"diff":-5.9,"low":-12.1,"high":0.4,"z":-1.8410744549254907}},{"move":300,"turn":14,"when":"attaccare Charlotte Pudding avversario con Charlotte Pudding (4000)","v":3,"did":"prendere Charlotte Daifuku in mano","better":"attivare il Trigger di Charlotte Daifuku","about":"effetto in difesa","known":{"n":256,"did":84.4,"better":94.1,"diff":9.8,"low":4.9,"high":14.7,"z":3.917857825307587}}]}
+{"id":"arc-f5cf1c-024","won":1,"steps":[]}
+{"id":"arc-f5cf1c-025","won":1,"steps":[]}
+{"id":"arc-f5cf1c-026","won":1,"steps":[]}
+{"id":"arc-f5cf1c-027","won":1,"steps":[]}
+{"id":"arc-f5cf1c-028","won":0,"steps":[{"move":122,"turn":11,"when":null,"v":0,"did":"effetto di Charlotte Linlin: Add a card from the top of your deck to the top of your Life cards","better":"effetto di Charlotte Linlin: Add a card from the top of your opponent's Life cards to their hand","about":"scelta di un effetto","known":{"n":256,"did":27.7,"better":34,"diff":6.3,"low":-1,"high":13.5,"z":1.6926808734447976}},{"move":157,"turn":12,"when":"dare 1 DON!! a Don Marlon","v":1,"did":"giocare il counter You're the One Who Should Disappear.","better":"usare Franky come counter (+2000)","about":"counter","known":{"n":256,"did":46.9,"better":45.7,"diff":-1.2,"low":-4.1,"high":1.8,"z":-0.7739898562464727}}]}
+{"id":"arc-f5cf1c-029","won":1,"steps":[]}
+{"id":"arc-f5cf1c-030","won":1,"steps":[]}
+{"id":"arc-f5cf1c-031","won":0,"steps":[{"move":126,"turn":10,"when":null,"v":0,"did":"attaccare il Leader avversario con Charlotte Pudding (8000)","better":"attaccare Zoro & Sogeking avversario con Marshall.D.Teach (10000)","about":"bersaglio o attaccante","known":{"n":256,"did":83.6,"better":86.3,"diff":2.7,"low":-0.6,"high":6.1,"z":1.610905204015428}}]}
+{"id":"arc-f5cf1c-032","won":1,"steps":[]}
+{"id":"arc-f5cf1c-033","won":0,"steps":[{"move":0,"turn":0,"when":null,"v":0,"did":"cambiare la mano","better":"tenere la mano","about":"mano iniziale","known":{"n":256,"did":41,"better":30.5,"diff":-10.5,"low":-18.2,"high":-2.9,"z":-2.6926711250624784}},{"move":235,"turn":13,"when":"attivare Franky","v":3,"did":"dare 1 DON!! a Sweet 3 Generals","better":"giocare Zeus","about":"DON!!","known":{"n":256,"did":28.1,"better":68,"diff":39.8,"low":33.8,"high":45.9,"z":12.99600338165945}}]}
+{"id":"arc-f5cf1c-034","won":1,"steps":[]}
+{"id":"arc-f5cf1c-035","won":1,"steps":[]}
+{"id":"arc-f5cf1c-036","won":1,"steps":[]}
+{"id":"arc-f5cf1c-037","won":1,"steps":[]}
+{"id":"arc-f5cf1c-038","won":1,"steps":[]}
+{"id":"arc-f5cf1c-039","won":0,"steps":[{"move":184,"turn":11,"when":null,"v":0,"did":"effetto di You're the One Who Should Disappear.: scegliere Charlotte Linlin","better":"effetto di You're the One Who Should Disappear.: scegliere Sweet 3 Generals","about":"effetto in difesa","known":{"n":256,"did":2.3,"better":29.3,"diff":27,"low":21.5,"high":32.4,"z":9.70004686024295}}]}
+{"id":"arc-f5cf1c-040","won":1,"steps":[]}
+{"id":"arc-f5cf1c-041","won":0,"steps":[{"move":195,"turn":12,"when":null,"v":0,"did":"non bloccare","better":"bloccare con Borsalino","about":"blocco","known":{"n":256,"did":49.6,"better":66.8,"diff":17.2,"low":10.1,"high":24.3,"z":4.723366937658531}},{"move":241,"turn":13,"when":"non usare (altri) counter","v":1,"did":"dare 1 DON!! a Borsalino","better":"dare 1 DON!! al suo Leader","about":"DON!!","known":{"n":256,"did":69.9,"better":77.7,"diff":7.8,"low":4.5,"high":11.1,"z":4.64867394979745}}]}
+{"id":"arc-f5cf1c-042","won":1,"steps":[]}
+{"id":"arc-f5cf1c-043","won":1,"steps":[]}
+{"id":"arc-f5cf1c-044","won":1,"steps":[]}
+{"id":"arc-f5cf1c-045","won":1,"steps":[]}
+{"id":"arc-f5cf1c-046","won":0,"steps":[{"move":10,"turn":3,"when":null,"v":0,"did":"effetto di Charlotte Pudding: scegliere Charlotte Oven","better":"effetto di Charlotte Pudding: scegliere Genbo","about":"scelta di un effetto","known":{"n":256,"did":48.4,"better":50.4,"diff":2,"low":-4.7,"high":8.6,"z":0.576597039554894}},{"move":43,"turn":6,"when":"giocare Charlotte Linlin","v":1,"did":"non usare (altri) counter","better":"usare Borsalino come counter (+1000)","about":"counter","known":{"n":256,"did":67.2,"better":57,"diff":-10.2,"low":-18.5,"high":-1.8,"z":-2.3751726706372995}}]}
+{"id":"arc-f5cf1c-048","won":1,"steps":[]}
+{"id":"arc-f5cf1c-049","won":1,"steps":[]}
+{"id":"arc-f5cf1c-050","won":0,"steps":[{"move":272,"turn":15,"when":null,"v":0,"did":"attaccare Edward.Newgate avversario con Genbo (9000)","better":"dare 1 DON!! al suo Leader","about":"DON!!","known":{"n":256,"did":0.8,"better":5.9,"diff":5.1,"low":2,"high":8.2,"z":3.209737455777764}},{"move":318,"turn":16,"when":"dare 1 DON!! al suo Leader","v":2,"did":"usare Borsalino come counter (+1000)","better":"usare Charlotte Daifuku come counter (+2000)","about":"counter","known":{"n":256,"did":100,"better":100,"diff":0,"low":0,"high":0,"z":0}}]}
+{"id":"arc-f5cf1c-051","won":1,"steps":[]}
+{"id":"arc-f5cf1c-052","won":1,"steps":[]}
+{"id":"arc-f5cf1c-055","won":1,"steps":[]}
+{"id":"arc-f5cf1c-056","won":1,"steps":[]}
+{"id":"arc-f5cf1c-057","won":1,"steps":[]}
+{"id":"arc-f5cf1c-058","won":1,"steps":[]}
+{"id":"arc-f5cf1c-087","won":0,"steps":[{"move":216,"turn":12,"when":null,"v":0,"did":"non usare (altri) counter","better":"usare Zeus come counter (+2000)","about":"counter","known":{"n":256,"did":52.3,"better":37.5,"diff":-14.8,"low":-21.8,"high":-7.9,"z":-4.179046302959158}}]}
+{"id":"arc-f5cf1c-088","won":0,"steps":[{"move":113,"turn":10,"when":null,"v":0,"did":"attaccare il Leader avversario con Sweet 3 Generals (8000)","better":"chiudere il turno","about":"attaccare o no","known":{"n":256,"did":75.4,"better":83.6,"diff":8.2,"low":1.6,"high":14.8,"z":2.4484122473930063}}]}
+{"id":"arc-f5cf1c-090","won":0,"steps":[{"move":153,"turn":12,"when":null,"v":0,"did":"giocare Sweet 3 Generals","better":"giocare Charlotte Linlin","about":"carta da giocare","known":{"n":256,"did":79.3,"better":100,"diff":20.7,"low":15.7,"high":25.7,"z":8.159433477871056}},{"move":192,"turn":13,"when":"dare 1 DON!! a Edward.Newgate","v":3,"did":"effetto di You're the One Who Should Disappear.: usarlo","better":"effetto di You're the One Who Should Disappear.: non usarlo","about":"effetto in difesa","known":{"n":256,"did":100,"better":100,"diff":0,"low":0,"high":0,"z":0}}]}
+{"id":"arc-f5cf1c-091","won":0,"steps":[{"move":94,"turn":8,"when":null,"v":0,"did":"effetto di Marshall.D.Teach: scegliere Zeus","better":"effetto di Marshall.D.Teach: scegliere Charlotte Linlin","about":"scelta di un effetto","known":{"n":256,"did":93.4,"better":99.2,"diff":5.9,"low":2.8,"high":8.9,"z":3.728585573052532}}]}
+{"id":"arc-f5cf1c-096","won":0,"steps":[{"move":191,"turn":13,"when":null,"v":0,"did":"attaccare Edward.Newgate avversario con Charlotte Linlin (12000)","better":"chiudere il turno","about":"attaccare o no","known":{"n":256,"did":31.6,"better":69.1,"diff":37.5,"low":29.8,"high":45.2,"z":9.486832980505138}},{"move":215,"turn":14,"when":"attaccare Sweet 3 Generals avversario con Shiki (9000)","v":3,"did":"usare Charlotte Pudding come counter (+1000)","better":"non usare (altri) counter","about":"counter","known":{"n":256,"did":67.2,"better":85.5,"diff":18.4,"low":11.4,"high":25.3,"z":5.168452736045351}}]}
