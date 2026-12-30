@@ -31,7 +31,7 @@
   "go": "second"
  },
  "keep": {
-  "first": "Piano: tieni solo con OP17-109. In mano vince di più con OP17-109 (+18 ±9).",
+  "first": "Provato, non migliora: tenere solo con OP17-109. In mano vince di più con OP17-109 (+18 ±9).",
   "second": "In mano vince di più con OP17-109 (+9 ±8)."
  },
  "first": {
@@ -47,7 +47,7 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP18-108 (5%, vince 48%); turno 3: EB05-051 (7%, vince 20%); turno 5: EB05-051 (9%, vince 42%); turno 7: OP18-100+OP18-110 (3%, vince 38%); turno 9: OP18-113 (14%, vince 61%); turno 11: OP16-119 (9%, vince 48%)",
+    "say": "turno 1: OP18-108 (5%, vince 48%); turno 3: EB05-051 (7%, vince 20%); turno 5: EB05-051 (9%, vince 42%); turno 9: OP18-113 (14%, vince 61%); turno 11: OP16-119 (9%, vince 48%)",
     "plan": [],
     "from": "oggi"
    }
@@ -62,12 +62,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: OP17-095 (0%, vince 100%); turno 4: niente (11%, vince 57%); turno 6: OP18-103 (8%, vince 69%); turno 8: OP18-100 (16%, vince 54%); turno 10: OP18-113 (14%, vince 76%); turno 12: OP17-112 (20%, vince 68%)",
+    "say": "turno 4: niente (11%, vince 57%); turno 6: OP18-103 (8%, vince 69%); turno 8: OP18-100 (16%, vince 54%); turno 10: OP18-113 (14%, vince 76%); turno 12: OP17-112 (20%, vince 68%)",
     "plan": [],
     "from": "oggi"
    },
    {
-    "say": "turno 2: OP13-113+OP18-110 (0%, vince 100%); turno 4: OP17-109+OP18-110 (11%, vince 58%); turno 6: OP17-109 (6%, vince 68%); turno 8: OP18-113 (15%, vince 83%); turno 10: OP16-119 (11%, vince 63%); turno 12: OP16-119 (18%, vince 72%)",
+    "say": "turno 4: OP17-109+OP18-110 (11%, vince 58%); turno 6: OP17-109 (6%, vince 68%); turno 8: OP18-113 (15%, vince 83%); turno 10: OP16-119 (11%, vince 63%); turno 12: OP16-119 (18%, vince 72%)",
     "plan": [],
     "from": "oggi"
    }
@@ -240,6 +240,7 @@
   "high": 1.1,
   "p": 0.67
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/OP17-039/OP18-079": "474091710c8e",

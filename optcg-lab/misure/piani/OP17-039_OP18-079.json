@@ -32,7 +32,7 @@
  },
  "keep": {
   "first": "In mano vince di più con OP08-051 (+14 ±9).",
-  "second": "Piano: tieni solo con OP17-049. Nessuna carta sposta in modo chiaro."
+  "second": "Provato, non migliora: tenere solo con OP17-049. Nessuna carta sposta in modo chiaro."
  },
  "first": {
   "curves": [
@@ -47,7 +47,7 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP09-056 (0%, vince 0%); turno 3: OP17-052 (11%, vince 41%); turno 5: OP17-042 (5%, vince 30%); turno 7: OP17-040+OP17-050 (6%, vince 46%); turno 9: OP17-045+OP17-048 (9%, vince 54%); turno 11: OP17-040+OP17-118 (5%, vince 29%)",
+    "say": "turno 3: OP17-052 (11%, vince 41%); turno 5: OP17-042 (5%, vince 30%); turno 7: OP17-040+OP17-050 (6%, vince 46%); turno 9: OP17-045+OP17-048 (9%, vince 54%); turno 11: OP17-040+OP17-118 (5%, vince 29%)",
     "plan": [],
     "from": "oggi"
    }
@@ -67,7 +67,7 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: OP17-050 (7%, vince 60%); turno 4: OP17-042 (14%, vince 65%); turno 6: OP17-049+OP17-050 (2%, vince 62%); turno 8: OP17-040+OP17-045 (14%, vince 68%); turno 10: OP17-048 (5%, vince 56%); turno 12: niente (9%, vince 43%)",
+    "say": "turno 2: OP17-050 (7%, vince 60%); turno 4: OP17-042 (14%, vince 65%); turno 8: OP17-040+OP17-045 (14%, vince 68%); turno 10: OP17-048 (5%, vince 56%); turno 12: niente (9%, vince 43%)",
     "plan": [],
     "from": "oggi"
    }
@@ -240,6 +240,7 @@
   "high": 3.2,
   "p": 0.579
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/OP17-039/OP18-079": "474091710c8e",
