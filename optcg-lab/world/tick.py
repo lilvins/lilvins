@@ -82,7 +82,7 @@ def rome(ms):
 
 class World:
     def __init__(self, s): global AHEAD; AHEAD = s.get("ahead", 0); self.own, self.minds, self.event, self.hold, self.fresh = {}, {}, None, [], {}; self.__dict__.update(s); self.by = {b["id"]: b for b in self.bots}; self.home = {m: g for g in self.groups for m in g["members"]}
-    rules = RULES; ver = os.environ.get("BOT", "W con i piani di turno")
+    rules = RULES; ver = os.environ.get("BOT", "G con i piani di turno")
     def state(self): return {k: v for k, v in self.__dict__.items() if k not in ("by", "home", "r", "bench", "facts")}
 
     def seed(self, t):
