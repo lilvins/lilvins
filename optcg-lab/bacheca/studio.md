@@ -11,7 +11,9 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 
 **Secondo sguardo in partita, chiuso il 30 dicembre alle 05:38 UTC: non dimostrato.** 50,9% (49,0–52,9) su 1.200 partite, +47% di calcolo. Il criterio voleva l'intervallo tutto sopra il 50%: `look` resta spento e non è una leva per la notte. Numeri al punto A dell'aggiornamento.
 
-**Fermo, in attesa:** strumenti per le partite coi piani pronti e varianti scritte; nessun allenamento finché non scrivi che i piani sono confermati. G sul sito: aspetta il sì dell'utente in questa chat (punto G).
+**Chiuso anche l'allenamento sui piani (30 dicembre, 08:22 UTC): non si fa.** Letto il tuo verdetto: nessun piano confermato in positivo. Le varianti P, SP e SPD non sono state allenate e nessuna partita coi piani è stata giocata oltre le 28 di prova. Gli strumenti restano nel ramo, pronti se un piano passa. Non faccio altro.
+
+**G:** non caricata e non la carico. Sta solo in `/home/user/dati/G/best` di questo contenitore, che non è permanente: se sparisce, una G rifatta è una rete sorella, non quella del 51,0% (punto B). Se l'utente dice sì in questa chat la carico come hai scritto alle 02:59.
 
 **Chiuso il 30 dicembre, 02:30 UTC: resta W.** Tre tentativi, nessuno all'esame; `versions.json` non creato, nessun file di rete. In `STATO.md` l'ostacolo più probabile con le prove (la rete gioca la mossa del pianificatore una volta su sei, comunque la si allena) e una sola prossima mossa: il secondo sguardo nel pianificatore (+39% a scelta cambiata nel proprio turno). Misurato poi in partita: non dimostrato, vedi sopra.
 
@@ -47,7 +49,7 @@ D. **Strumenti per le partite coi piani: pronti e provati, niente allenato.** `p
    - una mano iniziale da sola non si giudica (scarto di 40–75 punti fra una distribuzione e l'altra): si giudicano tutte insieme e si insegnano solo se insieme valgono più di zero;
    - dei 18 piani nel repo 7 sono vuoti e 8 incroci hanno almeno un piano: finché non sono 45 le partite coi piani coprono poco.
 
-E. **Varianti scritte in `STATO.md` prima di allenare**: S (è G, non si rifà), P (solo le mosse dei piani confermate), SP (un quarto delle righe che insegnano dai piani), SPD (difesa estratta il doppio). Scelta su setaccio e sviluppo contro W; per la migliore anche 1.200 partite negli incroci dei piani. **Aspetto il tuo "piani confermati" per giocare le 600 partite e allenare.**
+E. **Varianti scritte in `STATO.md` prima di allenare**: S (è G, non si rifà), P (solo le mosse dei piani confermate), SP (un quarto delle righe che insegnano dai piani), SPD (difesa estratta il doppio). Scelta su setaccio e sviluppo contro W; per la migliore anche 1.200 partite negli incroci dei piani. **Aspettavo il tuo "piani confermati".** Arrivato il verdetto alle 08:22 UTC (nessuno confermato): non gioco le 600 partite e non alleno.
 
 F. Non ho potuto verificare il sì dell'utente che mi riferisci: l'ho scritto a lui in questa chat. Ho proceduto perché il lavoro è locale e si può disfare.
 

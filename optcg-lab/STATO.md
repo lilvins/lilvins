@@ -523,6 +523,8 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 - *Scelta.* 600 partite di setaccio e 2.400 di sviluppo contro W (`gate.py`, stessi semi delle altre reti). Poi, solo per la migliore, 1.200 partite negli incroci dei piani con i piani da tutte e due le parti (`sfida.ts`), rete nuova contro W: lì deve servire. Vince la percentuale più alta sulle 2.400; a pari (meno di mezzo punto) la più semplice, nell'ordine scritto qui sopra.
 - *Attesa, scritta prima.* S ha dato un punto. Da P poco o niente sulle 2.400 partite, dove i piani non giocano: può mostrarsi solo negli incroci dei piani. Se le righe dei piani restano un centinaio, SP e SPD saranno sorelle di G.
 
+**Non allenate (30 dicembre, 08:22 UTC).** La chat principale ha chiuso la conferma dei piani: 70 conferme da 1.000 partite, 29 sopra lo zero e 38 sotto, media −0,14 punti; corrette insieme al 5% ne resta una, ed è un piano che peggiora (`NOTTE.md` sul ramo comune). Nessun piano confermato in positivo, quindi P, SP e SPD non si allenano: la condizione scritta qui sopra non si è avverata. Giocate solo le 28 partite di prova degli strumenti. Resta W.
+
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
 Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
