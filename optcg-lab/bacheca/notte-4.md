@@ -9,3 +9,4 @@
 - sei DON!! 4/7: fermata perché superata, 20 righe su 114 tenute, da non contare.
 
 Guarda lontano, parte 4/7 (`turns=3`, `2`, `5`; rete G):
+- N=3: `misure/notte/lontano-3-4.jsonl.gz`, 48 righe su 48, errori 0, 37 min (PAR=10).
