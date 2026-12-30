@@ -232,6 +232,8 @@ Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!"
 
 Il vantaggio visto a fine turno non regge la risposta avversaria. Quasi metà (2,3 punti) viene dai DON!! che Mini-Merry sparge a fine turno su carte che non attaccano più: non servono a niente e tornano indietro, ma alla rete piacciono. **Attenzione**: più avanti Merry torna davanti, quindi che Shark sia la mossa giusta non è dimostrato. Lo misura `fork.ts` con partite intere.
 
+**`fork.ts`, partite intere** (rete G da sola su entrambi i lati, 600 mondi immaginati, gli stessi per le due scelte): Shark 51,2%, Merry 50,8%, differenza −0,3 (−5,2 / 4,6). Pari per quanto si può misurare: il +5,1 di fine turno, che qui vorrebbe dire 5 punti di vittoria, sta appena fuori dall'intervallo. La mossa in sé pesa poco; il difetto è il voto. Limite: dopo la scelta gioca la rete, che può non sfruttare la carta come farebbe una persona.
+
 **La regola dell'utente**: il bot non valuta mai solo dentro un turno, guarda anche 3, 4, 5 turni avanti; meglio più lento che più scarso. Il calcolo in più non è quindi un motivo per scartare.
 
 **Le correzioni** (`plan.ts`): `calm=1`, il voto si chiede coi DON!! già ripresi dalle carte di chi ha finito il turno; `turns=N`, ogni modo di giocare il turno si giudica N turni avanti.
