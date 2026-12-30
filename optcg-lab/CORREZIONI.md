@@ -13,6 +13,8 @@ In più un controllo che `INDAGINE.md` non aveva: lo stesso bot di oggi con un a
 
 Nota (23:15 UTC, prima dei numeri): le 120 partite si ripetono identiche solo con le regole con cui erano state giocate (patch di `186ae61`), quindi il passo 1 gira con quelle; il passo 2 con le regole di adesso. Le partite che non tornano uguali si scartano e si contano.
 
+Nota (01:20 UTC del 30 dicembre): il passo 1 è stato fermato dal limite di due ore del sistema a 67 partite su 120, nessuna a metà. Riprende da lì con le altre 53, stesso seme e stesse regole (`DONE`); il numero di partite resta quello fissato.
+
 **Passo 2, quello che decide.** Una sola sfida con `arena.ts`: il bot con tutte le correzioni passate, insieme, contro il bot di oggi. Dieci Leader, blocchi di 4, seme nuovo, 1.200 partite, nessuna sbirciata che faccia fermare prima. Passa se l'intervallo al 95% (sui blocchi) sta tutto sopra il 50%. Si misura anche quanto costa in tempo di calcolo.
 
 Se passa, si accende nel mondo per tutti i bot insieme, mai per qualcuno.
@@ -34,6 +36,8 @@ Fermate a 904 partite su 2.000 le otto varianti qui sopra: tutte peggio del gioc
 - Selezione: 2.000 partite, seme nuovo, intervalli corretti per sei varianti (z 2,64). Passa la migliore fra quelle con l'intervallo tutto sopra zero; se nessuna, si ferma qui e si scrive.
 - Conferma: 6.000 partite, altro seme, solo quella; intervallo al 95% sopra zero.
 - Sono partite della rete da sola: col pianificatore il guadagno può essere diverso, e va rivisto in ladder.
+
+Rifatta da capo (01:22 UTC): la chat principale ha trovato che `play:CARTA` spinge anche a **scartarla** quando un effetto chiede una carta dalla mano. Le 601 partite già giocate sono state buttate senza guardarle; le varianti usano ora `put:CARTA`, che vuol dire solo giocarla. Seme nuovo, stesso criterio.
 
 ### Carte che la rete non gioca mai: primo sguardo
 `scarta.ts` conta, per ogni carta, i turni in cui si poteva giocare dalla mano e quelli in cui la rete l'ha giocata. Prime 180 partite fra tutti i leader: 15 carte giocabili in almeno 15 turni e giocate in meno del 3% (qui: mai), fra cui ST18-001 e EB05-033 (ST10-002), OP18-105 (OP18-079), OP14-011 (OP14-001). È una lista di sospetti, non di errori: una carta può essere ignorata perché è debole o perché la rete non l'ha capita. Lo dice solo una prova a parità di mescolate, come per OP09-051.

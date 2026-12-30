@@ -10,6 +10,7 @@
   tick.py event jobs ENGINE OUT [--parts 3 --delay MIN]   pairs of the next block, OUT/block.json, and its matches, OUT/part-N.jsonl
   tick.py event play PART RESULTS [--net]   plays a part; run again, it goes on from where it was
   tick.py event join ENGINE OUT BLOCK RESULTS...   points, times and documents of the block
+  tick.py add   ENGINE OUT FILE.json    new bots in a world already going, or a new list or style for a bot added this way: FILE is [{name, leader, cards, style, plans, bio, goal, voice, hours}], or [{name, cards?, plans?, style?, why}] for a change. They play from the moment the world is written up to; nothing already written changes
   tick.py show  ENGINE                  a summary, for whoever looks after the world
 
 Matches are played here, a little before they are shown. OUT/writes-N.json holds the arguments of db_write_files; OUT/delete.json those of db_write."""
@@ -67,6 +68,7 @@ def changed(cards, delta):
     out = dict(cards)
     for c, k in delta.items(): out[c] = out.get(c, 0) + k
     return {c: k for c, k in out.items() if k > 0} if all(v >= 0 for v in out.values()) else None
+LIVE = "--live" in sys.argv # matches at their hour, for a reader who watches: the bots keep their own hours too
 AHEAD = 0 # by how much the time of the world runs ahead of the real one, since the reader skipped to the end of a marathon: every hour written in the documents is the world's
 def rome(ms):
     """The hour of the day in Italy, with minutes, without needing the time zone files."""
@@ -88,6 +90,8 @@ class World:
     # who is around
     def online(self, b, t):
         if self.event and self.event["start"] <= t < self.event["end"]: return True # a marathon: nobody misses it
+        if not LIVE: # as fast as the computer the hour means nothing: about one in three, new names every hour of world, and whoever has just arrived always
+            return b["games"] < 20 or random.Random(f"{b['id']}/{int(t // HOUR)}").random() < 0.3
         r = random.Random(f"{b['id']}/{int((t - AHEAD + HOUR) // DAY)}"); h = rome(t)
         for a, z in b["hours"]:
             a += r.uniform(-0.5, 0.5); z += r.uniform(-0.5, 0.5); z += 24 if z <= a else 0
@@ -266,7 +270,7 @@ class World:
         for i in self.ideas:
             if i["state"] != "buona": continue
             for b in self.bots:
-                if b["leader"] != i["leader"] or b["id"] in i["holders"] or b["busy"] > t or not self.online(b, t): continue
+                if b["leader"] != i["leader"] or b.get("coach") or b["id"] in i["holders"] or b["busy"] > t or not self.online(b, t): continue # a bot with a coach changes only what the coach has tried
                 near = self.home.get(b["id"]) is not None and any(h in self.home[b["id"]]["members"] for h in i["holders"]);
                 if self.r.random() > (0.2 if near else 0.03): continue
                 cards = changed(b["cards"], i["change"]) if i["change"] else b["cards"]
@@ -542,6 +546,26 @@ def season(W, now, name):
     W.duels, W.start_games, W.since, W.season, W.seasonEnds, W.event = {}, 0, now, n + 1, now + 28 * DAY, None
 
 
+def add(W, new, now):
+    """Bots with a coach come in like everybody at a reset: 1500 points, no match, the same pilot. They queue from W.until on, so what is written stays as it is."""
+    assert not W.event or W.event["played"] == W.event["turns"], "a marathon is on: wait for its end"
+    T = max(W.until, now); W.now = T; B = Bench(1); names = {b["name"]: b for b in W.bots}; said = []; r = random.Random(secrets.token_hex(8))
+    for x in new:
+        x = dict(x); b = names.get(x["name"]); leader = b["leader"] if b else x["leader"]; assert not b or b.get("coach"), f"{x['name']} is somebody else's bot"; assert not b or x.get("leader", leader) == leader, "a bot keeps its Leader"
+        assert all(p in BOOK for p in x.get("plans") or []), x.get("plans")
+        if x.get("cards"): why = B.legal(leader, x["cards"]); assert not why, f"{x['name']}: {why}"; assert sum(x["cards"].values()) == 50
+        if b: # a change
+            if x.get("plans") is not None: b["plans"] = x["plans"]
+            b.update({k: x[k] for k in ("style", "bio", "goal") if x.get(k)}); old = b["cards"]
+            if x.get("cards") and key(leader, x["cards"]) != key(leader, old):
+                d = {c: x["cards"].get(c, 0) - old.get(c, 0) for c in sorted({*x["cards"], *old}) if x["cards"].get(c, 0) != old.get(c, 0)}; b["decks"][-1]["to"] = T; b["cards"] = dict(x["cards"]); b["decks"].append(dict(key=W.keep(b), name=f"{b['name']} v{len(b['decks']) + 1}", **{"from": T}, to=None, games=0, won=0, change=d, test=None, taught=None, why=x.get("why"))); b["decks"] = b["decks"][-12:]
+            said.append(b["name"] + ": changed"); continue
+        n = 1 + max(int(q["id"][1:]) for q in W.bots); assert n == len(W.bots) + 1, "the pages find a bot by its number"
+        b = dict(id=f"b{n:02}", name=x["name"], leader=leader, style=x["style"], level="forte", role="deckbuilder", coach=x.get("coach", "drink"), bio=x["bio"], goal=x["goal"], voice=x["voice"], hours=x["hours"], cards=dict(x["cards"]), plans=x.get("plans") or [], games=0, won=0, streak=0, foes={}, sofar={}, last=[], busy=T, queue=None, met={}, tests=0, speed=r.randint(1100, 2300), elo=1500, peak=1500, now=[1500, 1500, 0, 0, 0], hist=[[now, 1500, 0, 0]])
+        b["decks"] = [dict(key=W.keep(b), name="Lista di partenza", **{"from": now}, to=None, games=0, won=0)]; W.bots.append(b); W.by[b["id"]] = names[b["name"]] = b; said.append(f"{b['name']} is {b['id']}")
+    B.close(); print("; ".join(said), "| from", time.strftime("%d/%m %H:%M", time.gmtime(T / 1000)), "UTC")
+
+
 def meet(W, had, n):
     """n turns of pairs, on the points of this moment: near ones play each other, nobody meets the same opponent twice."""
     out = []
@@ -662,6 +686,7 @@ def main():
         need = {p.split("/")[0] for p in W.docs} | {"w_people", "w_decks", "w_play", "w_talk", "w_now"}; assert need <= {p.split("/")[0] for p in have}, f"a collection is missing: {need - {p.split('/')[0] for p in have}}"
         off = {p: (W.docs.get(p), have.get(p)) for p in W.docs.keys() | have.keys() if W.docs.get(p) != have.get(p)}; W.docs = have; os.makedirs(a[1], exist_ok=True); z = base64.b64encode(zlib.compress(dump(W.state()).encode(), 9)).decode(); open(a[1] + "/w_engine__0.json", "w").write(dump(dict(i=0, n=1, z=z))); print(len(off), "versions put right:", dict(sorted(off.items())[:12])); return
     if mode == "event": return event(a[0], a[1:], opt, now)
+    if mode == "add": W = World(engine(a[0])); now += 0 if "--at" in a else AHEAD; add(W, load(a[2]), now); return write(W, a[1], now)
     if mode == "season": W = World(engine(a[0])); now += 0 if "--at" in a else AHEAD; season(W, now, opt("--name", "Season di prova")); return write(W, a[1], now)
     if mode == "cut":
         W = World(engine(a[0])); T = int(opt("--from", "0")) // MIN * MIN; assert now < T < W.until, "choose a moment between now and the end of what is written"; cut(W, a[1], a[2], T); os.makedirs(a[3], exist_ok=True)
