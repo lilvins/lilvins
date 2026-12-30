@@ -52,7 +52,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Il dado è uguale. Sei già favorito giocando come oggi: rampa se arriva, EB04-007 al terzo o quarto turno, poi P-107 o il turno doppio. Non forzare niente: cercare e giocare subito OP05-119 con EB05-033 perde 7,5 punti, la rampa a ogni costo 7, P-107 a ogni costo 5, solo Leader 6. Il turno doppio va fatto quando il campo lo permette, non appena hai i due pezzi."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Il dado è uguale. Sei già favorito giocando come oggi: rampa se arriva, EB04-007 al terzo o quarto turno, poi P-107 o il turno doppio. Non forzare niente: cercare e giocare subito OP05-119 con EB05-033 perde 7,5 punti, la rampa a ogni costo 7, P-107 a ogni costo 5, solo Leader 6. Il turno doppio va fatto quando il campo lo permette, non appena hai i due pezzi."
  },
  "tried": [
   {
