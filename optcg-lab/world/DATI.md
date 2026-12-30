@@ -96,6 +96,7 @@ Un torneo, dall'annuncio in poi:
 ## `w_seasons/rN`: il resoconto (rN = season N)
 Lo scrive `python3 world/season.py ARCHIVIO OUT.json --until MS`, **prima del reset**, dai documenti `w_*` salvati in una cartella: conta solo ciò che era finito a `MS`. `{ v:1, n, title, at, start, end, limits: [testo], sections: [{ h, text: [testo], top?, leaders?, games?: [{ id, why }], tests? }], table: [[id, punti, ranked, vinte, punti di partenza]], leaders: [[leader, ranked, vinte, minimo, massimo]], games: [partite come in w_play], decks }`
 - La pagina `#season` legge solo i documenti che hanno `sections`. Nei testi `{b:ID}` è un bot e `{l:LEADER}` un Leader. `games` e `decks` tengono intere le partite da rivedere. Si vede da `at`.
+- `w_seasons/maratona`: lo studio della maratona, stesso formato, con `n: -1` (`#season--1`), le sezioni di `misure/maratona-pagina.json` e la classifica di `w_events`.
 - `world/season0.json`: stile e livello dei bot com'erano nella season di prova; l'archivio non li ricorda più dopo il passaggio al massimo.
 
 ## `w_engine/N`

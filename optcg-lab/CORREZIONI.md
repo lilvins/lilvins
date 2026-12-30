@@ -15,6 +15,8 @@ Nota (23:15 UTC, prima dei numeri): le 120 partite si ripetono identiche solo co
 
 Nota (01:20 UTC del 30 dicembre): il passo 1 è stato fermato dal limite di due ore del sistema a 67 partite su 120, nessuna a metà. Riprende da lì con le altre 53, stesso seme e stesse regole (`DONE`); il numero di partite resta quello fissato.
 
+Nota (02:50 UTC): finite le 53 della ripresa, 28 non tornavano uguali. La causa è un cambio entrato nel frattempo dal ramo comune: la memoria delle carte messe in fondo al mazzo è spenta di serie (`recall`, `search.ts`), quindi giocava un bot un po' diverso. Le 28 si rigiocano con il codice con cui era partita la prova (`947d89b`); le altre 92 restano. `correzioni.py` contava anche le scelte delle partite scartate e le metteva nel numero di partite: corretto prima di leggere il risultato finale.
+
 **Passo 2, quello che decide.** Una sola sfida con `arena.ts`: il bot con tutte le correzioni passate, insieme, contro il bot di oggi. Dieci Leader, blocchi di 4, seme nuovo, 1.200 partite, nessuna sbirciata che faccia fermare prima. Passa se l'intervallo al 95% (sui blocchi) sta tutto sopra il 50%. Si misura anche quanto costa in tempo di calcolo.
 
 Se passa, si accende nel mondo per tutti i bot insieme, mai per qualcuno.
@@ -38,6 +40,20 @@ Fermate a 904 partite su 2.000 le otto varianti qui sopra: tutte peggio del gioc
 - Sono partite della rete da sola: col pianificatore il guadagno può essere diverso, e va rivisto in ladder.
 
 Rifatta da capo (01:22 UTC): la chat principale ha trovato che `play:CARTA` spinge anche a **scartarla** quando un effetto chiede una carta dalla mano. Le 601 partite già giocate sono state buttate senza guardarle; le varianti usano ora `put:CARTA`, che vuol dire solo giocarla. Seme nuovo, stesso criterio.
+
+**Risultato (02:08 UTC): nessuna variante passa, tutte peggio.** 2.000 partite, 0 errori, seme in `.work/dieci.seed`; Buggy senza piano vince il 60,2%. Differenze a parità di mescolate, intervalli con z 2,64:
+
+| Variante | Punti | Intervallo | Partite cambiate |
+|---|---|---|---|
+| `dieci` | −4,5 | da −5,9 a −3,0 | 20% |
+| `tardi-vero` | −11,4 | da −13,9 a −9,0 | 84% |
+| `avanti-vero` | −12,4 | da −15,1 a −9,8 | 76% |
+| `scoperti-vero` | −18,4 | da −21,5 a −15,4 | 98% |
+| `pro-vero` | −18,5 | da −21,6 a −15,4 | 99% |
+| `pro-vero-alvida` | −18,6 | da −21,7 a −15,5 | 99% |
+
+Stavolta la carta entra: in circa una partita su cinque, quasi sempre al sesto o settimo turno di Buggy. Dove entra con `dieci` (385 partite) Buggy vince il 53,2%; le stesse partite senza piano le vince il 76,4%. Con quattro Personaggi grossi in piedi Buggy stava già vincendo, e spendere il turno sul 10 costa più di quanto renda. Tenere fermi i 7000 perde anche dove il 10 non entra (42% contro 57%).
+Limiti: gioca la rete da sola, che non ha mai visto quella carta e può sfruttarla male dopo averla messa in campo; Rocks gioca senza un suo piano. Dice che **questi bot** perdono con quel piano, non che il piano sia sbagliato per un giocatore. Per il criterio ci si ferma qui: niente conferma, e il piano non va ai bot della ladder.
 
 ### Carte che la rete non gioca mai: primo sguardo
 `scarta.ts` conta, per ogni carta, i turni in cui si poteva giocare dalla mano e quelli in cui la rete l'ha giocata. Prime 180 partite fra tutti i leader: 15 carte giocabili in almeno 15 turni e giocate in meno del 3% (qui: mai), fra cui ST18-001 e EB05-033 (ST10-002), OP18-105 (OP18-079), OP14-011 (OP14-001). È una lista di sospetti, non di errori: una carta può essere ignorata perché è debole o perché la rete non l'ha capita. Lo dice solo una prova a parità di mescolate, come per OP09-051.
