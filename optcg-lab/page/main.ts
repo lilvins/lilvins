@@ -22,11 +22,11 @@ import type { Look } from "./seen.js";
 import { resolveMatchDecks } from "@one-piece-sim/decks";
 import { rerun, tale, type Tale } from "./tale.js"; import { mountViewer, type Mark, type Viewer } from "./viewer.js";
 
-declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __ART_FILES__: string[]; declare const __BUILT_IN_PRINTED_TEXT__: Record<string, { effect: string; trigger: string }> | null; declare const __BUILT_IN_CARD_ART__: Readonly<Record<string, string>>; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
+declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __ART_FILES__: string[]; declare const __BUILT_IN_PRINTED_TEXT__: Record<string, { effect: string; trigger: string }> | null; declare const __BUILT_IN_CARD_ART__: Readonly<Record<string, string>>; declare const __NETS__: Record<string, { leaders: string[]; bots: string[]; size: number; parts: number }>; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
 type Mistake = { index: number; turn: number; phase: string; played: string; best: string; before: number; after: number; cost: number; margin: number; why: string; /** the turn after the better move: the person's own, or the bot's */ rest?: "own" | "net"; /** the same comparison played to the end of the game */ far?: { cost: number; margin: number; worlds: number } };
 /** `v`: how it was judged (review.ts); without `stage` it is finished. */
 type Stage = "careful" | "far" | "hands"; type Report = { v?: number; stage?: Stage; mistakes: Mistake[]; choices: { index: number; turn: number; text: string }[] };
-interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; /** how many times a card in hand was changed (swap.ts) */ swaps?: number; /** how many times the match was taken back to the start of a turn, or forward again: the copy with more is the one the person wants */ rev?: number; /** a turn was played again: a trial */ redone?: boolean; /** called off: no longer listed, but it can be put back */ off?: boolean; /** the name of the person's own list, when it was one; the bot is never told */ deck?: string; /** the bot of the world whose list the other side plays */ rival?: string; report?: Report; theirs?: Report; /** what an older way of judging said, kept aside */ before?: { report?: Report; theirs?: Report } }
+interface Kept { /** the network of its own the bot played with, if any */ net?: string; id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; /** how many times a card in hand was changed (swap.ts) */ swaps?: number; /** how many times the match was taken back to the start of a turn, or forward again: the copy with more is the one the person wants */ rev?: number; /** a turn was played again: a trial */ redone?: boolean; /** called off: no longer listed, but it can be put back */ off?: boolean; /** the name of the person's own list, when it was one; the bot is never told */ deck?: string; /** the bot of the world whose list the other side plays */ rival?: string; report?: Report; theirs?: Report; /** what an older way of judging said, kept aside */ before?: { report?: Report; theirs?: Report } }
 type Step = { index: number; turn: number; bot: boolean; text: string; hand: string[]; don: number; life: [number, number]; look: Look | null };
 const NOW = 2, /** a finished report made the present way */ good = (r?: Report) => r?.v === NOW, going = new Map<string, { part?: Report | undefined; bar: number }>();
 /** An old verdict makes room for a new one. */
@@ -56,17 +56,21 @@ const text = (id: string) => document.getElementById(id)!.textContent!, bytes = 
 const src = URL.createObjectURL(new Blob([__BOT_SOURCE__], { type: "text/javascript" })), bot = new Worker(src); let ready = false, asked = 0;
 const waiting = new Map<number, { ok: (r: any) => void; bad: (e: Error) => void; told: (x: number) => void; part: (r: any) => void }>(), ears = new Set<(e: MessageEvent) => void>();
 /** The network's numbers: in the page, or in a file beside it when the page is online. */
-async function weights(): Promise<Uint8Array> {
-  if (!__ONLINE__) return bytes(text("bot-weights")); const all = Number(text("bot-size")), out = new Uint8Array(all); let n = 0;
-  for (let i = 0; i < parts; i++) { const r = await fetch(`weights/${i}.bin`); if (!r.ok || !r.body) throw new Error(`rete non trovata (${r.status})`); for (const s = r.body.getReader(); ; ) { const { done, value } = await s.read(); if (done) break; if (n + value.length > all) throw new Error("file della rete non valido"); out.set(value, n); n += value.length; const b = document.querySelector("#go"); if (b) b.textContent = `Scarico il bot… ${Math.floor((100 * n) / all)}%`; } }
+async function weights(from = "weights", all = Number(text("bot-size") || 0), count = parts): Promise<Uint8Array> {
+  if (!__ONLINE__) return bytes(text("bot-weights")); const out = new Uint8Array(all); let n = 0;
+  for (let i = 0; i < count; i++) { const r = await fetch(`${from}/${i}.bin`); if (!r.ok || !r.body) throw new Error(`rete non trovata (${r.status})`); for (const s = r.body.getReader(); ; ) { const { done, value } = await s.read(); if (done) break; if (n + value.length > all) throw new Error("file della rete non valido"); out.set(value, n); n += value.length; const b = document.querySelector("#go"); if (b) b.textContent = `Scarico il bot… ${Math.floor((100 * n) / all)}%`; } }
   if (n !== all) throw new Error("scaricamento interrotto"); return out;
 }
-async function wake() {
-  const pack = JSON.parse(text("bot-pack")), raw = await weights(), wasm = bytes(text("bot-code")), hands = JSON.parse(text("bot-hands") || "null"), n = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1)), ports: MessagePort[] = [];
+/** Some decks play with a network of their own (world/nets.json): fetched the first time one of them sits down. Its shape and the cards it knows are those of the common one. */
+const netOf = (leader: string, id?: string) => (__ONLINE__ ? Object.entries(__NETS__).find(([, x]) => x.leaders.includes(leader) || (id && x.bots.includes(id)))?.[0] : undefined), fetched = new Map<string, Promise<void>>(), readyNet = new Map<string, () => void>();
+const fetchNet = (name: string) => { let p = fetched.get(name); if (!p) { const x = __NETS__[name]; p = x ? new Promise<void>((ok, bad) => { readyNet.set(name, ok); wake(name, () => weights(`nets/${name}`, x.size, x.parts)).catch(bad); }) : Promise.reject(new Error(`rete ${name} non più sul sito`)); fetched.set(name, p); p.catch(() => fetched.delete(name)); } return p; };
+async function wake(name?: string, get = () => weights()) {
+  const pack = JSON.parse(text("bot-pack")), raw = await get(), wasm = bytes(text("bot-code")), hands = JSON.parse(text("bot-hands") || "null"), n = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1)), ports: MessagePort[] = [];
   for (let i = 0; i < n; i++) { const c = new MessageChannel(); new Worker(src).postMessage({ kind: "helper", wasm, pack, raw, port: c.port1 }, [c.port1]); ports.push(c.port2); }
-  bot.postMessage({ kind: "bot", pack: { cards: pack.cards, tensors: pack.tensors, config: pack.config }, ports, hands }, ports);
+  bot.postMessage({ kind: "bot", pack: { cards: pack.cards, tensors: pack.tensors, config: pack.config }, ports, hands, name }, ports);
 }
 bot.onmessage = (e) => {
+  if (e.data.ready && e.data.name) return readyNet.get(e.data.name)?.();
   if (e.data.ready) { ready = true; const b = document.querySelector<HTMLButtonElement>("#go"); if (b) { b.disabled = false; b.textContent = "Gioca"; } return; }
   const w = waiting.get(e.data.id); if (!w) { tellMove(e); return; }
   if (e.data.of) return w.told(e.data.done / e.data.of); if (e.data.part) return w.part(e.data.part); waiting.delete(e.data.id); if (e.data.error) w.bad(new Error(e.data.error)); else w.ok(e.data.review);
@@ -82,7 +86,7 @@ function tellMove(e: MessageEvent) {
 }
 const ask = <T>(m: Record<string, unknown>, told: (x: number) => void = () => undefined, part: (r: T) => void = () => undefined) => new Promise<T>((ok, bad) => { const id = -++asked; waiting.set(id, { ok, bad, told, part }); bot.postMessage({ ...m, id }); });
 /** What the table talks to in place of a worker of its own: it hands over the moves made so far, never the position. */
-const seat = { postMessage: (m: { id: number }) => bot.postMessage({ kind: "move", id: m.id, save: store.game!.save(), level: now!.level }), addEventListener: (t: string, f: any) => (t === "message" ? ears.add(f) : bot.addEventListener(t as "error", f)) } as unknown as Worker;
+const seat = { postMessage: (m: { id: number }) => { const { level, net } = now!, save = store.game!.save(), go = () => bot.postMessage({ kind: "move", id: m.id, save, level, ...(net ? { net } : {}) }); if (net) fetchNet(net).then(go, (e) => ears.forEach((f) => f({ data: { id: m.id, error: String(e?.message ?? e) } } as MessageEvent))); else go(); }, addEventListener: (t: string, f: any) => (t === "message" ? ears.add(f) : bot.addEventListener(t as "error", f)) } as unknown as Worker;
 
 // ---- the table
 const store: { game: BrowserGameController | null } = { game: null }, detail: CardDetailState = { cardDetailCard: null, cardDetailInstance: null }, battleState = initialBattleState();
@@ -172,7 +176,7 @@ function start() {
   const own = shelf.get(choice.mine), leader = own?.leader ?? choice.mine, mine: DeckManifest = { id: "CUSTOM-ME", leader, cards: { ...(own?.cards ?? base(leader)) } }, bad = problems(mine); note = bad.join(" "); if (bad.length) return showHome();
   const it = choice.theirs === "rival" ? rival() : null; if (choice.theirs === "rival" && !it) choice.theirs = "meta"; const l = it ? it.leader : choice.theirs === "meta" ? pickBy(LEADERS.map((x) => [x, __SHARE__[x] ?? 0.02])) : choice.theirs, f = it ? [] : FIELD[l]!, at = it ? 0 : Number(pickBy(f.map(([n], i) => [String(i), n])));
   const seed = [...crypto.getRandomValues(new Uint32Array(2))].map((x) => x.toString(16)).join(""), config: MatchConfig = { p1Deck: "CUSTOM-ME", p2Deck: "CUSTOM-BOT", p1CustomDeck: mine, p2CustomDeck: { id: "CUSTOM-BOT", leader: l, cards: it ? it.cards : FIXED[l] ?? f[at]![1] }, p1Controller: "human", p2Controller: "scorer", seed, startingPlayer: choice.first === "me" ? "p1" : choice.first === "bot" ? "p2" : Math.random() < 0.5 ? "p1" : "p2" };
-  keep.set("choice", choice); sit({ id: seed, at: new Date().toISOString(), save: { version: 1, config, actions: [] }, me: "p1", level: choice.level, bot: __BOT__.name, result: null, ...(own ? { deck: own.name } : {}), ...(it ? { rival: it.name } : {}) });
+  keep.set("choice", choice); sit({ id: seed, at: new Date().toISOString(), save: { version: 1, config, actions: [] }, me: "p1", level: choice.level, bot: __BOT__.name, result: null, ...(own ? { deck: own.name } : {}), ...(it ? { rival: it.name } : {}), ...(netOf(l, it?.id) ? { net: netOf(l, it?.id)! } : {}) });
 }
 /** Share of wins with its 95% interval (Wilson). */
 function rate(w: number, n: number): string { if (!n) return "–"; const p = w / n, z = 1.96, d = 1 + (z * z) / n, c = (p + (z * z) / (2 * n)) / d, h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d; return `${Math.round(100 * p)}% <small>fra ${Math.round(100 * (c - h))} e ${Math.round(100 * (c + h))}</small>`; }
@@ -235,7 +239,7 @@ function showReplay(k: Kept, at?: number) {
   watched = { id: k.id, view }; Object.assign(window, { replay: { tale: t, view } }); // for the tests
 }
 addEventListener("hashchange", () => { if (PART && location.hash !== "#sparring") watched?.view.stop(); if (PART && location.hash === "#sparring" && rival()?.fresh) { watched?.view.stop(); showHome(); } /* the match on the table is kept in the list */ });
-function retry(k: Kept, index: number) { sit({ id: `${k.id}~${Date.now().toString(36)}`, at: new Date().toISOString(), save: k.save, me: k.me, level: k.level, bot: __BOT__.name, result: null, retry: index, ...(k.deck ? { deck: k.deck } : {}), ...(k.rival ? { rival: k.rival } : {}) }, index); }
+function retry(k: Kept, index: number) { sit({ id: `${k.id}~${Date.now().toString(36)}`, at: new Date().toISOString(), save: k.save, me: k.me, level: k.level, bot: __BOT__.name, result: null, retry: index, ...(k.net ? { net: k.net } : {}), ...(k.deck ? { deck: k.deck } : {}), ...(k.rival ? { rival: k.rival } : {}) }, index); }
 async function showReview(k: Kept) {
   document.querySelector("#said")?.remove(); store.game = null; const head = `<header><h1>${{ win: "Hai vinto", loss: "Hai perso", draw: "Pari" }[k.result ?? "draw"]}</h1><p>${sides(k)}, livello ${LEVELS[k.level - 1]}.</p></header>`;
   const page = (x: string) => { app.innerHTML = `<main class="sp" data-review="${esc(k.id)}">${head}${x}<p><button type="button" id="home">Torna all'inizio</button></p></main>`; $("#home").onclick = showHome; scrollTo(0, 0); };
