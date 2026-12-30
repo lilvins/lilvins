@@ -1,6 +1,6 @@
 # Piani per incrocio, gruppo 1
 
-- **Sfida 100 contro 100, parte 6 di 7**: partita alle 12:30 UTC, PAR=10, rete G verificata (dd45d5e90defcce2). Poi `modi128`, parte 6/7. Risultati non guardati.
+- **Sfida 100 contro 100, parte 6 di 7**: **finita**, `misure/cento/parte-6.jsonl`, 428 righe su 428, 0 errori, 95 minuti, PAR=10, rete G verificata (dd45d5e90defcce2). Risultati non guardati. In corso `modi128`, parte 6/7; poi `sei-don`, parte 6/7.
 - **Piani al livello massimo, parte 5 di 7**: finita alle 09:59 UTC. `misure/notte/piani-max-5.jsonl.gz`: 140 righe su 140 previste, 0 errori, 0 partite senza vincitore. Risultati non guardati. Computer libero.
 - **Seconda misura della notte (bot del mondo), parte 5/7**: finita alle 08:49 UTC, PAR=8. `misure/notte/esame-mondo-5.jsonl.gz`: 112 partite su 112 previste per questa parte, 0 errori. `scored` (somma dei 4 processi): a 1686434, b 436777. Risultati non guardati. Computer libero.
 
