@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "title": "Lo studio della maratona",
+ "limits": [
+  "Tutte le 2.430 partite le ha giocate lo stesso bot: il pianificatore di turno sopra la rete W. Qui si vede come gioca quel bot con Leader e mazzi diversi, non chi è più forte fra giocatori diversi.",
+  "Con 30 partite a testa il margine è di circa 18 punti: chi ha vinto la maratona non è per forza il più forte. Per Leader si sommano tutti i bot che lo giocano; gli intervalli sono al 95% e dove si confrontano 108 Leader insieme vale la correzione per il numero di confronti.",
+  "Le sei domande sono state scritte prima di guardare i numeri. Tutte le partite sono state rigiocate dalle mosse salvate: 2.430 su 2.430 finiscono come registrate."
+ ],
+ "sections": [
+  {
+   "h": "Dove il pianificatore cambia la mossa della rete",
+   "text": [
+    "In una scelta su dieci (9,7% di 441.352) la mossa giocata non è quella che la rete avrebbe fatto da sola.",
+    "Cambia soprattutto l'ordine del turno: a chi dare un DON!! (16,1%), con chi attaccare e chi (15,4%), quale carta giocare (14,1%). In difesa cambia meno (5,7%), nel mulligan mai.",
+    "Dove cambia, la rete era incerta: dava alla sua mossa preferita 0,59 di mediana, contro 0,98 nelle altre scelte."
+   ]
+  },
+  {
+   "h": "Leader",
+   "text": [
+    "Tre Leader vincono più della metà in modo dimostrato: {l:OP17-039} 67,4% (61,6–72,7, 270 partite), {l:OP18-021} 62,9% (56,1–69,1, 210), {l:OP09-042} 61,2% (55,9–66,3, 330). Sono tre dei dieci su cui la rete si è allenata di più.",
+    "Cinque stanno sotto in modo dimostrato, ognuno con un solo bot e 30 partite: {l:OP10-002}, {l:P-047}, {l:OP06-001}, {l:ST13-003}, {l:OP05-022}.",
+    "Per tutti gli altri 100 Leader queste partite non bastano a dire se stanno sopra o sotto il 50%. Sugli incroci non si può dire niente: solo 19 coppie di Leader si sono incontrate almeno 8 volte."
+   ]
+  },
+  {
+   "h": "Cominciare",
+   "text": [
+    "Chi comincia vince il 49,5% (47,6–51,5): nessun vantaggio visibile, né per chi comincia né per chi va secondo. Per nessun Leader la differenza resta dopo la correzione."
+   ]
+  },
+  {
+   "h": "Le mosse assurde",
+   "text": [
+    "928 mosse assurde in 2.430 partite, 0,19 a partita per giocatore. Le più frequenti: un DON!! dato a una carta che poi non attacca (443) e un attacco con meno potenza del bersaglio (244).",
+    "Sei su dieci nascono dove il pianificatore ha cambiato la mossa della rete: lì sono l'1,33% delle scelte, altrove lo 0,09%. Un piano di turno interrotto a metà lascia DON!! già dati e attacchi senza senso.",
+    "Il colpo finale lasciato passare con un Blocker disponibile (132 volte) non costa partite: rigiocato con il blocco su carte coperte nuove, 2 vittorie su 1.584. La rete si dava già persa e aveva ragione."
+   ]
+  },
+  {
+   "h": "Dove la rete ha più da imparare",
+   "text": [
+    "Ognuna delle 42.639 scelte cambiate è stata riprovata su carte coperte nuove: la mossa del pianificatore è migliore nel 62% dei casi, peggiore nel 32%. In media vale +1,4 punti di vittoria a scelta, +8,4 a partita per giocatore.",
+    "Il guadagno sta soprattutto in difesa. Lì il pianificatore cambia di rado, ma ogni cambio vale +3,1 punti: blocchi e counter fanno il 40% del guadagno. DON!! e attacchi, che cambia più spesso, valgono meno di un punto a scelta.",
+    "Con i dieci Leader principali il pianificatore vale +4,9 punti a partita, con gli altri 98 +10,1: la rete è più lontana dove si è allenata meno. Con {l:OP09-042} e {l:ST10-002} la rete da sola gioca quasi come il pianificatore."
+   ]
+  },
+  {
+   "h": "Non attaccare il Leader",
+   "text": [
+    "In generale va insieme alle sconfitte: chi vince ha saltato l'attacco al Leader nel 6,3% dei turni in cui poteva farlo, chi perde nel 12,4%. Non è per forza la causa: chi è sotto ha meno attacchi che convengono.",
+    "Un solo indizio a favore: contro {l:EB02-010} chi salta più turni vince 47 punti in più (da +15 a +78), ma sono 15 partite contro 15, scelte fra 79 Leader. Diventa un piano solo dopo una prova a mescolate uguali."
+   ]
+  }
+ ]
+}

@@ -366,6 +366,62 @@ Più tentativi, più severità: al tentativo k l'intervallo lascia fuori 0,05 ·
 - Se non passa, ai bot resta W e il risultato si scrive lo stesso.
 - Limite già noto: 7.006 lezioni non avevano dato guadagno, e imitare il pianificatore può insegnarne anche gli errori.
 
+**Le varianti, scritte il 29 dicembre alle 21:08 UTC, prima di allenare.** Lo studio parte appena le partite sono calcolate (scelta dell'utente), ma fino alla fine della maratona sul sito non si tocca niente dei bot. Controllo dei dati e domande dello studio in `misure/maratona.md`: 2.430 partite rigiocate uguali su 2.430, 441.352 scelte, 42.639 (9,7%) in cui la mossa giocata non è la preferita di W.
+
+Comune a tutte (`maratona.py`):
+- Si parte da W. Le righe sono le scelte delle partite non tenute fuori; la rete riceve quello che vedeva il giocatore in quel momento, e nient'altro.
+- *Righe che insegnano*: il bersaglio è 0,8 sulla mossa da imparare e 0,2 sulle probabilità di W. *Righe che tengono fermo*: tutte le altre, con bersaglio le probabilità di W. È il vincolo: dove non c'è niente da imparare la rete deve restare W. Ogni gruppo di 512 righe è per metà del primo tipo e per metà del secondo, quindi una riga che insegna pesa circa dieci volte una che tiene fermo.
+- Leader: le righe che insegnano si estraggono con probabilità inversa a quante ne ha quel Leader, fra un terzo e tre volte la mediana.
+- Valore: bersaglio l'esito della partita per chi muove (+1, −1), su tutte le righe, con peso un quarto di quello della mossa. La mossa non impara mai dall'esito.
+- Mulligan cambiati: li decide solo un gusto, quindi tengono fermo.
+- Passo 3e-5, gradiente tagliato a 0,5, si usa la media dei pesi lungo il percorso, come in `learn.py`. Ogni 100 passi si misura sulla parte tenuta fuori: errore sulle righe che insegnano, distanza da W sulle altre, errore del valore sull'esito. Ci si ferma quando l'errore sulle righe che insegnano non scende più per tre misure di fila, e si tiene la misura migliore. Al massimo 2.000 passi.
+- Prima: 200 scelte imparate a memoria in pochi minuti. Se non ci riesce, c'è un errore nel codice.
+
+Le varianti:
+- **A**: insegna ogni scelta in cui la mossa del pianificatore non è la preferita di W, tranne quelle che un gusto può aver deciso (il bot ha un gusto e il gusto preferisce la mossa giocata): quelle pesano zero.
+- **B**, la candidata principale: come A, ma insegna solo le scelte in cui la mossa del pianificatore resta migliore rivalutata su carte coperte nuove (`maratona.ts judge`: 4 distribuzioni nuove di ciò che il giocatore non vedeva, il turno come è stato giocato contro il turno come lo giocherebbe W dallo stesso punto, poi W per entrambi fino alla fine del turno avversario; differenza media sopra zero). Qui il gusto non serve escluderlo: lo giudica la rivalutazione. Le scelte che non reggono tengono fermo.
+- **C**: B più le lezioni di `lessons.ts` fatte con W su partite nuove; un quarto delle righe che insegnano in ogni gruppo viene da lì, con il bersaglio di `learn.py`.
+- **D**, solo se serve: media dei pesi fra W e la migliore delle tre.
+
+Giudizio, come scritto sopra: setaccio di 600 partite a variante contro W (`gate.py dev`, seme `setaccio-m`), le due migliori alle 2.400 di sviluppo (seme `sviluppo-m`, mai quelli dell'esame), e con almeno il 51,5% un solo esame. In più, prima di dare la rete ai bot: 200 partite con il pianificatore sopra la rete nuova contro il pianificatore sopra W, stesse liste e mescolate; l'intervallo al 95% non deve stare tutto sotto il 50% (con 200 partite il margine è di circa 7 punti: è un controllo contro un peggioramento grosso, non una prova di guadagno).
+
+**Primo tentativo, 30 dicembre: nessuna variante arriva all'esame.** Tutte e tre si fermano al passo 300 (`maratona.py`; la misura è sulle 241 partite tenute fuori). Partite contro W con `gate.py dev`, reti senza ricerca.
+
+| variante | righe che insegnano | mossa del pianificatore indovinata, tenute fuori | scelte di W rimaste uguali | setaccio, 600 partite | sviluppo, 2.400 partite |
+|---|---|---|---|---|---|
+| A | 35.142 | 17,5% | 96,1% | 50,7% (47,9–53,4) | 50,0% (48,8–51,3) |
+| B | 23.850 | 20,3% | 95,9% | 50,7% (48,0–53,4) | **49,5%** (48,2–50,8) |
+| C | 23.850 + 11.533 lezioni | 17,4% | 96,8% | 49,7% (47,1–52,3) | |
+| D, media di W e B | | | | 50,0% (47,5–52,5) | |
+
+- B, la candidata principale, perde con i dieci Leader principali: 47,7% (45,9–49,5) su 1.200 partite, e nel setaccio 48,0%. Con gli altri 98 sta al 51,3% (49,5–53,2), non dimostrato. A è pari a W in tutti e due i gruppi.
+- Sulle scelte cambiate delle partite tenute fuori (4.370 con il verdetto del giudice) la rete B gioca la mossa del pianificatore nel 19% dei casi in cui il giudice la dà molto migliore (oltre 5 punti di vittoria) e nel 14% dei casi in cui la dà uguale o peggiore: non distingue le correzioni dagli errori. Intanto cambia il 4% delle scelte su cui pianificatore e W erano d'accordo, che sono dieci volte di più.
+- Le lezioni (C) e la media con W (D) non aggiungono niente.
+
+**Secondo tentativo, scritto il 30 dicembre alle 00:30 UTC, prima di allenare.** Due ipotesi dal primo: insegnare fa danno dove W è già forte (i dieci Leader), e la rete spreca il poco che impara su correzioni piccole o sbagliate. Regole comuni come sopra, salvo dove detto. Tre varianti:
+- **E**: B, ma con i dieci Leader principali non si insegna niente: tutte le loro scelte tengono fermo.
+- **F**: si insegnano solo le correzioni grosse, differenza media del giudice sopra 0,05 (2,5 punti di vittoria). Le righe che insegnano si estraggono in proporzione a quella differenza (fra 0,05 e 0,3) oltre che al Leader, e sono un ottavo di ogni gruppo di 512 invece di metà: il vincolo pesa di più. Ci si ferma su un'altra misura, sempre sulle partite tenute fuori: il valore secondo il giudice di ciò che la rete giocherebbe nelle scelte cambiate (la mossa del pianificatore vale la sua differenza, quella di W zero), quando non sale più per tre misure. Massimo 1.000 passi.
+- **G**: F, senza insegnare con i dieci Leader principali.
+
+Giudizio identico e con gli stessi semi: setaccio di 600 partite, le due migliori alle 2.400 di sviluppo, con almeno il 51,5% un solo esame. `maratona.py` con `only98=1` (E, G), `least=0.05 by_gain=1 teach_share=0.125 stop=worth steps=1000` (F, G).
+
+**Secondo tentativo: nessuna variante arriva all'esame, ma G sta sopra W.** Stesse partite e stessi semi del primo.
+
+| variante | righe che insegnano | passo tenuto | setaccio, 600 partite | sviluppo, 2.400 partite | dieci Leader | altri 98 |
+|---|---|---|---|---|---|---|
+| E | 16.070 | 200 | 51,2% (48,5–53,8) | 50,8% (49,5–52,1) | 49,9% | 51,7% |
+| F | 9.018 | 900 | 51,0% (48,5–53,5) | | | |
+| G | 6.244 | 400 | 51,8% (49,4–54,3) | **51,2%** (50,1–52,4) | 51,0% | 51,4% |
+
+- G è la prima rete con l'intervallo di sviluppo tutto sopra il 50%, ma il 51,5% scritto prima non c'è: nessun esame.
+- E conferma la prima ipotesi a metà: senza insegnare con i dieci Leader la perdita di B lì sparisce (49,9% contro 47,7%) e con gli altri 98 resta un punto e mezzo, non dimostrato.
+- Quanto contano le partite in più (B allenata su un quarto, metà e tutte le partite, stessa misura sulle tenute fuori): l'errore migliore sulle mosse da imparare scende da 1,50 a 1,45 a 1,40, partendo da 1,77. Raddoppiare le partite dà poco: non è la quantità di dati a fermare la rete.
+
+**Terzo e ultimo tentativo, scritto il 30 dicembre alle 01:30 UTC, prima di allenare.** Ipotesi: una corsa sola si porta dietro del rumore, cioè scelte di W cambiate senza motivo e diverse a ogni corsa, mentre quello che impara dalle correzioni è lo stesso; la media dei pesi di più corse tiene il secondo e riduce il primo. Una sola variante:
+- **H**: media dei pesi di quattro corse di G con semi diversi (1, 2, 3, 4; la 1 è G), tutte di 400 passi come G.
+
+Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di sviluppo, con almeno il 51,5% un solo esame. Se non ci arriva resta W e ci si ferma.
+
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
 Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
