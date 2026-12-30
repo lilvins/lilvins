@@ -1,0 +1,418 @@
+{
+ "oggi": {},
+ "combo": {
+  "plan": [
+   {
+    "say": "the DON!! of the Leader waits for the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "act:ST10-002": -30
+    }
+   },
+   {
+    "say": "against 7 or more DON!!, with Robin in hand: the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-119": 34
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 30
+    }
+   },
+   {
+    "say": "then the DON!! of the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "max": 0
+     }
+    },
+    "lean": {
+     "act:ST10-002": 30
+    }
+   },
+   {
+    "say": "then Robin at once, before an attack lets Franky give DON!! back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 4,
+      "behind": 6
+     }
+    },
+    "lean": {
+     "put:EB05-033": 34
+    }
+   }
+  ]
+ },
+ "combo-franky-sei-o-otto": {
+  "plan": [
+   {
+    "say": "the DON!! of the Leader waits for the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "act:ST10-002": -30
+    }
+   },
+   {
+    "say": "against 7 or more DON!!, with Robin in hand: the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-119": 34
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 30
+    }
+   },
+   {
+    "say": "then the DON!! of the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "max": 0
+     }
+    },
+    "lean": {
+     "act:ST10-002": 30
+    }
+   },
+   {
+    "say": "then Robin at once, before an attack lets Franky give DON!! back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 4,
+      "behind": 6
+     }
+    },
+    "lean": {
+     "put:EB05-033": 34
+    }
+   }
+  ],
+  "foePlan": [
+   {
+    "say": "Once the opponent can reach 10 DON!! next turn, end the turn on 6 DON!! or fewer, or on 8 with Gum-Gum Giant OP09-078 in hand and an active DON!! for it, and then use it on their first attack: Robin EB05-033 never finds the opponent 6 ahead",
+    "source": "user",
+    "when": {
+     "foe": "ST10-002",
+     "foeDon": 7
+    },
+    "lean": {},
+    "purse": {
+     "max": 6,
+     "by": 2,
+     "worth": 0.1,
+     "rescue": {
+      "card": "OP09-078",
+      "max": 8,
+      "by": 8
+     }
+    }
+   }
+  ]
+ },
+ "combo-franky-giant-pronto": {
+  "plan": [
+   {
+    "say": "the DON!! of the Leader waits for the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "act:ST10-002": -30
+    }
+   },
+   {
+    "say": "against 7 or more DON!!, with Robin in hand: the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-119": 34
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 30
+    }
+   },
+   {
+    "say": "then the DON!! of the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "max": 0
+     }
+    },
+    "lean": {
+     "act:ST10-002": 30
+    }
+   },
+   {
+    "say": "then Robin at once, before an attack lets Franky give DON!! back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 4,
+      "behind": 6
+     }
+    },
+    "lean": {
+     "put:EB05-033": 34
+    }
+   }
+  ],
+  "foePlan": [
+   {
+    "say": "Only the second half of giant-a: above 6 DON!!, Gum-Gum Giant OP09-078 is used on the opponent's first attack; nothing is given back on purpose",
+    "source": "user",
+    "when": {
+     "foe": "ST10-002",
+     "foeDon": 7
+    },
+    "lean": {},
+    "purse": {
+     "max": 6,
+     "by": 0,
+     "worth": 0,
+     "rescue": {
+      "card": "OP09-078",
+      "max": 8,
+      "by": 8
+     }
+    }
+   }
+  ]
+ },
+ "combo-franky-solo-con-giant": {
+  "plan": [
+   {
+    "say": "the DON!! of the Leader waits for the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "act:ST10-002": -30
+    }
+   },
+   {
+    "say": "against 7 or more DON!!, with Robin in hand: the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeDon": 7,
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-119": 34
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 30
+    }
+   },
+   {
+    "say": "then the DON!! of the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "max": 0
+     }
+    },
+    "lean": {
+     "act:ST10-002": 30
+    }
+   },
+   {
+    "say": "then Robin at once, before an attack lets Franky give DON!! back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 4,
+      "behind": 6
+     }
+    },
+    "lean": {
+     "put:EB05-033": 34
+    }
+   }
+  ],
+  "foePlan": [
+   {
+    "say": "Never end on 9 or more DON!! with Giant in hand: on 8, with a DON!! active for it, and Giant on the first attack",
+    "source": "user",
+    "when": {
+     "leader": "OP18-021",
+     "foe": "ST10-002",
+     "foeDon": 7,
+     "hand": [
+      "OP09-078"
+     ]
+    },
+    "lean": {},
+    "purse": {
+     "max": 6,
+     "by": 2,
+     "worth": 0.1,
+     "rescue": {
+      "card": "OP09-078",
+      "max": 8,
+      "by": 8
+     }
+    }
+   }
+  ]
+ }
+}

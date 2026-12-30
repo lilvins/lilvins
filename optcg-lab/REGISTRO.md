@@ -10,7 +10,7 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Leader diversi giocati | 108 |
 | Liste diverse | 166 |
 | Bot diversi per Leader, lista e modo di giocare | 166 |
-| Cervelli: reti / piloti | 3 / 4 |
+| Cervelli: reti / piloti | 4 / 4 |
 | Piani di incrocio dimostrati, dati ai bot | 6 |
 | Di questi, già arrivati online | 1 |
 | Piani in prova | 2 |
@@ -25,6 +25,7 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 |---|---|---|
 | W | di riserva | la rete di prima |
 | G | in uso | vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4) |
+| S2 | in uso, solo Spritz (b164) | G più 100 partite sue rigiudicate: +1,17 (-0,44/+2,77) su 2.400, +3,0 (-2,0/+8,0) su 200 col pianificatore; gli altri gialli +0,71 e restano con G |
 | H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
 
 ## Piloti, cioè come il bot usa la rete per pensare
