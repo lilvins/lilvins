@@ -6,7 +6,7 @@ export type Kind = "face" | "board" | "develop" | "guard";
 export interface When { /** my Leader */ leader?: string; /** the opponent's Leader */ foe?: string; /** the opponent has at least this much Life */ foeLife?: number; /** I have at least this much Life */ life?: number; turnMin?: number; turnMax?: number; /** I went second */ second?: boolean; /** I still have an attack to make */ canAttack?: boolean; /** how far ahead I am on the table (`edge`) */ edge?: Edge; /** I have at least `count` Characters of this printed cost or more */ mine?: { cost: number; count: number } }
 /** Holds while the difference between me and the opponent is between `min` and `max`, in bodies of 5000. The weights say what a point of Life and a card in hand are worth. */
 export interface Edge { max?: number; min?: number; life?: number; hand?: number }
-export interface Tactic { say: string; source: string; /** never offered to the bots of the world as an idea to try */ off?: true; /** the coin of a bot that follows this only sometimes (`trust`) is thrown once per "match" instead of every turn: a plan is kept or not made at all */ per?: "match"; when?: When; /** the turn to choose after winning the die roll */ start?: "first" | "second"; /** keep an opening hand only with one of these cards */ keep?: string[]; /** a Kind, or "play:CARD" (put it in play) and "take:CARD" (pick it when an effect offers cards) */ lean: Partial<Record<string, number>>;
+export interface Tactic { say: string; source: string; /** never offered to the bots of the world as an idea to try */ off?: true; /** the coin of a bot that follows this only sometimes (`trust`) is thrown once per "match" instead of every turn: a plan is kept or not made at all */ per?: "match"; when?: When; /** the turn to choose after winning the die roll */ start?: "first" | "second"; /** keep an opening hand only with one of these cards */ keep?: string[]; /** a Kind, or "play:CARD" (put it in play) and "take:CARD" (pick it when an effect offers cards); "cast:CARD" and "toss:CARD": see `use` */ lean: Partial<Record<string, number>>;
   /** stay active instead of attacking: my Characters with at least this printed power (or cost) that a Character or the Leader of the opponent could attack and beat in the next turn with at most `don` DON!! more. `by`: how much less such an attack is liked. `until`: no more once this card is on my side */ spare?: { power?: number; cost?: number; don: number; by: number; until?: string } }
 export const read = (file: string): Record<string, Tactic> => JSON.parse(readFileSync(file, "utf8")).tactics;
 export function kind(a: LegalAction, me: PlayerId): Kind | undefined {
@@ -19,6 +19,13 @@ const name = (s: GameState, me: PlayerId, id: string): string => s.players[me].h
 function card(a: LegalAction, s: GameState, me: PlayerId): string | undefined {
   if (a.type === "play-card") return "play:" + name(s, me, a.cardInstanceId); const x = a as any; return a.type === "resolve-effect" && x.option?.kind === "card" && x.option.owner === "self" ? (x.option.zone === "deck" ? "take:" : x.option.zone === "hand" ? "play:" : "own:") + x.optionCardNumber : undefined;
 }
+/** The same, told apart: "cast:CARD" only puts a card of the hand in play, "toss:CARD" only trashes it from the hand. "play:CARD" is both, because an effect that asks for a card of the hand offers it the same way: with it, a deck that pays costs by discarding throws away the very card its curve wants. */
+function use(a: LegalAction, s: GameState, me: PlayerId): string | undefined {
+  if (a.type === "play-card") return "cast:" + name(s, me, a.cardInstanceId); const x = a as any; if (a.type !== "resolve-effect" || x.option?.kind !== "card" || x.option.owner !== "self" || x.option.zone !== "hand") return;
+  const to = x.destination?.zone ?? x.destination; return (to === "trash" ? "toss:" : to === undefined && PLAYS.has(x.sourceCardNumber) ? "cast:" : "other:") + x.optionCardNumber;
+}
+/** Cards of the ten decks whose effect plays a card from the hand. The engine does not say what an option without a destination is for: others only reveal it or put it in Life. */
+const PLAYS = new Set(["OP17-118", "OP18-021", "OP18-034", "EB05-016", "OP13-031", "EB05-001", "OP14-014", "OP14-118", "EB05-057"]);
 /** Bodies in play, Life and cards in hand, mine minus theirs. A body counts by its printed power: 0.4 for a small one, 2 for 10000 or more. Only what both players see. */
 export function edge(s: GameState, me: PlayerId, w: Edge = {}): number {
   const side = (p: GameState["players"][PlayerId]) => p.board.reduce((a, c) => a + Math.min(2, Math.max(0.4, ((cardRegistry.get(c.cardNumber) as any)?.power ?? 0) / 5000)), 0) + (w.life ?? 0.5) * p.life.length + (w.hand ?? 0.5) * p.hand.length;
@@ -38,7 +45,7 @@ export function holds(w: When | undefined, s: GameState, me: PlayerId, legal: re
 /** How much the tactics that hold now like a move, in natural-log units; nothing if none holds. */
 export function liking(s: GameState, me: PlayerId, tactics: readonly Tactic[], legal: readonly LegalAction[]): ((a: LegalAction) => number) | undefined {
   const on = tactics.filter((t) => holds(t.when, s, me, legal)); if (!on.length) return;
-  return (a) => { const k = kind(a, me), c = card(a, s, me); return on.reduce((x, t) => x + ((k && t.lean[k]) || 0) + ((c && t.lean[c]) || 0) - (t.spare && a.type === "attack" && exposed(s, me, a.attackerInstanceId, t.spare) ? t.spare.by : 0) + (a.type === "mulligan-decision" && t.keep ? (t.keep.some((y) => s.players[me].hand.some((h) => h.cardNumber === y)) === (a.decision === "keep") ? 9 : -9) : 0), 0); };
+  return (a) => { const k = kind(a, me), c = card(a, s, me), u = use(a, s, me); return on.reduce((x, t) => x + ((k && t.lean[k]) || 0) + ((c && t.lean[c]) || 0) + ((u && t.lean[u]) || 0) - (t.spare && a.type === "attack" && exposed(s, me, a.attackerInstanceId, t.spare) ? t.spare.by : 0) + (a.type === "mulligan-decision" && t.keep ? (t.keep.some((y) => s.players[me].hand.some((h) => h.cardNumber === y)) === (a.decision === "keep") ? 9 : -9) : 0), 0); };
 }
 /** The network's liking for each move, leaned by the tactics that hold now. `probs` is not changed. */
 export function lean(probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId, tactics: readonly Tactic[], legal = off): number[] {
