@@ -42,3 +42,8 @@ Richiesta dell'utente (30 dicembre 2026): finiti i piani, creare il modello nuov
 - **Piani**: i quattro confermati due volte (`NOTTE.md`), solo nei loro incroci. Nessuno dei 90 provati fra i dieci mazzi principali. Se la chat dei matchup ne conferma altri prima dell'inizio, entrano con la stessa regola: confermati su partite nuove e poi al livello massimo.
 - **Rete**: G, la migliore dello studio. Niente allenamento sulle partite coi piani: insegnerebbero troppo poco (`bacheca/studio.md`, punto D). G deve arrivare ai computer che giocano dall'archivio privato del sito: serve il sì dell'utente. Se dice di no si gioca con W e lo si scrive.
 - **Il calcolo non è pari**: i nuovi pensano circa 3,8 volte di più. Va scritto accanto al risultato.
+
+**Come si gioca (30 dicembre, 11:15 UTC): pronta, nessuna partita giocata.** `cento.py` (istruzioni in testa) e `misure/cento/sistemi.json`, che dice cosa hanno i nuovi e i vecchi.
+- 100 dei 162 bot di `world/bots.json`; 30 giri, 50 accoppiamenti a giro: ogni bot fa 30 accoppiamenti e comincia in 15. Il seme si estrae alla partenza.
+- Provata su semi a parte: con due sistemi uguali ogni coppia finisce 1 a 1, con le stesse mosse (15 su 15). Con i sistemi veri, 20 partite senza errori; circa un'ora su sette computer.
+- **I piani qui quasi non contano.** Nel mondo c'è un solo bot per ciascuno dei Leader dei quattro piani confermati: in un'estrazione di prova l'incrocio giusto capita in una partita su 3.000. La sfida misura quindi rete e pianificatore; quanto valgono i piani lo dice la loro prova (`NOTTE.md`). Scritto prima di giocare, perché nessuno legga il risultato della sfida come un giudizio sui piani.
