@@ -123,7 +123,7 @@ Le due misure vanno lette insieme:
 - La seconda dice che i bot del mondo giocherebbero meglio, ma una parte del vantaggio è solo tempo di calcolo: lo sparring di stamattina, senza niente di nuovo, contro lo stesso avversario aveva fatto 51,0% (47,7–54,3) con 1,7 volte il calcolo.
 - Costo per il mondo: con la stessa macchina, quasi quattro volte meno partite. Decide l'utente.
 
-## Correzione sui piani e prova al livello massimo (scritta alle 09:25 UTC, prima di giocarla)
+## Correzione sui piani e prova al livello massimo (scritta alle 09:11 UTC, prima di giocarla)
 
 Più sopra c'è scritto che i piani "non danno partite". **È vero solo per i 90 piani provati fra i dieci mazzi principali.** La chat dei matchup, cercando fra tutti i Leader, ne ha trovati cinque che reggono anche col bot che pianifica i turni (`MATCHUP-RISULTATI.md`): i sette candidati insieme fanno +8,9 punti (6,3–11,5) su 1.400 partite, verdetto ricalcolato qui dalle partite grezze. Il modo è sempre lo stesso, `starve-big`: niente attacchi al Leader finché l'altro non ha i DON!! per la sua carta più cara. In media su tutti gli incroci lo stesso modo costa 16 punti: vale solo dove è confermato. Uno dei cinque è fra i dieci mazzi principali (OP18-079 contro OP09-042).
 
@@ -132,6 +132,7 @@ Quella prova usava il bot a 8 modi. Qui si chiede se i piani reggono **al livell
 - I cinque confermati (`misure/candidati-piani-max.json`), 200 partite l'uno, ognuna giocata due volte con le stesse liste e mescolate: senza piano e col piano. `pilot.ts` con `PILOT="ways=16,second=3,third=6,worlds=4"`, rete W, seme `piani-max` in `semi.json`.
 - **Domanda principale**: la media dei cinque insieme. Reggono se l'intervallo al 95% sta tutto sopra lo zero; non reggono se sta tutto sotto; altrimenti non si sa.
 - Poi uno per uno, Benjamini-Hochberg al 5% sui cinque (`pilot.py`). Chi non passa da solo non è smentito: con 200 partite l'errore è di circa 8 punti.
+- Divise in 7 parti, una per computer: parte P gioca i pezzi `4P`, `4P+1`, `4P+2`, `4P+3` di 28 (`SHARD`), e consegna `misure/notte/piani-max-P.jsonl.gz`.
 - Un conto solo, a partite finite. Il guadagno riguarda questi cinque incroci e non il bot in generale.
 - Se reggono, entrano nel bot nuovo della sfida 100 contro 100 per i loro incroci.
 
