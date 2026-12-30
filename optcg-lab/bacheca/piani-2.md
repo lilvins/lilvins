@@ -7,4 +7,4 @@
 - `tactics.ts`: preso quello del gruppo 1 (`put:`, `drop:`, `don`, `theirs`) e aggiunte, spente, `hand`, `lacks`, `lifeMax`, `foeLifeMax`. Le curve usano `put:`, non `play:`.
 - **Fase G, chiesta dalla principale**: 76 candidati di `cardini.py` in `misure/piani/cardini-2.json`, scritti prima di provarli, serie a parte. Poi giro 2 e 3 (`giri-2.json`) e conferma contro l'avversario col suo piano (`risposta`). Regola scritta in `rounds` di `piani2_consegna.py` prima di giocare: i tre migliori di ogni mazzo contro il migliore dell'altro; si conferma l'ultimo migliore, se sopra lo zero. Il dado viene dalle stesse partite di conferma, coi due piani in gioco.
 - OP17-039 contro ST10-002 ha anche la conferma contro nessun piano (`confirmNoPlan`), fatta prima della fase G. In `confirm` c'è sempre quella contro il piano avversario (`against`).
-- Incroci finiti: 10 su 12 (mancano OP13-001 contro EB05-010 e OP14-001 contro OP18-079). Fine prevista verso le 06:15 UTC. Le schede sono in `misure/piani/*.md`.
+- Incroci finiti: 11 su 12 (manca OP14-001 contro OP18-079). Fine prevista verso le 06:15 UTC. Le schede sono in `misure/piani/*.md`.

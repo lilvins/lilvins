@@ -31,8 +31,8 @@
   "go": "second"
  },
  "keep": {
-  "first": "Piano: tieni solo con EB05-016, EB05-052, OP13-031. In mano vince di più con OP13-031 (+15 ±14), EB05-016 (+12 ±9); di meno con EB04-018 (-11 ±10).",
-  "second": "Piano: tieni solo con EB05-016, EB05-052, OP13-031. Nessuna carta sposta in modo chiaro; di meno con OP09-106 (-10 ±9)."
+  "first": "Provato, non migliora: tenere solo con EB05-016, EB05-052, OP13-031. In mano vince di più con OP13-031 (+15 ±14), EB05-016 (+12 ±9); di meno con EB04-018 (-11 ±10).",
+  "second": "Provato, non migliora: tenere solo con EB05-016, EB05-052, OP13-031. Nessuna carta sposta in modo chiaro; di meno con OP09-106 (-10 ±9)."
  },
  "first": {
   "curves": [
@@ -47,12 +47,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP13-113 (28%, vince 31%); turno 3: OP13-113 (1%, vince 17%); turno 5: EB05-050+EB05-052 (3%, vince 21%); turno 7: EB05-055+OP13-031 (8%, vince 46%); turno 9: EB05-055 (8%, vince 28%); turno 11: EB04-058 (16%, vince 29%)",
+    "say": "turno 1: OP13-113 (28%, vince 31%); turno 7: EB05-055+OP13-031 (8%, vince 46%); turno 9: EB05-055 (8%, vince 28%); turno 11: EB04-058 (16%, vince 29%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Incrocio sfavorevole (circa 31%). Cambiare mano per avere EB05-016, EB05-052 od OP13-031 è peggio di oggi: in conferma −2,8 punti, tutto sotto lo zero. Il dado è debole: secondo di 5 punti con i piani in gioco, che però non rendono; senza piani è pari. Non inseguire i Personaggi (−4). Gioca come oggi, senza forzare."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Incrocio sfavorevole (circa 31%). Cambiare mano per avere EB05-016, EB05-052 od OP13-031 è peggio di oggi: in conferma −2,8 punti, tutto sotto lo zero. Il dado è debole: secondo di 5 punti con i piani in gioco, che però non rendono; senza piani è pari. Non inseguire i Personaggi (−4). Gioca come oggi, senza forzare."
  },
  "tried": [
   {
@@ -212,6 +212,25 @@
   "high": -0.3,
   "p": 0.0301
  },
+ "lists": [
+  {
+   "deck": "EB05-010",
+   "card": "OP13-031",
+   "missing": 31,
+   "with": {
+    "n": 706,
+    "diff": -3.5,
+    "low": -6.7,
+    "high": -0.4
+   },
+   "without": {
+    "n": 294,
+    "diff": -1.0,
+    "low": -5.1,
+    "high": 3.0
+   }
+  }
+ ],
  "state": "conferma",
  "seeds": {
   "base/OP13-001/EB05-010": "f3e3d15d71a7",

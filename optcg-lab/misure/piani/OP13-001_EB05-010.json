@@ -37,7 +37,7 @@
  "first": {
   "curves": [
    {
-    "say": "turno 1: (); turno 3: (); turno 5: (); turno 7: (); turno 9: ()",
+    "say": "turno 1: ST31-005; turno 3: OP01-016; turno 5: OP13-027; turno 7: OP18-034; turno 9: EB04-007",
     "plan": [
      {
       "say": "curva-franky",
@@ -207,12 +207,12 @@
     "from": "piano"
    },
    {
-    "say": "turno 1: (); turno 3: (); turno 7: (); turno 9: ()",
+    "say": "turno 1: OP01-016; turno 3: ST31-005; turno 7: EB04-007; turno 9: OP18-118",
     "plan": [],
     "from": "piano"
    },
    {
-    "say": "turno 1: ()",
+    "say": "turno 1: EB02-017",
     "plan": [],
     "from": "piano"
    },
@@ -227,17 +227,17 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP01-016 (14%, vince 81%); turno 3: ST31-005 (12%, vince 71%); turno 5: OP18-031 (5%, vince 74%); turno 7: OP13-027 (8%, vince 66%); turno 9: OP18-118+ST31-005 (3%, vince 62%); turno 11: EB04-007+ST31-005 (5%, vince 61%)",
+    "say": "turno 1: OP01-016 (14%, vince 81%); turno 3: ST31-005 (12%, vince 71%); turno 5: OP18-031 (5%, vince 74%); turno 7: OP13-027 (8%, vince 66%); turno 11: EB04-007+ST31-005 (5%, vince 61%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Sei favorito (circa 69%) e nessuno degli undici piani provati migliora il gioco di oggi. Il dado è debole: secondo di 5 punti con i piani in gioco, ma quei piani non rendono, e senza piani è pari (+0,2). Curva di oggi: ST31-005 e un cercatore, OP13-027, OP18-034 che porta un altro corpo, poi EB04-007 e OP18-118. Non difendere più del solito."
  },
  "second": {
   "curves": [
    {
-    "say": "turno 2: (); turno 4: (); turno 6: (); turno 8: (); turno 10: ()",
+    "say": "turno 2: EB02-017; turno 4: OP18-031; turno 6: OP18-034; turno 8: OP18-034; turno 10: EB04-007",
     "plan": [
      {
       "say": "curva-franky",
@@ -407,12 +407,12 @@
     "from": "piano"
    },
    {
-    "say": "turno 2: (); turno 4: (); turno 6: (); turno 8: (); turno 10: ()",
+    "say": "turno 2: OP01-016; turno 4: ST31-005; turno 6: OP13-027; turno 8: EB04-007; turno 10: OP18-118",
     "plan": [],
     "from": "piano"
    },
    {
-    "say": "turno 2: ()",
+    "say": "turno 2: ST31-005",
     "plan": [],
     "from": "piano"
    },
@@ -427,12 +427,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: ST31-005 (7%, vince 81%); turno 4: niente (11%, vince 73%); turno 6: OP13-027+OP18-034+ST31-005 (9%, vince 72%); turno 8: OP13-027 (7%, vince 58%); turno 10: OP18-118+ST31-005 (4%, vince 84%); turno 12: OP14-031 (6%, vince 61%)",
+    "say": "turno 2: ST31-005 (7%, vince 81%); turno 4: niente (11%, vince 73%); turno 6: OP13-027+OP18-034+ST31-005 (9%, vince 72%); turno 8: OP13-027 (7%, vince 58%); turno 12: OP14-031 (6%, vince 61%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Sei favorito (circa 69%) e nessuno degli undici piani provati migliora il gioco di oggi. Il dado è debole: secondo di 5 punti con i piani in gioco, ma quei piani non rendono, e senza piani è pari (+0,2). Curva di oggi: ST31-005 e un cercatore, OP13-027, OP18-034 che porta un altro corpo, poi EB04-007 e OP18-118. Non difendere più del solito."
  },
  "tried": [
   {
@@ -642,6 +642,25 @@
   "high": 2.0,
   "p": 0.543
  },
+ "lists": [
+  {
+   "deck": "EB05-010",
+   "card": "OP13-031",
+   "missing": 31,
+   "with": {
+    "n": 664,
+    "diff": -2.1,
+    "low": -5.8,
+    "high": 1.6
+   },
+   "without": {
+    "n": 336,
+    "diff": 1.5,
+    "low": -3.1,
+    "high": 6.1
+   }
+  }
+ ],
  "state": "conferma",
  "seeds": {
   "base/OP13-001/EB05-010": "f3e3d15d71a7",
