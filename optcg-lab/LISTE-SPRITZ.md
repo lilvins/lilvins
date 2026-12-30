@@ -29,3 +29,5 @@ La prova stretta si salta. Le 8 liste differiscono fra loro di 2 copie e 0,8 pun
 - Si propone il cambio se l'intervallo al 95% della differenza a coppie sta tutto sopra lo zero. È il giro 1; restano al massimo altri due giri, con l'intervallo corretto.
 
 **Regola dell'utente, avuta dalla chat principale (22:06 UTC):** "Voglio che ogni partita che viene giocata sia giocata col bot più forte possibile." La conferma in corso è già col bot che pianifica e continua. Se serve un giro 2 niente sola rete, neanche per scremare. A prova finita si unisce il commit 387da4e di `claude/nice-goodall-fnxilz`, non prima.
+
+**In pausa (22:16 UTC)**: l'utente ha scelto di provare prima la combinazione di `CHIUSURE.md`. Fatte 445 partite su 1.200, punteggio mai guardato, in `arc/liste-conferma-parziale.jsonl`. Codice di quelle partite: dcce6cb, rete W.
