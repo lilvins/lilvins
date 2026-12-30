@@ -1,0 +1,14 @@
+# Notte 3: solo calcolo (30 dicembre 2026)
+## mano (a = sure=0,open=16; b = sure=0), 600 partite, seme mano-87018c3c
+600 games in full blocks: 50.7% [48.6, 52.7]; errors 0; games not in a full block 0
+  a first 53.3% of 300 | a second 48.0% of 300
+  with the Leader on either side: EB05-010 52 (120), OP09-042 50 (68), OP13-001 52 (104), OP14-001 51 (148), OP15-058 49 (148), OP17-039 53 (120), OP18-021 53 (124), OP18-060 49 (136), OP18-079 51 (108), ST10-002 47 (124)
+scored [a, b], somma dei 4 processi: [12245020, 65487]
+## profondo (a = ways=16,second=3,third=6,worlds=4; b = bot del mondo), 400 partite, seme profondo-c8eb9c78
+400 games in full blocks: 51.0% [47.7, 54.3]; errors 0; games not in a full block 0
+  a first 48.5% of 200 | a second 53.5% of 200
+  Leader (un lato o l'altro): EB05-010 55 (60), OP09-042 53 (68), OP13-001 45 (60), OP14-001 55 (104), OP15-058 48 (80), OP17-039 50 (80), OP18-021 49 (80), OP18-060 47 (108), OP18-079 57 (92), ST10-002 51 (68)
+scored [a, b], somma dei 4 processi: [2538111, 1528100]
+## esame parte 10/12 (787accd, PAR=10): 96 righe (non 100: il mod 48 dà 4 blocchi in meno), errori 0, mai ripartita
+scored [a, b], somma dei 4 processi: [1482040, 609336]
+## esame-mondo parte 2/7 (8da6159, PAR=10): 112 righe, errori 0, scored [a, b] somma dei 4 processi: [1761877, 456690]

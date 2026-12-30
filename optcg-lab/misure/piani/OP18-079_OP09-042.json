@@ -1,0 +1,271 @@
+{
+ "hero": "OP18-079",
+ "foe": "OP09-042",
+ "base": {
+  "n": 1000,
+  "win": 32.3,
+  "first": 29.2,
+  "second": 35.4
+ },
+ "start": {
+  "go": "second",
+  "diff": -10.4,
+  "low": -15.8,
+  "high": -5.0
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -6.2,
+  "low": -11.5,
+  "high": -0.9
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 34.0,
+  "first": 28.8,
+  "second": 39.2,
+  "diff": -10.4,
+  "low": -15.8,
+  "high": -5.0,
+  "p": 0.000182,
+  "go": "second"
+ },
+ "keep": {
+  "first": "In mano vince di più con OP17-109 (+12 ±8); di meno con OP17-114 (-12 ±9).",
+  "second": "In mano vince di più con OP18-100 (+11 ±9)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (76%, vince 28%); turno 3: OP17-109 (58%, vince 33%); turno 5: niente (52%, vince 17%); turno 7: OP18-100 (45%, vince 25%); turno 9: OP17-114 (41%, vince 28%); turno 11: OP17-112 (44%, vince 38%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-110 (14%, vince 35%); turno 3: niente (35%, vince 20%); turno 5: OP17-109 (29%, vince 52%); turno 7: OP18-099 (39%, vince 37%); turno 9: OP16-119 (24%, vince 29%); turno 11: OP17-114 (18%, vince 28%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-108 (6%, vince 39%); turno 3: OP18-110 (3%, vince 47%); turno 5: EB05-051 (8%, vince 24%); turno 7: OP18-103 (3%, vince 24%); turno 9: OP18-100 (12%, vince 26%); turno 11: OP18-098+OP18-104+OP18-106+OP18-111+OP18-112 (8%, vince 18%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (100%, vince 35%); turno 4: OP17-109 (46%, vince 38%); turno 6: OP18-100 (66%, vince 41%); turno 8: OP17-114 (40%, vince 33%); turno 10: OP17-112 (49%, vince 48%); turno 12: OP17-114 (33%, vince 44%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP13-113 (0%, vince 100%); turno 4: niente (23%, vince 30%); turno 6: OP18-103 (9%, vince 21%); turno 8: OP16-119 (27%, vince 37%); turno 10: OP17-114 (15%, vince 25%); turno 12: OP16-119 (13%, vince 45%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP13-113+OP13-113 (0%, vince 0%); turno 4: OP17-109+OP18-110 (9%, vince 34%); turno 6: niente (9%, vince 6%); turno 8: OP18-100 (13%, vince 43%); turno 10: OP16-119 (8%, vince 23%); turno 12: OP17-112 (12%, vince 79%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "pudding",
+   "n": 400,
+   "changed": 12,
+   "diff": 0.5,
+   "low": -0.7,
+   "high": 1.7,
+   "p": 0.415,
+   "why": "OP17-109 in mano valeva +12 da primo; al terzo turno 52% contro il 17 di chi non gioca niente"
+  },
+  {
+   "name": "blueno",
+   "n": 400,
+   "changed": 58,
+   "diff": -2.2,
+   "low": -5.7,
+   "high": 1.2,
+   "p": 0.198,
+   "why": "OP18-100 al terzo turno da secondo vinceva il 41%, OP18-103 il 21; poi OP17-112 a 10 DON!! con il 48"
+  },
+  {
+   "name": "carta-ignorata",
+   "n": 400,
+   "changed": 80,
+   "diff": -11.2,
+   "low": -15.0,
+   "high": -7.5,
+   "p": 4.91e-09,
+   "why": "La rete non gioca mai OP18-105: giocarla quando si puo'"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 82,
+   "diff": -1.0,
+   "low": -4.9,
+   "high": 2.9,
+   "p": 0.618,
+   "why": "Le mie Vite sono Trigger che rimuovono fino a costo 8: conviene farsele prendere presto"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 95,
+   "diff": 0.0,
+   "low": -3.5,
+   "high": 3.5,
+   "p": 1.0,
+   "why": "Buggy ricostruisce con fatica dopo EB05-021: togliere corpi"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 96,
+   "diff": -0.8,
+   "low": -4.3,
+   "high": 2.8,
+   "p": 0.681,
+   "why": "Con le Vite rimesse la partita lunga e' sua"
+  },
+  {
+   "name": "cerca OP18-098 da primo",
+   "n": 400,
+   "changed": 27,
+   "diff": -2.0,
+   "low": -4.8,
+   "high": 0.8,
+   "p": 0.156,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP18-099 da primo",
+   "n": 400,
+   "changed": 32,
+   "diff": -2.0,
+   "low": -5.0,
+   "high": 1.0,
+   "p": 0.194,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP17-109 da primo",
+   "n": 400,
+   "changed": 11,
+   "diff": -1.0,
+   "low": -2.4,
+   "high": 0.4,
+   "p": 0.156,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP18-100 da secondo",
+   "n": 400,
+   "changed": 31,
+   "diff": -0.2,
+   "low": -3.4,
+   "high": 2.9,
+   "p": 0.876,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "pudding",
+    0.5
+   ],
+   [
+    "pulisci",
+    0.0
+   ],
+   [
+    "cerca OP18-100 da secondo",
+    -0.2
+   ],
+   [
+    "difendi",
+    -0.8
+   ],
+   [
+    "prendi",
+    -1.0
+   ],
+   [
+    "cerca OP17-109 da primo",
+    -1.0
+   ],
+   [
+    "cerca OP18-098 da primo",
+    -2.0
+   ],
+   [
+    "cerca OP18-099 da primo",
+    -2.0
+   ],
+   [
+    "blueno",
+    -2.2
+   ],
+   [
+    "carta-ignorata",
+    -11.2
+   ]
+  ],
+  "best1": "pudding",
+  "round2": {
+   "theirs": "cerca ST25-003 da primo",
+   "mine": [
+    [
+     "pudding",
+     -1.8
+    ],
+    [
+     "pulisci",
+     -2.0
+    ],
+    [
+     "cerca OP18-100 da secondo",
+     -2.5
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "pudding",
+     -0.5
+    ],
+    [
+     "cerca OP18-100 da secondo",
+     -1.0
+    ],
+    [
+     "pulisci",
+     -2.8
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "confirm": null,
+ "lists": [],
+ "state": "descrizione",
+ "seeds": {
+  "prova/OP18-079/OP09-042": "b02200e7e766",
+  "giro2/OP18-079/OP09-042": "6506f355d7bb",
+  "giro3/OP18-079/OP09-042": "791c36b94046"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

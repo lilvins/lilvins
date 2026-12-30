@@ -1,0 +1,41 @@
+Giro largo, 46.656 partite, rete sola, ESPLORATIVO (matchup.py look largo). Niente qui e' confermato. Le stime dei singoli matchup possono essere solo fortuna.
+
+starve-6: changes 97% of games, from turn 3.6; -12.1 [-12.6, -11.7]. Spread: who plays 7.4, against whom 4.0, pair 6.6
+   Leaders, best: OP11-022 +0.9±2.9, OP08-021 -0.1±3.7, OP18-079 -0.4±3.8, OP10-022 -1.5±4.4, ST13-002 -3.0±3.9, OP07-019 -3.1±4.1 | worst: ST37-001 -28.9, OP14-040 -38.1, OP15-058 -45.7
+   matchups, best: OP08-021 v OP14-041 +10.2±13.1, OP10-042 v OP07-097 +10.0±12.9, OP08-021 v OP13-004 +9.9±13.1, OP18-079 v OP05-098 +9.6±13.1, OP11-022 v EB04-001 +8.9±12.3, OP10-022 v OP15-039 +8.8±13.5
+
+starve-lead: changes 80% of games, from turn 3.9; -9.2 [-9.6, -8.8]. Spread: who plays 5.8, against whom 3.5, pair 5.8
+   Leaders, best: OP15-039 +1.0±2.2, OP11-022 +0.2±2.0, OP18-079 -1.0±3.7, OP07-001 -1.8±2.6, ST13-002 -1.9±3.9, OP07-059 -2.3±3.5 | worst: OP18-022 -25.2, ST37-001 -28.9, ST10-002 -30.9
+   matchups, best: OP06-001 v OP07-097 +10.7±11.1, ST29-001 v OP14-080 +9.0±11.5, OP15-039 v OP05-002 +8.2±10.4, OP06-001 v OP11-022 +8.1±11.1, OP15-039 v ST13-001 +7.2±10.4, OP07-059 v EB04-001 +6.9±11.7
+
+starve-leader-only: changes 74% of games, from turn 3.8; -6.9 [-7.3, -6.5]. Spread: who plays 4.8, against whom 1.9, pair 0.0
+   Leaders, best: OP11-022 -0.1±1.1, OP07-097 -0.1±1.1, OP15-039 -0.1±1.1, OP18-079 -0.9±3.0, EB03-001 -1.7±4.2, OP07-001 -1.8±2.6 | worst: ST37-001 -23.7, OP18-022 -24.2, ST10-002 -25.1
+   matchups, best: OP11-022 v OP07-097 +3.5±2.6, OP07-097 v OP07-097 +3.5±2.6, OP15-039 v OP07-097 +3.5±2.6, OP11-022 v OP11-041 +3.1±2.6, OP07-097 v OP11-041 +3.1±2.6, OP15-039 v OP11-041 +3.1±2.6
+
+starve-behind: changes 13% of games, from turn 6.4; -0.1 [-0.2, +0.0]. Spread: who plays 0.0, against whom 0.0, pair 0.0
+   Leaders, best: OP07-097 -0.0±0.1, OP12-040 -0.0±0.1, OP17-079 -0.0±0.1, ST30-001 -0.0±0.1, OP12-061 -0.0±0.1, OP10-099 -0.0±0.1 | worst: OP08-021 -0.0, OP06-001 -0.0, ST13-001 -0.0
+   matchups, best: OP12-040 v OP15-058 -0.0±0.1, OP07-097 v OP15-058 -0.0±0.1, ST30-001 v OP15-058 -0.0±0.1, ST22-001 v OP15-058 -0.0±0.1, OP15-039 v OP15-058 -0.0±0.1, OP12-061 v OP15-058 -0.0±0.1
+
+starve-big: changes 97% of games, from turn 3.6; -15.9 [-16.3, -15.4]. Spread: who plays 7.9, against whom 6.2, pair 8.4
+   Leaders, best: OP18-079 -1.6±3.8, OP10-022 -2.3±4.8, OP11-022 -3.9±3.5, OP05-098 -4.2±4.8, OP16-080 -4.8±4.7, ST10-003 -5.6±4.1 | worst: ST37-001 -31.7, OP14-040 -36.5, OP15-058 -43.1
+   matchups, best: ST22-001 v OP07-097 +15.1±15.9, OP10-022 v OP15-039 +12.9±16.7, OP17-058 v OP14-041 +11.8±16.4, EB01-040 v OP12-001 +11.7±16.2, OP18-079 v OP14-041 +11.6±15.8, OP05-022 v OP07-097 +11.2±16.1
+
+race: changes 99% of games, from turn 4.9; -2.3 [-2.7, -2.0]. Spread: who plays 1.1, against whom 1.1, pair 1.7
+   Leaders, best: OP07-059 +0.1±1.9, ST12-001 -0.7±2.1, OP06-020 -1.3±1.8, OP10-042 -1.3±1.9, ST38-001 -1.3±2.0, OP07-019 -1.4±2.0 | worst: OP16-080 -3.4, OP14-080 -3.4, OP15-001 -3.4
+   matchups, best: OP07-059 v ST13-002 +1.2±4.1, OP07-059 v EB03-001 +1.2±4.1, OP07-059 v OP13-002 +1.0±4.1, OP07-059 v OP17-001 +1.0±4.1, OP07-059 v OP09-022 +1.0±4.1, OP07-059 v OP05-041 +1.0±4.1
+
+control: changes 80% of games, from turn 8.1; -0.8 [-1.1, -0.5]. Spread: who plays 0.5, against whom 0.6, pair 3.5
+   Leaders, best: OP18-079 +0.0±1.0, OP09-042 -0.4±1.0, ST38-001 -0.4±1.0, OP09-001 -0.4±1.0, OP14-079 -0.4±1.0, OP17-039 -0.5±1.0 | worst: OP14-040 -1.1, OP10-001 -1.1, OP11-041 -1.2
+   matchups, best: OP07-001 v OP10-022 +4.7±6.8, OP06-001 v EB01-040 +4.3±6.7, OP06-020 v OP16-060 +4.2±6.7, OP18-079 v ST29-001 +4.2±6.7, OP06-001 v OP06-020 +4.1±6.7, OP18-041 v OP16-060 +4.0±6.7
+
+guard: changes 65% of games, from turn 6.1; -0.6 [-0.9, -0.3]. Spread: who plays 0.5, against whom 0.0, pair 0.0
+   Leaders, best: OP13-002 -0.1±0.9, OP13-003 -0.1±1.0, ST12-001 -0.1±1.0, ST38-001 -0.2±0.9, OP06-042 -0.2±1.0, OP05-001 -0.2±1.0 | worst: OP07-079 -0.8, ST22-001 -0.8, OP14-041 -0.9
+   matchups, best: OP13-002 v OP10-002 -0.1±0.9, OP13-002 v ST14-001 -0.1±0.9, OP13-002 v OP13-004 -0.1±0.9, OP13-002 v OP14-080 -0.1±0.9, OP13-002 v OP14-001 -0.1±0.9, OP13-002 v OP12-001 -0.1±0.9
+
+take: changes 58% of games, from turn 6.2; +0.0 [-0.2, +0.3]. Spread: who plays 0.2, against whom 0.5, pair 0.0
+   Leaders, best: EB03-001 +0.1±0.4, OP16-060 +0.1±0.4, OP16-022 +0.1±0.4, EB01-021 +0.1±0.4, OP09-042 +0.1±0.4, OP07-097 +0.1±0.4 | worst: OP14-001 -0.0, OP14-040 -0.0, ST10-002 -0.0
+   matchups, best: EB03-001 v OP12-001 +0.7±1.0, OP16-060 v OP12-001 +0.7±1.0, OP16-022 v OP12-001 +0.7±1.0, EB01-021 v OP12-001 +0.7±1.0, OP09-042 v OP12-001 +0.7±1.0, OP07-097 v OP12-001 +0.7±1.0
+
+attack-first: changes 99% of games, from turn 4.3; -9.3 [-9.7, -8.9]. Spread: who plays 4.8, against whom 2.3, pair 5.4
+   Leaders, best: OP06-020 -0.9±3.6, ST12-001 -1.0±4.3, OP06-001 -1.2±3.0, OP15-039 -1.4±3.4, OP09-022 -2.2±3.7, OP10-042 -2.7±3.6 | worst: ST21-001 -18.7, OP12-061 -20.3, OP15-001 -23.0
+   matchups, best: OP06-001 v OP06-001 +5.2±10.8, OP06-020 v OP06-001 +4.7±11.2, OP06-001 v OP05-002 +4.2±10.8, ST12-001 v OP06-001 +4.1±11.6, OP06-020 v ST10-003 +3.8±11.2, OP15-039 v OP17-001 +3.8±11.1

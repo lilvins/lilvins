@@ -1,0 +1,210 @@
+{
+ "hero": "OP09-042",
+ "foe": "OP13-001",
+ "base": {
+  "n": 1000,
+  "win": 38.9,
+  "first": 49.6,
+  "second": 28.2
+ },
+ "start": {
+  "go": "first",
+  "diff": 21.0,
+  "low": 15.4,
+  "high": 26.6
+ },
+ "startNoPlans": {
+  "go": "first",
+  "diff": 21.4,
+  "low": 15.8,
+  "high": 27.0
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 38.1,
+  "first": 48.6,
+  "second": 27.6,
+  "diff": 21.0,
+  "low": 15.4,
+  "high": 26.6,
+  "p": 1.8e-13,
+  "go": "first"
+ },
+ "keep": {
+  "first": "In mano vince di più con OP09-056 (+10 ±9); di meno con ST25-004 (-15 ±12).",
+  "second": "In mano vince di più con OP09-048 (+12 ±9); di meno con ST25-004 (-13 ±10)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (70%, vince 47%); turno 3: niente (55%, vince 50%); turno 5: EB05-021+ST25-003 (53%, vince 56%); turno 7: EB05-021+OP09-048 (49%, vince 54%); turno 9: EB05-021+OP09-048+OP16-056 (36%, vince 49%); turno 11: EB05-021+OP09-048+OP16-056 (25%, vince 43%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-056 (27%, vince 52%); turno 3: OP09-056 (28%, vince 50%); turno 5: EB05-021+OP09-048 (26%, vince 58%); turno 7: EB05-021+ST25-003 (11%, vince 70%); turno 9: OP16-056 (12%, vince 54%); turno 11: OP16-056 (15%, vince 43%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-060 (2%, vince 70%); turno 3: OP09-056+OP09-056 (5%, vince 58%); turno 5: ST25-001+ST25-003 (3%, vince 35%); turno 7: EB05-021+OP09-048+OP09-056 (10%, vince 50%); turno 9: EB05-021+OP09-048 (8%, vince 57%); turno 11: OP09-048+OP16-056 (9%, vince 46%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (48%, vince 29%); turno 4: OP16-056 (34%, vince 32%); turno 6: EB05-021+ST25-003 (46%, vince 29%); turno 8: EB05-021+OP09-048 (48%, vince 30%); turno 10: EB05-021+OP09-048+OP16-056 (47%, vince 24%); turno 12: EB05-021+OP09-048+OP16-056 (18%, vince 27%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP09-056 (40%, vince 28%); turno 4: ST25-001 (27%, vince 31%); turno 6: EB05-021+OP09-048 (43%, vince 32%); turno 8: EB05-021+OP09-048+OP09-056 (21%, vince 32%); turno 10: OP09-048+OP16-056 (10%, vince 26%); turno 12: OP16-056 (16%, vince 20%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP09-056+OP09-056 (5%, vince 16%); turno 4: niente (15%, vince 22%); turno 6: EB05-021+OP09-048+OP09-060 (2%, vince 0%); turno 8: EB05-021+ST25-003 (6%, vince 27%); turno 10: EB05-021+OP09-048 (9%, vince 33%); turno 12: OP09-048+OP16-056 (10%, vince 29%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "dieci",
+   "n": 400,
+   "changed": 40,
+   "diff": -6.2,
+   "low": -9.6,
+   "high": -2.9,
+   "p": 0.000313,
+   "why": "La rete non gioca mai OP09-051: con quattro corpi da 5 o piu' resta in campo, e' un 12000 che toglie un Personaggio"
+  },
+  {
+   "name": "mano-alvida",
+   "n": 400,
+   "changed": 22,
+   "diff": -2.2,
+   "low": -5.3,
+   "high": 0.8,
+   "p": 0.148,
+   "why": "EB05-021 e' il motore: tenere una mano che ce l'ha o che lo cerca, e sceglierlo a ogni ricerca"
+  },
+  {
+   "name": "curva",
+   "n": 400,
+   "changed": 90,
+   "diff": -9.8,
+   "low": -13.9,
+   "high": -5.6,
+   "p": 4.14e-06,
+   "why": "Al quarto turno da primo EB05-021 con ST25-003 vinceva il 70%, con OP09-048 il 54. Al quinto turno OP16-056, poi OP09-051 quando puo' restare"
+  },
+  {
+   "name": "curva-e-mano",
+   "n": 400,
+   "changed": 92,
+   "diff": -10.8,
+   "low": -15.3,
+   "high": -6.2,
+   "p": 3.62e-06,
+   "why": "Le tre cose insieme: mano, curva e OP09-051"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -2.0,
+   "low": -6.4,
+   "high": 2.4,
+   "p": 0.371,
+   "why": "OP13-027 rialza DON!! ogni turno: tolto quello la difesa del Leader si spegne"
+  },
+  {
+   "name": "chiudi",
+   "n": 400,
+   "changed": 78,
+   "diff": -4.5,
+   "low": -8.4,
+   "high": -0.6,
+   "p": 0.023,
+   "why": "Con 2 Vite o meno i suoi DON!! non bastano per fermare tutti gli attacchi"
+  },
+  {
+   "name": "cerca EB05-021 da primo",
+   "n": 400,
+   "changed": 14,
+   "diff": -0.2,
+   "low": -2.9,
+   "high": 2.4,
+   "p": 0.853,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca EB05-021 da primo",
+    -0.2
+   ],
+   [
+    "pulisci",
+    -2.0
+   ],
+   [
+    "mano-alvida",
+    -2.2
+   ],
+   [
+    "chiudi",
+    -4.5
+   ],
+   [
+    "dieci",
+    -6.2
+   ],
+   [
+    "curva",
+    -9.8
+   ],
+   [
+    "curva-e-mano",
+    -10.8
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "zoro",
+   "mine": [
+    [
+     "cerca EB05-021 da primo",
+     -1.0
+    ],
+    [
+     "mano-alvida",
+     -1.8
+    ],
+    [
+     "pulisci",
+     -4.2
+    ]
+   ]
+  },
+  "best2": null,
+  "final": null
+ },
+ "confirm": null,
+ "lists": [],
+ "state": "descrizione",
+ "seeds": {
+  "prova/OP09-042/OP13-001": "da85ac7d207b",
+  "giro2/OP09-042/OP13-001": "67325836d3bc"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

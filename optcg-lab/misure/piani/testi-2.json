@@ -5,12 +5,40 @@
   "OP18-079": "La scelta che conta è il dado: vai secondo. Non starvare: lasciare stare le Vite fino al turno 6 costa 21 punti, finché non sei avanti 14, perché intanto lui sviluppa gratis. Nemmeno correre solo sul Leader (−13) o solo sui Personaggi (−7,5). Curva di oggi, un corpo per turno; OP17-045 presto e OP17-049 al terzo turno da secondo sono le uniche due spinte sopra lo zero in prova, ma la conferma di OP17-049 dice che non bastano."
  },
  "ST10-002": {
-  "OP17-039": "Sei tu che corri verso i 10 DON!!: rampa nei primi turni, cerca OP05-119 ed EB05-033, e non giocare mai OP05-119 finché non hai anche EB05-033 in mano. Nel frattempo EB04-007 regge il campo. Non chiuderti in difesa (−6 punti)."
+  "OP17-039": "Sei tu che corri verso i 10 DON!!: rampa nei primi turni, cerca OP05-119 ed EB05-033, e non giocare mai OP05-119 finché non hai anche EB05-033 in mano. Nel frattempo EB04-007 regge il campo. Non chiuderti in difesa (−6 punti).",
+  "OP18-060": "Il dado è uguale. Sei già favorito giocando come oggi: rampa se arriva, EB04-007 al terzo o quarto turno, poi P-107 o il turno doppio. Non forzare niente: cercare e giocare subito OP05-119 con EB05-033 perde 7,5 punti, la rampa a ogni costo 7, P-107 a ogni costo 5, solo Leader 6. Il turno doppio va fatto quando il campo lo permette, non appena hai i due pezzi.",
+  "EB05-010": "Vai secondo e gioca come oggi: vinci circa il 69% e nessuno dei sette piani provati aggiunge qualcosa. OP01-016 e ST31-005 all'inizio, rampa se arriva, EB04-007 al terzo turno, poi P-107 o il turno doppio. Forzare il turno doppio, la rampa o P-107 costa da 3 a 8 punti a seconda del giro."
  },
  "OP13-001": {
-  "OP17-039": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti) e non forzare OP14-031 dal turno 7 (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034."
+  "OP17-039": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti) e non forzare OP14-031 dal turno 7 (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034.",
+  "OP15-058": "Vai PRIMO: vinci il 92%, da secondo il 68%. Curva di oggi: OP13-027 al terzo turno, OP18-034 al quarto, OP18-118 al quinto. Non correre sul Leader (−5,5). Un'idea rimasta aperta: da secondo, non giocare OP18-031 nei primi turni ha dato +2,2, +3,5 e 0,0 nei tre giri; per la regola scritta prima non è andata in conferma, quindi non si può dire che funzioni.",
+  "EB05-010": "Sei favorito (circa 69%) e nessuno degli undici piani provati migliora il gioco di oggi. Il dado è debole: secondo di 5 punti con i piani in gioco, ma quei piani non rendono, e senza piani è pari (+0,2). Curva di oggi: ST31-005 e un cercatore, OP13-027, OP18-034 che porta un altro corpo, poi EB04-007 e OP18-118. Non difendere più del solito."
  },
  "OP18-079": {
-  "OP17-039": "Vai secondo. OP17-109 al secondo turno è già quello che fai: tenerlo di più non cambia niente. Non anticipare OP18-113 a tutti i costi: nelle partite di base vinceva di più, ma cercarlo e forzarlo ne perde (da −2 a −7 punti): era buona pescata. Non correre solo sul Leader (−13). OP16-119 e OP17-112 restano la chiusura."
+  "OP17-039": "Vai secondo. OP17-109 al secondo turno è già quello che fai: tenerlo di più non cambia niente. Non anticipare OP18-113 a tutti i costi: nelle partite di base vinceva di più, ma cercarlo e forzarlo ne perde (da −2 a −7 punti): era buona pescata. Non correre solo sul Leader (−13). OP16-119 e OP17-112 restano la chiusura.",
+  "OP15-058": "Sei favorito (circa 71%). Prendere le prime Vite invece di difenderle ha dato +2,2, +3,5 e +3,2 nei tre giri, ma in conferma +1,5 con un margine che comprende lo zero: non basta per dire che funziona. OP17-109 al secondo turno, poi OP18-100, OP18-113 o OP16-119, OP17-112. Non correre solo sul Leader (−8) né solo sui Personaggi (−7,5).",
+  "OP14-001": "Sei favorito (circa 65%). Il dado pende verso il secondo, non deciso con i piani. OP18-113 presto vinceva il 93% nelle partite di base, ma cercarlo non rende: +0,8 e poi −2,0. Non correre solo sul Leader (−7,5). Curva di oggi: OP17-109, OP18-100, OP16-119 o OP18-113, OP17-112."
+ },
+ "OP18-021": {
+  "OP18-060": "Vai secondo. EB02-035 in mano sembra vincere la partita (+27 da primo), ma cambiare mano per cercarlo ne perde 7: tieni le mani buone anche senza. Gioca come oggi: OP18-061 o EB02-017 per cercare, poi OP18-034 che porta un secondo corpo. Correre solo sul Leader non aiuta (−4, non decisa).",
+  "EB05-010": "Vai secondo: è la scelta che vale di più. EB02-035 al terzo turno vinceva spesso nelle partite di base, ma cercarlo cambiando mano non rende, e forzare tutta la curva su di lui ne perde 3 (non deciso). Non anticipare EB02-061 per chiudere (−2) e non correre solo sul Leader (−5,5): battere i suoi corpi serve, anche se si rimette una Vita."
+ },
+ "OP18-060": {
+  "OP18-021": "Vai secondo. OP18-084 o OP18-097 al primo turno sono la partenza giusta, ma tieni anche mani buone senza: il cambio duro per averli, in conferma, è costato 1,6 punti. Non correre sul Leader (−7). Curva di oggi: cercatori, OP18-083 o OP18-088, poi OP18-119 e OP18-065.",
+  "ST10-002": "Incrocio sfavorevole (circa 31%), il dado è uguale e nessun piano provato lo migliora. Non correre sul Leader (−9) e non forzare la curva OP18-083, OP18-119, OP18-065 (−9): nelle partite di base quelle carte vincevano di più perché la mano era buona. Curva di oggi, scegliendo volta per volta; difendere di più non cambia niente.",
+  "EB05-010": "Incrocio sfavorevole (circa 32%). Vai secondo. OP18-084 al primo turno è la partenza migliore, ma cambiare mano per averlo non rende. Non correre sul Leader (−6), non chiuderti in difesa (−5) e non forzare OP18-083 da primo (−4,5). Curva di oggi: cercatori, OP18-083 con OP18-093 se il cimitero lo permette, OP18-119 con OP18-064, poi OP18-065."
+ },
+ "EB05-010": {
+  "OP18-021": "Vai secondo. EB05-052 al secondo turno ed EB05-055 al terzo sono la curva giusta e la fai già: cercarle di più non aggiunge niente. Non legarti a OP13-031 ed EB05-016 (−5), non correre sul Leader (−9,5) e non pensare solo ai suoi corpi (−7): scegli l'attacco volta per volta.",
+  "ST10-002": "Incrocio sfavorevole (circa 31%). Vai secondo. Nessuno degli otto piani provati lo migliora: OP17-112 e OP13-031 in campo vincevano di più nelle partite di base, ma cercarli non rende. Curva di oggi: OP17-109 o EB05-052, poi EB05-016 con EB05-055. Tieni OP17-112 se ti arriva, senza cambiare mano per averlo.",
+  "OP18-060": "Sei favorito (circa 67%). Vai secondo. OP13-113 o EB05-050 al primo turno, EB05-052 al secondo, EB05-055 con EB05-016 al terzo, OP17-022 a 10 DON!!: lo fai già e forzarlo di più non aggiunge niente. Non inseguire i suoi Personaggi, che tornano dal cimitero (−7), ma nemmeno solo il Leader (−5).",
+  "OP13-001": "Incrocio sfavorevole (circa 31%). Cambiare mano per avere EB05-016, EB05-052 od OP13-031 è peggio di oggi: in conferma −2,8 punti, tutto sotto lo zero. Il dado è debole: secondo di 5 punti con i piani in gioco, che però non rendono; senza piani è pari. Non inseguire i Personaggi (−4). Gioca come oggi, senza forzare."
+ },
+ "OP15-058": {
+  "OP13-001": "Il dado decide quasi tutto: vai PRIMO. Da primo vinci circa il 32%, da secondo l'8%. OP15-118 al terzo turno è la carta della partita e lo cerchi già: insistere non aggiunge niente. Non correre sul Leader (−8) e non inseguire i Personaggi (−6): scegli volta per volta. Resta un incrocio molto sfavorevole.",
+  "OP18-079": "Non starvare, mai: lasciare le Vite fino al turno 7 costa 30 punti, il risultato peggiore di tutte le prove. Anche correre solo sul Leader ne perde 10,5. Il dado è incerto: senza piani meglio secondo (−7,4 a chi comincia), coi piani in gioco la differenza non si vede. OP15-118 appena puoi, più di uno se arriva: cercarlo di più non aggiunge niente. Alterna Vite e Personaggi scegliendo l'attacco che passa."
+ },
+ "OP14-001": {
+  "OP18-079": "Incrocio sfavorevole (circa 35%). Il dado pende verso il secondo (−6,8 a chi comincia senza piani, −4,2 nelle partite di conferma, quest'ultimo non deciso). Non starvare (−17) e non correre solo sul Leader (−15). EB05-001 al terzo turno la giochi già quasi sempre: cercarla di più non rende. Non forzare OP15-009 (−4) né OP17-005 appena costa meno (−4)."
  }
 }
