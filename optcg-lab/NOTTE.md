@@ -214,6 +214,9 @@ Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!"
 
 **Sviluppo**: tre forze (`giant-a`, `giant-b`, `giant-c`), 400 partite l'una della sola rete e 16 col bot che pianifica, per vedere se la regola viene seguita. Si sceglie quella che vince di più nelle 400.
 
+**Sviluppo, primo giro (15:28 UTC)**, Franky con il piano meno Franky senza, 400 partite: `giant-a` −0,8 ±4,0, `giant-b` −4,8 ±4,5, `giant-c` −17,5 ±5,0. Peggio del previsto: più si obbliga a restituire DON!!, più si perde. Senza piano Robin funziona in 39 partite su 400, e lì Franky vince il 28% invece del 40%: toglierla gratis varrebbe circa un punto contro il Luffy del bot. Contro una persona, che la combo la cerca, può valere di più, ma qui non si misura.
+**Secondo giro, aggiunto prima di giocarlo**, stesse partite: `giant-r` (solo "Giant sul primo attacco se sei sopra 6", senza restituire apposta) e `giant-e` (come `giant-a`, più lieve e solo da 8 DON!! di Luffy). Alla prova va la migliore fra le cinque. Se nessuna è sopra zero si dice all'utente prima di spendere le 1.000 partite.
+
 **Prova**: una forza sola, il pilota dello sparring al massimo su tutti e due i lati, rete G, Luffy con `robin-seven` (cala Robin solo quando funziona, come fa una persona). 1.000 partite senza il piano e le stesse 1.000 con il piano, in sette parti, seme `giant-003a0b971123`. Si conta una volta, a sette parti complete.
 
 - Entra se la media è almeno +1 punto, la soglia chiesta dall'utente ("1% in più è comunque meglio di niente"). È "dimostrato" solo se tutto l'intervallo al 95% è sopra zero; se no si scrive che non lo è.

@@ -242,6 +242,44 @@
      "by": 8
     }
    }
+  },
+  "giant-r": {
+   "say": "Only the second half of giant-a: above 6 DON!!, Gum-Gum Giant OP09-078 is used on the opponent's first attack; nothing is given back on purpose",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 7
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 0,
+    "worth": 0,
+    "rescue": {
+     "card": "OP09-078",
+     "max": 8,
+     "by": 8
+    }
+   }
+  },
+  "giant-e": {
+   "say": "giant-a, only from 8 DON!! on the other side (10 next turn) and milder: a DON!! is given back where it costs little",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 8
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 1,
+    "worth": 0.05,
+    "rescue": {
+     "card": "OP09-078",
+     "max": 8,
+     "by": 8
+    }
+   }
   }
  }
 }
