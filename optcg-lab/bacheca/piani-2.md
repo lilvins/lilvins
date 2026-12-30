@@ -50,4 +50,6 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 **128 modi, parte 5 di 7**: parte da sola subito dopo, 48 partite, PAR=4.
 **Sfida, parte 5 di 7: completa, 428 righe**, ognuna una volta sola, 0 errori, 78 minuti, nessun processo caduto. `misure/cento/parte-5.jsonl` è il file definitivo (sostituisce la copia parziale da 288 righe). I 128 modi stanno girando.
 **128 modi, parte 5 di 7: completa, 48 righe**, ognuna una volta sola, 0 errori, 63 minuti in due tempi: un processo ucciso per memoria esaurita prima di finire la sua prima partita (4 processi, PAR=4), le sue 12 rigiocate con PAR=3, stesso comando e stesso seme. `scored`: a 1810664, b 323171, tutte e 48 le partite contate. Righe grezze in `misure/notte/modi128-5.jsonl.gz`.
-**Sei DON!! contro ST10-002, parte 5 di 7**: partita alle 14:51 UTC, 114 righe, `FOEPLAN=robin-seven`; nessuna riga giocata con `robin-first`.
+**Sei DON!! contro ST10-002, parte 5 di 7**: **fermata, superata**. 60 righe su 114 tenute in `misure/notte/sei-don-5.parziale-non-contare.jsonl`: non contarle.
+
+**Il pianificatore guarda troppo vicino, parte 5 di 7**: partita alle 15:11 UTC, N = 3, poi 2, poi 5; rete G (`dd45d5e90defcce2`), 48 partite per ogni N, codice uguale al ramo comune.
