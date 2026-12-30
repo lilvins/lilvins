@@ -4,7 +4,7 @@
   piani2_consegna.py scegli         the best candidate of every plan, only if above zero, into misure/piani/scelti-2.json
   piani2_consegna.py consegna [HERO/FOE...]   the .jsonl.gz, .json and .md of the pairings that are done
 Differences are over all games, one block per shuffle (a pair of games); p is two-sided. Nothing here is called good: that is for the main chat."""
-import collections, glob, gzip, hashlib, json, math, os, sys
+import collections, glob, gzip, hashlib, json, math, os, subprocess, sys
 from piani2 import GROUP, here, load, out, work
 PHASES = ("prova", "cardini", "giro2", "giro3", "conferma", "risposta"); PLANS = [tuple(p) for g in GROUP for p in (g, g[::-1])]; rules = hashlib.sha1(open(here + "/patches/rules.patch", "rb").read()).hexdigest()[:6]
 def games(h, f, phase): return sorted((r for p in glob.glob(f"{work}/{h}_{f}.{phase}.?.jsonl") for r in map(json.loads, open(p)) if "error" not in r), key=lambda r: r["i"])
@@ -75,6 +75,20 @@ def die(h, f):
             for r in games(x, y, "risposta"): w = r["v"][n]["w"] if n in r["v"] else r["w"]; d[x, r["i"] // 2][r["first"] == mine] = w if mine else 1 - w
     v = [x for x in d.values() if len(x) == 2]
     return {"n": 2 * len(v), "win": rate([z for x in v for z in x.values()]), "first": rate([x[True] for x in v]), "second": rate([x[False] for x in v]), **blocks({i: [x[True] - x[False]] for i, x in enumerate(v)})} if v else None
+FIELD = json.load(open(here + "/field.json"))
+def lists(h, f, name, foe, D):
+    """Cards the two plans look for in the opening hand that more than 15% of that deck's lists do not hold, and what h's plan is worth against (or with) the lists that do and that do not."""
+    o = []
+    for deck, plan, seat in ((h, name and the(h, f, name), 0), (f, foe and the(f, h, foe), 1)):
+        for c in sorted({c for e in plan or [] for c in e.get("keep", [])}):
+            tot = sum(k for k, _ in FIELD[deck]); miss = sum(k for k, l in FIELD[deck] if not l.get(c)) / tot
+            if miss <= .15: continue
+            x = {"deck": deck, "card": c, "missing": round(100 * miss)}
+            for key, want in (("with", True), ("without", False)):
+                Q = [r for r in D if "l" in r and bool(FIELD[deck][r["l"][seat]][1].get(c)) == want]
+                if name and len(Q) >= 60: q = trial(Q, name); x[key] = {k: q[k] for k in ("n", "diff", "low", "high")}
+            o.append(x)
+    return o
 def curves(plan, second):
     e = [x for x in plan if any(k.startswith("put:") for k in x["lean"]) and x["when"].get("second") in (None, second) and "turnMin" in x["when"] and x["when"].get("turnMin") == x["when"].get("turnMax")]
     return [[(x["when"]["turnMin"], y[0][4:]) for x in e for y in [sorted(x["lean"].items(), key=lambda z: -z[1])[i:i + 1]] if y] for i in range(3)]
@@ -98,7 +112,7 @@ def deliver(only):
             o["keep"][seat] = ("Piano: tieni solo con " + ", ".join(forced) + ". " if forced else "") + ("In mano vince di più con " + ", ".join(good) if good else "Nessuna carta sposta in modo chiaro") + ("; di meno con " + ", ".join(bad) if bad else "") + "."
             T = today(S, not sec); now = [[(2 * t + (2 if sec else 1), x[i]) for t, x in enumerate(T) if len(x) > i] for i in range(3)]; own = [c for c in curves(plan, sec) if c]
             o[seat] = {"curves": [{"say": turns(c), "plan": plan if i == 0 else [], "from": "piano"} for i, c in enumerate(own)] + [{"say": "; ".join(f"turno {t}: {x[0]} ({x[1]}%, vince {x[2]}%)" for t, x in c), "plan": [], "from": "oggi"} for c in now], "say": w}; md[seat] = o[seat]["curves"]
-        o["tried"] = [{**t, "why": every(h, f)[t["name"]]["why"]} for t in tried(h, f)]; o["rounds"] = g; o["confirm"] = conf
+        o["tried"] = [{**t, "why": every(h, f)[t["name"]]["why"]} for t in tried(h, f)]; o["rounds"] = g; o["confirm"] = conf; o["lists"] = lists(h, f, name, foe, D)
         if E and one: o["confirmNoPlan"] = {"name": one, "against": None, **trial(E, one)}
         o["state"] = "conferma" if conf else "descrizione"; o["seeds"] = {k: seeds[k] for k in [f"base/{h}/{f}", f"base/{f}/{h}"] + [f"{ph}/{h}/{f}" for ph in PHASES] if k in seeds}; o["rules"] = rules; o["net"] = "kit del sito"
         json.dump(o, open(f"{out}/{h}_{f}.json", "w"), indent=1, ensure_ascii=False)
@@ -107,10 +121,13 @@ def deliver(only):
             L += [f"**Da {it}, mano**: {o['keep'][seat]}", ""] + [f"- {'Piano, ' if c['from'] == 'piano' else 'Oggi, '}{n} curva: {c['say']}" for src in ("piano", "oggi") for n, c in zip(("prima", "seconda", "terza"), [c for c in md[seat] if c["from"] == src])] + [""]
         L += [f"**Strategia**: {w}", "", "**Provati** contro nessun piano (400 partite ciascuno): " + "; ".join(f"{t['name']} {t['diff']:+.1f} [{t['low']:+.1f}, {t['high']:+.1f}]" for t in o["tried"]) + ".", ""]
         L += [f"**Conferma** su {conf['n']} partite nuove, contro {('il suo piano ' + foe) if foe else 'il gioco di oggi, perché nessun suo piano era sopra lo zero'}: {name} {conf['diff']:+.1f} punti [{conf['low']:+.1f}, {conf['high']:+.1f}], p {conf['p']}. " + ("Sopra lo zero prima della correzione: il verdetto lo dà la principale." if conf["low"] > 0 else "**Non migliora**: resta il gioco di oggi.") if conf else "**Nessuna conferma**: contro il piano avversario nessun candidato era sopra lo zero, resta il gioco di oggi."]
+        for x in o["lists"]: L += ["", f"**Liste**: {x['card']} manca nel {x['missing']}% delle liste di {x['deck']}." + "".join(f" Dove {w} il piano vale {x[k]['diff']:+.1f} [{x[k]['low']:+.1f}, {x[k]['high']:+.1f}] su {x[k]['n']}." for k, w in (("with", "c'è"), ("without", "non c'è")) if k in x)]
         if "confirmNoPlan" in o: c = o["confirmNoPlan"]; L += ["", f"Contro nessun piano, 1.000 partite nuove: {c['name']} {c['diff']:+.1f} [{c['low']:+.1f}, {c['high']:+.1f}]."]
         open(f"{out}/{h}_{f}.md", "w").write("\n".join(L) + "\n"); print("consegnato", h, f, conf and (name, conf["diff"], conf["low"], conf["high"], conf["p"]))
         for ph in ("base", *PHASES):
             g = games(h, f, ph)
-            if g: open(f"{out}/{h}_{f}.{ph}.jsonl.gz", "wb").write(gzip.compress("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in g).encode(), mtime=0))
+            if not g: continue
+            z = f"{out}/{h}_{f}.{ph}.jsonl.gz"; open(z, "wb").write(gzip.compress("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in g).encode(), mtime=0))
+            if "l" not in g[0]: subprocess.run([here + "/run.sh", "liste.ts", z, seeds[f"{ph}/{h}/{f}"], z], check=True, stdout=subprocess.DEVNULL) # which list each deck played, for the games of before starve.ts said it
 if __name__ == "__main__":
     {"prova": lambda: table(*sys.argv[2:]), "scegli": choose, "consegna": lambda: deliver(sys.argv[2:])}[sys.argv[1]]()
