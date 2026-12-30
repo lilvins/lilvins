@@ -8,7 +8,9 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 - Gli elenchi annidati (`moves`, `tape`, `hist`) sono testo JSON.
 
 ## `w_now/state`
-`{ v:1, at, until, start, placement, bots, bot, rules, season, seasonEnds, seasonStart, next: { id, title, at } | null, event: { id, title, start, end, turns, slot, played } | null }`
+`{ v:1, at, until, start, placement, bots, bot, rules, season, seasonEnds, seasonStart, next: { id, title, at } | null, event: { id, title, start, end, turns, slot, played } | null, ahead, aheadFrom }`
+`ahead`: di quanti ms l'ora del mondo corre avanti su quella vera (il lettore ha saltato la fine della maratona del 29 dicembre 2026). Ogni ora scritta nei documenti è quella del mondo; la pagina la mostra tolta di `ahead`, e quello che cade tra `aheadFrom - ahead` e `aheadFrom` lo mostra fermo all'inizio del salto. Assenti: 0.
+`leaps`: tutti i salti, `[da quando (ora del mondo), di quanti ms avanti]`, uno per giro da quando le partite si giocano alla velocità del computer. La pagina toglie a ogni ora il salto che valeva allora. Se c'è, `aheadFrom` non serve.
 `at`: quando è stato scritto. `until`: fin dove il mondo è già scritto. `start`: quando il mondo è nato. `placement`: partite di piazzamento giocate tutte insieme prima di aprire. `bot`: versione della rete. `seasonStart`: quando è cominciata la season in corso: una partita di ladder iniziata prima appartiene a quella vecchia e non entra nei conti di adesso. `event`: la maratona annunciata, in corso o appena finita; `played`: turni già scritti, anche se non ancora visti; `slot`: durata di un turno in ms.
 
 ## `w_people/N` (N da 0 a 7, il bot numero k sta in k % 8)
@@ -57,6 +59,8 @@ Una maratona: `{ v:1, id, title, start, end, turns, block, slot, played, rounds:
 - La classifica durante la maratona è quella di sempre, da `hist`: tutti partono da 1500 con zero partite.
 - Se il calcolo ritarda, gli orari dei turni non ancora scritti possono spostarsi in avanti: si rilegge il documento.
 
+Dopo la maratona, `tick.py event playoff` gioca le finali fra i primi otto (`w_cups/pXXXXXX`, con `best`, partite di ogni serie, e `event`): stesse liste e piani, chi ha perso decide chi comincia. Allora l'evento porta anche `until`, la fine delle finali, e `ahead`, di quanto l'orologio delle pagine corre avanti: si ferma a `until` finché l'ora vera non ci arriva.
+
 ## `w_decks/N` (N da 0 a 7)
 `{ v:1, decks: { CHIAVE: { leader, cards: { NUMERO: copie }, by, from, real, order? } } }`. L'archivio restituisce le carte in ordine alfabetico, ma la mescolata parte dall'ordine della lista: `order` (numeri separati da spazio) c'è quando è diverso, e senza la partita non si rigioca uguale. `real`: `true` se è una lista da torneo, `false` se l'ha fatta un bot. Il N di una chiave è la prima cifra esadecimale della chiave % 8.
 
@@ -92,6 +96,7 @@ Un torneo, dall'annuncio in poi:
 ## `w_seasons/rN`: il resoconto (rN = season N)
 Lo scrive `python3 world/season.py ARCHIVIO OUT.json --until MS`, **prima del reset**, dai documenti `w_*` salvati in una cartella: conta solo ciò che era finito a `MS`. `{ v:1, n, title, at, start, end, limits: [testo], sections: [{ h, text: [testo], top?, leaders?, games?: [{ id, why }], tests? }], table: [[id, punti, ranked, vinte, punti di partenza]], leaders: [[leader, ranked, vinte, minimo, massimo]], games: [partite come in w_play], decks }`
 - La pagina `#season` legge solo i documenti che hanno `sections`. Nei testi `{b:ID}` è un bot e `{l:LEADER}` un Leader. `games` e `decks` tengono intere le partite da rivedere. Si vede da `at`.
+- `w_seasons/maratona`: lo studio della maratona, stesso formato, con `n: -1` (`#season--1`), le sezioni di `misure/maratona-pagina.json` e la classifica di `w_events`.
 - `world/season0.json`: stile e livello dei bot com'erano nella season di prova; l'archivio non li ricorda più dopo il passaggio al massimo.
 
 ## `w_engine/N`
@@ -112,10 +117,11 @@ Lo producono `osserva.ts` (rigioca le partite e passa ogni mossa con `absurd.ts`
 - `n`: quante volte quel bot ha fatto quell'errore in quella partita: è una voce sola, con la prima mossa.
 - `cost, low, high`: punti percentuali di vittorie persi e intervallo al 95%, `null` finché non sono misurati (li misura solo il secondo passaggio, con `review.ts`, su carte coperte rimescolate).
 - `sure`: `true` se basta il regolamento a dirlo (`win`, `die`, `spare`, `hopeless`), oppure se il secondo passaggio l'ha confermato; `false` = da verificare.
-- `era`: `prima` o `dopo` il passaggio di tutti i bot al massimo (`bot` della partita = "W con i piani di turno"). `level`: solo per `prima`, se il bot era `medio` o `debole`: allora l'errore poteva essere voluto. `fault`: il difetto, quando la partita lo dichiara in `slips`.
+- `era`: `prima` o `dopo` il passaggio di tutti i bot al massimo (`bot` della partita = "W con i piani di turno"); `maratona` per le partite con `event`, contate a parte. `level`: solo per `prima`, se il bot era `medio` o `debole`: allora l'errore poteva essere voluto. `fault`: il difetto, quando la partita lo dichiara in `slips`.
 - Una voce si vede solo da `end` e da `at`. Giudicata solo con ciò che il bot vedeva: tavolo, la sua mano, le mosse offerte.
 
-`w_errors/all`: `{ v:1, at, seen, sampled, skipped, kinds: [{ id, text, n, sure }], bots: [[bot, errori, partite]], leaders: [[leader, errori, partite]], eras: [{ id: "prima" | "dopo", games, n, rate, kinds: { tipo: a partita }, strong?: { sides, n, rate, kinds } }] }`
+`w_errors/all`: `{ v:1, at, seen, sampled, skipped, kinds: [{ id, text, n, sure }], bots: [[bot, errori, partite]], leaders: [[leader, errori, partite]], eras: [{ id: "prima" | "dopo" | "maratona", games, n, rate, margin, kinds: { tipo: a partita }, strong?: { sides, n, rate, kinds } }] }`
 - `seen`: partite rigiocate e guardate, di sempre; `sampled`: quante anche col secondo passaggio; `skipped`: partite dell'ultimo giro che con le regole di adesso non si rigiocano uguali, quindi non guardate.
-- `rate` e i numeri di `kinds` dentro `eras`: mosse assurde a partita per giocatore. `strong`: lo stesso conto sui soli bot che erano `forte`, perché prima medi e deboli sbagliavano apposta. È il confronto prima e dopo.
+- Entrano solo le partite presenti in `w_play` in quel momento e già finite (`end` passato): una partita non ancora finita sul sito non si guarda. Ognuna si rigioca con le sue regole; se non torna uguale va in `skipped`.
+- `rate` e i numeri di `kinds` dentro `eras`: mosse assurde a partita per giocatore; `margin`: il margine al 95% di `rate`, sulle partite. `strong`: lo stesso conto sui soli bot che erano `forte`, perché prima medi e deboli sbagliavano apposta. È il confronto prima e dopo.
 - `bots` e `leaders`: al massimo 60, dal peggiore.

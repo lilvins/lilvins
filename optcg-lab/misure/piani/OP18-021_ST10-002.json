@@ -1,0 +1,846 @@
+{
+ "hero": "OP18-021",
+ "foe": "ST10-002",
+ "base": {
+  "n": 1000,
+  "win": 40.1,
+  "first": 34.6,
+  "second": 45.6
+ },
+ "start": {
+  "go": "second",
+  "diff": -5.0,
+  "low": -9.1,
+  "high": -0.9,
+  "n": 2000,
+  "win": 41.1,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": -11.0,
+   "low": -16.8,
+   "high": -5.2
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con EB02-035, OP15-078; vale meno con EB02-061, OP08-067",
+  "second": "tieni la mano con OP18-061; vale meno con PRB02-005"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: niente (62%) → OP18-061 (53%) → EB02-035 (42%) → OP18-027 + OP18-034 (17%) → OP18-027 + OP18-034 (11%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-061, EB02-035, OP18-034 che porta l'altro. T1: EB02-017 → T3: OP18-061 o EB02-017 → T5: EB02-035 o OP18-027 → T7: OP18-034 o EB02-035 → T9: OP18-034",
+    "plan": [
+     {
+      "say": "18-061, EB02-035, 18-034 che porta l'altro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "18-061, EB02-035, 18-034 che porta l'altro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "18-061, EB02-035, 18-034 che porta l'altro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "18-061, EB02-035, 18-034 che porta l'altro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "18-061, EB02-035, 18-034 che porta l'altro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12
+      }
+     }
+    ],
+    "diff": 0.0,
+    "low": -4.8,
+    "high": 4.8,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: da primo cerca EB02-035 (mano iniziale, ricerche) e giocala appena puoi. Perché: in campo entro il suo turno 4 vince il 46%, senza il 23%, e oggi arriva solo nel 49% delle partite",
+  "today": [
+   [
+    [
+     "niente",
+     62,
+     32
+    ],
+    [
+     "EB02-017",
+     36,
+     38
+    ],
+    [
+     "OP09-069",
+     2,
+     44
+    ]
+   ],
+   [
+    [
+     "OP18-061",
+     53,
+     38
+    ],
+    [
+     "niente",
+     26,
+     31
+    ],
+    [
+     "EB02-017",
+     11,
+     32
+    ]
+   ],
+   [
+    [
+     "EB02-035",
+     42,
+     47
+    ],
+    [
+     "OP18-027",
+     14,
+     26
+    ],
+    [
+     "ST18-004",
+     6,
+     29
+    ]
+   ],
+   [
+    [
+     "OP18-027 + OP18-034",
+     17,
+     33
+    ],
+    [
+     "OP18-034 + OP18-072",
+     15,
+     31
+    ],
+    [
+     "EB02-035 + OP18-034",
+     13,
+     52
+    ]
+   ],
+   [
+    [
+     "OP18-027 + OP18-034",
+     11,
+     40
+    ],
+    [
+     "OP18-118",
+     10,
+     19
+    ],
+    [
+     "OP18-061 + OP18-061",
+     5,
+     38
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "OP18-061, EB02-035, OP18-034 che porta l'altro. T2: OP18-061 o EB02-017 → T4: OP18-061 o OP18-031 → T6: OP18-034 o EB02-035 → T8: OP18-034",
+    "plan": [
+     {
+      "say": "18-061, EB02-035, 18-034 che porta l'altro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "18-061, EB02-035, 18-034 che porta l'altro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "18-061, EB02-035, 18-034 che porta l'altro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "18-061, EB02-035, 18-034 che porta l'altro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12
+      }
+     }
+    ],
+    "diff": 8.5,
+    "low": 3.7,
+    "high": 13.3,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "La curva che gioca oggi: OP18-061 (54%) → PRB02-005 (27%) → EB02-035 + OP18-034 (34%) → OP18-027 + OP18-034 (16%) → niente (14%)",
+    "plan": [],
+    "diff": 0
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: attacca il Leader più spesso. Perché: ST10 al turno 10 fa un turno in più: bisogna arrivarci con lui a poche Vite",
+  "today": [
+   [
+    [
+     "OP18-061",
+     54,
+     49
+    ],
+    [
+     "EB02-017",
+     22,
+     49
+    ],
+    [
+     "niente",
+     15,
+     31
+    ]
+   ],
+   [
+    [
+     "PRB02-005",
+     27,
+     34
+    ],
+    [
+     "niente",
+     22,
+     45
+    ],
+    [
+     "OP18-061",
+     13,
+     55
+    ]
+   ],
+   [
+    [
+     "EB02-035 + OP18-034",
+     34,
+     61
+    ],
+    [
+     "OP18-027 + OP18-034",
+     17,
+     40
+    ],
+    [
+     "EB02-035",
+     10,
+     42
+    ]
+   ],
+   [
+    [
+     "OP18-027 + OP18-034",
+     16,
+     48
+    ],
+    [
+     "EB02-035 + OP18-034",
+     8,
+     70
+    ],
+    [
+     "OP18-027 + OP18-034 + OP18-061",
+     7,
+     56
+    ]
+   ],
+   [
+    [
+     "niente",
+     14,
+     33
+    ],
+    [
+     "OP18-061",
+     10,
+     52
+    ],
+    [
+     "OP18-118",
+     9,
+     50
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "look for EB02-035, the card that decides this pairing",
+   "source": "cardini",
+   "when": {
+    "leader": "OP18-021",
+    "foe": "ST10-002",
+    "second": false
+   },
+   "keep": [
+    "EB02-035"
+   ],
+   "lean": {
+    "take:EB02-035": 9
+   }
+  },
+  {
+   "say": "and play it as soon as it can be",
+   "source": "cardini",
+   "when": {
+    "leader": "OP18-021",
+    "foe": "ST10-002",
+    "second": false,
+    "turnMax": 7
+   },
+   "lean": {
+    "put:EB02-035": 9
+   }
+  },
+  {
+   "say": "Attacca il Leader più spesso",
+   "source": "piani-3",
+   "when": {
+    "leader": "OP18-021",
+    "foe": "ST10-002",
+    "second": true
+   },
+   "lean": {
+    "face": 3
+   }
+  }
+ ],
+ "against": [
+  "senza-EB01-061",
+  null
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "EB02-035 rimette in campo i DON!! restituiti e pesca se si è indietro: è il corpo che regge tutta la curva",
+   "say": "OP18-061, EB02-035, OP18-034 che porta l'altro",
+   "against": null,
+   "n": 400,
+   "diff": 4.2,
+   "low": 0.8,
+   "high": 7.7,
+   "p": 0.016,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -4.8,
+    "high": 4.8,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 8.5,
+    "low": 3.7,
+    "high": 13.3,
+    "p": 0.00048
+   },
+   "entered": "EB02-017@1 46/42; OP18-061@3 57/67; EB02-017@3 29/26; EB02-035@5 41/42; OP18-027@5 34/23; OP18-034@7 85/79; EB02-035@7 29/30; OP18-034@9 63/35; OP18-061@2 63/63; EB02-017@2 30/30; OP18-061@4 47/24; OP18-031@4 18/6; OP18-034@6 87/80; EB02-035@6 39/39; OP18-034@8 57/42",
+   "valid": true
+  },
+  {
+   "name": "senza-PRB02-005",
+   "round": "prova",
+   "why": "ST10 accelera i DON!! da solo: togliergliene uno per un turno non gli fa saltare niente, e il corpo da 5000 è piccolo per il suo 9000",
+   "say": "Non spendere il turno 4 su PRB02-005",
+   "against": null,
+   "n": 400,
+   "diff": 1.8,
+   "low": -0.9,
+   "high": 4.4,
+   "p": 0.19287,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 3.5,
+    "low": -1.8,
+    "high": 8.8,
+    "p": 0.19287
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "senza-18-118",
+   "round": "prova",
+   "why": "Costa il turno intero e ST10 risponde con 9000 e 10000 pari",
+   "say": "Al posto di OP18-118 due giocate piccole e gli stage",
+   "against": null,
+   "n": 400,
+   "diff": -1.0,
+   "low": -2.5,
+   "high": 0.5,
+   "p": 0.20522,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -4.1,
+    "high": 1.1,
+    "p": 0.2565
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -2.2,
+    "high": 1.2,
+    "p": 0.56435
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "sottomarino",
+   "round": "prova",
+   "why": "OP18-076 dà +1000 al Leader e a due corpi a ogni attacco: annulla gli attacchi da 5000 e 6000",
+   "say": "OP18-076 come primo stage",
+   "against": null,
+   "n": 400,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "p": 1.0,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Sono la giocata chiave e i due che la cercano",
+   "say": "Da primo tieni solo mani con una fra EB02-035 OP18-061 EB02-017; da secondo con una fra EB02-035 OP18-061 EB02-017",
+   "against": null,
+   "n": 400,
+   "diff": 3.5,
+   "low": 0.9,
+   "high": 6.1,
+   "p": 0.00722,
+   "first": {
+    "n": 200,
+    "diff": 2.5,
+    "low": -1.3,
+    "high": 6.3,
+    "p": 0.19595
+   },
+   "second": {
+    "n": 200,
+    "diff": 4.5,
+    "low": 0.5,
+    "high": 8.5,
+    "p": 0.02754
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "ST10 al turno 10 fa un turno in più: bisogna arrivarci con lui a poche Vite",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": 5.2,
+   "low": 0.1,
+   "high": 10.4,
+   "p": 0.04461,
+   "first": {
+    "n": 200,
+    "diff": 6.0,
+    "low": -0.8,
+    "high": 12.8,
+    "p": 0.08172
+   },
+   "second": {
+    "n": 200,
+    "diff": 4.5,
+    "low": -2.3,
+    "high": 11.3,
+    "p": 0.19781
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "ST10 ha pochi corpi grandi: i 9000 girati si battono coi DON!! dello stage",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": 0.0,
+   "low": -2.9,
+   "high": 2.9,
+   "p": 1.0,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -5.5,
+    "high": 2.5,
+    "p": 0.46738
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.5,
+    "low": -2.8,
+    "high": 5.8,
+    "p": 0.49187
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "difendi",
+   "round": "prova",
+   "why": "Franky pesca molto: può spendere più carte in difesa",
+   "say": "Spendi counter e bloccanti più volentieri",
+   "against": null,
+   "n": 400,
+   "diff": -0.8,
+   "low": -4.3,
+   "high": 2.8,
+   "p": 0.67506,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -4.8,
+    "high": 4.8,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -6.8,
+    "high": 3.8,
+    "p": 0.57813
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-EB02-035-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 46%, senza il 23%, e oggi arriva solo nel 49% delle partite",
+   "say": "Da primo cerca EB02-035 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 2.2,
+   "low": -1.0,
+   "high": 5.5,
+   "p": 0.16896,
+   "first": {
+    "n": 200,
+    "diff": 4.5,
+    "low": -1.9,
+    "high": 10.9,
+    "p": 0.16896
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP18-034-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 50%, senza il 27%, e oggi arriva solo nel 81% delle partite",
+   "say": "Da secondo cerca OP18-034 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.0,
+   "low": -5.9,
+   "high": 1.9,
+   "p": 0.31731,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -0.5,
+    "high": 1.5,
+    "p": 0.31731
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -12.3,
+    "high": 3.3,
+    "p": 0.2565
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-EB02-035-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 56%, senza il 37%, e oggi arriva solo nel 46% delle partite",
+   "say": "Da secondo cerca EB02-035 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -3.2,
+   "low": -6.8,
+   "high": 0.3,
+   "p": 0.07256,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -6.5,
+    "low": -13.6,
+    "high": 0.6,
+    "p": 0.07256
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "giro2",
+   "why": "ST10 al turno 10 fa un turno in più: bisogna arrivarci con lui a poche Vite",
+   "against": [
+    "senza-EB01-061",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -4.8,
+   "low": -9.7,
+   "high": 0.2,
+   "p": 0.06038
+  },
+  {
+   "name": "curva-1",
+   "round": "giro2",
+   "why": "EB02-035 rimette in campo i DON!! restituiti e pesca se si è indietro: è il corpo che regge tutta la curva",
+   "against": [
+    "senza-EB01-061",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.2,
+   "low": -3.9,
+   "high": 3.4,
+   "p": 0.89287
+  },
+  {
+   "name": "cerca-EB02-035-primo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 4 vince il 46%, senza il 23%, e oggi arriva solo nel 49% delle partite",
+   "against": [
+    "senza-EB01-061",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.2,
+   "low": -4.3,
+   "high": 4.8,
+   "p": 0.91473
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "Sono la giocata chiave e i due che la cercano",
+   "against": [
+    "senza-EB01-061",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 0.2,
+   "low": -2.6,
+   "high": 3.1,
+   "p": 0.86197
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "Sono la giocata chiave e i due che la cercano",
+   "against": [
+    "senza-EB01-061",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.2,
+   "low": -2.6,
+   "high": 3.1,
+   "p": 0.86197
+  },
+  {
+   "name": "corri",
+   "round": "giro2",
+   "why": "ST10 al turno 10 fa un turno in più: bisogna arrivarci con lui a poche Vite",
+   "against": [
+    "senza-EB01-061",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 2.0,
+   "low": -2.8,
+   "high": 6.8,
+   "p": 0.40948
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": "cerca-EB02-035-primo",
+   "second": "corri"
+  },
+  "n": 1000,
+  "diff": 2.3,
+  "low": -0.7,
+  "high": 5.3,
+  "p": 0.13634
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-2b6a92808052",
+  "giro2": "p3-giro2-1ff1ddc78611",
+  "conferma": "p3-conferma-df3617724ce9",
+  "base": "p3-base-24a280c1b68e"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {
+   "EB02-035": 71
+  },
+  "theirs": {}
+ }
+}

@@ -93,10 +93,18 @@ const ctx: BattleContext = {
   arenaDonAssign: () => looks.don, setArenaDonAssign: (x) => { looks.don = x; skin.rememberArenaDonAssign(localStorage, x); },
   arenaAnimTier: () => looks.anim, setArenaAnimTier: (x) => { looks.anim = x; skin.rememberArenaAnimTier(localStorage, x); paint(); },
   goHome: () => { if (over()) showReview(now!); else { if (now && store.game?.activeObservation.phase === "mulligan") { now.off = true; remember(now); undo = [now]; } store.game = null; showHome(); } }, exitLabel: () => "Analizza la partita", takeSeat: () => undefined,
-  onBoardPainted: () => { if (!store.game || !now) return; now.save = store.game.save(); const o = store.game.activeObservation; if (o.phase === "finished") now.result = o.winner === null ? "draw" : o.winner === now.me ? "win" : "loss"; else now.result = null; remember(now); },
+  onBoardPainted: () => { if (!store.game || !now) return; now.save = store.game.save(); const o = store.game.activeObservation; if (o.phase === "finished") now.result = o.winner === null ? "draw" : o.winner === now.me ? "win" : "loss"; else now.result = null; remember(now); wholeSearch(now); },
   renderCardDetailDialog: (p) => renderCardDetailDialog(detail, p), bindCardDetailDialog: (r) => bindCardDetailDialog(detail, r),
 };
 const battle = createBattleScreen(battleState, ctx);
+/** A search shows every card looked at: open-optcg's window has only those that can be taken, so the others join them, dimmed. Only for the person's own searches. */
+function wholeSearch(k: Kept) {
+  const o = store.game!.activeObservation; if (o.activePlayer !== k.me || !o.legalActions.some((a) => a.type === "resolve-effect" && a.actionId.includes(":search-select:"))) return;
+  let e; try { e = rerun({ ...resolveMatchDecks(k.save.config), seed: k.save.config.seed, startingPlayer: k.save.config.startingPlayer }, k.save.actions).at(-1)?.after.pendingEffect as { kind: string; playerId: PlayerId; revealed?: { instanceId: string; cardNumber: string }[] } | undefined; } catch { return; } if (!e?.revealed || e.playerId !== k.me) return;
+  const pick = document.querySelector<HTMLElement>(".arena-picker"), can = new Set(o.legalActions.map((a) => a.actionId.split(":search-select:")[1])), rest = e.revealed.filter((c) => !can.has(c.instanceId)); if (!pick || !rest.length || pick.querySelector(".sp-rest")) return;
+  let grid = pick.querySelector<HTMLElement>(".arena-pk-grid"); if (!grid) { grid = document.createElement("div"); grid.className = "arena-pk-grid"; (pick.querySelector(".arena-pk-body") ?? pick.querySelector(".arena-pk-shell") ?? pick).prepend(grid); }
+  for (const c of rest) { const x = document.createElement("div"), name = `${cardName(c.cardNumber)}: non si può prendere`; x.className = "arena-pk-tile is-dim sp-rest"; x.dataset.card = c.cardNumber; x.title = name; x.setAttribute("role", "img"); x.setAttribute("aria-label", name); x.innerHTML = `<span class="arena-pk-art"><span class="arena-pk-img" style="background-image:url('${art(c.cardNumber)}')"></span></span>`; grid.append(x); }
+}
 function remember(k: Kept) { const i = games.findIndex((g) => g.id === k.id); if (i < 0) games.unshift(k); else games[i] = k; keep.set("games", games); cloud.save(k); }
 function sit(k: Kept, upTo = k.save.actions.length) {
   undo = [];   drawn(k); const g = new BrowserGameController(k.save.config); for (const a of k.save.actions.slice(0, upTo)) g.act(a); now = k; store.game = g;

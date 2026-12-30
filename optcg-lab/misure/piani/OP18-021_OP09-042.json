@@ -1,0 +1,313 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP09-042",
+ "base": {
+  "n": 1000,
+  "win": 62.9,
+  "first": 62.8,
+  "second": 63.0
+ },
+ "start": {
+  "go": "second",
+  "diff": -4.7,
+  "low": -8.5,
+  "high": -0.9
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": -0.2,
+  "low": -5.6,
+  "high": 5.2
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 62.5,
+  "first": 60.1,
+  "second": 64.8,
+  "diff": -4.7,
+  "low": -8.5,
+  "high": -0.9,
+  "p": 0.0144,
+  "go": "second"
+ },
+ "keep": {
+  "first": "In mano vince di più con OP18-061 (+11 ±8), EB02-035 (+10 ±9), EB02-017 (+10 ±8); di meno con OP18-077 (-11 ±10).",
+  "second": "Piano: tieni solo con PRB02-005. In mano vince di più con PRB02-005 (+32 ±8), OP15-078 (+14 ±9); di meno con OP18-031 (-17 ±16), OP18-072 (-12 ±10)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (53%, vince 59%); turno 3: OP18-061 (44%, vince 67%); turno 5: EB02-035 (50%, vince 73%); turno 7: OP18-027+OP18-034 (18%, vince 61%); turno 9: OP18-027+OP18-034 (13%, vince 65%); turno 11: OP18-027 (17%, vince 57%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: EB02-017 (46%, vince 68%); turno 3: niente (29%, vince 61%); turno 5: OP18-027 (10%, vince 56%); turno 7: EB02-035+OP18-034 (14%, vince 72%); turno 9: OP18-118 (10%, vince 38%); turno 11: OP18-118 (10%, vince 30%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-069 (1%, vince 33%); turno 3: EB02-017+OP18-061 (12%, vince 62%); turno 5: OP18-027+OP18-061 (9%, vince 75%); turno 7: OP18-034+OP18-072 (11%, vince 61%); turno 9: OP18-034+OP18-072 (6%, vince 54%); turno 11: OP18-061 (9%, vince 61%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP18-061 (51%, vince 61%); turno 4: PRB02-005 (30%, vince 89%); turno 6: EB02-035+OP18-034 (39%, vince 74%); turno 8: OP18-027+OP18-034 (17%, vince 77%); turno 10: OP18-027 (18%, vince 65%); turno 12: OP18-027 (15%, vince 81%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB02-017 (22%, vince 64%); turno 4: niente (14%, vince 55%); turno 6: OP18-027+OP18-034 (15%, vince 59%); turno 8: OP18-027+OP18-034+OP18-061 (7%, vince 58%); turno 10: OP18-118 (9%, vince 54%); turno 12: EB02-017 (11%, vince 42%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (17%, vince 66%); turno 4: OP18-031 (11%, vince 49%); turno 6: OP18-034+OP18-072 (9%, vince 56%); turno 8: OP18-027+OP18-027 (6%, vince 52%); turno 10: OP18-061 (8%, vince 60%); turno 12: OP18-061 (9%, vince 70%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "sanji-pudding",
+   "n": 400,
+   "changed": 74,
+   "diff": -4.2,
+   "low": -9.0,
+   "high": 0.5,
+   "p": 0.0764,
+   "why": "EB02-035 al terzo turno vinceva il 73 e il 74%: un 7000 che non perde lo scontro con i suoi"
+  },
+  {
+   "name": "cercatori",
+   "n": 400,
+   "changed": 19,
+   "diff": -2.8,
+   "low": -5.7,
+   "high": 0.2,
+   "p": 0.0689,
+   "why": "Da primo OP18-061 ed EB02-017 in mano valevano +11 e +10: niente mani senza uno dei due"
+  },
+  {
+   "name": "senza-luffy-9",
+   "n": 400,
+   "changed": 15,
+   "diff": -1.5,
+   "low": -3.5,
+   "high": 0.5,
+   "p": 0.132,
+   "why": "OP18-118 in mano valeva -31 e -23: costa un turno intero contro quattro corpi. Sempre un altro pezzo"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -6.2,
+   "low": -10.7,
+   "high": -1.8,
+   "p": 0.00585,
+   "why": "Buggy gioca un corpo grosso per turno: toglierne uno pareggia il turno"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -10.0,
+   "low": -15.3,
+   "high": -4.7,
+   "p": 0.00024,
+   "why": "Buggy difende con pochi counter dopo EB05-021"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 90,
+   "diff": -4.0,
+   "low": -8.8,
+   "high": 0.8,
+   "p": 0.105,
+   "why": "I 7000 di Buggy arrivano insieme: tenere le Vite fino al turno degli stage"
+  },
+  {
+   "name": "cerca EB02-035 da primo",
+   "n": 400,
+   "changed": 28,
+   "diff": -1.8,
+   "low": -5.1,
+   "high": 1.6,
+   "p": 0.307,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca PRB02-005 da secondo",
+   "n": 400,
+   "changed": 36,
+   "diff": 2.0,
+   "low": -1.7,
+   "high": 5.7,
+   "p": 0.285,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP18-034 da secondo",
+   "n": 400,
+   "changed": 37,
+   "diff": 0.2,
+   "low": -3.3,
+   "high": 3.8,
+   "p": 0.891,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca EB02-035 da secondo",
+   "n": 400,
+   "changed": 30,
+   "diff": 2.0,
+   "low": -0.9,
+   "high": 4.9,
+   "p": 0.182,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP15-078 da secondo",
+   "n": 400,
+   "changed": 26,
+   "diff": 1.2,
+   "low": -1.9,
+   "high": 4.4,
+   "p": 0.435,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca PRB02-005 da secondo",
+    2.0
+   ],
+   [
+    "cerca EB02-035 da secondo",
+    2.0
+   ],
+   [
+    "cerca OP15-078 da secondo",
+    1.2
+   ],
+   [
+    "cerca OP18-034 da secondo",
+    0.2
+   ],
+   [
+    "senza-luffy-9",
+    -1.5
+   ],
+   [
+    "cerca EB02-035 da primo",
+    -1.8
+   ],
+   [
+    "cercatori",
+    -2.8
+   ],
+   [
+    "difendi",
+    -4.0
+   ],
+   [
+    "sanji-pudding",
+    -4.2
+   ],
+   [
+    "pulisci",
+    -6.2
+   ],
+   [
+    "corsa",
+    -10.0
+   ]
+  ],
+  "best1": "cerca PRB02-005 da secondo",
+  "round2": {
+   "theirs": "cerca EB05-021 da secondo",
+   "mine": [
+    [
+     "cerca PRB02-005 da secondo",
+     2.5
+    ],
+    [
+     "cerca EB02-035 da secondo",
+     1.5
+    ],
+    [
+     "cerca OP15-078 da secondo",
+     0.0
+    ]
+   ]
+  },
+  "best2": "cerca PRB02-005 da secondo",
+  "round3": {
+   "theirs": "mano-alvida",
+   "mine": [
+    [
+     "cerca PRB02-005 da secondo",
+     1.0
+    ],
+    [
+     "cerca EB02-035 da secondo",
+     -0.2
+    ],
+    [
+     "cerca OP15-078 da secondo",
+     -1.2
+    ]
+   ]
+  },
+  "best3": "cerca PRB02-005 da secondo",
+  "final": "cerca PRB02-005 da secondo"
+ },
+ "confirm": {
+  "name": "cerca PRB02-005 da secondo",
+  "against": "mano-alvida",
+  "n": 1000,
+  "changed": 35,
+  "diff": 0.8,
+  "low": -1.2,
+  "high": 2.8,
+  "p": 0.433
+ },
+ "lists": [
+  {
+   "deck": "OP18-021",
+   "card": "PRB02-005",
+   "missing": 33,
+   "with": {
+    "n": 630,
+    "diff": 1.7,
+    "low": -0.8,
+    "high": 4.3
+   },
+   "without": {
+    "n": 370,
+    "diff": -0.8,
+    "low": -4.0,
+    "high": 2.4
+   }
+  }
+ ],
+ "state": "conferma",
+ "seeds": {
+  "prova/OP18-021/OP09-042": "5dd2fa06686c",
+  "giro2/OP18-021/OP09-042": "671c720ecd76",
+  "giro3/OP18-021/OP09-042": "babc84b7a87f",
+  "risposta/OP18-021/OP09-042": "e6f271d537bd"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

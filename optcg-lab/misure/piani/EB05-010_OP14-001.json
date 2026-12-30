@@ -1,0 +1,891 @@
+{
+ "hero": "EB05-010",
+ "foe": "OP14-001",
+ "base": {
+  "n": 1000,
+  "win": 60.0,
+  "first": 64.4,
+  "second": 55.6
+ },
+ "start": {
+  "go": "first",
+  "diff": 8.8,
+  "low": 3.3,
+  "high": 14.3
+ },
+ "keep": {
+  "first": "provato: tieni-motore. In mano pesano di più: Charlotte Pudding (OP17-109) +8, Atlas (EB05-050) +7, Sweet 3 Generals (OP17-114) +5; di meno: Nico Olvia (OP09-106) -4, Baby 5 (OP12-112) -8 (±10 punti: solo un'indicazione)",
+  "second": "In mano pesano di più: Lilith (OP13-113) +9, Atlas (EB05-050) +7, Gloriosa (EB05-052) +5; di meno: Nojiko (EB05-057) -5, Shanks (OP17-022) -7 (±10 punti: solo un'indicazione)"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 1: Lilith (OP13-113), poi Atlas (EB05-050); turno 3: Charlotte Pudding (OP17-109); turno 5: Nami (EB05-055), poi Gloriosa (EB05-052); turno 7: Nami (EB05-055), poi Nico Robin (EB05-016), poi Atlas (EB05-050); turno 9: Nami (EB05-055), poi Sweet 3 Generals (OP17-114), poi Charlotte Pudding (OP17-109); turno 11: Charlotte Linlin (OP17-112), poi Shanks (OP17-022), poi Sweet 3 Generals (OP17-114)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP13-113": 12,
+       "put:EB05-050": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-016": 9,
+       "put:EB05-050": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-114": 9,
+       "put:OP17-109": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9,
+       "put:OP17-114": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "gloriosa-presto. turno 3: Charlotte Pudding (OP17-109); turno 5: Gloriosa (EB05-052), poi Nami (EB05-055); turno 7: Nico Robin (EB05-016), poi Nami (EB05-055)",
+    "plan": [
+     {
+      "say": "gloriosa-presto",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "gloriosa-presto",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "gloriosa-presto",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "gloriosa-presto",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-052": 3
+      }
+     }
+    ],
+    "trial": 0.0
+   },
+   {
+    "say": "pudding-robin. turno 1: Atlas (EB05-050), poi Lilith (OP13-113); turno 3: Charlotte Pudding (OP17-109); turno 5: Nami (EB05-055), poi Gloriosa (EB05-052); turno 7: Nico Robin (EB05-016), poi Nami (EB05-055); turno 9: Nami (EB05-055), poi Sweet 3 Generals (OP17-114); turno 11: Shanks (OP17-022), poi Charlotte Linlin (OP17-112)",
+    "plan": [
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-022": 12,
+       "put:OP17-112": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-016": 5
+      }
+     }
+    ],
+    "trial": -6.5
+   }
+  ],
+  "say": "Atlas o Lilith all'1, Pudding al 3 (70% con lei, 56% senza), Nami al 5, Robin da 6 con Nami al 7. In mano serve una carta di partenza: Atlas, Lilith o Pudding."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "gloriosa-presto. turno 2: Lilith (OP13-113), poi Atlas (EB05-050); turno 4: Gloriosa (EB05-052); turno 6: Nami (EB05-055), poi Nico Robin (EB05-016)",
+    "plan": [
+     {
+      "say": "gloriosa-presto",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP13-113": 12,
+       "put:EB05-050": 9
+      }
+     },
+     {
+      "say": "gloriosa-presto",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12
+      }
+     },
+     {
+      "say": "gloriosa-presto",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "gloriosa-presto",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-052": 3
+      }
+     }
+    ],
+    "trial": 0.5
+   },
+   {
+    "say": "gioco di oggi. turno 2: Lilith (OP13-113), poi Atlas (EB05-050); turno 4: Gloriosa (EB05-052), poi Charlotte Pudding (OP17-109), poi Lilith (OP13-113); turno 6: Nami (EB05-055), poi Nico Robin (EB05-016), poi Trafalgar Law (OP13-031); turno 8: Nami (EB05-055), poi Charlotte Pudding (OP17-109), poi Sweet 3 Generals (OP17-114); turno 10: Nami (EB05-055), poi Charlotte Linlin (OP17-112), poi Sweet 3 Generals (OP17-114); turno 12: Borsalino (EB04-058), poi Nami (EB05-055), poi Shanks (OP17-022)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP13-113": 12,
+       "put:EB05-050": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9,
+       "put:OP13-113": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-016": 9,
+       "put:OP13-031": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-109": 9,
+       "put:OP17-114": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-112": 9,
+       "put:OP17-114": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:EB04-058": 12,
+       "put:EB05-055": 9,
+       "put:OP17-022": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "pudding-robin. turno 2: Atlas (EB05-050), poi Lilith (OP13-113); turno 4: Charlotte Pudding (OP17-109), poi Gloriosa (EB05-052); turno 6: Nico Robin (EB05-016), poi Nami (EB05-055); turno 8: Nami (EB05-055), poi Charlotte Pudding (OP17-109); turno 10: Shanks (OP17-022), poi Charlotte Linlin (OP17-112)",
+    "plan": [
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-022": 12,
+       "put:OP17-112": 9
+      }
+     },
+     {
+      "say": "pudding-robin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP14-001",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-016": 5
+      }
+     }
+    ],
+    "trial": -5.0
+   }
+  ],
+  "say": "Lilith o Atlas al 2, Gloriosa al 4 (62% con lei, 49% senza), Nami con Robin da 6 al 6, Shanks o Linlin al 10 quando chiudono."
+ },
+ "strategy": "Robin è favorito. È uno dei pochi piani che in conferma resta sopra lo zero, di poco: tenere una carta di partenza da primo e giocare Gloriosa al 4 da secondo. Contro Law col suo piano regge la carta di partenza da primo (+2,8 da primo), mentre Gloriosa non è stata più scelta. Con tanti piani provati può essere fortuna, decide la correzione finale. Da non fare: Shanks appena ci sono 10 DON (−5,5) e Pudding poi Robin per forza (−6).",
+ "tried": [
+  {
+   "name": "pudding-robin",
+   "why": "Pudding pesca 3, poi Robin da 6 porta in campo Nami e una Vita; Shanks o Linlin chiudono",
+   "n": 400,
+   "diff": -5.8,
+   "low": -10.2,
+   "high": -1.3,
+   "first": {
+    "diff": -6.5,
+    "low": -13.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -5.0,
+    "low": -11.2,
+    "high": 1.2
+   }
+  },
+  {
+   "name": "gloriosa-presto",
+   "why": "Un 6000 al turno 4 batte tutti i corpi stampati da 2000 di Law, e può assorbire un danno",
+   "n": 400,
+   "diff": 0.2,
+   "low": -2.8,
+   "high": 3.3,
+   "first": {
+    "diff": 0.0,
+    "low": -4.4,
+    "high": 4.4
+   },
+   "second": {
+    "diff": 0.5,
+    "low": -3.3,
+    "high": 4.3
+   }
+  },
+  {
+   "name": "pulire",
+   "why": "Law attacca coi corpi da 2000 a cui passa la potenza: batterli piegati, anche due per turno col Personaggio riattivato",
+   "n": 400,
+   "diff": -2.2,
+   "low": -4.8,
+   "high": 0.3,
+   "first": {
+    "diff": -1.5,
+    "low": -5.3,
+    "high": 2.3
+   },
+   "second": {
+    "diff": -3.0,
+    "low": -6.4,
+    "high": 0.4
+   }
+  },
+  {
+   "name": "finale-shanks",
+   "why": "Shanks piega Lucky Roux e gli altri bloccanti e attacca subito: si tiene e si gioca a 10 DON",
+   "n": 400,
+   "diff": -5.5,
+   "low": -9.4,
+   "high": -1.6,
+   "first": {
+    "diff": -3.0,
+    "low": -8.2,
+    "high": 2.2
+   },
+   "second": {
+    "diff": -8.0,
+    "low": -13.6,
+    "high": -2.4
+   }
+  },
+  {
+   "name": "tieni-motore",
+   "why": "Atlas, Lilith o Pudding nella mano iniziale",
+   "n": 400,
+   "diff": 0.8,
+   "low": -1.7,
+   "high": 3.2,
+   "first": {
+    "diff": 3.0,
+    "low": -0.1,
+    "high": 6.1
+   },
+   "second": {
+    "diff": -1.5,
+    "low": -5.0,
+    "high": 2.0
+   }
+  },
+  {
+   "name": "incassare",
+   "why": "Le Vite sono Trigger: finché ne ha 3 prende i colpi e tiene i counter",
+   "n": 400,
+   "diff": -2.0,
+   "low": -5.6,
+   "high": 1.6,
+   "first": {
+    "diff": -2.5,
+    "low": -7.8,
+    "high": 2.8
+   },
+   "second": {
+    "diff": -1.5,
+    "low": -6.4,
+    "high": 3.4
+   }
+  },
+  {
+   "name": "cerca-OP17-109-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP17-109 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -1.5,
+   "low": -4.5,
+   "high": 1.5,
+   "first": {
+    "diff": -3.0,
+    "low": -9.0,
+    "high": 3.0
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-EB05-052-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando EB05-052 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -4.0,
+   "low": -7.4,
+   "high": -0.6,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -8.0,
+    "low": -14.7,
+    "high": -1.3
+   }
+  }
+ ],
+ "confirm": {
+  "name": "tieni-motore / gloriosa-presto",
+  "n": 1000,
+  "diff": 1.9,
+  "low": 0.2,
+  "high": 3.6,
+  "p": 0.0298,
+  "first": {
+   "diff": 3.2,
+   "low": 0.8,
+   "high": 5.6,
+   "win": 68.4
+  },
+  "second": {
+   "diff": 0.6,
+   "low": -1.8,
+   "high": 3.0,
+   "win": 58.0
+  },
+  "enters": [
+   {
+    "second": true,
+    "turn": 2,
+    "card": "OP13-113",
+    "today": 39,
+    "plan": 41
+   },
+   {
+    "second": true,
+    "turn": 4,
+    "card": "EB05-052",
+    "today": 55,
+    "plan": 57
+   },
+   {
+    "second": true,
+    "turn": 6,
+    "card": "EB05-055",
+    "today": 81,
+    "plan": 81
+   }
+  ]
+ },
+ "state": "conferma",
+ "plan": [
+  {
+   "say": "tieni-motore",
+   "source": "piani",
+   "when": {
+    "leader": "EB05-010",
+    "foe": "OP14-001",
+    "turnMax": 2,
+    "second": false
+   },
+   "keep": [
+    "EB05-050",
+    "OP13-113",
+    "OP17-109"
+   ],
+   "lean": {}
+  },
+  {
+   "say": "gloriosa-presto",
+   "source": "piani",
+   "when": {
+    "leader": "EB05-010",
+    "foe": "OP14-001",
+    "second": true,
+    "turnMin": 2,
+    "turnMax": 2
+   },
+   "lean": {
+    "put:OP13-113": 12,
+    "put:EB05-050": 9
+   }
+  },
+  {
+   "say": "gloriosa-presto",
+   "source": "piani",
+   "when": {
+    "leader": "EB05-010",
+    "foe": "OP14-001",
+    "second": true,
+    "turnMin": 4,
+    "turnMax": 4
+   },
+   "lean": {
+    "put:EB05-052": 12
+   }
+  },
+  {
+   "say": "gloriosa-presto",
+   "source": "piani",
+   "when": {
+    "leader": "EB05-010",
+    "foe": "OP14-001",
+    "second": true,
+    "turnMin": 6,
+    "turnMax": 6
+   },
+   "lean": {
+    "put:EB05-055": 12,
+    "put:EB05-016": 9
+   }
+  },
+  {
+   "say": "gloriosa-presto",
+   "source": "piani",
+   "when": {
+    "leader": "EB05-010",
+    "foe": "OP14-001",
+    "turnMax": 8,
+    "second": true
+   },
+   "lean": {
+    "take:EB05-052": 3
+   }
+  }
+ ],
+ "both": {
+  "plan": "tieni-motore / oggi",
+  "theirs": "vite-chiuse / oggi",
+  "entries": [
+   {
+    "say": "tieni-motore",
+    "source": "piani",
+    "when": {
+     "leader": "EB05-010",
+     "foe": "OP14-001",
+     "turnMax": 2,
+     "second": false
+    },
+    "keep": [
+     "EB05-050",
+     "OP13-113",
+     "OP17-109"
+    ],
+    "lean": {}
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "tieni-motore / gloriosa-presto",
+    "n": 400,
+    "diff": -2.0,
+    "low": -4.4,
+    "high": 0.4,
+    "first": -1.0,
+    "second": -3.0
+   },
+   {
+    "round": 3,
+    "name": "tieni-motore / gloriosa-presto",
+    "n": 400,
+    "diff": 0.5,
+    "low": -2.0,
+    "high": 3.0,
+    "first": 2.0,
+    "second": -1.0
+   }
+  ],
+  "confirm": {
+   "name": "tieni-motore / oggi",
+   "n": 1000,
+   "diff": 1.4,
+   "low": 0.3,
+   "high": 2.5,
+   "p": 0.0102,
+   "first": 2.8,
+   "second": 0.0,
+   "enters": []
+  },
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 14.2,
+   "low": 10.2,
+   "high": 18.2,
+   "first": 66.5,
+   "second": 52.3
+  }
+ },
+ "seeds": {
+  "conferma": "6348023a04d4c881",
+  "confermag": "f614a61193d7f7b4",
+  "giro2": "28fc86ce798c4cf5",
+  "giro3": "37332238772ac430",
+  "prova": "54a0dedbcb46ddc4",
+  "base": "59165e2d76d94d76"
+ },
+ "rules": "cda6b02",
+ "net": "sito 591e8563, kit/net"
+}

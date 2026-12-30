@@ -1,0 +1,1352 @@
+{
+ "OP09-042/OP18-021": {
+  "round1": [
+   [
+    "cerca EB05-021 da secondo",
+    0.2
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -0.5
+   ],
+   [
+    "mano-alvida",
+    -1.0
+   ],
+   [
+    "pulisci",
+    -1.5
+   ],
+   [
+    "cerca OP09-048 da primo",
+    -2.5
+   ],
+   [
+    "cerca ST25-003 da primo",
+    -2.5
+   ],
+   [
+    "dieci",
+    -6.8
+   ],
+   [
+    "curva-e-mano",
+    -7.5
+   ],
+   [
+    "curva",
+    -8.2
+   ],
+   [
+    "corsa",
+    -9.2
+   ]
+  ],
+  "best1": "cerca EB05-021 da secondo",
+  "round2": {
+   "theirs": "cerca PRB02-005 da secondo",
+   "mine": [
+    [
+     "mano-alvida",
+     1.0
+    ],
+    [
+     "cerca EB05-021 da primo",
+     -0.5
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -1.5
+    ]
+   ]
+  },
+  "best2": "mano-alvida",
+  "final": "mano-alvida"
+ },
+ "OP18-021/OP09-042": {
+  "round1": [
+   [
+    "cerca PRB02-005 da secondo",
+    2.0
+   ],
+   [
+    "cerca EB02-035 da secondo",
+    2.0
+   ],
+   [
+    "cerca OP15-078 da secondo",
+    1.2
+   ],
+   [
+    "cerca OP18-034 da secondo",
+    0.2
+   ],
+   [
+    "senza-luffy-9",
+    -1.5
+   ],
+   [
+    "cerca EB02-035 da primo",
+    -1.8
+   ],
+   [
+    "cercatori",
+    -2.8
+   ],
+   [
+    "difendi",
+    -4.0
+   ],
+   [
+    "sanji-pudding",
+    -4.2
+   ],
+   [
+    "pulisci",
+    -6.2
+   ],
+   [
+    "corsa",
+    -10.0
+   ]
+  ],
+  "best1": "cerca PRB02-005 da secondo",
+  "round2": {
+   "theirs": "cerca EB05-021 da secondo",
+   "mine": [
+    [
+     "cerca PRB02-005 da secondo",
+     2.5
+    ],
+    [
+     "cerca EB02-035 da secondo",
+     1.5
+    ],
+    [
+     "cerca OP15-078 da secondo",
+     0.0
+    ]
+   ]
+  },
+  "best2": "cerca PRB02-005 da secondo",
+  "round3": {
+   "theirs": "mano-alvida",
+   "mine": [
+    [
+     "cerca PRB02-005 da secondo",
+     1.0
+    ],
+    [
+     "cerca EB02-035 da secondo",
+     -0.2
+    ],
+    [
+     "cerca OP15-078 da secondo",
+     -1.2
+    ]
+   ]
+  },
+  "best3": "cerca PRB02-005 da secondo",
+  "final": "cerca PRB02-005 da secondo"
+ },
+ "OP09-042/ST10-002": {
+  "round1": [
+   [
+    "mano-alvida",
+    2.8
+   ],
+   [
+    "cerca OP09-048 da secondo",
+    0.5
+   ],
+   [
+    "cerca EB05-021 da secondo",
+    -0.2
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -0.8
+   ],
+   [
+    "corsa",
+    -2.0
+   ],
+   [
+    "pulisci",
+    -2.5
+   ],
+   [
+    "cerca ST25-003 da primo",
+    -4.2
+   ],
+   [
+    "cerca OP09-048 da primo",
+    -6.5
+   ],
+   [
+    "dieci",
+    -9.0
+   ],
+   [
+    "curva-e-mano",
+    -10.0
+   ],
+   [
+    "curva",
+    -11.0
+   ]
+  ],
+  "best1": "mano-alvida",
+  "round2": {
+   "theirs": "cerca EB04-007 da secondo",
+   "mine": [
+    [
+     "mano-alvida",
+     1.5
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -1.5
+    ],
+    [
+     "cerca OP09-048 da secondo",
+     -3.5
+    ]
+   ]
+  },
+  "best2": "mano-alvida",
+  "round3": {
+   "theirs": "cerca EB01-061 da secondo",
+   "mine": [
+    [
+     "mano-alvida",
+     -0.5
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -2.0
+    ],
+    [
+     "cerca OP09-048 da secondo",
+     -3.0
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "ST10-002/OP09-042": {
+  "round1": [
+   [
+    "cerca EB04-007 da secondo",
+    3.8
+   ],
+   [
+    "cerca EB01-061 da secondo",
+    3.0
+   ],
+   [
+    "zoro",
+    0.5
+   ],
+   [
+    "cerca P-107 da secondo",
+    -0.2
+   ],
+   [
+    "combo-intera",
+    -3.5
+   ],
+   [
+    "pulisci",
+    -3.8
+   ],
+   [
+    "corsa",
+    -4.0
+   ],
+   [
+    "difendi",
+    -4.5
+   ],
+   [
+    "zoro-combo",
+    -5.0
+   ]
+  ],
+  "best1": "cerca EB04-007 da secondo",
+  "round2": {
+   "theirs": "mano-alvida",
+   "mine": [
+    [
+     "cerca EB01-061 da secondo",
+     0.5
+    ],
+    [
+     "cerca EB04-007 da secondo",
+     -2.2
+    ],
+    [
+     "zoro",
+     -4.8
+    ]
+   ]
+  },
+  "best2": "cerca EB01-061 da secondo",
+  "final": "cerca EB01-061 da secondo"
+ },
+ "OP09-042/OP15-058": {
+  "round1": [
+   [
+    "prendi",
+    1.8
+   ],
+   [
+    "cerca OP16-056 da secondo",
+    1.8
+   ],
+   [
+    "mano-alvida",
+    0.8
+   ],
+   [
+    "cerca OP18-047 da secondo",
+    0.2
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -0.5
+   ],
+   [
+    "cerca ST25-003 da primo",
+    -0.5
+   ],
+   [
+    "dieci",
+    -1.0
+   ],
+   [
+    "corsa",
+    -2.0
+   ],
+   [
+    "curva-e-mano",
+    -3.8
+   ],
+   [
+    "curva",
+    -4.8
+   ]
+  ],
+  "best1": "prendi",
+  "round2": {
+   "theirs": "holly",
+   "mine": [
+    [
+     "mano-alvida",
+     0.8
+    ],
+    [
+     "cerca OP16-056 da secondo",
+     -0.5
+    ],
+    [
+     "prendi",
+     -1.2
+    ]
+   ]
+  },
+  "best2": "mano-alvida",
+  "round3": {
+   "theirs": "cerca OP15-071 da primo",
+   "mine": [
+    [
+     "mano-alvida",
+     -1.5
+    ],
+    [
+     "cerca OP16-056 da secondo",
+     -2.5
+    ],
+    [
+     "prendi",
+     -4.2
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "OP15-058/OP09-042": {
+  "round1": [
+   [
+    "holly",
+    1.0
+   ],
+   [
+    "cerca OP15-071 da primo",
+    0.2
+   ],
+   [
+    "curva-enel",
+    0.0
+   ],
+   [
+    "cerca OP15-118 da primo",
+    0.0
+   ],
+   [
+    "mano-enel",
+    -0.5
+   ],
+   [
+    "pulisci",
+    -0.8
+   ],
+   [
+    "corsa",
+    -2.8
+   ],
+   [
+    "difendi",
+    -3.0
+   ]
+  ],
+  "best1": "holly",
+  "round2": {
+   "theirs": "prendi",
+   "mine": [
+    [
+     "cerca OP15-071 da primo",
+     3.5
+    ],
+    [
+     "holly",
+     0.8
+    ],
+    [
+     "curva-enel",
+     -0.8
+    ]
+   ]
+  },
+  "best2": "cerca OP15-071 da primo",
+  "round3": {
+   "theirs": "mano-alvida",
+   "mine": [
+    [
+     "cerca OP15-071 da primo",
+     0.5
+    ],
+    [
+     "curva-enel",
+     -0.5
+    ],
+    [
+     "holly",
+     -0.8
+    ]
+   ]
+  },
+  "best3": "cerca OP15-071 da primo",
+  "final": "cerca OP15-071 da primo"
+ },
+ "OP09-042/OP18-060": {
+  "round1": [
+   [
+    "cerca EB05-021 da primo",
+    0.0
+   ],
+   [
+    "mano-alvida",
+    -0.5
+   ],
+   [
+    "prendi",
+    -0.5
+   ],
+   [
+    "cerca EB05-021 da secondo",
+    -1.0
+   ],
+   [
+    "cerca OP09-056 da primo",
+    -1.8
+   ],
+   [
+    "cerca OP16-056 da secondo",
+    -1.8
+   ],
+   [
+    "corsa",
+    -2.2
+   ],
+   [
+    "dieci",
+    -6.2
+   ],
+   [
+    "curva",
+    -8.2
+   ],
+   [
+    "curva-e-mano",
+    -8.2
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "pulisci",
+   "mine": [
+    [
+     "prendi",
+     -0.5
+    ],
+    [
+     "mano-alvida",
+     -1.0
+    ],
+    [
+     "cerca EB05-021 da primo",
+     -1.5
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": "cerca OP18-084 da primo",
+   "mine": [
+    [
+     "cerca EB05-021 da primo",
+     0.2
+    ],
+    [
+     "prendi",
+     -1.0
+    ],
+    [
+     "mano-alvida",
+     -2.5
+    ]
+   ]
+  },
+  "best3": "cerca EB05-021 da primo",
+  "final": "cerca EB05-021 da primo"
+ },
+ "OP18-060/OP09-042": {
+  "round1": [
+   [
+    "pulisci",
+    1.2
+   ],
+   [
+    "cercatori",
+    1.0
+   ],
+   [
+    "cerca OP18-084 da primo",
+    -0.2
+   ],
+   [
+    "difendi",
+    -0.5
+   ],
+   [
+    "corsa",
+    -1.2
+   ],
+   [
+    "curva-83",
+    -1.5
+   ],
+   [
+    "cerca OP18-119 da primo",
+    -1.5
+   ],
+   [
+    "cerca OP18-097 da primo",
+    -1.5
+   ],
+   [
+    "sommers",
+    -1.8
+   ],
+   [
+    "cerca OP18-093 da primo",
+    -5.0
+   ]
+  ],
+  "best1": "pulisci",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca OP18-084 da primo",
+     0.2
+    ],
+    [
+     "pulisci",
+     -0.8
+    ],
+    [
+     "cercatori",
+     -1.8
+    ]
+   ]
+  },
+  "best2": "cerca OP18-084 da primo",
+  "final": "cerca OP18-084 da primo"
+ },
+ "OP09-042/OP13-001": {
+  "round1": [
+   [
+    "cerca EB05-021 da primo",
+    -0.2
+   ],
+   [
+    "pulisci",
+    -2.0
+   ],
+   [
+    "mano-alvida",
+    -2.2
+   ],
+   [
+    "chiudi",
+    -4.5
+   ],
+   [
+    "dieci",
+    -6.2
+   ],
+   [
+    "curva",
+    -9.8
+   ],
+   [
+    "curva-e-mano",
+    -10.8
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "zoro",
+   "mine": [
+    [
+     "cerca EB05-021 da primo",
+     -1.0
+    ],
+    [
+     "mano-alvida",
+     -1.8
+    ],
+    [
+     "pulisci",
+     -4.2
+    ]
+   ]
+  },
+  "best2": null,
+  "final": null
+ },
+ "OP13-001/OP09-042": {
+  "round1": [
+   [
+    "zoro",
+    2.8
+   ],
+   [
+    "cerca OP13-027 da primo",
+    1.2
+   ],
+   [
+    "cercatori",
+    0.5
+   ],
+   [
+    "cerca ST31-005 da secondo",
+    0.5
+   ],
+   [
+    "cerca OP18-031 da secondo",
+    0.5
+   ],
+   [
+    "difendi",
+    0.2
+   ],
+   [
+    "cerca ST31-005 da primo",
+    0.0
+   ],
+   [
+    "cerca OP12-037 da primo",
+    -1.0
+   ],
+   [
+    "pulisci",
+    -1.2
+   ],
+   [
+    "cerca OP18-034 da primo",
+    -1.2
+   ],
+   [
+    "cerca OP18-034 da secondo",
+    -1.8
+   ],
+   [
+    "curva-franky",
+    -2.0
+   ],
+   [
+    "cerca OP13-027 da secondo",
+    -4.8
+   ],
+   [
+    "corsa",
+    -6.5
+   ]
+  ],
+  "best1": "zoro",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "zoro",
+     1.2
+    ],
+    [
+     "cerca OP13-027 da primo",
+     -0.2
+    ],
+    [
+     "cercatori",
+     -0.8
+    ]
+   ]
+  },
+  "best2": "zoro",
+  "final": "zoro"
+ },
+ "OP09-042/OP14-001": {
+  "round1": [
+   [
+    "mano-alvida",
+    1.8
+   ],
+   [
+    "cerca EB05-021 da secondo",
+    -0.8
+   ],
+   [
+    "dieci",
+    -1.2
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -1.2
+   ],
+   [
+    "curva-e-mano",
+    -1.5
+   ],
+   [
+    "cerca OP09-057 da secondo",
+    -2.8
+   ],
+   [
+    "curva",
+    -3.2
+   ],
+   [
+    "difendi",
+    -5.0
+   ],
+   [
+    "pulisci",
+    -5.2
+   ]
+  ],
+  "best1": "mano-alvida",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca EB05-021 da secondo",
+     0.8
+    ],
+    [
+     "dieci",
+     -1.0
+    ],
+    [
+     "mano-alvida",
+     -1.8
+    ]
+   ]
+  },
+  "best2": "cerca EB05-021 da secondo",
+  "final": "cerca EB05-021 da secondo"
+ },
+ "OP14-001/OP09-042": {
+  "round1": [
+   [
+    "cerca EB05-001 da secondo",
+    -1.0
+   ],
+   [
+    "carta-ignorata",
+    -2.0
+   ],
+   [
+    "cerca OP14-013 da secondo",
+    -2.0
+   ],
+   [
+    "cerca OP14-019 da secondo",
+    -2.5
+   ],
+   [
+    "difendi",
+    -2.8
+   ],
+   [
+    "cerca OP14-002 da secondo",
+    -2.8
+   ],
+   [
+    "pulisci",
+    -3.2
+   ],
+   [
+    "bege-tre-corpi",
+    -4.0
+   ],
+   [
+    "cerca EB05-001 da primo",
+    -4.2
+   ],
+   [
+    "mano",
+    -4.5
+   ],
+   [
+    "cerca OP14-002 da primo",
+    -5.8
+   ],
+   [
+    "corsa",
+    -8.2
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "mano-alvida",
+   "mine": [
+    [
+     "cerca EB05-001 da secondo",
+     -0.5
+    ],
+    [
+     "carta-ignorata",
+     -1.8
+    ],
+    [
+     "cerca OP14-013 da secondo",
+     -4.0
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": "cerca EB05-021 da secondo",
+   "mine": [
+    [
+     "cerca EB05-001 da secondo",
+     0.8
+    ],
+    [
+     "cerca OP14-013 da secondo",
+     -1.0
+    ],
+    [
+     "carta-ignorata",
+     -1.0
+    ]
+   ]
+  },
+  "best3": "cerca EB05-001 da secondo",
+  "final": "cerca EB05-001 da secondo"
+ },
+ "OP09-042/EB05-010": {
+  "round1": [
+   [
+    "cerca EB05-021 da secondo",
+    0.2
+   ],
+   [
+    "cerca OP16-056 da secondo",
+    -0.5
+   ],
+   [
+    "mano-alvida",
+    -0.8
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -1.0
+   ],
+   [
+    "cerca OP18-053 da secondo",
+    -3.0
+   ],
+   [
+    "corsa",
+    -3.2
+   ],
+   [
+    "cerca OP09-048 da secondo",
+    -3.5
+   ],
+   [
+    "pulisci",
+    -4.2
+   ],
+   [
+    "dieci",
+    -4.5
+   ],
+   [
+    "curva-e-mano",
+    -7.8
+   ],
+   [
+    "curva",
+    -9.2
+   ]
+  ],
+  "best1": "cerca EB05-021 da secondo",
+  "round2": {
+   "theirs": "prendi",
+   "mine": [
+    [
+     "mano-alvida",
+     0.0
+    ],
+    [
+     "cerca OP16-056 da secondo",
+     -1.8
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -2.8
+    ]
+   ]
+  },
+  "best2": null,
+  "final": null
+ },
+ "EB05-010/OP09-042": {
+  "round1": [
+   [
+    "prendi",
+    1.2
+   ],
+   [
+    "cerca OP17-109 da primo",
+    -0.2
+   ],
+   [
+    "robin-nami",
+    -2.5
+   ],
+   [
+    "cerca EB05-055 da secondo",
+    -2.5
+   ],
+   [
+    "law",
+    -2.8
+   ],
+   [
+    "linlin",
+    -3.0
+   ],
+   [
+    "pulisci",
+    -4.8
+   ],
+   [
+    "difendi",
+    -5.5
+   ]
+  ],
+  "best1": "prendi",
+  "round2": {
+   "theirs": "cerca EB05-021 da secondo",
+   "mine": [
+    [
+     "prendi",
+     2.0
+    ],
+    [
+     "cerca OP17-109 da primo",
+     0.2
+    ],
+    [
+     "robin-nami",
+     -4.0
+    ]
+   ]
+  },
+  "best2": "prendi",
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "prendi",
+     4.5
+    ],
+    [
+     "cerca OP17-109 da primo",
+     0.8
+    ],
+    [
+     "robin-nami",
+     -0.5
+    ]
+   ]
+  },
+  "best3": "prendi",
+  "final": "prendi"
+ },
+ "OP09-042/OP18-079": {
+  "round1": [
+   [
+    "cerca ST25-003 da primo",
+    2.0
+   ],
+   [
+    "dieci",
+    0.5
+   ],
+   [
+    "cerca OP09-056 da primo",
+    0.0
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -1.0
+   ],
+   [
+    "cerca ST25-003 da secondo",
+    -1.8
+   ],
+   [
+    "mano-alvida",
+    -3.2
+   ],
+   [
+    "curva",
+    -5.5
+   ],
+   [
+    "pulisci",
+    -6.0
+   ],
+   [
+    "curva-e-mano",
+    -6.8
+   ],
+   [
+    "starva",
+    -17.0
+   ]
+  ],
+  "best1": "cerca ST25-003 da primo",
+  "round2": {
+   "theirs": "pudding",
+   "mine": [
+    [
+     "cerca OP09-056 da primo",
+     -1.8
+    ],
+    [
+     "cerca ST25-003 da primo",
+     -2.8
+    ],
+    [
+     "dieci",
+     -3.2
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "dieci",
+     2.5
+    ],
+    [
+     "cerca ST25-003 da primo",
+     2.2
+    ],
+    [
+     "cerca OP09-056 da primo",
+     -1.0
+    ]
+   ]
+  },
+  "best3": "dieci",
+  "final": "dieci"
+ },
+ "OP18-079/OP09-042": {
+  "round1": [
+   [
+    "pudding",
+    0.5
+   ],
+   [
+    "pulisci",
+    0.0
+   ],
+   [
+    "cerca OP18-100 da secondo",
+    -0.2
+   ],
+   [
+    "difendi",
+    -0.8
+   ],
+   [
+    "prendi",
+    -1.0
+   ],
+   [
+    "cerca OP17-109 da primo",
+    -1.0
+   ],
+   [
+    "cerca OP18-098 da primo",
+    -2.0
+   ],
+   [
+    "cerca OP18-099 da primo",
+    -2.0
+   ],
+   [
+    "blueno",
+    -2.2
+   ],
+   [
+    "carta-ignorata",
+    -11.2
+   ]
+  ],
+  "best1": "pudding",
+  "round2": {
+   "theirs": "cerca ST25-003 da primo",
+   "mine": [
+    [
+     "pudding",
+     -1.8
+    ],
+    [
+     "pulisci",
+     -2.0
+    ],
+    [
+     "cerca OP18-100 da secondo",
+     -2.5
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "pudding",
+     -0.5
+    ],
+    [
+     "cerca OP18-100 da secondo",
+     -1.0
+    ],
+    [
+     "pulisci",
+     -2.8
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "OP09-042/OP17-039": {
+  "round1": [
+   [
+    "cerca EB05-021 da secondo",
+    1.2
+   ],
+   [
+    "mano-alvida",
+    -0.5
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -0.8
+   ],
+   [
+    "cerca OP09-048 da primo",
+    -1.2
+   ],
+   [
+    "cerca OP09-048 da secondo",
+    -1.2
+   ],
+   [
+    "dieci",
+    -6.5
+   ],
+   [
+    "pulisci",
+    -6.8
+   ],
+   [
+    "curva-e-mano",
+    -9.5
+   ],
+   [
+    "curva",
+    -10.0
+   ],
+   [
+    "corsa",
+    -11.0
+   ]
+  ],
+  "best1": "cerca EB05-021 da secondo",
+  "round2": {
+   "theirs": "cerca OP17-054 da primo",
+   "mine": [
+    [
+     "cerca EB05-021 da primo",
+     -0.2
+    ],
+    [
+     "mano-alvida",
+     -1.5
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -1.5
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "mano-alvida",
+     1.2
+    ],
+    [
+     "cerca EB05-021 da primo",
+     1.0
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -0.5
+    ]
+   ]
+  },
+  "best3": "mano-alvida",
+  "final": "mano-alvida"
+ },
+ "OP17-039/OP09-042": {
+  "round1": [
+   [
+    "cerca OP17-054 da primo",
+    3.2
+   ],
+   [
+    "linlin-shiki",
+    2.5
+   ],
+   [
+    "mano-linlin",
+    2.5
+   ],
+   [
+    "cerca OP17-049 da primo",
+    2.2
+   ],
+   [
+    "cerca OP17-044 da secondo",
+    0.8
+   ],
+   [
+    "custodire",
+    0.5
+   ],
+   [
+    "cerca OP17-048 da primo",
+    -1.2
+   ],
+   [
+    "prendi",
+    -2.5
+   ],
+   [
+    "pulisci",
+    -4.2
+   ],
+   [
+    "corsa",
+    -7.0
+   ]
+  ],
+  "best1": "cerca OP17-054 da primo",
+  "round2": {
+   "theirs": "cerca EB05-021 da secondo",
+   "mine": [
+    [
+     "cerca OP17-054 da primo",
+     -0.5
+    ],
+    [
+     "mano-linlin",
+     -1.5
+    ],
+    [
+     "linlin-shiki",
+     -3.0
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca OP17-054 da primo",
+     0.0
+    ],
+    [
+     "mano-linlin",
+     -4.2
+    ],
+    [
+     "linlin-shiki",
+     -7.2
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ }
+}

@@ -11,7 +11,7 @@ export interface Reel { id: string; first: 0 | 1; la?: string | undefined; lb?: 
 export interface Row extends Omit<Person, "hist" | "last"> { elo: number; games: number; won: number; peak: number; streak: number; line: [number, number, number, number][]; past: Past[]; pos: number; day: number; now: Game | null; here: boolean }
 export interface Message { id: string; at: number; room: string; who: string; text: string; re?: string; ref?: Partial<Record<"match" | "test" | "deck" | "bot" | "cup", string>> }
 export interface Test { id: string; group: string; who: string[]; start: number; question: string; leader?: string; source?: string; idea?: string; all?: { games: number; diff: number; low: number; high: number } | null; shown?: string[]; base?: string; tried?: string; change?: Cards | null; plan?: string | null; foes?: string[]; games: number; over: boolean; end?: number; diff?: number; low?: number; high?: number; verdict?: string; next?: string }
-export interface Cup { id: string; title: string; at: number; start: number; entries: { id: string; seed: number; deck?: string; prep?: string | null }[]; rounds: { name: string; start: number; games: string[] }[]; over: boolean; end?: number; champion?: string }
+export interface Cup { id: string; title: string; at: number; start: number; entries: { id: string; seed: number; deck?: string; prep?: string | null }[]; rounds: { name: string; start: number; games: string[] }[]; /** matches of a series, when each meeting is one */ best?: number; over: boolean; end?: number; champion?: string }
 export interface Group { id: string; name: string; motto?: string; color?: string; members: string[]; captain?: string; born?: number; focus?: string; notes?: string }
 /** A season that is over (world/season.py): its report, its table, and whole the matches the report names. */
 export interface Season { n: number; title: string; at: number; start: number; end: number; limits: string[]; sections: { h: string; text: string[]; top?: number; leaders?: string[]; games?: { id: string; why: string }[]; tests?: { id: string; leader: string; diff: number; low: number; high: number; games: number; verdict: string }[] }[]; table: [id: string, elo: number, games: number, won: number, began: number][]; leaders: [leader: string, games: number, won: number, low: number, high: number][] }
@@ -36,7 +36,29 @@ export const inOrder = <T extends { cards: Cards; order?: string }>(d: T): T => 
 export class World {
   state: any = null; private people = new Map<number, Person[]>(); private lists = new WeakMap<Person, { hist: [number, number, number, number][]; last: Past[] }>(); private plays = new Map<number, RawGame[]>(); private byId = new Map<string, RawGame>(); private tapes = new Map<string, number[][]>(); private talk = new Map<number, Message[]>(); private tests = new Map<string, any>(); private cups = new Map<string, any>(); private groups: Group[] = []; private decks = new Map<string, any>(); private labDoc: any = null; private ideaDoc: any = null; private names = new Map<string, Person>();
   private olds = new Map<string, any>(); private kept = new Map<string, RawGame>(); private slips = new Map<string, any>(); private events = new Map<string, any>();
-  constructor(readonly now: () => number = () => Date.now()) {}
+  constructor(private readonly clock: () => number = () => Date.now()) {}
+  /** The world's own time: ahead of the clock on the wall by a fixed stretch, once the reader has skipped to the end of a marathon (`ahead` of w_now/state). */
+  private real(): number { return this.clock() + (Number(this.state?.ahead) || 0); }
+  /** An hour of the world as the reader's clock had it: what was skipped falls on the moment of the skip. */
+  shown(ms: number): number {
+    // Several jumps, one a round when the world is played as fast as the computer goes: [from, how far ahead since then]. What was written ahead of a jump came out with it: it never shows a later time than the jump's own.
+    const L = this.state?.leaps as [number, number][] | undefined; if (Array.isArray(L) && L.length) { let i = L.length - 1; while (i >= 0 && !(ms > L[i]![0])) i--; const v = i < 0 ? ms : i ? ms - L[i]![1] : Math.max(ms - L[0]![1], L[0]![0]); /* the first jump is told by the real time it was made at */ return Math.min(v, ...L.slice(Math.max(i, 0) + 1).map(([t, a]) => t - a)); }
+    const a = Number(this.state?.ahead) || 0, cut = Number(this.state?.aheadFrom) - a; return a && ms > cut ? Math.max(cut, ms - a) : ms;
+  }
+  /** The reader's own choice, in ms: null follows the document. */
+  private own: { id: string; ms: number; on?: number } | null = null; private race: any = null;
+  /** The marathon is played before it is shown, and so is its playoff (`until`: when that ends), so the clock of the pages can run ahead of the real one, up to the last of the two. */
+  now(): number { const t = this.real(), z = this.last, ms = this.ahead; return z && ms && t < z ? Math.max(t, Math.min(t + ms, z + 60_000)) : t; }
+  private get last(): number { const d = this.race; return d ? Math.max(d.end, Number(d.until) || 0) : 0; }
+  /** A choice made before the document moved its own clock no longer counts. */
+  get ahead(): number { const d = this.race; if (!d || this.real() >= this.last) return 0; const doc = Number(d.ahead ?? 0), ms = this.own?.id === d.id && this.own!.on === doc ? this.own!.ms : doc; return Number.isFinite(ms) && ms > 0 ? ms : 0; }
+  jump(own: { id: string; ms: number; on?: number } | null) { this.own = own && typeof own.id === "string" && Number.isFinite(own.ms) ? own : null; }
+  /** A choice of the reader: the clock at that moment, or back to the real one. */
+  leap(at: number | null): { id: string; ms: number; on: number } | null { const d = this.race; return d ? { id: d.id, ms: at === null ? 0 : Math.max(0, at - this.real()), on: Number(d.ahead ?? 0) } : null; }
+  /** The moments of a playoff one can skip to: the start of its next matches, and its end. Hours only. */
+  steps(id: string): { next: number | null; end: number } | null { const c = this.cups.get(id), t = this.now(); if (!c?.event || c.event !== this.race?.id || !c.end || this.real() >= this.last || t >= c.end) return null; const all = [...this.byId.values()].filter((g) => g.cup === id && g.start > t).map((g) => g.start); return { next: all.length ? Math.min(...all) : null, end: c.end }; }
+  /** The turns that can be jumped to: those already played. Hours only, nothing of what happens in them. */
+  turns(): { id: string; real: number; list: { n: number; start: number }[] } | null { const d = this.race, t = this.real(); return d && t < d.end ? { id: d.id, real: t, list: (d.rounds ?? []).filter((r: any) => r.n <= (d.played ?? 0)).map((r: any) => ({ n: r.n, start: r.start })) } : null; }
   /** Takes one document of the store. Whatever is not as expected is left out. */
   put(path: string, d: any) {
     const [where, id] = path.split("/") as [string, string]; if (!d || d.v !== 1) return;
@@ -44,7 +66,7 @@ export class World {
     if (where === "w_people") { const all = (d.bots ?? []).filter((b: any) => clean(b.id) && clean(b.leader) && list(b.hist).length > 0); this.people.set(Number(id), all); this.names = new Map([...this.people.values()].flat().map((b) => [b.id, b])); }
     if (where === "w_play") { const q = Number(id), all = (d.games ?? []).filter((g: any) => clean(g.id) && clean(g.a) && clean(g.b) && g.end >= g.start); for (const g of this.plays.get(q) ?? []) { this.byId.delete(g.id); this.tapes.delete(g.id); } this.plays.set(q, all); for (const g of all) this.byId.set(g.id, g); }
     if (where === "w_seasons" && Array.isArray(d.sections)) { /* the engine keeps other documents there, w_seasons/N and N-K */ this.olds.set(id, d); for (const g of d.games ?? []) if (clean(g.id) && clean(g.a) && clean(g.b)) this.kept.set(g.id, g); for (const [k, v] of Object.entries<any>(d.decks ?? {})) if (!this.decks.has(k)) this.decks.set(k, inOrder(v)); }
-    if (where === "w_errors") this.slips.set(id, d); if (where === "w_events") this.events.set(id, { ...d, id });
+    if (where === "w_errors") this.slips.set(id, d); if (where === "w_events") { this.events.set(id, { ...d, id }); this.race = [...this.events.values()].sort((x, y) => y.start - x.start)[0]; }
     if (where === "w_talk") this.talk.set(Number(id), (d.msgs ?? []).filter((m: any) => clean(m.id) && clean(m.who) && typeof m.text === "string"));
     if (where === "w_tests") this.tests.set(id, { ...d, id }); if (where === "w_cups") this.cups.set(id, { ...d, id }); if (where === "w_groups") this.groups = (d.groups ?? []).filter((g: any) => clean(g.id)); if (where === "w_decks") for (const [k, v] of Object.entries<any>(d.decks ?? {})) this.decks.set(k, inOrder(v)); if (where === "w_lab") { if (id === "ideas") this.ideaDoc = d; else this.labDoc = d; }
   }
@@ -66,7 +88,7 @@ export class World {
   private book(p: Person) { let k = this.lists.get(p); if (!k) this.lists.set(p, (k = { hist: list(p.hist), last: list(p.last) })); return k; }
   /** The ladder at this moment. `hist` and `last` hold the near future too: only what is past is read. */
   ladder(): Row[] {
-    const t = this.now(), live = new Map<string, Game>(), h = hourIn(t), e = this.event(), /* on equal points, in the order of the marathon: one table, not two */ tie = new Map(e && e.start <= t ? this.places(e).map((p) => [p.id, p.pos]) : []); for (const g of this.byId.values()) if (g.start <= t && t < g.end) { const s = this.show(g)!; live.set(g.a, s); live.set(g.b, s); }
+    const t = this.now(), live = new Map<string, Game>(), h = hourIn(this.shown(t)), e = this.event(), /* on equal points, in the order of the marathon: one table, not two */ tie = new Map(e && e.start <= t ? this.places(e).map((p) => [p.id, p.pos]) : []); for (const g of this.byId.values()) if (g.start <= t && t < g.end) { const s = this.show(g)!; live.set(g.a, s); live.set(g.b, s); }
     const rows = [...this.names.values()].flatMap((p) => { const k = this.book(p), since = this.state?.seasonStart ?? 0, known = k.hist.filter((x) => x[0] <= t), line = known.slice(Math.max(0, known.findLastIndex((x) => x[0] <= since))), now = line.at(-1); if (!now) return []; const last = k.last.filter((x) => x[0] <= t && x[0] > since).sort((x, y) => y[0] - x[0]), decks = (p.decks ?? []).filter((d) => d.from <= t).map((d) => (d.to && d.to > t ? { ...d, to: null } : d));
       let streak = 0; for (const x of last) { if (x[2] !== "ranked") continue; const s = x[4] === 1 ? 1 : x[4] === 0 ? -1 : 0; if (!s || streak * s < 0) break; streak += s; } const before = line.filter((x) => x[0] <= t - DAY).at(-1) ?? line[0]!;
       const { force, off, ...q } = p, /* the matches played to place everybody count for the strength */ weighed = (now[2] ?? 0) + (2 * (this.state?.placement ?? 0)) / (this.names.size || 1); return [{ ...q, ...(weighed >= FEW && force ? { force, off } : {}), elo: now[1], games: now[2] ?? 0, won: now[3] ?? 0, peak: Math.max(...line.map((x) => x[1])), line, past: last, decks, streak, pos: 0, day: Math.round(now[1] - before[1]), now: live.get(p.id) ?? null, here: live.has(p.id) || list<[number, number]>(p.hours).some(([a, b]) => (a <= b ? h >= a && h < b : h >= a || h < b)) }];
@@ -76,7 +98,7 @@ export class World {
   private test(d: any): Test | null { const t = this.now(); if (d.start > t) return null; const { diff, low, high, verdict, next, end, all, ...open } = d; return t >= end ? { ...open, end, diff, low, high, verdict, next, all, over: true } : { ...open, over: false }; }
   tested(id: string): Test | null { const d = this.tests.get(id); return d ? this.test(d) : null; }
   trials(group?: string): Test[] { return [...this.tests.values()].filter((d) => !group || d.group === group).map((d) => this.test(d)).filter((x): x is Test => !!x).sort((x, y) => y.start - x.start); }
-  private one(d: any): Cup | null { const t = this.now(); if ((d.at ?? d.start) > t) return null; const over = !!d.end && t >= d.end, rounds = (d.rounds ?? []).filter((r: any) => r.start <= t).map((r: any) => ({ name: r.name, start: r.start, games: r.games ?? [] })); return { id: d.id, title: d.title, at: d.at, start: d.start, entries: d.entries ?? [], rounds, over, ...(over ? { end: d.end, champion: d.champion } : {}) }; }
+  private one(d: any): Cup | null { const t = this.now(); if ((d.at ?? d.start) > t) return null; const over = !!d.end && t >= d.end, rounds = (d.rounds ?? []).filter((r: any) => r.start <= t).map((r: any) => ({ name: r.name, start: r.start, games: r.games ?? [] })); return { id: d.id, title: d.title, at: d.at, start: d.start, entries: d.entries ?? [], rounds, ...(d.best > 1 ? { best: d.best } : {}), over, ...(over ? { end: d.end, champion: d.champion } : {}) }; }
   cup(id: string): Cup | null { const d = this.cups.get(id); return d ? this.one(d) : null; }
   allCups(): Cup[] { return [...this.cups.values()].map((d) => this.one(d)).filter((x): x is Cup => !!x).sort((x, y) => y.start - x.start); }
   seasons(): Season[] { return [...this.olds.values()].filter((d) => d.at <= this.now()).sort((x, y) => y.n - x.n); }

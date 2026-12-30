@@ -1,0 +1,299 @@
+{
+ "OP17-039": {
+  "ST10-002": {
+   "curva-newgate": {
+    "why": "OP17-040 regge ogni scontro col Leader da 6000 (+3000 una volta per turno) e pesca; poi OP17-048. Prima OP17-049 o OP17-046, che toglie la rampa",
+    "plan": [
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP17-040"
+      ]
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP17-040"
+      ]
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP17-050": 12
+      }
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-054": 9,
+       "put:OP17-052": 6
+      }
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-046": 9,
+       "put:OP17-042": 6
+      }
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
+      }
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-042": 9,
+       "put:OP17-044": 6
+      }
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "curva-newgate",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "ST10-002": {
+  "OP17-039": {
+   "rampa-combo": {
+    "why": "Tutte e due: rampa nei primi tre turni, ricerche sui due pezzi, OP05-119 solo con EB05-033 in mano",
+    "plan": [
+     {
+      "say": "rampa-combo",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "rampa-combo",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "rampa-combo",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "rampa-combo",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "rampa-combo",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "rampa-combo",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "rampa-combo",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039"
+      },
+      "lean": {
+       "take:OP05-119": 9,
+       "take:EB05-033": 8,
+       "take:EB04-007": 7
+      }
+     },
+     {
+      "say": "rampa-combo",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -12
+      }
+     }
+    ]
+   }
+  }
+ }
+}

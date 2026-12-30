@@ -1,0 +1,70 @@
+62656 games, 0 errors
+OP17-058 v OP14-041          starve-big           estimated +15.3
+OP17-020 v OP14-041          starve-big           estimated +11.4
+OP09-081 v OP11-022          starve-big           estimated +11.0
+OP05-098 v OP13-004          starve-big           estimated +10.7
+OP17-058 v OP11-022          starve-big           estimated +9.7
+OP17-020 v OP05-098          starve-6             estimated +9.1
+OP17-099 v OP13-004          starve-big           estimated +8.0
+OP18-079 v OP14-041          starve-big           estimated +7.6
+OP11-022 v OP09-042          starve-6             estimated +7.4
+EB04-001 v OP11-022          starve-big           estimated +6.8
+OP17-020 v OP11-022          starve-big           estimated +6.7
+OP11-022 v OP05-098          starve-6             estimated +6.0
+OP14-001 v OP11-022          starve-big           estimated +5.5
+OP18-079 v OP05-098          starve-6             estimated +5.3
+OP09-081 v OP09-042          starve-6             estimated +5.0
+OP18-079 v OP11-022          starve-big           estimated +4.9
+OP11-022 v OP13-004          starve-6             estimated +4.8
+OP05-098 v OP05-098          starve-6             estimated +4.8
+OP14-001 v OP14-041          starve-big           estimated +4.6
+OP11-022 v OP14-001          starve-6             estimated +4.6
+OP16-080 v OP14-080          starve-lead          estimated +4.5
+OP18-079 v OP09-042          starve-big           estimated +4.4
+OP11-022 v OP18-021          starve-6             estimated +4.4
+OP09-081 v OP14-041          starve-big           estimated +4.3
+OP11-022 v OP14-041          starve-6             estimated +4.3
+OP11-022 v ST21-001          starve-6             estimated +4.1
+OP11-022 v OP17-058          starve-6             estimated +4.0
+OP18-079 v EB04-001          starve-big           estimated +3.9
+OP11-022 v OP12-061          starve-big           estimated +3.8
+OP11-022 v OP15-058          starve-6             estimated +3.7
+OP11-022 v ST30-001          starve-6             estimated +3.6
+OP11-022 v EB04-001          starve-lead          estimated +3.6
+OP11-022 v OP17-079          starve-6             estimated +3.5
+OP16-022 v OP05-098          starve-lead          estimated +3.5
+OP14-079 v OP13-004          starve-big           estimated +3.5
+OP18-079 v OP13-004          starve-6             estimated +3.5
+OP18-079 v OP14-001          starve-big           estimated +3.3
+ST29-001 v EB04-001          starve-lead          estimated +3.3
+ST29-001 v OP05-098          starve-lead          estimated +3.2
+OP05-098 v OP14-041          starve-big           estimated +3.1
+OP17-020 v OP18-021          starve-big           estimated +2.9
+OP16-080 v OP14-041          starve-big           estimated +2.8
+OP11-022 v ST37-001          starve-big           estimated +2.7
+ST29-001 v OP14-080          starve-lead          estimated +2.7
+OP17-058 v OP05-098          starve-6             estimated +2.6
+OP17-020 v OP13-004          starve-big           estimated +2.6
+OP11-022 v OP11-022          starve-lead          estimated +2.6
+OP11-022 v OP13-002          starve-lead          estimated +2.5
+EB03-001 v OP11-022          starve-big           estimated +2.4
+OP09-042 v OP05-098          starve-6             estimated +2.3
+OP11-022 v ST10-002          starve-lead          estimated +2.3
+OP09-081 v EB04-001          starve-6             estimated +2.3
+OP09-081 v OP05-098          starve-6             estimated +2.3
+OP11-022 v OP11-041          starve-leader-only   estimated +2.2
+OP17-079 v OP14-041          starve-6             estimated +2.2
+OP16-080 v OP12-061          starve-big           estimated +2.2
+OP11-022 v EB03-001          starve-6             estimated +2.2
+ST29-001 v OP13-004          starve-lead          estimated +2.1
+OP18-079 v ST29-001          starve-6             estimated +2.0
+OP05-098 v EB04-001          starve-6             estimated +2.0
+OP11-022 everywhere          starve-6             estimated +0.1
+EB03-001 everywhere          take                 estimated +0.0
+OP16-022 everywhere          take                 estimated +0.0
+OP09-042 everywhere          take                 estimated +0.0
+OP09-062 everywhere          take                 estimated +0.0
+OP05-098 everywhere          take                 estimated +0.0
+OP13-002 everywhere          take                 estimated +0.0
+OP15-058 everywhere          take                 estimated +0.0
+semi: coppie 1ec2647b588e9753, ovunque c5cf570310eb2752; scelti prima di giocare

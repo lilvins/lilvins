@@ -1,0 +1,791 @@
+{
+ "hero": "OP15-058",
+ "foe": "OP17-039",
+ "base": {
+  "n": 1000,
+  "win": 28.0,
+  "first": 41.4,
+  "second": 14.6
+ },
+ "start": {
+  "go": "first",
+  "diff": 19.8,
+  "low": 16.1,
+  "high": 23.5,
+  "n": 2000,
+  "win": 28.2,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": 26.8,
+   "low": 21.4,
+   "high": 32.2
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP15-071, OP12-071; vale meno con OP15-076",
+  "second": "tieni la mano con OP12-063; vale meno con OP15-074"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "OP12-071, poi i piccoli, OP15-118 al terzo turno e un secondo OP15-118. T1: OP12-071 o OP15-061 → T3: OP15-067 o OP15-061 → T5: OP15-118 → T7: OP15-118 o OP10-067 → T9: OP10-067 o OP15-118",
+    "plan": [
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9,
+       "put:OP15-067": 6
+      }
+     },
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9,
+       "put:OP15-066": 6
+      }
+     },
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP10-067": 9
+      }
+     },
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP10-067": 12,
+       "put:OP15-118": 9,
+       "put:OP12-063": 6
+      }
+     }
+    ],
+    "diff": 0.5,
+    "low": -3.6,
+    "high": 4.6,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "La curva che gioca oggi: OP12-071 (43%) → niente (13%) → OP15-118 (32%) → OP15-118 (40%) → OP15-118 (33%)",
+    "plan": [],
+    "diff": 0
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "OP12-071",
+     43,
+     47
+    ],
+    [
+     "OP15-061",
+     22,
+     39
+    ],
+    [
+     "niente",
+     12,
+     34
+    ]
+   ],
+   [
+    [
+     "niente",
+     13,
+     15
+    ],
+    [
+     "OP15-067",
+     9,
+     39
+    ],
+    [
+     "OP12-071",
+     7,
+     33
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     32,
+     49
+    ],
+    [
+     "OP15-061 + OP15-118",
+     19,
+     46
+    ],
+    [
+     "OP12-071 + OP15-118",
+     11,
+     30
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     40,
+     48
+    ],
+    [
+     "OP15-061 + OP15-118",
+     9,
+     28
+    ],
+    [
+     "OP12-071 + OP15-118",
+     6,
+     34
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     33,
+     43
+    ],
+    [
+     "ST10-010",
+     9,
+     67
+    ],
+    [
+     "OP10-067",
+     7,
+     42
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP12-071 + OP15-061 (19%) → OP15-071 (7%) → OP15-118 (42%) → OP15-118 (39%) → OP15-118 (20%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP12-071, poi i piccoli, OP15-118 al terzo turno e un secondo OP15-118. T2: OP12-071 o OP15-061 → T4: OP15-067 o OP15-071 → T6: OP15-118 → T8: OP15-118 o OP10-067 → T10: OP10-067 o OP15-118",
+    "plan": [
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-071": 9,
+       "put:OP15-061": 6
+      }
+     },
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP10-067": 9
+      }
+     },
+     {
+      "say": "12-071, poi i piccoli, 15-118 al terzo turno e un secondo 15-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP10-067": 12,
+       "put:OP15-118": 9,
+       "put:OP12-063": 6
+      }
+     }
+    ],
+    "diff": -1.5,
+    "low": -4.4,
+    "high": 1.4,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "OP12-071 + OP15-061",
+     19,
+     21
+    ],
+    [
+     "OP12-071",
+     10,
+     21
+    ],
+    [
+     "OP12-071 + OP15-067",
+     8,
+     14
+    ]
+   ],
+   [
+    [
+     "OP15-071",
+     7,
+     21
+    ],
+    [
+     "OP15-067",
+     7,
+     15
+    ],
+    [
+     "OP12-071",
+     7,
+     6
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     42,
+     18
+    ],
+    [
+     "OP15-061 + OP15-118",
+     19,
+     20
+    ],
+    [
+     "OP12-071 + OP15-118",
+     9,
+     9
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     39,
+     16
+    ],
+    [
+     "OP15-061 + OP15-118",
+     12,
+     12
+    ],
+    [
+     "OP12-071 + OP15-118",
+     8,
+     8
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     20,
+     16
+    ],
+    [
+     "ST10-010",
+     11,
+     17
+    ],
+    [
+     "OP10-067",
+     7,
+     36
+    ]
+   ]
+  ]
+ },
+ "plan": null,
+ "against": [
+  "cerca-OP17-050-primo",
+  "cerca-OP17-040-secondo"
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "OP15-118 a 10000 è l'unico corpo che Rocks non toglie: prima i piccoli che pescano, poi lui, poi il secondo",
+   "say": "OP12-071, poi i piccoli, OP15-118 al terzo turno e un secondo OP15-118",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -3.0,
+   "high": 2.0,
+   "p": 0.6955,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -3.6,
+    "high": 4.6,
+    "p": 0.80881
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -4.4,
+    "high": 1.4,
+    "p": 0.31731
+   },
+   "entered": "OP12-071@1 35/35; OP15-061@1 30/30; OP15-067@1 19/8; OP15-067@3 33/56; OP15-061@3 32/48; OP15-066@3 46/19; OP15-118@5 76/73; OP15-118@7 51/51; OP10-067@7 22/8; OP10-067@9 19/14; OP15-118@9 33/29; OP12-063@9 21/21; OP12-071@2 47/47; OP15-061@2 50/50; OP15-067@4 56/51; OP15-071@4 12/14; OP15-061@4 22/27; OP15-118@6 72/74; OP15-118@8 62/58; OP10-067@8 21/9; OP10-067@10 29/4; OP15-118@10 41/21; OP12-063@10 15/14",
+   "valid": true
+  },
+  {
+   "name": "muro-12-063",
+   "round": "prova",
+   "why": "Con 4 eventi negli scarti OP12-063 è un bloccante da 7000 che costa 9: OP17-046 non lo può togliere",
+   "say": "Dal turno 7 gioca OP12-063",
+   "against": null,
+   "n": 400,
+   "diff": -1.5,
+   "low": -3.5,
+   "high": 0.5,
+   "p": 0.13239,
+   "first": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -4.8,
+    "high": 0.8,
+    "p": 0.15625
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -3.8,
+    "high": 1.8,
+    "p": 0.48005
+   },
+   "entered": "OP12-063@7- 100/66",
+   "valid": true
+  },
+  {
+   "name": "ricicla",
+   "round": "prova",
+   "why": "OP10-067 riprende un evento e rialza un DON!!: contro corpi da 7000 e 8000 serve rifare la rimozione",
+   "say": "Dal turno 7 gioca OP10-067",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -2.1,
+   "high": 1.1,
+   "p": 0.52771,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -4.1,
+    "high": 1.1,
+    "p": 0.2565
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -1.2,
+    "high": 2.2,
+    "p": 0.56435
+   },
+   "entered": "OP10-067@7-12 100/42",
+   "valid": true
+  },
+  {
+   "name": "gamma-e-tuono",
+   "round": "prova",
+   "why": "Da soli i due eventi non tolgono un 7000 o un 8000; insieme sì (-5000, poi K.O. fino a 3000)",
+   "say": "OP05-077 solo quando in mano c'è anche OP15-075",
+   "against": null,
+   "n": 400,
+   "diff": -1.5,
+   "low": -3.0,
+   "high": 0.0,
+   "p": 0.05615,
+   "first": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -5.4,
+    "high": -0.6,
+    "p": 0.01311
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -2.0,
+    "high": 2.0,
+    "p": 1.0
+   },
+   "entered": "OP05-077@5- 0/0; OP05-077@5- 0/0",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Senza OP15-118 o chi pesca, i corpi grandi di Rocks arrivano senza risposta",
+   "say": "Da primo tieni solo mani con una fra OP15-118 OP12-071 OP15-071; da secondo con una fra OP15-118 OP12-071 OP15-071",
+   "against": null,
+   "n": 400,
+   "diff": 0.5,
+   "low": -2.1,
+   "high": 3.1,
+   "p": 0.70606,
+   "first": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -4.0,
+    "high": 6.0,
+    "p": 0.6955
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -1.4,
+    "high": 1.4,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "eventi-in-difesa",
+   "round": "prova",
+   "why": "Rocks fa pochi attacchi grandi: ogni evento vale +2000 in difesa, giocarlo per pescare costa anche un DON!!",
+   "say": "Tieni OP15-074 e OP15-076 come counter",
+   "against": null,
+   "n": 400,
+   "diff": -7.0,
+   "low": -11.3,
+   "high": -2.7,
+   "p": 0.00136,
+   "first": {
+    "n": 200,
+    "diff": -11.0,
+    "low": -17.8,
+    "high": -4.2,
+    "p": 0.00147
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -9.0,
+    "high": 3.0,
+    "p": 0.33045
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Le partite vinte finiscono prima di quelle perse: dal turno 10 Rocks ha OP17-118 e non si recupera",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -1.5,
+   "low": -6.6,
+   "high": 3.6,
+   "p": 0.56792,
+   "first": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -10.4,
+    "high": 5.4,
+    "p": 0.53577
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -6.6,
+    "high": 5.6,
+    "p": 0.87309
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "Rocks ha pochi corpi: ognuno tolto è un turno intero di Rocks",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": -1.5,
+   "low": -5.7,
+   "high": 2.7,
+   "p": 0.48005,
+   "first": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -10.6,
+    "high": 3.6,
+    "p": 0.33638
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -4.8,
+    "high": 5.8,
+    "p": 0.85304
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP15-118-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 17%, senza il 6%, e oggi arriva solo nel 80% delle partite",
+   "say": "Da secondo cerca OP15-118 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -2.1,
+   "high": 1.1,
+   "p": 0.52771,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -4.1,
+    "high": 2.1,
+    "p": 0.52771
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "Senza OP15-118 o chi pesca, i corpi grandi di Rocks arrivano senza risposta",
+   "against": [
+    "cerca-OP17-049-primo",
+    "cerca-OP17-040-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.8,
+   "low": -3.9,
+   "high": 2.4,
+   "p": 0.63974
+  },
+  {
+   "name": "ricicla",
+   "round": "giro2",
+   "why": "OP10-067 riprende un evento e rialza un DON!!: contro corpi da 7000 e 8000 serve rifare la rimozione",
+   "against": [
+    "cerca-OP17-049-primo",
+    "cerca-OP17-040-secondo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -1.0,
+   "low": -2.8,
+   "high": 0.8,
+   "p": 0.28496
+  },
+  {
+   "name": "curva-1",
+   "round": "giro2",
+   "why": "OP15-118 a 10000 è l'unico corpo che Rocks non toglie: prima i piccoli che pescano, poi lui, poi il secondo",
+   "against": [
+    "cerca-OP17-049-primo",
+    "cerca-OP17-040-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.2,
+   "low": -2.7,
+   "high": 3.2,
+   "p": 0.86957
+  },
+  {
+   "name": "campo",
+   "round": "giro2",
+   "why": "Rocks ha pochi corpi: ognuno tolto è un turno intero di Rocks",
+   "against": [
+    "cerca-OP17-049-primo",
+    "cerca-OP17-040-secondo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.5,
+   "low": -4.4,
+   "high": 3.4,
+   "p": 0.80281
+  },
+  {
+   "name": "mano",
+   "round": "giro3",
+   "why": "Senza OP15-118 o chi pesca, i corpi grandi di Rocks arrivano senza risposta",
+   "against": [
+    "cerca-OP17-050-primo",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.2,
+   "low": -3.3,
+   "high": 2.8,
+   "p": 0.87293
+  },
+  {
+   "name": "ricicla",
+   "round": "giro3",
+   "why": "OP10-067 riprende un evento e rialza un DON!!: contro corpi da 7000 e 8000 serve rifare la rimozione",
+   "against": [
+    "cerca-OP17-050-primo",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.5,
+   "low": -2.9,
+   "high": 1.9,
+   "p": 0.6834
+  },
+  {
+   "name": "curva-1",
+   "round": "giro3",
+   "why": "OP15-118 a 10000 è l'unico corpo che Rocks non toglie: prima i piccoli che pescano, poi lui, poi il secondo",
+   "against": [
+    "cerca-OP17-050-primo",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.2,
+   "low": -5.1,
+   "high": 0.6,
+   "p": 0.11652
+  },
+  {
+   "name": "campo",
+   "round": "giro3",
+   "why": "Rocks ha pochi corpi: ognuno tolto è un turno intero di Rocks",
+   "against": [
+    "cerca-OP17-050-primo",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.5,
+   "low": -4.3,
+   "high": 3.3,
+   "p": 0.79649
+  }
+ ],
+ "confirm": null,
+ "state": "descrizione",
+ "seeds": {
+  "prova": "p3-prova-511425648fe1",
+  "giro2": "p3-giro2-8d8eecfb9f52",
+  "giro3": "p3-giro3-0c812b0cf42f",
+  "conferma": "p3-conferma-3d9bf9aeeff3",
+  "base": "p3-base-80075d1b1c3c"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {
+   "OP17-050": 71
+  }
+ }
+}

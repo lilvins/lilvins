@@ -1,0 +1,112 @@
+
+OP16-080 v OP14-041 base: 51% of 200
+  t2 n=200 life 4.00, his life 4.00, hand 5.22, his hand 5.93, board 0.59, his board 0.12
+  t4 n=200 life 2.87, his life 3.06, hand 6.93, his hand 7.49, board 1.63, his board 1.37
+  t6 n=200 life 1.99, his life 2.88, hand 7.65, his hand 7.39, board 2.58, his board 2.40
+  t8 n=200 life 1.97, his life 2.94, hand 7.13, his hand 6.95, board 2.90, his board 3.13
+  t10 n=197 life 1.27, his life 2.86, hand 6.52, his hand 6.46, board 3.18, his board 3.73
+  a game, to turn 8: io activate-main 2.7, io attach-don 3.0, io block 0.4, io board 2.1, io counter 1.8, io face 2.5, io pass 15.7, io play-card 4.5, io resolve-effect 18.2, io resolve-trigger 2.2, lui activate-main 0.8, lui attach-don 4.2, lui block 0.3, lui board 0.9, lui counter 1.3, lui face 5.2, lui pass 12.9, lui play-card 3.1, lui resolve-effect 10.1, lui resolve-trigger 1.7
+
+OP16-080 v OP14-041 starve-big: 59% of 200
+  t2 n=200 life 4.00, his life 4.00, hand 5.22, his hand 5.93, board 0.59, his board 0.12
+  t4 n=200 life 3.14, his life 4.09, hand 6.64, his hand 6.66, board 1.65, his board 0.80
+  t6 n=200 life 2.42, his life 4.20, hand 7.30, his hand 6.79, board 2.83, his board 1.74
+  t8 n=200 life 2.21, his life 4.46, hand 7.48, his hand 6.36, board 3.35, his board 2.38
+  t10 n=200 life 1.59, his life 4.09, hand 7.44, his hand 6.38, board 3.54, his board 3.18
+  a game, to turn 8: io activate-main 2.7, io attach-don 3.3, io block 0.2, io board 1.4, io counter 1.3, io face 0.4, io pass 13.2, io play-card 4.6, io resolve-effect 16.8, io resolve-trigger 1.9, lui activate-main 0.4, lui attach-don 4.2, lui board 0.5, lui counter 0.6, lui face 4.2, lui pass 7.4, lui play-card 3.1, lui resolve-effect 6.8, lui resolve-trigger 0.3
+
+OP09-081 v OP14-041 base: 24% of 200
+  t2 n=200 life 5.00, his life 3.98, hand 5.25, his hand 5.94, board 0.32, his board 0.13
+  t4 n=200 life 4.09, his life 3.13, hand 6.26, his hand 7.52, board 1.01, his board 1.42
+  t6 n=200 life 3.09, his life 2.99, hand 6.38, his hand 7.47, board 1.89, his board 2.56
+  t8 n=200 life 1.84, his life 2.89, hand 5.83, his hand 6.76, board 2.77, his board 3.15
+  t10 n=184 life 0.85, his life 2.74, hand 4.58, his hand 5.93, board 3.69, his board 3.18
+  a game, to turn 8: io activate-main 7.5, io attach-don 1.7, io block 0.6, io board 2.1, io counter 3.3, io face 2.2, io pass 16.8, io play-card 4.4, io resolve-effect 15.0, io resolve-trigger 0.6, lui activate-main 0.9, lui attach-don 5.5, lui block 0.3, lui board 0.6, lui counter 1.7, lui face 6.1, lui pass 12.3, lui play-card 3.0, lui resolve-effect 8.4, lui resolve-trigger 1.6
+
+OP09-081 v OP14-041 starve-big: 35% of 200
+  t2 n=200 life 5.00, his life 3.98, hand 5.25, his hand 5.94, board 0.32, his board 0.13
+  t4 n=200 life 4.36, his life 3.98, hand 5.33, his hand 6.64, board 0.91, his board 0.88
+  t6 n=200 life 3.35, his life 3.98, hand 5.51, his hand 6.61, board 1.82, his board 1.73
+  t8 n=200 life 2.40, his life 3.98, hand 4.71, his hand 5.82, board 2.78, his board 2.38
+  t10 n=198 life 1.33, his life 3.47, hand 4.28, his hand 5.26, board 3.59, his board 2.92
+  a game, to turn 8: io activate-main 9.7, io attach-don 1.8, io block 0.6, io board 1.4, io counter 1.4, io pass 13.3, io play-card 4.4, io resolve-effect 16.7, io resolve-trigger 0.5, lui activate-main 0.3, lui attach-don 4.5, lui board 0.7, lui counter 0.8, lui face 4.2, lui pass 6.9, lui play-card 3.1, lui resolve-effect 2.8
+
+OP18-079 v OP09-042 base: 40% of 200
+  t2 n=200 life 4.50, his life 5.00, hand 5.50, his hand 5.95, board 0.10, his board 0.45
+  t4 n=200 life 4.57, his life 4.32, hand 6.13, his hand 7.38, board 0.93, his board 1.01
+  t6 n=200 life 5.22, his life 3.84, hand 5.59, his hand 8.88, board 1.55, his board 2.69
+  t8 n=200 life 3.88, his life 3.37, hand 7.11, his hand 8.59, board 2.48, his board 3.99
+  t10 n=200 life 2.79, his life 2.83, hand 7.46, his hand 8.38, board 3.48, his board 4.50
+  a game, to turn 8: io activate-main 1.7, io attach-don 2.1, io board 0.8, io counter 2.3, io face 2.2, io pass 15.0, io play-card 2.7, io resolve-effect 10.8, io resolve-trigger 2.4, lui activate-main 3.5, lui attach-don 3.6, lui block 0.4, lui board 0.4, lui counter 1.0, lui face 5.1, lui pass 9.6, lui play-card 1.6, lui resolve-effect 15.7
+
+OP18-079 v OP09-042 starve-big: 47% of 200
+  t2 n=200 life 4.50, his life 5.00, hand 5.50, his hand 5.95, board 0.10, his board 0.45
+  t4 n=200 life 4.55, his life 5.00, hand 6.14, his hand 6.67, board 0.94, his board 0.97
+  t6 n=200 life 5.20, his life 5.00, hand 5.56, his hand 7.68, board 1.67, his board 2.62
+  t8 n=200 life 3.88, his life 4.99, hand 7.04, his hand 7.10, board 2.70, his board 3.79
+  t10 n=200 life 2.85, his life 4.88, hand 7.54, his hand 6.56, board 3.69, his board 4.22
+  a game, to turn 8: io activate-main 1.7, io attach-don 2.2, io board 1.1, io counter 2.4, io pass 14.8, io play-card 2.7, io resolve-effect 10.9, io resolve-trigger 2.4, lui activate-main 3.5, lui attach-don 3.5, lui counter 0.8, lui face 5.3, lui pass 6.2, lui play-card 1.7, lui resolve-effect 15.5
+
+EB03-001 v OP11-022 base: 54% of 200
+  t2 n=200 life 4.00, his life 5.00, hand 5.99, his hand 6.39, board 0.47, his board 0.64
+  t4 n=200 life 3.96, his life 3.98, hand 6.39, his hand 8.39, board 1.11, his board 1.30
+  t6 n=200 life 3.87, his life 2.94, hand 6.64, his hand 8.63, board 2.41, his board 2.90
+  t8 n=200 life 3.24, his life 2.18, hand 6.08, his hand 7.88, board 3.00, his board 3.72
+  t10 n=193 life 2.26, his life 1.89, hand 5.85, his hand 6.34, board 3.28, his board 3.90
+  a game, to turn 8: io activate-counter-event 0.2, io activate-main 2.5, io attach-don 3.0, io block 0.3, io board 1.7, io counter 1.4, io face 3.6, io pass 10.2, io play-card 3.4, io resolve-effect 10.7, lui activate-main 6.2, lui attach-don 3.1, lui block 0.3, lui board 1.9, lui counter 1.2, lui face 1.3, lui pass 14.3, lui play-card 3.6, lui resolve-effect 16.0, lui resolve-trigger 0.2
+
+EB03-001 v OP11-022 starve-big: 70% of 200
+  t2 n=200 life 4.00, his life 5.00, hand 5.99, his hand 6.39, board 0.47, his board 0.64
+  t4 n=200 life 3.96, his life 5.03, hand 6.47, his hand 7.37, board 1.13, his board 1.19
+  t6 n=200 life 3.84, his life 5.01, hand 6.67, his hand 6.99, board 2.50, his board 2.63
+  t8 n=200 life 2.92, his life 4.88, hand 7.19, his hand 6.34, board 3.41, his board 3.03
+  t10 n=200 life 2.15, his life 4.86, hand 6.86, his hand 5.29, board 4.05, his board 2.92
+  a game, to turn 8: io activate-main 3.9, io attach-don 3.9, io block 0.2, io board 1.8, io counter 0.8, io pass 8.9, io play-card 3.3, io resolve-effect 12.4, lui activate-main 4.9, lui attach-don 3.7, lui board 0.9, lui counter 0.5, lui face 1.7, lui pass 7.7, lui play-card 3.5, lui resolve-effect 12.6
+
+OP09-081 v OP09-042 base: 15% of 200
+  t2 n=200 life 5.00, his life 5.00, hand 5.17, his hand 5.93, board 0.29, his board 0.50
+  t4 n=200 life 4.21, his life 4.11, hand 5.78, his hand 7.46, board 0.84, his board 0.96
+  t6 n=200 life 3.66, his life 3.24, hand 5.59, his hand 8.40, board 1.91, his board 2.21
+  t8 n=200 life 2.06, his life 2.48, hand 5.79, his hand 7.66, board 2.83, his board 3.50
+  t10 n=170 life 0.63, his life 1.99, hand 3.77, his hand 6.94, board 3.46, his board 3.86
+  a game, to turn 8: io activate-main 7.9, io attach-don 2.1, io block 0.3, io board 0.9, io counter 2.2, io face 3.5, io pass 15.0, io play-card 4.4, io resolve-effect 14.1, io resolve-trigger 0.6, lui activate-main 3.3, lui attach-don 4.0, lui block 0.4, lui board 0.9, lui counter 1.4, lui face 4.8, lui pass 12.3, lui play-card 1.7, lui resolve-effect 12.1, lui resolve-trigger 0.3
+
+OP09-081 v OP09-042 starve-6: 20% of 200
+  t2 n=200 life 5.00, his life 5.00, hand 5.17, his hand 5.93, board 0.29, his board 0.50
+  t4 n=200 life 4.13, his life 5.00, hand 5.11, his hand 6.38, board 0.85, his board 0.91
+  t6 n=200 life 3.43, his life 5.00, hand 4.47, his hand 5.92, board 2.00, his board 1.73
+  t8 n=200 life 1.88, his life 4.02, hand 5.21, his hand 5.51, board 2.87, his board 2.62
+  t10 n=187 life 0.74, his life 3.11, hand 4.06, his hand 5.66, board 3.55, his board 3.13
+  a game, to turn 8: io activate-main 9.1, io attach-don 2.6, io block 0.3, io board 1.3, io counter 1.3, io face 1.0, io pass 14.0, io play-card 4.3, io resolve-effect 15.1, io resolve-trigger 0.6, lui activate-main 3.2, lui attach-don 4.0, lui board 0.6, lui counter 0.8, lui face 4.5, lui pass 8.6, lui play-card 1.9, lui resolve-effect 9.6
+
+OP09-081 v OP11-022 base: 18% of 200
+  t2 n=200 life 5.00, his life 5.00, hand 5.31, his hand 6.50, board 0.30, his board 0.66
+  t4 n=200 life 4.98, his life 4.24, hand 5.50, his hand 8.06, board 1.07, his board 1.35
+  t6 n=200 life 4.62, his life 3.50, hand 6.35, his hand 8.02, board 2.01, his board 2.90
+  t8 n=200 life 3.60, his life 2.88, hand 6.16, his hand 7.47, board 2.23, his board 4.13
+  t10 n=197 life 1.59, his life 2.55, hand 5.79, his hand 6.60, board 2.78, his board 4.62
+  a game, to turn 8: io activate-main 7.5, io attach-don 1.6, io block 0.2, io board 1.3, io counter 1.4, io face 3.1, io pass 11.1, io play-card 4.5, io resolve-effect 13.6, io resolve-trigger 0.2, lui activate-main 5.6, lui attach-don 3.7, lui block 0.6, lui board 1.9, lui counter 1.1, lui face 1.7, lui pass 12.0, lui play-card 3.5, lui resolve-effect 14.1, lui resolve-trigger 0.2
+
+OP09-081 v OP11-022 starve-big: 28% of 200
+  t2 n=200 life 5.00, his life 5.00, hand 5.31, his hand 6.50, board 0.30, his board 0.66
+  t4 n=200 life 4.99, his life 5.04, hand 4.67, his hand 7.07, board 1.14, his board 1.22
+  t6 n=200 life 4.66, his life 5.04, hand 5.00, his hand 6.29, board 2.13, his board 2.86
+  t8 n=200 life 3.31, his life 5.01, hand 5.02, his hand 5.53, board 2.71, his board 3.59
+  t10 n=197 life 1.58, his life 4.99, hand 4.54, his hand 4.42, board 3.18, his board 3.86
+  a game, to turn 8: io activate-main 10.0, io attach-don 1.8, io block 0.2, io board 1.6, io counter 0.7, io pass 10.1, io play-card 4.4, io resolve-effect 16.2, io resolve-trigger 0.3, lui activate-main 4.8, lui attach-don 3.5, lui board 1.2, lui counter 0.6, lui face 1.9, lui pass 7.1, lui play-card 3.5, lui resolve-effect 10.2
+
+OP17-058 v OP11-022 base: 82% of 200
+  t2 n=200 life 5.00, his life 4.99, hand 5.96, his hand 6.38, board 0.72, his board 0.51
+  t4 n=200 life 4.95, his life 4.05, hand 6.60, his hand 8.27, board 1.32, his board 1.41
+  t6 n=200 life 4.80, his life 3.33, hand 6.79, his hand 8.48, board 2.35, his board 3.02
+  t8 n=200 life 4.11, his life 2.77, hand 7.09, his hand 8.01, board 3.05, his board 3.73
+  t10 n=199 life 2.97, his life 2.38, hand 7.26, his hand 6.86, board 3.64, his board 3.81
+  a game, to turn 8: io activate-counter-event 0.2, io activate-main 4.0, io attach-don 2.3, io board 1.6, io counter 0.5, io face 2.8, io pass 9.6, io play-card 3.6, io resolve-effect 18.3, io resolve-trigger 0.2, lui activate-main 6.2, lui attach-don 3.1, lui block 0.4, lui board 0.6, lui counter 0.8, lui face 2.3, lui pass 12.6, lui play-card 3.5, lui resolve-effect 15.8, lui resolve-trigger 0.2
+
+OP17-058 v OP11-022 starve-big: 83% of 200
+  t2 n=200 life 5.00, his life 4.99, hand 5.96, his hand 6.38, board 0.72, his board 0.51
+  t4 n=200 life 4.95, his life 5.01, hand 6.57, his hand 7.36, board 1.34, his board 1.25
+  t6 n=200 life 4.78, his life 5.03, hand 6.83, his hand 7.01, board 2.39, his board 2.63
+  t8 n=200 life 4.22, his life 4.82, hand 7.16, his hand 6.65, board 3.21, his board 2.98
+  t10 n=200 life 3.38, his life 4.74, hand 7.27, his hand 5.89, board 3.96, his board 3.07
+  a game, to turn 8: io activate-main 4.4, io attach-don 2.8, io board 2.0, io counter 0.4, io pass 8.4, io play-card 3.5, io resolve-effect 15.9, io resolve-trigger 0.2, lui activate-main 5.2, lui attach-don 3.4, lui board 0.3, lui counter 0.6, lui face 1.9, lui pass 8.1, lui play-card 3.4, lui resolve-effect 12.9

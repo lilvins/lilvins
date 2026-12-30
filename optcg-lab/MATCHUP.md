@@ -53,3 +53,32 @@ Una riga JSON per partita, compressa in `misure/matchup-<giro>-<pezzo>.jsonl.gz`
 `{"h": Leader di chi gioca, "f": avversario, "s": 1 se da primo, "w": 1|0|null, "t": turni, "l": [Vite mie, sue], "o": [mano iniziale tenuta], "p": {"starve-6": [w, turno in cui cambia], ...}}`. In `p` ci sono solo i modi che hanno cambiato almeno una mossa.
 
 `matchup.py` legge tutti i pezzi e scrive `world/plans.json`: `{"OP09-042": {"OP18-021": {...}}}`.
+
+## Come si lancia
+
+Aggiunto il 29 dicembre 2026, prima del giro largo. Il criterio qui sopra non è cambiato.
+
+- `matchup.ts` gioca, `modes.json` contiene i dieci modi. Seme del giro largo: `70e2863389c633b6`. Un terzo a testa, con SHARD 0/3, 1/3 e 2/3:
+  `NET=<rete> SHARD=0/3 AT_ONCE=20 nohup ./run.sh matchup.ts $PWD/misure largo 4 70e2863389c633b6 > <log> 2>&1 &`
+- Prima serve `./setup.sh`, che mette le regole di adesso. `misure/matchup-largo-<pezzo>.json` dice con quale rete, regole e modi si è giocato: i pezzi si sommano solo se coincidono. La rete ha sha256 che comincia per `4ecbf9c37dcc4de0`.
+- Lo stesso comando riprende da dove era rimasto. Un file nuovo ogni 12 minuti.
+- Costo misurato: circa 0,6 secondi a partita su 4 processori, con tutti i dieci modi. Un terzo del giro largo (15.552 partite) dura circa 3 ore.
+- `edge` conta corpi, mezza Vita e mezza carta in mano; "in vantaggio" vuol dire almeno 1. I modi 2, 3 e 5 smettono di trattenersi quando gli attaccanti pronti sono più delle Vite avversarie, cioè quando si può chiudere. Per `starve-big` la carta più cara è il Personaggio più caro che le liste di quel Leader giocano di solito, non la lista vera dell'avversario.
+- `matchup.py` legge i pezzi: `look`, `aim`, `pick`, `judge`, `plans` (istruzioni in testa al file). Provato su partite finte: con 40 candidati senza nessun effetto vero, un giro ne conferma almeno uno per sbaglio nel 2,7% dei casi.
+- Con 4 partite a coppia la stima del singolo matchup è molto debole, e può ingannare: sulle partite finte, in quattro modi su dieci i 100 matchup "migliori" sembravano guadagnare da 1 a 3 punti e in realtà non guadagnavano niente. Serve solo a scegliere dove guardare, mai a dire che un piano funziona.
+- Aggiunta più severa, decisa prima di vedere i risultati: anche i piani "per quel Leader ovunque" si correggono per il numero di candidati, non solo quelli coppia per coppia.
+
+## Prova col bot che pianifica i turni (passo 4)
+
+Scritto il 30 dicembre 2026, prima di giocarla. Script `pilot.ts`, seme `6913d0f6920faf85`, candidati `misure/candidati-pilota1.json`: i sette matchup confermati in `misure/conferma1-esito.txt`, 200 partite l'uno.
+
+- Da tutte e due le parti gioca il bot che pianifica i turni, con le opzioni normali di `plan.ts` (8 modi, 3 posizioni immaginate): più forte della rete sola, più debole del livello 4 del sito, che costerebbe più del doppio.
+- Ogni partita si gioca due volte, senza e con il piano, stesse liste e mescolate. Il piano sposta le probabilità della rete, ma la ricerca può scartarlo.
+- **Domanda principale**, una sola: la media dei sette insieme. I piani **reggono** se l'intervallo al 95% sta tutto sopra lo zero, **non reggono** se sta tutto sotto; altrimenti non si sa.
+- Matchup per matchup: Benjamini-Hochberg al 5% sui sette. Con 200 partite l'errore è circa 8 punti, quindi un matchup che non passa qui non è smentito.
+- Si guarda una volta sola, a partite finite. Le 30 partite di prova del costo hanno un altro seme e non contano.
+- `take` per OP15-058 non si rifà: con +2 punti servirebbero migliaia di partite.
+
+## Secondo giro mirato e seconda conferma
+
+Scritto il 30 dicembre 2026, prima di giocarli. Giro `mirato2`, seme `3a63926dd0008e18`: 500 matchup nuovi fra i 60 Leader più giocati, 40 partite l'uno (`misure/candidati-mirato2.json`). Poi `conferma2`, semi `d808f05bda684d50` e `5a463106013528c3`: 60 matchup da 400 partite e al massimo 6 Leader "ovunque" da 2.000. Stesso criterio della prima; i candidati già provati non si riprovano.

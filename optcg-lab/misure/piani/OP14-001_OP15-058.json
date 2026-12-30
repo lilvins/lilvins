@@ -1,0 +1,936 @@
+{
+ "hero": "OP14-001",
+ "foe": "OP15-058",
+ "base": {
+  "n": 1000,
+  "win": 65.8,
+  "first": 80.8,
+  "second": 50.8
+ },
+ "start": {
+  "go": "first",
+  "diff": 20.9,
+  "low": 17.0,
+  "high": 24.8,
+  "n": 2000,
+  "win": 66.5,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": 30.0,
+   "low": 24.9,
+   "high": 35.1
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con PRB02-003, OP14-013; vale meno con OP14-015, OP14-002",
+  "second": "tieni la mano con EB05-006; vale meno con OP14-009"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: niente (48%) → OP14-002 (41%) → EB05-001 + OP14-002 + PRB02-003 (14%) → OP17-005 (32%) → OP14-009 (38%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "EB05-001 anche al turno dopo, OP17-005 solo se non c'è. T3: OP14-013 o OP14-002 → T5: EB05-001 → T7: EB05-001 o OP17-005",
+    "plan": [
+     {
+      "say": "EB05-001 anche al turno dopo, 17-005 solo se non c'è",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-013": 12,
+       "put:OP14-002": 9
+      }
+     },
+     {
+      "say": "EB05-001 anche al turno dopo, 17-005 solo se non c'è",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "EB05-001 anche al turno dopo, 17-005 solo se non c'è",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP17-005": 9
+      }
+     }
+    ],
+    "diff": 0.0,
+    "low": -2.8,
+    "high": 2.8,
+    "n": 200,
+    "entered": false
+   },
+   {
+    "say": "EB05-001 al turno 5, OP17-005 appena arriva OP15-118, poi OP14-009. T1: OP14-013 → T3: OP14-002 o OP14-013 → T5: EB05-001 → T7: OP17-005 o EB05-001 → T9: OP14-009 o OP17-005 → T11: OP14-009 o OP17-005",
+    "plan": [
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-013": 12
+      }
+     },
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:OP14-013": 9
+      }
+     },
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:EB05-001": 9
+      }
+     },
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:OP17-005": 9
+      }
+     },
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:OP17-005": 9
+      }
+     }
+    ],
+    "diff": -4.0,
+    "low": -7.6,
+    "high": -0.4,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "niente",
+     48,
+     77
+    ],
+    [
+     "OP14-013",
+     42,
+     85
+    ],
+    [
+     "OP14-010",
+     8,
+     82
+    ]
+   ],
+   [
+    [
+     "OP14-002",
+     41,
+     76
+    ],
+    [
+     "niente",
+     20,
+     81
+    ],
+    [
+     "OP14-013",
+     14,
+     89
+    ]
+   ],
+   [
+    [
+     "EB05-001 + OP14-002 + PRB02-003",
+     14,
+     87
+    ],
+    [
+     "EB05-001 + OP14-002 + OP14-002",
+     9,
+     80
+    ],
+    [
+     "EB05-001 + PRB02-003",
+     7,
+     83
+    ]
+   ],
+   [
+    [
+     "OP17-005",
+     32,
+     84
+    ],
+    [
+     "OP14-013 + OP17-005",
+     8,
+     79
+    ],
+    [
+     "EB05-001",
+     5,
+     88
+    ]
+   ],
+   [
+    [
+     "OP14-009",
+     38,
+     80
+    ],
+    [
+     "OP17-005",
+     18,
+     84
+    ],
+    [
+     "EB05-001",
+     4,
+     84
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP14-013 (40%) → OP14-002 (40%) → OP17-005 (34%) → OP17-005 (22%) → OP14-009 (24%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "EB05-001 al turno 5, OP17-005 appena arriva OP15-118, poi OP14-009. T2: OP14-013 o OP18-011 → T4: OP14-002 o PRB02-003 → T6: OP17-005 o EB05-001 → T8: OP17-005 o EB05-001 → T10: OP14-009 o OP17-005",
+    "plan": [
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-013": 12,
+       "put:OP18-011": 9
+      }
+     },
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:EB05-001": 9
+      }
+     },
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:EB05-001": 9
+      }
+     },
+     {
+      "say": "EB05-001 al turno 5, 17-005 appena arriva 15-118, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:OP17-005": 9
+      }
+     }
+    ],
+    "diff": -0.5,
+    "low": -5.0,
+    "high": 4.0,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "EB05-001 anche al turno dopo, OP17-005 solo se non c'è. T4: OP14-013 o OP14-002 → T6: EB05-001 o OP17-005 → T8: EB05-001 o OP17-005",
+    "plan": [
+     {
+      "say": "EB05-001 anche al turno dopo, 17-005 solo se non c'è",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-013": 12,
+       "put:OP14-002": 9
+      }
+     },
+     {
+      "say": "EB05-001 anche al turno dopo, 17-005 solo se non c'è",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP17-005": 9
+      }
+     },
+     {
+      "say": "EB05-001 anche al turno dopo, 17-005 solo se non c'è",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP17-005": 9
+      }
+     }
+    ],
+    "diff": -1.5,
+    "low": -3.7,
+    "high": 0.7,
+    "n": 200,
+    "entered": false
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "OP14-013",
+     40,
+     54
+    ],
+    [
+     "niente",
+     16,
+     45
+    ],
+    [
+     "OP18-011",
+     11,
+     56
+    ]
+   ],
+   [
+    [
+     "OP14-002",
+     40,
+     49
+    ],
+    [
+     "PRB02-003",
+     11,
+     57
+    ],
+    [
+     "OP14-002 + OP14-013",
+     11,
+     62
+    ]
+   ],
+   [
+    [
+     "OP17-005",
+     34,
+     60
+    ],
+    [
+     "EB05-001 + OP14-002 + PRB02-003",
+     7,
+     38
+    ],
+    [
+     "EB05-001 + OP14-002 + OP14-013",
+     5,
+     39
+    ]
+   ],
+   [
+    [
+     "OP17-005",
+     22,
+     54
+    ],
+    [
+     "EB05-001 + OP14-013 + PRB02-003",
+     7,
+     59
+    ],
+    [
+     "OP14-013 + OP17-005",
+     5,
+     65
+    ]
+   ],
+   [
+    [
+     "OP14-009",
+     24,
+     64
+    ],
+    [
+     "OP17-005",
+     16,
+     55
+    ],
+    [
+     "EB05-001 + EB05-001 + PRB02-003",
+     4,
+     58
+    ]
+   ]
+  ]
+ },
+ "plan": null,
+ "against": [
+  null,
+  null
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "OP15-118 è un 10000: OP17-005 costa 6 e alza il Leader a 8000 per un turno",
+   "say": "EB05-001 al turno 5, OP17-005 appena arriva OP15-118, poi OP14-009",
+   "against": null,
+   "n": 400,
+   "diff": -2.2,
+   "low": -5.1,
+   "high": 0.6,
+   "p": 0.12693,
+   "first": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -7.6,
+    "high": -0.4,
+    "p": 0.03096
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -5.0,
+    "high": 4.0,
+    "p": 0.82766
+   },
+   "entered": "OP14-013@1 48/48; OP14-002@3 52/24; OP14-013@3 14/23; EB05-001@5 67/80; OP17-005@7 45/48; EB05-001@7 39/32; OP14-009@9 55/21; OP17-005@9 18/27; OP14-009@11 44/36; OP17-005@11 29/17; OP14-013@2 56/52; OP18-011@2 11/15; OP14-002@4 72/63; PRB02-003@4 12/5; OP17-005@6 36/36; EB05-001@6 55/54; OP17-005@8 30/30; EB05-001@8 59/60; OP14-009@10 60/22; OP17-005@10 24/25",
+   "valid": true
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "EB05-001 due volte: toglie 1000 al 10000 di Enel ogni turno e riempie il campo",
+   "say": "EB05-001 anche al turno dopo, OP17-005 solo se non c'è",
+   "against": null,
+   "n": 400,
+   "diff": -0.8,
+   "low": -2.5,
+   "high": 1.0,
+   "p": 0.40574,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -2.8,
+    "high": 2.8,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -3.7,
+    "high": 0.7,
+    "p": 0.17884
+   },
+   "entered": "OP14-013@3 16/11; OP14-002@3 79/21; EB05-001@5 42/89; EB05-001@7 63/42; OP17-005@7 37/42; OP14-013@4 7/22; OP14-002@4 91/69; EB05-001@6 60/42; OP17-005@6 33/47; EB05-001@8 58/67; OP17-005@8 33/27",
+   "valid": false
+  },
+  {
+   "name": "senza-14-002",
+   "round": "prova",
+   "why": "OP15-075 lo toglie per un DON!! e il suo K.O. non prende i corpi grandi di Enel",
+   "say": "OP14-002 non da solo al turno 3 o 4",
+   "against": null,
+   "n": 400,
+   "diff": 0.8,
+   "low": -2.2,
+   "high": 3.7,
+   "p": 0.62253,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -4.4,
+    "high": 2.4,
+    "p": 0.56435
+   },
+   "second": {
+    "n": 200,
+    "diff": 2.5,
+    "low": -2.8,
+    "high": 7.8,
+    "p": 0.35333
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Da secondo OP17-005 in mano è la risposta pronta a OP15-118",
+   "say": "Da primo tieni solo mani con una fra OP14-013 PRB02-003 EB05-001; da secondo con una fra OP17-005 OP14-013 PRB02-003 EB05-001",
+   "against": null,
+   "n": 400,
+   "diff": -0.8,
+   "low": -4.3,
+   "high": 2.8,
+   "p": 0.67506,
+   "first": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -6.8,
+    "high": 1.8,
+    "p": 0.25097
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -4.6,
+    "high": 6.6,
+    "p": 0.72425
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Enel ha 6 DON!! e un attaccante: chi attacca di più vince",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -5.0,
+   "low": -10.0,
+   "high": 0.0,
+   "p": 0.05044,
+   "first": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -11.8,
+    "high": 1.8,
+    "p": 0.14781
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -12.4,
+    "high": 2.4,
+    "p": 0.18836
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "I piccoli di Enel girati si tolgono con niente e portano loro i DON!!",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": -7.0,
+   "low": -11.6,
+   "high": -2.4,
+   "p": 0.00261,
+   "first": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -10.0,
+    "high": 2.0,
+    "p": 0.1936
+   },
+   "second": {
+    "n": 200,
+    "diff": -10.0,
+    "low": -16.9,
+    "high": -3.1,
+    "p": 0.00478
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "difendi",
+   "round": "prova",
+   "why": "Enel fa uno o due attacchi grossi: un bloccante basta",
+   "say": "Spendi counter e bloccanti più volentieri",
+   "against": null,
+   "n": 400,
+   "diff": 1.0,
+   "low": -2.9,
+   "high": 4.9,
+   "p": 0.61774,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -5.0,
+    "high": 6.0,
+    "p": 0.8578
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.5,
+    "low": -4.0,
+    "high": 7.0,
+    "p": 0.59068
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-EB05-001-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 84%, senza il 49%, e oggi arriva solo nel 90% delle partite",
+   "say": "Da primo cerca EB05-001 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 0.0,
+   "low": -2.2,
+   "high": 2.2,
+   "p": 1.0,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -4.4,
+    "high": 4.4,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-PRB02-003-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 86%, senza il 74%, e oggi arriva solo nel 55% delle partite",
+   "say": "Da primo cerca PRB02-003 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -0.8,
+   "low": -3.7,
+   "high": 2.2,
+   "p": 0.61275,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -7.3,
+    "high": 4.3,
+    "p": 0.61275
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-005-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 59%, senza il 42%, e oggi arriva solo nel 53% delle partite",
+   "say": "Da secondo cerca OP17-005 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -1.8,
+   "low": -5.6,
+   "high": 2.1,
+   "p": 0.37035,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -11.2,
+    "high": 4.2,
+    "p": 0.37035
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "difendi",
+   "round": "giro2",
+   "why": "Enel fa uno o due attacchi grossi: un bloccante basta",
+   "against": [
+    "sei-non-dieci",
+    "cerca-OP15-118-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.0,
+   "low": -5.7,
+   "high": 1.7,
+   "p": 0.28496
+  },
+  {
+   "name": "senza-14-002",
+   "round": "giro2",
+   "why": "OP15-075 lo toglie per un DON!! e il suo K.O. non prende i corpi grandi di Enel",
+   "against": [
+    "sei-non-dieci",
+    "cerca-OP15-118-secondo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -1.2,
+   "low": -4.8,
+   "high": 2.3,
+   "p": 0.49249
+  },
+  {
+   "name": "difendi",
+   "round": "giro2",
+   "why": "Enel fa uno o due attacchi grossi: un bloccante basta",
+   "against": [
+    "sei-non-dieci",
+    "cerca-OP15-118-secondo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -4.0,
+   "low": -8.3,
+   "high": 0.3,
+   "p": 0.06565
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "Da secondo OP17-005 in mano è la risposta pronta a OP15-118",
+   "against": [
+    "sei-non-dieci",
+    "cerca-OP15-118-secondo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -1.0,
+   "low": -4.4,
+   "high": 2.4,
+   "p": 0.56403
+  },
+  {
+   "name": "difendi",
+   "round": "giro3",
+   "why": "Enel fa uno o due attacchi grossi: un bloccante basta",
+   "against": [
+    null,
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -1.5,
+   "low": -5.6,
+   "high": 2.6,
+   "p": 0.47356
+  },
+  {
+   "name": "senza-14-002",
+   "round": "giro3",
+   "why": "OP15-075 lo toglie per un DON!! e il suo K.O. non prende i corpi grandi di Enel",
+   "against": [
+    null,
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -2.0,
+   "low": -5.6,
+   "high": 1.6,
+   "p": 0.27619
+  },
+  {
+   "name": "difendi",
+   "round": "giro3",
+   "why": "Enel fa uno o due attacchi grossi: un bloccante basta",
+   "against": [
+    null,
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.8,
+   "low": -5.1,
+   "high": 3.6,
+   "p": 0.736
+  },
+  {
+   "name": "mano",
+   "round": "giro3",
+   "why": "Da secondo OP17-005 in mano è la risposta pronta a OP15-118",
+   "against": [
+    null,
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.5,
+   "low": -3.5,
+   "high": 2.5,
+   "p": 0.74588
+  }
+ ],
+ "confirm": null,
+ "state": "descrizione",
+ "seeds": {
+  "prova": "p3-prova-3f12d58aaff8",
+  "giro2": "p3-giro2-21bcf359af83",
+  "giro3": "p3-giro3-c7101de2301e",
+  "conferma": "p3-conferma-d7af6cc41135",
+  "base": "p3-base-9b637439cf94"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}
