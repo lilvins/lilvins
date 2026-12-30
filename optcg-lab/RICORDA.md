@@ -2,7 +2,7 @@
 
 **Difetto (trovato dalla chat del laboratorio, contato qui il 30 dicembre 2026).** Quando una ricerca dice "mostrala e aggiungila alla mano", tutti al tavolo vedono la carta. I nostri bot la dimenticavano subito: su 40 partite a caso, 90 carte cercate e mostrate, 90 dimenticate (`scordate.ts`). Il motore scrive lo spostamento a faccia coperta e dice in una riga a parte quale carta era; nessuno leggeva quella riga. Quando il bot immagina la mano avversaria, quindi, può non metterci la carta che ha appena visto.
 
-**Correzione.** `memory.ts` ora la tiene a mente finché resta in mano: 90 su 90. `memory-test.ts` controlla che non ne manchi nessuna, e che da due posizioni uguali per chi guarda il bot ricordi le stesse cose (regola 1): nessun errore. Le carte prese senza mostrarle restano sconosciute.
+**Correzione.** `memory.ts` ora la tiene a mente finché resta in mano: 90 su 90. `memory-test.ts` controlla che non ne manchi nessuna, e che da due posizioni uguali per chi guarda il bot ricordi le stesse cose (regola 1): nessun errore. Lo stesso con il bot che pianifica (`mind-test.ts`, `recall=2`): 682 scelte su 682 uguali cambiando le carte che non può vedere. Le carte prese senza mostrarle restano sconosciute.
 
 **Opzione separata.** Il 29 dicembre il bot che ricordava anche il fondo del mazzo aveva perso (46,4%), e la memoria era stata spenta tutta, con dentro le poche carte della mano che già ricordava. `recall=2` ricorda solo la mano avversaria. Spenta, le partite sono identiche a prima.
 
