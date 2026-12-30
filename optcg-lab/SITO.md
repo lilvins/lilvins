@@ -30,6 +30,23 @@ Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;
 6. `python3 site.py changes SITE.json OUT` dà gli argomenti `files` e `remove` per `publish_files`, con `base_version` preso da `get_artifact`.
 
+## Cambiare una carta in mano (sparring)
+
+Nella partita, accanto alla mano, c'è **Cambia carta**: si sceglie cosa togliere e cosa mettere, fra le carte della lista ancora nel mazzo o nelle Vite. Codice in `page/swap.ts`: la posizione non si ritocca mai, si rigioca la partita dall'inizio con due carte del mazzo scambiate di posto, quindi bot, replay e analisi funzionano come sempre. L'ordine del mazzo finisce in `config.recordedShuffles`.
+
+- Una partita con `save.config.recordedShuffles` è una **prova** dell'utente: non conta nei risultati, e non va contata nemmeno nelle nostre statistiche. `swaps` dice quanti cambi ha avuto.
+- Il cambio è rifiutato se il bot ha già visto una delle due carte, o se con la carta nuova le mosse già fatte non sarebbero state le stesse.
+- Prove: `./run.sh page/swap-test.ts 30 SEME` (partite a caso) e `node page/swap-page-test.mjs OUT CARTELLA_IMMAGINI [partita.json]` (nella pagina, contro il bot).
+
+## Rifare il turno (sparring)
+
+Accanto a **Cambia carta** c'è **Rifai il turno**: la stessa partita torna all'inizio dell'ultimo turno dell'utente (premuto di nuovo, a quello prima), anche mentre si para un attacco del bot. **Torna avanti** rimette tutto com'era, finché non si fa una mossa nuova. Il mazzo resta nello stesso ordine: le stesse mosse pescano le stesse carte.
+
+- `redone: true` segna un turno rifatto: è una **prova** come le carte cambiate, non si conta da nessuna parte.
+- `rev` cresce a ogni ritorno e a ogni "Torna avanti". Fra due copie della stessa partita vince quella con `rev` più alto, anche se ha meno mosse: chi scrive in `games` deve lasciarlo o aumentarlo.
+- Il bot butta il piano che stava seguendo quando le mosse già viste non sono più l'inizio della partita (`page/bot-worker.ts`).
+- Prova: `node page/redo-page-test.mjs OUT CARTELLA_IMMAGINI partita.json [1280|390]`, con una partita in corso dove tocca a `p1`.
+
 ## Carte nuove nelle liste salvate
 
 1. `db_list` della raccolta `lists`, salvata in un file, poi `python3 cards.py missing KIT FILE`: dice a quali carte mancano immagine, testo o test;
@@ -41,7 +58,7 @@ Una carta senza test resta segnata come non verificata nel deck builder.
 
 ## Regole
 
-- Mai toccare la raccolta `games`: sono le partite vere. Quelle con `cancelled: true` sono annullate, non contarle.
+- Mai toccare la raccolta `games`: sono le partite vere. Quelle con `cancelled: true` sono annullate, non contarle; e nemmeno quelle con carte cambiate o un turno rifatto (vedi sopra).
 - Lo sparring online deve aprire tutte le partite salvate: dopo una correzione alle regole si rigiocano tutte prima di aggiornare.
 - `publish_files` rifiuta i file cambiati da un'altra chat dopo la tua ultima lettura: si rileggono e si confrontano, non si forza. Il 29 dicembre le immagini online erano migliori di quelle del kit.
 - L'archivio (`db`) restituisce le chiavi degli oggetti in ordine alfabetico: dove l'ordine conta, va scritto a parte.

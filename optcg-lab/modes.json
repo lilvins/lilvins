@@ -1,15 +1,319 @@
 {
-  "about": "The ways to play that MATCHUP.md tries in every matchup, in the format of tactics.json. Kept apart so that no bot takes one up before it is confirmed. noKill: a plan that leaves the Leader alone lets go when there are attackers enough to end the game this turn.",
-  "tactics": {
-    "starve-6": { "say": "No attack on the Leader until turn 6 while it has 3 or more Life", "source": "user", "when": { "foeLife": 3, "turnMax": 6 }, "lean": { "face": -14 } },
-    "starve-lead": { "say": "No attack on the Leader until I am ahead on the table, then close", "source": "user", "when": { "edge": { "max": 0.999 }, "noKill": true }, "lean": { "face": -14 } },
-    "starve-leader-only": { "say": "My Leader does not attack theirs until I am ahead; Characters play as usual", "source": "MATCHUP.md", "when": { "edge": { "max": 0.999 }, "noKill": true }, "lean": { "leader-face": -14 } },
-    "starve-behind": { "say": "As in PIANI.md: behind on the table, to turn 8, a push rather than a ban", "source": "user; PIANI.md", "when": { "foeLife": 3, "turnMax": 8, "edge": { "max": -1 } }, "lean": { "face": -3 } },
-    "starve-big": { "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character", "source": "MATCHUP.md", "when": { "foeShort": true, "noKill": true }, "lean": { "face": -14 } },
-    "race": { "say": "Attack the Leader more", "source": "MATCHUP.md", "lean": { "face": 3 } },
-    "control": { "say": "Clear the Characters more", "source": "MATCHUP.md", "lean": { "board": 3 } },
-    "guard": { "say": "Defend Life early", "source": "MATCHUP.md", "when": { "life": 3 }, "lean": { "guard": 3 } },
-    "take": { "say": "Take the first hits and keep the hand", "source": "MATCHUP.md", "when": { "life": 3 }, "lean": { "guard": -3 } },
-    "attack-first": { "say": "Attack first, play cards after", "source": "user", "when": { "canAttack": true }, "lean": { "develop": -10 } }
+ "about": "The ways to play that MATCHUP.md tries in every matchup, in the format of tactics.json. Kept apart so that no bot takes one up before it is confirmed. noKill: a plan that leaves the Leader alone lets go when there are attackers enough to end the game this turn.",
+ "tactics": {
+  "starve-6": {
+   "say": "No attack on the Leader until turn 6 while it has 3 or more Life",
+   "source": "user",
+   "when": {
+    "foeLife": 3,
+    "turnMax": 6
+   },
+   "lean": {
+    "face": -14
+   }
+  },
+  "starve-lead": {
+   "say": "No attack on the Leader until I am ahead on the table, then close",
+   "source": "user",
+   "when": {
+    "edge": {
+     "max": 0.999
+    },
+    "noKill": true
+   },
+   "lean": {
+    "face": -14
+   }
+  },
+  "starve-leader-only": {
+   "say": "My Leader does not attack theirs until I am ahead; Characters play as usual",
+   "source": "MATCHUP.md",
+   "when": {
+    "edge": {
+     "max": 0.999
+    },
+    "noKill": true
+   },
+   "lean": {
+    "leader-face": -14
+   }
+  },
+  "starve-behind": {
+   "say": "As in PIANI.md: behind on the table, to turn 8, a push rather than a ban",
+   "source": "user; PIANI.md",
+   "when": {
+    "foeLife": 3,
+    "turnMax": 8,
+    "edge": {
+     "max": -1
+    }
+   },
+   "lean": {
+    "face": -3
+   }
+  },
+  "starve-big": {
+   "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
+   "source": "MATCHUP.md",
+   "when": {
+    "foeShort": true,
+    "noKill": true
+   },
+   "lean": {
+    "face": -14
+   }
+  },
+  "race": {
+   "say": "Attack the Leader more",
+   "source": "MATCHUP.md",
+   "lean": {
+    "face": 3
+   }
+  },
+  "control": {
+   "say": "Clear the Characters more",
+   "source": "MATCHUP.md",
+   "lean": {
+    "board": 3
+   }
+  },
+  "guard": {
+   "say": "Defend Life early",
+   "source": "MATCHUP.md",
+   "when": {
+    "life": 3
+   },
+   "lean": {
+    "guard": 3
+   }
+  },
+  "take": {
+   "say": "Take the first hits and keep the hand",
+   "source": "MATCHUP.md",
+   "when": {
+    "life": 3
+   },
+   "lean": {
+    "guard": -3
+   }
+  },
+  "attack-first": {
+   "say": "Attack first, play cards after",
+   "source": "user",
+   "when": {
+    "canAttack": true
+   },
+   "lean": {
+    "develop": -10
+   }
+  },
+  "robin-first": {
+   "say": "With 1 DON!! out and the opponent at least 6 ahead, Robin goes down before anything adds another DON!!",
+   "source": "user",
+   "when": {
+    "leader": "ST10-002",
+    "hand": [
+     "EB05-033"
+    ],
+    "don": {
+     "min": 1,
+     "max": 1,
+     "behind": 6
+    }
+   },
+   "lean": {
+    "put:EB05-033": 10
+   }
+  },
+  "purse-a": {
+   "say": "Once the opponent can reach 10 DON!! next turn, end the turn on 6 DON!! or fewer: Robin EB05-033 then never finds the opponent 6 ahead",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 7
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 2,
+    "worth": 0.1
+   }
+  },
+  "purse-b": {
+   "say": "Once the opponent can reach 10 DON!! next turn, end the turn on 6 DON!! or fewer: Robin EB05-033 then never finds the opponent 6 ahead",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 7
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 4,
+    "worth": 0.25
+   }
+  },
+  "purse-c": {
+   "say": "Once the opponent can reach 10 DON!! next turn, end the turn on 6 DON!! or fewer: Robin EB05-033 then never finds the opponent 6 ahead",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 7
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 4,
+    "worth": 0.5
+   }
+  },
+  "robin-seven": {
+   "say": "Robin before any other DON!!, only when one more would switch her off: 1 DON!! against exactly 7",
+   "source": "user; NOTTE.md, after robin-first lost",
+   "when": {
+    "leader": "ST10-002",
+    "hand": [
+     "EB05-033"
+    ],
+    "don": {
+     "min": 1,
+     "max": 1,
+     "behind": 6
+    },
+    "foeDonMax": 7
+   },
+   "lean": {
+    "put:EB05-033": 10
+   }
+  },
+  "giant-a": {
+   "say": "Once the opponent can reach 10 DON!! next turn, end the turn on 6 DON!! or fewer, or on 8 with Gum-Gum Giant OP09-078 in hand and an active DON!! for it, and then use it on their first attack: Robin EB05-033 never finds the opponent 6 ahead",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 7
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 2,
+    "worth": 0.1,
+    "rescue": {
+     "card": "OP09-078",
+     "max": 8,
+     "by": 8
+    }
+   }
+  },
+  "giant-b": {
+   "say": "Once the opponent can reach 10 DON!! next turn, end the turn on 6 DON!! or fewer, or on 8 with Gum-Gum Giant OP09-078 in hand and an active DON!! for it, and then use it on their first attack: Robin EB05-033 never finds the opponent 6 ahead",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 7
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 4,
+    "worth": 0.25,
+    "rescue": {
+     "card": "OP09-078",
+     "max": 8,
+     "by": 8
+    }
+   }
+  },
+  "giant-c": {
+   "say": "Once the opponent can reach 10 DON!! next turn, end the turn on 6 DON!! or fewer, or on 8 with Gum-Gum Giant OP09-078 in hand and an active DON!! for it, and then use it on their first attack: Robin EB05-033 never finds the opponent 6 ahead",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 7
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 8,
+    "worth": 0.8,
+    "rescue": {
+     "card": "OP09-078",
+     "max": 8,
+     "by": 8
+    }
+   }
+  },
+  "giant-r": {
+   "say": "Only the second half of giant-a: above 6 DON!!, Gum-Gum Giant OP09-078 is used on the opponent's first attack; nothing is given back on purpose",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 7
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 0,
+    "worth": 0,
+    "rescue": {
+     "card": "OP09-078",
+     "max": 8,
+     "by": 8
+    }
+   }
+  },
+  "giant-e": {
+   "say": "giant-a, only from 8 DON!! on the other side (10 next turn) and milder: a DON!! is given back where it costs little",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 8
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 1,
+    "worth": 0.05,
+    "rescue": {
+     "card": "OP09-078",
+     "max": 8,
+     "by": 8
+    }
+   }
+  },
+  "ten-play": {
+   "say": "Rocks.D.Xebec OP17-118 is played as soon as it can be",
+   "source": "user, from a match against this deck; NOTTE.md",
+   "when": {
+    "leader": "OP17-039"
+   },
+   "lean": {
+    "put:OP17-118": 9
+   }
+  },
+  "ten-keep": {
+   "say": "ten-play, and it is not spent as a counter or a discard while there is another way",
+   "source": "user, from a match against this deck; NOTTE.md",
+   "when": {
+    "leader": "OP17-039"
+   },
+   "lean": {
+    "put:OP17-118": 9,
+    "spend:OP17-118": -3,
+    "drop:OP17-118": -3
+   }
+  },
+  "ten-hold": {
+   "say": "ten-play, and it is almost never spent as a counter or a discard",
+   "source": "user, from a match against this deck; NOTTE.md",
+   "when": {
+    "leader": "OP17-039"
+   },
+   "lean": {
+    "put:OP17-118": 9,
+    "spend:OP17-118": -8,
+    "drop:OP17-118": -8
+   }
   }
+ }
 }
