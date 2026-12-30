@@ -15,9 +15,9 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Di questi, già arrivati online | 1 |
 | Piani in prova | 3 |
 | Piani buoni con la rete sola, da provare col bot forte | 4 |
-| Piani scartati dopo una prima conferma | 1 |
+| Piani scartati dopo una prima conferma | 2 |
 | Dieci mazzi principali: lati studiati / idee provate / arrivate alla conferma / buone | 90 / 859 / 71 / 0 |
-| Modi di giocare scritti: per i bot / da studio | 18 / 14 |
+| Modi di giocare scritti: per i bot / da studio | 18 / 15 |
 
 ## Reti
 
@@ -46,11 +46,12 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | OP17-058 | OP11-022 | big-058-022 | nei bot | +7,0 (1,3-12,7) |
 | OP09-042 | OP18-021 | merry | in prova | +5,0 (1,8-8,2) con la rete sola e una lista; servono la prova F e 800 coppie col bot forte |
 | OP18-021 | ST10-002 | purse-a | in prova | restare a 6 DON!!: 800 coppie |
-| ST10-002 | gli altri nove | robin-first | in prova | 3.600 coppie con la rete sola |
+| ST10-002 | gli altri nove | robin-seven | in prova | Robin prima solo contro 7 DON!! esatti: 7.200 partite per parte con la rete sola |
 | OP09-001 | OP11-022 | starve-big | da provare col bot forte | +14,0 con la rete sola |
 | OP09-081 | ST21-001 | starve-big | da provare col bot forte | +7,5 con la rete sola |
 | OP11-022 | OP11-022 | starve-6 | da provare col bot forte | +7,0 con la rete sola |
 | OP11-022 | tutti | take | da provare col bot forte | +2,8 con la rete sola; prova col bot forte non ancora prevista |
+| ST10-002 | gli altri nove | robin-first | scartato | -1,8 (da -2,5 a -1,1) su 3.600 partite per parte: forzare Robin prima aiuta solo contro 7 DON!! |
 | OP18-079 | OP09-042 | big-079-042 | scartato | +0,5 (da -6,6 a +7,6); fuori per scelta dell'utente |
 
 ## Modi di giocare in uso online

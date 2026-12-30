@@ -113,8 +113,8 @@
    "chi": "ST10-002",
    "contro": "gli altri nove",
    "nome": "robin-first",
-   "stato": "in prova",
-   "nota": "3.600 coppie con la rete sola"
+   "stato": "scartato",
+   "nota": "-1,8 (da -2,5 a -1,1) su 3.600 partite per parte: forzare Robin prima aiuta solo contro 7 DON!!"
   },
   {
    "chi": "OP18-079",
@@ -122,6 +122,13 @@
    "nome": "big-079-042",
    "stato": "scartato",
    "nota": "+0,5 (da -6,6 a +7,6); fuori per scelta dell'utente"
+  },
+  {
+   "chi": "ST10-002",
+   "contro": "gli altri nove",
+   "nome": "robin-seven",
+   "stato": "in prova",
+   "nota": "Robin prima solo contro 7 DON!! esatti: 7.200 partite per parte con la rete sola"
   }
  ],
  "online": {
