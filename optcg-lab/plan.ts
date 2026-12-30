@@ -56,7 +56,7 @@ export class Planner {
       const mine = s.activePlayer === viewer, { d, off } = (x.of ??= offers(s, this.net, mine ? this.own : theirs));
       if (!d) { x = this.go(x, off[0]!); continue; }
       const says = async () => { const r = await (x.says ??= this.net.score(d)); return mine && this.mind?.odds ? this.mind.odds(r.probs, off, s, viewer) : r.probs; };
-      const tells = async () => { const v = (await (this.net.eye ? (x.ends ??= this.net.eye.score(d)) : (x.says ??= this.net.score(d)))).value; return mine ? v : -v; };
+      const tells = async () => { const v = (await (this.net.eye ? (x.ends ??= this.net.eye.score(d)) : (x.says ??= this.net.score(d)))).value; return (mine ? v : -v) - (this.mind?.toll?.(s, viewer) ?? 0); };
       if (lam !== undefined && early === undefined && s.turn > turn && s.turn < stop) early = await tells(); // with `lam`: the forecast when my turn has ended counts too, the last one weighs `lam`
       if (s.turn >= stop || n > 150 * ahead) { const v = await tells(); return { points, v: early === undefined || lam === undefined ? v : (1 - lam) * early + lam * v }; }
       let a: LegalAction | undefined;
