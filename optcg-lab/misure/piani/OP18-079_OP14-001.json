@@ -1,0 +1,211 @@
+{
+ "hero": "OP18-079",
+ "foe": "OP14-001",
+ "base": {
+  "n": 1000,
+  "win": 64.8,
+  "first": 61.4,
+  "second": 68.2
+ },
+ "start": {
+  "go": "same",
+  "diff": -4.2,
+  "low": -9.7,
+  "high": 1.3
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -6.8,
+  "low": -12.5,
+  "high": -1.1
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 65.9,
+  "first": 63.8,
+  "second": 68.0,
+  "diff": -4.2,
+  "low": -9.7,
+  "high": 1.3,
+  "p": 0.136,
+  "go": "same"
+ },
+ "keep": {
+  "first": "In mano vince di più con OP18-110 (+12 ±11), OP17-109 (+11 ±9); di meno con OP18-100 (-11 ±9), OP16-119 (-11 ±10).",
+  "second": "In mano vince di più con OP18-110 (+13 ±10); di meno con OP16-119 (-11 ±10)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (75%, vince 59%); turno 3: OP17-109 (61%, vince 66%); turno 5: niente (45%, vince 56%); turno 7: OP18-100 (51%, vince 58%); turno 9: OP16-119 (39%, vince 62%); turno 11: OP17-112 (49%, vince 66%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-110 (17%, vince 72%); turno 3: niente (28%, vince 54%); turno 5: OP17-109 (32%, vince 69%); turno 7: OP18-099 (28%, vince 64%); turno 9: OP17-109+OP18-100 (12%, vince 74%); turno 11: OP16-119 (12%, vince 61%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-108 (5%, vince 61%); turno 3: EB05-051 (6%, vince 41%); turno 5: EB05-051 (9%, vince 60%); turno 7: OP18-100+OP18-110 (7%, vince 68%); turno 9: OP17-114 (12%, vince 43%); turno 11: OP18-113 (8%, vince 84%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (99%, vince 68%); turno 4: OP17-109 (50%, vince 69%); turno 6: OP18-100 (71%, vince 72%); turno 8: OP16-119 (48%, vince 66%); turno 10: OP17-112 (48%, vince 71%); turno 12: OP17-112 (22%, vince 80%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP18-108 (0%, vince 50%); turno 4: niente (16%, vince 54%); turno 6: OP18-103 (10%, vince 69%); turno 8: OP18-113 (13%, vince 92%); turno 10: OP16-119 (9%, vince 67%); turno 12: OP17-114 (17%, vince 53%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP18-110+OP18-110 (0%, vince 100%); turno 4: OP17-109+OP18-110 (11%, vince 74%); turno 6: OP17-109 (6%, vince 62%); turno 8: OP18-100 (11%, vince 70%); turno 10: OP18-113 (9%, vince 76%); turno 12: OP16-119 (15%, vince 59%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "curva-lucci",
+   "n": 400,
+   "changed": 85,
+   "diff": -0.2,
+   "low": -4.4,
+   "high": 3.9,
+   "p": 0.906,
+   "why": "OP18-113 vinceva l'84% e il 93% contro il 62-66% di OP16-119 nello stesso turno. In più, uscendo, toglie un'altra Vita"
+  },
+  {
+   "name": "blueno",
+   "n": 400,
+   "changed": 23,
+   "diff": -1.5,
+   "low": -3.3,
+   "high": 0.3,
+   "p": 0.107,
+   "why": "OP18-110 valeva +12 e +13 in mano: cerca il pezzo del turno dopo. Tenere mani con lui o OP17-109, e cercare OP18-113"
+  },
+  {
+   "name": "senza-teach",
+   "n": 400,
+   "changed": 35,
+   "diff": -1.0,
+   "low": -3.3,
+   "high": 1.3,
+   "p": 0.394,
+   "why": "OP16-119 a costo 8 da 10000 fa costare 6 il suo OP17-005: aspettare a giocarlo, prima OP18-099 o OP18-100"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -2.2,
+   "low": -7.6,
+   "high": 3.1,
+   "p": 0.406,
+   "why": "Law vive di tanti corpi piccoli con forza scambiata: toglierli ogni turno gli spegne il Leader"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -7.5,
+   "low": -12.9,
+   "high": -2.1,
+   "p": 0.00619,
+   "why": "I suoi corpi piccoli non difendono: chiudere mentre gioca pezzi da 2000"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 96,
+   "diff": -3.2,
+   "low": -8.4,
+   "high": 1.9,
+   "p": 0.217,
+   "why": "Le mie Vite sono Trigger che rimuovono fino a costo 8: farsele prendere mentre ha pochi corpi"
+  },
+  {
+   "name": "cerca-OP18-113-secondo",
+   "n": 400,
+   "changed": 33,
+   "diff": 0.8,
+   "low": -2.6,
+   "high": 4.1,
+   "p": 0.662,
+   "why": "OP18-113 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-OP18-113-secondo",
+    0.8
+   ],
+   [
+    "curva-lucci",
+    -0.2
+   ],
+   [
+    "senza-teach",
+    -1.0
+   ],
+   [
+    "blueno",
+    -1.5
+   ],
+   [
+    "pulisci",
+    -2.2
+   ],
+   [
+    "prendi",
+    -3.2
+   ],
+   [
+    "corsa",
+    -7.5
+   ]
+  ],
+  "best1": "cerca-OP18-113-secondo",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "senza-teach",
+     0.0
+    ],
+    [
+     "cerca-OP18-113-secondo",
+     -2.0
+    ],
+    [
+     "curva-lucci",
+     -4.2
+    ]
+   ]
+  },
+  "best2": null,
+  "final": null
+ },
+ "confirm": null,
+ "state": "descrizione",
+ "seeds": {
+  "base/OP14-001/OP18-079": "01892a37e9e3",
+  "prova/OP18-079/OP14-001": "0456ad6b25f6",
+  "cardini/OP18-079/OP14-001": "4b9a1131c0cd",
+  "giro2/OP18-079/OP14-001": "de03b3884631"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
