@@ -86,3 +86,12 @@ Scritto il 30 dicembre 2026, prima di giocarli. Giro `mirato2`, seme `3a63926dd0
 ## Seconda prova col bot che pianifica i turni
 
 Scritto il 30 dicembre 2026, prima di giocarla. Seme `37301590ae973032`, candidati `misure/candidati-pilota2.json`: i tre matchup confermati in `misure/conferma2-esito.txt`, 400 partite l'uno. Stesso bot e stesso criterio della prima prova: prima la media dei tre insieme (intervallo al 95%), poi ognuno con Benjamini-Hochberg al 5%. Si guarda una volta sola, a partite finite. `take` per OP11-022 non si rifà, come per OP15-058.
+
+## I tre piani nuovi al livello massimo
+
+Scritto il 30 dicembre 2026, prima di giocarla, con il sì dell'utente alla prova. Seme `ae0dd1d8db2e4541`, candidati `misure/candidati-piani-max2.json`: i tre che hanno passato la seconda prova col bot che pianifica (`misure/pilota2-esito.txt`), 200 partite l'uno, ognuna giocata due volte con le stesse liste e mescolate, senza e col piano.
+
+- Da tutte e due le parti il bot che gioca oggi nel mondo: rete G (pesi `dd45d5e90defcce2`) e `PILOT="ways=16,second=3,third=6,worlds=4"`. Le prove precedenti erano con la rete W: se un piano cade non si sa se per il livello o per la rete, ma quello che conta è se serve al bot di adesso.
+- **Domanda principale**, una sola: la media dei tre insieme. Reggono se l'intervallo al 95% sta tutto sopra lo zero; non reggono se sta tutto sotto; altrimenti non si sa.
+- Poi uno per uno, Benjamini-Hochberg al 5% sui tre (`pilot.py`). Con 200 partite l'errore è di 5-8 punti: chi non passa da solo non è smentito, ma non si dà ai bot.
+- Un conto solo, a partite finite. Le partite di prova del costo hanno un altro seme e non contano.
