@@ -13,7 +13,12 @@ def save(p, x):
     os.makedirs(os.path.dirname(p) or ".", exist_ok=True); open(p, "wb" if isinstance(x, bytes) else "w").write(x if isinstance(x, (bytes, str)) else json.dumps(x, ensure_ascii=False, separators=(",", ":")))
 def files(d): return sorted(os.path.relpath(os.path.join(r, f), d) for r, _, fs in os.walk(d) for f in fs if f != "site.json")
 def facts(d): return {f: [os.path.getsize(f"{d}/{f}"), hashlib.sha256(open(f"{d}/{f}", "rb").read()).hexdigest()] for f in files(d)}
+def current():
+    """The engine in the working folder must have exactly the rules of patches/rules.patch: a site built with older ones cannot replay the matches the world plays."""
+    e = os.path.join(os.environ.get("LAB_WORK", here + "/.work"), "open-optcg"); r = subprocess.run(["git", "apply", "--reverse", "--check", here + "/patches/rules.patch"], cwd=e, capture_output=True, text=True)
+    if r.returncode: sys.exit(f"{e} does not have the rules of patches/rules.patch: run ./setup.sh, then build again")
 def build(kit, out, *flags):
+    current()
     if git("status", "--porcelain", "--", here).stdout.strip(): sys.exit("commit first: the site remembers which commit it was made from")
     os.makedirs(out, exist_ok=True); kit, out = map(os.path.abspath, (kit, out)); text = f"--text={kit}/printed.json"; run = lambda *a: subprocess.run([here + "/run.sh", *a], check=True)
     if "--front" not in flags:
