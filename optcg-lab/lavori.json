@@ -1,5 +1,5 @@
 {
-  "updated": "29 dicembre 2026",
+  "updated": "30 dicembre 2026",
   "groups": [
     {
       "name": "Funziona già",
@@ -19,6 +19,10 @@
         {
           "title": "Sparring",
           "text": "Quattro livelli, analisi degli errori, mani e ricerche del bot a fine partita, deck builder con liste salvate."
+        },
+        {
+          "title": "Cambiare una carta in mano",
+          "text": "Nello sparring, accanto alla mano, il pulsante Cambia carta mette al posto di una carta un'altra della tua lista ancora nel mazzo, per provare scenari diversi. Il bot non lo sa. Queste partite sono prove e non contano nei risultati."
         },
         {
           "title": "Replay delle partite",
