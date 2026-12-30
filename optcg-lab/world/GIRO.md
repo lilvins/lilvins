@@ -10,7 +10,7 @@ Dalle 15:10 UTC circa del 30 dicembre la rete è G, quella online (`weights/`): 
 
 Per rigiocare partite già scritte ma non ancora viste: `tick.py cut ENGINE PLAY TALK CARTELLA --from MS`, poi `tick.py next CARTELLA OUT`. Le partite cominciate prima di quel momento restano com'erano.
 
-Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
+Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net NETS=KIT/nets`. `NETS` tiene le reti proprie di un bot (`nets.json`: Spritz ha S2, si scarica da `nets/S2/` del sito); senza, il giro si ferma.
 
 1. **Leggere.** `db_list` della raccolta `w_engine` con `as_file`, salvata in un file.
 2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 1`. Se l'utente vuole tante ranked in fretta: `--hours 6 --ranked 250` mette tutti sulla ladder, senza prove dei gruppi, e si ferma a 250. L'ora del mondo corre avanti di 3 ore e mezza su quella vera (`ahead` nel motore, dopo il salto dell'utente alla fine della maratona): `tick.py` e la pagina ne tengono conto da soli. Stampa quante partite, quante insieme, da quanto era fermo.
