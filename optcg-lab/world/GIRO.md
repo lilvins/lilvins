@@ -2,18 +2,18 @@
 
 Il mondo va avanti un giro alla volta, **alla velocità del computer** (richiesta dell'utente, 30 dicembre 2026: "non ha senso che rallentiamo tutto per avere il mondo vivo… che sia sempre in tempo reale, così non dobbiamo aspettare"). Appena un giro è caricato, tutte le sue partite sono finite per chi guarda: punti già contati, partite come replay. `tick.py next` lo fa da solo spostando l'ora del mondo (`leaps` in `DATI.md`); non c'è più margine da tenere e saltare un giro non rompe niente.
 
-Gli orari dei bot non contano più, così gioca chiunque a qualunque ora: a ogni ora di mondo ne tocca circa uno su tre, estratto a caso, e chi ha meno di 20 partite gioca sempre. Con `--live` gli orari tornano (anche per `talk`).
+Gli orari dei bot non contano più, così gioca chiunque a qualunque ora: a ogni ora di mondo ne tocca circa uno su tre, estratto a caso, e chi ha meno di 20 partite gioca sempre. Per guardare tante ranked mentre si giocano: `--live --ranked 100 --top 50 --fit 170 --lead 20` (solo i primi 50, partite mostrate in meno di 3 minuti, la prima parte 20 minuti dopo: il tempo di giocarle e caricarle). Con `--live` gli orari tornano (anche per `talk`).
 
 **Mondo in diretta**, solo quando l'utente lo chiede: `next … --live` scrive le partite a orario, come prima. Allora serve margine: 1 ora e mezza scritta in anticipo e un giro ogni ora.
 
-Dal 29 dicembre 2026 sera tutti i bot giocano al massimo: le partite che si vedono sul sito le gioca il bot che pianifica il turno (`PILOT` in `tick.py`), le prove veloci la sola rete. Una partita costa circa 43 secondi di processore, un'ora di mondo circa mezz'ora su 4 processori: durante il giro la macchina deve essere libera.
+Dalle 15:10 UTC circa del 30 dicembre la rete è G, quella online (`weights/`): il kit va rifatto con `site.py unpack`, quello vecchio ha W. Dal 29 dicembre 2026 sera tutti i bot giocano al massimo: le partite che si vedono sul sito le gioca il bot che pianifica il turno (`PILOT` in `tick.py`), le prove veloci la sola rete. Dal giro delle 12:36 UTC del 30 dicembre pensano come lo sparring al livello massimo (`ways=16,second=3,third=6,worlds=4`, il `LEVEL4` di `page/bot-worker.ts`), ed è il valore di norma di `PILOT`. Costo misurato su 8 partite, le stesse nei due modi: 78 secondi invece di 54 su 4 processori, cioè 1,45 volte. Un'ora di mondo, prove comprese, ha preso 34 minuti nel primo giro (154 ranked e 7 prove): durante il giro la macchina deve essere libera.
 
 Per rigiocare partite già scritte ma non ancora viste: `tick.py cut ENGINE PLAY TALK CARTELLA --from MS`, poi `tick.py next CARTELLA OUT`. Le partite cominciate prima di quel momento restano com'erano.
 
 Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
 
 1. **Leggere.** `db_list` della raccolta `w_engine` con `as_file`, salvata in un file.
-2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 1`. L'ora del mondo corre avanti di 3 ore e mezza su quella vera (`ahead` nel motore, dopo il salto dell'utente alla fine della maratona): `tick.py` e la pagina ne tengono conto da soli. Stampa quante partite, quante insieme, da quanto era fermo.
+2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 1`. Se l'utente vuole tante ranked in fretta: `--hours 6 --ranked 250` mette tutti sulla ladder, senza prove dei gruppi, e si ferma a 250. L'ora del mondo corre avanti di 3 ore e mezza su quella vera (`ahead` nel motore, dopo il salto dell'utente alla fine della maratona): `tick.py` e la pagina ne tengono conto da soli. Stampa quante partite, quante insieme, da quanto era fermo.
 3. **Parlare.** Leggi `OUT/facts.json`: cosa è successo, a chi, con che numeri, e come parla ognuno (`voice`). Scrivi `OUT/talk.json`:
 
    ```json
