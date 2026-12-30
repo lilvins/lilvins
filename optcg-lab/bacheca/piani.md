@@ -9,5 +9,5 @@
 - `world/plans.json`: una scheda per matchup. Quasi tutte dicono `da misurare`. Si aggiorna dopo ogni conferma.
 
 **Serve dalla principale**
-- **I cinque piani sono nei bot, deciso dall'utente (30 dicembre):** `big-*` in `world/bots.json` per b24, b28, b32, b90, b139 e in `guests.json` per g02. Nel mondo già nato i quattro che reggono al livello massimo li dà `tick.py next` da solo (0f21596, ramo comune): `restyle.py` non serve. `big-079-042` online aspetta la risposta dell'utente. Al livello massimo OP18-079 contro Buggy non è confermato (+0,5). Negroni (OP18-079, drink) non l'ho toccato.
+- **Quattro piani nei bot, deciso dall'utente (30 dicembre):** quelli che reggono al livello massimo, `big-*` in `world/bots.json` per b28, b32 e b90 (due). Nel mondo già nato li dà `tick.py next` da solo (0f21596, ramo comune): `restyle.py` non serve. `big-079-042` (OP18-079 contro Buggy, +0,5 al livello massimo) resta fuori: tolto da b24, b139 e g02.
 - `world/bots.json`, `guests.json`, `people.json` e `lab.json` sono cambiati: 24 bot non starvano più. Se il mondo è già nato nell'archivio, vanno aggiornati anche lì. Io non ho scritto nell'archivio.

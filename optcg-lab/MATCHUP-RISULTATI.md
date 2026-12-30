@@ -32,7 +32,7 @@ Il bot della seconda prova è più debole del livello 4 del sito. Tutte le parti
 
 Un'altra chat ha rigiocato i cinque piani al livello massimo dello sparring (`misure/notte/piani-max-esito.txt`, 1.000 partite, ognuna con e senza piano): insieme **+9,4 [+6,2, +12,6]**. Quattro reggono anche da soli. OP18-079 contro OP09-042 no: +0,5 [−6,6, +7,6].
 
-Il 30 dicembre l'utente ha deciso di darli tutti e cinque ai bot con quei Leader. In `world/bots.json`: b28 (OP16-080), b90 (OP09-081, due piani), b32 (OP17-058), b24 e b139 (OP18-079); in `world/guests.json` g02 (OP18-079). Li seguono sempre, anche se seguono il loro stile solo ogni tanto.
+Il 30 dicembre l'utente ha deciso di dare ai bot i quattro che reggono, e non il quinto. In `world/bots.json`: b28 (OP16-080), b90 (OP09-081, due piani) e b32 (OP17-058). Li seguono sempre, anche se seguono il loro stile solo ogni tanto.
 
 Prova che si accendono (rete sola, 8 partite per incrocio, non dice niente sulle vittorie): gli attacchi al Leader fino al turno 6 vanno da 1,4-2,4 a 0-1 contro il Leader del piano, e restano identici contro gli altri. b32 scende solo a 1, perché il suo stile è attaccare il Leader.
 
