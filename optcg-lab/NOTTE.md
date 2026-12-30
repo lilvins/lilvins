@@ -259,3 +259,5 @@ Trovato dall'utente in una partita vinta contro un bot del mondo con `OP17-039`:
 
 **Regole provate**: `ten-play` (si gioca appena si può), `ten-keep` (in più, di rado counter o scarto), `ten-hold` (in più, quasi mai counter o scarto). Sviluppo: rete sola contro nove Leader comuni, seme `ten-dev-1`, 400 partite per incrocio.
 **Prova**: la migliore dello sviluppo, una volta sola, seme `ten-prova-9f31c7`, 800 partite per incrocio (7.200). Entra fra i piani di serie di chi gioca `OP17-039` se tutto l'intervallo al 95% è sopra zero. Poi entra negli esempi per il prossimo allenamento della rete.
+
+**Esito dello sviluppo (16:48 UTC), peggio del previsto**, 3.600 partite, stesse mescolate con e senza: `ten-play` −1,06 ±0,88, `ten-keep` −1,25 ±1,04, `ten-hold` −2,56 ±1,17. Nessuna va alla prova. Giocarlo sempre è sbagliato: valeva 20 punti in quella posizione, non in generale. Si cerca quando conviene (`when.ts`: in posizioni sorteggiate, gli stessi mondi giocati fino in fondo lasciando fare alla rete, giocandolo subito, o a fine turno). Quello che se ne ricava è un'ipotesi nuova: si prova su semi nuovi, con lo stesso criterio.
