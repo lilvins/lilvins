@@ -37,7 +37,7 @@
  "first": {
   "curves": [
    {
-    "say": "turno 3: (); turno 5: (); turno 7: ()",
+    "say": "turno 3: OP17-074; turno 5: EB01-061; turno 7: EB04-007",
     "plan": [
      {
       "say": "rampa-combo",
@@ -159,7 +159,7 @@
     "from": "piano"
    },
    {
-    "say": "turno 3: (); turno 5: (); turno 7: ()",
+    "say": "turno 3: OP05-067; turno 5: EB04-007; turno 7: P-107",
     "plan": [],
     "from": "piano"
    },
@@ -179,12 +179,12 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Sei tu che corri verso i 10 DON!!: rampa nei primi turni, cerca OP05-119 ed EB05-033, e non giocare mai OP05-119 finché non hai anche EB05-033 in mano. Nel frattempo EB04-007 regge il campo. Non chiuderti in difesa (−6 punti)."
  },
  "second": {
   "curves": [
    {
-    "say": "turno 4: (); turno 6: (); turno 8: ()",
+    "say": "turno 4: EB01-061; turno 6: EB04-007; turno 8: P-107",
     "plan": [
      {
       "say": "rampa-combo",
@@ -306,7 +306,7 @@
     "from": "piano"
    },
    {
-    "say": "turno 4: (); turno 8: ()",
+    "say": "turno 4: OP17-074; turno 8: EB04-007",
     "plan": [],
     "from": "piano"
    },
@@ -326,7 +326,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Sei tu che corri verso i 10 DON!!: rampa nei primi turni, cerca OP05-119 ed EB05-033, e non giocare mai OP05-119 finché non hai anche EB05-033 in mano. Nel frattempo EB04-007 regge il campo. Non chiuderti in difesa (−6 punti)."
  },
  "tried": [
   {

@@ -37,7 +37,7 @@
  "first": {
   "curves": [
    {
-    "say": "turno 3: (); turno 5: (); turno 7: (); turno 9: ()",
+    "say": "turno 3: OP17-045; turno 5: OP17-046; turno 7: OP17-040; turno 9: OP17-048",
     "plan": [
      {
       "say": "curva-gloriosa",
@@ -191,7 +191,7 @@
     "from": "piano"
    },
    {
-    "say": "turno 3: (); turno 5: (); turno 7: (); turno 9: ()",
+    "say": "turno 3: OP17-054; turno 5: OP17-049; turno 7: OP17-048; turno 9: OP17-040",
     "plan": [],
     "from": "piano"
    },
@@ -206,17 +206,17 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP09-060 (0%, vince 0%); turno 3: OP17-054 (11%, vince 68%); turno 5: OP17-044 (9%, vince 53%); turno 7: OP17-046 (3%, vince 27%); turno 9: OP17-042+OP17-046 (6%, vince 47%); turno 11: OP17-048+OP17-118 (10%, vince 80%)",
+    "say": "turno 3: OP17-054 (11%, vince 68%); turno 5: OP17-044 (9%, vince 53%); turno 9: OP17-042+OP17-046 (6%, vince 47%); turno 11: OP17-048+OP17-118 (10%, vince 80%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Difendi tu, l'altro rampa: togli i suoi corpi da rampa con OP17-046, poi metti OP17-040 (al terzo o quarto tuo turno: senza vinci circa 30 punti in meno) e OP17-048. Attacca dove conviene, mescolando: solo Leader perde 7 punti, solo Personaggi 6. Chiudi prima dei suoi 10 DON!!, quando arriva il turno doppio."
  },
  "second": {
   "curves": [
    {
-    "say": "turno 2: (); turno 4: (); turno 6: (); turno 8: ()",
+    "say": "turno 2: OP17-045; turno 4: OP17-046; turno 6: OP17-040; turno 8: OP17-048",
     "plan": [
      {
       "say": "curva-gloriosa",
@@ -370,7 +370,7 @@
     "from": "piano"
    },
    {
-    "say": "turno 2: (); turno 4: (); turno 6: (); turno 8: ()",
+    "say": "turno 2: OP17-050; turno 4: OP17-042; turno 6: OP17-046; turno 8: OP17-040",
     "plan": [],
     "from": "piano"
    },
@@ -385,12 +385,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: OP17-050 (7%, vince 68%); turno 4: OP17-042 (16%, vince 64%); turno 6: OP17-046 (4%, vince 52%); turno 8: OP17-040+OP17-045 (7%, vince 54%); turno 10: OP17-048 (6%, vince 70%); turno 12: OP17-042 (10%, vince 83%)",
+    "say": "turno 2: OP17-050 (7%, vince 68%); turno 4: OP17-042 (16%, vince 64%); turno 8: OP17-040+OP17-045 (7%, vince 54%); turno 10: OP17-048 (6%, vince 70%); turno 12: OP17-042 (10%, vince 83%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Difendi tu, l'altro rampa: togli i suoi corpi da rampa con OP17-046, poi metti OP17-040 (al terzo o quarto tuo turno: senza vinci circa 30 punti in meno) e OP17-048. Attacca dove conviene, mescolando: solo Leader perde 7 punti, solo Personaggi 6. Chiudi prima dei suoi 10 DON!!, quando arriva il turno doppio."
  },
  "tried": [
   {
