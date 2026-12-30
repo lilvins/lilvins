@@ -61,3 +61,4 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 Completa: `misure/spritz/judge-5.jsonl.gz`, 12 partite su 12, 546 righe (534 scelte, nessuna doppia), 0 errori, nessun "ends another way", 25 minuti con `school.ts` corretto (d379fa2); nessuna riga con il difetto. Il computer è libero.
 
 **Sguardo lontano N=5, parte 0 di 7** (chiesta dalla principale in più della mia): partita alle 18:57 UTC, 64 partite, stesso comando della parte 5.
+Completa: `misure/notte/lontano-5-0.jsonl.gz`, 64 righe, ognuna una volta sola, 0 errori, 82 minuti in due tempi: il processo 1 è caduto (PAR=6) prima di finire una partita, le sue 16 rigiocate con PAR=4, stesso comando e stesso seme. `scored [3297024, 378073]`, tutte e 64 le partite contate. Il computer è libero.
