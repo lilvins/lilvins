@@ -70,3 +70,20 @@ Nessun intervallo sta tutto sopra il 50%: la prova ha scelto, non ha dimostrato.
 - **Mojito**, Buggy: due bloccanti da 4 completi e tre Buggy da 10. Con la sola rete pari alla lista che ha vinto la maratona (+0,8 [−5,7, +7,3]).
 
 **Cambio al criterio.** L'utente ha chiesto di non aspettare: i quattro si iscrivono prima della conferma, che era comunque un voto sulla forza e non un filtro. La conferma da 160 partite a testa si fa lo stesso, su queste liste bloccate e un seme nuovo.
+
+## Conferma (30 dicembre 2026, 01:03–02:20 UTC)
+
+Seme `conferma-c2f825323922`, estratto al momento, una volta sola; 160 partite a testa, 640 in tutto, col pilota del mondo contro i primi 32 della maratona. Intervalli corretti per quattro mazzi.
+
+| Bot | Vinte | Da primo / da secondo | Regge? |
+|---|---|---|---|
+| Spritz, Enel | 68,8% [60,3–77,2] | 61 / 76 | **sì** |
+| Negroni, Spandam | 66,9% [56,7–77,0] | 54 / 80 | **sì** |
+| Mojito, Buggy | 51,9% [41,4–62,4] | 58 / 46 | no |
+| Daiquiri, Rocks | 44,4% [32,8–55,9] | 45 / 44 | no |
+
+- Negroni fa quello per cui è nato: 87 su 110 dal turno 15 in poi. Con Buggy però fa 10 su 26, il contrario dell'idea scritta all'inizio.
+- Daiquiri è andato peggio del previsto: il ritocco è stato scelto con la sola rete, che con Rocks e col pilota vero non va d'accordo.
+- Limite: il campo sono i primi 32 di una maratona giocata con l'errore del mulligan, con le liste di allora. Se la ladder si adatta, i numeri scendono.
+
+**Prossima prova, criterio scritto prima.** Daiquiri contro la lista Rocks di `b151` (la migliore della maratona) e Mojito contro sé stesso senza i tre OP09-051 (+1 OP16-051, +2 OP18-047). Pilota del mondo, stesse mescolate nella coppia, seme nuovo, 160 partite a lista. Si cambia una lista solo se l'intervallo della differenza, corretto per due confronti, sta tutto sopra lo zero. Con questi numeri si vede solo un effetto da 12 punti circa in su: se non si vede, si scrive "non dimostrato".
