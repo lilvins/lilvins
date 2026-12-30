@@ -11,3 +11,7 @@ Richiesta dell'utente (30 dicembre 2026): un bot di prova temporaneo che gioca c
 3. **Starvare funziona** se nei turni dal 4 in poi il piano vale più di zero, intervallo tutto sopra (80 posizioni). Se sta tutto sotto, con questi piloti fa perdere; altrimenti non deciso.
 Semi: A-af41f490 (1 e 2), B-217459f8 (3).
 Scelta su 12 posizioni immaginate (`SEL`), giudizio su altre 24 (`EVAL`).
+
+Aggiunto alle 03:18 UTC, dopo aver visto i risultati di 1 e 2 e prima di giocare queste partite:
+
+4. **Vince più partite intere** se, con la lista dell'utente, sempre da seconda, la rete che in ogni turno con Merry Christmas usabile sceglie fra il suo turno e quello con la carta (`menu.ts`, 12 posizioni per scegliere e 20 nuove per confermare) fa meglio della rete e basta sulle stesse 240 mescolate, intervallo al 95% tutto sopra zero. Seme C-ac731e4d.
