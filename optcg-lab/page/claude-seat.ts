@@ -15,7 +15,8 @@ export class ClaudeSeat {
   private async link() {
     const claude = (window as any).claude; if (!claude?.use) return false; try { this.db = await claude.use("db"); } catch { /* not here */ } if (!this.db) return false;
     void Promise.resolve(claude.use("comments")).then((c: any) => { this.comments = c; }).catch(() => undefined);
-    const hear = (path: string, f: (d: any) => void) => { let off: (() => void) | undefined; const on = () => { off?.(); off = this.db!.doc(path).onSnapshot((s) => { if (s.exists) f(s.data()); }, () => setTimeout(on, 4000)); }; on(); setInterval(() => { if (this.go) void this.db!.doc(path).get().then((s) => { if (s.exists) f(s.data()); }).catch(() => undefined); }, 9000); };
+    const hear = (path: string, f: (d: any) => void) => { let off: (() => void) | undefined; const on = () => { off?.(); off = this.db!.doc(path).onSnapshot((s) => { if (s.exists) f(s.data()); }, () => setTimeout(on, 4000)); }; const again = () => { if (this.go) void this.db!.doc(path).get().then((s) => { if (s.exists) f(s.data()); }).catch(() => undefined); };
+      on(); setInterval(again, 6000); const back = () => { if (document.visibilityState === "visible") { on(); again(); } }; document.addEventListener("visibilitychange", back); window.addEventListener("online", back); window.addEventListener("pageshow", back); }; // a page left in the background stops listening: back in sight it asks at once
     hear("mossa/ora", (d) => this.heard(d)); hear("domanda/ora", (d) => void this.question(d)); return true;
   }
   /** One write at a time for each document; only the newest one matters. */

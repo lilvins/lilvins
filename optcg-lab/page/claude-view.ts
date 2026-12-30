@@ -111,7 +111,7 @@ export function view(w: Watcher, s: GameState, list: Record<string, number>, mat
     io: { ...side(o.self, m), mano: o.self.hand.map((c) => ({ id: nm(c.instanceId), nome: c.name, costo: c.currentCost, ...(c.currentCounter ? { counter: c.currentCounter } : {}) })), nonViste: Object.fromEntries(Object.entries(out).filter(([, n]) => n > 0)), so: { mazzo: zone(m.deck), vite: zone(m.life.filter((c) => !c.faceUp)), gruppi: group([...m.deck]) } },
     lui: { ...side(o.opponent, f), mano: o.opponent.handCount, so: { mano: f.hand.flatMap((c) => (k.id.has(c.instanceId) ? [k.id.get(c.instanceId)!] : [])).sort(), mazzo: zone(f.deck), gruppi: group([...f.deck]) }, mostrate: Object.fromEntries(Object.entries(k.seen).sort(([a], [b]) => (a < b ? -1 : 1))), liste: weights.map((p, i) => [i, Math.round(1000 * p) / 1000] as [number, number]).filter(([, p]) => p >= 0.02).sort((a, b) => b[1] - a[1]).slice(0, 5) },
     ...(b ? { battaglia: { attacca: nm(b.attackerInstanceId), bersaglio: nm(b.targetInstanceId), attacco: b.attackPower, difesa: b.targetPower + b.counterPower, mancano: b.counterShortfall, vitePerse: b.lifeCost } } : {}), ...(o.pendingTriggerCardNumber ? { trigger: o.pendingTriggerCardNumber } : {}),
-    mosse: [...off].map(([key, a]) => [key, say(blind, a, "self")] as [string, string]), storia: w.story.slice(-140),
+    mosse: [...off].map(([key, a]) => [key, say(blind, a, "self")] as [string, string]), storia: w.story.slice(-60),
   };
   return { doc, off, legal: legal as LegalAction[] };
 }
