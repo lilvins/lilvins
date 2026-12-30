@@ -10,21 +10,22 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Leader diversi giocati | 108 |
 | Liste diverse | 166 |
 | Bot diversi per Leader, lista e modo di giocare | 166 |
-| Cervelli: reti / piloti | 3 / 4 |
-| Piani di incrocio dimostrati, dati ai bot | 4 |
+| Cervelli: reti / piloti | 4 / 4 |
+| Piani di incrocio dimostrati, dati ai bot | 6 |
 | Di questi, già arrivati online | 1 |
-| Piani in prova | 3 |
-| Piani buoni con la rete sola, da provare col bot forte | 4 |
-| Piani scartati dopo una prima conferma | 1 |
+| Piani in prova | 2 |
+| Piani buoni con la rete sola, da provare col bot forte | 1 |
+| Piani scartati dopo una prima conferma | 4 |
 | Dieci mazzi principali: lati studiati / idee provate / arrivate alla conferma / buone | 90 / 859 / 71 / 0 |
-| Modi di giocare scritti: per i bot / da studio | 18 / 14 |
+| Modi di giocare scritti: per i bot / da studio | 20 / 23 |
 
 ## Reti
 
 | Nome | Stato | Nota |
 |---|---|---|
-| W | in uso | la rete di tutti i bot e dello sparring |
-| G | in prova | la migliore dello studio: 51,2% contro W (50,1-52,4); gioca nella sfida 100 contro 100 |
+| W | di riserva | la rete di prima |
+| G | in uso | vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4) |
+| S2 | in uso, solo Spritz (b164) | G più 100 partite sue rigiudicate: +1,17 (-0,44/+2,77) su 2.400, +3,0 (-2,0/+8,0) su 200 col pianificatore; gli altri gialli +0,71 e restano con G |
 | H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
 
 ## Piloti, cioè come il bot usa la rete per pensare
@@ -32,8 +33,8 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Nome | Stato | Nota |
 |---|---|---|
 | vecchio bot del sito | termine di paragone | 8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida |
-| sparring al massimo | in uso | 16 modi, 4 mondi, due riprove |
-| bot dell'esame | in prova | 51,4% contro lo sparring al massimo (49,3-53,5), 54,4% contro il vecchio (51,8-57,0); pensa circa 3,8 volte più del vecchio; nella sfida |
+| sparring al massimo | in uso | sparring e bot del mondo: 16 modi, 4 mondi, due riprove |
+| pilota della sfida | vince, non ancora nel mondo | 53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora |
 | 128 modi | in prova | 400 partite contro lo sparring al massimo; va avanti da 52% |
 
 ## Piani di incrocio
@@ -44,13 +45,14 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | OP16-080 | OP14-041 | big-080-041 | nei bot | +13,5 (4,3-22,7) |
 | OP09-081 | OP14-041 | big-081-041 | nei bot | +12,0 (4,3-19,7) |
 | OP17-058 | OP11-022 | big-058-022 | nei bot | +7,0 (1,3-12,7) |
+| OP09-001 | OP11-022 | big-001-022 | nei bot | +11,0 (2,6-19,4) al livello massimo |
+| ST10-002 | gli altri nove | robin-seven | nei bot | +0,42 (0,26-0,57) su nove incroci, +1,8 contro Franky OP18-021; 7.200 partite per parte, rete sola |
 | OP09-042 | OP18-021 | merry | in prova | +5,0 (1,8-8,2) con la rete sola e una lista; servono la prova F e 800 coppie col bot forte |
 | OP18-021 | ST10-002 | purse-a | in prova | restare a 6 DON!!: 800 coppie |
-| ST10-002 | gli altri nove | robin-first | in prova | 3.600 coppie con la rete sola |
-| OP09-001 | OP11-022 | starve-big | da provare col bot forte | +14,0 con la rete sola |
-| OP09-081 | ST21-001 | starve-big | da provare col bot forte | +7,5 con la rete sola |
-| OP11-022 | OP11-022 | starve-6 | da provare col bot forte | +7,0 con la rete sola |
 | OP11-022 | tutti | take | da provare col bot forte | +2,8 con la rete sola; prova col bot forte non ancora prevista |
+| OP09-081 | ST21-001 | starve-big | scartato | -1,0 (-7,8/+5,8) al livello massimo |
+| OP11-022 | OP11-022 | starve-6 | scartato | +3,5 (-1,7/+8,7) al livello massimo: non dimostrato |
+| ST10-002 | gli altri nove | robin-first | scartato | -1,8 (da -2,5 a -1,1) su 3.600 partite per parte: forzare Robin prima aiuta solo contro 7 DON!! |
 | OP18-079 | OP09-042 | big-079-042 | scartato | +0,5 (da -6,6 a +7,6); fuori per scelta dell'utente |
 
 ## Modi di giocare in uso online

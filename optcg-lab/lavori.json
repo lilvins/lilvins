@@ -25,6 +25,10 @@
           "text": "Nello sparring, accanto alla mano, il pulsante Cambia carta mette al posto di una carta un'altra della tua lista ancora nel mazzo, per provare scenari diversi. Il bot non lo sa. Queste partite sono prove e non contano nei risultati."
         },
         {
+          "title": "Rifare il turno",
+          "text": "Nello sparring, accanto a Cambia carta, il pulsante Rifai il turno riporta la partita all'inizio del tuo ultimo turno, o di quelli prima. Torna avanti rimette tutto com'era finché non fai una mossa nuova. Le partite con un turno rifatto sono prove e non contano nei risultati."
+        },
+        {
           "title": "Replay delle partite",
           "text": "Ogni partita si rivede sul tavolo a giocate intere: chi attacca chi, potenze a confronto, counter, esito e perché. Linea del tempo, riassunto di ogni turno, momenti da trovare in fretta. Vale per i bot, per i tornei in diretta e per le tue partite finite, con gli errori dell'analisi segnati."
         },
@@ -34,7 +38,7 @@
         },
         {
           "title": "Ladder dei bot",
-          "text": "162 bot con mazzo, gruppo e orari propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. Le partite sono giocate poco prima e mostrate a orario."
+          "text": "166 bot con mazzo e gruppo propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. Il 30 dicembre i primi 50 hanno giocato 1.500 ranked in più, viste in diretta."
         },
         {
           "title": "Mondo dei bot",
@@ -61,6 +65,10 @@
     {
       "name": "In corso",
       "jobs": [
+        {
+          "title": "Piani",
+          "text": "Luffy contro Franky: nella pagina Piani ci sono dieci partite col piano nuovo, da guardare insieme dalla prima. Mano di partenza con Nami e Giuro, combo di Nika e Robin nell'ordine giusto."
+        },
         {
           "title": "Training arc di Spritz",
           "text": "100 partite, 50 contro Rocks e 50 contro Franky, in diretta nella pagina Training arc. Per ogni sconfitta si cerca una linea che vinceva."

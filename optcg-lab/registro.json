@@ -2,13 +2,18 @@
  "reti": [
   {
    "nome": "W",
-   "stato": "in uso",
-   "nota": "la rete di tutti i bot e dello sparring"
+   "stato": "di riserva",
+   "nota": "la rete di prima"
   },
   {
    "nome": "G",
-   "stato": "in prova",
-   "nota": "la migliore dello studio: 51,2% contro W (50,1-52,4); gioca nella sfida 100 contro 100"
+   "stato": "in uso",
+   "nota": "vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4)"
+  },
+  {
+   "nome": "S2",
+   "stato": "in uso, solo Spritz (b164)",
+   "nota": "G più 100 partite sue rigiudicate: +1,17 (-0,44/+2,77) su 2.400, +3,0 (-2,0/+8,0) su 200 col pianificatore; gli altri gialli +0,71 e restano con G"
   },
   {
    "nome": "H",
@@ -25,12 +30,12 @@
   {
    "nome": "sparring al massimo",
    "stato": "in uso",
-   "nota": "16 modi, 4 mondi, due riprove"
+   "nota": "sparring e bot del mondo: 16 modi, 4 mondi, due riprove"
   },
   {
-   "nome": "bot dell'esame",
-   "stato": "in prova",
-   "nota": "51,4% contro lo sparring al massimo (49,3-53,5), 54,4% contro il vecchio (51,8-57,0); pensa circa 3,8 volte più del vecchio; nella sfida"
+   "nome": "pilota della sfida",
+   "stato": "vince, non ancora nel mondo",
+   "nota": "53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora"
   },
   {
    "nome": "128 modi",
@@ -70,23 +75,23 @@
   {
    "chi": "OP09-001",
    "contro": "OP11-022",
-   "nome": "starve-big",
-   "stato": "da provare col bot forte",
-   "nota": "+14,0 con la rete sola"
+   "nome": "big-001-022",
+   "stato": "nei bot",
+   "nota": "+11,0 (2,6-19,4) al livello massimo"
   },
   {
    "chi": "OP09-081",
    "contro": "ST21-001",
    "nome": "starve-big",
-   "stato": "da provare col bot forte",
-   "nota": "+7,5 con la rete sola"
+   "stato": "scartato",
+   "nota": "-1,0 (-7,8/+5,8) al livello massimo"
   },
   {
    "chi": "OP11-022",
    "contro": "OP11-022",
    "nome": "starve-6",
-   "stato": "da provare col bot forte",
-   "nota": "+7,0 con la rete sola"
+   "stato": "scartato",
+   "nota": "+3,5 (-1,7/+8,7) al livello massimo: non dimostrato"
   },
   {
    "chi": "OP11-022",
@@ -113,8 +118,8 @@
    "chi": "ST10-002",
    "contro": "gli altri nove",
    "nome": "robin-first",
-   "stato": "in prova",
-   "nota": "3.600 coppie con la rete sola"
+   "stato": "scartato",
+   "nota": "-1,8 (da -2,5 a -1,1) su 3.600 partite per parte: forzare Robin prima aiuta solo contro 7 DON!!"
   },
   {
    "chi": "OP18-079",
@@ -122,6 +127,13 @@
    "nome": "big-079-042",
    "stato": "scartato",
    "nota": "+0,5 (da -6,6 a +7,6); fuori per scelta dell'utente"
+  },
+  {
+   "chi": "ST10-002",
+   "contro": "gli altri nove",
+   "nome": "robin-seven",
+   "stato": "nei bot",
+   "nota": "+0,42 (0,26-0,57) su nove incroci, +1,8 contro Franky OP18-021; 7.200 partite per parte, rete sola"
   }
  ],
  "online": {

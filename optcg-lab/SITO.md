@@ -21,10 +21,12 @@ Non si creano altri siti: ogni novità entra qui.
 
 Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 
+**Reti proprie.** `world/nets.json` dice quali bot (o Leader) giocano con una rete loro invece di quella comune; oggi solo Spritz (b164) con `S2`. I pesi sono nel sito in `nets/NOME/`: si scaricano i sei file con `read_file` e `python3 rete.py unpack SCARICATI KIT/nets/NOME`. Poi `NETS=KIT/nets` per `world/tick.py`: senza, il giro si ferma invece di usare la rete sbagliata. Prova della pagina: `node page/net-page-test.mjs OUT misure/spritz/deck.json b164`.
+
 **3. Aggiornare il sito.** Sempre in quest'ordine:
 
 1. rileggi `site.json` dal sito e lancia `python3 site.py check SITE.json`. Se dice STOP, qualcuno ha aggiornato il sito prima di te: unisci il suo commit, altrimenti cancelleresti il suo lavoro;
-2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring). Dal 30 dicembre anche lo sparring si costruisce dal ramo comune: ha l'analisi nuova, le regole `3c2b58` con le 153 carte corrette, e lo stesso modo di giocare di prima. La memoria del fondo del mazzo resta spenta per il bot (`recall: 0` in `search.ts`, vinceva il 46,4%); la usa solo l'analisi, come quando è stata misurata;
+2. commit, poi `python3 site.py build KIT OUT` (`--front` se non hai toccato lo sparring). Con `--front --over=SITE.json` e una cartella OUT che ha solo `art.json` non serve scaricare immagini, pesi e sparring: restano quelli online. Dal 30 dicembre anche lo sparring si costruisce dal ramo comune: ha l'analisi nuova, le regole `3c2b58` con le 153 carte corrette, e lo stesso modo di giocare di prima. La memoria del fondo del mazzo resta spenta per il bot (`recall: 0` in `search.ts`, vinceva il 46,4%); la usa solo l'analisi, come quando è stata misurata;
 3. prova: `node page/site-test.mjs OUT PORTA`;
 4. guarda in `games` (`db_list`) se c'è una partita con mosse negli ultimi minuti: aggiornando, la pagina si ricarica. Le partite sono salvate, ma meglio aspettare che finisca;
 5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;
@@ -38,6 +40,15 @@ Nella partita, accanto alla mano, c'è **Cambia carta**: si sceglie cosa toglier
 - Il cambio è rifiutato se il bot ha già visto una delle due carte, o se con la carta nuova le mosse già fatte non sarebbero state le stesse.
 - Prove: `./run.sh page/swap-test.ts 30 SEME` (partite a caso) e `node page/swap-page-test.mjs OUT CARTELLA_IMMAGINI [partita.json]` (nella pagina, contro il bot).
 
+## Rifare il turno (sparring)
+
+Accanto a **Cambia carta** c'è **Rifai il turno**: la stessa partita torna all'inizio dell'ultimo turno dell'utente (premuto di nuovo, a quello prima), anche mentre si para un attacco del bot. **Torna avanti** rimette tutto com'era, finché non si fa una mossa nuova. Il mazzo resta nello stesso ordine: le stesse mosse pescano le stesse carte.
+
+- `redone: true` segna un turno rifatto: è una **prova** come le carte cambiate, non si conta da nessuna parte.
+- `rev` cresce a ogni ritorno e a ogni "Torna avanti". Fra due copie della stessa partita vince quella con `rev` più alto, anche se ha meno mosse: chi scrive in `games` deve lasciarlo o aumentarlo.
+- Il bot butta il piano che stava seguendo quando le mosse già viste non sono più l'inizio della partita (`page/bot-worker.ts`).
+- Prova: `node page/redo-page-test.mjs OUT CARTELLA_IMMAGINI partita.json [1280|390]`, con una partita in corso dove tocca a `p1`.
+
 ## Carte nuove nelle liste salvate
 
 1. `db_list` della raccolta `lists`, salvata in un file, poi `python3 cards.py missing KIT FILE`: dice a quali carte mancano immagine, testo o test;
@@ -49,7 +60,7 @@ Una carta senza test resta segnata come non verificata nel deck builder.
 
 ## Regole
 
-- Mai toccare la raccolta `games`: sono le partite vere. Quelle con `cancelled: true` sono annullate, non contarle; e nemmeno quelle con carte cambiate (vedi sopra).
+- Mai toccare la raccolta `games`: sono le partite vere. Quelle con `cancelled: true` sono annullate, non contarle; e nemmeno quelle con carte cambiate o un turno rifatto (vedi sopra).
 - Lo sparring online deve aprire tutte le partite salvate: dopo una correzione alle regole si rigiocano tutte prima di aggiornare.
 - `publish_files` rifiuta i file cambiati da un'altra chat dopo la tua ultima lettura: si rileggono e si confrontano, non si forza. Il 29 dicembre le immagini online erano migliori di quelle del kit.
 - L'archivio (`db`) restituisce le chiavi degli oggetti in ordine alfabetico: dove l'ordine conta, va scritto a parte.

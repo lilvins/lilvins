@@ -12,12 +12,15 @@ Progetto amatoriale, non affiliato a Bandai. Lo stato dei lavori è in [STATO.md
 
 ## Prove
 
+**Regola: ogni partita la gioca il bot più forte che abbiamo**, anche nelle prove da migliaia di partite. Oggi è `ways=16,second=3,third=6,worlds=4` (`STRONG` in `bout.ts`), ed è quello che usano `bench.ts`, `prova.ts`, `piano.ts`, `pair.ts`, `pilot.ts` e `turno.py` se non si scrive altro. Una partita costa circa 40 secondi di processore, quindi se ne giocano meno e si sceglie meglio che cosa provare. `PILOT=net` chiede apposta la rete da sola: serve solo per i controlli tecnici, mai per decidere. I risultati ottenuti con la rete da sola sono indizi: prima di entrare in un bot si rigiocano col bot forte.
+
 ```sh
 python3 twin.py 1000 seme random       # stesse partite su open-optcg e sul controllo, i 10 leader del meta, stato confrontato dopo ogni mossa ("rules" = partite più sensate)
 ./tests.sh                             # test dell'Arbitro, poi quelli di open-optcg e i nostri (lungo; ONLY_REFEREE=1 per i soli test dell'Arbitro)
 ./run.sh hidden-test.ts 40             # il bot vede solo ciò che vedrebbe un giocatore? (esce con errore se no)
 ./run.sh mind-test.ts 10               # e il giocatore che pianifica i turni?
 ./run.sh memory-test.ts 40             # cosa ricorda il bot delle carte finite sotto il mazzo, e solo ciò che un giocatore ricorderebbe
+./run.sh scordate.ts 40                # quante delle carte cercate e mostrate l'avversario tiene a mente
 ./run.sh imagine-test.ts 40            # e la ricerca in avanti? Le posizioni immaginate non devono dipendere dalle carte nascoste vere
 python3 arena.py net rules 400 seme    # bot contro bot sui 10 leader: random, rules (regole di open-optcg), net (la rete), search:worlds=4,... (rete e ricerca)
 ./run.sh parity.ts 100                 # la rete in ONNX sceglie come l'originale
@@ -48,6 +51,7 @@ In `twin.py`, una partita che differisce viene rigiocata con una ricerca più la
 - `credit.py`: quanto del gradiente è segnale e quanto rumore, per diversi modi di dividere il merito tra le mosse. `truth.ts`: se guardare avanti fino a fine turno sceglie meglio della rete, controllato giocando fino in fondo.
 - `hands.ts`, `hands.py`: la stima della mano avversaria, imparata dal modo di giocare. `habits.ts`: quanto spesso viene giocata ogni carta. `watch.ts`: una partita del bot, mossa per mossa. `blind-test.ts`, `twin-test.ts`: mosse diverse che la rete non distingue, e copie della stessa mossa.
 - `replay.ts`: racconta mossa per mossa una partita scaricata dalla pagina, con le due mani scoperte; con `--review=RETE` elenca le scelte più costose di entrambi. Alla fine elenca le ricerche: carte guardate, prendibili e prese (`page/seen.ts`).
+- `seat.ts`: lungo una partita salvata, cosa avrebbe scelto il bot a ogni decisione di uno dei due. `lines.ts`: linee brevi forzate (per esempio due modi di parare), poi giocate fino in fondo negli stessi mondi immaginati.
 - `review.ts`, `review-test.ts`: gli errori più costosi di una partita, e la prova con errori messi apposta. `page/`: la pagina per giocare contro il bot (`./run.sh page/build.ts RETE net.wasm sparring.html`), un file solo, senza connessione. Senza immagini le carte sono disegnate con numeri e testo (`page/proxy.ts`); i testi ufficiali ci finiscono solo con `--text`, per una copia personale. `page/page-test.mjs` la prova in un browser vero. A partita finita la pagina mostra anche la mano del bot a ogni sua scelta e può cercarne gli errori; Con `--online` si costruisce la versione da mettere su claude.ai come artifact: le partite si salvano da sole nel suo archivio (`page/cloud.ts`). `page/hand-test.mjs` controlla che sia proprio quella.
 - `page/tale.ts`, `page/story.ts`, `page/table.ts`, `page/viewer.ts`: il replay, lo stesso per le partite tra bot e per quelle della persona. `tale.ts` rigioca le mosse salvate e raggruppa le micro-azioni in giocate intere, ognuna divisa in fermate; `story.ts` le mette in parole (cosa, esito, perché, riassunto del turno, momenti); `table.ts` disegna e anima il tavolo; `viewer.ts` ha comandi, linea del tempo, ricerca ed errori. Quello delle partite della persona si apre solo a partita finita, e solo se il motore la fa finire come è stata salvata. Prove: `./run.sh page/tale-test.ts MONDO`, `./run.sh page/story-test.ts MONDO`, `./run.sh page/viewer-test.mjs SITO PORTA`, `node page/replay-test.mjs SITO PORTA PARTITE.json`.
 - `turns.ts`: il resto del turno di una persona, rigiocato in posizioni immaginate. `truths.ts`: le stesse mosse portate fino a fine partita, con il valore a ogni turno, per scegliere quanto lontano guardare. `verify.ts`: l'analisi vecchia e la nuova contro un giudice più lento.

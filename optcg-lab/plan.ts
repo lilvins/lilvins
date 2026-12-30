@@ -1,7 +1,7 @@
 // Plans the whole turn: tries several complete ways to play it in one imagined position, keeps the best and tries them again in others, then follows the winner until something unexpected happens.
 import { applyOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
-import { Rng, imagine, knowledge, listWeights, type HandGuess } from "./imagine.js";
+import { Rng, imagine, knowledge, listWeights, type HandGuess, recallOf } from "./imagine.js";
 import type { Score } from "./net-core.js"; import { DEFAULTS, follow, offers, pick, think, type Mind, type SearchOptions } from "./search.js";
 import type { Player } from "./net-core.js";
 import { Belief, enough, front, look, March, type Line } from "./lethal.js";
@@ -21,8 +21,9 @@ export interface PlanOptions extends SearchOptions {
   /** the second look of misure/maratona.md, off at 0. Before any move of my turn that is not the network's favourite, the first of a new plan or a later one of a plan being followed: what is left of the plan against the network's own way from there,
    *  in this many new positions and to the end of the opponent's turn (the forecast after my turn weighs 0.3, the one after theirs 0.7). The move is made only if the plan still wins; otherwise the network's favourite is played and the plan is dropped.
    *  `proof` is another thing: only the first move of a new plan, judged at the end of my turn, with the network's odds in the scale. */ look: number;
+  /** 1: the forecast is asked with the DON!! given to the cards of the player whose turn is over taken back, rested, as they will be anyway: they no longer add power, but the network likes to see them there. 0 = as the table stands */ calm: number;
 }
-export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, branch: 0, last: 0, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0 };
+export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, branch: 0, last: 0, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0 };
 type List = Record<string, number>;
 /** A choice of the player in a way to play the turn: what the table looked like, which option was taken, and how much the player likes it. */
 interface Point { seen: string; key: string; like: number }
@@ -40,8 +41,13 @@ function table(s: GameState, viewer: PlayerId, off: readonly LegalAction[]): str
   const side = (p: PlayerId) => { const q = s.players[p] as any, c = (x: any) => [x.instanceId, x.cardNumber, x.rested ? 1 : 0, x.attachedDon?.length ?? x.attachedDon ?? 0]; return [q.board.map(c), q.stage ? c(q.stage) : 0, q.leaderRested ? 1 : 0, q.leaderAttachedDon?.length ?? q.leaderAttachedDon ?? 0, q.activeDon.length, q.restedDon.length, q.life.length, q.trash.length, p === viewer ? q.hand.map((x: any) => x.cardNumber).sort() : q.hand.length]; };
   return JSON.stringify([s.phase, s.turn, side("p1"), side("p2"), off.map((a) => keyOf(s, a))]);
 }
+/** The same position with the DON!! given to the cards of the player who is not in their turn taken back, rested. */
+export function calm(s: GameState): GameState {
+  const p = s.turnPlayerId === "p1" ? "p2" : "p1", q = s.players[p]; if (s.phase !== "main" || (!q.leaderAttachedDon.length && !q.board.some((c) => c.attachedDon?.length))) return s; // in a battle they may still count
+  const z = structuredClone(s) as any, x = z.players[p]; x.restedDon.push(...x.leaderAttachedDon.splice(0), ...x.board.flatMap((c: any) => c.attachedDon?.splice(0) ?? [])); return z;
+}
 /** A position reached while playing ahead, kept for as long as the decision lasts: many ways to play a turn start with the same moves, and there the moves on offer, the network's answer and the next position are worked out once. Changes nothing in what is chosen. */
-interface Spot { s: GameState; of?: ReturnType<typeof offers>; says?: Promise<Score>; ends?: Promise<Score>; seen?: string; next: Map<string, Spot> }
+interface Spot { s: GameState; of?: ReturnType<typeof offers>; says?: Promise<Score>; ends?: Promise<Score>; rests?: Promise<Score>; seen?: string; next: Map<string, Spot> }
 export class Planner {
   private spots = new WeakMap<GameState, Spot>();
   private spot(s: GameState): Spot { let x = this.spots.get(s); if (!x) this.spots.set(s, (x = { s, next: new Map() })); return x; }
@@ -60,7 +66,8 @@ export class Planner {
       const mine = s.activePlayer === viewer, { d, off } = (x.of ??= offers(s, this.net, mine ? this.own : theirs));
       if (!d) { x = this.go(x, off[0]!); continue; }
       const says = async () => { const r = await (x.says ??= this.net.score(d)); return mine && this.mind?.odds ? this.mind.odds(r.probs, off, s, viewer) : r.probs; };
-      const tells = async () => { const v = (await (this.net.eye ? (x.ends ??= this.net.eye.score(d)) : (x.says ??= this.net.score(d)))).value; return (mine ? v : -v) - (this.mind?.toll?.(s, viewer) ?? 0); };
+      const tells = async () => { const z = this.opt.calm ? calm(s) : s, t = z === s ? undefined : offers(z, this.net, mine ? this.own : theirs).d; if (t) { const v = (await (x.rests ??= (this.net.eye ?? this.net).score(t))).value; return (mine ? v : -v) - (this.mind?.toll?.(s, viewer) ?? 0); }
+        const v = (await (this.net.eye ? (x.ends ??= this.net.eye.score(d)) : (x.says ??= this.net.score(d)))).value; return (mine ? v : -v) - (this.mind?.toll?.(s, viewer) ?? 0); };
       if (lam !== undefined && early === undefined && s.turn > turn && s.turn < stop) early = await tells(); // with `lam`: the forecast when my turn has ended counts too, the last one weighs `lam`
       if (s.turn >= stop || n > 150 * ahead) { const v = await tells(); return { points, v: early === undefined || lam === undefined ? v : (1 - lam) * early + lam * v }; }
       let a: LegalAction | undefined;
@@ -86,7 +93,7 @@ export class Planner {
   }
   /** New positions of what the player cannot see, for a look outside a search. */
   private deals(s: GameState, viewer: PlayerId, legal: LegalAction[], seed: string, guess: HandGuess | undefined) {
-    const foe = s.players[viewer === "p1" ? "p2" : "p1"], k = knowledge(s, viewer, legal, this.opt.recall > 0), w = listWeights(foe.leaderCardNumber, k.seen); let m = 0;
+    const foe = s.players[viewer === "p1" ? "p2" : "p1"], k = knowledge(s, viewer, legal, recallOf(this.opt.recall)), w = listWeights(foe.leaderCardNumber, k.seen); let m = 0;
     return () => { try { const z = imagine(s, viewer, legal, `${seed}/${s.revision}/look/${m++}`, k, w, guess), f = z.players[viewer === "p1" ? "p2" : "p1"], list: List = {}; for (const c of [...f.board, ...(f.stage ? [f.stage] : []), ...f.trash, ...f.hand, ...f.deck, ...f.life]) list[c.cardNumber] = (list[c.cardNumber] ?? 0) + 1; return { z, list }; } catch { return; } };
   }
   /** The same ways in new positions; nothing when none could be played on. */
@@ -136,7 +143,7 @@ export class Planner {
   private async weigh(s: GameState, seed: string, a: LegalAction, guess: HandGuess | undefined, legal: LegalAction[]): Promise<LegalAction> {
     const viewer = s.activePlayer, { d, off } = offers(s, this.net, this.own), n = this.opt.effect; if (!d) return a; const root = await this.odds(s, viewer, d, off), at = off.findIndex((x) => bare(x) === bare(a)), order = off.map((_, i) => i).sort((x, y) => root.probs[y]! - root.probs[x]!); if (at < 0 || (order[0] === at && root.probs[at]! >= this.opt.sure)) return a;
     const tried = [at, ...order.filter((i) => i !== at && root.probs[i]! >= 0.01).slice(0, 5)]; if (tried.length < 2) return a; planned.effects++; if (this.opt.hand && root.feat) guess ??= this.net.hands?.guess(root.feat);
-    const foe = s.players[viewer === "p1" ? "p2" : "p1"], k = knowledge(s, viewer, legal, this.opt.recall > 0), w = listWeights(foe.leaderCardNumber, k.seen), rest = [...this.plan];
+    const foe = s.players[viewer === "p1" ? "p2" : "p1"], k = knowledge(s, viewer, legal, recallOf(this.opt.recall)), w = listWeights(foe.leaderCardNumber, k.seen), rest = [...this.plan];
     const look = async (which: number[], from: number, to: number) => { const sum = which.map(() => 0); let had = 0; await Promise.all(Array.from({ length: to - from }, async (_, j) => { try { const z = imagine(s, viewer, legal, `${seed}/${s.revision}/effect/${from + j}`, k, w, guess), f = z.players[viewer === "p1" ? "p2" : "p1"], list: List = {}; for (const c of [...f.board, ...(f.stage ? [f.stage] : []), ...f.trash, ...f.hand, ...f.deck, ...f.life]) list[c.cardNumber] = (list[c.cardNumber] ?? 0) + 1;
       const v = await Promise.all(which.map((i) => this.run(z, viewer, list, rest, off[i], undefined, undefined, 3))); had++; v.forEach((x, i) => { sum[i]! += x.v; }); } catch { /* not a position to play on */ } })); return had ? sum.map((x) => x / had) : undefined; };
     const one = await look(tried, 0, n); if (!one) return a; let b = 1; for (let i = 2; i < tried.length; i++) if (one[i]! > one[b]!) b = i; if (one[b]! <= one[0]!) return a;
@@ -166,7 +173,7 @@ export class Planner {
       if (a) { planned.followed++; return a; } } this.left = { points: [next, ...this.plan], turn: s.turn }; this.plan = []; }
     const root = await this.odds(s, viewer, d, off), order = off.map((_, i) => i).sort((a, b) => root.probs[b]! - root.probs[a]!); const near = o.kill > 0 && s.phase === "main" && (s.pendingEffect ? opens : enough(front(s, viewer, off), o.branch ? 2 : 1));
     if (!near && root.probs[order[0]!]! >= o.sure) return off[order[0]!]!;
-    planned.searches++; if (o.hand && root.feat) guess ??= this.net.hands?.guess(root.feat); const foe = s.players[viewer === "p1" ? "p2" : "p1"], k = knowledge(s, viewer, legal, o.recall > 0), w = listWeights(foe.leaderCardNumber, k.seen);
+    planned.searches++; if (o.hand && root.feat) guess ??= this.net.hands?.guess(root.feat); const foe = s.players[viewer === "p1" ? "p2" : "p1"], k = knowledge(s, viewer, legal, recallOf(o.recall)), w = listWeights(foe.leaderCardNumber, k.seen);
     const dealt = new Map<number, { z: GameState; list: List } | undefined>(), world = (m: number) => { if (!dealt.has(m)) dealt.set(m, deal(m)); return dealt.get(m); }, deal = (m: number) => { try { const z = imagine(s, viewer, legal, `${seed}/${s.revision}/${m}`, k, w, guess), f = z.players[viewer === "p1" ? "p2" : "p1"], list: List = {}; for (const c of [...f.board, ...(f.stage ? [f.stage] : []), ...f.trash, ...f.hand, ...f.deck, ...f.life]) list[c.cardNumber] = (list[c.cardNumber] ?? 0) + 1; return { z, list }; } catch { return; } };
     let ways: Way[] = [], m = 0; const names = off.map((a) => keyOf(s, a));
     while (!ways.length && m < 6) { // all the ways, in the same imagined position
