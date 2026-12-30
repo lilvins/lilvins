@@ -1,12 +1,11 @@
 {
  "updated": "Aggiornato il 30 dicembre 2026.",
  "arms": {
-  "oggi": "Il bot gioca a modo suo",
+  "oggi": "Il bot a modo suo",
   "piano": "Il piano intero",
-  "piano-salva": "Il piano, salvando Giuro",
   "piano-tutti-attacchi": "Il piano, rimandando Zoro",
-  "solo-turno-3": "Solo il terzo turno del piano",
-  "franky-sei-da-7": "Il piano, con Franky che torna a 6 DON!!"
+  "piano-corretto-giuro-fermo@3": "Il piano corretto, Giuro fermo dal quarto turno",
+  "piano-corretto-giuro-libero@3": "Il piano corretto, Giuro libero dal quarto turno"
  },
  "plan": {
   "id": "luffyfranky",
@@ -19,24 +18,50 @@
    "name": "Franky",
    "leader": "OP18-021"
   },
-  "state": "Provato",
-  "lead": "TESTO",
-  "when": "La mano da tenere: Nami e Zoro-Juurou, Giuro.",
+  "state": "Scartato col bot veloce, il 30 dicembre: vince meno del bot a modo suo, anche nella versione corretta. Non ancora provato col bot che pianifica il turno.",
+  "lead": "Aggredire il Leader con attacchi da 6000 nei primi tre turni, poi Zoro e Roger uno dopo l'altro.",
+  "when": "La mano da tenere: Nami e Zoro-Juurou, cioè Giuro.",
   "hand": [
    "OP01-016",
    "OP05-067"
   ],
-  "how": "TESTO",
+  "how": "Luffy e Franky li giocano due bot, Marea e Polena, senza pianificare il turno intero. Luffy ha sempre in mano Nami e Giuro: le percentuali valgono con questa mano, non in media. Mille partite per ogni modo di giocare, metà da primo, con le stesse mescolate.",
   "curves": [
    {
     "name": "Da primo",
     "turns": [
      {
       "t": "Turno 1",
-      "text": "testo",
+      "text": "Un cercatore: Nami o Bonney.",
       "cards": [
        "OP01-016",
        "EB04-002"
+      ]
+     },
+     {
+      "t": "Turno 2, 3 DON!!",
+      "text": "Attacco da 6000 di Leader e Giuro.",
+      "cards": [
+       "OP05-067"
+      ]
+     },
+     {
+      "t": "Turno 3, 5 DON!!",
+      "text": "Giuro attacca a 6000 e dà un DON!!, poi Nami a 6000 e il Leader a 6000."
+     },
+     {
+      "t": "Turno 4, 8 DON!!",
+      "text": "Rampa del Leader e Zoro a 7.",
+      "cards": [
+       "EB04-007"
+      ]
+     },
+     {
+      "t": "Dopo",
+      "text": "Roger e Zoro uno dopo l'altro. Prima la curva, poi i DON!! che avanzano agli attacchi. Giuro non attacca più a 6000.",
+      "cards": [
+       "P-107",
+       "EB04-007"
       ]
      }
     ]
@@ -46,52 +71,142 @@
     "turns": [
      {
       "t": "Turno 1",
-      "text": "testo",
+      "text": "Un cercatore.",
       "cards": [
-       "OP01-016"
+       "OP01-016",
+       "EB04-002"
+      ]
+     },
+     {
+      "t": "Turno 2, 4 DON!!",
+      "text": "Giuro, per rampare anche se Franky cala Luffy verde.",
+      "cards": [
+       "OP05-067"
+      ]
+     },
+     {
+      "t": "Turno 3, 6 DON!!",
+      "text": "Giuro attacca, arriva il settimo DON!! e scende Zoro. L'alternativa: niente Zoro e tutti gli attacchi a 6000.",
+      "cards": [
+       "OP05-067",
+       "EB04-007"
+      ]
+     },
+     {
+      "t": "Dopo",
+      "text": "Come da primo: un corpo grosso ogni turno.",
+      "cards": [
+       "P-107",
+       "EB04-007"
       ]
      }
     ]
    }
   ],
   "rules": [
-   "regola"
+   "Si attacca solo il Leader.",
+   "Nika e Robin insieme solo se Franky ha 7 o più DON!!.",
+   "Altrimenti Nika solo per chiudere, col doppio turno."
   ],
   "arms": [
    {
     "arm": "oggi",
-    "name": "A modo suo"
+    "name": "A modo suo",
+    "about": "Il bot com'è oggi"
    },
    {
     "arm": "piano",
-    "name": "Il piano intero"
+    "name": "Il piano intero",
+    "about": "Come l'hai raccontato la prima volta"
+   },
+   {
+    "arm": "piano-corretto-giuro-fermo@3",
+    "against": "oggi@3",
+    "name": "Il piano corretto, Giuro fermo",
+    "about": "Curva davanti a tutto, dal quarto turno Giuro non attacca"
+   },
+   {
+    "arm": "piano-corretto-giuro-libero@3",
+    "against": "oggi@3",
+    "name": "Il piano corretto, Giuro libero",
+    "about": "Uguale, ma dal quarto turno su Giuro decide il bot"
    },
    {
     "arm": "solo-turno-3",
-    "name": "Solo il terzo turno"
+    "name": "Solo il terzo turno",
+    "about": "Il bot segue il piano al terzo turno, il resto lo decide lui"
+   },
+   {
+    "arm": "piano-senza-giuro-2@2",
+    "name": "Il piano, senza Giuro al turno 2",
+    "about": "Idea nostra, non ha funzionato"
+   },
+   {
+    "arm": "piano-salva",
+    "name": "Il piano, salvando Giuro",
+    "about": "Counter e blocchi per Giuro quando viene attaccato"
+   },
+   {
+    "arm": "piano-tutti-attacchi",
+    "name": "Il piano, rimandando Zoro",
+    "about": "Da secondo: a 6 DON!! tre attacchi forti invece di Zoro"
    }
   ],
   "answers": [
    {
-    "q": "d",
-    "a": "r"
+    "q": "Ha senso salvare Giuro quando Franky lo attacca col Leader?",
+    "a": "No. Con il piano, salvarlo fa perdere 2,7 punti (da 1,2 a 4,2). Nelle 229 partite in cui cambiava qualcosa si vinceva 71 volte lasciandolo andare e 44 salvandolo: i counter servono dopo, per le tue Vite."
+   },
+   {
+    "q": "Da secondo, a 6 DON!!: subito Zoro o tutti gli attacchi?",
+    "a": "Subito Zoro. Rimandarlo per fare tre attacchi forti fa perdere 12 punti (da 7,4 a 16,6)."
+   },
+   {
+    "q": "Meglio primo o secondo?",
+    "a": "Secondo, se il bot gioca a modo suo: 58,1% contro 52,3%, su 3.000 partite. Con il piano non c'è una differenza chiara: 32,8% da secondo e 35,0% da primo."
+   },
+   {
+    "q": "Nika quando?",
+    "a": "Per chiudere. Se nel turno di Nika Franky scende a 0 Vite, il bot di oggi vince il 71% delle partite; se resta a 2, il 25%. È un indizio: chi arriva a 0 stava già andando meglio."
    }
   ],
   "beat": [
    {
-    "name": "Tornare a 6",
-    "text": "testo.",
+    "name": "Tornare a 6 DON!! prima di una possibile Nika",
+    "text": "Solo quando Luffy può arrivare a 10 DON!! nel turno dopo: da 7 DON!!, perché 7 più 2 più 1 del Leader fa 10. Contro il piano non cambia niente.",
     "arm": "franky-sei-da-7"
+   },
+   {
+    "name": "Lo stesso, ma da 8 DON!! di Luffy",
+    "text": "Non cambia niente nemmeno così.",
+    "arm": "franky-sei-da-8"
+   },
+   {
+    "name": "Attaccare sempre Giuro",
+    "text": "Franky lo fa già da solo quando conviene. Farlo sempre non lo aiuta.",
+    "arm": "franky-attacca-giuro"
+   },
+   {
+    "name": "Luffy verde appena ha 4 DON!!",
+    "text": "Forzarlo è un errore per Franky.",
+    "arm": "franky-luffy-verde"
    }
   ],
   "gains": [
-   "g"
+   "Il terzo turno è la parte buona. Toglierlo dal piano peggiora le cose, e da solo, andando primi, segna 4,2 punti in più (da −0,7 a +9,1): non è ancora una prova.",
+   "Gli attacchi da 6000 costano carte: al terzo turno da primo Franky deve spendere quasi il doppio dei counter.",
+   "Franky arriva a 0 Vite in 90 partite su 100, contro 83 del bot a modo suo."
   ],
   "loses": [
-   "p"
+   "Non chiude. Quando Franky arriva a 0 Vite il piano vince 38 volte su 100, il bot a modo suo 64.",
+   "I Personaggi grossi di Franky restano in campo: in mille partite il piano ne butta giù 11, il bot a modo suo 251. Al quinto e sesto turno Franky ha fino a mezzo attacco in più.",
+   "Giuro vive poco: calato al secondo turno, in 9 partite su 10 attacca una volta, poi in due su tre viene ucciso.",
+   "Al terzo turno i DON!! sono quasi gli stessi con o senza Giuro: il bot rampa già con Yamato e Bentham, che danno il DON!! appena entrano."
   ],
   "open": [
-   "o"
+   "Quando Franky è a 0 o 1 Vite e ha tre Personaggi grossi, tu continui a colpire solo il Leader o ne butti giù uno?",
+   "Dopo i primi turni Giuro lo tieni fermo, o attacca ancora senza DON!! solo per rampare? Lasciarlo libero va 1,6 punti meglio che tenerlo fermo.",
+   "Le partite 1 e 7 hanno le stesse carte: la prima persa col piano, la settima vinta dal bot a modo suo. Dove avresti giocato diversamente?"
   ]
  },
  "others": [

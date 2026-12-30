@@ -17,8 +17,14 @@ Gli strumenti di `claude/vigilant-fermat-bzr44n` (`menu.ts`, `prova.ts`, `posizi
 
 | # | Piano | Scheda | Idee provate | Stato |
 |---|---|---|---|---|
+| 1 | ST10-002 contro OP18-021: 6000 ai primi tre turni, poi la curva, solo il Leader | [ST10-002_OP18-021](ST10-002_OP18-021.md) | 11 su 14.000 partite, più lo sviluppo | scartato col bot veloce (−19,9; corretto −23,7 e −25,3) |
 
 ## Perché il bot non l'aveva trovato
 
 | Piano | Motivo |
 |---|---|
+| ST10-002 contro OP18-021 | Non era una dimenticanza: col bot veloce vince meno. Le mosse che non prova quasi mai sono Giuro (OP05-067) che attacca, 0,17 volte a partita, e tre attacchi da 6000 al terzo turno |
+
+## Una pagina per ogni piano
+
+Il sito ha la sezione **Piani** (`page/piani.ts`, prova in `page/piani-test.mjs`): legge `piani.json`, fatto da `pagina.py` con le righe delle prove (`MOVES=1`), i testi `CHI_CONTRO.pagina.json` e le partite scelte `CHI_CONTRO.partite.json`. Un'altra chat può aggiungere un piano nello stesso modo.

@@ -2,3 +2,7 @@
 
 - 30 dicembre 2026: pronto. Strumenti di `claude/vigilant-fermat-bzr44n` uniti a quelli comuni (`tactics.ts` compreso, gioco identico su 20 partite di controllo). Nessun piano ancora provato.
 - Schede in `laboratorio/`, conto delle idee in `laboratorio/README.md`.
+- 30 dicembre 2026: **primo piano, ST10-002 contro OP18-021, scartato col bot veloce**: −19,9 (−23,6; −16,2) su 1.000 partite; corretto dall'utente −25,3 e −23,7. Scheda: `laboratorio/ST10-002_OP18-021.md`. Niente da portare nei bot.
+- Per chi lavora su `giant-*` e `purse-*`: contro il Luffy che gioca il piano, tornare a 6 DON!! da 7 (`giant-a`) o da 8 (`giant-e`) non cambia niente: +0,2 (−2,1; +2,5) e +0,9 (−0,9; +2,7) per Luffy, bot veloce.
+- Un indizio per tutti: calare subito Luffy verde PRB02-005 a 4 DON!! contro questo Luffy costa a Franky 7,1 punti (4,9; 9,3), se Luffy gioca il piano.
+- **Sito**: nuova sezione Piani (`page/piani.ts`, `piani.json`). `site.py build … --front --over=SITE.json` aggiorna le pagine senza scaricare immagini e pesi.
