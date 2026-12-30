@@ -14,4 +14,5 @@ ESAME, parti 6 e 7 di 12 (rete W, seme `esame`; codice uguale al ramo comune 787
 - sfida 100 v 100, parte 4/7 partita alle 12:29 UTC (rete G `dd45d5e90defcce2`, PAR=10).
 - sfida 100 v 100, parte 4/7 consegnata: 428 righe su 428, errori 0, 75 minuti (PAR=10).
 - 128 modi, parte 4/7 partita (PAR=4, rete W).
-- 128 modi, parte 4/7 consegnata (`misure/notte/modi128-4.jsonl.gz`): 48 righe su 48, errori 0, scored a 1490243, b 218102 (4 righe), 53 minuti (PAR=2).
+- 128 modi, parte 4/7 consegnata (`misure/notte/modi128-4.jsonl.gz`): 48 righe su 48, errori 0, scored a 1490243, b 218102 (solo le partite giocate dopo la ripresa: fermata una volta per memoria a PAR=4), 53 minuti (PAR=2).
+- sei DON!!, parte 4/7 partita (114 righe attese).
