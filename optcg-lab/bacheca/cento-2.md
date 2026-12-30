@@ -8,3 +8,4 @@
 - 15:18 sei DON!! 2/7 fermata (superata, chiesto dalla chat principale): 7 righe parziali in misure/notte/sei-don-2.partial.jsonl, 0 errori, da non contare.
 - 15:18 partita lontano-3 2/7 (rete G, PAR=8); poi 2 e 5.
 - 16:07 lontano-3 2/7 finita: 64 righe (tutte), 0 errori, 49 minuti compresa una ripresa per memoria.
+- 16:25 lontano-2 2/7 finita: 64 righe (tutte), 0 errori, 17 minuti.
