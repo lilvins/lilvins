@@ -3,6 +3,7 @@
   piani2.py base                 phase A: 1000 games a pairing, no plan
   piani2.py prova [HERO/FOE...]  phase C: 400 games for every plan with candidates in misure/piani/candidati-2.json
   piani2.py conferma [HERO/FOE...]  phase D: 1000 games for the one chosen in misure/piani/scelti-2.json
+  piani2.py tutto               C and D, one pairing after the other, and what is handed in
 Needs NET and MODEL. A seed is drawn and written in misure/piani/semi-2.json before its games are played, and never used again. Four processes; a piece already complete is not played twice."""
 import json, os, secrets, subprocess, sys, time
 here = os.path.dirname(os.path.abspath(__file__)); out = here + "/misure/piani"; work = here + "/.work/piani"; os.makedirs(work, exist_ok=True); os.makedirs(out, exist_ok=True)
@@ -25,6 +26,9 @@ if __name__ == "__main__":
     phase, only = sys.argv[1], sys.argv[2:]
     if phase == "base":
         for h, f in GROUP: play("base", h, f, 1000, {})
+    elif phase == "tutto": # pairing by pairing: trials, choice, confirmation
+        run = lambda *a: subprocess.run([sys.executable, *a], check=True)
+        for h, f in GROUP: pair = (f"{h}/{f}", f"{f}/{h}"); run(__file__, "prova", *pair); run(here + "/piani2_consegna.py", "scegli"); run(__file__, "conferma", *pair); run(here + "/piani2_consegna.py", "consegna", *pair); print("FINITO", h, f, flush=True)
     else:
         plans = load(out + ("/candidati-2.json" if phase.startswith("prova") else "/scelti-2.json"), {})
         for h, f in [p for g in GROUP for p in (g, g[::-1])]:

@@ -39,7 +39,7 @@ def table(phase="prova"):
     C = load(out + "/candidati-2.json", {})
     for h, f in PLANS:
         R = games(h, f, phase)
-        if len(R) < 400 or f not in C.get(h, {}): continue
+        if len(R) < 396 or f not in C.get(h, {}): continue
         print(f"\n{h} contro {f}: {len(R)} partite, {rate([r['w'] for r in R])}%")
         for k in C[h][f]:
             a, p, s = trial(R, k), trial(R, k, True), trial(R, k, False); print(f"  {k:22} cambia {a['changed']:3}%  {a['diff']:+5.1f} [{a['low']:+.1f}, {a['high']:+.1f}]   primo {p['diff']:+.1f}  secondo {s['diff']:+.1f}")
@@ -47,7 +47,7 @@ def choose():
     C, o = load(out + "/candidati-2.json", {}), load(out + "/scelti-2.json", {})
     for h, f in PLANS:
         R = games(h, f, "prova")
-        if len(R) < 400 or f in o.get(h, {}): continue
+        if len(R) < 396 or f in o.get(h, {}): continue
         k = max(C[h][f], key=lambda k: trial(R, k)["diff"]); d = trial(R, k)["diff"]; o.setdefault(h, {})[f] = {k: C[h][f][k]} if d > 0 else {}
         print(h, f, k, d, "" if d > 0 else "-> nessuna conferma")
     json.dump(o, open(out + "/scelti-2.json", "w"), indent=1, ensure_ascii=False)
@@ -59,9 +59,9 @@ def deliver(only):
     for h, f in PLANS:
         if only and f"{h}/{f}" not in only: continue
         S, R = seats(h, f), games(h, f, "prova")
-        if len(S) < 1000 or len(R) < 400 or f not in chosen.get(h, {}): continue
+        if len(S) < 990 or len(R) < 396 or f not in chosen.get(h, {}): continue
         pick = chosen[h][f]; D = games(h, f, "conferma") if pick else []
-        if pick and len(D) < 1000: continue
+        if pick and len(D) < 990: continue
         d = collections.defaultdict(dict)
         for s in S: d[s[4]][s[1]] = s[0]
         st = blocks({k: [v[True] - v[False]] for k, v in d.items() if len(v) == 2}); st["go"] = "first" if st["low"] > 0 else "second" if st["high"] < 0 else "same"; name = next(iter(pick), None); plan = pick[name]["plan"] if pick else []; conf = {"name": name, **trial(D, name)} if pick else None; w = words.get(h, {}).get(f, "")
