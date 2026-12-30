@@ -1,6 +1,6 @@
 # Piani per incrocio, gruppo 1
 
-- **Esame della notte, parte 11 di 12**: partita alle 07:20 UTC, PAR=8, ramo comune 787accd. Risultati non guardati.
+- **Esame della notte, parte 11 di 12: finita alle 07:40 UTC**, PAR=8, ramo comune 787accd. `misure/notte/esame-11.jsonl.gz`: **96 partite, non 100**, 0 errori, una riga per `i`, 24 blocchi interi. Le 1.200 partite sono 300 blocchi da 4 divisi in 48 pezzi: le parti 0, 1 e 2 ne hanno 112, le altre 96, quindi non manca niente. `scored` (somma dei 4 processi): a 1539292, b 637313. Risultati non guardati.
 
 **FINITO, 30 dicembre, 06:15 UTC.** 12 incroci, fasi A, C, D e G, 24 schede `.md` e 24 `.json` in `misure/piani/`. Restano alla principale E, F, il verdetto con la correzione e la pagina.
 
