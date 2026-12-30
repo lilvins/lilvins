@@ -2,13 +2,13 @@
  "reti": [
   {
    "nome": "W",
-   "stato": "in uso",
-   "nota": "la rete di tutti i bot e dello sparring"
+   "stato": "di riserva",
+   "nota": "la rete di prima"
   },
   {
    "nome": "G",
-   "stato": "in prova",
-   "nota": "la migliore dello studio: 51,2% contro W (50,1-52,4); gioca nella sfida 100 contro 100"
+   "stato": "in uso",
+   "nota": "vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4)"
   },
   {
    "nome": "H",
@@ -25,12 +25,12 @@
   {
    "nome": "sparring al massimo",
    "stato": "in uso",
-   "nota": "16 modi, 4 mondi, due riprove"
+   "nota": "sparring e bot del mondo: 16 modi, 4 mondi, due riprove"
   },
   {
-   "nome": "bot dell'esame",
-   "stato": "in prova",
-   "nota": "51,4% contro lo sparring al massimo (49,3-53,5), 54,4% contro il vecchio (51,8-57,0); pensa circa 3,8 volte più del vecchio; nella sfida"
+   "nome": "pilota della sfida",
+   "stato": "vince, non ancora nel mondo",
+   "nota": "53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora"
   },
   {
    "nome": "128 modi",

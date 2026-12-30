@@ -26,7 +26,7 @@ load = lambda p: json.load(open(p))
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 FIELD = load(LAB + "/field.json"); BOOK = load(LAB + "/tactics.json")["tactics"]
 PLANS = load(HERE + "/plans.json") if os.path.exists(HERE + "/plans.json") else {} # what matchup.py found, Leader by Leader
-PILOT = os.environ.get("PILOT", "ways=16,second=3,third=6,worlds=4") # like the site's sparring at its highest level (LEVEL4 in page/bot-worker.ts), as the user wants; the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the quick ones of the trials by the network alone
+PILOT = os.environ.get("PILOT", "ways=16,second=3,third=6,worlds=4") # like the site's sparring at its highest level (LEVEL4 in page/bot-worker.ts), as the user wants; the pilot that won the challenge of the 100 thinks 2.3 times longer and an hour of world would no longer fit in an hour (SFIDA-MODELLI.md); the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the quick ones of the trials by the network alone
 GRADES = [(-9999, "Mozzo"), (1250, "Marinaio"), (1375, "Nostromo"), (1500, "Quartiermastro"), (1625, "Capitano"), (1750, "Ammiraglio"), (1900, "Imperatore")] # as in page/mondo.ts
 grade = lambda e: [g for m, g in GRADES if e >= m][-1]
 
