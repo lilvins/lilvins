@@ -20,6 +20,6 @@ async function play(i: number) {
   const mine = swap ? "p2" : "p1"; process.stdout.write(JSON.stringify({ i, a: two[swap], b: two[1 - swap], first: (first ? "p2" : "p1") === mine, w: s.winner === null || s.phase !== "finished" ? 0.5 : s.winner === mine ? 1 : 0, turns: s.turn }) + "\n");
 }
 const done = new Set((process.env.DONE && existsSync(process.env.DONE) ? readFileSync(process.env.DONE, "utf8").trim().split("\n") : []).flatMap((l) => { try { return [JSON.parse(l).i as number]; } catch { return []; } }));
-const jobs = Array.from({ length: Number(n0) }, (_, i) => i).filter((i) => (i >> 2) % of === sh && !done.has(i));
+const jobs = Array.from({ length: Number(n0) }, (_, i) => i).filter((i) => i >= Number(process.env.FROM ?? 0) && (i >> 2) % of === sh && !done.has(i));
 await Promise.all(Array.from({ length: Number(process.env.PAR ?? 16) }, async () => { for (let i; (i = jobs.shift()) !== undefined; ) try { await play(i); } catch (e) { process.stdout.write(JSON.stringify({ i, error: String(e).slice(0, 200) }) + "\n"); } }));
 process.stderr.write(JSON.stringify({ scored: sys.map((x) => x.work.scored), planned }) + "\n"); await new Promise((ok) => process.stdout.write("", ok)); process.exit(0);
