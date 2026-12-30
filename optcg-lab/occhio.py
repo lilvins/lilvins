@@ -1,5 +1,5 @@
 """occhio.py OUT_DIR rows=DIR[,DIR] key=value ...: a second network that only says who is winning, for the planner: W, trained on the results of the matches of occhio.ts and on nothing else. Its moves are never read, so what it forgets about them does not matter.
-A tenth of the matches is never trained on: every `every` steps the running average of the weights is marked on them (mean square error on the result, beside W's own), OUT_DIR/best/ keeps the best, and it stops after `patience` marks without a better one. The last line gives the difference from W with its 95% interval over matches."""
+A tenth of the matches is never trained on: every `every` steps the running average of the weights is marked on them (mean square error on the result, beside W's own), OUT_DIR/best/ keeps the best, and it stops after `patience` marks without a better one. `init=DIR` goes on from another judge, on matches it has never seen. The last line gives the difference from W with its 95% interval over matches."""
 import glob, json, os, sys, time
 import numpy as np
 import fast
@@ -16,8 +16,8 @@ files = sorted(f for d in C["rows"].split(",") for f in glob.glob(d + "/rows-*.j
 tr_ix, te = np.flatnonzero(~held), np.flatnonzero(held)[:C["marks"]]; log(f"{n} positions of {len(np.unique(D['game']))} matches read in {time.time() - t0:.0f}s, {int(held.sum())} held out, {len(te)} marked | {json.dumps(C)}")
 pack = fast.Pack(C["init"] + "/scorer-model.json"); tr = fast.Trainer(pack, C["threads"]); w0 = pack.w.copy(); m, v, mean = np.zeros_like(pack.w), np.zeros_like(pack.w), pack.w.copy(); rng = np.random.default_rng(C["seed"]); B, order = batches(D, te, 128)
 def values(): return np.concatenate([x[1] for x in tr.eval(B)])
-z, W = D["z"][order], values(); assert np.abs(W - D["root"][order]).max() < 0.2, "the network reads the rows differently"; err = lambda x: float(((x - z) ** 2).mean()); early = D["turn"][order] <= 4; late = D["turn"][order] >= 9
-log(f"W: {err(W):.4f} on the matches held out (turns 1-4 {err_:.4f}, from turn 9 {late_:.4f})" if (err_ := float(((W - z) ** 2)[early].mean())) and (late_ := float(((W - z) ** 2)[late].mean())) else "")
+z, W = D["z"][order], values(); assert C["init"] != os.environ.get("NET", "") or np.abs(W - D["root"][order]).max() < 0.2, "the network reads the rows differently"; err = lambda x: float(((x - z) ** 2).mean()); early = D["turn"][order] <= 4; late = D["turn"][order] >= 9
+log(f"W here is where the training starts from, {C['init']}; the network that played makes {err(D['root'][order]):.4f}"); log(f"W: {err(W):.4f} on the matches held out (turns 1-4 {err_:.4f}, from turn 9 {late_:.4f})" if (err_ := float(((W - z) ** 2)[early].mean())) and (late_ := float(((W - z) ** 2)[late].mean())) else "")
 best, bad, keep, S = (err(W), 0), 0, W, 0.0
 for i in range(1, C["steps"] + 1):
     g, st = tr.grad(batches(D, rng.choice(tr_ix, C["minibatch"], replace=False), C["micro"])[0], [0.2, 1.0, 0.0, 1 / C["minibatch"]]); S += st[1]; norm = float(np.linalg.norm(g)); g *= min(1, C["max_grad"] / (norm + 1e-9)); m += 0.1 * (g - m); v += 0.001 * (g * g - v)

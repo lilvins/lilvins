@@ -44,3 +44,13 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 - **Difesa: dentro.** 52,5% (49,1–55,9) su 400 partite; 2,2 volte le domande alla rete.
 - **Risposta: fuori.** `late=6` da solo 50,5% (47,0–54,0) su 400 partite, il doppio delle domande.
 - **Rete G: non c'è.** Sta sul computer della chat dello studio, che per caricarla sul sito aspetta il sì dell'utente. Se arriva dopo, si prova a parte. (Il 51,0% misurato va da 49,7 a 52,3: non dimostrato.)
+- **Filo: fuori.** `carry=1` 50,2% (46,3–54,2) su 400 partite.
+- **Dubbio: fuori.** `sure=0.97` 49,2% (45,6–52,9) su 400 partite.
+- **Innesto: fuori.** `grow=8` 46,5% (42,3–50,7) su 400 partite: provare più modi di giocare il turno peggiora. Lettura, non dimostrata: chi giudica le posizioni sbaglia, e più modi si provano più facilmente vince quello su cui sbaglia di più. Se è così conta la qualità del giudizio (occhio, mondi), non il numero di modi, e anche i 16 modi vanno guardati con sospetto (`profondo`).
+- **Occhio, allenamento:** sulle 1.453 partite tenute fuori l'errore scende da 0,6505 a 0,6164 (differenza 0,0341, da 0,0242 a 0,0440). Il meglio è dopo un solo giro dei dati: con più partite può scendere ancora. La prova in partita è in corso.
+
+## Secondo giro, scritto alle 05:05 UTC
+
+1. **Occhio 2**: lo stesso allenamento che riparte dall'occhio 1 su 36.000 partite nuove (`occhio.py init=`). Prende il posto dell'occhio 1 solo se sulle partite nuove tenute fuori il suo errore è più basso con l'intervallo tutto da una parte.
+2. **Insieme**: tutto quello che è dentro finora (difesa, occhio) sul pianificatore dello sparring a 16 modi, contro lo sparring di stamattina, 400 partite di sviluppo. Serve a vedere se le leve si sommano, non a dimostrare.
+3. **Esame** come scritto sopra, una volta sola, col bot scelto prima di cominciarlo. L'occhio passa da un computer all'altro nel sito privato, dove sta già la rete (`rete.py`).
