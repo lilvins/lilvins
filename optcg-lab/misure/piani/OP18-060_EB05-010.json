@@ -52,7 +52,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Incrocio sfavorevole (circa 32%). Vai secondo. OP18-084 al primo turno è la partenza migliore, ma cambiare mano per averlo non rende. Non correre sul Leader (−6), non chiuderti in difesa (−5) e non forzare OP18-083 da primo (−4,5). Curva di oggi: cercatori, OP18-083 con OP18-093 se il cimitero lo permette, OP18-119 con OP18-064, poi OP18-065."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Incrocio sfavorevole (circa 32%). Vai secondo. OP18-084 al primo turno è la partenza migliore, ma cambiare mano per averlo non rende. Non correre sul Leader (−6), non chiuderti in difesa (−5) e non forzare OP18-083 da primo (−4,5). Curva di oggi: cercatori, OP18-083 con OP18-093 se il cimitero lo permette, OP18-119 con OP18-064, poi OP18-065."
  },
  "tried": [
   {
@@ -301,6 +301,7 @@
   "final": null
  },
  "confirm": null,
+ "lists": [],
  "state": "descrizione",
  "seeds": {
   "base/OP18-060/EB05-010": "903ded84e3f3",

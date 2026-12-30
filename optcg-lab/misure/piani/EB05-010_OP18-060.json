@@ -32,7 +32,7 @@
  },
  "keep": {
   "first": "Nessuna carta sposta in modo chiaro; di meno con OP17-022 (-11 ±10).",
-  "second": "Piano: tieni solo con EB05-052. In mano vince di più con OP13-031 (+14 ±10), EB05-055 (+13 ±8), EB05-050 (+11 ±8); di meno con OP12-112 (-13 ±10), OP17-022 (-13 ±10)."
+  "second": "Provato, non migliora: tenere solo con EB05-052. In mano vince di più con OP13-031 (+14 ±10), EB05-055 (+13 ±8), EB05-050 (+11 ±8); di meno con OP12-112 (-13 ±10), OP17-022 (-13 ±10)."
  },
  "first": {
   "curves": [
@@ -47,12 +47,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP13-113 (25%, vince 72%); turno 3: EB05-050 (2%, vince 54%); turno 5: OP17-109 (2%, vince 58%); turno 7: EB05-055+OP13-031 (8%, vince 76%); turno 9: EB05-055 (10%, vince 57%); turno 11: EB04-058 (9%, vince 63%)",
+    "say": "turno 1: OP13-113 (25%, vince 72%); turno 7: EB05-055+OP13-031 (8%, vince 76%); turno 9: EB05-055 (10%, vince 57%); turno 11: EB04-058 (9%, vince 63%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Sei favorito (circa 67%). Vai secondo. OP13-113 o EB05-050 al primo turno, EB05-052 al secondo, EB05-055 con EB05-016 al terzo, OP17-022 a 10 DON!!: lo fai già e forzarlo di più non aggiunge niente. Non inseguire i suoi Personaggi, che tornano dal cimitero (−7), ma nemmeno solo il Leader (−5)."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Sei favorito (circa 67%). Vai secondo. OP13-113 o EB05-050 al primo turno, EB05-052 al secondo, EB05-055 con EB05-016 al terzo, OP17-022 a 10 DON!!: lo fai già e forzarlo di più non aggiunge niente. Non inseguire i suoi Personaggi, che tornano dal cimitero (−7), ma nemmeno solo il Leader (−5)."
  },
  "tried": [
   {
@@ -282,6 +282,7 @@
   "high": 2.5,
   "p": 0.541
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/OP18-060/EB05-010": "903ded84e3f3",
