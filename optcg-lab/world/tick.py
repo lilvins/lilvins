@@ -388,7 +388,7 @@ def write(W, out, now, keepdrop=False):
     lab = load(HERE + "/lab.json"); lab.pop("about"); exams = load(LAB + "/versions.json")["versions"] if os.path.exists(LAB + "/versions.json") else []
     docs["w_lab/now"] = dict(lab, v=1, bot=W.ver, versions=lab["versions"] + [e for e in exams if e.get("games")])
     docs["w_groups/all"] = dict(v=1, groups=[{k: v for k, v in g.items() if k != "next"} for g in W.groups])
-    docs["w_now/state"] = dict(v=1, **({"ahead": AHEAD, "aheadFrom": W.aheadFrom} if AHEAD else {}), at=now, until=W.until, bot=W.ver, rules=W.rules, season=W.season, seasonEnds=W.seasonEnds, start=W.start, placement=W.start_games, next=W.next, bots=len(W.bots), seasonStart=W.__dict__.get("since", W.start), event=W.event and {k: W.event[k] for k in ("id", "title", "start", "end", "turns", "slot", "played")})
+    docs["w_now/state"] = dict(v=1, **({"ahead": AHEAD, "aheadFrom": W.aheadFrom, "leaps": W.__dict__.get("leaps", [])} if AHEAD else {}), at=now, until=W.until, bot=W.ver, rules=W.rules, season=W.season, seasonEnds=W.seasonEnds, start=W.start, placement=W.start_games, next=W.next, bots=len(W.bots), seasonStart=W.__dict__.get("since", W.start), event=W.event and {k: W.event[k] for k in ("id", "title", "start", "end", "turns", "slot", "played")})
     docs["w_lab/ideas"] = dict(v=1, at=now, ideas=sorted(W.shown.values(), key=lambda i: -i["games"])[:200], moves=W.moves[-300:])
     docs.update(W.__dict__.pop("fresh", {})); W.fresh = {}
     for q, m in W.talk.items(): docs[f"w_talk/{q}"] = dict(v=1, msgs=m)
@@ -416,6 +416,13 @@ def facts(W, out):
     """What happened, for whoever writes the chat: names, voices and numbers, so that nothing has to be invented."""
     on = {str(h): [b["id"] for b in W.bots if W.online(b, h)] for h in range(W.t0, W.until, HOUR // 2)}
     json.dump(dict(from_=W.t0, to=W.until, on=on, people={b["id"]: dict(name=b["name"], voice=b["voice"], leader=b["leader"], level=b["level"], elo=b["elo"], group=W.home.get(b["id"], {}).get("id"), role=b["role"]) for b in W.bots}, groups={g["id"]: dict(name=g["name"], focus=g["focus"], captain=g["captain"]) for g in W.groups}, facts=sorted(W.facts, key=lambda f: f["t"])), open(out + "/facts.json", "w"), ensure_ascii=False, indent=0)
+
+
+def leap(W, new, since):
+    """The time of the world jumps: from `since` on it runs `new` ms ahead of the real one. What was promised for an hour of the clock (the next cup, the end of the season) keeps that hour."""
+    old = W.__dict__.get("ahead", 0); more = new - old; W.__dict__.setdefault("leaps", [[W.aheadFrom - old, old]] if old else []); W.leaps.append([since, new]); W.leaps = W.leaps[-40:]
+    globals().update(AHEAD=new); W.ahead, W.aheadFrom = new, since; W.seasonEnds += more
+    if W.next: W.next["at"] += more; c = W.cups.get(W.next["id"]); W.cups.update({W.next["id"]: dict(c, start=W.next["at"], new=True)} if c else {})
 
 
 def talk(out, file):
@@ -664,8 +671,7 @@ def main():
     else:
         out = a[1]; W = World(engine(a[0])); assert not W.event or W.event["played"] == W.event["turns"], "a marathon is on: the ladder waits for its end"
         if "--ahead" in a: # once, after a marathon the reader has skipped: the world goes on from there, and what was promised for an hour of the clock keeps that hour
-            new = int(opt("--ahead", "0")) // MIN * MIN; more = new - W.__dict__.get("ahead", 0); globals().update(AHEAD=new); W.ahead, W.aheadFrom = new, W.event["end"] if W.event else W.until; W.seasonEnds += more
-            if W.next: W.next["at"] += more; c = W.cups.get(W.next["id"]); W.cups.update({W.next["id"]: dict(c, start=W.next["at"], new=True)} if c else {})
+            leap(W, int(opt("--ahead", "0")) // MIN * MIN, W.event["end"] if W.event else W.until)
         now += 0 if "--at" in a else AHEAD; bench = Bench()
         if W.until < now: print(f"the world stood still for {(now - W.until) // MIN} minutes"); W.until = now
     W.r, W.bench, W.facts, W.t0 = random.Random(secrets.token_hex(8)), bench, [], W.until; n0 = W.count; k0 = len(W.tests)
@@ -675,6 +681,8 @@ def main():
         live += d; best = max(best, live)
         if W.t0 + 15 * MIN < x < W.until - 5 * MIN: low = min(low, live)
     print(f"{W.count - n0} ranked, {len(W.tests) - k0} tests, {bench.played} matches played in {time.time() - t0:.0f} s; on at once {low} to {best}; {len(W.facts)} facts; elo {min(b['elo'] for b in W.bots)} to {max(b['elo'] for b in W.bots)}")
+    if "--live" not in a: # as fast as the computer: what has just been played is over for whoever reads, and stays as replays
+        real = int(time.time() * 1000); end = max([W.until] + [g["end"] for q in W.plays.values() for g in q]) + MIN; leap(W, max(AHEAD, -(-(end - real) // MIN) * MIN), W.t0); now = real + AHEAD
     f, u = W.facts, W.t0; del W.r, W.bench; write(W, out, now); W.facts, W.t0 = f, u; facts(W, out)
 
 
