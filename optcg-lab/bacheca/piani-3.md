@@ -7,4 +7,7 @@
 - `starve.ts` con `LOG=2` registra anche che cosa ha giocato il ramo con il piano: serve a controllare che la carta entri davvero. Con `LOG=1` non cambia niente (stessi esiti su 24 partite).
 - `giro.py` lancia una fase su una lista di incroci e riprende da dove si era fermata.
 
+- **`put:` e gli Eventi** (trovato dal gruppo 1): un Evento dalla mano è una mossa `activate-main`, quindi `put:EVENTO` non faceva niente. La loro correzione (14682d2) però ha un `//` che copre il `return` sulla stessa riga: `drop:` e le carte messe in campo da un effetto (stage di Franky, 17-118) smettono di funzionare. Su questo ramo è a posto e provato: **prendere `tactics.ts` da qui**.
+- 01:55 UTC: rifatto il primo incrocio con gli stessi semi, perché 3 suoi candidati usavano eventi (11 in tutto il gruppo).
+
 **Serve dalla principale**: unire `tactics.ts` e `starve.ts` di questo ramo prima delle fasi E ed F, altrimenti i piani con `put:` non fanno niente; avvisare di `play:` il gruppo 2 e la chat di Buggy.
