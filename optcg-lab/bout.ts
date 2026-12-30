@@ -5,7 +5,7 @@ import type { PlayerId } from "@one-piece-sim/protocol";
 import { table, type Net } from "./net.js";
 import { Rng } from "./imagine.js";
 import { Clumsy, faultsFor, WHOLE } from "./faults.js";
-import { kind, lean, liking, read, strong, type Tactic } from "./tactics.js";
+import { kind, lean, toll, liking, read, strong, type Tactic } from "./tactics.js";
 import { pick, type Mind } from "./search.js";
 import { PLAN, Planner, type PlanOptions } from "./plan.js";
 
@@ -29,7 +29,7 @@ export async function bout(net: Net, a: Side, b: Side, id: string, starts?: Side
   const r = new Rng(id), who = { p1: a, p2: b } as Record<PlayerId, Side>, die: PlayerId = r.int(2) ? "p2" : "p1", other: PlayerId = die === "p1" ? "p2" : "p1", first = starts ? (starts === a ? "p1" : "p2") : begins(who[die], who[other]) ? die : other;
   const ways = { p1: waysOf(a.tactics), p2: waysOf(b.tactics) }, moves: (number | string)[] = [], tape: number[][] = [], slips: [number, string][] = [], c = { p1: did(), p2: did() };
   const keen = new Map<string, boolean>(), now = (p: PlayerId, turn: number) => { const w = ways[p], k = `${p}${w[0]?.per === "match" ? "" : turn}`, t = who[p].trust; if (t === undefined) return w; if (!keen.has(k)) keen.set(k, new Rng(`${id}/${k}`).unit() < t); return keen.get(k) ? w : w.slice(1); };
-  const tastes = { p1: waysOf(a.taste ?? []), p2: waysOf(b.taste ?? []) }, mind = (p: PlayerId): Mind => ({ near: NEAR.plan, nearNet: NEAR.net, ...(ways[p].length ? { odds: (q, off, s, me) => lean(q, off, s, me, now(me, s.turn)) } : {}), ...(tastes[p].length ? { like: (s, me, off) => liking(s, me, tastes[me], off) } : {}) });
+  const tastes = { p1: waysOf(a.taste ?? []), p2: waysOf(b.taste ?? []) }, mind = (p: PlayerId): Mind => ({ near: NEAR.plan, nearNet: NEAR.net, ...(ways[p].length ? { odds: (q, off, s, me) => lean(q, off, s, me, now(me, s.turn)), ...(ways[p].some((t) => t.purse) ? { toll: (s, me) => toll(s, me, now(me, s.turn)) } : {}) } : {}), ...(tastes[p].length ? { like: (s, me, off) => liking(s, me, tastes[me], off) } : {}) });
   const heads = pilot && { p1: new Planner(a.own?.net ?? net, a.cards, a.own?.pilot ?? pilot, mind("p1")), p2: new Planner(b.own?.net ?? net, b.cards, b.own?.pilot ?? pilot, mind("p2")) };
   const clumsy = { p1: new Clumsy(id, a.faults ?? faultsFor(a.id, a.level), a.level), p2: new Clumsy(id, b.faults ?? faultsFor(b.id, b.level), b.level) };
   let s = createGame({ gameId: "g", p1: deck(a.leader, a.cards), p2: deck(b.leader, b.cards), seed: id, startingPlayer: first } as any) as GameState;

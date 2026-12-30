@@ -103,6 +103,13 @@ class World:
     def proven(self, b, p):
         """Only a plan with a measured gain changes how a bot plays. Everything else it likes is a taste: it settles choices the bot finds about as good as each other."""
         return bool(BOOK.get(p, {}).get("sure")) or any(i["plan"] == p and i["leader"] == b["leader"] and i["state"] == "buona" and i.get("sure") for i in self.ideas)
+    def equip(self):
+        """Plans confirmed for one matchup (`given` in tactics.json, as the user decided on 30 December 2026) are standard for whoever plays that Leader, whether the bot is here already or comes later."""
+        for b in self.bots:
+            for p, t in BOOK.items():
+                if t.get("given") and (t.get("when") or {}).get("leader") == b["leader"] and p not in b["plans"]:
+                    b["plans"] = b["plans"] + [p]; self.fact(self.until + MIN, "piano di serie", [b["id"]], "g:" + self.home[b["id"]]["id"] if b["id"] in self.home else "mercato", leader=b["leader"], plan=p)
+        self.asks = [a for a in self.asks if not (a.get("plan") and not a.get("change") and BOOK.get(a["plan"], {}).get("given") and a["plan"] in self.by[a["who"]]["plans"])] # nothing left to try
     def side(self, b, cards=None, plans=None, trying=None):
         """Everybody plays as well as the bot can: nobody errs on purpose. `trying`: a plan being measured, which must change the play to be measured at all."""
         plans = b["plans"] if plans is None else plans; does = [p for p in plans if p == trying or self.proven(b, p)]
@@ -709,7 +716,7 @@ def main():
         now += 0 if "--at" in a else AHEAD; bench = Bench()
         if W.until < now: print(f"the world stood still for {(now - W.until) // MIN} minutes"); W.until = now
     W.r, W.bench, W.facts, W.t0 = random.Random(secrets.token_hex(8)), bench, [], W.until; n0 = W.count; k0 = len(W.tests)
-    W.recheck(); W.run(now + int(float(opt("--hours", "3")) * HOUR)); bench.close()
+    W.equip(); W.recheck(); W.run(now + int(float(opt("--hours", "3")) * HOUR)); bench.close()
     ev = sorted([(g["start"], 1) for q in W.plays.values() for g in q if g["start"] >= W.t0] + [(g["end"], -1) for q in W.plays.values() for g in q if g["start"] >= W.t0]); live, best, low = 0, 0, 99
     for x, d in ev:
         live += d; best = max(best, live)
