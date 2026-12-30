@@ -220,6 +220,12 @@ Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!"
 
 **Prova**: una forza sola, il pilota dello sparring al massimo su tutti e due i lati, rete G, Luffy con `robin-seven` (cala Robin solo quando funziona, come fa una persona). 1.000 partite senza il piano e le stesse 1.000 con il piano, in sette parti, seme `giant-003a0b971123`. Si conta una volta, a sette parti complete.
 
+**Partita il 30 dicembre 2026 alle 23:05 UTC**, dopo l'esame dello sguardo lontano come previsto: il bot al massimo è quindi quello con `turns=2`, su tutti e due i lati. Parte `P` di 7, in quattro processi (`k` = 0, 1, 2, 3), lo stesso comando riprende da dov'era:
+
+`for k in 0 1 2 3; do SHARD=$((P+7*k))/28 AT_ONCE=3 FOEPLAN=robin-seven NET=RETE_G PILOT=ways=16,second=3,third=6,worlds=4,turns=2 ./run.sh pilot.ts $PWD/misure/notte/giant-$P-$k.jsonl 1000 giant-003a0b971123 $PWD/misure/notte/giant.json & done; wait`
+
+Una parte sono circa 143 coppie di partite. Finita, i quattro file si uniscono in `misure/notte/giant-P.jsonl.gz`.
+
 - Entra se la media è almeno +1 punto, la soglia chiesta dall'utente ("1% in più è comunque meglio di niente"). È "dimostrato" solo se tutto l'intervallo al 95% è sopra zero; se no si scrive che non lo è.
 - Sotto +1 resta fuori. Con 1.000 partite l'intervallo è largo circa 4 punti per parte.
 - Se entra, vale per tutti i bot con Franky OP18-021 e per lo sparring.
