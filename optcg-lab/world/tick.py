@@ -90,8 +90,8 @@ class World:
     # who is around
     def online(self, b, t):
         if self.event and self.event["start"] <= t < self.event["end"]: return True # a marathon: nobody misses it
-        if not LIVE: # as fast as the computer the hour means nothing: about one in three, new names every hour of world, and whoever has just arrived always
-            return b["games"] < 20 or random.Random(f"{b['id']}/{int(t // HOUR)}").random() < 0.3
+        if not LIVE: # as fast as the computer the hour means nothing: about one in three, new names every hour of world, and always whoever has just arrived or waits to try something
+            return b["games"] < 20 or any(x["who"] == b["id"] for x in self.asks) or random.Random(f"{b['id']}/{int(t // HOUR)}").random() < 0.3
         r = random.Random(f"{b['id']}/{int((t - AHEAD + HOUR) // DAY)}"); h = rome(t)
         for a, z in b["hours"]:
             a += r.uniform(-0.5, 0.5); z += r.uniform(-0.5, 0.5); z += 24 if z <= a else 0
@@ -230,7 +230,8 @@ class World:
         """Some members of a group meet, try one idea with many quick matches and show a few of them."""
         here = [self.by[m] for m in g["members"] if self.by[m]["busy"] <= t + 8 * MIN and self.online(self.by[m], t)] # those who are about to finish a match are waited for
         if len(here) < 2: return False
-        asked = {x["who"] for x in self.asks}; here.sort(key=lambda b: (b["id"] not in asked, b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0] # who asked for something in the chat goes first: they used to wait for days; i = self.think(b)
+        # who asked for something in the chat goes first: they used to wait for days
+        asked = {x["who"] for x in self.asks}; here.sort(key=lambda b: (b["id"] not in asked, b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0]; i = self.think(b)
         if not i: return False
         if BOOK.get(i["plan"], {}).get("start") and i["n"] and not i["sq"]: i.update(n=0, sum=0.0, looks=0) # looked at before 30 December 2026 with the seat given: those matches measured nothing
         cards = changed(b["cards"], i["change"]) if i["change"] else b["cards"]; plans = b["plans"] + [i["plan"]] if i["plan"] else b["plans"]
