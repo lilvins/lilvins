@@ -24,6 +24,8 @@ const begins = (w: Side, o: Side): boolean => !waysOf(w.tactics).some((t) => t.s
 /** Moves this close to the best count as good as it: for the network alone (0.7: at least half as likely) and for the bot that plans whole turns (its score weighs what it saw ahead, so the same gap is a much smaller part of a match). */
 export const NEAR = { net: 0.7, plan: 1.5, ...JSON.parse(process.env.NEAR ?? "{}") } as { net: number; plan: number };
 export const pilotOf = (text: string): PlanOptions => ({ ...PLAN, ...Object.fromEntries(text.split(",").filter(Boolean).map((x) => { const [k, v] = x.split("="); return [k, Number(v)]; })) });
+/** The strongest bot we have (STRONG), unless PILOT says otherwise. Every match is played by it, trials too: that is the user's rule. PILOT=net asks on purpose for the network alone. */
+export const STRONG = "ways=16,second=3,third=6,worlds=4", pilotFor = (text = process.env.PILOT ?? STRONG): PlanOptions | undefined => (text === "net" ? undefined : pilotOf(text || STRONG));
 /** `starts` fixes who begins. `pilot`: both plan whole turns (plan.ts) with these options, instead of playing the network's favourite move. `tape` is the table each time it changes: [move, turn, Life of a, Life of b, Characters of a, Characters of b]. `slips`: the moves made by mistake, [move, fault]. */
 export async function bout(net: Net, a: Side, b: Side, id: string, starts?: Side, pilot?: PlanOptions) {
   const r = new Rng(id), who = { p1: a, p2: b } as Record<PlayerId, Side>, die: PlayerId = r.int(2) ? "p2" : "p1", other: PlayerId = die === "p1" ? "p2" : "p1", first = starts ? (starts === a ? "p1" : "p2") : begins(who[die], who[other]) ? die : other;
