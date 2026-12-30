@@ -67,3 +67,16 @@ giants = {"-franky-sei-o-otto": [modes["giant-a"]], "-franky-giant-pronto": [mod
 # the combo without attacking first lost to the bot as it is in development (38% v 50% on 80 games), after the attacks it did not (51%): the Luffy of the trial attacks first
 fourth_trial = {"oggi": {}, "combo": {"plan": combo(False)}, **{"combo" + k: {"plan": combo(False), "foePlan": v} for k, v in giants.items()}}
 if __name__ == "__main__": json.dump(fourth_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".4.json", "w"), indent=1, ensure_ascii=False)
+# fifth trial, from the user: Franky comes down with his Stages, by giving DON!! back and choosing not to take them again. The bot always takes them
+def down(only, by=20, near=None, **w): return [f("When the 10-cost Luffy may come next turn: DON!! given back to a Stage or to the Leader are not taken again above 6, or above 8 with Giant and an active DON!!", dict({"foeDon": 7}, **w), purse=dict(max=6, by=by, worth=0, only=only, **({"near": True} if near else {}), rescue=dict(card="OP09-078", max=8, by=8)))]
+STAGES = ["OP18-075", "OP18-076", "OP18-077", "OP18-078"]
+# not tried: only 7 draws in 480 games were thrown away while the DON!! were enough to come down and still play it
+draw = [f("Sanji & Pudding in hand and one or more DON!! too many to draw with it: down to the opponent's DON!! first, with a Stage or the Leader, then play it", {"hand": ["EB02-035"], "don": {"min": 6}, "active": {"min": 5}}, purse=dict(max=10, even=True, by=12, worth=0, only="turn", **{"with": STAGES + ["OP18-021"]}))]
+fifth_trial = {"combo": {"plan": combo(False)}, **{"combo-" + k: {"plan": combo(False), "foePlan": v} for k, v in {"non-riprende": down("refuse"), "non-riprende-se-basta": down("refuse", near=True)}.items()}}
+if __name__ == "__main__": json.dump(fifth_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".5.json", "w"), indent=1, ensure_ascii=False)
+# sixth trial, asked by the user: does the Zoro-Juurou plan win more now that the combo is played in the right order? The same plan without the three rules that spoiled it, with the combo in their place
+def right(rules):
+    gone = ("the ramp of the Leader", "against 7 or more DON!!: the 10-cost", "everybody attacks first, then he")
+    return [r for r in rules if not r["say"].startswith(gone)] + combo(False) + [t("the ramp of the Leader pays the curve, below 10 DON!!", {"don": {"min": 1, "max": 9}}, {"act:" + LEAD: 25}), t("but on 9 DON!! with the combo in hand it waits: the combo needs it after the 10-cost Luffy", {"hand": [NIKA, ROBIN], "foeDon": 7, "don": {"min": 9, "max": 9}}, {"act:" + LEAD: -60})]
+sixth_trial = {"oggi": {}, "piano": {"plan": plan()}, "piano-combo-giusta": {"plan": right(plan())}, "corretto-combo-giusta": {"plan": right(corrected(False))}}
+if __name__ == "__main__": json.dump(sixth_trial, open(os.path.splitext(os.path.abspath(__file__))[0] + ".6.json", "w"), indent=1, ensure_ascii=False)
