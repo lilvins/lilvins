@@ -8,3 +8,6 @@
 - Le voci usano `put:` e `drop:` di `tactics.ts` (vedi `bacheca/piani-1.md`): `play:` spingerebbe anche a scartare la carta.
 
 **Nota, 01:35 UTC, dopo la prima prova (OP17-039 contro OP18-021).** `custodire` ha perso 10 punti, ma non per l'idea: la spinta positiva sulle carte da buttare faceva pagare lo scarto facoltativo ogni volta. Negli altri 23 piani, nessuno ancora giocato, `drop:` ora ha solo la spinta negativa (non buttare le carte chiave). Il primo resta giocato com'era, e va letto come "scartare sempre", non come "custodire".
+
+**Aggiunta, 01:40 UTC, richiesta dalla principale (fase G).** Ai sei candidati di ogni piano si aggiungono quelli di `cardini.py`, scritti dalle partite di base prima di provarli (nomi `cerca-CARTA-primo` o `-secondo`). Restano fuori OP17-039 contro OP18-021 e il suo inverso, già in prova: li provano nel giro 2, con mescolate nuove. Regola di scelta e di conferma uguali. Più candidati vuol dire più fortuna nella scelta: anche per questo conta solo la conferma.
+Poi, finita la C: giri 2 e 3 contro il piano dell'avversario, conferma contro l'avversario col suo piano, e dado deciso con tutti e due i piani in gioco.
