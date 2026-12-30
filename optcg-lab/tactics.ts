@@ -23,7 +23,7 @@ export const strong = (a: LegalAction): boolean => a.type === "attack" && !/atta
 const name = (s: GameState, me: PlayerId, id: string): string => s.players[me].hand.find((h) => h.instanceId === id)?.cardNumber ?? id;
 /** What a tactic can say about this move, besides its kind. */
 function card(a: LegalAction, s: GameState, me: PlayerId): string | undefined {
-  if (a.type === "play-card") return "play:" + name(s, me, a.cardInstanceId); const x = a as any; return a.type === "resolve-effect" && x.option?.kind === "card" && x.option.owner === "self" ? (x.option.zone === "deck" ? "take:" : x.option.zone === "hand" ? "play:" : "own:") + x.optionCardNumber : undefined;
+  if (a.type === "play-card") return "play:" + name(s, me, a.cardInstanceId); const x = a as any; return a.type === "resolve-effect" && x.option?.kind === "card" && x.option.owner === "self" ? (x.option.zone === "deck" || x.option.zone === "revealed" /* the same search, as OP01-016 and EB04-002 word it: until 30 December 2026 their picks were not heard */ ? "take:" : x.option.zone === "hand" ? "play:" : "own:") + x.optionCardNumber : undefined;
 }
 /** As `card`, but it tells a card put in play from one thrown away: "play:CARD" also likes discarding CARD when an effect asks for a card from hand. "put:CARD" is only played, "drop:CARD" only discarded. Off unless a tactic uses these names. */
 function fate(a: LegalAction, s: GameState, me: PlayerId): string | undefined {
