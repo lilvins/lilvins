@@ -76,3 +76,5 @@ Prima delle partite, 12:52 UTC. Buggy da torneo contro Franky, Rocks, Enel e Luf
 1. **Ignorata**: usabile in almeno 20 turni su 120 partite (DON!! per la carta e per il suo effetto [On Play]) e giocata in al massimo il 2%. Lo decide il programma.
 2. **Provino**: tutte, 16 posizioni ognuna (8 per scegliere, 16 nuove per giudicare), seme E-2dfffa4d. Passano le migliori, al massimo sei, con almeno +2 punti.
 3. **Conferma**: 60 posizioni nuove a carta (12 e 24), seme F-5c9b9931. Confermata se il guadagno sta sopra zero corretto per il numero di carte provate (Benjamini-Hochberg, 5%).
+
+Dopo il provino (13:34 UTC), prima della conferma: passa una sola carta, OP18-051 contro Enel (+3,9). OP18-051 contro Franky (+1,6) non arriva alla soglia; la confermo lo stesso perché con la lista dell'utente era già passata, ma non la conto come trovata dal provino. Semi F-5c9b9931-0 e F-5c9b9931-1, 30 posizioni ognuno.
