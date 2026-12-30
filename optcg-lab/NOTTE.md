@@ -170,3 +170,11 @@ Tutto l'allenamento per self-play fatto finora sono circa 490 giri da 65.000 dec
 - Le stime di velocità della macchina a noleggio sono in proporzione ai processori, non misurate.
 - Criterio, lo stesso di sempre: 2.400 partite di sviluppo contro W con almeno il 51,5%, poi un solo esame. Se non passa, resta W e non si spende.
 - I pesi devono passare da un computer all'altro per l'archivio privato del sito: serve il sì dell'utente. Mai nel repo, che è pubblico.
+
+## 128 modi di giocare il turno (idea dell'utente, 30 dicembre; scritto prima di giocare)
+- `misure/notte/modi128.spec.json`: 128 modi provati nella prima posizione, gli 8 migliori rivisti in altre, contro lo sparring al massimo (16, 3 e 6). Stessa rete W, tutto il resto uguale. 400 partite, seme `modi128-e2ee8efbdf11`, dopo la sfida, sette parti.
+- Vale la pena andare avanti se fa almeno il 52% su 400: allora un esame da 1.200 partite nuove, dimostrato se l'intervallo sta sopra il 50%. Sotto il 52% ci si ferma. Il calcolo speso si scrive accanto.
+- Precedente: da 8 a 16 modi, 51,0% (47,7–54,3).
+
+## Il tabellone dei matchup sul sito (30 dicembre)
+- `tabellone.py`, pagina `#matchup`. Prima versione dalle partite della notte in cui tutti e due erano almeno lo sparring al massimo (esame, insieme-a, insieme-b). Poi 3.600 partite nuove, 80 per incrocio, con lo stesso bot dalle due parti: quello più forte dopo la sfida. Numero fissato prima; i risultati si contano alla fine.

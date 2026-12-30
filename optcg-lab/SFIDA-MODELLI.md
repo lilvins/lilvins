@@ -47,3 +47,5 @@ Richiesta dell'utente (30 dicembre 2026): finiti i piani, creare il modello nuov
 - 100 dei 162 bot di `world/bots.json`; 30 giri, 50 accoppiamenti a giro: ogni bot fa 30 accoppiamenti e comincia in 15. Il seme si estrae alla partenza.
 - Provata su semi a parte: con due sistemi uguali ogni coppia finisce 1 a 1, con le stesse mosse (15 su 15). Con i sistemi veri, 20 partite senza errori; circa un'ora su sette computer.
 - **I piani qui quasi non contano.** Nel mondo c'è un solo bot per ciascuno dei Leader dei quattro piani confermati: in un'estrazione di prova l'incrocio giusto capita in una partita su 3.000. La sfida misura quindi rete e pianificatore; quanto valgono i piani lo dice la loro prova (`NOTTE.md`). Scritto prima di giocare, perché nessuno legga il risultato della sfida come un giudizio sui piani.
+
+**Partenza (30 dicembre, 12:30 UTC).** L'utente ha dato il sì, G è arrivata intatta (somma `dd45d5e90defcce2`). Seme estratto ora, in `misure/cento/coppie.json`. Sette parti, una per computer: `misure/cento/parte-P.jsonl`. Si conta una volta sola, quando ci sono tutte.
