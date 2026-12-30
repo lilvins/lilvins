@@ -95,3 +95,8 @@ def new_plan():
         t("Franky on 9 or 10 DON!!: everybody attacks first, Giant is not enough", dict(w, foeDon=9), save=dict(card=NIKA, don=10, by=40)), t("then the 10-cost Luffy", dict(w, foeDon=9, canAttack=False), {"put:" + NIKA: 60})]
     return out
 if __name__ == "__main__": json.dump({"piano-nuovo": {"plan": new_plan()}}, open(os.path.splitext(os.path.abspath(__file__))[0] + ".nuovo.json", "w"), indent=1, ensure_ascii=False)
+# from the user: the 10-cost Luffy before or after the attacks, Robin or Giant from a search, Robin as a counter are risks to weigh, not rules. Only for the bot that plans whole turns: the curve and the searchers of the plan lean its ideas, everything about the 10-cost Luffy, Robin and the DON!! they need is left to it
+def weighed():
+    left = lambda r: any(k in r["say"] for k in ("10-cost Luffy", "Robin", "then the DON!! of the Leader", "everybody attacks first"))
+    return free([r for r in new_plan() if not left(r)])
+if __name__ == "__main__": json.dump({"piano-pesato": {"plan": weighed()}}, open(os.path.splitext(os.path.abspath(__file__))[0] + ".pesato.json", "w"), indent=1, ensure_ascii=False)
