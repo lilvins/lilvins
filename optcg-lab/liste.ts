@@ -1,0 +1,6 @@
+// liste.ts FILE.jsonl.gz SEED OUT.jsonl.gz: adds to each game of `starve.ts` which list of field.json each deck was playing (`l`: hero's and opponent's place in it), drawn again from the seed. Stops if a card seen in an opening hand is not in the list. Games played from now on already say it.
+import { gunzipSync, gzipSync } from "node:zlib"; import { readFileSync, writeFileSync } from "node:fs"; import { FIELD, Rng } from "./imagine.js";
+const [file, seed, out] = process.argv.slice(2) as [string, string, string], pick = (l: string, r: Rng) => { let z = r.int(FIELD[l]!.reduce((a, x) => a + x[0], 0)); return FIELD[l]!.findIndex(([k]) => (z -= k) < 0); };
+const R = gunzipSync(readFileSync(file)).toString().trim().split("\n").map((x) => JSON.parse(x));
+for (const g of R) { if (g.error) continue; const r = new Rng(`${seed}/${g.h}/${g.f}/${g.i >> 1}`), a = pick(g.h, r), b = pick(g.f, r); for (const [q, l, n] of [[0, g.h, a], [1, g.f, b]] as const) for (const c of g.o?.[q] ?? []) if (!FIELD[l]![n]![1][c]) throw new Error(`game ${g.i}: ${c} is not in that list, wrong seed?`); g.l = [a, b]; }
+writeFileSync(out, gzipSync(R.map((g) => JSON.stringify(g)).join("\n") + "\n")); console.log(R.length, "games"); process.exit(0);
