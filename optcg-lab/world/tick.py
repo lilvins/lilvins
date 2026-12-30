@@ -204,6 +204,9 @@ class World:
         for i in sorted(self.ideas, key=lambda i: -i["sum"]):
             if i["leader"] == b["leader"] and i["id"] not in seen and i["state"] in ("aperta", "buona") and i["n"] and b["id"] not in i["holders"] and (i["change"] is None or changed(mine, i["change"])) and (i["plan"] is None or i["plan"] not in b["plans"]) and r.random() < 0.6: return i
         plans = [k for k, t in BOOK.items() if k not in b["plans"] and (t.get("when") or {}).get("leader") in (None, b["leader"]) and not t.get("off")]
+        # a general plan thrown away with eight Leaders or more, and good with none, has had its answer: the matches go to something else (asking for it in the chat still works)
+        def spent(k): x = [i["state"] for i in self.ideas if i["plan"] == k]; return "buona" not in x and sum(y in ("scartata", "smentita") for y in x) >= 8
+        plans = [k for k in plans if not spent(k)]
         if plans and r.random() < 0.25: return self.idea(b, None, r.choice(plans), None, "piano")
         others = [x[1] for x in FIELD[b["leader"]]] + [d["cards"] for d in self.decks.values() if d["leader"] == b["leader"]]; r.shuffle(others)
         for o in others:
