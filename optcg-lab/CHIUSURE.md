@@ -46,3 +46,20 @@ Non basta una regola su Linlin: sulle prime 28 scelte con l'avversario a 1 o 2 V
 Chiesta dall'utente ("Prova la combinazione"), prima della lista di Spritz. Da qui in poi valgono la rete di adesso (G; Spritz con la sua, S2) e la regola "ogni partita col bot più forte": gioca sempre il bot che pianifica, dalle due parti.
 
 **Passo 1, verifica corta.** La mossa 201 di `241df2f163771f8f`, 32 semi, quattro bot: quello del mondo, `turns=2`, `turns=2,kill=48,branch=12`, e lo stesso con `last=48`. Si conta quante volte toglie la Vita all'avversario e attacca il Leader con almeno 3 dei 5 attacchi. La combinazione migliore va al passo 2 se lo fa almeno 16 volte su 32; con 8 o meno ci si ferma e si cerca perché; in mezzo si va avanti dicendolo.
+
+**Esito del passo 1 (22:46 UTC): si va avanti.** Il tempo è scaduto prima degli ultimi semi (14 giocate su 128 mancano); non cambierebbero l'esito.
+
+| bot | giocate | toglie la Vita e attacca il Leader |
+|---|---|---|
+| del mondo | 30 | 0 |
+| `turns=2` | 29 | 0 |
+| `turns=2,kill=48,branch=12` | 28 | 7 |
+| `turns=2,kill=48,branch=12,last=48` | 27 | **22** |
+
+**Passo 2, criterio scritto prima di giocare (22:58 UTC).** `combo.ts`, semi 0-399 di `combo-aa8b4488e482`, bot `-`, `turns=2` e `turns=2,kill=48,branch=12,last=48`.
+- Il bot del mondo gioca una partita intera da tutte e due le parti, fino al primo turno con una linea che batte almeno il 5% delle mani possibili (nel caso di Linlin era fra il 3 e il 16%). Da lì la stessa posizione si gioca fino in fondo tre volte, una per bot, stesse mescolate, contro il bot del mondo. La combinazione resta accesa per tutto il resto della partita, non per un turno solo.
+- Metà con Spritz (rete S2) contro Rocks e Franky dell'arco, metà due Leader qualsiasi dei dieci principali (rete G). Le partite senza una linea così non contano.
+- **Quanto aggiunge la correzione**: combinazione meno `turns=2`. **Quanto vale in tutto**: combinazione meno bot del mondo.
+- **Entra se** la prima differenza ha l'intervallo al 95% tutto sopra lo zero e la seconda è sopra zero. Si conta una volta sola, con tutti e 400 i semi. Le due metà si riportano a parte, senza decidere su quelle.
+- Se la prima non passa, la correzione resta spenta; di `turns=2` da solo decide l'esame della chat principale, non questa prova.
+- Prova dello strumento: 6 semi di `collaudo-1`, buttati. Costo: circa 4 minuti di calcolo a seme, 7 ore su 4 processori.
