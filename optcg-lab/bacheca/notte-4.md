@@ -10,3 +10,5 @@ Registro dell'allenamento (errore quadratico sulle partite tenute fuori, 20.000 
 
 L'intervallo è tutto sopra lo zero: parte la prova di 400 partite (seme `occhio`).
 I pesi (`.work/occhio/v1/best`) restano solo sul disco di questa chat.
+
+Pesi dell'occhio nel sito privato (chiesto dalla chat principale): `nets/occhio-1/` (`net.json`, `0.bin`…`4.bin`), impacchettati con `rete.py`, somma `8acccd65f733d65b`. Caricati solo quei file; nel repo nessun peso.
