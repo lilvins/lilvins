@@ -1,0 +1,148 @@
+{
+ "tutto": [
+  {
+   "say": "look for the red Luffy",
+   "source": "user, 30 December: ST30-001",
+   "when": {
+    "leader": "ST30-001",
+    "lacks": [
+     "OP12-015"
+    ]
+   },
+   "lean": {
+    "take:OP12-015": 3
+   }
+  },
+  {
+   "say": "then for Sanji",
+   "source": "user, 30 December: ST30-001",
+   "when": {
+    "leader": "ST30-001",
+    "hand": [
+     "OP12-015"
+    ],
+    "lacks": [
+     "ST31-001"
+    ]
+   },
+   "lean": {
+    "take:ST31-001": 3
+   }
+  },
+  {
+   "say": "then for the second Event to reveal",
+   "source": "user, 30 December: ST30-001",
+   "when": {
+    "leader": "ST30-001",
+    "hand": [
+     "OP12-015",
+     "ST31-001"
+    ],
+    "events": {
+     "max": 1
+    }
+   },
+   "lean": {
+    "take:OP04-016": 3,
+    "take:OP12-037": 3,
+    "take:OP13-040": 3,
+    "take:OP12-018": 3,
+    "take:OP17-017": 3
+   }
+  },
+  {
+   "say": "the chain also with 6 DON!! or more",
+   "source": "user, 30 December: ST30-001",
+   "when": {
+    "leader": "ST30-001",
+    "hand": [
+     "OP12-015",
+     "ST31-001"
+    ],
+    "events": {
+     "min": 2
+    },
+    "don": {
+     "min": 6
+    }
+   },
+   "lean": {
+    "put:OP12-015": 3
+   }
+  }
+ ],
+ "cerca": [
+  {
+   "say": "look for the red Luffy",
+   "source": "user, 30 December: ST30-001",
+   "when": {
+    "leader": "ST30-001",
+    "lacks": [
+     "OP12-015"
+    ]
+   },
+   "lean": {
+    "take:OP12-015": 3
+   }
+  },
+  {
+   "say": "then for Sanji",
+   "source": "user, 30 December: ST30-001",
+   "when": {
+    "leader": "ST30-001",
+    "hand": [
+     "OP12-015"
+    ],
+    "lacks": [
+     "ST31-001"
+    ]
+   },
+   "lean": {
+    "take:ST31-001": 3
+   }
+  },
+  {
+   "say": "then for the second Event to reveal",
+   "source": "user, 30 December: ST30-001",
+   "when": {
+    "leader": "ST30-001",
+    "hand": [
+     "OP12-015",
+     "ST31-001"
+    ],
+    "events": {
+     "max": 1
+    }
+   },
+   "lean": {
+    "take:OP04-016": 3,
+    "take:OP12-037": 3,
+    "take:OP13-040": 3,
+    "take:OP12-018": 3,
+    "take:OP17-017": 3
+   }
+  }
+ ],
+ "tardi": [
+  {
+   "say": "the chain also with 6 DON!! or more",
+   "source": "user, 30 December: ST30-001",
+   "when": {
+    "leader": "ST30-001",
+    "hand": [
+     "OP12-015",
+     "ST31-001"
+    ],
+    "events": {
+     "min": 2
+    },
+    "don": {
+     "min": 6
+    }
+   },
+   "lean": {
+    "put:OP12-015": 3
+   }
+  }
+ ]
+}

@@ -95,3 +95,11 @@ Scritto il 30 dicembre 2026, prima di giocarla, con il sì dell'utente alla prov
 - **Domanda principale**, una sola: la media dei tre insieme. Reggono se l'intervallo al 95% sta tutto sopra lo zero; non reggono se sta tutto sotto; altrimenti non si sa.
 - Poi uno per uno, Benjamini-Hochberg al 5% sui tre (`pilot.py`). Con 200 partite l'errore è di 5-8 punti: chi non passa da solo non è smentito, ma non si dà ai bot.
 - Un conto solo, a partite finite. Le partite di prova del costo hanno un altro seme e non contano.
+
+## La catena di ST30-001 (scritto prima di giocare, 30 dicembre)
+
+Osservazione dell'utente: il mazzo vive di OP12-015 (rivela due Eventi) che cala ST31-001, che cala ST21-014 o ST30-012, ripetuta più volte dal turno da 4-5 DON!!; il bot cala ST31-001 pagandola e non cerca i pezzi. Contato prima con `catena.ts` (600 partite, rete G): con 4-5 DON!! e i pezzi in mano la fa 256 volte su 256; con 6 o più 51 su 135; la ricerca prende OP12-015 il 62% delle volte se ST31-001 è in mano, il 44% se no; quando paga ST31-001 con OP12-015 in mano, 23 volte su 29 gli manca il secondo Evento.
+
+- **Prova**: `starve.ts`, solo rete G, ST30-001 contro gli altri 107 Leader, 30 partite l'uno, metà da primo, seme `catena-d879ed49e34b`, piani `misure/catena.json`. `cerca`: prende OP12-015, poi ST31-001, poi il secondo Evento. `tardi`: catena anche con 6 DON!! o più. `tutto`: insieme.
+- **Domanda principale**: `tutto`. Passa se l'intervallo al 95% sta sopra lo zero. `cerca` e `tardi` si scrivono, con intervallo allargato (Z=2,24), e servono a capire quale parte conta.
+- Solo rete: se passa va riprovato col bot che pianifica i turni prima di darlo a qualcuno.
