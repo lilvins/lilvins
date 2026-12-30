@@ -6,3 +6,5 @@
 - Due candidati per lato su sei prove vincono spesso per fortuna: i numeri della fase C sono gonfiati per costruzione e non vanno citati come guadagno. Conta solo la fase D.
 - Una curva si controlla anche per quante volte la carta entra davvero: se non entra, il candidato non è un giudizio su quella strategia, e si scrive.
 - Le voci usano `put:` e `drop:` di `tactics.ts` (vedi `bacheca/piani-1.md`): `play:` spingerebbe anche a scartare la carta.
+
+**Nota, 01:35 UTC, dopo la prima prova (OP17-039 contro OP18-021).** `custodire` ha perso 10 punti, ma non per l'idea: la spinta positiva sulle carte da buttare faceva pagare lo scarto facoltativo ogni volta. Negli altri 23 piani, nessuno ancora giocato, `drop:` ora ha solo la spinta negativa (non buttare le carte chiave). Il primo resta giocato com'era, e va letto come "scartare sempre", non come "custodire".
