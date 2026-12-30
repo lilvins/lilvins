@@ -630,7 +630,7 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 
 **Non riuscito.** Esame su 1.200 partite nuove, criterio scritto prima (`NOTTE.md`): il bot nuovo fa **51,4%** (49,3–53,5) contro lo sparring al livello massimo, con 2,33 volte il calcolo. Non dimostrato; "nettamente" chiedeva 55%.
 
-- Provate dieci cose sul pianificatore, un giudice nuovo e 70 conferme di piani per incrocio (1.000 partite l'una). Nessun piano migliora in modo dimostrato: 29 sopra lo zero, 38 sotto, media −0,14 punti.
+- Provate dieci cose sul pianificatore, un giudice nuovo e 71 conferme di piani per incrocio fra i dieci mazzi principali (1.000 partite l'una). Nessun piano migliora in modo dimostrato: 29 sopra lo zero, 39 sotto, media −0,15 punti. Tutti i 90 lati sono stati provati.
 - **Fuori dai dieci mazzi principali invece qualche piano regge**: cinque incroci confermati dalla chat dei matchup, +8,9 punti (6,3–11,5) nei sette provati insieme col bot che pianifica (`MATCHUP-RISULTATI.md`). È sempre lo stesso modo, non attaccare il Leader finché l'altro non ha i DON!! per la sua carta più cara; usato ovunque costa 16 punti.
 - **Riprovati al livello massimo dello sparring, reggono**: +9,4 punti (6,2–12,6) su 1.000 coppie di partite nuove. Quattro confermati su cinque; OP18-079 contro OP09-042 no (+0,5).
 - Con la rete W pensare di più rende circa un punto. Il limite è la rete.

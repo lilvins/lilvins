@@ -151,6 +151,12 @@ Quella prova usava il bot a 8 modi. Qui si chiede se i piani reggono **al livell
 - Tutti e quattro hanno per avversario OP11-022 o OP14-041. La chat dei matchup non ha visto errori gravi dei bot con quei due mazzi, ma ha letto solo quattro partite: un difetto non è escluso. Contro persone non è misurato.
 - I quattro entrano nel bot nuovo della sfida 100 contro 100.
 
+## Chiusura dei piani fra i dieci mazzi principali (10:45 UTC)
+
+Giocato l'incrocio che mancava, OP09-042 contro OP17-039: il piano migliore di Buggy (`mano-alvida`) fa −0,5 (−2,4–1,4) su 1.000 partite nuove; per Rocks nessun candidato sopra lo zero, quindi niente conferma. **90 lati su 90.** In tutto 71 conferme: 29 sopra lo zero, 39 sotto, 3 a zero, media −0,15 punti. Corrette insieme (Benjamini-Hochberg al 5%) ne passa una sola, quella che peggiora (OP18-060 contro OP17-039, −4,8). Il verdetto non cambia: fra questi dieci mazzi nessun piano aiuta in modo dimostrato.
+
+**Dalla chat del mondo, stessa mattina** (`CORREZIONI.md`): `effect=4,late=6` contro il bot del mondo 52,7% (50,5–54,8) su 1.200 partite, circa quattro volte il calcolo. Il bot dell'esame, a spesa uguale, ha una stima più alta (54,4%): nella sfida resta quello. Le due cose insieme non sono state provate.
+
 ## Proposta: allenare la rete molto di più (da decidere con l'utente, niente è partito)
 
 Tutto l'allenamento per self-play fatto finora sono circa 490 giri da 65.000 decisioni: **33 milioni di decisioni**, 190.000 partite, su un computer da 4 processori (circa 1,5 milioni l'ora). Le ultime corse non miglioravano più, e in un giro solo il 6% circa del segnale era utile, il resto rumore (`STATO.md`). L'ipotesi: con giri molto più grandi il rumore cala e la rete riprende a crescere.

@@ -1184,5 +1184,169 @@
   },
   "best3": null,
   "final": null
+ },
+ "OP09-042/OP17-039": {
+  "round1": [
+   [
+    "cerca EB05-021 da secondo",
+    1.2
+   ],
+   [
+    "mano-alvida",
+    -0.5
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -0.8
+   ],
+   [
+    "cerca OP09-048 da primo",
+    -1.2
+   ],
+   [
+    "cerca OP09-048 da secondo",
+    -1.2
+   ],
+   [
+    "dieci",
+    -6.5
+   ],
+   [
+    "pulisci",
+    -6.8
+   ],
+   [
+    "curva-e-mano",
+    -9.5
+   ],
+   [
+    "curva",
+    -10.0
+   ],
+   [
+    "corsa",
+    -11.0
+   ]
+  ],
+  "best1": "cerca EB05-021 da secondo",
+  "round2": {
+   "theirs": "cerca OP17-054 da primo",
+   "mine": [
+    [
+     "cerca EB05-021 da primo",
+     -0.2
+    ],
+    [
+     "mano-alvida",
+     -1.5
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -1.5
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "mano-alvida",
+     1.2
+    ],
+    [
+     "cerca EB05-021 da primo",
+     1.0
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -0.5
+    ]
+   ]
+  },
+  "best3": "mano-alvida",
+  "final": "mano-alvida"
+ },
+ "OP17-039/OP09-042": {
+  "round1": [
+   [
+    "cerca OP17-054 da primo",
+    3.2
+   ],
+   [
+    "linlin-shiki",
+    2.5
+   ],
+   [
+    "mano-linlin",
+    2.5
+   ],
+   [
+    "cerca OP17-049 da primo",
+    2.2
+   ],
+   [
+    "cerca OP17-044 da secondo",
+    0.8
+   ],
+   [
+    "custodire",
+    0.5
+   ],
+   [
+    "cerca OP17-048 da primo",
+    -1.2
+   ],
+   [
+    "prendi",
+    -2.5
+   ],
+   [
+    "pulisci",
+    -4.2
+   ],
+   [
+    "corsa",
+    -7.0
+   ]
+  ],
+  "best1": "cerca OP17-054 da primo",
+  "round2": {
+   "theirs": "cerca EB05-021 da secondo",
+   "mine": [
+    [
+     "cerca OP17-054 da primo",
+     -0.5
+    ],
+    [
+     "mano-linlin",
+     -1.5
+    ],
+    [
+     "linlin-shiki",
+     -3.0
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca OP17-054 da primo",
+     0.0
+    ],
+    [
+     "mano-linlin",
+     -4.2
+    ],
+    [
+     "linlin-shiki",
+     -7.2
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
  }
 }
