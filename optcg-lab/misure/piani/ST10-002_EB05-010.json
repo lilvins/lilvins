@@ -42,7 +42,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo e gioca come oggi: vinci circa il 69% e nessuno dei sette piani provati aggiunge qualcosa. OP01-016 e ST31-005 all'inizio, rampa se arriva, EB04-007 al terzo turno, poi P-107 o il turno doppio. Forzare il turno doppio, la rampa o P-107 costa da 3 a 8 punti a seconda del giro."
  },
  "second": {
   "curves": [
@@ -57,12 +57,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: EB04-002+ST31-005 (11%, vince 82%); turno 4: EB01-061+OP01-016 (10%, vince 77%); turno 6: EB01-061 (4%, vince 57%); turno 8: EB04-007+ST31-005 (10%, vince 76%); turno 10: P-107 (11%, vince 80%); turno 12: OP05-119 (8%, vince 67%)",
+    "say": "turno 2: EB04-002+ST31-005 (11%, vince 82%); turno 4: EB01-061+OP01-016 (10%, vince 77%); turno 8: EB04-007+ST31-005 (10%, vince 76%); turno 10: P-107 (11%, vince 80%); turno 12: OP05-119 (8%, vince 67%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo e gioca come oggi: vinci circa il 69% e nessuno dei sette piani provati aggiunge qualcosa. OP01-016 e ST31-005 all'inizio, rampa se arriva, EB04-007 al terzo turno, poi P-107 o il turno doppio. Forzare il turno doppio, la rampa o P-107 costa da 3 a 8 punti a seconda del giro."
  },
  "tried": [
   {
@@ -207,6 +207,7 @@
   "final": null
  },
  "confirm": null,
+ "lists": [],
  "state": "descrizione",
  "seeds": {
   "base/ST10-002/EB05-010": "e9dfd539949f",

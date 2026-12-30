@@ -37,12 +37,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: EB05-050 (25%, vince 29%); turno 3: OP13-113 (9%, vince 33%); turno 5: OP17-109 (4%, vince 36%); turno 7: EB05-055+OP13-031 (10%, vince 43%); turno 9: EB04-058 (8%, vince 40%); turno 11: OP17-022 (7%, vince 32%)",
+    "say": "turno 1: EB05-050 (25%, vince 29%); turno 3: OP13-113 (9%, vince 33%); turno 7: EB05-055+OP13-031 (10%, vince 43%); turno 9: EB04-058 (8%, vince 40%); turno 11: OP17-022 (7%, vince 32%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Incrocio sfavorevole (circa 31%). Vai secondo. Nessuno degli otto piani provati lo migliora: OP17-112 e OP13-031 in campo vincevano di più nelle partite di base, ma cercarli non rende. Curva di oggi: OP17-109 o EB05-052, poi EB05-016 con EB05-055. Tieni OP17-112 se ti arriva, senza cambiare mano per averlo."
  },
  "second": {
   "curves": [
@@ -62,7 +62,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Incrocio sfavorevole (circa 31%). Vai secondo. Nessuno degli otto piani provati lo migliora: OP17-112 e OP13-031 in campo vincevano di più nelle partite di base, ma cercarli non rende. Curva di oggi: OP17-109 o EB05-052, poi EB05-016 con EB05-055. Tieni OP17-112 se ti arriva, senza cambiare mano per averlo."
  },
  "tried": [
   {
@@ -221,6 +221,7 @@
   "final": null
  },
  "confirm": null,
+ "lists": [],
  "state": "descrizione",
  "seeds": {
   "base/ST10-002/EB05-010": "e9dfd539949f",

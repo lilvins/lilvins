@@ -6,7 +6,8 @@
  },
  "ST10-002": {
   "OP17-039": "Sei tu che corri verso i 10 DON!!: rampa nei primi turni, cerca OP05-119 ed EB05-033, e non giocare mai OP05-119 finché non hai anche EB05-033 in mano. Nel frattempo EB04-007 regge il campo. Non chiuderti in difesa (−6 punti).",
-  "OP18-060": "Il dado è uguale. Sei già favorito giocando come oggi: rampa se arriva, EB04-007 al terzo o quarto turno, poi P-107 o il turno doppio. Non forzare niente: cercare e giocare subito OP05-119 con EB05-033 perde 7,5 punti, la rampa a ogni costo 7, P-107 a ogni costo 5, solo Leader 6. Il turno doppio va fatto quando il campo lo permette, non appena hai i due pezzi."
+  "OP18-060": "Il dado è uguale. Sei già favorito giocando come oggi: rampa se arriva, EB04-007 al terzo o quarto turno, poi P-107 o il turno doppio. Non forzare niente: cercare e giocare subito OP05-119 con EB05-033 perde 7,5 punti, la rampa a ogni costo 7, P-107 a ogni costo 5, solo Leader 6. Il turno doppio va fatto quando il campo lo permette, non appena hai i due pezzi.",
+  "EB05-010": "Vai secondo e gioca come oggi: vinci circa il 69% e nessuno dei sette piani provati aggiunge qualcosa. OP01-016 e ST31-005 all'inizio, rampa se arriva, EB04-007 al terzo turno, poi P-107 o il turno doppio. Forzare il turno doppio, la rampa o P-107 costa da 3 a 8 punti a seconda del giro."
  },
  "OP13-001": {
   "OP17-039": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti) e non forzare OP14-031 dal turno 7 (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034."
@@ -23,6 +24,7 @@
   "ST10-002": "Incrocio sfavorevole (circa 31%), il dado è uguale e nessun piano provato lo migliora. Non correre sul Leader (−9) e non forzare la curva OP18-083, OP18-119, OP18-065 (−9): nelle partite di base quelle carte vincevano di più perché la mano era buona. Curva di oggi, scegliendo volta per volta; difendere di più non cambia niente."
  },
  "EB05-010": {
-  "OP18-021": "Vai secondo. EB05-052 al secondo turno ed EB05-055 al terzo sono la curva giusta e la fai già: cercarle di più non aggiunge niente. Non legarti a OP13-031 ed EB05-016 (−5), non correre sul Leader (−9,5) e non pensare solo ai suoi corpi (−7): scegli l'attacco volta per volta."
+  "OP18-021": "Vai secondo. EB05-052 al secondo turno ed EB05-055 al terzo sono la curva giusta e la fai già: cercarle di più non aggiunge niente. Non legarti a OP13-031 ed EB05-016 (−5), non correre sul Leader (−9,5) e non pensare solo ai suoi corpi (−7): scegli l'attacco volta per volta.",
+  "ST10-002": "Incrocio sfavorevole (circa 31%). Vai secondo. Nessuno degli otto piani provati lo migliora: OP17-112 e OP13-031 in campo vincevano di più nelle partite di base, ma cercarli non rende. Curva di oggi: OP17-109 o EB05-052, poi EB05-016 con EB05-055. Tieni OP17-112 se ti arriva, senza cambiare mano per averlo."
  }
 }
