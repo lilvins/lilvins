@@ -15,6 +15,8 @@ Nota (23:15 UTC, prima dei numeri): le 120 partite si ripetono identiche solo co
 
 Nota (01:20 UTC del 30 dicembre): il passo 1 è stato fermato dal limite di due ore del sistema a 67 partite su 120, nessuna a metà. Riprende da lì con le altre 53, stesso seme e stesse regole (`DONE`); il numero di partite resta quello fissato.
 
+Nota (02:50 UTC): finite le 53 della ripresa, 28 non tornavano uguali. La causa è un cambio entrato nel frattempo dal ramo comune: la memoria delle carte messe in fondo al mazzo è spenta di serie (`recall`, `search.ts`), quindi giocava un bot un po' diverso. Le 28 si rigiocano con il codice con cui era partita la prova (`947d89b`); le altre 92 restano. `correzioni.py` contava anche le scelte delle partite scartate e le metteva nel numero di partite: corretto prima di leggere il risultato finale.
+
 **Passo 2, quello che decide.** Una sola sfida con `arena.ts`: il bot con tutte le correzioni passate, insieme, contro il bot di oggi. Dieci Leader, blocchi di 4, seme nuovo, 1.200 partite, nessuna sbirciata che faccia fermare prima. Passa se l'intervallo al 95% (sui blocchi) sta tutto sopra il 50%. Si misura anche quanto costa in tempo di calcolo.
 
 Se passa, si accende nel mondo per tutti i bot insieme, mai per qualcuno.
