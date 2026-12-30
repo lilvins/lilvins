@@ -16,3 +16,12 @@ Nota (23:15 UTC, prima dei numeri): le 120 partite si ripetono identiche solo co
 **Passo 2, quello che decide.** Una sola sfida con `arena.ts`: il bot con tutte le correzioni passate, insieme, contro il bot di oggi. Dieci Leader, blocchi di 4, seme nuovo, 1.200 partite, nessuna sbirciata che faccia fermare prima. Passa se l'intervallo al 95% (sui blocchi) sta tutto sopra il 50%. Si misura anche quanto costa in tempo di calcolo.
 
 Se passa, si accende nel mondo per tutti i bot insieme, mai per qualcuno.
+
+# Buggy contro Rocks: non piegare i pezzi
+
+Idea dell'utente, 30 dicembre 2026: contro Rocks, Buggy a volte non deve attaccare con i pezzi importanti, quando si prevede che l'avversario li toglierebbe facilmente una volta piegati. Nuova regola `spare` in `tactics.ts`: un Personaggio importante non attacca se un Personaggio o il Leader avversario lo batterebbe nel turno dopo; vale finché l'avversario ha almeno 2 Vite.
+
+Criterio, scritto prima dei risultati (00:10 UTC): cinque varianti (`facile`: potenza stampata almeno 5000, battuto senza DON!!; `un-don`: con un DON!!; `avanti`: come `un-don`, solo se Buggy è avanti sul campo; `grossi`: costo almeno 6, con due DON!!; `sempre`: nessun Personaggio attacca, come confronto).
+1. Scelta: 2.000 partite Buggy contro Rocks con la sola rete, `starve.ts`: stessa partita con e senza la regola. Va avanti solo la migliore.
+2. Conferma: 6.000 partite con mescolate nuove. È buona se l'intervallo al 95% sta tutto sopra lo zero.
+3. Alcuni bot di Buggy la giocano comunque in ladder contro Rocks, perché l'utente vuole vederla, a meno che la conferma la dia chiaramente peggiore. Poche partite in ladder non provano niente: conta la conferma.
