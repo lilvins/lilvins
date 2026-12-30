@@ -26,3 +26,14 @@ Aggiunte alle 00:20 UTC, prima di guardare i risultati (la prova è ripartita da
 1. Scelta: 2.000 partite Buggy contro Rocks con la sola rete, `starve.ts`: stessa partita con e senza la regola. Va avanti solo la migliore.
 2. Conferma: 6.000 partite con mescolate nuove. È buona se l'intervallo al 95% sta tutto sopra lo zero.
 3. Alcuni bot di Buggy la giocano comunque in ladder contro Rocks, perché l'utente vuole vederla, a meno che la conferma la dia chiaramente peggiore. Poche partite in ladder non provano niente: conta la conferma.
+
+### La rete non gioca mai il Buggy da 10 (30 dicembre 2026, 01:45 italiane)
+Fermate a 904 partite su 2.000 le otto varianti qui sopra: tutte peggio del gioco normale, da −6 a −16 punti, con l'intervallo tutto sotto zero. Ma il piano dell'utente non era stato provato davvero: in 904 partite OP09-051 non è **mai** entrato, né senza piano né, in 24 partite guardate una per una, con `pro-spinto`. La rete gli dà probabilità sotto 1 su 10.000 anche quando resterebbe in campo. Lasciare i pezzi fermi in attesa di una carta che non arriva può solo perdere.
+
+**Seconda prova, scritta prima di lanciarla.** Nuova condizione `mine` in `tactics.ts`: con almeno quattro Personaggi da costo 5 in su sul campo, Buggy resta e lo si gioca. Sei varianti (`misure/dieci-varianti.json`): `dieci` (solo questo), `pro-vero` (i 7000 fermi finché non entra), `pro-vero-alvida`, `scoperti-vero` (fermi solo quelli che Rocks batterebbe), `avanti-vero`, `tardi-vero` (fermi dal turno 9). Una prova di 24 partite è servita solo a vedere che funzionino.
+- Selezione: 2.000 partite, seme nuovo, intervalli corretti per sei varianti (z 2,64). Passa la migliore fra quelle con l'intervallo tutto sopra zero; se nessuna, si ferma qui e si scrive.
+- Conferma: 6.000 partite, altro seme, solo quella; intervallo al 95% sopra zero.
+- Sono partite della rete da sola: col pianificatore il guadagno può essere diverso, e va rivisto in ladder.
+
+### Carte che la rete non gioca mai: primo sguardo
+`scarta.ts` conta, per ogni carta, i turni in cui si poteva giocare dalla mano e quelli in cui la rete l'ha giocata. Prime 180 partite fra tutti i leader: 15 carte giocabili in almeno 15 turni e giocate in meno del 3% (qui: mai), fra cui ST18-001 e EB05-033 (ST10-002), OP18-105 (OP18-079), OP14-011 (OP14-001). È una lista di sospetti, non di errori: una carta può essere ignorata perché è debole o perché la rete non l'ha capita. Lo dice solo una prova a parità di mescolate, come per OP09-051.
