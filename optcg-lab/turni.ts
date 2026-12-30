@@ -1,0 +1,27 @@
+// turni.ts GAMES.json INDEX worlds seed [PLAN.json]: was each turn of the person better than the bot's? From the start of every own turn of a saved match, in many imagined positions (only what the person knew; the rest of both decks is dealt again), the person's turn is played as they played it and the bot's as the network would, and both go on TO THE END of the game with the network on both sides. No look-ahead judged by the network: only who wins.
+// A choice of the person that no longer exists (another card was drawn) is left out; a question they never met is answered by the network. With PLAN.json (tactics) a third arm plays the person's turn and then keeps to that plan. CARD=X adds two arms, to see how much of a turn is one card: the person's turn without playing X, and the bot's turn with X played as soon as it can be. ONLY=10,16 keeps some turns. SHARD=i/n plays a part. One JSON line per turn.
+import { readFileSync } from "node:fs"; import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core"; import { resolveMatchDecks } from "@one-piece-sim/decks"; import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
+import { Net, table } from "./net.js"; import { imagine, knowledge, listWeights } from "./imagine.js"; import { advance } from "./memory.js"; import { lean, type Tactic } from "./tactics.js";
+const [file, index, worlds, seed, planFile] = process.argv.slice(2) as [string, string, string, string, string?], [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number], net = await Net.load(process.env.NET!, 1, 32), g = JSON.parse(readFileSync(file, "utf8")).games[Number(index)], plan: Tactic[] = planFile ? [JSON.parse(readFileSync(planFile, "utf8"))].flat() : [];
+const c = g.save.config, decks: any = resolveMatchDecks(c), me = g.me as PlayerId, list = (p: string) => { const x: Record<string, number> = {}; for (const y of decks[p].cards) x[y] = (x[y] ?? 0) + 1; return x; }, own = { p1: list("p1"), p2: list("p2") }, key = (id: string) => id.replace(/^r\d+:/, "").replace(/^play:\d+:/, "play:");
+const step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
+async function best(s: GameState, L: readonly LegalAction[], ways: Tactic[]): Promise<LegalAction> { const { d, off } = table(observe(s, s.activePlayer, undefined, L), net.rows, own[s.activePlayer], L); if (!d) return off[0]!; const p = lean((await net.score(d)).probs, off, s, s.activePlayer, ways, L); return off[p.indexOf(Math.max(...p))]!; }
+async function play(z: GameState, turn: string[] | undefined, ways: Tactic[], at: Tactic[] = []): Promise<number> {
+  let s = z; const now = s.turn, left = [...(turn ?? [])];
+  for (let k = 0; s.phase !== "finished" && k < 1500; k++) {
+    const L = getLegalActions(s, s.activePlayer), mine = s.activePlayer === me; let x: LegalAction | undefined = L.length === 1 ? L[0] : undefined;
+    if (!x && mine && turn && s.turn === now && s.turnPlayerId === me) { const by = new Map(L.map((a) => [key(a.actionId), a])); if (s.phase === "main" && !s.pendingEffect) { while (left.length && !(x = by.get(left[0]!))) left.shift(); if (x) left.shift(); } else { const j = left.slice(0, 3).findIndex((y) => by.has(y)); if (j >= 0) { x = by.get(left[j]!); left.splice(0, j + 1); } } }
+    x ??= await best(s, L, mine ? (s.turn === now ? [...(turn ? [] : ways), ...at] : ways) : []); s = step(s, x);
+  }
+  return s.winner === me ? 1 : s.winner ? 0 : 0.5;
+}
+let s = createGame({ gameId: "g-1", ...decks, seed: c.seed, startingPlayer: c.startingPlayer } as any) as GameState; const turns: { s: GameState; moves: string[] }[] = [];
+for (const id of g.save.actions as string[]) { const L = getLegalActions(s, s.activePlayer), a = findOfferedAction(L, id)!; if (s.phase === "main" && s.turnPlayerId === me && s.activePlayer === me && !s.pendingEffect && turns.at(-1)?.s.turn !== s.turn) turns.push({ s, moves: [] }); if (s.turnPlayerId === me && s.activePlayer === me && turns.at(-1)?.s.turn === s.turn && L.length > 1) turns.at(-1)!.moves.push(key(id)); s = advance(s, a); }
+const card = process.env.CARD, only = process.env.ONLY?.split(",").map(Number), force: Tactic[] = card ? [{ say: "", source: "", lean: { ["put:" + card]: 16, ["use:" + card]: 16 } }] : [], never: Tactic[] = card ? [{ say: "", source: "", lean: { ["put:" + card]: -30 } }] : [];
+for (const t of turns.filter((x) => !only || only.includes(x.s.turn))) {
+  const less = t.moves.filter((m) => !(m.startsWith("play:") && t.s.players[me].hand.find((h) => h.instanceId === m.slice(5))?.cardNumber === card));
+  const legal = getLegalActions(t.s, me), k = knowledge(t.s, me, legal), w = listWeights(t.s.players[me === "p1" ? "p2" : "p1"].leaderCardNumber, k.seen), jobs = Array.from({ length: Number(worlds) }, (_, i) => i).filter((i) => i % of === sh), r: number[][] = []; let bad = 0;
+  await Promise.all(Array.from({ length: 16 }, async () => { for (let i; (i = jobs.shift()) !== undefined; ) try { const z = imagine(t.s, me, legal, `${seed}/${t.s.turn}/${i}`, k, w); r.push(await Promise.all([play(z, undefined, []), play(z, t.moves, []), ...(plan.length ? [play(z, t.moves, plan), play(z, undefined, plan)] : []), ...(card ? [play(z, less, [], never), play(z, undefined, [], force)] : [])])); } catch { bad++; } }));
+  process.stdout.write(JSON.stringify({ turn: t.s.turn, moves: t.moves.length, bad, r }) + "\n");
+}
+await new Promise((ok) => process.stdout.write("", ok)); process.exit(0);

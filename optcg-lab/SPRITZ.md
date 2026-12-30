@@ -34,3 +34,7 @@ Quando fermarsi: due prove per variante, ognuna con 15 partite diverse tenute fu
 **Esame di Spritz (19:15), 2.400 partite nuove, S2 contro G.** **+1,17** (−0,44 / +2,77), 81,9% contro 80,8%; l'esito cambia nel 16,8% delle partite. Passa la soglia di +1 scritta prima, ma non è dimostrato: l'intervallo comprende lo zero.
 
 **Esame degli altri gialli (19:33), 2.400 partite nuove, S2 contro G.** **+0,71** (−0,74 / +2,16), 42,8% contro 42,0%. La soglia era +1: **non passa**, gli altri Leader gialli restano con G. S2 può andare solo a Spritz, se regge le 200 partite con il pianificatore.
+
+**Controllo con il bot che pianifica i turni (20:51), 200 partite, S2 contro G.** **+3,0** (−2,0 / +8,0), 89,0% contro 86,0%. Non è peggiore: **S2 entra per Spritz** (b164), e solo per lui (`world/nets.json`). I pesi stanno sul sito in `nets/S2/`.
+
+**Accesa (20:55)**: nello sparring, quando si sfida Spritz, la pagina scarica `nets/S2/` e gioca con quella; tutti gli altri come prima (prova `page/net-page-test.mjs`). Nel mondo dei bot parte dal primo giro dopo che la chat del mondo ha preso i pesi.
