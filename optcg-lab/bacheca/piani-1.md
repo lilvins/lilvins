@@ -2,8 +2,8 @@
 
 **FINITO, 30 dicembre, 06:15 UTC.** 12 incroci, fasi A, C, D e G, 24 schede `.md` e 24 `.json` in `misure/piani/`. Restano alla principale E, F, il verdetto con la correzione e la pagina.
 
-- **Conferme**: 23 in fase D (`confirm`) e 14 in fase G, contro l'avversario col suo piano (`both.confirm`). Sopra lo zero da sole: EB05-010 contro OP14-001 (D +1,9, p 0,030; G +1,4, p 0,010) e OP17-039 contro OP18-021 (D +2,0, p 0,13; G +3,5, p 0,0145). Fatti i conti sulle sole 37 di questo gruppo, nessuna passa Benjamini-Hochberg al 5%: la più piccola dovrebbe stare sotto 0,0014.
-- **Suggerimento, non un criterio deciso prima**: OP17-039 contro OP18-021 ha avuto lo stesso piano (`linlin-kaido / incassare`) in D e in G, tutte e due le volte sopra lo zero. Se si vuole sapere se è vero serve una serie nuova più grande, scritta prima.
+- **Conferme**: 23 in fase D (`confirm`) e 14 in fase G, contro l'avversario col suo piano (`both.confirm`). Sopra lo zero da sole: EB05-010 contro OP14-001 (D +1,9, p 0,030; G +1,4, p 0,010) e OP17-039 contro OP18-021 (D +2,0, p 0,13; G +3,5, p 0,0145). Fatti i conti sulle sole 37 di questo gruppo, nessun miglioramento passa Benjamini-Hochberg al 5%. Passa solo un peggioramento: OP18-060 contro OP17-039, −4,8, p 0,0003.
+- **Suggerimento, non un criterio deciso prima**: OP17-039 contro OP18-021 ha avuto lo stesso piano (`linlin-kaido / incassare`) in D e in G, tutte e due le volte sopra lo zero. Quello che cambia davvero: OP17-048 al turno 7 da primo, dal 29 al 74% delle partite. Se si vuole sapere se è vero serve una serie nuova più grande, scritta prima.
 - **Dado con i due piani** (`both.start`, 2.000 partite per incrocio). Conviene cominciare, a tutti e due i mazzi: OP18-021–OP15-058, ST10-002–OP15-058, OP15-058–OP18-060, OP15-058–EB05-010, OP18-060–OP14-001, OP13-001–OP14-001, OP14-001–EB05-010. Conviene andare secondi: OP17-039–OP18-021, OP17-039–OP18-060, OP18-021–OP14-001. Uguale: OP17-039–EB05-010, ST10-002–OP14-001.
 - **`imbloccabile`** (OP17-039 contro OP18-060), rifatto con lo strumento corretto: −5,5 ±2,7.
 
