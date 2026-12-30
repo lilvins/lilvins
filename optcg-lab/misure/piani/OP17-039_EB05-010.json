@@ -1,0 +1,764 @@
+{
+ "hero": "OP17-039",
+ "foe": "EB05-010",
+ "base": {
+  "n": 1000,
+  "win": 47.1,
+  "first": 48.2,
+  "second": 46.0
+ },
+ "start": {
+  "go": "same",
+  "diff": 2.2,
+  "low": -3.4,
+  "high": 7.8
+ },
+ "keep": {
+  "first": "provato: cerca-OP17-049-primo. In mano pesano di più: Buckin (OP08-051) +14, Kyo (OP17-045) +13, Charlotte Linlin (OP17-049) +9; di meno: Newgate (OP17-040) -13, Kaido (OP17-042) -16 (±10 punti: solo un'indicazione)",
+  "second": "In mano pesano di più: Kyo (OP17-045) +16, There's No Authority in the World That Lasts Forever!!! (OP17-055) +9, Buckin (OP08-051) +8; di meno: Newgate (OP17-040) -8, Streusen (OP17-050) -9 (±10 punti: solo un'indicazione)"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 1: Streusen (OP17-050); turno 3: Kyo (OP17-045), poi Miss Buckingham Stussy (OP17-054), poi Streusen (OP17-050); turno 5: Charlotte Linlin (OP17-049), poi Captain John (OP17-044), poi Gloriosa (OP17-046); turno 7: Newgate (OP17-040), poi Shiki (OP17-048); turno 9: Newgate (OP17-040), poi Gloriosa (OP17-046), poi Miss Buckingham Stussy (OP17-054); turno 11: Gloriosa (OP17-046), poi Xebec (OP17-118), poi Shiki (OP17-048)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP17-050": 12
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-054": 9,
+       "put:OP17-050": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-044": 9,
+       "put:OP17-046": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-046": 9,
+       "put:OP17-054": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-118": 9,
+       "put:OP17-048": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "john-scudo. turno 5: Captain John (OP17-044), poi Charlotte Linlin (OP17-049); turno 7: Shiki (OP17-048), poi Newgate (OP17-040); turno 9: Captain John (OP17-044), poi Shiki (OP17-048)",
+    "plan": [
+     {
+      "say": "john-scudo",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "john-scudo",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "john-scudo",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ],
+    "trial": 4.5
+   },
+   {
+    "say": "shiki-presto. turno 3: Kyo (OP17-045), poi Don Marlon (OP17-052); turno 5: Charlotte Linlin (OP17-049), poi Captain John (OP17-044); turno 7: Shiki (OP17-048), poi Newgate (OP17-040); turno 9: Shiki (OP17-048), poi Newgate (OP17-040); turno 11: Xebec (OP17-118), poi Shiki (OP17-048)",
+    "plan": [
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-052": 9
+      }
+     },
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-044": 9
+      }
+     },
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ],
+    "trial": 3.0
+   }
+  ],
+  "say": "Kyo al 3, Linlin al 5, poi Shiki o Newgate. La rete cambia già quasi tutte le mani senza Kyo."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 2: Kyo (OP17-045); turno 4: Captain John (OP17-044), poi Kaido (OP17-042), poi Kyo (OP17-045); turno 6: Newgate (OP17-040), poi Charlotte Linlin (OP17-049); turno 8: Shiki (OP17-048), poi Newgate (OP17-040), poi Gloriosa (OP17-046); turno 10: Xebec (OP17-118), poi Gloriosa (OP17-046), poi Shiki (OP17-048); turno 12: Gloriosa (OP17-046), poi Miss Buckingham Stussy (OP17-054), poi Kaido (OP17-042)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9,
+       "put:OP17-045": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9,
+       "put:OP17-046": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-046": 9,
+       "put:OP17-048": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-054": 9,
+       "put:OP17-042": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "john-scudo. turno 4: Captain John (OP17-044), poi Kaido (OP17-042); turno 6: Newgate (OP17-040), poi Charlotte Linlin (OP17-049); turno 8: Shiki (OP17-048), poi Newgate (OP17-040)",
+    "plan": [
+     {
+      "say": "john-scudo",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "john-scudo",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "john-scudo",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     }
+    ],
+    "trial": -1.0
+   },
+   {
+    "say": "shiki-presto. turno 2: Kyo (OP17-045), poi Streusen (OP17-050); turno 4: Captain John (OP17-044), poi Kaido (OP17-042); turno 6: Charlotte Linlin (OP17-049), poi Newgate (OP17-040); turno 8: Shiki (OP17-048), poi Newgate (OP17-040); turno 10: Xebec (OP17-118), poi Shiki (OP17-048)",
+    "plan": [
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
+      }
+     },
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "shiki-presto",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ],
+    "trial": -4.5
+   }
+  ],
+  "say": "Kyo al 2, John o Kaido al 4, Newgate al 6, Shiki all'8: con Shiki entro l'8 si vince il 55%, senza il 38%."
+ },
+ "strategy": "Incrocio quasi pari. Cercare Linlin da primo e lasciar stare le Vite di Robin nei primi turni da secondo sembravano utili in prova, ma non reggono nelle partite nuove. Correre sul Leader va peggio (−5) e non scartare mai Shiki e Rocks da 10 anche (−4).",
+ "tried": [
+  {
+   "name": "shiki-presto",
+   "why": "I corpi di Robin si fermano a 6000 fino al turno 10: Shiki ne batte uno appena entra, e un altro ogni turno",
+   "n": 400,
+   "diff": -0.8,
+   "low": -6.2,
+   "high": 4.7,
+   "first": {
+    "diff": 3.0,
+    "low": -5.0,
+    "high": 11.0
+   },
+   "second": {
+    "diff": -4.5,
+    "low": -11.8,
+    "high": 2.8
+   }
+  },
+  {
+   "name": "john-scudo",
+   "why": "Robin riattiva un Personaggio da 6000 e attacca due volte: John piegato la obbliga ad attaccare lui e protegge le Vite",
+   "n": 400,
+   "diff": 1.8,
+   "low": -3.4,
+   "high": 6.9,
+   "first": {
+    "diff": 4.5,
+    "low": -2.6,
+    "high": 11.6
+   },
+   "second": {
+    "diff": -1.0,
+    "low": -7.9,
+    "high": 5.9
+   }
+  },
+  {
+   "name": "vite-chiuse",
+   "why": "Le Vite di Robin sono piene di Trigger: finché ne ha 3 non dargliele nei primi turni, prima il campo",
+   "n": 400,
+   "diff": 1.8,
+   "low": -2.4,
+   "high": 5.9,
+   "first": {
+    "diff": 0.0,
+    "low": -5.0,
+    "high": 5.0
+   },
+   "second": {
+    "diff": 3.5,
+    "low": -2.9,
+    "high": 9.9
+   }
+  },
+  {
+   "name": "correre",
+   "why": "Robin rimette Vite ogni turno: a partita lunga vince lei, quindi si va sul Leader da subito",
+   "n": 400,
+   "diff": -5.0,
+   "low": -10.3,
+   "high": 0.3,
+   "first": {
+    "diff": -6.5,
+    "low": -14.1,
+    "high": 1.1
+   },
+   "second": {
+    "diff": -3.5,
+    "low": -10.8,
+    "high": 3.8
+   }
+  },
+  {
+   "name": "custodire",
+   "why": "Rocks da 10 e Shiki chiudono la partita: non si scartano mai per le abilità",
+   "n": 400,
+   "diff": -4.0,
+   "low": -6.6,
+   "high": -1.4,
+   "first": {
+    "diff": -4.0,
+    "low": -7.6,
+    "high": -0.4
+   },
+   "second": {
+    "diff": -4.0,
+    "low": -8.1,
+    "high": 0.1
+   }
+  },
+  {
+   "name": "tieni-kyo",
+   "why": "Kyo al secondo turno pesca, attacca e salva un pezzo: si cambia la mano che non ce l'ha",
+   "n": 400,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-OP17-049-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP17-049 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": 3.0,
+   "low": -0.5,
+   "high": 6.5,
+   "first": {
+    "diff": 6.0,
+    "low": -1.0,
+    "high": 13.0
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-OP17-045-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP17-045 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-OP08-051-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP08-051 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": 1.0,
+   "low": -2.3,
+   "high": 4.3,
+   "first": {
+    "diff": 2.0,
+    "low": -4.5,
+    "high": 8.5
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-OP17-048-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP17-048 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": 0.0,
+   "low": -3.9,
+   "high": 3.9,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": 0.0,
+    "low": -7.9,
+    "high": 7.9
+   }
+  },
+  {
+   "name": "cerca-OP17-045-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP17-045 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ ],
+ "confirm": {
+  "name": "cerca-OP17-049-primo / vite-chiuse",
+  "n": 1000,
+  "diff": -0.9,
+  "low": -3.7,
+  "high": 1.9,
+  "p": 0.534,
+  "first": {
+   "diff": -0.6,
+   "low": -5.1,
+   "high": 3.9,
+   "win": 47.6
+  },
+  "second": {
+   "diff": -1.2,
+   "low": -4.8,
+   "high": 2.4,
+   "win": 45.8
+  }
+ },
+ "state": "conferma",
+ "plan": [
+  {
+   "say": "look for OP17-049, the card that decides this pairing",
+   "source": "cardini",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "EB05-010",
+    "second": false
+   },
+   "keep": [
+    "OP17-049"
+   ],
+   "lean": {
+    "take:OP17-049": 9
+   }
+  },
+  {
+   "say": "and play it as soon as it can be",
+   "source": "cardini",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "EB05-010",
+    "second": false,
+    "turnMax": 5
+   },
+   "lean": {
+    "put:OP17-049": 9
+   }
+  },
+  {
+   "say": "vite-chiuse",
+   "source": "piani",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "EB05-010",
+    "foeLife": 3,
+    "turnMax": 6,
+    "second": true
+   },
+   "lean": {
+    "face": -3,
+    "board": 2
+   }
+  }
+ ],
+ "seeds": {
+  "base": "d2099745a2409cfd",
+  "conferma": "368e5d2456d7f760",
+  "prova": "cb17dc7fdbab9cea"
+ },
+ "rules": "cda6b02",
+ "net": "sito 591e8563, kit/net"
+}

@@ -48,8 +48,8 @@ export async function follow(net: Player, s: GameState, a: LegalAction, viewer: 
     if (s.phase === "finished") { if (seen) Object.assign(seen, describe(s, viewer)); return s.winner === null ? 0 : s.winner === viewer ? 1 : -1; }
     const mine = s.activePlayer === viewer, { d, off } = offers(s, net, mine ? own : theirs);
     if (!d) { s = step(s, off[0]!); continue; }
-    const r = await net.score(d);
-    if (s.turn >= stop || n >= cap) { counts.leaves++; if (seen) Object.assign(seen, describe(s, viewer)); return mine ? r.value : -r.value; }
+    const end = s.turn >= stop || n >= cap, r = await ((end && net.eye) || net).score(d);
+    if (end) { counts.leaves++; if (seen) Object.assign(seen, describe(s, viewer)); return mine ? r.value : -r.value; }
     let b = 0; r.probs.forEach((p, i) => { if (p > r.probs[b]!) b = i; });
     s = step(s, off[b]!);
   }

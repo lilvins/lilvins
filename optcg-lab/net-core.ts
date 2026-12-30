@@ -6,7 +6,7 @@ import { opponentPrior, type HandModel } from "./imagine.js";
 
 export interface Score { probs: Float32Array; value: number; /** what the last layer says of the position (not with ONNX) */ feat?: Float32Array }
 /** Whatever can answer for the network. */
-export interface Player { readonly rows: Map<string, number>; /** how to guess the opponent's hand, where hands.py has been run for this network */ hands?: HandModel | undefined; score(d: CompactDecision): Promise<Score> }
+export interface Player { readonly rows: Map<string, number>; /** how to guess the opponent's hand, where hands.py has been run for this network */ hands?: HandModel | undefined; /** another network that says who is winning at the end of a line played ahead (occhio.py); without it, this one does */ eye?: Player | undefined; score(d: CompactDecision): Promise<Score> }
 /** What the network is shown: open-optcg's encoding, with the opponent's likely list taken from field.json. */
 export const look = (o: GameObservation, offered: readonly LegalAction[], rows: Map<string, number>, ownDeck?: Record<string, number>): CompactDecision => compactDecision(o, offered as any, rows, { ...(ownDeck ? { ownDeck } : {}), opponentPrior });
 /** The moves worth choosing among and what the network is shown of them. Moves that are the same one twice (either of two equal cards, any of several DON!!) are one choice: left apart, each copy would have a chance of its own. */

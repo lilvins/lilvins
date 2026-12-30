@@ -1,0 +1,941 @@
+{
+ "hero": "OP14-001",
+ "foe": "OP17-039",
+ "base": {
+  "n": 1000,
+  "win": 32.9,
+  "first": 39.4,
+  "second": 26.4
+ },
+ "start": {
+  "go": "first",
+  "diff": 13.7,
+  "low": 9.9,
+  "high": 17.5,
+  "n": 2000,
+  "win": 33.1,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": 13.0,
+   "low": 7.6,
+   "high": 18.4
+  }
+ },
+ "keep": {
+  "first": "nessuna carta si stacca dalle altre: tieni come oggi; vale meno con OP17-016",
+  "second": "tieni la mano con OP18-011, EB05-001; vale meno con OP17-016"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP14-013 (51%) → OP14-002 (40%) → EB05-001 + OP14-002 + PRB02-003 (12%) → EB05-001 (19%) → OP14-009 (62%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-011 al primo o secondo turno, poi EB05-001. T3: OP18-011 o OP14-002 → T5: EB05-001",
+    "plan": [
+     {
+      "say": "18-011 al primo o secondo turno, poi EB05-001",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-011": 12,
+       "put:OP14-002": 9
+      }
+     },
+     {
+      "say": "18-011 al primo o secondo turno, poi EB05-001",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     }
+    ],
+    "diff": -2.5,
+    "low": -5.4,
+    "high": 0.4,
+    "n": 200,
+    "entered": false
+   },
+   {
+    "say": "OP14-013, OP14-002, EB05-001 due volte, poi OP14-009. T1: OP14-013 → T3: OP14-002 o OP18-011 → T5: EB05-001 → T7: EB05-001 o OP14-015 → T9: OP14-009 → T11: OP17-005 o OP14-009",
+    "plan": [
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-013": 12
+      }
+     },
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:OP18-011": 9
+      }
+     },
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-015": 9
+      }
+     },
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-009": 12
+      }
+     },
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:OP14-009": 9
+      }
+     }
+    ],
+    "diff": -6.5,
+    "low": -11.3,
+    "high": -1.7,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "OP15-009 in campo insieme a EB05-001. Perché: con OP15-009 in campo la rimozione di Rocks costa solo 2000 al Leader per un turno",
+  "today": [
+   [
+    [
+     "OP14-013",
+     51,
+     43
+    ],
+    [
+     "niente",
+     39,
+     33
+    ],
+    [
+     "OP14-010",
+     6,
+     46
+    ]
+   ],
+   [
+    [
+     "OP14-002",
+     40,
+     43
+    ],
+    [
+     "niente",
+     23,
+     30
+    ],
+    [
+     "OP14-013",
+     11,
+     45
+    ]
+   ],
+   [
+    [
+     "EB05-001 + OP14-002 + PRB02-003",
+     12,
+     53
+    ],
+    [
+     "EB05-001 + OP14-002 + OP14-002",
+     8,
+     46
+    ],
+    [
+     "EB05-001 + OP14-002 + OP14-013",
+     7,
+     53
+    ]
+   ],
+   [
+    [
+     "EB05-001",
+     19,
+     44
+    ],
+    [
+     "OP14-015",
+     9,
+     34
+    ],
+    [
+     "EB05-001 + OP14-013",
+     9,
+     57
+    ]
+   ],
+   [
+    [
+     "OP14-009",
+     62,
+     46
+    ],
+    [
+     "EB05-001 + OP14-013",
+     6,
+     24
+    ],
+    [
+     "EB05-001 + OP14-002 + PRB02-003",
+     3,
+     33
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP14-013 (41%) → OP14-002 (42%) → EB05-001 + OP14-002 + PRB02-003 (12%) → EB05-001 (23%) → OP14-009 (34%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-011 al primo o secondo turno, poi EB05-001. T2: OP18-011 o OP14-013 → T4: OP18-011 o OP14-002 → T6: EB05-001",
+    "plan": [
+     {
+      "say": "18-011 al primo o secondo turno, poi EB05-001",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-011": 12,
+       "put:OP14-013": 9
+      }
+     },
+     {
+      "say": "18-011 al primo o secondo turno, poi EB05-001",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-011": 12,
+       "put:OP14-002": 9
+      }
+     },
+     {
+      "say": "18-011 al primo o secondo turno, poi EB05-001",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     }
+    ],
+    "diff": 0.0,
+    "low": -2.8,
+    "high": 2.8,
+    "n": 200,
+    "entered": false
+   },
+   {
+    "say": "OP14-013, OP14-002, EB05-001 due volte, poi OP14-009. T2: OP14-013 o OP18-011 → T4: OP14-002 o PRB02-003 → T6: EB05-001 → T8: EB05-001 o OP14-015 → T10: OP14-009",
+    "plan": [
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-013": 12,
+       "put:OP18-011": 9
+      }
+     },
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-015": 9
+      }
+     },
+     {
+      "say": "14-013, 14-002, EB05-001 due volte, poi 14-009",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP14-009": 12
+      }
+     }
+    ],
+    "diff": -0.5,
+    "low": -5.0,
+    "high": 4.0,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "OP15-009 in campo insieme a EB05-001. Perché: con OP15-009 in campo la rimozione di Rocks costa solo 2000 al Leader per un turno",
+  "today": [
+   [
+    [
+     "OP14-013",
+     41,
+     25
+    ],
+    [
+     "niente",
+     16,
+     31
+    ],
+    [
+     "OP14-013 + OP14-013",
+     9,
+     24
+    ]
+   ],
+   [
+    [
+     "OP14-002",
+     42,
+     24
+    ],
+    [
+     "PRB02-003",
+     12,
+     19
+    ],
+    [
+     "OP14-002 + OP14-013",
+     11,
+     33
+    ]
+   ],
+   [
+    [
+     "EB05-001 + OP14-002 + PRB02-003",
+     12,
+     42
+    ],
+    [
+     "EB05-001 + PRB02-003 + PRB02-003",
+     8,
+     22
+    ],
+    [
+     "EB05-001 + OP14-002 + OP14-002",
+     6,
+     25
+    ]
+   ],
+   [
+    [
+     "EB05-001",
+     23,
+     28
+    ],
+    [
+     "EB05-001 + OP14-013",
+     10,
+     27
+    ],
+    [
+     "EB05-001 + PRB02-003",
+     8,
+     28
+    ]
+   ],
+   [
+    [
+     "OP14-009",
+     34,
+     32
+    ],
+    [
+     "OP14-009 + OP14-013",
+     18,
+     36
+    ],
+    [
+     "OP17-005",
+     5,
+     12
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "15-009 in campo insieme a EB05-001",
+   "source": "piani-3",
+   "when": {
+    "leader": "OP14-001",
+    "foe": "OP17-039",
+    "turnMin": 5,
+    "turnMax": 9
+   },
+   "lean": {
+    "put:OP15-009": 8
+   }
+  }
+ ],
+ "against": [
+  "tieni-17-046",
+  "cerca-OP17-040-secondo"
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "EB05-001 pesca 2 e mette due corpi: due volte di fila fa più carte di quante Rocks ne tolga",
+   "say": "OP14-013, OP14-002, EB05-001 due volte, poi OP14-009",
+   "against": null,
+   "n": 400,
+   "diff": -3.5,
+   "low": -6.8,
+   "high": -0.2,
+   "p": 0.03741,
+   "first": {
+    "n": 200,
+    "diff": -6.5,
+    "low": -11.3,
+    "high": -1.7,
+    "p": 0.00833
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -5.0,
+    "high": 4.0,
+    "p": 0.82766
+   },
+   "entered": "OP14-013@1 45/45; OP14-002@3 52/29; OP18-011@3 9/10; EB05-001@5 72/79; EB05-001@7 67/63; OP14-015@7 11/11; OP14-009@9 75/48; OP17-005@11 64/26; OP14-009@11 22/24; OP14-013@2 55/55; OP18-011@2 11/8; OP14-002@4 59/60; PRB02-003@4 30/16; EB05-001@6 84/84; EB05-001@8 70/74; OP14-015@8 17/11; OP14-009@10 85/35",
+   "valid": true
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "OP18-011 in difesa è un bloccante da 6000 per 2 DON!!: Rocks deve spendere OP17-046 su di lei e non su EB05-001",
+   "say": "OP18-011 al primo o secondo turno, poi EB05-001",
+   "against": null,
+   "n": 400,
+   "diff": -1.2,
+   "low": -3.3,
+   "high": 0.8,
+   "p": 0.2247,
+   "first": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -5.4,
+    "high": 0.4,
+    "p": 0.0941
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -2.8,
+    "high": 2.8,
+    "p": 1.0
+   },
+   "entered": "OP18-011@3 4/7; OP14-002@3 96/22; EB05-001@5 48/70; OP18-011@2 15/0; OP14-013@2 61/67; OP18-011@4 12/12; OP14-002@4 82/85; EB05-001@6 85/85",
+   "valid": false
+  },
+  {
+   "name": "scudo-15-009",
+   "round": "prova",
+   "why": "Con OP15-009 in campo la rimozione di Rocks costa solo 2000 al Leader per un turno",
+   "say": "OP15-009 in campo insieme a EB05-001",
+   "against": null,
+   "n": 400,
+   "diff": 1.5,
+   "low": -1.4,
+   "high": 4.4,
+   "p": 0.30341,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -3.6,
+    "high": 4.6,
+    "p": 0.80881
+   },
+   "second": {
+    "n": 200,
+    "diff": 2.5,
+    "low": -1.0,
+    "high": 6.0,
+    "p": 0.16454
+   },
+   "entered": "OP15-009@5-9 100/4",
+   "valid": true
+  },
+  {
+   "name": "corri-14-015",
+   "round": "prova",
+   "why": "OP14-015 attacca subito a 8000: OP17-054 e OP17-046 non hanno il tempo di fermarlo",
+   "say": "OP14-015 appena ci sono 7 DON!!",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -1.7,
+   "high": 0.7,
+   "p": 0.41461,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -2.0,
+    "high": 2.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -2.4,
+    "high": 0.4,
+    "p": 0.15625
+   },
+   "entered": "OP14-015@7-9 100/29",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Tutta la curva passa da EB05-001: o c'è o c'è chi la cerca",
+   "say": "Da primo tieni solo mani con una fra OP14-013 EB05-001; da secondo con una fra OP14-013 EB05-001 OP18-011",
+   "against": null,
+   "n": 400,
+   "diff": -0.8,
+   "low": -2.2,
+   "high": 0.7,
+   "p": 0.31731,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -1.2,
+    "high": 2.2,
+    "p": 0.56435
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -4.4,
+    "high": 0.4,
+    "p": 0.10103
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "I corpi di Rocks sono troppo grandi per scambiarli: meglio le Vite",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -6.2,
+   "low": -11.7,
+   "high": -0.8,
+   "p": 0.02389,
+   "first": {
+    "n": 200,
+    "diff": -9.5,
+    "low": -17.4,
+    "high": -1.6,
+    "p": 0.01891
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -9.9,
+    "high": 3.9,
+    "p": 0.39648
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "OP17-048 e OP17-040 girati sono battibili con lo scambio di potenza",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": -3.0,
+   "low": -7.4,
+   "high": 1.4,
+   "p": 0.17884,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -8.2,
+    "high": 5.2,
+    "p": 0.66232
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -9.8,
+    "high": 0.8,
+    "p": 0.09318
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "difendi",
+   "round": "prova",
+   "why": "Rocks fa pochi attacchi: difendere costa poche carte",
+   "say": "Spendi counter e bloccanti più volentieri",
+   "against": null,
+   "n": 400,
+   "diff": -5.8,
+   "low": -10.1,
+   "high": -1.4,
+   "p": 0.00955,
+   "first": {
+    "n": 200,
+    "diff": -7.5,
+    "low": -13.5,
+    "high": -1.5,
+    "p": 0.01505
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -10.6,
+    "high": 2.6,
+    "p": 0.23772
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-EB05-001-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 42%, senza il 8%, e oggi arriva solo nel 92% delle partite",
+   "say": "Da primo cerca EB05-001 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -2.6,
+   "high": 1.6,
+   "p": 0.63801,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -5.2,
+    "high": 3.2,
+    "p": 0.63801
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP14-002-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 42%, senza il 26%, e oggi arriva solo nel 84% delle partite",
+   "say": "Da primo cerca OP14-002 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -3.0,
+   "low": -6.7,
+   "high": 0.7,
+   "p": 0.11375,
+   "first": {
+    "n": 200,
+    "diff": -6.0,
+    "low": -13.4,
+    "high": 1.4,
+    "p": 0.11375
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-EB05-001-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 28%, senza il 9%, e oggi arriva solo nel 91% delle partite",
+   "say": "Da secondo cerca EB05-001 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -0.2,
+   "low": -1.9,
+   "high": 1.4,
+   "p": 0.76355,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -3.8,
+    "high": 2.8,
+    "p": 0.76355
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "scudo-15-009",
+   "round": "giro2",
+   "why": "Con OP15-009 in campo la rimozione di Rocks costa solo 2000 al Leader per un turno",
+   "against": [
+    "tieni-17-046",
+    "cerca-OP17-045-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.5,
+   "low": -2.5,
+   "high": 3.5,
+   "p": 0.74588
+  },
+  {
+   "name": "scudo-15-009",
+   "round": "giro2",
+   "why": "Con OP15-009 in campo la rimozione di Rocks costa solo 2000 al Leader per un turno",
+   "against": [
+    "tieni-17-046",
+    "cerca-OP17-045-secondo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 1.5,
+   "low": -1.2,
+   "high": 4.2,
+   "p": 0.2732
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "Tutta la curva passa da EB05-001: o c'è o c'è chi la cerca",
+   "against": [
+    "tieni-17-046",
+    "cerca-OP17-045-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.2,
+   "low": -0.8,
+   "high": 1.3,
+   "p": 0.65504
+  },
+  {
+   "name": "scudo-15-009",
+   "round": "giro3",
+   "why": "Con OP15-009 in campo la rimozione di Rocks costa solo 2000 al Leader per un turno",
+   "against": [
+    "tieni-17-046",
+    "cerca-OP17-040-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 2.5,
+   "low": -0.5,
+   "high": 5.5,
+   "p": 0.10405
+  },
+  {
+   "name": "scudo-15-009",
+   "round": "giro3",
+   "why": "Con OP15-009 in campo la rimozione di Rocks costa solo 2000 al Leader per un turno",
+   "against": [
+    "tieni-17-046",
+    "cerca-OP17-040-secondo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 1.5,
+   "low": -0.9,
+   "high": 3.9,
+   "p": 0.22038
+  },
+  {
+   "name": "mano",
+   "round": "giro3",
+   "why": "Tutta la curva passa da EB05-001: o c'è o c'è chi la cerca",
+   "against": [
+    "tieni-17-046",
+    "cerca-OP17-040-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.8,
+   "low": -1.8,
+   "high": 0.3,
+   "p": 0.17928
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": "scudo-15-009",
+   "second": "scudo-15-009"
+  },
+  "n": 1000,
+  "diff": 1.8,
+  "low": 0.5,
+  "high": 3.1,
+  "p": 0.00631
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-bbc7393b9cf2",
+  "giro2": "p3-giro2-6cd0c1a8f3d2",
+  "giro3": "p3-giro3-5679c72d8fce",
+  "conferma": "p3-conferma-90c07012df30",
+  "base": "p3-base-8002d88b7634"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {
+   "OP15-009": 73
+  },
+  "theirs": {}
+ }
+}
