@@ -783,7 +783,8 @@
    "low": -2.5,
    "high": 2.5,
    "win": 39.6
-  }
+  },
+  "enters": []
  },
  "state": "conferma",
  "plan": [

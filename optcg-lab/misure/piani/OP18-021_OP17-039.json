@@ -619,7 +619,23 @@
    "low": -4.3,
    "high": 0.3,
    "win": 48.0
-  }
+  },
+  "enters": [
+   {
+    "second": true,
+    "turn": 2,
+    "card": "OP18-061",
+    "today": 51,
+    "plan": 51
+   },
+   {
+    "second": true,
+    "turn": 4,
+    "card": "PRB02-005",
+    "today": 28,
+    "plan": 32
+   }
+  ]
  },
  "state": "conferma",
  "plan": [

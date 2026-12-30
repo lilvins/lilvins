@@ -20,7 +20,7 @@
  "first": {
   "curves": [
    {
-    "say": "gioco di oggi. turno 1: Saint Gunko (OP18-084), poi Abyss Pentagram (OP18-097); turno 3: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084); turno 5: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 7: Saint Shamrock (OP18-119), poi Saint Sommers (OP18-088), poi Saint Killingham (OP18-083); turno 9: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064), poi Saint Shamrock (OP18-119); turno 11: Saint Killingham (OP18-064), poi Saint Gunko (OP18-065), poi Saint Killingham (OP18-083)",
+    "say": "gioco di oggi. turno 1: Saint Gunko (OP18-084), poi Abyss Pentagram (OP18-097); turno 3: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084); turno 5: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 7: Saint Shamrock (OP18-119), poi Saint Sommers (OP18-088), poi Saint Killingham (OP18-083); turno 9: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064), poi Saint Shamrock (OP18-119); turno 11: Saint Killingham (OP18-064), poi Saint Gunko (OP18-065), poi Sleeptids (OP18-093)",
     "plan": [
      {
       "say": "gioco di oggi",
@@ -113,7 +113,7 @@
       "lean": {
        "put:OP18-064": 12,
        "put:OP18-065": 9,
-       "put:OP18-083": 6
+       "put:OP18-093": 6
       }
      }
     ]
@@ -265,7 +265,7 @@
  "second": {
   "curves": [
    {
-    "say": "gioco di oggi. turno 2: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084), poi Cerberus (OP18-085); turno 4: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 6: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 8: Saint Shamrock (OP18-119), poi Saint Killingham (OP18-083), poi Sleeptids (OP18-093); turno 10: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064), poi Saint Killingham (OP18-083); turno 12: Sleeptids (OP18-093), poi Saint Killingham (OP18-064), poi Saint Killingham (OP18-083)",
+    "say": "gioco di oggi. turno 2: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084), poi Cerberus (OP18-085); turno 4: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 6: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 8: Saint Shamrock (OP18-119), poi Saint Killingham (OP18-083), poi Sleeptids (OP18-093); turno 10: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064), poi Sleeptids (OP18-093); turno 12: Sleeptids (OP18-093), poi Saint Killingham (OP18-064), poi Saint Killingham (OP18-083)",
     "plan": [
      {
       "say": "gioco di oggi",
@@ -344,7 +344,7 @@
       "lean": {
        "put:OP18-065": 12,
        "put:OP18-064": 9,
-       "put:OP18-083": 6
+       "put:OP18-093": 6
       }
      },
      {
@@ -782,7 +782,8 @@
    "low": 0.0,
    "high": 0.0,
    "win": 49.2
-  }
+  },
+  "enters": []
  },
  "state": "conferma",
  "plan": [

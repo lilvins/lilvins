@@ -800,7 +800,8 @@
    "low": -13.0,
    "high": -4.2,
    "win": 41.8
-  }
+  },
+  "enters": []
  },
  "state": "conferma",
  "plan": [

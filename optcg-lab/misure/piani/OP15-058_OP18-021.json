@@ -567,7 +567,30 @@
    "low": 0.0,
    "high": 0.0,
    "win": 13.0
-  }
+  },
+  "enters": [
+   {
+    "second": false,
+    "turn": 3,
+    "card": "OP15-067",
+    "today": 29,
+    "plan": 39
+   },
+   {
+    "second": false,
+    "turn": 5,
+    "card": "OP15-118",
+    "today": 55,
+    "plan": 55
+   },
+   {
+    "second": false,
+    "turn": 7,
+    "card": "OP15-118",
+    "today": 63,
+    "plan": 63
+   }
+  ]
  },
  "state": "conferma",
  "plan": [

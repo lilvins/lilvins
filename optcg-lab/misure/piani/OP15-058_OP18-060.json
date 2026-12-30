@@ -601,7 +601,58 @@
    "low": -0.8,
    "high": 2.4,
    "win": 24.4
-  }
+  },
+  "enters": [
+   {
+    "second": false,
+    "turn": 3,
+    "card": "OP15-067",
+    "today": 29,
+    "plan": 41
+   },
+   {
+    "second": false,
+    "turn": 5,
+    "card": "OP15-118",
+    "today": 65,
+    "plan": 65
+   },
+   {
+    "second": false,
+    "turn": 7,
+    "card": "OP15-118",
+    "today": 56,
+    "plan": 57
+   },
+   {
+    "second": false,
+    "turn": 9,
+    "card": "OP15-118",
+    "today": 35,
+    "plan": 47
+   },
+   {
+    "second": true,
+    "turn": 2,
+    "card": "OP12-071",
+    "today": 49,
+    "plan": 49
+   },
+   {
+    "second": true,
+    "turn": 6,
+    "card": "OP15-118",
+    "today": 75,
+    "plan": 75
+   },
+   {
+    "second": true,
+    "turn": 8,
+    "card": "OP15-118",
+    "today": 62,
+    "plan": 65
+   }
+  ]
  },
  "state": "conferma",
  "plan": [

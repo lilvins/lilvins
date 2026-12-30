@@ -700,7 +700,8 @@
    "low": -3.9,
    "high": 1.9,
    "win": 59.8
-  }
+  },
+  "enters": []
  },
  "state": "conferma",
  "plan": [
