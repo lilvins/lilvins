@@ -17,7 +17,7 @@ Gli strumenti di `claude/vigilant-fermat-bzr44n` (`menu.ts`, `prova.ts`, `posizi
 
 | # | Piano | Scheda | Idee provate | Stato |
 |---|---|---|---|---|
-| 1 | ST10-002 contro OP18-021: 6000 ai primi tre turni, poi la curva, solo il Leader | [ST10-002_OP18-021](ST10-002_OP18-021.md) | 11 su 14.000 partite, più lo sviluppo | sospeso: −19,9 col bot veloce, ma la combo con OP05-119 non era giocata, da rifare |
+| 1 | ST10-002 contro OP18-021: 6000 ai primi tre turni, poi la curva, solo il Leader | [ST10-002_OP18-021](ST10-002_OP18-021.md) | 15 su 19.000 partite, più lo sviluppo | sospeso: −19,9 col bot veloce, ma la combo con OP05-119 non era giocata, da rifare |
 
 ## Perché il bot non l'aveva trovato
 
