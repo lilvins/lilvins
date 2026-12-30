@@ -1,0 +1,221 @@
+{
+ "hero": "ST10-002",
+ "foe": "EB05-010",
+ "base": {
+  "n": 1000,
+  "win": 69.0,
+  "first": 64.8,
+  "second": 73.2
+ },
+ "start": {
+  "go": "second",
+  "diff": -8.4,
+  "low": -13.8,
+  "high": -3.0
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -8.4,
+  "low": -13.8,
+  "high": -3.0
+ },
+ "plansBoth": null,
+ "keep": {
+  "first": "In mano vince di più con OP15-078 (+9 ±8); di meno con EB01-061 (-10 ±9).",
+  "second": "In mano vince di più con EB04-002 (+10 ±8), EB04-007 (+9 ±8); di meno con OP05-067 (-12 ±11)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: ST31-005 (48%, vince 63%); turno 3: OP17-074 (32%, vince 59%); turno 5: EB01-061 (19%, vince 58%); turno 7: EB04-007 (67%, vince 67%); turno 9: EB04-007 (27%, vince 61%); turno 11: EB04-007 (36%, vince 71%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP01-016 (25%, vince 69%); turno 3: niente (10%, vince 63%); turno 5: niente (14%, vince 68%); turno 7: EB04-007+OP01-016 (7%, vince 65%); turno 9: P-107 (24%, vince 75%); turno 11: EB05-033+OP05-119 (8%, vince 68%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: niente (14%, vince 54%); turno 3: OP05-067 (9%, vince 62%); turno 5: OP17-074 (7%, vince 51%); turno 7: EB04-007+ST31-005 (6%, vince 64%); turno 9: EB04-007+ST31-005 (8%, vince 66%); turno 11: EB04-007+ST31-005 (7%, vince 56%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Vai secondo e gioca come oggi: vinci circa il 69% e nessuno dei sette piani provati aggiunge qualcosa. OP01-016 e ST31-005 all'inizio, rampa se arriva, EB04-007 al terzo turno, poi P-107 o il turno doppio. Forzare il turno doppio, la rampa o P-107 costa da 3 a 8 punti a seconda del giro."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP01-016+ST31-005 (39%, vince 76%); turno 4: EB01-061 (19%, vince 74%); turno 6: EB04-007 (63%, vince 82%); turno 8: EB04-007 (32%, vince 68%); turno 10: EB04-007 (37%, vince 72%); turno 12: EB04-007 (31%, vince 72%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (12%, vince 48%); turno 4: OP17-074 (10%, vince 69%); turno 6: niente (15%, vince 68%); turno 8: P-107 (19%, vince 87%); turno 10: EB05-033+OP05-119 (19%, vince 91%); turno 12: EB05-033+OP05-119 (16%, vince 90%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB04-002+ST31-005 (11%, vince 82%); turno 4: EB01-061+OP01-016 (10%, vince 77%); turno 8: EB04-007+ST31-005 (10%, vince 76%); turno 10: P-107 (11%, vince 80%); turno 12: OP05-119 (8%, vince 67%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Vai secondo e gioca come oggi: vinci circa il 69% e nessuno dei sette piani provati aggiunge qualcosa. OP01-016 e ST31-005 all'inizio, rampa se arriva, EB04-007 al terzo turno, poi P-107 o il turno doppio. Forzare il turno doppio, la rampa o P-107 costa da 3 a 8 punti a seconda del giro."
+ },
+ "tried": [
+  {
+   "name": "combo-intera",
+   "n": 400,
+   "changed": 81,
+   "diff": -2.8,
+   "low": -7.0,
+   "high": 1.5,
+   "p": 0.209,
+   "why": "OP05-119 con EB05-033 in mano vinceva dall'83 al 90%, senza molto meno: aspettare l'altro pezzo, e giocarli appena ci sono tutti e due"
+  },
+  {
+   "name": "rampa",
+   "n": 400,
+   "changed": 92,
+   "diff": -3.8,
+   "low": -8.0,
+   "high": 0.5,
+   "p": 0.0817,
+   "why": "EB01-061 da secondo e OP17-074 da primo portano EB04-007 un turno prima; Robin si rimette Vite e gioca Trigger gratis, quindi servono corpi che vincano ogni scontro"
+  },
+  {
+   "name": "roger",
+   "n": 400,
+   "changed": 98,
+   "diff": -3.2,
+   "low": -8.0,
+   "high": 1.5,
+   "p": 0.181,
+   "why": "P-107 da 10000 e il Leader a 8000 per il turno avversario: chiede troppi counter a chi ha corpi da 6000"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -3.0,
+   "low": -7.5,
+   "high": 1.5,
+   "p": 0.195,
+   "why": "Robin si rimette Vite e gioca Trigger gratis: battere i Personaggi non serve, meglio le Vite"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 99,
+   "diff": -4.2,
+   "low": -8.3,
+   "high": -0.2,
+   "p": 0.0391,
+   "why": "Il contrario della corsa: EB04-007 da 9000 vince ogni scontro, un campo vuoto non attacca e il turno doppio chiude"
+  },
+  {
+   "name": "cerca-EB04-007-secondo",
+   "n": 400,
+   "changed": 38,
+   "diff": -1.2,
+   "low": -4.1,
+   "high": 1.6,
+   "p": 0.384,
+   "why": "EB04-007 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-P-107-secondo",
+   "n": 400,
+   "changed": 36,
+   "diff": -3.0,
+   "low": -6.4,
+   "high": 0.4,
+   "p": 0.0882,
+   "why": "P-107 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-EB04-007-secondo",
+    -1.2
+   ],
+   [
+    "combo-intera",
+    -2.8
+   ],
+   [
+    "corsa",
+    -3.0
+   ],
+   [
+    "cerca-P-107-secondo",
+    -3.0
+   ],
+   [
+    "roger",
+    -3.2
+   ],
+   [
+    "rampa",
+    -3.8
+   ],
+   [
+    "pulisci",
+    -4.2
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "law",
+   "mine": [
+    [
+     "cerca-EB04-007-secondo",
+     0.2
+    ],
+    [
+     "corsa",
+     -2.5
+    ],
+    [
+     "combo-intera",
+     -7.2
+    ]
+   ]
+  },
+  "best2": "cerca-EB04-007-secondo",
+  "round3": {
+   "theirs": "cerca-OP17-112-secondo",
+   "mine": [
+    [
+     "cerca-EB04-007-secondo",
+     -1.5
+    ],
+    [
+     "combo-intera",
+     -8.0
+    ],
+    [
+     "corsa",
+     -8.5
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "confirm": null,
+ "lists": [],
+ "state": "descrizione",
+ "seeds": {
+  "base/ST10-002/EB05-010": "e9dfd539949f",
+  "prova/ST10-002/EB05-010": "daea46663639",
+  "cardini/ST10-002/EB05-010": "8221822f1326",
+  "giro2/ST10-002/EB05-010": "4f1b381be336",
+  "giro3/ST10-002/EB05-010": "74f25155c817"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

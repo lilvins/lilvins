@@ -1,0 +1,689 @@
+{
+ "hero": "OP15-058",
+ "foe": "OP18-021",
+ "base": {
+  "n": 1000,
+  "win": 20.8,
+  "first": 23.2,
+  "second": 18.4
+ },
+ "start": {
+  "go": "first",
+  "diff": 4.8,
+  "low": 0.0,
+  "high": 9.6
+ },
+ "keep": {
+  "first": "In mano pesano di più: Charlotte Pudding (OP12-071) +10, Vinsmoke Reiju (OP12-063) +6, Shura (OP15-067) +3; di meno: Ohm (OP15-061) -4, Lightning Beast Kiten (OP15-076) -8 (±8 punti: solo un'indicazione)",
+  "second": "In mano pesano di più: Charlotte Pudding (OP12-071) +4, Lightning Beast Kiten (OP15-076) +3, Shura (OP15-067) +2; di meno: Gamma Knife (OP05-077) -6, Lightning Dragon (OP15-077) -6 (±8 punti: solo un'indicazione)"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 1: Charlotte Pudding (OP12-071), poi Ohm (OP15-061), poi Satori (OP15-066); turno 3: Shura (OP15-067), poi Ohm (OP15-061), poi Charlotte Pudding (OP12-071); turno 5: Enel (OP15-118), poi Ohm (OP15-061), poi Shura (OP15-067); turno 7: Enel (OP15-118), poi Charlotte Pudding (OP12-071), poi Ohm (OP15-061); turno 9: Charlotte Pudding (OP12-071), poi Enel (OP15-118), poi Shura (OP15-067); turno 11: Charlotte Pudding (OP12-071), poi Shura (OP15-067), poi Franky (OP09-072)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9,
+       "put:OP15-066": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9,
+       "put:OP12-071": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9,
+       "put:OP15-067": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-071": 9,
+       "put:OP15-061": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-118": 9,
+       "put:OP15-067": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-067": 9,
+       "put:OP09-072": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "enel-subito. turno 3: Shura (OP15-067), poi Ohm (OP15-061); turno 5: Enel (OP15-118); turno 7: Enel (OP15-118)",
+    "plan": [
+     {
+      "say": "enel-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "enel-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "enel-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "enel-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP15-118": 8
+      }
+     }
+    ],
+    "trial": 0.5
+   },
+   {
+    "say": "holly-ohm. turno 3: Holly (OP15-071), poi Ohm (OP15-061); turno 5: Enel (OP15-118), poi Holly (OP15-071)",
+    "plan": [
+     {
+      "say": "holly-ohm",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "holly-ohm",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     }
+    ],
+    "trial": -0.5
+   }
+  ],
+  "say": "Pudding all'1 per trovare gli Eventi, aiutanti che pescano al 3, Enel da 6 al 5 e un altro appena possibile."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 2: Charlotte Pudding (OP12-071), poi Ohm (OP15-061), poi Satori (OP15-066); turno 4: Shura (OP15-067), poi Ohm (OP15-061), poi Charlotte Pudding (OP12-071); turno 6: Enel (OP15-118), poi Ohm (OP15-061), poi Charlotte Pudding (OP12-071); turno 8: Enel (OP15-118), poi Charlotte Pudding (OP12-071), poi Shura (OP15-067); turno 10: Charlotte Pudding (OP12-071), poi Shura (OP15-067), poi Franky (OP09-072); turno 12: Charlotte Pudding (OP12-071), poi Shura (OP15-067), poi Franky (OP09-072)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9,
+       "put:OP15-066": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9,
+       "put:OP12-071": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9,
+       "put:OP12-071": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-071": 9,
+       "put:OP15-067": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-067": 9,
+       "put:OP09-072": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-067": 9,
+       "put:OP09-072": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "holly-ohm. turno 4: Holly (OP15-071), poi Ohm (OP15-061); turno 6: Enel (OP15-118), poi Holly (OP15-071)",
+    "plan": [
+     {
+      "say": "holly-ohm",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "holly-ohm",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     }
+    ],
+    "trial": -1.0
+   },
+   {
+    "say": "enel-subito. turno 2: Charlotte Pudding (OP12-071), poi Ohm (OP15-061); turno 4: Shura (OP15-067), poi Ohm (OP15-061); turno 6: Enel (OP15-118); turno 8: Enel (OP15-118)",
+    "plan": [
+     {
+      "say": "enel-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "enel-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "enel-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "enel-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "enel-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-021",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP15-118": 8
+      }
+     }
+    ],
+    "trial": -1.5
+   }
+  ],
+  "say": "Pudding o Ohm al 2, Shura al 4, Enel al 6 e un altro all'8."
+ },
+ "strategy": "Incrocio perso 8 volte su 10: nessun piano provato lo cambia. Le probabilità migliori vengono dal gioco normale, cioè due Enel in campo e poche forzature. Correre (−7) e difendere sempre (−5) sono andati peggio; Gamma Knife appena c'è un 7000 pure (−3).",
+ "tried": [
+  {
+   "name": "enel-subito",
+   "why": "Enel da 6 con 10000 di potenza e senza rimozione possibile: cercarlo e giocarlo al terzo turno, poi un altro",
+   "n": 400,
+   "diff": -0.5,
+   "low": -3.7,
+   "high": 2.7,
+   "first": {
+    "diff": 0.5,
+    "low": -4.2,
+    "high": 5.2
+   },
+   "second": {
+    "diff": -1.5,
+    "low": -5.5,
+    "high": 2.5
+   }
+  },
+  {
+   "name": "correre",
+   "why": "Franky a partita lunga ha più corpi: Shura attacca subito, tutto sul Leader",
+   "n": 400,
+   "diff": -7.2,
+   "low": -12.1,
+   "high": -2.4,
+   "first": {
+    "diff": -7.5,
+    "low": -14.7,
+    "high": -0.3
+   },
+   "second": {
+    "diff": -7.0,
+    "low": -12.6,
+    "high": -1.4
+   }
+  },
+  {
+   "name": "holly-ohm",
+   "why": "Holly dà doppio danno a sé e agli Ohm: due Vite per attacco sono la via più corta contro un mazzo più forte",
+   "n": 400,
+   "diff": -0.8,
+   "low": -2.2,
+   "high": 0.7,
+   "first": {
+    "diff": -0.5,
+    "low": -2.2,
+    "high": 1.2
+   },
+   "second": {
+    "diff": -1.0,
+    "low": -3.4,
+    "high": 1.4
+   }
+  },
+  {
+   "name": "gamma-knife",
+   "why": "Franky ha due corpi da 7000: Gamma Knife li porta a 2000 e un aiutante li batte",
+   "n": 400,
+   "diff": -3.0,
+   "low": -6.7,
+   "high": 0.7,
+   "first": {
+    "diff": -3.5,
+    "low": -9.6,
+    "high": 2.6
+   },
+   "second": {
+    "diff": -2.5,
+    "low": -7.2,
+    "high": 2.2
+   }
+  },
+  {
+   "name": "muro",
+   "why": "Gli Eventi danno +2000 ai pezzi di nome Enel gratis: difendere il Leader finché due Enel sono in campo",
+   "n": 400,
+   "diff": -4.8,
+   "low": -9.0,
+   "high": -0.5,
+   "first": {
+    "diff": -2.0,
+    "low": -8.0,
+    "high": 4.0
+   },
+   "second": {
+    "diff": -7.5,
+    "low": -12.7,
+    "high": -2.3
+   }
+  },
+  {
+   "name": "tieni-enel",
+   "why": "Senza l'Enel da 6 il mazzo non ha un corpo che regga: tenere solo mani che ce l'hanno",
+   "n": 400,
+   "diff": -1.2,
+   "low": -3.5,
+   "high": 1.0,
+   "first": {
+    "diff": -2.0,
+    "low": -5.4,
+    "high": 1.4
+   },
+   "second": {
+    "diff": -0.5,
+    "low": -3.1,
+    "high": 2.1
+   }
+  }
+ ],
+ "confirm": {
+  "name": "enel-subito / oggi",
+  "n": 1000,
+  "diff": 0.7,
+  "low": -0.7,
+  "high": 2.1,
+  "p": 0.336,
+  "first": {
+   "diff": 1.4,
+   "low": -1.5,
+   "high": 4.3,
+   "win": 24.2
+  },
+  "second": {
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "win": 13.0
+  },
+  "enters": [
+   {
+    "second": false,
+    "turn": 3,
+    "card": "OP15-067",
+    "today": 29,
+    "plan": 39
+   },
+   {
+    "second": false,
+    "turn": 5,
+    "card": "OP15-118",
+    "today": 55,
+    "plan": 55
+   },
+   {
+    "second": false,
+    "turn": 7,
+    "card": "OP15-118",
+    "today": 63,
+    "plan": 63
+   }
+  ]
+ },
+ "state": "conferma",
+ "plan": [
+  {
+   "say": "enel-subito",
+   "source": "piani",
+   "when": {
+    "leader": "OP15-058",
+    "foe": "OP18-021",
+    "second": false,
+    "turnMin": 3,
+    "turnMax": 3
+   },
+   "lean": {
+    "put:OP15-067": 12,
+    "put:OP15-061": 9
+   }
+  },
+  {
+   "say": "enel-subito",
+   "source": "piani",
+   "when": {
+    "leader": "OP15-058",
+    "foe": "OP18-021",
+    "second": false,
+    "turnMin": 5,
+    "turnMax": 5
+   },
+   "lean": {
+    "put:OP15-118": 12
+   }
+  },
+  {
+   "say": "enel-subito",
+   "source": "piani",
+   "when": {
+    "leader": "OP15-058",
+    "foe": "OP18-021",
+    "second": false,
+    "turnMin": 7,
+    "turnMax": 7
+   },
+   "lean": {
+    "put:OP15-118": 12
+   }
+  },
+  {
+   "say": "enel-subito",
+   "source": "piani",
+   "when": {
+    "leader": "OP15-058",
+    "foe": "OP18-021",
+    "turnMax": 8,
+    "second": false
+   },
+   "lean": {
+    "take:OP15-118": 8
+   }
+  }
+ ],
+ "both": {
+  "plan": "oggi / oggi",
+  "theirs": "pulire / luffy-catena",
+  "entries": [],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "enel-subito / oggi",
+    "n": 400,
+    "diff": -1.0,
+    "low": -3.4,
+    "high": 1.4,
+    "first": -2.0,
+    "second": 0.0
+   }
+  ],
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 7.1,
+   "low": 3.8,
+   "high": 10.4,
+   "first": 23.3,
+   "second": 16.2
+  }
+ },
+ "seeds": {
+  "conferma": "9fa2eacc8c4a7d74",
+  "confermag": "b52d5b821d7e71f8",
+  "giro2": "583613089178d04c",
+  "prova": "51ec5d8b6b4034e9",
+  "base": "3728e7bbe45f0c21"
+ },
+ "rules": "cda6b02",
+ "net": "sito 591e8563, kit/net"
+}

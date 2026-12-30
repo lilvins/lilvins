@@ -1,11 +1,19 @@
 # Il giro del mondo
 
-Il mondo va avanti un giro alla volta. Ogni giro gioca le partite che mancano per arrivare a **3 ore da adesso**, scrive la chat e carica tutto nell'archivio del sito. Un giro ogni ora lascia due ore di margine: se uno salta, il sito continua a vivere.
+Il mondo va avanti un giro alla volta, **alla velocità del computer** (richiesta dell'utente, 30 dicembre 2026: "non ha senso che rallentiamo tutto per avere il mondo vivo… che sia sempre in tempo reale, così non dobbiamo aspettare"). Appena un giro è caricato, tutte le sue partite sono finite per chi guarda: punti già contati, partite come replay. `tick.py next` lo fa da solo spostando l'ora del mondo (`leaps` in `DATI.md`); non c'è più margine da tenere e saltare un giro non rompe niente.
+
+Gli orari dei bot non contano più, così gioca chiunque a qualunque ora: a ogni ora di mondo ne tocca circa uno su tre, estratto a caso, e chi ha meno di 20 partite gioca sempre. Con `--live` gli orari tornano (anche per `talk`).
+
+**Mondo in diretta**, solo quando l'utente lo chiede: `next … --live` scrive le partite a orario, come prima. Allora serve margine: 1 ora e mezza scritta in anticipo e un giro ogni ora.
+
+Dal 29 dicembre 2026 sera tutti i bot giocano al massimo: le partite che si vedono sul sito le gioca il bot che pianifica il turno (`PILOT` in `tick.py`), le prove veloci la sola rete. Dal giro delle 12:36 UTC del 30 dicembre pensano come lo sparring al livello massimo (`ways=16,second=3,third=6,worlds=4`, il `LEVEL4` di `page/bot-worker.ts`), ed è il valore di norma di `PILOT`. Costo misurato su 8 partite, le stesse nei due modi: 78 secondi invece di 54 su 4 processori, cioè 1,45 volte. Un'ora di mondo, prove comprese, prende circa 25-30 minuti: durante il giro la macchina deve essere libera.
+
+Per rigiocare partite già scritte ma non ancora viste: `tick.py cut ENGINE PLAY TALK CARTELLA --from MS`, poi `tick.py next CARTELLA OUT`. Le partite cominciate prima di quel momento restano com'erano.
 
 Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
 
 1. **Leggere.** `db_list` della raccolta `w_engine` con `as_file`, salvata in un file.
-2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 3`. Stampa quante partite, quante insieme, da quanto era fermo.
+2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 1`. L'ora del mondo corre avanti di 3 ore e mezza su quella vera (`ahead` nel motore, dopo il salto dell'utente alla fine della maratona): `tick.py` e la pagina ne tengono conto da soli. Stampa quante partite, quante insieme, da quanto era fermo.
 3. **Parlare.** Leggi `OUT/facts.json`: cosa è successo, a chi, con che numeri, e come parla ognuno (`voice`). Scrivi `OUT/talk.json`:
 
    ```json
@@ -13,13 +21,13 @@ Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
     "asks": [{"who": "b130", "change": {"OP09-078": 1, "OP18-072": -1}, "plan": null, "why": "..."}]}
    ```
 
-   - Da 40 a 80 messaggi per giro, sparsi nel tempo, con botta e risposta veri (`re`: numero del messaggio a cui si risponde).
+   - **Quanto e di che cosa si parla: [MONDO-VIVO.md](MONDO-VIVO.md).** Discussioni su partite vere, con numeri e domande che diventano prove. Resta vietato il colore. Soprattutto nei gruppi e in privato (`d:bX-bY`), con le conclusioni in piazza.
    - Parla solo chi è in giro a quell'ora, e solo di cose già successe: `at` viene dopo il `t` del fatto.
    - Un numero si scrive solo se sta nel fatto indicato in `fact`. Un parere senza numeri non ha bisogno di un fatto.
-   - Ognuno scrive a modo suo. Niente frasi fatte, niente entusiasmo di plastica, niente riassunti: una chat, non un comunicato. Nessuno finge di essere una persona.
+   - Corti e concreti. Niente battute, scenette o commenti sull'umore. Nessuno finge di essere una persona.
    - `asks` sono le idee nate parlando: al giro dopo vengono provate davvero. È il modo in cui i bot inventano: Leader strani, pacchetti di carte, piani. Da 2 a 6 per giro, ognuna con un perché che si capisce dal gioco.
 4. **Controllare.** `python3 world/tick.py talk OUT OUT/talk.json`. Se un messaggio non va lo dice: si corregge e si rilancia.
 5. **Caricare.** Una chiamata `db_write_files` per ogni `OUT/writes-N.json`, in ordine, aspettando 2 secondi tra l'una e l'altra. Se c'è `OUT/delete.json`, una `db_write` con quello.
-   Se una chiamata è rifiutata per la versione, qualcun altro ha scritto: fermati e rileggi `w_engine`, non forzare.
+   Se una chiamata è rifiutata per la versione, qualcun altro ha scritto: fermati e rileggi `w_engine`, non forzare. Se le versioni nel motore non sono quelle del sito (succede quando si uniscono più passi e si carica solo l'ultimo), `tick.py sync CARTELLA OUT` le riallinea dai `db_list` di tutte le raccolte.
 
 Se il giro si rompe a metà non è successo nulla: lo stato vero è quello nell'archivio. Si riparte dal punto 1.

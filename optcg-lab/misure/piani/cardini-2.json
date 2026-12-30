@@ -1,0 +1,2574 @@
+{
+ "EB05-010": {
+  "OP18-021": {
+   "cerca-EB05-052-secondo": {
+    "why": "EB05-052 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB05-052, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "keep": [
+       "EB05-052"
+      ],
+      "lean": {
+       "take:EB05-052": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 9
+      }
+     }
+    ]
+   },
+   "cerca-EB05-055-secondo": {
+    "why": "EB05-055 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB05-055, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "keep": [
+       "EB05-055"
+      ],
+      "lean": {
+       "take:EB05-055": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 9
+      }
+     }
+    ]
+   },
+   "cerca-EB05-016-secondo": {
+    "why": "EB05-016 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB05-016, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "keep": [
+       "EB05-016"
+      ],
+      "lean": {
+       "take:EB05-016": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-016": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP18-060": {
+   "cerca-EB05-055-primo": {
+    "why": "EB05-055 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB05-055, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": false
+      },
+      "keep": [
+       "EB05-055"
+      ],
+      "lean": {
+       "take:EB05-055": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-055": 9
+      }
+     }
+    ]
+   },
+   "cerca-EB05-055-secondo": {
+    "why": "EB05-055 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB05-055, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "EB05-055"
+      ],
+      "lean": {
+       "take:EB05-055": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP13-031-secondo": {
+    "why": "OP13-031 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP13-031, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "OP13-031"
+      ],
+      "lean": {
+       "take:OP13-031": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP13-031": 9
+      }
+     }
+    ]
+   },
+   "cerca-EB05-050-secondo": {
+    "why": "EB05-050 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB05-050, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "EB05-050"
+      ],
+      "lean": {
+       "take:EB05-050": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-050": 9
+      }
+     }
+    ]
+   },
+   "cerca-EB05-052-secondo": {
+    "why": "EB05-052 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB05-052, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "EB05-052"
+      ],
+      "lean": {
+       "take:EB05-052": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 9
+      }
+     }
+    ]
+   }
+  },
+  "ST10-002": {
+   "cerca-OP17-112-secondo": {
+    "why": "OP17-112 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-112, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "keep": [
+       "OP17-112"
+      ],
+      "lean": {
+       "take:OP17-112": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-112": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP13-031-secondo": {
+    "why": "OP13-031 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP13-031, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "keep": [
+       "OP13-031"
+      ],
+      "lean": {
+       "take:OP13-031": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP13-031": 9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "OP13-001": {
+  "EB05-010": {
+   "cerca-ST31-005-primo": {
+    "why": "ST31-005 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for ST31-005, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "keep": [
+       "ST31-005"
+      ],
+      "lean": {
+       "take:ST31-005": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:ST31-005": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP01-016-primo": {
+    "why": "OP01-016 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP01-016, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "keep": [
+       "OP01-016"
+      ],
+      "lean": {
+       "take:OP01-016": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP01-016": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP13-027-secondo": {
+    "why": "OP13-027 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP13-027, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "OP13-027"
+      ],
+      "lean": {
+       "take:OP13-027": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP13-027": 9
+      }
+     }
+    ]
+   },
+   "cerca-ST31-005-secondo": {
+    "why": "ST31-005 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for ST31-005, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "ST31-005"
+      ],
+      "lean": {
+       "take:ST31-005": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST31-005": 9
+      }
+     }
+    ]
+   },
+   "cerca-ST21-003-secondo": {
+    "why": "ST21-003 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for ST21-003, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "ST21-003"
+      ],
+      "lean": {
+       "take:ST21-003": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST21-003": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP15-058": {
+   "cerca-ST31-005-primo": {
+    "why": "ST31-005 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for ST31-005, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false
+      },
+      "keep": [
+       "ST31-005"
+      ],
+      "lean": {
+       "take:ST31-005": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:ST31-005": 9
+      }
+     }
+    ]
+   },
+   "cerca-ST31-005-secondo": {
+    "why": "ST31-005 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for ST31-005, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true
+      },
+      "keep": [
+       "ST31-005"
+      ],
+      "lean": {
+       "take:ST31-005": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST31-005": 9
+      }
+     }
+    ]
+   },
+   "cerca-ST21-003-secondo": {
+    "why": "ST21-003 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for ST21-003, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true
+      },
+      "keep": [
+       "ST21-003"
+      ],
+      "lean": {
+       "take:ST21-003": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST21-003": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP17-039": {
+   "cerca-OP18-031-primo": {
+    "why": "OP18-031 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-031, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "keep": [
+       "OP18-031"
+      ],
+      "lean": {
+       "take:OP18-031": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-031": 9
+      }
+     }
+    ]
+   },
+   "cerca-ST31-005-primo": {
+    "why": "ST31-005 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for ST31-005, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "keep": [
+       "ST31-005"
+      ],
+      "lean": {
+       "take:ST31-005": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:ST31-005": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-034-primo": {
+    "why": "OP18-034 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-034, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "keep": [
+       "OP18-034"
+      ],
+      "lean": {
+       "take:OP18-034": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-031-secondo": {
+    "why": "OP18-031 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-031, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "keep": [
+       "OP18-031"
+      ],
+      "lean": {
+       "take:OP18-031": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-031": 9
+      }
+     }
+    ]
+   },
+   "cerca-EB04-007-secondo": {
+    "why": "EB04-007 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB04-007, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "keep": [
+       "EB04-007"
+      ],
+      "lean": {
+       "take:EB04-007": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   },
+   "cerca-ST31-005-secondo": {
+    "why": "ST31-005 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for ST31-005, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "keep": [
+       "ST31-005"
+      ],
+      "lean": {
+       "take:ST31-005": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-034-secondo": {
+    "why": "OP18-034 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-034, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "keep": [
+       "OP18-034"
+      ],
+      "lean": {
+       "take:OP18-034": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "OP14-001": {
+  "OP18-079": {
+   "cerca-EB05-001-primo": {
+    "why": "EB05-001 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB05-001, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-079",
+       "second": false
+      },
+      "keep": [
+       "EB05-001"
+      ],
+      "lean": {
+       "take:EB05-001": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP15-009-primo": {
+    "why": "OP15-009 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP15-009, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-079",
+       "second": false
+      },
+      "keep": [
+       "OP15-009"
+      ],
+      "lean": {
+       "take:OP15-009": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-009": 9
+      }
+     }
+    ]
+   },
+   "cerca-EB05-001-secondo": {
+    "why": "EB05-001 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB05-001, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-079",
+       "second": true
+      },
+      "keep": [
+       "EB05-001"
+      ],
+      "lean": {
+       "take:EB05-001": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-001": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP15-009-secondo": {
+    "why": "OP15-009 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP15-009, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-079",
+       "second": true
+      },
+      "keep": [
+       "OP15-009"
+      ],
+      "lean": {
+       "take:OP15-009": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-009": 9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "OP15-058": {
+  "OP13-001": {
+   "cerca-OP15-118-primo": {
+    "why": "OP15-118 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP15-118, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "keep": [
+       "OP15-118"
+      ],
+      "lean": {
+       "take:OP15-118": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP15-071-primo": {
+    "why": "OP15-071 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP15-071, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "keep": [
+       "OP15-071"
+      ],
+      "lean": {
+       "take:OP15-071": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-071": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP18-079": {
+   "cerca-OP15-118-primo": {
+    "why": "OP15-118 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP15-118, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-079",
+       "second": false
+      },
+      "keep": [
+       "OP15-118"
+      ],
+      "lean": {
+       "take:OP15-118": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP15-118-secondo": {
+    "why": "OP15-118 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP15-118, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-079",
+       "second": true
+      },
+      "keep": [
+       "OP15-118"
+      ],
+      "lean": {
+       "take:OP15-118": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "OP17-039": {
+  "OP13-001": {
+   "cerca-OP17-049-primo": {
+    "why": "OP17-049 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-049, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "keep": [
+       "OP17-049"
+      ],
+      "lean": {
+       "take:OP17-049": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP17-048-secondo": {
+    "why": "OP17-048 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-048, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true
+      },
+      "keep": [
+       "OP17-048"
+      ],
+      "lean": {
+       "take:OP17-048": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP17-045-secondo": {
+    "why": "OP17-045 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-045, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true
+      },
+      "keep": [
+       "OP17-045"
+      ],
+      "lean": {
+       "take:OP17-045": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-045": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP18-079": {
+   "cerca-OP17-045-secondo": {
+    "why": "OP17-045 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-045, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-079",
+       "second": true
+      },
+      "keep": [
+       "OP17-045"
+      ],
+      "lean": {
+       "take:OP17-045": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-045": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP17-049-secondo": {
+    "why": "OP17-049 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-049, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-079",
+       "second": true
+      },
+      "keep": [
+       "OP17-049"
+      ],
+      "lean": {
+       "take:OP17-049": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-049": 9
+      }
+     }
+    ]
+   }
+  },
+  "ST10-002": {
+   "cerca-OP17-040-primo": {
+    "why": "OP17-040 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-040, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "keep": [
+       "OP17-040"
+      ],
+      "lean": {
+       "take:OP17-040": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP17-040-secondo": {
+    "why": "OP17-040 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-040, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "keep": [
+       "OP17-040"
+      ],
+      "lean": {
+       "take:OP17-040": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-040": 9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "OP18-021": {
+  "EB05-010": {
+   "cerca-EB02-035-primo": {
+    "why": "EB02-035 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB02-035, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "keep": [
+       "EB02-035"
+      ],
+      "lean": {
+       "take:EB02-035": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB02-035": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP18-060": {
+   "cerca-EB02-035-primo": {
+    "why": "EB02-035 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB02-035, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": false
+      },
+      "keep": [
+       "EB02-035"
+      ],
+      "lean": {
+       "take:EB02-035": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-027-primo": {
+    "why": "OP18-027 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-027, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": false
+      },
+      "keep": [
+       "OP18-027"
+      ],
+      "lean": {
+       "take:OP18-027": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-027": 9
+      }
+     }
+    ]
+   },
+   "cerca-EB02-035-secondo": {
+    "why": "EB02-035 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB02-035, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "EB02-035"
+      ],
+      "lean": {
+       "take:EB02-035": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB02-035": 9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "OP18-060": {
+  "EB05-010": {
+   "cerca-OP18-119-primo": {
+    "why": "OP18-119 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-119, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "keep": [
+       "OP18-119"
+      ],
+      "lean": {
+       "take:OP18-119": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-097-primo": {
+    "why": "OP18-097 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-097, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "keep": [
+       "OP18-097"
+      ],
+      "lean": {
+       "take:OP18-097": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-097": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-084-primo": {
+    "why": "OP18-084 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-084, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "keep": [
+       "OP18-084"
+      ],
+      "lean": {
+       "take:OP18-084": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-084": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-083-primo": {
+    "why": "OP18-083 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-083, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "keep": [
+       "OP18-083"
+      ],
+      "lean": {
+       "take:OP18-083": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-084-secondo": {
+    "why": "OP18-084 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-084, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "OP18-084"
+      ],
+      "lean": {
+       "take:OP18-084": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-084": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-083-secondo": {
+    "why": "OP18-083 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-083, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "OP18-083"
+      ],
+      "lean": {
+       "take:OP18-083": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-083": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-093-secondo": {
+    "why": "OP18-093 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-093, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "OP18-093"
+      ],
+      "lean": {
+       "take:OP18-093": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-093": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP18-021": {
+   "cerca-OP18-097-primo": {
+    "why": "OP18-097 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-097, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "keep": [
+       "OP18-097"
+      ],
+      "lean": {
+       "take:OP18-097": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-097": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-119-primo": {
+    "why": "OP18-119 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-119, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "keep": [
+       "OP18-119"
+      ],
+      "lean": {
+       "take:OP18-119": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-093-primo": {
+    "why": "OP18-093 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-093, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "keep": [
+       "OP18-093"
+      ],
+      "lean": {
+       "take:OP18-093": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-093": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-084-primo": {
+    "why": "OP18-084 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-084, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "keep": [
+       "OP18-084"
+      ],
+      "lean": {
+       "take:OP18-084": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-084": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-084-secondo": {
+    "why": "OP18-084 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-084, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "keep": [
+       "OP18-084"
+      ],
+      "lean": {
+       "take:OP18-084": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-084": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-119-secondo": {
+    "why": "OP18-119 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-119, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "keep": [
+       "OP18-119"
+      ],
+      "lean": {
+       "take:OP18-119": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 9
+      }
+     }
+    ]
+   }
+  },
+  "ST10-002": {
+   "cerca-OP18-093-primo": {
+    "why": "OP18-093 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-093, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "keep": [
+       "OP18-093"
+      ],
+      "lean": {
+       "take:OP18-093": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-093": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-119-primo": {
+    "why": "OP18-119 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-119, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "keep": [
+       "OP18-119"
+      ],
+      "lean": {
+       "take:OP18-119": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-083-primo": {
+    "why": "OP18-083 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-083, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "keep": [
+       "OP18-083"
+      ],
+      "lean": {
+       "take:OP18-083": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-097-primo": {
+    "why": "OP18-097 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-097, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "keep": [
+       "OP18-097"
+      ],
+      "lean": {
+       "take:OP18-097": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-097": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-084-secondo": {
+    "why": "OP18-084 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-084, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "keep": [
+       "OP18-084"
+      ],
+      "lean": {
+       "take:OP18-084": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-084": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-093-secondo": {
+    "why": "OP18-093 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-093, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "keep": [
+       "OP18-093"
+      ],
+      "lean": {
+       "take:OP18-093": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-093": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-097-secondo": {
+    "why": "OP18-097 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-097, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "keep": [
+       "OP18-097"
+      ],
+      "lean": {
+       "take:OP18-097": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-097": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-083-secondo": {
+    "why": "OP18-083 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-083, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "keep": [
+       "OP18-083"
+      ],
+      "lean": {
+       "take:OP18-083": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-083": 9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "OP18-079": {
+  "OP14-001": {
+   "cerca-OP18-113-secondo": {
+    "why": "OP18-113 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-113, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP14-001",
+       "second": true
+      },
+      "keep": [
+       "OP18-113"
+      ],
+      "lean": {
+       "take:OP18-113": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP15-058": {
+   "cerca-OP18-113-secondo": {
+    "why": "OP18-113 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-113, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true
+      },
+      "keep": [
+       "OP18-113"
+      ],
+      "lean": {
+       "take:OP18-113": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP17-109-secondo": {
+    "why": "OP17-109 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-109, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true
+      },
+      "keep": [
+       "OP17-109"
+      ],
+      "lean": {
+       "take:OP17-109": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP17-039": {
+   "cerca-OP17-109-primo": {
+    "why": "OP17-109 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP17-109, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "keep": [
+       "OP17-109"
+      ],
+      "lean": {
+       "take:OP17-109": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 9
+      }
+     }
+    ]
+   },
+   "cerca-OP18-113-secondo": {
+    "why": "OP18-113 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for OP18-113, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "keep": [
+       "OP18-113"
+      ],
+      "lean": {
+       "take:OP18-113": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "ST10-002": {
+  "EB05-010": {
+   "cerca-EB04-007-secondo": {
+    "why": "EB04-007 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB04-007, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "EB04-007"
+      ],
+      "lean": {
+       "take:EB04-007": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   },
+   "cerca-P-107-secondo": {
+    "why": "P-107 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for P-107, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "P-107"
+      ],
+      "lean": {
+       "take:P-107": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP17-039": {
+   "cerca-EB04-007-secondo": {
+    "why": "EB04-007 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB04-007, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "keep": [
+       "EB04-007"
+      ],
+      "lean": {
+       "take:EB04-007": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   }
+  },
+  "OP18-060": {
+   "cerca-EB04-007-secondo": {
+    "why": "EB04-007 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB04-007, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "EB04-007"
+      ],
+      "lean": {
+       "take:EB04-007": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   },
+   "cerca-EB01-061-secondo": {
+    "why": "EB01-061 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for EB01-061, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "EB01-061"
+      ],
+      "lean": {
+       "take:EB01-061": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 9
+      }
+     }
+    ]
+   },
+   "cerca-P-107-secondo": {
+    "why": "P-107 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può",
+    "plan": [
+     {
+      "say": "look for P-107, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "P-107"
+      ],
+      "lean": {
+       "take:P-107": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 9
+      }
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,329 @@
+{
+ "hero": "OP18-060",
+ "foe": "ST10-002",
+ "base": {
+  "n": 1000,
+  "win": 31.2,
+  "first": 31.8,
+  "second": 30.6
+ },
+ "start": {
+  "go": "same",
+  "diff": -2.0,
+  "low": -7.6,
+  "high": 3.6
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": 1.2,
+  "low": -4.4,
+  "high": 6.8
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 30.8,
+  "first": 29.8,
+  "second": 31.8,
+  "diff": -2.0,
+  "low": -7.6,
+  "high": 3.6,
+  "p": 0.484,
+  "go": "same"
+ },
+ "keep": {
+  "first": "In mano vince di più con OP18-119 (+10 ±9), OP18-097 (+9 ±8).",
+  "second": "In mano vince di più con OP15-078 (+12 ±11), OP18-084 (+10 ±8); di meno con OP05-077 (-14 ±11)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: OP18-097 (42%, vince 37%); turno 3: niente (26%, vince 21%); turno 5: OP18-083+OP18-093 (34%, vince 43%); turno 7: OP18-085+OP18-119 (14%, vince 38%); turno 9: OP18-064+OP18-065 (14%, vince 41%); turno 11: OP18-064+OP18-065 (15%, vince 32%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP18-084 (36%, vince 34%); turno 3: OP18-084 (19%, vince 39%); turno 5: OP18-088 (19%, vince 21%); turno 7: OP18-083+OP18-093+OP18-119 (10%, vince 49%); turno 9: OP18-065+OP18-083+OP18-093 (11%, vince 43%); turno 11: OP18-065+OP18-083+OP18-093 (12%, vince 32%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: niente (21%, vince 19%); turno 3: OP18-084+OP18-097 (17%, vince 34%); turno 5: OP18-064 (10%, vince 24%); turno 7: OP18-085+OP18-088+OP18-119 (9%, vince 26%); turno 9: OP18-065+OP18-088 (11%, vince 31%); turno 11: OP18-083+OP18-093 (12%, vince 25%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Incrocio sfavorevole (circa 31%), il dado è uguale e nessun piano provato lo migliora. Non correre sul Leader (−9) e non forzare la curva OP18-083, OP18-119, OP18-065 (−9): nelle partite di base quelle carte vincevano di più perché la mano era buona. Curva di oggi, scegliendo volta per volta; difendere di più non cambia niente."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP18-084+OP18-097 (31%, vince 40%); turno 4: OP18-083+OP18-093 (26%, vince 44%); turno 6: OP18-083+OP18-093 (16%, vince 32%); turno 8: OP18-085+OP18-119 (29%, vince 35%); turno 10: niente (19%, vince 33%); turno 12: OP18-065+OP18-083+OP18-093 (16%, vince 41%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP18-097 (25%, vince 28%); turno 4: OP18-088 (17%, vince 31%); turno 6: OP18-083+OP18-084+OP18-093 (15%, vince 36%); turno 8: OP18-083+OP18-085+OP18-093+OP18-119 (11%, vince 45%); turno 10: OP18-064+OP18-065 (16%, vince 32%); turno 12: OP18-083+OP18-093 (13%, vince 27%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP18-084 (17%, vince 24%); turno 4: OP18-083 (11%, vince 22%); turno 6: OP18-088 (11%, vince 39%); turno 8: OP18-085+OP18-088+OP18-119 (10%, vince 27%); turno 10: OP13-089+OP18-065 (12%, vince 48%); turno 12: OP18-064+OP18-065 (12%, vince 23%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Incrocio sfavorevole (circa 31%), il dado è uguale e nessun piano provato lo migliora. Non correre sul Leader (−9) e non forzare la curva OP18-083, OP18-119, OP18-065 (−9): nelle partite di base quelle carte vincevano di più perché la mano era buona. Curva di oggi, scegliendo volta per volta; difendere di più non cambia niente."
+ },
+ "tried": [
+  {
+   "name": "cercatori",
+   "n": 400,
+   "changed": 18,
+   "diff": -1.8,
+   "low": -4.4,
+   "high": 0.9,
+   "p": 0.193,
+   "why": "Senza OP18-084 o OP18-097 al primo turno vinceva il 19-21%: tenere solo mani con uno dei due"
+  },
+  {
+   "name": "curva-83",
+   "n": 400,
+   "changed": 94,
+   "diff": -8.8,
+   "low": -13.6,
+   "high": -3.9,
+   "p": 0.000446,
+   "why": "OP18-083 con OP18-093 dal cimitero al terzo turno vinceva il 43%, OP18-088 il 21%: due corpi e due carte. Poi OP18-119 e OP18-065"
+  },
+  {
+   "name": "gunko-10",
+   "n": 400,
+   "changed": 84,
+   "diff": -1.5,
+   "low": -5.6,
+   "high": 2.6,
+   "p": 0.474,
+   "why": "OP18-065 è un bloccante da 11000 che ne porta un altro: regge il primo attacco del turno doppio. OP13-089 dal cimitero vinceva di più"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -9.2,
+   "low": -13.9,
+   "high": -4.6,
+   "p": 0.000101,
+   "why": "Il turno doppio arriva verso il turno 9: prima di allora bisogna averlo a poche Vite"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 88,
+   "diff": 1.2,
+   "low": -2.5,
+   "high": 5.0,
+   "p": 0.516,
+   "why": "Bloccanti e counter da 2000: arrivare vivi oltre il turno doppio, dopo il quale lui resta con pochi DON!!"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -4.0,
+   "low": -8.8,
+   "high": 0.8,
+   "p": 0.101,
+   "why": "OP17-074 ed EB01-061 da 1000 sono la sua rampa e i suoi bloccanti: si tolgono senza spendere"
+  },
+  {
+   "name": "cerca-OP18-093-primo",
+   "n": 400,
+   "changed": 33,
+   "diff": -0.2,
+   "low": -3.7,
+   "high": 3.2,
+   "p": 0.887,
+   "why": "OP18-093 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-119-primo",
+   "n": 400,
+   "changed": 38,
+   "diff": -1.8,
+   "low": -5.2,
+   "high": 1.7,
+   "p": 0.317,
+   "why": "OP18-119 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-083-primo",
+   "n": 400,
+   "changed": 40,
+   "diff": -2.2,
+   "low": -5.9,
+   "high": 1.4,
+   "p": 0.224,
+   "why": "OP18-083 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-097-primo",
+   "n": 400,
+   "changed": 32,
+   "diff": -0.2,
+   "low": -3.8,
+   "high": 3.3,
+   "p": 0.889,
+   "why": "OP18-097 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-084-secondo",
+   "n": 400,
+   "changed": 40,
+   "diff": -1.5,
+   "low": -5.2,
+   "high": 2.2,
+   "p": 0.431,
+   "why": "OP18-084 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-093-secondo",
+   "n": 400,
+   "changed": 32,
+   "diff": -2.2,
+   "low": -5.5,
+   "high": 1.0,
+   "p": 0.169,
+   "why": "OP18-093 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-097-secondo",
+   "n": 400,
+   "changed": 37,
+   "diff": 0.5,
+   "low": -3.1,
+   "high": 4.1,
+   "p": 0.786,
+   "why": "OP18-097 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-083-secondo",
+   "n": 400,
+   "changed": 42,
+   "diff": 0.0,
+   "low": -3.7,
+   "high": 3.7,
+   "p": 1.0,
+   "why": "OP18-083 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "difendi",
+    1.2
+   ],
+   [
+    "cerca-OP18-097-secondo",
+    0.5
+   ],
+   [
+    "cerca-OP18-083-secondo",
+    0.0
+   ],
+   [
+    "cerca-OP18-093-primo",
+    -0.2
+   ],
+   [
+    "cerca-OP18-097-primo",
+    -0.2
+   ],
+   [
+    "gunko-10",
+    -1.5
+   ],
+   [
+    "cerca-OP18-084-secondo",
+    -1.5
+   ],
+   [
+    "cercatori",
+    -1.8
+   ],
+   [
+    "cerca-OP18-119-primo",
+    -1.8
+   ],
+   [
+    "cerca-OP18-083-primo",
+    -2.2
+   ],
+   [
+    "cerca-OP18-093-secondo",
+    -2.2
+   ],
+   [
+    "pulisci",
+    -4.0
+   ],
+   [
+    "curva-83",
+    -8.8
+   ],
+   [
+    "corsa",
+    -9.2
+   ]
+  ],
+  "best1": "difendi",
+  "round2": {
+   "theirs": "cerca-EB01-061-secondo",
+   "mine": [
+    [
+     "cerca-OP18-083-secondo",
+     3.8
+    ],
+    [
+     "cerca-OP18-097-secondo",
+     2.5
+    ],
+    [
+     "difendi",
+     -1.0
+    ]
+   ]
+  },
+  "best2": "cerca-OP18-083-secondo",
+  "round3": {
+   "theirs": "cerca-EB04-007-secondo",
+   "mine": [
+    [
+     "difendi",
+     -0.5
+    ],
+    [
+     "cerca-OP18-097-secondo",
+     -1.2
+    ],
+    [
+     "cerca-OP18-083-secondo",
+     -1.5
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "confirm": null,
+ "lists": [],
+ "state": "descrizione",
+ "seeds": {
+  "base/ST10-002/OP18-060": "fff6fcc0ee9c",
+  "prova/OP18-060/ST10-002": "8c8188d3a57e",
+  "cardini/OP18-060/ST10-002": "1e92a8545c3e",
+  "giro2/OP18-060/ST10-002": "5061b0458e22",
+  "giro3/OP18-060/ST10-002": "12b4bb5f1b4f"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

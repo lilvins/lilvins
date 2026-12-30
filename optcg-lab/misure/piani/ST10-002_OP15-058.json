@@ -1,0 +1,902 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP15-058",
+ "base": {
+  "n": 1000,
+  "win": 42.1,
+  "first": 49.2,
+  "second": 35.0
+ },
+ "start": {
+  "go": "first",
+  "diff": 14.2,
+  "low": 8.6,
+  "high": 19.8
+ },
+ "keep": {
+  "first": "In mano pesano di più: Mamaragan (OP15-078) +7, Jewelry Bonney (EB04-002) +3, Nami (OP01-016) +3; di meno: Luffy (OP05-119) -6, Thousand Sunny (ST31-005) -6 (±10 punti: solo un'indicazione)",
+  "second": "In mano pesano di più: Mamaragan (OP15-078) +8, Roronoa Zoro (EB04-007) +7, Kurei(Bentham) (EB01-061) +6; di meno: Gum-Gum Giant (OP09-078) -9, Roger (P-107) -12 (±9 punti: solo un'indicazione)"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 1: Thousand Sunny (ST31-005), poi Nami (OP01-016), poi Jewelry Bonney (EB04-002); turno 3: Thousand Sunny (ST31-005), poi Nami (OP01-016), poi Yamato (OP17-074); turno 5: Kurei(Bentham) (EB01-061), poi Thousand Sunny (ST31-005), poi Nami (OP01-016); turno 7: Roronoa Zoro (EB04-007), poi Nami (OP01-016), poi Thousand Sunny (ST31-005); turno 9: Roronoa Zoro (EB04-007), poi Roger (P-107), poi Luffy (OP05-119); turno 11: Roronoa Zoro (EB04-007), poi Nami (OP01-016), poi Thousand Sunny (ST31-005)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:OP17-074": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:ST31-005": 9,
+       "put:OP01-016": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP01-016": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9,
+       "put:OP05-119": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP01-016": 9,
+       "put:ST31-005": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "rampa-zoro. turno 1: Thousand Sunny (ST31-005), poi Nami (OP01-016), poi Jewelry Bonney (EB04-002); turno 3: Yamato (OP17-074), poi Thousand Sunny (ST31-005), poi Nami (OP01-016); turno 5: Kurei(Bentham) (EB01-061); turno 7: Roronoa Zoro (EB04-007); turno 9: Roronoa Zoro (EB04-007), poi Roger (P-107); turno 11: Luffy (OP05-119), poi Roronoa Zoro (EB04-007)",
+    "plan": [
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:ST31-005": 9,
+       "put:OP01-016": 6,
+       "put:EB04-002": 4
+      }
+     },
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12
+      }
+     },
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "trial": -3.5
+   },
+   {
+    "say": "turno-in-piu. turno 3: Yamato (OP17-074), poi Thousand Sunny (ST31-005), poi Nami (OP01-016); turno 5: Kurei(Bentham) (EB01-061); turno 7: Luffy (OP05-119), poi Roronoa Zoro (EB04-007); turno 9: Luffy (OP05-119), poi Roronoa Zoro (EB04-007); turno 11: Luffy (OP05-119)",
+    "plan": [
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:ST31-005": 9,
+       "put:OP01-016": 6,
+       "put:EB04-002": 4
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP05-119": 12
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP05-119": 6
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "don": {
+        "behind": 6
+       }
+      },
+      "lean": {
+       "put:EB05-033": 14
+      }
+     }
+    ],
+    "trial": -12.0
+   }
+  ],
+  "say": "Ricerca o Stage all'1 e al 3, Bon Clay al 5, Zoro da 9000 al 7."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 2: Thousand Sunny (ST31-005), poi Nami (OP01-016), poi Jewelry Bonney (EB04-002); turno 4: Kurei(Bentham) (EB01-061), poi Nami (OP01-016), poi Thousand Sunny (ST31-005); turno 6: Roronoa Zoro (EB04-007), poi Thousand Sunny (ST31-005), poi Nami (OP01-016); turno 8: Roronoa Zoro (EB04-007), poi Thousand Sunny (ST31-005), poi Roger (P-107); turno 10: Roronoa Zoro (EB04-007), poi Luffy (OP05-119), poi Thousand Sunny (ST31-005); turno 12: Thousand Sunny (ST31-005), poi Roronoa Zoro (EB04-007), poi Nami (OP01-016)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP01-016": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:ST31-005": 9,
+       "put:OP01-016": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:ST31-005": 9,
+       "put:P-107": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP05-119": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:EB04-007": 9,
+       "put:OP01-016": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "rampa-zoro. turno 2: Thousand Sunny (ST31-005), poi Nami (OP01-016), poi Jewelry Bonney (EB04-002); turno 4: Kurei(Bentham) (EB01-061); turno 6: Roronoa Zoro (EB04-007); turno 8: Roronoa Zoro (EB04-007), poi Roger (P-107); turno 10: Luffy (OP05-119), poi Roronoa Zoro (EB04-007)",
+    "plan": [
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12
+      }
+     },
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "rampa-zoro",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "trial": -5.0
+   },
+   {
+    "say": "turno-in-piu. turno 2: Thousand Sunny (ST31-005), poi Nami (OP01-016), poi Jewelry Bonney (EB04-002); turno 4: Kurei(Bentham) (EB01-061); turno 6: Roronoa Zoro (EB04-007); turno 8: Luffy (OP05-119), poi Roronoa Zoro (EB04-007); turno 10: Luffy (OP05-119)",
+    "plan": [
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP05-119": 12
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP05-119": 6
+      }
+     },
+     {
+      "say": "turno-in-piu",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "don": {
+        "behind": 6
+       }
+      },
+      "lean": {
+       "put:EB05-033": 14
+      }
+     }
+    ],
+    "trial": -7.0
+   }
+  ],
+  "say": "Ricerca al 2, Bon Clay al 4, Zoro al 6 (42% con lui al turno 6, 27% senza)."
+ },
+ "strategy": "Luffy deve arrivare vivo a Zoro. Difendere le Vite fino al turno 9 era la cosa migliore in prova, ma in conferma vale zero. Forzare il turno in più con il Luffy da 10 appena possibile è la scelta peggiore (−9): restituire 10 DON senza poter chiudere regala la partita. Anche cambiare le mani senza rampa costa (−5).",
+ "tried": [
+  {
+   "name": "rampa-zoro",
+   "why": "Bon Clay porta a 7 DON un turno prima: Zoro da 9000, che attacca subito i Personaggi perché Enel conta come 8000",
+   "n": 400,
+   "diff": -4.2,
+   "low": -8.1,
+   "high": -0.4,
+   "first": {
+    "diff": -3.5,
+    "low": -9.6,
+    "high": 2.6
+   },
+   "second": {
+    "diff": -5.0,
+    "low": -9.6,
+    "high": -0.4
+   }
+  },
+  {
+   "name": "turno-in-piu",
+   "why": "Yamato, Bon Clay e il Leader portano a 10 DON al turno 7 o 8: Luffy da 10 e un altro turno, poi Robin da 1 ridà 4 DON e 3 carte",
+   "n": 400,
+   "diff": -9.5,
+   "low": -13.7,
+   "high": -5.3,
+   "first": {
+    "diff": -12.0,
+    "low": -18.6,
+    "high": -5.4
+   },
+   "second": {
+    "diff": -7.0,
+    "low": -11.9,
+    "high": -2.1
+   }
+  },
+  {
+   "name": "robin-recupero",
+   "why": "Dopo Luffy da 10 si resta a zero DON ed Enel ne ha 6: Robin da 1 pesca 3 e ne rimette 4. La rete la gioca di rado",
+   "n": 400,
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "muro",
+   "why": "Il mazzo vince tardi e ha tanti counter da 2000: difendere le Vite fino ai 10 DON",
+   "n": 400,
+   "diff": 2.5,
+   "low": -0.7,
+   "high": 5.7,
+   "first": {
+    "diff": 2.0,
+    "low": -1.9,
+    "high": 5.9
+   },
+   "second": {
+    "diff": 3.0,
+    "low": -1.8,
+    "high": 7.8
+   }
+  },
+  {
+   "name": "correre",
+   "why": "Il Leader ha 6000: ogni attacco senza DON costa già un counter a Enel, che ha poche carte",
+   "n": 400,
+   "diff": -4.2,
+   "low": -9.0,
+   "high": 0.5,
+   "first": {
+    "diff": -5.0,
+    "low": -11.8,
+    "high": 1.8
+   },
+   "second": {
+    "diff": -3.5,
+    "low": -9.5,
+    "high": 2.5
+   }
+  },
+  {
+   "name": "tieni-rampa",
+   "why": "Una mano senza rampa né ricerca arriva tardi a Zoro",
+   "n": 400,
+   "diff": -4.8,
+   "low": -8.1,
+   "high": -1.4,
+   "first": {
+    "diff": -4.5,
+    "low": -9.2,
+    "high": 0.2
+   },
+   "second": {
+    "diff": -5.0,
+    "low": -9.1,
+    "high": -0.9
+   }
+  },
+  {
+   "name": "cerca-EB04-007-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando EB04-007 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -2.2,
+   "low": -6.0,
+   "high": 1.5,
+   "first": {
+    "diff": -5.0,
+    "low": -12.4,
+    "high": 2.4
+   },
+   "second": {
+    "diff": 0.5,
+    "low": -0.5,
+    "high": 1.5
+   }
+  },
+  {
+   "name": "cerca-EB04-007-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando EB04-007 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -1.2,
+   "low": -4.3,
+   "high": 1.8,
+   "first": {
+    "diff": 0.5,
+    "low": -0.5,
+    "high": 1.5
+   },
+   "second": {
+    "diff": -3.0,
+    "low": -9.0,
+    "high": 3.0
+   }
+  }
+ ],
+ "confirm": {
+  "name": "muro / muro",
+  "n": 1000,
+  "diff": 0.3,
+  "low": -1.8,
+  "high": 2.4,
+  "p": 0.776,
+  "first": {
+   "diff": 0.6,
+   "low": -2.5,
+   "high": 3.7,
+   "win": 50.4
+  },
+  "second": {
+   "diff": 0.0,
+   "low": -2.5,
+   "high": 2.5,
+   "win": 39.6
+  },
+  "enters": []
+ },
+ "state": "conferma",
+ "plan": [
+  {
+   "say": "muro",
+   "source": "piani",
+   "when": {
+    "leader": "ST10-002",
+    "foe": "OP15-058",
+    "turnMax": 9,
+    "second": false
+   },
+   "lean": {
+    "guard": 4
+   }
+  },
+  {
+   "say": "muro",
+   "source": "piani",
+   "when": {
+    "leader": "ST10-002",
+    "foe": "OP15-058",
+    "turnMax": 9,
+    "second": true
+   },
+   "lean": {
+    "guard": 4
+   }
+  }
+ ],
+ "both": {
+  "plan": "muro / muro",
+  "theirs": "oggi / oggi",
+  "entries": [
+   {
+    "say": "muro",
+    "source": "piani",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP15-058",
+     "turnMax": 9,
+     "second": false
+    },
+    "lean": {
+     "guard": 4
+    }
+   },
+   {
+    "say": "muro",
+    "source": "piani",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP15-058",
+     "turnMax": 9,
+     "second": true
+    },
+    "lean": {
+     "guard": 4
+    }
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "muro / muro",
+    "n": 400,
+    "diff": 0.2,
+    "low": -3.0,
+    "high": 3.5,
+    "first": 3.5,
+    "second": -3.0
+   },
+   {
+    "round": 3,
+    "name": "muro / muro",
+    "n": 400,
+    "diff": 2.5,
+    "low": -0.6,
+    "high": 5.6,
+    "first": 1.0,
+    "second": 4.0
+   }
+  ],
+  "confirm": {
+   "name": "muro / muro",
+   "n": 1000,
+   "diff": 0.4,
+   "low": -1.5,
+   "high": 2.3,
+   "p": 0.677,
+   "first": 1.6,
+   "second": -0.8,
+   "enters": []
+  },
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 12.6,
+   "low": 8.5,
+   "high": 16.7,
+   "first": 50.7,
+   "second": 38.1
+  }
+ },
+ "seeds": {
+  "base": "19c8f701e8493df5",
+  "conferma": "2831a24fcbaa8f43",
+  "confermag": "543060bcb4304397",
+  "giro2": "6e7939cfc1a469f9",
+  "giro3": "a9bcf2350c63644a",
+  "prova": "83694467c06984e2"
+ },
+ "rules": "cda6b02",
+ "net": "sito 591e8563, kit/net"
+}

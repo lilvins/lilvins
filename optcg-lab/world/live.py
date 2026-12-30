@@ -2,11 +2,11 @@
 
   live.py serve ENGINE_DIR WORK --bots b02,b09 --minutes 60    the server: keeps the world, passes the messages, plays the trials
   live.py KEY COMMAND ...                                      what an agent calls; `live.py KEY help` says it all
-  live.py finish WORK OUT                                      puts what they did into the world's documents (as tick.py next does)
+  live.py finish WORK OUT ENGINE TALK                             puts what they did into the world's documents (as tick.py next does)
   live.py exam WORK [PAIRS]                                    each bot as it is now against itself as it was, new shuffles
 
 An agent has the key of one bot and sees what its player would: the public ladder, its own list and matches, the messages of the rooms it is in. Matches still to come are never told. Messages and trials bear the hour at which they really happen."""
-import collections, http.server, json, math, os, re, secrets, subprocess, sys, threading, time, urllib.request
+import collections, http.client, http.server, json, math, os, re, secrets, subprocess, sys, threading, time, urllib.error, urllib.request
 import tick
 from tick import MIN, HOUR, LAB, dump, changed, key
 
@@ -42,7 +42,7 @@ Valori piccoli (da 1 a 4) correggono; valori grandi snaturano il gioco e di soli
 
 class Live:
     def __init__(self, engine, work, bots, minutes):
-        self.W = tick.World(tick.engine(engine)); self.work = work; os.makedirs(work, exist_ok=True); self.lock = threading.RLock(); self.news = threading.Condition(self.lock); self.t0 = int(time.time() * 1000); self.end = self.t0 + minutes * MIN
+        self.W = tick.World(tick.engine(engine)); self.work = work; os.makedirs(work, exist_ok=True); self.lock = threading.RLock(); self.news = threading.Condition(self.lock); self.t0 = int(time.time() * 1000) + tick.AHEAD; self.end = self.t0 + minutes * MIN
         self.keys = {secrets.token_hex(3): b for b in bots}; self.msgs, self.tests, self.queue, self.old, self.log = [], {}, [], {b: [] for b in bots}, []; self.seen = {b: "" for b in bots}; self.read = {b: 0 for b in bots}; self.box = {b: [] for b in bots}; self.asked = {}; self.shown = {b: {b} for b in bots}; self.fun = []
         self.start = {b: dict(cards=dict(self.W.by[b]["cards"]), plans=list(self.W.by[b]["plans"])) for b in bots}; W = self.W; W.own = getattr(W, "own", {}); W.minds = getattr(W, "minds", {})
         self.plays = {}; import glob
@@ -50,19 +50,38 @@ class Live:
             for g in tick.load(f)["games"]: self.plays[g["id"]] = g
         self.info = {}; self.bench = tick.Bench(); W.r = __import__("random").Random(secrets.token_hex(8)); W.bench = self.bench; W.facts = []
         out = subprocess.run([LAB + "/run.sh", "cardinfo.ts"], capture_output=True, text=True); self.info = json.loads(out.stdout)
+        if os.path.exists(work + "/live.json"): self.again(tick.load(work + "/live.json"))
+        self.up = set(bots); self.end = max(self.end, self.now + minutes * MIN) if set(bots) != set(self.start) else self.end # some of them may stay asleep this time
         json.dump(self.keys, open(work + "/keys.json", "w")); threading.Thread(target=self.player, daemon=True).start()
-    now = property(lambda s: int(time.time() * 1000))
+    def again(self, X):
+        """Goes on from a session that was stopped: same keys, messages and trials; the ones that were waiting are asked again."""
+        self.keys = tick.load(self.work + "/keys.json"); self.msgs, self.tests, self.log, self.end = X["msgs"], X["tests"], X["log"], X["end"]; self.t0 = X["t0"]
+        if "box" in X:
+            self.start = X["start"]; self.W = tick.World(X["world"]); self.W.r = __import__("random").Random(secrets.token_hex(8)); self.W.bench = self.bench; self.W.facts = []
+            self.box, self.read, self.seen, self.old = X["box"], X["read"], X["seen"], X["old"]; self.shown = {b: set(v) for b, v in X["shown"].items()}; self.asked = {g: set(v) for g, v in X["asked"].items()}
+        else: # saved before all this was: the rooms say who was told what
+            self.W.own.update(X["world"].get("own", {})); self.W.minds.update(X["world"].get("minds", {}))
+            for m in self.msgs:
+                who = [x for x in m["room"][2:].split("-") if x != m["who"]] if m["room"].startswith("d:") else [x for x in (self.W.home.get(m["who"]) or dict(members=[]))["members"] if x in self.start and x != m["who"]] if m["room"].startswith("g:") else [x for x in self.start if x != m["who"]]
+                for x in who: self.box[x].append((m["at"], "msg", f"[{'privato' if m['room'].startswith('d:') else m['room']}] {self.W.by[m['who']]['name']} ({m['who']}): {m['text']}")); self.seen[x] += m["text"]
+                if m["text"] == "Ti ho mostrato la mia lista.": self.shown[who[0]].add(m["who"])
+        for b in self.start: self.box[b].append((self.now, "avviso", "AVVISO: la sessione e' ripresa. Le prove, i messaggi e le note ci sono ancora. Guarda awake: non tutti sono svegli."))
+        for T, t in self.tests.items():
+            if t["state"] != "coda": continue
+            x = self.W.by[t["who"]]; t["base"], t["had"] = dict(x["cards"]), list(x["plans"]); t["drop"] = [p for p in t["drop"] if p in x["plans"]]; t["cards"] = changed(x["cards"], t["change"]) if t["change"] else dict(x["cards"]); self.queue.append(T)
+            if not (t["change"] or t["add"] or t["drop"]) or t["cards"] is None: self.queue.remove(T); t.update(state="saltata")
+    now = property(lambda s: int(time.time() * 1000) + tick.AHEAD)
     def nm(self, c): x = self.info.get(c); return f"{x['name']} {c} (c{x['cost']})" if x else c
     def elo(self, b): return [h for h in b["hist"] if h[0] <= self.now][-1]
     def group(self, b): return self.W.home.get(b)
     def put(self, b, kind, text): self.box[b].append((self.now, kind, text)); self.news.notify_all()
     def save(self):
-        x = dict(t0=self.t0, end=self.end, bots=list(self.start), start=self.start, msgs=self.msgs, tests=self.tests, log=self.log, world=self.W.state()); x["world"].pop("asked", None)
+        x = dict(box=self.box, read=self.read, shown={b: sorted(v) for b, v in self.shown.items()}, asked={g: sorted(v) for g, v in self.asked.items()}, seen=self.seen, old=self.old, t0=self.t0, end=self.end, bots=list(self.start), start=self.start, msgs=self.msgs, tests=self.tests, log=self.log, world=self.W.state()); x["world"].pop("asked", None)
         open(self.work + "/live.json.new", "w").write(dump(x)); os.replace(self.work + "/live.json.new", self.work + "/live.json")
 
     def swap(self, d): return ", ".join(f"{k:+d} {self.nm(c)}" for c, k in (d or {}).items()) or "nessuna carta"
     def way(self, p): t = tick.BOOK.get(p) or self.W.own.get(p); return f"{p}: {t['it']}" if t else p
-    def result(self, t): return "in coda" if t["state"] != "fatta" else f"{t['diff']:+.1f} punti, da {t['low']:+.1f} a {t['high']:+.1f}, {2 * t['pairs']} partite" + (" (conferma)" if t.get("of") else "")
+    def result(self, t): return "saltata, non cambiava piu' niente" if t["state"] == "saltata" else "in coda" if t["state"] != "fatta" else f"{t['diff']:+.1f} punti, da {t['low']:+.1f} a {t['high']:+.1f}, {2 * t['pairs']} partite" + (" (conferma)" if t.get("of") else "")
 
     def call(self, k, cmd, a):
         b = self.keys.get(k)
@@ -80,9 +99,9 @@ class Live:
         x = self.W.by[b]; h = self.elo(x); g = self.group(b); rank = 1 + sum(self.elo(y)[1] > h[1] for y in self.W.bots); L = x["cards"]
         return f"{x['name']} ({b}), Leader {self.nm(x['leader'])}, colori {'/'.join(self.info[x['leader']]['colors'])}\n{h[1]} punti, {rank}o su {len(self.W.bots)}, {h[3]} vinte su {h[2]} in ladder\nstrategie attive: {'; '.join(self.way(p) for p in x['plans']) or 'nessuna'}\ngruppo: {g['id'] + ' ' + g['name'] + ' (' + g['focus'] + '), membri ' + ' '.join(g['members']) if g else 'nessuno'}\nlista ({sum(L.values())}):\n" + "\n".join(f"  {n}x {self.nm(c)}" for c, n in sorted(L.items(), key=lambda i: (self.info[i[0]]["cost"] or 0, i[0]))) + "\nnote: " + (" | ".join(self.W.minds.get(b, [])) or "nessuna")
     def do_ladder(self, b, a):
-        s = sorted(self.W.bots, key=lambda x: -self.elo(x)[1]); n = int(a[0]) if a else 15; return "\n".join(f"{i + 1}. {x['name']} ({x['id']}) {self.elo(x)[1]} {self.info[x['leader']]['name']} {x['leader']}{' *sveglio' if x['id'] in self.start else ''}" for i, x in enumerate(s) if i < n or x["id"] == b)
-    def do_awake(self, b, a): return "\n".join(f"{x} {self.W.by[x]['name']}, {self.info[self.W.by[x]['leader']]['name']} {self.W.by[x]['leader']}, {self.elo(self.W.by[x])[1]} punti, gruppo {(self.group(x) or {}).get('id')}" for x in self.start)
-    def do_bot(self, b, a): x = self.W.by[a[0]]; h = self.elo(x); return f"{x['name']} ({x['id']}), {self.nm(x['leader'])}, {h[1]} punti, {h[3]} vinte su {h[2]}, gruppo {(self.group(x['id']) or {}).get('id')}, {'sveglio' if x['id'] in self.start else 'nessun agente: non risponde'}"
+        s = sorted(self.W.bots, key=lambda x: -self.elo(x)[1]); n = int(a[0]) if a else 15; return "\n".join(f"{i + 1}. {x['name']} ({x['id']}) {self.elo(x)[1]} {self.info[x['leader']]['name']} {x['leader']}{' *sveglio' if x['id'] in self.up else ''}" for i, x in enumerate(s) if i < n or x["id"] == b)
+    def do_awake(self, b, a): return "\n".join(f"{x} {self.W.by[x]['name']}, {self.info[self.W.by[x]['leader']]['name']} {self.W.by[x]['leader']}, {self.elo(self.W.by[x])[1]} punti, gruppo {(self.group(x) or {}).get('id')}" for x in self.start if x in self.up)
+    def do_bot(self, b, a): x = self.W.by[a[0]]; h = self.elo(x); return f"{x['name']} ({x['id']}), {self.nm(x['leader'])}, {h[1]} punti, {h[3]} vinte su {h[2]}, gruppo {(self.group(x['id']) or {}).get('id')}, {'sveglio' if x['id'] in self.up else 'nessun agente: non risponde'}"
     def mine(self, b): return sorted((g for g in self.plays.values() if b in (g["a"], g["b"]) and g["end"] <= self.now), key=lambda g: -g["end"])
     def do_matches(self, b, a):
         out = []
@@ -120,12 +139,12 @@ class Live:
             if ("," in n or "." in n or (int(n) > 12 and int(n) % 1000)) and not re.search(r"(?<!\d)" + re.escape(n).replace(",", "[.,]").replace(r"\.", "[.,]") + r"(?!\d)", self.seen[b]): return f"NON INVIATO: il numero {n} non l'hai letto da nessuna parte. Usa solo numeri veri."
         if to in ("piazza", "mercato", "tornei"): room, who = to, list(self.start)
         elif to.startswith("g"): g = self.group(b); assert g and g["id"] == to, "puoi scrivere solo al tuo gruppo"; room, who = "g:" + to, [m for m in g["members"] if m in self.start]
-        else: assert to in self.W.by and to != b, "destinatario sconosciuto"; assert to in self.start, "nessun agente segue quel bot adesso: non risponderebbe"; room, who = "d:" + "-".join(sorted((b, to), key=lambda x: int(x[1:]))), [to]
+        else: assert to in self.W.by and to != b, "destinatario sconosciuto"; assert to in self.up, "nessun agente segue quel bot adesso: non risponderebbe"; room, who = "d:" + "-".join(sorted((b, to), key=lambda x: int(x[1:]))), [to]
         t = max(self.now, (self.msgs[-1]["at"] + 1) if self.msgs else 0); self.msgs.append(dict(at=t, room=room, who=b, text=text))
         for m in who:
             if m != b: self.put(m, "msg", f"[{'privato' if room[0:2] == 'd:' else room}] {self.W.by[b]['name']} ({b}): {text}")
         return "inviato"
-    def do_share(self, b, a): x = self.W.by[b]; assert a[0] in self.start and a[0] != b, "non e' sveglio"; self.shown[a[0]].add(b); self.put(a[0], "lista", f"{x['name']} ({b}) ti mostra la sua lista ({x['leader']}): " + ", ".join(f"{n}x {self.nm(c)}" for c, n in x["cards"].items()) + f" | strategie: {'; '.join(self.way(p) for p in x['plans']) or 'nessuna'}. Adesso puoi provare contro {b}, e lui puo' passarti le sue strategie.") ; [t.setdefault("known", []).append(a[0]) for p in x["plans"] if (t := self.W.own.get(p))]; self.msgs.append(dict(at=self.now, room="d:" + "-".join(sorted((b, a[0]), key=lambda y: int(y[1:]))), who=b, text="Ti ho mostrato la mia lista.")); return "mostrata"
+    def do_share(self, b, a): x = self.W.by[b]; assert a[0] in self.up and a[0] != b, "non e' sveglio"; self.shown[a[0]].add(b); self.put(a[0], "lista", f"{x['name']} ({b}) ti mostra la sua lista ({x['leader']}): " + ", ".join(f"{n}x {self.nm(c)}" for c, n in x["cards"].items()) + f" | strategie: {'; '.join(self.way(p) for p in x['plans']) or 'nessuna'}. Adesso puoi provare contro {b}, e lui puo' passarti le sue strategie.") ; [t.setdefault("known", []).append(a[0]) for p in x["plans"] if (t := self.W.own.get(p))]; self.msgs.append(dict(at=self.now, room="d:" + "-".join(sorted((b, a[0]), key=lambda y: int(y[1:]))), who=b, text="Ti ho mostrato la mia lista.")); return "mostrata"
     def do_read(self, b, a): self.read[b] = len(self.box[b]); return "\n".join(x[2] for x in self.box[b][-40:]) or "niente"
     def do_wait(self, b, a):
         end = time.time() + min(100, float(a[0]) if a else 60)
@@ -137,7 +156,7 @@ class Live:
         if a[0] == "list": return "\n".join(f"{x['id']} {x['name']}: {x['focus']} ({len(x['members'])} membri, svegli: {' '.join(m for m in x['members'] if m in self.start) or 'nessuno'})" for x in W.groups)
         if a[0] == "create":
             name, focus = [x.strip() for x in w.split("|")]; assert 2 < len(name) < 30 and 5 < len(focus) < 90, 'group create NOME | SCOPO'; self.leave(b); n = 1 + max(int(x["id"][1:]) for x in W.groups); g = dict(id=f"g{n}", name=name, motto="", color=W.groups[n % len(W.groups)]["color"], members=[b], captain=b, born=self.now, focus=focus, notes="", next=W.until + HOUR); W.groups.append(g); W.home[b] = g; return f"creato {g['id']}"
-        if a[0] == "invite": assert g and a[1] in self.start, "serve un gruppo tuo e un bot sveglio"; self.asked.setdefault(g["id"], set()).add(a[1]); self.put(a[1], "invito", f"{W.by[b]['name']} ({b}) ti invita nel gruppo {g['id']} {g['name']}: {g['focus']}. Per entrare: group join {g['id']}"); return "invitato"
+        if a[0] == "invite": assert g and a[1] in self.up, "serve un gruppo tuo e un bot sveglio"; self.asked.setdefault(g["id"], set()).add(a[1]); self.put(a[1], "invito", f"{W.by[b]['name']} ({b}) ti invita nel gruppo {g['id']} {g['name']}: {g['focus']}. Per entrare: group join {g['id']}"); return "invitato"
         if a[0] == "join": assert b in self.asked.get(a[1], set()), "serve un invito"; self.leave(b); g = next(x for x in W.groups if x["id"] == a[1]); g["members"].append(b); W.home[b] = g; [self.put(m, "gruppo", f"{W.by[b]['name']} ({b}) e' entrato in {g['id']}") for m in g["members"] if m in self.start and m != b]; return "entrato"
         if a[0] == "leave": self.leave(b); return "uscito"
         return "group list | create | invite | join | leave"
@@ -162,7 +181,7 @@ class Live:
         if p.get("start") in ("first", "second"): x["start"] = p["start"]
         assert lean or p.get("keep") or p.get("start"), "la strategia non fa niente"; n = f"{b}-{1 + sum(k.startswith(b + '-') for k in self.W.own)}"; self.W.own[n] = x; return n
     def do_test(self, b, a):
-        q = json.loads(" ".join(a)); x = self.W.by[b]; assert sum(t["who"] == b and t["state"] != "fatta" for t in self.tests.values()) < 2, "hai gia' due prove in coda: aspetta"
+        q = json.loads(" ".join(a)); x = self.W.by[b]; assert sum(t["who"] == b and t["state"] == "coda" for t in self.tests.values()) < 2, "hai gia' due prove in coda: aspetta"
         ch = {c.upper(): int(k) for c, k in (q.get("change") or {}).items() if int(k)}; cards = changed(x["cards"], ch) if ch else x["cards"]; assert cards is not None, "togli carte che non hai"
         if ch: why = None if sum(cards.values()) == 50 else f"{sum(cards.values())} carte invece di 50"; why = why or self.bench_legal(x["leader"], cards); assert not why, f"lista non valida: {why}"
         add = list(q.get("add") or []); own = lambda p: self.W.own.get(p); assert all(p in tick.BOOK and not tick.BOOK[p].get("off") or (own(p) and (own(p)["by"] == b or b in own(p).get("known", []))) for p in add), "strategia sconosciuta"; drop = list(q.get("drop") or []); assert all(p in x["plans"] for p in drop), "non usi quella strategia"
@@ -217,7 +236,8 @@ def serve(a):
 
 def exam(work, pairs):
     """The bot of now against the same opponents as the bot of before, on shuffles nobody has seen."""
-    X = tick.load(work + "/live.json"); W = tick.World(X["world"]); W.r = __import__("random").Random(secrets.token_hex(8)); W.bench = tick.Bench(); W.now = W.until; seed = secrets.token_hex(8); rows, all_ = {}, []
+    X = tick.load(work + "/live.json"); W = tick.World(X["world"])
+    W.r = __import__("random").Random(secrets.token_hex(8)); W.bench = tick.Bench(); W.now = W.until; seed = secrets.token_hex(8); rows, all_ = {}, []
     for b in X["bots"]:
         x = W.by[b]; s = X["start"][b]
         if s["cards"] == x["cards"] and s["plans"] == x["plans"]: rows[b] = dict(same=True); all_.append([0.0] * pairs); continue
@@ -227,10 +247,21 @@ def exam(work, pairs):
     out = dict(seed=seed, pairs=pairs, bots=rows, mean=dict(diff=round(100 * m, 1), low=round(100 * (m - h), 1), high=round(100 * (m + h), 1))); json.dump(out, open(work + "/exam.json", "w"), indent=1); print(json.dumps(out, indent=1))
 
 
-def finish(work, out):
+def finish(work, out, engine=None, talks=None):
     """Messages, trials, lists and groups go into the documents; the ladder already written stays as it is."""
-    X = tick.load(work + "/live.json"); W = tick.World(X["world"]); now = int(time.time() * 1000) // MIN * MIN; ids = {}
+    X = tick.load(work + "/live.json"); W = tick.World(X["world"])
+    if engine: # the world went on, or was played again, while they were awake: only what they did is brought into it
+        N, was = tick.World(tick.engine(engine)), X["start"]; N.own.update(W.own); N.minds.update(W.minds)
+        for b, s in was.items():
+            x, y = W.by[b], N.by[b]
+            if x["plans"] != s["plans"]: y["plans"] = [p for p in y["plans"] if p not in s["plans"] or p in x["plans"]] + [p for p in x["plans"] if p not in s["plans"] and p not in y["plans"]]
+            assert x["cards"] == s["cards"], "a changed list has to be brought by hand"
+        assert {g["id"]: sorted(g["members"]) for g in W.groups} == {g["id"]: sorted(g["members"]) for g in N.groups}, "the groups changed: bring them by hand"; W = N
+    now = (int(time.time() * 1000) + tick.AHEAD) // MIN * MIN; ids = {}
     for a in ("r", "bench", "facts"): W.__dict__.pop(a, None)
+    said = {q: d["msgs"] for q, d, v in tick.rows(talks) if v == W.docs.get("w_talk/" + q) or sys.exit("the chat on the site has other versions: read again")} if talks else {}
+    for q in {str(m["at"] // tick.TALK) for m in X["msgs"]} - W.talk.keys(): # the engine forgets old rooms, but a document is always written whole
+        assert q in said or f"w_talk/{q}" not in W.docs, f"w_talk/{q} is on the site: give the db_list of w_talk, or its messages would be lost"; W.talk[q] = said.get(q, [])
     for k, m in enumerate(X["msgs"]): W.talk.setdefault(str(m["at"] // tick.TALK), []).append(dict(id=f"L{X['t0'] // 1000}-{k}", **m))
     for q in W.talk.values(): q.sort(key=lambda m: m["at"])
     for T, t in X["tests"].items():
@@ -244,5 +275,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "serve": serve(a[1:])
     elif a[0] == "exam": exam(a[1], int(a[2]) if len(a) > 2 else 240)
-    elif a[0] == "finish": finish(a[1], a[2])
-    else: print(urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{PORT}", data=json.dumps(a if len(a) > 1 else a + ["help"]).encode()), timeout=170).read().decode())
+    elif a[0] == "finish": finish(*a[1:5])
+    else:
+        for k in range(60):
+            try: print(urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{PORT}", data=json.dumps(a if len(a) > 1 else a + ["help"]).encode()), timeout=170).read().decode()); break
+            except (urllib.error.URLError, ConnectionError, http.client.RemoteDisconnected) as e: time.sleep(2) if k < 59 else print("il server non risponde:", e)

@@ -1,0 +1,271 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP09-042",
+ "base": {
+  "n": 1000,
+  "win": 41.6,
+  "first": 44.0,
+  "second": 39.2
+ },
+ "start": {
+  "go": "first",
+  "diff": 6.2,
+  "low": 0.6,
+  "high": 11.8
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": 4.8,
+  "low": -0.8,
+  "high": 10.4
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 44.1,
+  "first": 47.2,
+  "second": 41.0,
+  "diff": 6.2,
+  "low": 0.6,
+  "high": 11.8,
+  "p": 0.0298,
+  "go": "first"
+ },
+ "keep": {
+  "first": "In mano vince di più con OP17-049 (+16 ±9), OP17-048 (+10 ±9); di meno con OP17-056 (-11 ±9).",
+  "second": "Nessuna carta sposta in modo chiaro; di meno con OP17-050 (-12 ±11)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (83%, vince 44%); turno 3: OP17-045 (58%, vince 42%); turno 5: OP17-049 (68%, vince 50%); turno 7: OP17-040 (61%, vince 40%); turno 9: OP17-048 (75%, vince 44%); turno 11: OP17-042 (15%, vince 48%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP17-050 (16%, vince 46%); turno 3: OP17-054 (16%, vince 58%); turno 5: OP17-044 (11%, vince 38%); turno 7: OP17-048 (34%, vince 56%); turno 9: OP17-040 (7%, vince 52%); turno 11: OP17-048 (11%, vince 53%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-056 (1%, vince 0%); turno 3: OP17-045+OP17-050 (10%, vince 34%); turno 5: OP17-042 (6%, vince 39%); turno 7: OP17-040+OP17-050 (3%, vince 43%); turno 9: OP17-042+OP17-042 (6%, vince 36%); turno 11: OP17-042+OP17-054 (11%, vince 29%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP17-045 (65%, vince 40%); turno 4: OP17-044 (35%, vince 53%); turno 6: OP17-040 (74%, vince 41%); turno 8: OP17-048 (82%, vince 41%); turno 10: OP17-048 (19%, vince 55%); turno 12: OP17-046 (29%, vince 47%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (25%, vince 39%); turno 4: OP17-042 (26%, vince 38%); turno 6: OP17-049 (18%, vince 39%); turno 8: OP17-040 (7%, vince 44%); turno 10: OP17-048+OP17-118 (11%, vince 67%); turno 12: OP17-054 (19%, vince 52%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP17-050 (8%, vince 36%); turno 4: OP17-052 (7%, vince 43%); turno 6: OP17-054 (1%, vince 14%); turno 8: OP17-042+OP17-054 (3%, vince 20%); turno 10: OP17-042+OP17-054 (9%, vince 10%); turno 12: OP17-042 (11%, vince 35%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "linlin-shiki",
+   "n": 400,
+   "changed": 95,
+   "diff": 2.5,
+   "low": -2.6,
+   "high": 7.6,
+   "p": 0.34,
+   "why": "OP17-049 in mano valeva +16 da primo e OP17-048 +10; al quarto turno OP17-048 vinceva il 56%, OP17-040 il 40"
+  },
+  {
+   "name": "mano-linlin",
+   "n": 400,
+   "changed": 62,
+   "diff": 2.5,
+   "low": -2.2,
+   "high": 7.2,
+   "p": 0.302,
+   "why": "Solo la mano, per separarla dalla curva"
+  },
+  {
+   "name": "custodire",
+   "n": 400,
+   "changed": 92,
+   "diff": 0.5,
+   "low": -2.9,
+   "high": 3.9,
+   "p": 0.773,
+   "why": "Non scartare le tre carte che battono i 7000"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -4.2,
+   "low": -9.0,
+   "high": 0.5,
+   "p": 0.0796,
+   "why": "Quattro 7000 attaccano ogni turno: OP17-048 ne batte uno appena entra"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -7.0,
+   "low": -12.2,
+   "high": -1.8,
+   "p": 0.00834,
+   "why": "EB05-021 svuota la mano di Buggy: pochi counter, le Vite scendono in fretta"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 62,
+   "diff": -2.5,
+   "low": -6.4,
+   "high": 1.4,
+   "p": 0.203,
+   "why": "Le carte servono a OP17-040 e OP17-048, non alle prime Vite"
+  },
+  {
+   "name": "cerca OP17-049 da primo",
+   "n": 400,
+   "changed": 36,
+   "diff": 2.2,
+   "low": -0.8,
+   "high": 5.3,
+   "p": 0.148,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP17-048 da primo",
+   "n": 400,
+   "changed": 42,
+   "diff": -1.2,
+   "low": -4.6,
+   "high": 2.1,
+   "p": 0.466,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP17-054 da primo",
+   "n": 400,
+   "changed": 32,
+   "diff": 3.2,
+   "low": 0.1,
+   "high": 6.4,
+   "p": 0.0458,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP17-044 da secondo",
+   "n": 400,
+   "changed": 30,
+   "diff": 0.8,
+   "low": -2.2,
+   "high": 3.7,
+   "p": 0.613,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca OP17-054 da primo",
+    3.2
+   ],
+   [
+    "linlin-shiki",
+    2.5
+   ],
+   [
+    "mano-linlin",
+    2.5
+   ],
+   [
+    "cerca OP17-049 da primo",
+    2.2
+   ],
+   [
+    "cerca OP17-044 da secondo",
+    0.8
+   ],
+   [
+    "custodire",
+    0.5
+   ],
+   [
+    "cerca OP17-048 da primo",
+    -1.2
+   ],
+   [
+    "prendi",
+    -2.5
+   ],
+   [
+    "pulisci",
+    -4.2
+   ],
+   [
+    "corsa",
+    -7.0
+   ]
+  ],
+  "best1": "cerca OP17-054 da primo",
+  "round2": {
+   "theirs": "cerca EB05-021 da secondo",
+   "mine": [
+    [
+     "cerca OP17-054 da primo",
+     -0.5
+    ],
+    [
+     "mano-linlin",
+     -1.5
+    ],
+    [
+     "linlin-shiki",
+     -3.0
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca OP17-054 da primo",
+     0.0
+    ],
+    [
+     "mano-linlin",
+     -4.2
+    ],
+    [
+     "linlin-shiki",
+     -7.2
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "confirm": null,
+ "lists": [],
+ "state": "descrizione",
+ "seeds": {
+  "prova/OP17-039/OP09-042": "ad64452cc9bd",
+  "giro2/OP17-039/OP09-042": "e0fcd897c00a",
+  "giro3/OP17-039/OP09-042": "a454d5d9f365"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

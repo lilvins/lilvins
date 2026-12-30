@@ -13,20 +13,20 @@ export interface SearchOptions {
   /** no search when the network is this sure */ sure: number; /** moves the network finds less likely than this are not tried */ floor: number;
   /** 1 = when the opponent could be beaten this turn, try every move that may do it */ lethal: number;
   /** 1 = deal the opponent the hands they are likelier to hold, not any hand */ hand: number;
-  /** 1 = keep in mind the cards put under the deck, or seen and left there (memory.ts) */ recall: number;
+  /** 1 = keep in mind the cards put under the deck, or seen and left there (memory.ts). Off: with it the bot won 46.4% ±2.7 against itself without, 720 matches */ recall: number;
 }
 /** What makes a bot itself. A plan moves the network's odds, and looking ahead can still overrule it; a taste only settles choices the bot finds about as good as each other. */
 export interface Mind {
   /** the odds of my moves, after the plans for this match */ odds?(probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId): number[];
   /** how much I like a move, whatever it is worth */ like?(s: GameState, me: PlayerId, off: readonly LegalAction[]): ((a: LegalAction) => number) | undefined;
-  /** moves this close to the best, on the scale the bot chooses by (natural-log units of its odds), are as good */ near: number;
+  /** moves this close to the best after looking ahead, on the scale `worth` gives, are as good */ near: number; /** the same where only the network's odds are read, in natural-log units */ nearNet: number;
 }
 /** The place of the best score, or of the best liked among those within `near` of it. */
 export function pick(score: readonly number[], like: readonly number[] | undefined, near: number): number {
   let b = 0; score.forEach((x, i) => { if (x > score[b]!) b = i; }); if (!like) return b; const top = score[b]!;
   score.forEach((x, i) => { if (x >= top - near && (like[i]! > like[b]! || (like[i] === like[b] && x > score[b]!))) b = i; }); return b;
 }
-export const DEFAULTS: SearchOptions = { worlds: 3, moves: 4, turns: 1, more: 0, beta: 40, sure: 0.9, floor: 0.03, lethal: 0, hand: 1, recall: 1 };
+export const DEFAULTS: SearchOptions = { worlds: 3, moves: 4, turns: 1, more: 0, beta: 40, sure: 0.9, floor: 0.03, lethal: 0, hand: 1, recall: 0 };
 type List = Record<string, number>;
 export const offers = (s: GameState, net: Player, own: List) => table(observe(s, s.activePlayer), net.rows, own);
 const step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
@@ -48,8 +48,8 @@ export async function follow(net: Player, s: GameState, a: LegalAction, viewer: 
     if (s.phase === "finished") { if (seen) Object.assign(seen, describe(s, viewer)); return s.winner === null ? 0 : s.winner === viewer ? 1 : -1; }
     const mine = s.activePlayer === viewer, { d, off } = offers(s, net, mine ? own : theirs);
     if (!d) { s = step(s, off[0]!); continue; }
-    const r = await net.score(d);
-    if (s.turn >= stop || n >= cap) { counts.leaves++; if (seen) Object.assign(seen, describe(s, viewer)); return mine ? r.value : -r.value; }
+    const end = s.turn >= stop || n >= cap, r = await ((end && net.eye) || net).score(d);
+    if (end) { counts.leaves++; if (seen) Object.assign(seen, describe(s, viewer)); return mine ? r.value : -r.value; }
     let b = 0; r.probs.forEach((p, i) => { if (p > r.probs[b]!) b = i; });
     s = step(s, off[b]!);
   }
@@ -63,7 +63,7 @@ export async function think(net: Player, s: GameState, own: List, seed: string, 
   const near = opt.lethal > 0 && s.phase === "main" && s.turnPlayerId === viewer && me.board.filter((c) => !c.rested).length + (me.leaderRested ? 0 : 1) > foe.life.length;
   const tried = order.filter((i, k) => k < 1 || (k < opt.moves && root.probs[i]! >= opt.floor));
   const others = near ? order.filter((i) => !tried.includes(i) && off[i]!.type !== "pass") : [];
-  if (s.phase === "mulligan" || tried.length + others.length < 2 || (!near && root.probs[best0]! >= opt.sure)) return { action: off[like ? pick(Array.from(root.probs, (p) => Math.log(Math.max(p, 1e-6))), off.map(like), mind!.near) : best0]!, offered: off, root };
+  if (s.phase === "mulligan" || tried.length + others.length < 2 || (!near && root.probs[best0]! >= opt.sure)) return { action: off[like ? pick(Array.from(root.probs, (p) => Math.log(Math.max(p, 1e-6))), off.map(like), mind!.nearNet) : best0]!, offered: off, root };
   counts.searched++; if (opt.hand && root.feat) guess ??= net.hands?.guess(root.feat);
   const k = knowledge(s, viewer, legal, opt.recall > 0), w = listWeights(foe.leaderCardNumber, k.seen), got = new Map([...tried, ...others].map((i) => [i, [] as number[]])); let world = 0;
   const look1 = async (which: number[], n: number) => {

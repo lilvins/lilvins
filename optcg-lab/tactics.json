@@ -1,5 +1,5 @@
 {
-  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play. 'off' marks a way to play that is only a style: carried to the extreme it costs games, so no bot proposes it as an idea.",
+  "about": "Ideas on how to play, as data: every bot reads this file, so an idea learned from a video, a guide or a match is one more entry. An entry is a guess until world.ts has measured it. 'when' says where it holds; 'lean' says how much more (+) or less (-) a move is liked, in natural-log units: 1 = about 2.7 times. The network is very sure of itself: below 5 a lean hardly changes the play. 'off' marks a way to play that is only a style: carried to the extreme it costs games, so no bot proposes it as an idea. 'sure' marks a measured gain: in the world only those change how a bot plays; all the others are a taste, which settles choices the bot finds about as good as each other.",
   "tactics": {
     "face": {
       "it": "Attacca quasi sempre il Leader, non i Personaggi",
@@ -149,6 +149,7 @@
       }
     },
     "buggy-second": {
+      "sure": true,
       "it": "Contro Franky sceglie di andare secondo",
       "say": "Buggy against Franky: choose to go second, so the 4-cost Luffy cannot take away the 5th DON!!",
       "source": "commentary of a final (video Luq8P-HwM_4); confirmed by world.ts, +11.0 points, 600 pairs",
@@ -169,6 +170,76 @@
       },
       "start": "second",
       "lean": {}
+    },
+    "big-080-041": {
+      "it": "Contro OP14-041 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
+      "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
+      "source": "MATCHUP-RISULTATI.md: +14.2 with the network alone, +16.0 with the bot that plans (400 and 200 games)",
+      "when": {
+        "leader": "OP16-080",
+        "foe": "OP14-041",
+        "foeShort": true,
+        "noKill": true
+      },
+      "lean": {
+        "face": -14
+      }
+    },
+    "big-081-041": {
+      "it": "Contro OP14-041 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
+      "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
+      "source": "MATCHUP-RISULTATI.md: +12.0 and +11.5 (400 and 200 games)",
+      "when": {
+        "leader": "OP09-081",
+        "foe": "OP14-041",
+        "foeShort": true,
+        "noKill": true
+      },
+      "lean": {
+        "face": -14
+      }
+    },
+    "big-081-022": {
+      "it": "Contro OP11-022 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
+      "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
+      "source": "MATCHUP-RISULTATI.md: +7.8 and +13.0 (400 and 200 games)",
+      "when": {
+        "leader": "OP09-081",
+        "foe": "OP11-022",
+        "foeShort": true,
+        "noKill": true
+      },
+      "lean": {
+        "face": -14
+      }
+    },
+    "big-079-042": {
+      "it": "Contro OP09-042 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
+      "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
+      "source": "MATCHUP-RISULTATI.md: +10.5 and +9.5 (400 and 200 games); at the top level only +0.5 [-6.6, 7.6] (200 games), not confirmed there",
+      "when": {
+        "leader": "OP18-079",
+        "foe": "OP09-042",
+        "foeShort": true,
+        "noKill": true
+      },
+      "lean": {
+        "face": -14
+      }
+    },
+    "big-058-022": {
+      "it": "Contro OP11-022 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
+      "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
+      "source": "MATCHUP-RISULTATI.md: +6.5 and +7.5 (400 and 200 games)",
+      "when": {
+        "leader": "OP17-058",
+        "foe": "OP11-022",
+        "foeShort": true,
+        "noKill": true
+      },
+      "lean": {
+        "face": -14
+      }
     }
   }
 }

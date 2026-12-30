@@ -1,0 +1,253 @@
+{
+ "hero": "EB05-010",
+ "foe": "OP09-042",
+ "base": {
+  "n": 1000,
+  "win": 36.2,
+  "first": 39.8,
+  "second": 32.6
+ },
+ "start": {
+  "go": "same",
+  "diff": 1.8,
+  "low": -3.6,
+  "high": 7.2
+ },
+ "startNoPlans": {
+  "go": "first",
+  "diff": 7.2,
+  "low": 1.9,
+  "high": 12.5
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 36.5,
+  "first": 37.4,
+  "second": 35.6,
+  "diff": 1.8,
+  "low": -3.6,
+  "high": 7.2,
+  "p": 0.511,
+  "go": "same"
+ },
+ "keep": {
+  "first": "In mano vince di più con EB05-057 (+12 ±10).",
+  "second": "In mano vince di più con EB05-055 (+9 ±8)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (46%, vince 39%); turno 3: OP17-109 (59%, vince 46%); turno 5: EB05-055 (53%, vince 41%); turno 7: EB05-055 (20%, vince 35%); turno 9: OP17-114 (46%, vince 41%); turno 11: OP17-114 (23%, vince 39%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: EB05-050 (28%, vince 38%); turno 3: niente (38%, vince 31%); turno 5: EB05-052 (31%, vince 40%); turno 7: EB05-016+EB05-055 (18%, vince 48%); turno 9: EB04-058 (12%, vince 40%); turno 11: OP17-022 (22%, vince 52%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP13-113 (26%, vince 44%); turno 3: EB05-050 (1%, vince 43%); turno 5: niente (2%, vince 46%); turno 7: EB05-055+OP13-031 (8%, vince 63%); turno 9: EB05-055 (7%, vince 56%); turno 11: OP17-112 (16%, vince 64%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (38%, vince 26%); turno 4: EB05-052 (54%, vince 36%); turno 6: EB05-055 (35%, vince 30%); turno 8: OP17-114 (46%, vince 40%); turno 10: OP17-114 (22%, vince 43%); turno 12: OP17-022 (33%, vince 74%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP13-113 (20%, vince 38%); turno 4: OP17-109 (18%, vince 28%); turno 6: EB05-016+EB05-055 (26%, vince 38%); turno 8: EB05-055 (11%, vince 37%); turno 10: OP17-022 (17%, vince 42%); turno 12: EB04-058 (19%, vince 39%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB05-050+OP13-113 (16%, vince 37%); turno 4: OP18-031 (9%, vince 23%); turno 6: EB05-055+OP13-031 (13%, vince 48%); turno 8: EB05-055+OP17-109 (7%, vince 25%); turno 10: OP17-112 (14%, vince 60%); turno 12: OP17-114 (12%, vince 54%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "law",
+   "n": 400,
+   "changed": 81,
+   "diff": -2.8,
+   "low": -6.8,
+   "high": 1.3,
+   "p": 0.178,
+   "why": "OP13-031 con EB05-055 vinceva il 63 e il 48%: una Vita e due corpi"
+  },
+  {
+   "name": "linlin",
+   "n": 400,
+   "changed": 16,
+   "diff": -3.0,
+   "low": -4.9,
+   "high": -1.1,
+   "p": 0.0022,
+   "why": "OP17-112 al quinto turno da secondo vinceva il 60%, OP17-114 il 43"
+  },
+  {
+   "name": "robin-nami",
+   "n": 400,
+   "changed": 73,
+   "diff": -2.5,
+   "low": -5.6,
+   "high": 0.6,
+   "p": 0.112,
+   "why": "EB05-016 porta EB05-055 gratis: due 6000 e una Vita, 48 e 38%"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 92,
+   "diff": -5.5,
+   "low": -9.6,
+   "high": -1.4,
+   "p": 0.00852,
+   "why": "Ogni Vita rimessa costa un attacco a Buggy, se quelle che ha le difende"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 72,
+   "diff": 1.2,
+   "low": -3.0,
+   "high": 5.5,
+   "p": 0.564,
+   "why": "Le Trigger giocano Personaggi gratis: farsi prendere le prime"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -4.8,
+   "low": -9.1,
+   "high": -0.4,
+   "p": 0.031,
+   "why": "OP17-114 batte i 7000: togliere un corpo per turno"
+  },
+  {
+   "name": "cerca OP17-109 da primo",
+   "n": 400,
+   "changed": 42,
+   "diff": -0.2,
+   "low": -3.2,
+   "high": 2.7,
+   "p": 0.87,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca EB05-055 da secondo",
+   "n": 400,
+   "changed": 32,
+   "diff": -2.5,
+   "low": -5.0,
+   "high": -0.0,
+   "p": 0.0482,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "prendi",
+    1.2
+   ],
+   [
+    "cerca OP17-109 da primo",
+    -0.2
+   ],
+   [
+    "robin-nami",
+    -2.5
+   ],
+   [
+    "cerca EB05-055 da secondo",
+    -2.5
+   ],
+   [
+    "law",
+    -2.8
+   ],
+   [
+    "linlin",
+    -3.0
+   ],
+   [
+    "pulisci",
+    -4.8
+   ],
+   [
+    "difendi",
+    -5.5
+   ]
+  ],
+  "best1": "prendi",
+  "round2": {
+   "theirs": "cerca EB05-021 da secondo",
+   "mine": [
+    [
+     "prendi",
+     2.0
+    ],
+    [
+     "cerca OP17-109 da primo",
+     0.2
+    ],
+    [
+     "robin-nami",
+     -4.0
+    ]
+   ]
+  },
+  "best2": "prendi",
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "prendi",
+     4.5
+    ],
+    [
+     "cerca OP17-109 da primo",
+     0.8
+    ],
+    [
+     "robin-nami",
+     -0.5
+    ]
+   ]
+  },
+  "best3": "prendi",
+  "final": "prendi"
+ },
+ "confirm": {
+  "name": "prendi",
+  "against": null,
+  "n": 1000,
+  "changed": 68,
+  "diff": 0.5,
+  "low": -2.2,
+  "high": 3.2,
+  "p": 0.715
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "prova/EB05-010/OP09-042": "8f5b639447c5",
+  "giro2/EB05-010/OP09-042": "cf24369e368e",
+  "giro3/EB05-010/OP09-042": "48ef46a8b548",
+  "risposta/EB05-010/OP09-042": "94a03b4b9af2"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

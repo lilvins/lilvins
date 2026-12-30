@@ -1,0 +1,280 @@
+{
+ "hero": "OP09-042",
+ "foe": "OP18-021",
+ "base": {
+  "n": 1000,
+  "win": 37.1,
+  "first": 37.0,
+  "second": 37.2
+ },
+ "start": {
+  "go": "second",
+  "diff": -4.7,
+  "low": -8.5,
+  "high": -0.9
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": -0.2,
+  "low": -5.6,
+  "high": 5.2
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 37.5,
+  "first": 35.2,
+  "second": 39.9,
+  "diff": -4.7,
+  "low": -8.5,
+  "high": -0.9,
+  "p": 0.0144,
+  "go": "second"
+ },
+ "keep": {
+  "first": "Piano: tieni solo con EB05-021, OP09-056, OP09-057. In mano vince di più con EB05-021 (+17 ±8).",
+  "second": "Piano: tieni solo con EB05-021, OP09-056, OP09-057. In mano vince di più con OP18-059 (+13 ±12), EB05-021 (+9 ±8); di meno con ST25-002 (-13 ±9), ST25-005 (-10 ±9)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (65%, vince 36%); turno 3: niente (62%, vince 38%); turno 5: EB05-021+OP09-048 (34%, vince 54%); turno 7: EB05-021+OP09-048 (48%, vince 38%); turno 9: EB05-021+OP09-048+OP16-056 (35%, vince 40%); turno 11: EB05-021+OP09-048+OP16-056 (21%, vince 39%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-056 (31%, vince 39%); turno 3: OP09-056 (28%, vince 30%); turno 5: EB05-021+ST25-003 (18%, vince 61%); turno 7: EB05-021+ST25-003 (16%, vince 45%); turno 9: EB05-021+OP09-048 (12%, vince 30%); turno 11: EB05-021+OP09-048 (13%, vince 33%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP17-050 (2%, vince 40%); turno 3: OP09-056+OP09-056 (5%, vince 48%); turno 5: OP16-056 (12%, vince 14%); turno 7: OP09-048 (6%, vince 32%); turno 9: EB05-021+OP16-056+ST25-003 (10%, vince 40%); turno 11: OP09-048+OP16-056 (10%, vince 44%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (46%, vince 32%); turno 4: OP16-056 (41%, vince 44%); turno 6: EB05-021+OP09-048 (68%, vince 38%); turno 8: EB05-021+OP09-048 (46%, vince 41%); turno 10: EB05-021+OP09-048+OP16-056 (42%, vince 46%); turno 12: EB05-021+OP09-048+OP16-056 (21%, vince 44%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP09-056 (43%, vince 42%); turno 4: ST25-001 (22%, vince 34%); turno 6: EB05-021+ST25-003 (17%, vince 50%); turno 8: EB05-021+OP09-048+OP09-056 (12%, vince 43%); turno 10: EB05-021+OP09-048 (11%, vince 29%); turno 12: OP09-048+OP16-056 (15%, vince 56%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP09-056+OP09-056 (5%, vince 30%); turno 4: niente (21%, vince 39%); turno 6: EB05-021+OP09-048+OP09-056 (2%, vince 18%); turno 8: EB05-021+ST25-003 (11%, vince 40%); turno 10: OP09-048+OP16-056 (9%, vince 46%); turno 12: EB05-021+OP09-048 (8%, vince 25%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "dieci",
+   "n": 400,
+   "changed": 27,
+   "diff": -6.8,
+   "low": -9.7,
+   "high": -3.8,
+   "p": 5.91e-06,
+   "why": "La rete non gioca mai OP09-051: con quattro corpi da 5 o piu' resta in campo, e' un 12000 che toglie un Personaggio"
+  },
+  {
+   "name": "mano-alvida",
+   "n": 400,
+   "changed": 26,
+   "diff": -1.0,
+   "low": -3.5,
+   "high": 1.5,
+   "p": 0.433,
+   "why": "EB05-021 e' il motore: tenere una mano che ce l'ha o che lo cerca, e sceglierlo a ogni ricerca"
+  },
+  {
+   "name": "curva",
+   "n": 400,
+   "changed": 88,
+   "diff": -8.2,
+   "low": -13.0,
+   "high": -3.5,
+   "p": 0.000581,
+   "why": "Da primo EB05-021 con ST25-003 vinceva il 61% contro il 54% di OP09-048, da secondo il 50 contro il 38. Al quinto turno OP16-056, poi OP09-051 quando puo' restare"
+  },
+  {
+   "name": "curva-e-mano",
+   "n": 400,
+   "changed": 90,
+   "diff": -7.5,
+   "low": -12.4,
+   "high": -2.6,
+   "p": 0.0027,
+   "why": "Le tre cose insieme: mano, curva e OP09-051"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -9.2,
+   "low": -13.9,
+   "high": -4.6,
+   "p": 8.46e-05,
+   "why": "Franky rialza i corpi ogni turno: gli scambi non lo fermano, le Vite si'"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 99,
+   "diff": -1.5,
+   "low": -5.9,
+   "high": 2.9,
+   "p": 0.508,
+   "why": "Senza corpi gli stage di Franky non hanno niente da rialzare, e i 7000 di Buggy reggono gli scambi"
+  },
+  {
+   "name": "cerca EB05-021 da primo",
+   "n": 400,
+   "changed": 12,
+   "diff": -0.5,
+   "low": -2.3,
+   "high": 1.3,
+   "p": 0.594,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP09-048 da primo",
+   "n": 400,
+   "changed": 34,
+   "diff": -2.5,
+   "low": -5.7,
+   "high": 0.7,
+   "p": 0.13,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca ST25-003 da primo",
+   "n": 400,
+   "changed": 34,
+   "diff": -2.5,
+   "low": -6.1,
+   "high": 1.1,
+   "p": 0.173,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca EB05-021 da secondo",
+   "n": 400,
+   "changed": 13,
+   "diff": 0.2,
+   "low": -1.9,
+   "high": 2.4,
+   "p": 0.819,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca EB05-021 da secondo",
+    0.2
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -0.5
+   ],
+   [
+    "mano-alvida",
+    -1.0
+   ],
+   [
+    "pulisci",
+    -1.5
+   ],
+   [
+    "cerca OP09-048 da primo",
+    -2.5
+   ],
+   [
+    "cerca ST25-003 da primo",
+    -2.5
+   ],
+   [
+    "dieci",
+    -6.8
+   ],
+   [
+    "curva-e-mano",
+    -7.5
+   ],
+   [
+    "curva",
+    -8.2
+   ],
+   [
+    "corsa",
+    -9.2
+   ]
+  ],
+  "best1": "cerca EB05-021 da secondo",
+  "round2": {
+   "theirs": "cerca PRB02-005 da secondo",
+   "mine": [
+    [
+     "mano-alvida",
+     1.0
+    ],
+    [
+     "cerca EB05-021 da primo",
+     -0.5
+    ],
+    [
+     "cerca EB05-021 da secondo",
+     -1.5
+    ]
+   ]
+  },
+  "best2": "mano-alvida",
+  "final": "mano-alvida"
+ },
+ "confirm": {
+  "name": "mano-alvida",
+  "against": "cerca PRB02-005 da secondo",
+  "n": 1000,
+  "changed": 31,
+  "diff": -1.3,
+  "low": -3.3,
+  "high": 0.7,
+  "p": 0.209
+ },
+ "lists": [
+  {
+   "deck": "OP18-021",
+   "card": "PRB02-005",
+   "missing": 33,
+   "with": {
+    "n": 668,
+    "diff": -1.5,
+    "low": -4.2,
+    "high": 1.2
+   },
+   "without": {
+    "n": 332,
+    "diff": -0.9,
+    "low": -3.9,
+    "high": 2.1
+   }
+  }
+ ],
+ "state": "conferma",
+ "seeds": {
+  "prova/OP09-042/OP18-021": "a5e655710b97",
+  "giro2/OP09-042/OP18-021": "efcbc3069dfa",
+  "risposta/OP09-042/OP18-021": "cbb432ec1d4b"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

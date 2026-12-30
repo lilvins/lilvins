@@ -1,0 +1,281 @@
+{
+ "hero": "OP09-042",
+ "foe": "OP18-079",
+ "base": {
+  "n": 1000,
+  "win": 67.7,
+  "first": 64.6,
+  "second": 70.8
+ },
+ "start": {
+  "go": "second",
+  "diff": -10.4,
+  "low": -15.8,
+  "high": -5.0
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -6.2,
+  "low": -11.5,
+  "high": -0.9
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 66.0,
+  "first": 60.8,
+  "second": 71.2,
+  "diff": -10.4,
+  "low": -15.8,
+  "high": -5.0,
+  "p": 0.000182,
+  "go": "second"
+ },
+ "keep": {
+  "first": "In mano vince di più con EB05-021 (+10 ±8).",
+  "second": "In mano vince di più con OP16-056 (+9 ±8)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (68%, vince 62%); turno 3: niente (60%, vince 62%); turno 5: EB05-021+ST25-003 (62%, vince 73%); turno 7: EB05-021+ST25-003 (30%, vince 70%); turno 9: EB05-021+OP09-048+OP16-056 (30%, vince 68%); turno 11: EB05-021+OP09-048+OP16-056 (26%, vince 47%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-056 (29%, vince 72%); turno 3: OP09-056 (27%, vince 70%); turno 5: EB05-021+OP09-048 (17%, vince 59%); turno 7: EB05-021+OP09-048 (20%, vince 77%); turno 9: EB05-021+OP16-056+ST25-003 (16%, vince 70%); turno 11: EB05-021+OP09-048 (17%, vince 48%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-060 (2%, vince 54%); turno 3: OP09-056+OP09-056 (6%, vince 62%); turno 5: ST25-001+ST25-003 (4%, vince 35%); turno 7: EB05-021+OP09-056+ST25-003 (13%, vince 73%); turno 9: EB05-021+OP09-048 (9%, vince 64%); turno 11: OP09-048+OP16-056 (14%, vince 65%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (47%, vince 68%); turno 4: OP16-056 (34%, vince 75%); turno 6: EB05-021+ST25-003 (68%, vince 74%); turno 8: EB05-021+ST25-003 (36%, vince 76%); turno 10: EB05-021+OP09-048+OP16-056 (35%, vince 75%); turno 12: EB05-021+OP09-048+OP16-056 (31%, vince 56%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP09-056 (43%, vince 74%); turno 4: ST25-001 (27%, vince 72%); turno 6: EB05-021+OP09-048 (14%, vince 64%); turno 8: EB05-021+OP09-048 (20%, vince 69%); turno 10: EB05-021+OP16-056+ST25-003 (15%, vince 74%); turno 12: EB05-021+OP09-048 (16%, vince 54%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP09-056+OP09-056 (6%, vince 68%); turno 4: niente (20%, vince 64%); turno 6: EB05-021+OP09-056+ST25-003 (3%, vince 69%); turno 8: EB05-021+OP09-056+ST25-003 (15%, vince 75%); turno 10: OP09-048+OP16-056 (13%, vince 77%); turno 12: OP09-048+OP16-056 (12%, vince 54%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "dieci",
+   "n": 400,
+   "changed": 27,
+   "diff": 0.5,
+   "low": -1.9,
+   "high": 2.9,
+   "p": 0.684,
+   "why": "La rete non gioca mai OP09-051: con quattro corpi da 5 o piu' resta in campo, e' un 12000 che toglie un Personaggio"
+  },
+  {
+   "name": "mano-alvida",
+   "n": 400,
+   "changed": 23,
+   "diff": -3.2,
+   "low": -6.2,
+   "high": -0.3,
+   "p": 0.031,
+   "why": "EB05-021 e' il motore: tenere una mano che ce l'ha o che lo cerca, e sceglierlo a ogni ricerca"
+  },
+  {
+   "name": "curva",
+   "n": 400,
+   "changed": 93,
+   "diff": -5.5,
+   "low": -10.1,
+   "high": -0.9,
+   "p": 0.019,
+   "why": "Con ST25-003 vinceva il 73 e il 74%, con OP09-048 il 59 e il 64. Al quinto turno OP16-056, poi OP09-051 quando puo' restare"
+  },
+  {
+   "name": "curva-e-mano",
+   "n": 400,
+   "changed": 94,
+   "diff": -6.8,
+   "low": -12.0,
+   "high": -1.5,
+   "p": 0.0114,
+   "why": "Le tre cose insieme: mano, curva e OP09-051"
+  },
+  {
+   "name": "starva",
+   "n": 400,
+   "changed": 100,
+   "diff": -17.0,
+   "low": -22.1,
+   "high": -11.9,
+   "p": 8.01e-11,
+   "why": "Le Vite di Spandam sono Trigger che rimuovono: non dargliele finche' il campo non e' pronto"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -6.0,
+   "low": -10.6,
+   "high": -1.4,
+   "p": 0.0112,
+   "why": "Spandam gioca pochi corpi: tolti quelli non attacca piu'"
+  },
+  {
+   "name": "cerca EB05-021 da primo",
+   "n": 400,
+   "changed": 11,
+   "diff": -1.0,
+   "low": -3.1,
+   "high": 1.1,
+   "p": 0.346,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca ST25-003 da primo",
+   "n": 400,
+   "changed": 32,
+   "diff": 2.0,
+   "low": -1.2,
+   "high": 5.2,
+   "p": 0.227,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca OP09-056 da primo",
+   "n": 400,
+   "changed": 33,
+   "diff": 0.0,
+   "low": -3.7,
+   "high": 3.7,
+   "p": 1.0,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca ST25-003 da secondo",
+   "n": 400,
+   "changed": 37,
+   "diff": -1.8,
+   "low": -4.9,
+   "high": 1.4,
+   "p": 0.274,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca ST25-003 da primo",
+    2.0
+   ],
+   [
+    "dieci",
+    0.5
+   ],
+   [
+    "cerca OP09-056 da primo",
+    0.0
+   ],
+   [
+    "cerca EB05-021 da primo",
+    -1.0
+   ],
+   [
+    "cerca ST25-003 da secondo",
+    -1.8
+   ],
+   [
+    "mano-alvida",
+    -3.2
+   ],
+   [
+    "curva",
+    -5.5
+   ],
+   [
+    "pulisci",
+    -6.0
+   ],
+   [
+    "curva-e-mano",
+    -6.8
+   ],
+   [
+    "starva",
+    -17.0
+   ]
+  ],
+  "best1": "cerca ST25-003 da primo",
+  "round2": {
+   "theirs": "pudding",
+   "mine": [
+    [
+     "cerca OP09-056 da primo",
+     -1.8
+    ],
+    [
+     "cerca ST25-003 da primo",
+     -2.8
+    ],
+    [
+     "dieci",
+     -3.2
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "dieci",
+     2.5
+    ],
+    [
+     "cerca ST25-003 da primo",
+     2.2
+    ],
+    [
+     "cerca OP09-056 da primo",
+     -1.0
+    ]
+   ]
+  },
+  "best3": "dieci",
+  "final": "dieci"
+ },
+ "confirm": {
+  "name": "dieci",
+  "against": null,
+  "n": 1000,
+  "changed": 32,
+  "diff": 0.9,
+  "low": -0.8,
+  "high": 2.6,
+  "p": 0.311
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "prova/OP09-042/OP18-079": "5afccbe3228e",
+  "giro2/OP09-042/OP18-079": "2b04f26ae4e6",
+  "giro3/OP09-042/OP18-079": "0f737524077a",
+  "risposta/OP09-042/OP18-079": "7216e5d99236"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
