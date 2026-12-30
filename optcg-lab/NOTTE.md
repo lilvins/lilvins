@@ -199,3 +199,21 @@ Guardato dopo, quindi indizio e non prova: con l'avversario a 7 DON!! al momento
 ## Robin solo quando sta per spegnersi (30 dicembre 2026, scritto prima delle partite)
 - **Prova**: `robin-seven`, come `robin-first` ma solo con l'avversario a 7 DON!! esatti. Stessi nove incroci, 800 partite l'uno con e senza, semi nuovi `robin7-a485f67fc401`, solo rete. Il caso è raro (circa 4 partite su 100): si cerca un guadagno piccolo sul totale.
 - **Criterio**: come prima, intervallo al 95% su tutti e nove tutto sopra zero (`robin.py`). È il secondo tentativo sulla stessa idea; niente terzo.
+
+## Franky chiude a 6 DON!!, o a 8 con Giant (30 dicembre 2026, 15:05 UTC, scritto prima di giocare)
+
+L'utente ha corretto il piano contro Luffy ST10-002. Robin EB05-033 funziona solo se l'avversario ha almeno 6 DON!! più di Luffy, e Luffy la cala dopo la combo di OP05-119, che gli costa 10 DON!!. Franky quindi:
+
+1. quando Luffy può arrivare a 10 DON!! nel turno dopo, chiude il proprio turno a 6 DON!! o meno;
+2. oppure resta a 8 se ha in mano Gum-Gum Giant OP09-078 e un DON!! attivo per pagarlo: Giant ne restituisce 2, quindi si torna a 6;
+3. lo usa sul **primo attacco**: Luffy deve attaccare con Zoro prima di calare OP05-119, che altrimenti lo manda in fondo al mazzo.
+
+Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!" (`sei-don`), che non conosceva il punto 2: le righe già giocate non si contano.
+
+**Sviluppo**: tre forze (`giant-a`, `giant-b`, `giant-c`), 400 partite l'una della sola rete e 16 col bot che pianifica, per vedere se la regola viene seguita. Si sceglie quella che vince di più nelle 400.
+
+**Prova**: una forza sola, il pilota dello sparring al massimo su tutti e due i lati, rete G, Luffy con `robin-seven` (cala Robin solo quando funziona, come fa una persona). 1.000 partite senza il piano e le stesse 1.000 con il piano, in sette parti, seme `giant-003a0b971123`. Si conta una volta, a sette parti complete.
+
+- Entra se la media è almeno +1 punto, la soglia chiesta dall'utente ("1% in più è comunque meglio di niente"). È "dimostrato" solo se tutto l'intervallo al 95% è sopra zero; se no si scrive che non lo è.
+- Sotto +1 resta fuori. Con 1.000 partite l'intervallo è largo circa 4 punti per parte.
+- Se entra, vale per tutti i bot con Franky OP18-021 e per lo sparring.
