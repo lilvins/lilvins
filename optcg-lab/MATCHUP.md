@@ -96,6 +96,12 @@ Scritto il 30 dicembre 2026, prima di giocarla, con il sì dell'utente alla prov
 - Poi uno per uno, Benjamini-Hochberg al 5% sui tre (`pilot.py`). Con 200 partite l'errore è di 5-8 punti: chi non passa da solo non è smentito, ma non si dà ai bot.
 - Un conto solo, a partite finite. Le partite di prova del costo hanno un altro seme e non contano.
 
+**Esito (17:37 UTC): insieme reggono.** 600 coppie, 0 errori, contate una volta sola (`misure/max2-esito.txt`, partite in `misure/max2.jsonl.gz`): i tre insieme **+4,5 punti** (+1,2/+7,8).
+
+- OP09-001 contro OP11-022, `starve-big`: **+11,0** (+2,6/+19,4), dal 44 al 55%. Passa anche da solo.
+- Specchio di OP11-022, `starve-6`: +3,5 (−1,7/+8,7). Non passa da solo: non si dà.
+- OP09-081 contro ST21-001, `starve-big`: −1,0 (−7,8/+5,8), dall'11 al 10%. Non passa: non si dà.
+
 ## La catena di ST30-001 (scritto prima di giocare, 30 dicembre)
 
 Osservazione dell'utente: il mazzo vive di OP12-015 (rivela due Eventi) che cala ST31-001, che cala ST21-014 o ST30-012, ripetuta più volte dal turno da 4-5 DON!!; il bot cala ST31-001 pagandola e non cerca i pezzi. Contato prima con `catena.ts` (600 partite, rete G): con 4-5 DON!! e i pezzi in mano la fa 256 volte su 256; con 6 o più 51 su 135; la ricerca prende OP12-015 il 62% delle volte se ST31-001 è in mano, il 44% se no; quando paga ST31-001 con OP12-015 in mano, 23 volte su 29 gli manca il secondo Evento.
