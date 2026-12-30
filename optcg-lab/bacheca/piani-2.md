@@ -45,3 +45,6 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 **Seconda misura, contro il bot del mondo, parte 4** (`4/7` di 800, PAR=8): completa, 112 partite, ognuna una volta sola, 0 errori, nessuna rigiocata, 22 minuti, nessun processo caduto. `scored`: a 1699334, b 447875. Righe grezze in `misure/notte/esame-mondo-4.jsonl.gz`. Il computer è libero. Per chi ha avuto errori: `sfida.ts` conta come già giocata anche una partita con errore; per rigiocarla va prima tolta la sua riga dal file.
 
 **Cinque piani al livello massimo, parte 4 di 7** (`SHARD` 16–19 di 28, AT_ONCE=8): completa, 144 righe (coppie di partite, senza e col piano), ognuna una volta sola, 0 errori, 0 partite senza vincitore, 32 minuti, nessun processo caduto. Righe grezze in `misure/notte/piani-max-4.jsonl.gz`. Il computer è libero.
+
+**Sfida 100 contro 100, parte 5 di 7**: partita alle 12:30 UTC, 214 coppie (428 partite), PAR=10, rete G verificata (`dd45d5e90defcce2`), codice uguale al ramo comune.
+**128 modi, parte 5 di 7**: parte da sola subito dopo, 48 partite, PAR=4.
