@@ -1,0 +1,494 @@
+{
+ "hero": "OP15-058",
+ "foe": "EB05-010",
+ "base": {
+  "n": 1000,
+  "win": 14.1,
+  "first": 20.6,
+  "second": 7.6
+ },
+ "start": {
+  "go": "first",
+  "diff": 13.0,
+  "low": 8.9,
+  "high": 17.1
+ },
+ "keep": {
+  "first": "In mano pesano di più: Senor Pink (OP10-067) +8, Varie (OP15-074) +4, Charlotte Pudding (OP12-071) +2; di meno: Vinsmoke Reiju (OP12-063) -7, El Thor (OP15-075) -8 (±8 punti: solo un'indicazione)",
+  "second": "In mano pesano di più: Vinsmoke Reiju (OP12-063) +6, Lightning Dragon (OP15-077) +5, Senor Pink (OP10-067) +3; di meno: Satori (OP15-066) -4, Trafalgar Law (ST10-010) -8 (±5 punti: solo un'indicazione)"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 1: Charlotte Pudding (OP12-071), poi Ohm (OP15-061), poi Shura (OP15-067); turno 3: Ohm (OP15-061), poi Shura (OP15-067), poi Charlotte Pudding (OP12-071); turno 5: Enel (OP15-118), poi Ohm (OP15-061), poi Charlotte Pudding (OP12-071); turno 7: Enel (OP15-118), poi Charlotte Pudding (OP12-071), poi Ohm (OP15-061); turno 9: Enel (OP15-118), poi Charlotte Pudding (OP12-071), poi Shura (OP15-067); turno 11: Charlotte Pudding (OP12-071), poi Shura (OP15-067), poi Franky (OP09-072)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9,
+       "put:OP15-067": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-061": 12,
+       "put:OP15-067": 9,
+       "put:OP12-071": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9,
+       "put:OP12-071": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-071": 9,
+       "put:OP15-061": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-071": 9,
+       "put:OP15-067": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-067": 9,
+       "put:OP09-072": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "holly-ohm. turno 3: Holly (OP15-071), poi Ohm (OP15-061); turno 5: Holly (OP15-071), poi Enel (OP15-118); turno 7: Enel (OP15-118), poi Holly (OP15-071)",
+    "plan": [
+     {
+      "say": "holly-ohm",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "holly-ohm",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-118": 9
+      }
+     },
+     {
+      "say": "holly-ohm",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     }
+    ],
+    "trial": -1.5
+   }
+  ],
+  "say": "Pudding o Ohm all'1, Holly al 3 se è in mano (35% con lei entro il 7, 18% senza, ma arriva solo nel 14% delle partite), Enel al 5 e al 7."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 2: Ohm (OP15-061), poi Charlotte Pudding (OP12-071), poi Shura (OP15-067); turno 4: Shura (OP15-067), poi Ohm (OP15-061), poi Charlotte Pudding (OP12-071); turno 6: Enel (OP15-118), poi Ohm (OP15-061), poi Charlotte Pudding (OP12-071); turno 8: Enel (OP15-118), poi Charlotte Pudding (OP12-071), poi Shura (OP15-067); turno 10: Charlotte Pudding (OP12-071), poi Shura (OP15-067), poi Ohm (OP15-061); turno 12: Shura (OP15-067), poi Charlotte Pudding (OP12-071), poi Ohm (OP15-061)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP15-061": 12,
+       "put:OP12-071": 9,
+       "put:OP15-067": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9,
+       "put:OP12-071": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9,
+       "put:OP12-071": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-071": 9,
+       "put:OP15-067": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-067": 9,
+       "put:OP15-061": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP12-071": 9,
+       "put:OP15-061": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "holly-ohm. turno 4: Holly (OP15-071), poi Ohm (OP15-061); turno 6: Enel (OP15-118), poi Holly (OP15-071)",
+    "plan": [
+     {
+      "say": "holly-ohm",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "holly-ohm",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     }
+    ],
+    "trial": -0.5
+   }
+  ],
+  "say": "Pudding o Ohm al 2, Holly al 4 se è in mano (19% contro 6%), Enel al 6 e all'8."
+ },
+ "strategy": "Incrocio quasi perso: 14 su 100. Robin si allunga le Vite e a partita lunga vince sempre lei. L'unica carta che si muove è Holly, che toglie Vite in fretta, ma cercarla cambiando la mano da primo è andato peggio (−3 in prova): giocarla se c'è, non inseguirla. Anche correre senza guardare il campo e difendere tutto peggiorano.",
+ "tried": [
+  {
+   "name": "holly-ohm",
+   "why": "Holly è la carta che vince di più qui: doppio danno a sé e agli Ohm, e in difesa diventano da 6000 come i pezzi di Robin",
+   "n": 400,
+   "diff": -1.0,
+   "low": -2.0,
+   "high": -0.0,
+   "first": {
+    "diff": -1.5,
+    "low": -3.2,
+    "high": 0.2
+   },
+   "second": {
+    "diff": -0.5,
+    "low": -1.5,
+    "high": 0.5
+   }
+  },
+  {
+   "name": "correre",
+   "why": "Robin rimette Vite ogni turno: solo una corsa può batterla",
+   "n": 400,
+   "diff": -1.8,
+   "low": -5.4,
+   "high": 1.9,
+   "first": {
+    "diff": -2.5,
+    "low": -8.3,
+    "high": 3.3
+   },
+   "second": {
+    "diff": -1.0,
+    "low": -5.4,
+    "high": 3.4
+   }
+  },
+  {
+   "name": "drago-gelo",
+   "why": "I pezzi di Robin hanno 6000 o meno: l'Evento da 0 li lascia piegati un turno e pesca, per un solo DON",
+   "n": 400,
+   "diff": -1.2,
+   "low": -3.9,
+   "high": 1.4,
+   "first": {
+    "diff": -3.5,
+    "low": -7.5,
+    "high": 0.5
+   },
+   "second": {
+    "diff": 1.0,
+    "low": -2.4,
+    "high": 4.4
+   }
+  },
+  {
+   "name": "pulire",
+   "why": "Se i suoi corpi da 6000 restano in campo ne attacca due per turno: usare Enel da 10000 per batterli",
+   "n": 400,
+   "diff": -1.5,
+   "low": -3.8,
+   "high": 0.8,
+   "first": {
+    "diff": -1.0,
+    "low": -4.1,
+    "high": 2.1
+   },
+   "second": {
+    "diff": -2.0,
+    "low": -4.8,
+    "high": 0.8
+   }
+  },
+  {
+   "name": "vite-chiuse",
+   "why": "Le Vite di Robin sono Trigger: finché ne ha 3 non dargliele, prima il campo",
+   "n": 400,
+   "diff": -1.5,
+   "low": -4.8,
+   "high": 1.8,
+   "first": {
+    "diff": -1.5,
+    "low": -6.4,
+    "high": 3.4
+   },
+   "second": {
+    "diff": -1.5,
+    "low": -5.8,
+    "high": 2.8
+   }
+  },
+  {
+   "name": "muro",
+   "why": "Eventi da +2000 gratis sul Leader finché non ci sono due Enel",
+   "n": 400,
+   "diff": -3.0,
+   "low": -6.7,
+   "high": 0.7,
+   "first": {
+    "diff": -3.5,
+    "low": -8.9,
+    "high": 1.9
+   },
+   "second": {
+    "diff": -2.5,
+    "low": -6.5,
+    "high": 1.5
+   }
+  },
+  {
+   "name": "cerca-OP15-071-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP15-071 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -1.5,
+   "low": -3.9,
+   "high": 0.9,
+   "first": {
+    "diff": -3.0,
+    "low": -7.8,
+    "high": 1.8
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ ],
+ "confirm": {
+  "name": "oggi / drago-gelo",
+  "n": 1000,
+  "diff": 0.4,
+  "low": -0.5,
+  "high": 1.3,
+  "p": 0.371,
+  "first": {
+   "diff": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "win": 20.6
+  },
+  "second": {
+   "diff": 0.8,
+   "low": -1.0,
+   "high": 2.6,
+   "win": 8.0
+  }
+ },
+ "state": "conferma",
+ "plan": [
+  {
+   "say": "drago-gelo",
+   "source": "piani",
+   "when": {
+    "leader": "OP15-058",
+    "foe": "EB05-010",
+    "turnMin": 5,
+    "theirs": {
+     "power": 6000
+    },
+    "second": true
+   },
+   "lean": {
+    "put:OP15-077": 9
+   }
+  }
+ ],
+ "seeds": {
+  "base": "f29db4abbaa686b2",
+  "conferma": "863254220e977782",
+  "prova": "911e502125b5ce92"
+ },
+ "rules": "cda6b02",
+ "net": "sito 591e8563, kit/net"
+}
