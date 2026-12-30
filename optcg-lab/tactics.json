@@ -27,8 +27,16 @@
       "source": "user; measured in PIANI.md: no gain (-0.2 on six control decks, 12000 games). Only for control decks, few bots, some matches",
       "off": true,
       "per": "match",
-      "when": { "foeLife": 3, "turnMax": 8, "edge": { "max": -1 } },
-      "lean": { "face": -3 }
+      "when": {
+        "foeLife": 3,
+        "turnMax": 8,
+        "edge": {
+          "max": -1
+        }
+      },
+      "lean": {
+        "face": -3
+      }
     },
     "starve": {
       "it": "Starva: fino al turno 6 non attacca il Leader finché ha 3 o più Vite",
@@ -247,6 +255,28 @@
       },
       "lean": {
         "face": -14
+      }
+    },
+    "robin-seven": {
+      "sure": true,
+      "given": true,
+      "it": "Dopo la combo, a 1 DON!! contro 7, gioca Robin prima di prendere un altro DON!!, che la spegnerebbe",
+      "say": "Robin before any other DON!!, only when one more would switch her off: 1 DON!! against exactly 7",
+      "source": "user; NOTTE.md: +0.42 [+0.26, +0.57] over nine matchups, +1.8 v OP18-021 (7,200 games each way, network alone)",
+      "when": {
+        "leader": "ST10-002",
+        "hand": [
+          "EB05-033"
+        ],
+        "don": {
+          "min": 1,
+          "max": 1,
+          "behind": 6
+        },
+        "foeDonMax": 7
+      },
+      "lean": {
+        "put:EB05-033": 10
       }
     }
   }

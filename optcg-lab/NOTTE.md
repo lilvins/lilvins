@@ -200,6 +200,8 @@ Guardato dopo, quindi indizio e non prova: con l'avversario a 7 DON!! al momento
 - **Prova**: `robin-seven`, come `robin-first` ma solo con l'avversario a 7 DON!! esatti. Stessi nove incroci, 800 partite l'uno con e senza, semi nuovi `robin7-a485f67fc401`, solo rete. Il caso è raro (circa 4 partite su 100): si cerca un guadagno piccolo sul totale.
 - **Criterio**: come prima, intervallo al 95% su tutti e nove tutto sopra zero (`robin.py`). È il secondo tentativo sulla stessa idea; niente terzo.
 
+**Esito (15:20 UTC): passa.** 7.200 partite per parte, 3.600 coppie, 0 errori: 42,0% → 42,4%, **+0,42 (0,26 / 0,57)**. Piccolo, come atteso per un caso raro. Contro Franky OP18-021 58,1% → 59,9% (+1,8 ±0,9), nessun incrocio peggiora. Entra fra i piani di serie di chi gioca `ST10-002` (`tactics.json`). Limite: misurato con la rete sola, non col bot che pianifica.
+
 ## Franky chiude a 6 DON!!, o a 8 con Giant (30 dicembre 2026, 15:05 UTC, scritto prima di giocare)
 
 L'utente ha corretto il piano contro Luffy ST10-002. Robin EB05-033 funziona solo se l'avversario ha almeno 6 DON!! più di Luffy, e Luffy la cala dopo la combo di OP05-119, che gli costa 10 DON!!. Franky quindi:
