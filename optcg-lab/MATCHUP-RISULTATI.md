@@ -27,6 +27,15 @@ Gli intervalli sono corretti per il numero di candidati (68 nella prima prova, 7
 
 Il bot della seconda prova è più debole del livello 4 del sito. Tutte le partite sono fra bot: contro persone non è misurato.
 
+## Perché conviene proprio lì (esplorativo)
+
+`why.ts`, rete sola, 200 partite per matchup con e senza piano, tutti i numeri in `misure/perche-starvare.txt`. Più quattro partite lette mossa per mossa.
+
+- **Misurato**: al turno 8 l'avversario starvato ha da 0,6 a 2,2 carte in meno in mano e da 0,2 a 0,9 Personaggi in meno sul campo. Chi starva gioca lo stesso numero di carte. Le Vite tolte presto diventano carte per l'altro: contro OP14-041 anche Trigger, da 1,6-1,7 a partita a 0-0,3 entro il turno 8.
+- **OP11-022**: il suo Leader non attacca mai, e fino al turno 8 fa solo 1,3-2,3 attacchi al Leader a partita, contro i 4-6 di OP14-041 e OP09-042. Lascia il tempo di starvare.
+- **Il numero di Trigger da solo non spiega dove conviene**: su tutti i 108 avversari la correlazione è 0,12.
+- **Difetto dei bot?** Nelle quattro partite lette non ho visto errori gravi e ripetuti: giocano le carte grosse appena hanno i DON!! e attaccano. Buttano DON!! avanzati su un Leader che non attacca o su carte riposate, ma non cambia la partita. Il guadagno resta anche col bot che pianifica i turni, che è più forte anche nelle mani dell'avversario. Un difetto non è escluso: quattro partite sono poche.
+
 ## Media su tutti i mazzi (esplorativo, rete sola, 46.656 partite)
 
 | Modo | Media |
