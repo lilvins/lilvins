@@ -1,0 +1,268 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP13-001",
+ "base": {
+  "n": 1000,
+  "win": 52.4,
+  "first": 45.6,
+  "second": 59.2
+ },
+ "start": {
+  "go": "second",
+  "diff": -19.4,
+  "low": -23.6,
+  "high": -15.2
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -13.6,
+  "low": -19.4,
+  "high": -7.8
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 54.2,
+  "first": 44.5,
+  "second": 63.9,
+  "diff": -19.4,
+  "low": -23.6,
+  "high": -15.2,
+  "p": 1.34e-19,
+  "go": "second"
+ },
+ "keep": {
+  "first": "Piano: tieni solo con OP17-049. Nessuna carta sposta in modo chiaro.",
+  "second": "In mano vince di più con OP17-045 (+15 ±9), OP17-048 (+11 ±9)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (81%, vince 45%); turno 3: OP17-045 (56%, vince 47%); turno 5: OP17-049 (70%, vince 51%); turno 7: OP17-040 (76%, vince 45%); turno 9: OP17-048 (73%, vince 51%); turno 11: OP17-048+OP17-118 (15%, vince 70%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP17-050 (19%, vince 50%); turno 3: OP17-054 (15%, vince 43%); turno 5: OP17-044 (11%, vince 33%); turno 7: OP17-048 (17%, vince 54%); turno 9: OP17-040 (4%, vince 33%); turno 11: OP17-042 (9%, vince 56%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-060 (0%, vince 0%); turno 3: OP17-045+OP17-050 (10%, vince 44%); turno 5: OP17-042 (5%, vince 35%); turno 7: OP17-040+OP17-050 (3%, vince 44%); turno 9: OP17-042+OP17-042 (3%, vince 19%); turno 11: OP17-042+OP17-042 (9%, vince 36%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP17-045 (62%, vince 65%); turno 4: OP17-044 (36%, vince 64%); turno 6: OP17-040 (72%, vince 59%); turno 8: OP17-048 (71%, vince 66%); turno 10: OP17-048+OP17-118 (37%, vince 68%); turno 12: OP17-046 (23%, vince 54%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (29%, vince 53%); turno 4: OP17-042 (26%, vince 58%); turno 6: OP17-049 (18%, vince 66%); turno 8: OP17-040 (10%, vince 45%); turno 10: OP17-048 (9%, vince 50%); turno 12: OP17-042 (13%, vince 64%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP17-050 (6%, vince 46%); turno 4: OP17-045 (10%, vince 53%); turno 6: OP17-049+OP17-050 (3%, vince 54%); turno 8: OP17-042+OP17-046 (5%, vince 62%); turno 10: OP17-045+OP17-048+OP17-118 (7%, vince 56%); turno 12: OP17-054 (10%, vince 60%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "curva-shiki",
+   "n": 400,
+   "changed": 79,
+   "diff": -1.2,
+   "low": -5.5,
+   "high": 3.0,
+   "p": 0.564,
+   "why": "OP17-048 toglie 3000 in attacco e in difesa: batte i Personaggi da 7000 anche quando l'avversario spende DON!! per difendersi. Prima OP17-049, che pesca o fa scartare"
+  },
+  {
+   "name": "curva-newgate",
+   "n": 400,
+   "changed": 61,
+   "diff": -0.5,
+   "low": -2.8,
+   "high": 1.8,
+   "p": 0.67,
+   "why": "OP17-040 un turno prima: il Leader a 8000 costringe a spendere DON!! ogni volta"
+  },
+  {
+   "name": "mano",
+   "n": 400,
+   "changed": 46,
+   "diff": 0.5,
+   "low": -3.6,
+   "high": 4.6,
+   "p": 0.809,
+   "why": "Solo il cambio: le carte che in mano hanno vinto di più nelle partite di base"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -6.0,
+   "low": -11.0,
+   "high": -1.0,
+   "p": 0.0195,
+   "why": "Ogni DON!! che spende per difendere il Leader non gioca Personaggi"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -8.8,
+   "low": -13.5,
+   "high": -4.0,
+   "p": 0.000338,
+   "why": "OP18-031 e OP13-027 gli rialzano DON!! ogni turno: tolti quelli, la difesa del Leader si spegne"
+  },
+  {
+   "name": "chiudi",
+   "n": 400,
+   "changed": 82,
+   "diff": -4.8,
+   "low": -9.1,
+   "high": -0.4,
+   "p": 0.031,
+   "why": "Con 2 Vite o meno i suoi DON!! non bastano per tutti gli attacchi: tutto sul Leader"
+  },
+  {
+   "name": "cerca-OP17-049-primo",
+   "n": 400,
+   "changed": 29,
+   "diff": 2.2,
+   "low": -1.0,
+   "high": 5.5,
+   "p": 0.179,
+   "why": "OP17-049 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP17-048-secondo",
+   "n": 400,
+   "changed": 33,
+   "diff": 0.2,
+   "low": -3.0,
+   "high": 3.5,
+   "p": 0.879,
+   "why": "OP17-048 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP17-045-secondo",
+   "n": 400,
+   "changed": 19,
+   "diff": 0.0,
+   "low": -2.2,
+   "high": 2.2,
+   "p": 1.0,
+   "why": "OP17-045 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-OP17-049-primo",
+    2.2
+   ],
+   [
+    "mano",
+    0.5
+   ],
+   [
+    "cerca-OP17-048-secondo",
+    0.2
+   ],
+   [
+    "cerca-OP17-045-secondo",
+    0.0
+   ],
+   [
+    "curva-newgate",
+    -0.5
+   ],
+   [
+    "curva-shiki",
+    -1.2
+   ],
+   [
+    "chiudi",
+    -4.8
+   ],
+   [
+    "corsa",
+    -6.0
+   ],
+   [
+    "pulisci",
+    -8.8
+   ]
+  ],
+  "best1": "cerca-OP17-049-primo",
+  "round2": {
+   "theirs": "robin",
+   "mine": [
+    [
+     "mano",
+     8.2
+    ],
+    [
+     "cerca-OP17-048-secondo",
+     4.0
+    ],
+    [
+     "cerca-OP17-049-primo",
+     2.8
+    ]
+   ]
+  },
+  "best2": "mano",
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-OP17-049-primo",
+     1.8
+    ],
+    [
+     "mano",
+     1.0
+    ],
+    [
+     "cerca-OP17-048-secondo",
+     0.0
+    ]
+   ]
+  },
+  "best3": "cerca-OP17-049-primo",
+  "final": "cerca-OP17-049-primo"
+ },
+ "confirm": {
+  "name": "cerca-OP17-049-primo",
+  "against": "mano-robin",
+  "n": 1000,
+  "changed": 30,
+  "diff": 1.0,
+  "low": -1.0,
+  "high": 3.0,
+  "p": 0.317
+ },
+ "state": "conferma",
+ "seeds": {
+  "base/OP17-039/OP13-001": "29756f5d8bd7",
+  "prova/OP17-039/OP13-001": "2bf46ce51c51",
+  "cardini/OP17-039/OP13-001": "ff5cdc26fb33",
+  "giro2/OP17-039/OP13-001": "4f1249e2684e",
+  "giro3/OP17-039/OP13-001": "09715207cf2d",
+  "risposta/OP17-039/OP13-001": "12e99a8c0a17"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
