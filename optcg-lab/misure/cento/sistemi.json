@@ -1,0 +1,15 @@
+{
+ "new": {
+  "pilot": "ways=16,second=3,third=6,worlds=4,gworlds=8,gturns=2,look=4,beta=20,gbeta=40",
+  "net": true,
+  "plans": [
+   "big-080-041",
+   "big-081-041",
+   "big-081-022",
+   "big-058-022"
+  ]
+ },
+ "old": {
+  "pilot": ""
+ }
+}
