@@ -15,3 +15,5 @@ scored (somma dei 4 processi): a 2.011.981, b 2.041.888 (a/b = 0,985).
 **Sotto il 51% del setaccio: l'occhio così non entra.** L'errore più basso non si è visto in gioco (margine di circa 4 punti).
 
 Pesi: nel sito privato, `nets/occhio-1/` (chiesto dalla chat principale, `rete.py`, somma `8acccd65f733d65b`); copia in `.work/occhio/v1/best`. Nel repo nessun peso.
+`insieme-b`: `misure/notte/insieme-b.jsonl.gz`, 228 righe grezze (tutte le 176 con `i`<176, altre 52; 0 errori). Durata 1h40 (05:30–07:11 UTC), fermata come chiesto, quindi senza riga `scored`.
+Parte 0 chiusa per memoria esaurita (16 partite insieme, ~3,5 GB a processo): ripresa con `PAR=6`, stessi semi. Con i piani profondi conviene `PAR` più basso.
