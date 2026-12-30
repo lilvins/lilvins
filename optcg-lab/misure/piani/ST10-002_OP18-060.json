@@ -1,0 +1,254 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP18-060",
+ "base": {
+  "n": 1000,
+  "win": 68.8,
+  "first": 69.4,
+  "second": 68.2
+ },
+ "start": {
+  "go": "same",
+  "diff": -2.0,
+  "low": -7.6,
+  "high": 3.6
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": 1.2,
+  "low": -4.4,
+  "high": 6.8
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 69.2,
+  "first": 68.2,
+  "second": 70.2,
+  "diff": -2.0,
+  "low": -7.6,
+  "high": 3.6,
+  "p": 0.484,
+  "go": "same"
+ },
+ "keep": {
+  "first": "In mano vince di più con EB05-033 (+11 ±8); di meno con OP17-074 (-12 ±9), OP09-078 (-11 ±9).",
+  "second": "Piano: tieni solo con EB04-007. In mano vince di più con EB01-061 (+12 ±8)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: ST31-005 (45%, vince 71%); turno 3: OP17-074 (31%, vince 66%); turno 5: EB01-061 (24%, vince 66%); turno 7: EB04-007 (60%, vince 73%); turno 9: P-107 (23%, vince 76%); turno 11: EB04-007 (41%, vince 70%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP01-016 (26%, vince 66%); turno 3: niente (12%, vince 70%); turno 5: niente (16%, vince 71%); turno 7: EB04-007+ST31-005 (9%, vince 58%); turno 9: EB04-007 (21%, vince 67%); turno 11: EB04-007+ST31-005 (9%, vince 65%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: niente (15%, vince 69%); turno 3: OP01-016+ST31-005 (7%, vince 75%); turno 5: OP17-074 (6%, vince 77%); turno 7: EB04-007+OP01-016 (8%, vince 54%); turno 9: EB04-007+EB05-033+OP05-119 (7%, vince 91%); turno 11: EB04-007+OP01-016 (7%, vince 77%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP01-016+ST31-005 (37%, vince 65%); turno 4: EB01-061 (22%, vince 78%); turno 6: EB04-007 (68%, vince 76%); turno 8: EB04-007 (25%, vince 58%); turno 10: EB04-007 (29%, vince 67%); turno 12: EB04-007 (33%, vince 66%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB04-002+ST31-005 (13%, vince 75%); turno 4: EB01-061+OP01-016 (11%, vince 67%); turno 6: niente (13%, vince 56%); turno 8: P-107 (20%, vince 76%); turno 10: EB05-033+OP05-119 (21%, vince 83%); turno 12: EB05-033+OP05-119 (15%, vince 88%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (10%, vince 63%); turno 4: EB01-061+ST31-005 (10%, vince 85%); turno 6: OP01-016 (3%, vince 57%); turno 8: EB04-007+OP01-016 (6%, vince 83%); turno 10: P-107 (12%, vince 72%); turno 12: OP05-119 (11%, vince 72%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "combo-intera",
+   "n": 400,
+   "changed": 71,
+   "diff": -7.5,
+   "low": -11.8,
+   "high": -3.2,
+   "p": 0.000676,
+   "why": "OP05-119 con EB05-033 in mano vinceva dall'83 al 90%, senza molto meno: aspettare l'altro pezzo, e giocarli appena ci sono tutti e due"
+  },
+  {
+   "name": "rampa",
+   "n": 400,
+   "changed": 88,
+   "diff": -7.2,
+   "low": -12.2,
+   "high": -2.3,
+   "p": 0.00396,
+   "why": "EB01-061 da secondo e OP17-074 da primo portano EB04-007 un turno prima; Gunko fa tornare i Personaggi dal cimitero, quindi servono corpi che vincano ogni scontro"
+  },
+  {
+   "name": "roger",
+   "n": 400,
+   "changed": 94,
+   "diff": -5.2,
+   "low": -10.1,
+   "high": -0.4,
+   "p": 0.0351,
+   "why": "P-107 da 10000 e il Leader a 8000 per il turno avversario: chiede troppi counter a chi ha corpi da 6000"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -5.8,
+   "low": -10.5,
+   "high": -1.0,
+   "p": 0.0182,
+   "why": "Gunko fa tornare i Personaggi dal cimitero: battere i Personaggi non serve, meglio le Vite"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 98,
+   "diff": -3.5,
+   "low": -8.1,
+   "high": 1.1,
+   "p": 0.139,
+   "why": "Il contrario della corsa: EB04-007 da 9000 vince ogni scontro, un campo vuoto non attacca e il turno doppio chiude"
+  },
+  {
+   "name": "cerca-EB04-007-secondo",
+   "n": 400,
+   "changed": 27,
+   "diff": -2.0,
+   "low": -4.9,
+   "high": 0.9,
+   "p": 0.182,
+   "why": "EB04-007 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-EB01-061-secondo",
+   "n": 400,
+   "changed": 28,
+   "diff": 0.2,
+   "low": -3.1,
+   "high": 3.6,
+   "p": 0.884,
+   "why": "EB01-061 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-P-107-secondo",
+   "n": 400,
+   "changed": 32,
+   "diff": -1.2,
+   "low": -4.8,
+   "high": 2.3,
+   "p": 0.484,
+   "why": "P-107 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-EB01-061-secondo",
+    0.2
+   ],
+   [
+    "cerca-P-107-secondo",
+    -1.2
+   ],
+   [
+    "cerca-EB04-007-secondo",
+    -2.0
+   ],
+   [
+    "pulisci",
+    -3.5
+   ],
+   [
+    "roger",
+    -5.2
+   ],
+   [
+    "corsa",
+    -5.8
+   ],
+   [
+    "rampa",
+    -7.2
+   ],
+   [
+    "combo-intera",
+    -7.5
+   ]
+  ],
+  "best1": "cerca-EB01-061-secondo",
+  "round2": {
+   "theirs": "difendi",
+   "mine": [
+    [
+     "cerca-EB04-007-secondo",
+     1.0
+    ],
+    [
+     "cerca-P-107-secondo",
+     -1.8
+    ],
+    [
+     "cerca-EB01-061-secondo",
+     -1.8
+    ]
+   ]
+  },
+  "best2": "cerca-EB04-007-secondo",
+  "round3": {
+   "theirs": "cerca-OP18-083-secondo",
+   "mine": [
+    [
+     "cerca-EB04-007-secondo",
+     0.8
+    ],
+    [
+     "cerca-P-107-secondo",
+     -1.5
+    ],
+    [
+     "cerca-EB01-061-secondo",
+     -1.5
+    ]
+   ]
+  },
+  "best3": "cerca-EB04-007-secondo",
+  "final": "cerca-EB04-007-secondo"
+ },
+ "confirm": {
+  "name": "cerca-EB04-007-secondo",
+  "against": null,
+  "n": 1000,
+  "changed": 26,
+  "diff": -0.4,
+  "low": -2.2,
+  "high": 1.4,
+  "p": 0.67
+ },
+ "state": "conferma",
+ "seeds": {
+  "base/ST10-002/OP18-060": "fff6fcc0ee9c",
+  "prova/ST10-002/OP18-060": "f9ba298baf48",
+  "cardini/ST10-002/OP18-060": "5e3989e98e8c",
+  "giro2/ST10-002/OP18-060": "790cb417e951",
+  "giro3/ST10-002/OP18-060": "c3b60ec60cd7",
+  "risposta/ST10-002/OP18-060": "4e9126d6f236"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
