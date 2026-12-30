@@ -216,7 +216,7 @@
     "big-079-042": {
       "it": "Contro OP09-042 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
       "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
-      "source": "MATCHUP-RISULTATI.md: +10.5 and +9.5 (400 and 200 games)",
+      "source": "MATCHUP-RISULTATI.md: +10.5 and +9.5 (400 and 200 games); at the top level only +0.5 [-6.6, 7.6] (200 games), not confirmed there",
       "when": {
         "leader": "OP18-079",
         "foe": "OP09-042",
