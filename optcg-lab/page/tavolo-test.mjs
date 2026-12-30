@@ -1,0 +1,13 @@
+// tavolo-test.mjs OUT PORT [SHOT]: from the Piani page to the sparring table with one click, on a wide screen and a phone; again with a match already on the table; the bot answers.
+import { createRequire } from "node:module"; import http from "node:http"; import { existsSync, readFileSync } from "node:fs"; const { chromium } = createRequire("/opt/")("playwright"), [D, P, shot] = process.argv.slice(2);
+const srv = http.createServer((q, r) => { const f = q.url === "/" ? "index.html" : q.url.slice(1).split("?")[0]; if (!existsSync(`${D}/${f}`)) { r.statusCode = 404; return r.end(); } r.setHeader("content-type", f.endsWith("html") ? "text/html" : "application/json"); r.end(readFileSync(`${D}/${f}`)); }).listen(+P);
+let bad = 0; const is = (what, ok, more = "") => { console.log(ok ? "ok  " : "FAIL", what, ok ? "" : more); if (!ok) bad++; }, b = await chromium.launch(), plan = JSON.parse(readFileSync(`${D}/piani.json`, "utf8")).plans[0];
+await Promise.all([1100, 400].map(async (w) => {
+  const errs = [], p = await b.newPage({ viewport: { width: w, height: 850 } }); p.on("pageerror", (e) => errs.push(e.message)); p.setDefaultTimeout(50000);
+  const at = () => p.evaluate(() => { const g = window.sparring?.store.game; if (!g) return null; const o = g.observe("p1"); return [o.turn, o.phase, o.activePlayer, g.save().actions.length].join(" "); }), sat = () => p.waitForFunction(() => !!window.sparring?.store.game);
+  const from = async () => { await p.evaluate((id) => { location.hash = `piani-${id}`; }, plan.id); await p.click("[data-sit]"); };
+  await p.goto(`http://localhost:${P}/`); await from(); await sat(); is(`${w}: one click and the match is on the table`, (await at()) === `9 main p1 ${plan.tables[0].game.save.actions.length}`, await at()); if (shot) { await p.waitForTimeout(1200); await p.screenshot({ path: `${shot}-${w}.png` }); }
+  await p.evaluate(() => { const { store, battle } = window.sparring; store.game.act(store.game.activeObservation.legalActions.find((x) => /^End turn/.test(x.summary)).actionId); battle.render(); }); await p.waitForFunction((n) => window.sparring.store.game.save().actions.length > n + 2, plan.tables[0].game.save.actions.length); is(`${w}: the bot answers`, true);
+  await from(); await p.waitForFunction((n) => window.sparring?.store.game?.save().actions.length === n, plan.tables[0].game.save.actions.length); is(`${w}: again, with a match on the table: a new copy`, (await p.evaluate(() => window.sparring.games().length)) === 2); is(`${w}: no errors`, !errs.length, errs.join(" | "));
+}));
+await b.close(); srv.close(); process.exit(bad ? 1 : 0);
