@@ -47,7 +47,7 @@ Prova che si accendono (rete sola, 8 partite per incrocio, non dice niente sulle
 | OP11-022 | OP11-022 | `starve-6` | +7,0 [+2,8, +11,2], 400 partite | da 50,2% a 55,2%: +5,0 [+2,1, +7,9], 400 partite |
 | OP11-022 | tutti | `take` | +2,8 [+0,7, +4,9], 2.000 partite | non provato |
 
-- Col bot che pianifica, i tre insieme fanno +6,8 [+4,4, +9,3] (1.200 partite, 0 errori, seme nuovo): `misure/pilota2-esito.txt`. Nei bot non ci sono.
+- Col bot che pianifica, i tre insieme fanno +6,8 [+4,4, +9,3] (1.200 partite, 0 errori, seme nuovo): `misure/pilota2-esito.txt`.
 - OP09-081 contro ST21-001 passa per un soffio tutte e due le volte: è il più fragile, e il matchup resta quasi perso.
 - Contro OP11-022 starvare ha passato la conferma con la rete sola per cinque Leader, lui compreso (uno, EB03-001, da solo non è passato col bot che pianifica).
 - Scartato vuol dire "non provato", non "dannoso": con 400 partite un guadagno di 5 punti spesso non si distingue dal caso.
@@ -64,6 +64,8 @@ Due prove separate, criteri scritti prima, 0 errori, numeri non sommati. Decide 
 | insieme | | +4,5 [+1,2, +7,8] | +8,0 [+5,7, +10,3] | |
 
 La media dei tre insieme sta sopra lo zero, ma la porta quasi tutta OP09-001. Gli altri due non si propongono per i bot.
+
+Il 30 dicembre l'utente ha deciso di dare il piano di OP09-001 a b71 (Stiva), l'unico bot con quel Leader: `big-001-022`. Prova che si accende (rete sola, 8 partite per incrocio, non dice niente sulle vittorie): gli attacchi al Leader fino al turno 6 vanno da 2,0 a 0 contro OP11-022, e restano identici contro OP14-041 e OP09-042.
 
 ## Perché conviene proprio lì (esplorativo)
 

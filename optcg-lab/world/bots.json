@@ -69,7 +69,7 @@
   {"id": "b68", "name": "Tribordo", "leader": "OP05-060", "list": 0, "style": "aggressivo", "tactics": ["face"], "trust": 0.4, "level": "forte", "role": "giocatore"},
   {"id": "b69", "name": "Chiglia", "leader": "OP10-099", "list": 0, "style": "controllo", "tactics": ["board"], "trust": 0.4, "level": "forte", "role": "giocatore"},
   {"id": "b70", "name": "Carena", "leader": "OP07-097", "list": 0, "style": "muro", "tactics": ["guard-life"], "trust": 0.4, "level": "forte", "role": "giocatore"},
-  {"id": "b71", "name": "Stiva", "leader": "OP09-001", "list": 0, "style": "incassatore", "tactics": ["take-life"], "level": "forte", "role": "giocatore"},
+  {"id": "b71", "name": "Stiva", "leader": "OP09-001", "list": 0, "style": "incassatore", "tactics": ["take-life", "big-001-022"], "level": "forte", "role": "giocatore"},
   {"id": "b72", "name": "Coperta", "leader": "OP05-098", "list": 0, "style": "muro", "tactics": ["guard-life"], "level": "forte", "role": "giocatore"},
   {"id": "b73", "name": "Boccaporto", "leader": "OP09-061", "list": 0, "style": "istintivo", "tactics": [], "level": "forte", "role": "giocatore"},
   {"id": "b74", "name": "Oblò", "leader": "ST21-001", "list": 0, "style": "aggressivo", "tactics": ["face"], "trust": 0.4, "level": "forte", "role": "giocatore"},

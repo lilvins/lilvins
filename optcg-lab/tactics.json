@@ -240,6 +240,22 @@
       "lean": {
         "face": -14
       }
+    },
+    "big-001-022": {
+      "sure": true,
+      "given": true,
+      "it": "Contro OP11-022 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
+      "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
+      "source": "MATCHUP-RISULTATI.md: +14.0 with the network alone, +11.5 with the bot that plans, at the top level +11.0 (network G, 200 games) and +20.8 (network W, 400 games)",
+      "when": {
+        "leader": "OP09-001",
+        "foe": "OP11-022",
+        "foeShort": true,
+        "noKill": true
+      },
+      "lean": {
+        "face": -14
+      }
     }
   }
 }
