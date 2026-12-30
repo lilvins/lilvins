@@ -2,6 +2,7 @@
 
   tick.py born  OUT [--at MS]           a new world: placement matches, then the first documents
   tick.py next  ENGINE OUT [--hours H]  goes on from ENGINE (the w_engine documents, as db_list saves them) until now + H hours
+  tick.py next  ENGINE OUT --ranked N   a crowd: everybody on the ladder, no tests, until N ranked matches are played
   tick.py talk  OUT TALK.json           checks the chat written from OUT/facts.json and adds it to the documents
   tick.py cut   ENGINE PLAY TALK OUT --from MS   forgets what is written from that moment on, so that `next OUT` can play it again (PLAY and TALK: db_list of w_play and w_talk)
   tick.py sync  FOLDER OUT              sets the versions right when the site has others: FOLDER holds one db_list per collection (w_people.txt, w_play-1.txt, ...); then go on from OUT
@@ -25,7 +26,7 @@ load = lambda p: json.load(open(p))
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 FIELD = load(LAB + "/field.json"); BOOK = load(LAB + "/tactics.json")["tactics"]
 PLANS = load(HERE + "/plans.json") if os.path.exists(HERE + "/plans.json") else {} # what matchup.py found, Leader by Leader
-PILOT = os.environ.get("PILOT", "ways=16,second=3,third=6,worlds=4") # like the site's sparring at its highest level (LEVEL4 in page/bot-worker.ts), as the user wants; the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the quick ones of the trials by the network alone
+PILOT = os.environ.get("PILOT", "ways=16,second=3,third=6,worlds=4") # like the site's sparring at its highest level (LEVEL4 in page/bot-worker.ts), as the user wants; the pilot that won the challenge of the 100 thinks 2.3 times longer and an hour of world would no longer fit in an hour (SFIDA-MODELLI.md); the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the quick ones of the trials by the network alone
 GRADES = [(-9999, "Mozzo"), (1250, "Marinaio"), (1375, "Nostromo"), (1500, "Quartiermastro"), (1625, "Capitano"), (1750, "Ammiraglio"), (1900, "Imperatore")] # as in page/mondo.ts
 grade = lambda e: [g for m, g in GRADES if e >= m][-1]
 
@@ -69,6 +70,7 @@ def changed(cards, delta):
     for c, k in delta.items(): out[c] = out.get(c, 0) + k
     return {c: k for c, k in out.items() if k > 0} if all(v >= 0 for v in out.values()) else None
 LIVE = "--live" in sys.argv # matches at their hour, for a reader who watches: the bots keep their own hours too
+QUOTA = 0 # `next --ranked N`: a crowd. Everybody is on the ladder, the groups wait, and the round ends after N ranked matches
 AHEAD = 0 # by how much the time of the world runs ahead of the real one, since the reader skipped to the end of a marathon: every hour written in the documents is the world's
 def rome(ms):
     """The hour of the day in Italy, with minutes, without needing the time zone files."""
@@ -80,7 +82,7 @@ def rome(ms):
 
 class World:
     def __init__(self, s): global AHEAD; AHEAD = s.get("ahead", 0); self.own, self.minds, self.event, self.hold, self.fresh = {}, {}, None, [], {}; self.__dict__.update(s); self.by = {b["id"]: b for b in self.bots}; self.home = {m: g for g in self.groups for m in g["members"]}
-    rules = RULES; ver = os.environ.get("BOT", "W con i piani di turno")
+    rules = RULES; ver = os.environ.get("BOT", "G con i piani di turno")
     def state(self): return {k: v for k, v in self.__dict__.items() if k not in ("by", "home", "r", "bench", "facts")}
 
     def seed(self, t):
@@ -89,7 +91,7 @@ class World:
 
     # who is around
     def online(self, b, t):
-        if self.event and self.event["start"] <= t < self.event["end"]: return True # a marathon: nobody misses it
+        if QUOTA or self.event and self.event["start"] <= t < self.event["end"]: return True # a crowd or a marathon: nobody misses it
         if not LIVE: # as fast as the computer the hour means nothing: about one in three, new names every hour of world, and always whoever has just arrived or waits to try something
             return b["games"] < 20 or any(x["who"] == b["id"] for x in self.asks) or random.Random(f"{b['id']}/{int(t // HOUR)}").random() < 0.3
         r = random.Random(f"{b['id']}/{int((t - AHEAD + HOUR) // DAY)}"); h = rome(t)
@@ -324,7 +326,7 @@ class World:
         """Minute by minute: finished players rest, meet a group or look for a ranked match."""
         soon = [self.home[i]["id"] for i in {x["who"]: 0 for x in self.asks} if i in self.home]; soon = [g for g in self.groups if g["id"] in soon]; self.r.shuffle(soon)
         for g in soon[:4]: g["next"] = min(g["next"], self.until + self.r.randint(5, 30) * MIN) # what somebody asked for in the chat is tried before long
-        t = self.until; self.around = []; self.wait = []; ahead = 4 # no match is shorter than this many minutes, so those that start within it can be played together
+        t = self.until; self.around = []; self.wait = []; left = QUOTA; ahead = 4 # no match is shorter than this many minutes, so those that start within it can be played together
         while t < end:
             todo = []
             for m in range(t, min(t + ahead * MIN, end), MIN):
@@ -332,15 +334,17 @@ class World:
                 if self.next and m >= self.next["at"]: self.cup(m)
                 if self.next and 0 <= self.next["at"] - m - 24 * HOUR < MIN: self.fact(m, "coppa annunciata", [self.r.choice(self.groups)["captain"]], "tornei", title=self.next["title"], when=self.next["at"], cup=self.next["id"]); self.cups[self.next["id"]] = dict(v=1, id=self.next["id"], title=self.next["title"], at=m, start=self.next["at"], end=None, entries=[], rounds=[], champion=None)
                 ready = [g for g in self.groups if g["next"] <= m]; self.r.shuffle(ready)
-                for g in ready[:1]:
+                for g in [] if QUOTA else ready[:1]:
                     if not self.session(m, g): g["next"] = m + 20 * MIN
                 if m % (10 * MIN) < MIN: self.spread(m)
                 for a, b in self.pairs(m): a["busy"] = b["busy"] = m + ahead * MIN; todo.append((m, a, b)) # until the match says how long it lasts
+            if QUOTA: todo = todo[:left]; left -= len(todo)
             todo = [(m + self.r.randint(0, 50) * 1000, a, b) for m, a, b in todo]; jobs = [dict(id=self.seed(m), a=self.side(a), b=self.side(b), pilot=PILOT) for m, a, b in todo]; self.count += len(jobs); more, self.wait = self.wait, []; every = jobs + [j for js, _ in more for j in js]; got = {x["id"]: x for x in (self.bench.play(every) if every else [])}
             for (m, a, b), j in zip(todo, jobs): self.ranked(m, a, b, got[j["id"]])
             for js, end_ in more: end_([got[j["id"]] for j in js])
             t += ahead * MIN
-        self.until = end
+            if QUOTA and not left: break
+        self.until = min(t, end)
 
 
 def strength(ids, games, margin=False):
@@ -713,7 +717,7 @@ def main():
         out = a[1]; W = World(engine(a[0])); assert not W.event or W.event["played"] == W.event["turns"], "a marathon is on: the ladder waits for its end"
         if "--ahead" in a: # once, after a marathon the reader has skipped: the world goes on from there, and what was promised for an hour of the clock keeps that hour
             leap(W, int(opt("--ahead", "0")) // MIN * MIN, W.event["end"] if W.event else W.until)
-        now += 0 if "--at" in a else AHEAD; bench = Bench()
+        globals().update(QUOTA=int(opt("--ranked", "0"))); now += 0 if "--at" in a else AHEAD; bench = Bench()
         if W.until < now: print(f"the world stood still for {(now - W.until) // MIN} minutes"); W.until = now
     W.r, W.bench, W.facts, W.t0 = random.Random(secrets.token_hex(8)), bench, [], W.until; n0 = W.count; k0 = len(W.tests)
     W.equip(); W.recheck(); W.run(now + int(float(opt("--hours", "3")) * HOUR)); bench.close()

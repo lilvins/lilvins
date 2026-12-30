@@ -1,0 +1,13 @@
+3000 matches in 1500 of 1500 pairs, 0 errors: the new ones win 53.2% [52.1, 54.3]
+adopted (51% or more): yes | proven: stronger
+positions asked, new and old: 37314100 9191022, 4.06 times
+  new goes first: 50.8% of 1500
+  new goes second: 55.6% of 1500
+  with a plan of its own: 0.0% of 0
+none of the ten      750 pairs  new wins 53.7% [52.0, 55.3]
+one of the ten       630 pairs  new wins 53.2% [51.7, 54.6]
+two of the ten       120 pairs  new wins 50.4% [45.9, 55.0]
+with the others     2130 pairs  new wins 53.5% [52.6, 54.4]
+with the ten         870 pairs  new wins 52.4% [51.0, 53.8]
+78 Leaders, 0 with a difference that holds: []
+lowest: [('OP09-061', 43.3, 30), ('OP07-038', 46.7, 30), ('OP12-081', 46.7, 30), ('ST29-001', 46.7, 30), ('OP05-022', 48.3, 30), ('OP09-062', 50.0, 30)]

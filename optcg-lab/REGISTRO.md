@@ -11,20 +11,20 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Liste diverse | 166 |
 | Bot diversi per Leader, lista e modo di giocare | 166 |
 | Cervelli: reti / piloti | 3 / 4 |
-| Piani di incrocio dimostrati, dati ai bot | 4 |
+| Piani di incrocio dimostrati, dati ai bot | 5 |
 | Di questi, già arrivati online | 1 |
-| Piani in prova | 3 |
+| Piani in prova | 2 |
 | Piani buoni con la rete sola, da provare col bot forte | 4 |
 | Piani scartati dopo una prima conferma | 2 |
 | Dieci mazzi principali: lati studiati / idee provate / arrivate alla conferma / buone | 90 / 859 / 71 / 0 |
-| Modi di giocare scritti: per i bot / da studio | 18 / 15 |
+| Modi di giocare scritti: per i bot / da studio | 19 / 18 |
 
 ## Reti
 
 | Nome | Stato | Nota |
 |---|---|---|
-| W | in uso | la rete di tutti i bot e dello sparring |
-| G | in prova | la migliore dello studio: 51,2% contro W (50,1-52,4); gioca nella sfida 100 contro 100 |
+| W | di riserva | la rete di prima |
+| G | in uso | vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4) |
 | H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
 
 ## Piloti, cioè come il bot usa la rete per pensare
@@ -32,8 +32,8 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Nome | Stato | Nota |
 |---|---|---|
 | vecchio bot del sito | termine di paragone | 8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida |
-| sparring al massimo | in uso | 16 modi, 4 mondi, due riprove |
-| bot dell'esame | in prova | 51,4% contro lo sparring al massimo (49,3-53,5), 54,4% contro il vecchio (51,8-57,0); pensa circa 3,8 volte più del vecchio; nella sfida |
+| sparring al massimo | in uso | sparring e bot del mondo: 16 modi, 4 mondi, due riprove |
+| pilota della sfida | vince, non ancora nel mondo | 53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora |
 | 128 modi | in prova | 400 partite contro lo sparring al massimo; va avanti da 52% |
 
 ## Piani di incrocio
@@ -44,9 +44,9 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | OP16-080 | OP14-041 | big-080-041 | nei bot | +13,5 (4,3-22,7) |
 | OP09-081 | OP14-041 | big-081-041 | nei bot | +12,0 (4,3-19,7) |
 | OP17-058 | OP11-022 | big-058-022 | nei bot | +7,0 (1,3-12,7) |
+| ST10-002 | gli altri nove | robin-seven | nei bot | +0,42 (0,26-0,57) su nove incroci, +1,8 contro Franky OP18-021; 7.200 partite per parte, rete sola |
 | OP09-042 | OP18-021 | merry | in prova | +5,0 (1,8-8,2) con la rete sola e una lista; servono la prova F e 800 coppie col bot forte |
 | OP18-021 | ST10-002 | purse-a | in prova | restare a 6 DON!!: 800 coppie |
-| ST10-002 | gli altri nove | robin-seven | in prova | Robin prima solo contro 7 DON!! esatti: 7.200 partite per parte con la rete sola |
 | OP09-001 | OP11-022 | starve-big | da provare col bot forte | +14,0 con la rete sola |
 | OP09-081 | ST21-001 | starve-big | da provare col bot forte | +7,5 con la rete sola |
 | OP11-022 | OP11-022 | starve-6 | da provare col bot forte | +7,0 con la rete sola |

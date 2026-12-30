@@ -199,3 +199,52 @@ Guardato dopo, quindi indizio e non prova: con l'avversario a 7 DON!! al momento
 ## Robin solo quando sta per spegnersi (30 dicembre 2026, scritto prima delle partite)
 - **Prova**: `robin-seven`, come `robin-first` ma solo con l'avversario a 7 DON!! esatti. Stessi nove incroci, 800 partite l'uno con e senza, semi nuovi `robin7-a485f67fc401`, solo rete. Il caso è raro (circa 4 partite su 100): si cerca un guadagno piccolo sul totale.
 - **Criterio**: come prima, intervallo al 95% su tutti e nove tutto sopra zero (`robin.py`). È il secondo tentativo sulla stessa idea; niente terzo.
+
+**Esito (15:20 UTC): passa.** 7.200 partite per parte, 3.600 coppie, 0 errori: 42,0% → 42,4%, **+0,42 (0,26 / 0,57)**. Piccolo, come atteso per un caso raro. Contro Franky OP18-021 58,1% → 59,9% (+1,8 ±0,9), nessun incrocio peggiora. Entra fra i piani di serie di chi gioca `ST10-002` (`tactics.json`). Limite: misurato con la rete sola, non col bot che pianifica.
+
+## Franky chiude a 6 DON!!, o a 8 con Giant (30 dicembre 2026, 15:05 UTC, scritto prima di giocare)
+
+L'utente ha corretto il piano contro Luffy ST10-002. Robin EB05-033 funziona solo se l'avversario ha almeno 6 DON!! più di Luffy, e Luffy la cala dopo la combo di OP05-119, che gli costa 10 DON!!. Franky quindi:
+
+1. quando Luffy può arrivare a 10 DON!! nel turno dopo, chiude il proprio turno a 6 DON!! o meno;
+2. oppure resta a 8 se ha in mano Gum-Gum Giant OP09-078 e un DON!! attivo per pagarlo: Giant ne restituisce 2, quindi si torna a 6;
+3. lo usa sul **primo attacco**: Luffy deve attaccare con Zoro prima di calare OP05-119, che altrimenti lo manda in fondo al mazzo.
+
+Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!" (`sei-don`), che non conosceva il punto 2: le righe già giocate non si contano.
+
+**Sviluppo**: tre forze (`giant-a`, `giant-b`, `giant-c`), 400 partite l'una della sola rete e 16 col bot che pianifica, per vedere se la regola viene seguita. Si sceglie quella che vince di più nelle 400.
+
+**Sviluppo, primo giro (15:28 UTC)**, Franky con il piano meno Franky senza, 400 partite: `giant-a` −0,8 ±4,0, `giant-b` −4,8 ±4,5, `giant-c` −17,5 ±5,0. Peggio del previsto: più si obbliga a restituire DON!!, più si perde. Senza piano Robin funziona in 39 partite su 400, e lì Franky vince il 28% invece del 40%: toglierla gratis varrebbe circa un punto contro il Luffy del bot. Contro una persona, che la combo la cerca, può valere di più, ma qui non si misura.
+**Secondo giro, aggiunto prima di giocarlo**, stesse partite: `giant-r` (solo "Giant sul primo attacco se sei sopra 6", senza restituire apposta) e `giant-e` (come `giant-a`, più lieve e solo da 8 DON!! di Luffy). Alla prova va la migliore fra le cinque. Se nessuna è sopra zero si dice all'utente prima di spendere le 1.000 partite.
+
+**Prova**: una forza sola, il pilota dello sparring al massimo su tutti e due i lati, rete G, Luffy con `robin-seven` (cala Robin solo quando funziona, come fa una persona). 1.000 partite senza il piano e le stesse 1.000 con il piano, in sette parti, seme `giant-003a0b971123`. Si conta una volta, a sette parti complete.
+
+- Entra se la media è almeno +1 punto, la soglia chiesta dall'utente ("1% in più è comunque meglio di niente"). È "dimostrato" solo se tutto l'intervallo al 95% è sopra zero; se no si scrive che non lo è.
+- Sotto +1 resta fuori. Con 1.000 partite l'intervallo è largo circa 4 punti per parte.
+- Se entra, vale per tutti i bot con Franky OP18-021 e per lo sparring.
+
+## Il pianificatore guarda troppo vicino (30 dicembre 2026, 15:30 UTC, scritto prima di giocare)
+
+**Il caso.** Franky, turno 2: la rete da sola mette Shark Submerge OP18-076 (89%), il pianificatore la cambia in Mini-Merry OP18-078, con la rete W come con la G. `why-plan.ts`, 48 posizioni immaginate, Merry meno Shark in punti di vittoria previsti:
+
+| voto dato | differenza |
+|---|---|
+| a fine del proprio turno (com'è oggi) | +5,1 (4,4 / 5,9) |
+| dopo la risposta avversaria | −0,1 (−1,0 / 0,8) |
+| 3 turni avanti | +1,5 (−0,6 / 3,7) |
+| 4 turni avanti | +2,6 (0,4 / 4,8) |
+| 6 turni avanti | +4,2 (1,0 / 7,4) |
+
+Il vantaggio visto a fine turno non regge la risposta avversaria. Quasi metà (2,3 punti) viene dai DON!! che Mini-Merry sparge a fine turno su carte che non attaccano più: non servono a niente e tornano indietro, ma alla rete piacciono. **Attenzione**: più avanti Merry torna davanti, quindi che Shark sia la mossa giusta non è dimostrato. Lo misura `fork.ts` con partite intere.
+
+**`fork.ts`, partite intere** (rete G da sola su entrambi i lati, 600 mondi immaginati, gli stessi per le due scelte): Shark 51,2%, Merry 50,8%, differenza −0,3 (−5,2 / 4,6). Pari per quanto si può misurare: il +5,1 di fine turno, che qui vorrebbe dire 5 punti di vittoria, sta appena fuori dall'intervallo. La mossa in sé pesa poco; il difetto è il voto. Limite: dopo la scelta gioca la rete, che può non sfruttare la carta come farebbe una persona.
+
+**La regola dell'utente**: il bot non valuta mai solo dentro un turno, guarda anche 3, 4, 5 turni avanti; meglio più lento che più scarso. Il calcolo in più non è quindi un motivo per scartare.
+
+**Le correzioni** (`plan.ts`): `calm=1`, il voto si chiede coi DON!! già ripresi dalle carte di chi ha finito il turno; `turns=N`, ogni modo di giocare il turno si giudica N turni avanti.
+
+**Sviluppo**: `turns=2`, `3` e `5` (scritto prima con `calm=1`, poi tolto, vedi sotto), contro il pilota di adesso (`ways=16,second=3,third=6,worlds=4`), rete G su entrambi, 400 partite l'uno, seme `lontano-28fa39785f2c`, in sette parti (`misure/notte/lontano-N.spec.json`).
+**Esame**: solo quello con la percentuale più alta, se arriva almeno al 51%, 1.200 partite nuove, seme in `semi.json` (`lontano-esame`). Si adotta dal 51%, come ha deciso l'utente; è dimostrato solo con tutto l'intervallo sopra il 50%. Se nessuno arriva al 51% non si adotta niente e si scrive.
+**Prima**: `tilt.ts`, 800 partite della sola rete. Se il voto coi DON!! ripresi sbaglia più di quello di adesso (errore quadratico medio sull'esito), `calm` esce.
+
+**`calm` esce subito (15:35 UTC, nessuna partita della prova giocata).** Fermata a 65 partite, 422 posizioni: l'errore sale di 0,025 (0,005 / 0,044). L'ipotesi era sbagliata: quei DON!! dicono alla rete qualcosa di vero, in media. Sulla posizione di partenza `calm` da solo sceglie ancora Merry 10 volte su 10; `turns=2`, con e senza `calm`, sceglie Shark 10 su 10. Si prova quindi solo `turns=2`, `3` e `5`.
