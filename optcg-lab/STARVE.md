@@ -66,3 +66,13 @@ Prossimo passo proposto, da misurare: a ogni format `guarda.ts` elenca per ogni 
 - La lista: quella dell'utente fa 40,0% e quelle da torneo 51,7% con la rete (60 partite l'una, solo sviluppo). La rete non sa usarla, quindi non dice che sia peggiore.
 
 Numeri in `misure/starve/`; `python3 posizioni.py` e `python3 prova.py --base rete` li risommano dopo `gunzip`.
+
+## Per incrocio: le carte che un mazzo ignora (`ignorate.ts`)
+
+Precisazione dell'utente (30 dicembre 2026): Merry Christmas deve usarla Buggy, non gli altri mazzi; i piani sono diversi per ogni mazzo contro ogni mazzo. Il criterio 5 provava turni qualsiasi: domanda sbagliata. Qui ogni incrocio ha le sue carte, provate solo nei turni in cui si possono usare davvero.
+
+Prima delle partite, 12:52 UTC. Buggy da torneo contro Franky, Rocks, Enel e Luffy (ST10-002), da primo e da secondo:
+
+1. **Ignorata**: usabile in almeno 20 turni su 120 partite (DON!! per la carta e per il suo effetto [On Play]) e giocata in al massimo il 2%. Lo decide il programma.
+2. **Provino**: tutte, 16 posizioni ognuna (8 per scegliere, 16 nuove per giudicare), seme E-2dfffa4d. Passano le migliori, al massimo sei, con almeno +2 punti.
+3. **Conferma**: 60 posizioni nuove a carta (12 e 24), seme F-5c9b9931. Confermata se il guadagno sta sopra zero corretto per il numero di carte provate (Benjamini-Hochberg, 5%).
