@@ -31,8 +31,8 @@
   "go": "second"
  },
  "keep": {
-  "first": "Piano: tieni solo con OP18-031. In mano vince di più con OP18-031 (+11 ±9); di meno con OP14-031 (-10 ±9).",
-  "second": "Piano: tieni solo con OP18-031. In mano vince di più con OP18-031 (+24 ±9), OP18-034 (+10 ±9); di meno con OP18-118 (-12 ±10)."
+  "first": "Provato, non migliora: tenere solo con OP18-031. In mano vince di più con OP18-031 (+11 ±9); di meno con OP14-031 (-10 ±9).",
+  "second": "Provato, non migliora: tenere solo con OP18-031. In mano vince di più con OP18-031 (+24 ±9), OP18-034 (+10 ±9); di meno con OP18-118 (-12 ±10)."
  },
  "first": {
   "curves": [
@@ -52,7 +52,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti), non tenere OP14-031 per dopo (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti), non tenere OP14-031 per dopo (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034."
  },
  "tried": [
   {

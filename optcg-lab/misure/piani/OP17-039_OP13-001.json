@@ -31,7 +31,7 @@
   "go": "second"
  },
  "keep": {
-  "first": "Piano: tieni solo con OP17-049. Nessuna carta sposta in modo chiaro.",
+  "first": "Provato, non migliora: tenere solo con OP17-049. Nessuna carta sposta in modo chiaro.",
   "second": "In mano vince di più con OP17-045 (+15 ±9), OP17-048 (+11 ±9)."
  },
  "first": {
@@ -52,7 +52,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "La scelta che conta è il dado: vai secondo. Gioca come oggi, un corpo per turno: OP17-045, un corpo da 4, OP17-040, OP17-048, poi OP17-118. Non forzare gli attacchi: solo Leader −6 punti, solo Personaggi −9, tutto sul Leader a 2 Vite −5. Difende bene coi DON!!: conta avere più corpi che attaccano, non attaccare sempre lo stesso bersaglio."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "La scelta che conta è il dado: vai secondo. Gioca come oggi, un corpo per turno: OP17-045, un corpo da 4, OP17-040, OP17-048, poi OP17-118. Non forzare gli attacchi: solo Leader −6 punti, solo Personaggi −9, tutto sul Leader a 2 Vite −5. Difende bene coi DON!!: conta avere più corpi che attaccano, non attaccare sempre lo stesso bersaglio."
  },
  "tried": [
   {
