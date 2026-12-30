@@ -1,0 +1,71 @@
+# Registro: quanti bot e quanti piani
+
+Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è in `UNIFICAZIONE.md`.
+
+## In breve
+
+| | Quanti |
+|---|---|
+| Bot online (2026-12-30 13:52 UTC) | 166 |
+| Leader diversi giocati | 108 |
+| Liste diverse | 166 |
+| Bot diversi per Leader, lista e modo di giocare | 166 |
+| Cervelli: reti / piloti | 3 / 4 |
+| Piani di incrocio dimostrati, dati ai bot | 4 |
+| Di questi, già arrivati online | 1 |
+| Piani in prova | 3 |
+| Piani buoni con la rete sola, da provare col bot forte | 4 |
+| Piani scartati dopo una prima conferma | 1 |
+| Dieci mazzi principali: lati studiati / idee provate / arrivate alla conferma / buone | 90 / 859 / 71 / 0 |
+| Modi di giocare scritti: per i bot / da studio | 18 / 14 |
+
+## Reti
+
+| Nome | Stato | Nota |
+|---|---|---|
+| W | in uso | la rete di tutti i bot e dello sparring |
+| G | in prova | la migliore dello studio: 51,2% contro W (50,1-52,4); gioca nella sfida 100 contro 100 |
+| H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
+
+## Piloti, cioè come il bot usa la rete per pensare
+
+| Nome | Stato | Nota |
+|---|---|---|
+| vecchio bot del sito | termine di paragone | 8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida |
+| sparring al massimo | in uso | 16 modi, 4 mondi, due riprove |
+| bot dell'esame | in prova | 51,4% contro lo sparring al massimo (49,3-53,5), 54,4% contro il vecchio (51,8-57,0); pensa circa 3,8 volte più del vecchio; nella sfida |
+| 128 modi | in prova | 400 partite contro lo sparring al massimo; va avanti da 52% |
+
+## Piani di incrocio
+
+| Chi gioca | Contro | Piano | Stato | Numeri |
+|---|---|---|---|---|
+| OP09-081 | OP11-022 | big-081-022 | nei bot | +14,0 (6,8-21,2) al livello massimo |
+| OP16-080 | OP14-041 | big-080-041 | nei bot | +13,5 (4,3-22,7) |
+| OP09-081 | OP14-041 | big-081-041 | nei bot | +12,0 (4,3-19,7) |
+| OP17-058 | OP11-022 | big-058-022 | nei bot | +7,0 (1,3-12,7) |
+| OP09-042 | OP18-021 | merry | in prova | +5,0 (1,8-8,2) con la rete sola e una lista; servono la prova F e 800 coppie col bot forte |
+| OP18-021 | ST10-002 | purse-a | in prova | restare a 6 DON!!: 800 coppie |
+| ST10-002 | gli altri nove | robin-first | in prova | 3.600 coppie con la rete sola |
+| OP09-001 | OP11-022 | starve-big | da provare col bot forte | +14,0 con la rete sola |
+| OP09-081 | ST21-001 | starve-big | da provare col bot forte | +7,5 con la rete sola |
+| OP11-022 | OP11-022 | starve-6 | da provare col bot forte | +7,0 con la rete sola |
+| OP11-022 | tutti | take | da provare col bot forte | +2,8 con la rete sola; prova col bot forte non ancora prevista |
+| OP18-079 | OP09-042 | big-079-042 | scartato | +0,5 (da -6,6 a +7,6); fuori per scelta dell'utente |
+
+## Modi di giocare in uso online
+
+Sono stili, non piani dimostrati.
+
+| Modo | Bot |
+|---|---|
+| guard-life | 33 |
+| take-life | 32 |
+| face | 24 |
+| board | 22 |
+| buggy-second | 9 |
+| franky-second | 7 |
+| attack-first | 6 |
+| hunt-luffy-hard | 1 |
+| starve-behind | 1 |
+| big-080-041 | 1 |

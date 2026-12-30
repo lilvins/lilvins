@@ -21,6 +21,10 @@
           "text": "Quattro livelli, analisi degli errori, mani e ricerche del bot a fine partita, deck builder con liste salvate."
         },
         {
+          "title": "Cambiare una carta in mano",
+          "text": "Nello sparring, accanto alla mano, il pulsante Cambia carta mette al posto di una carta un'altra della tua lista ancora nel mazzo, per provare scenari diversi. Il bot non lo sa. Queste partite sono prove e non contano nei risultati."
+        },
+        {
           "title": "Replay delle partite",
           "text": "Ogni partita si rivede sul tavolo a giocate intere: chi attacca chi, potenze a confronto, counter, esito e perché. Linea del tempo, riassunto di ogni turno, momenti da trovare in fretta. Vale per i bot, per i tornei in diretta e per le tue partite finite, con gli errori dell'analisi segnati."
         },

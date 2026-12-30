@@ -14,9 +14,10 @@ import { FIELD } from "../imagine.js";
 import { FIXED } from "./lists.js";
 import { Cloud, type State } from "./cloud.js";
 import { cardName } from "./say.js";
-import { Shelf, base, newId, problems, read, type MyDeck } from "./decks.js";
+import { Shelf, base, newId, problems, read, sorted, type MyDeck } from "./decks.js";
 import { edit, type Desk } from "./editor.js";
 import { proxy } from "./proxy.js";
+import { swapCard, unseen } from "./swap.js";
 import type { Look } from "./seen.js";
 import { resolveMatchDecks } from "@one-piece-sim/decks";
 import { rerun, tale, type Tale } from "./tale.js"; import { mountViewer, type Mark, type Viewer } from "./viewer.js";
@@ -25,7 +26,7 @@ declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare
 type Mistake = { index: number; turn: number; phase: string; played: string; best: string; before: number; after: number; cost: number; margin: number; why: string; /** the turn after the better move: the person's own, or the bot's */ rest?: "own" | "net"; /** the same comparison played to the end of the game */ far?: { cost: number; margin: number; worlds: number } };
 /** `v`: how it was judged (review.ts); without `stage` it is finished. */
 type Stage = "careful" | "far" | "hands"; type Report = { v?: number; stage?: Stage; mistakes: Mistake[]; choices: { index: number; turn: number; text: string }[] };
-interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; /** called off: no longer listed, but it can be put back */ off?: boolean; /** the name of the person's own list, when it was one; the bot is never told */ deck?: string; report?: Report; theirs?: Report; /** what an older way of judging said, kept aside */ before?: { report?: Report; theirs?: Report } }
+interface Kept { id: string; at: string; save: SavedMatch; me: PlayerId; level: number; bot: string; result: "win" | "loss" | "draw" | null; retry?: number; /** how many times a card in hand was changed (swap.ts) */ swaps?: number; /** called off: no longer listed, but it can be put back */ off?: boolean; /** the name of the person's own list, when it was one; the bot is never told */ deck?: string; report?: Report; theirs?: Report; /** what an older way of judging said, kept aside */ before?: { report?: Report; theirs?: Report } }
 type Step = { index: number; turn: number; bot: boolean; text: string; hand: string[]; don: number; life: [number, number]; look: Look | null };
 const NOW = 2, /** a finished report made the present way */ good = (r?: Report) => r?.v === NOW, going = new Map<string, { part?: Report | undefined; bar: number }>();
 /** An old verdict makes room for a new one. */
@@ -41,7 +42,7 @@ const cloud = new Cloud<Kept>((s) => { const e = document.querySelector("#cloud"
 const choice = { mine: LEADERS[0]!, theirs: "meta", level: 3, first: "random", list: "", ...keep.get("choice", {}) } as { mine: string; theirs: string; level: number; first: string; list: string };
 const shelf = new Shelf(keep.get("lists", []), (all) => keep.set("lists", all));
 /** The picture of a card, fetched when first needed; drawn until then. */
-const art = pictures(__ART_FILES__, __BUILT_IN_CARD_ART__ as Record<string, string>, (fresh) => { watched?.view.refresh(); if (store.game) battle.render(); else for (const i of document.querySelectorAll<HTMLImageElement>("img[data-n]")) if (fresh[i.dataset.n!]) i.src = fresh[i.dataset.n!]!; }, __BUILT_IN_PRINTED_TEXT__ ?? {}), drawn = (k: Kept) => { for (const c of [k.save.config.p1CustomDeck, k.save.config.p2CustomDeck]) if (c) [c.leader, ...Object.keys(c.cards)].forEach(art); };
+const art = pictures(__ART_FILES__, __BUILT_IN_CARD_ART__ as Record<string, string>, (fresh) => { watched?.view.refresh(); if (store.game) battle.render(); for (const i of document.querySelectorAll<HTMLImageElement>("img[data-n]")) if (fresh[i.dataset.n!]) i.src = fresh[i.dataset.n!]!; }, __BUILT_IN_PRINTED_TEXT__ ?? {}), drawn = (k: Kept) => { for (const c of [k.save.config.p1CustomDeck, k.save.config.p2CustomDeck]) if (c) [c.leader, ...Object.keys(c.cards)].forEach(art); };
 /** The one list pasted in the page as it was before lists had names. */
 if (choice.list) try { const id = newId(); shelf.put({ id, name: shelf.free("La mia lista"), ...read(choice.list), at: "" }); if (choice.mine === "own") choice.mine = id; choice.list = ""; keep.set("choice", choice); } catch { /* it stays in the box, to be corrected */ }
 
@@ -93,7 +94,7 @@ const ctx: BattleContext = {
   arenaDonAssign: () => looks.don, setArenaDonAssign: (x) => { looks.don = x; skin.rememberArenaDonAssign(localStorage, x); },
   arenaAnimTier: () => looks.anim, setArenaAnimTier: (x) => { looks.anim = x; skin.rememberArenaAnimTier(localStorage, x); paint(); },
   goHome: () => { if (over()) showReview(now!); else { if (now && store.game?.activeObservation.phase === "mulligan") { now.off = true; remember(now); undo = [now]; } store.game = null; showHome(); } }, exitLabel: () => "Analizza la partita", takeSeat: () => undefined,
-  onBoardPainted: () => { if (!store.game || !now) return; now.save = store.game.save(); const o = store.game.activeObservation; if (o.phase === "finished") now.result = o.winner === null ? "draw" : o.winner === now.me ? "win" : "loss"; else now.result = null; remember(now); wholeSearch(now); },
+  onBoardPainted: () => { if (!store.game || !now) return; now.save = store.game.save(); const o = store.game.activeObservation; if (o.phase === "finished") now.result = o.winner === null ? "draw" : o.winner === now.me ? "win" : "loss"; else now.result = null; remember(now); wholeSearch(now); swapButton(); },
   renderCardDetailDialog: (p) => renderCardDetailDialog(detail, p), bindCardDetailDialog: (r) => bindCardDetailDialog(detail, r),
 };
 const battle = createBattleScreen(battleState, ctx);
@@ -104,6 +105,37 @@ function wholeSearch(k: Kept) {
   const pick = document.querySelector<HTMLElement>(".arena-picker"), can = new Set(o.legalActions.map((a) => a.actionId.split(":search-select:")[1])), rest = e.revealed.filter((c) => !can.has(c.instanceId)); if (!pick || !rest.length || pick.querySelector(".sp-rest")) return;
   let grid = pick.querySelector<HTMLElement>(".arena-pk-grid"); if (!grid) { grid = document.createElement("div"); grid.className = "arena-pk-grid"; (pick.querySelector(".arena-pk-body") ?? pick.querySelector(".arena-pk-shell") ?? pick).prepend(grid); }
   for (const c of rest) { const x = document.createElement("div"), name = `${cardName(c.cardNumber)}: non si può prendere`; x.className = "arena-pk-tile is-dim sp-rest"; x.dataset.card = c.cardNumber; x.title = name; x.setAttribute("role", "img"); x.setAttribute("aria-label", name); x.innerHTML = `<span class="arena-pk-art"><span class="arena-pk-img" style="background-image:url('${art(c.cardNumber)}')"></span></span>`; grid.append(x); }
+}
+/** A match with a card changed by hand is a trial: it stays in the list, but it does not count in the results. */
+const tried = (k: Kept) => k.retry !== undefined || !!k.save.config.recordedShuffles;
+/** The button beside the hand (on a phone, on top of the opened hand) while the person has something to choose. */
+function swapButton() {
+  if (!now || over() || store.game!.activeObservation.activePlayer !== now.me || !store.game!.observe(now.me).self.hand.length) return;
+  for (const at of [document.querySelector(".arena-hand-header"), document.querySelector(".hand-sheet[aria-label='Your hand'] > header")]) {
+    if (!at || at.querySelector(".sp-swap")) continue; const b = document.createElement("button"); b.type = "button"; b.className = "sp-swap"; b.textContent = "Cambia carta"; b.onclick = (e) => { e.stopPropagation(); swapWindow(); }; at.append(b);
+  }
+}
+/** Chooses a card of the hand and what to put in its place. It stays open, so that several can be changed. */
+function swapWindow() {
+  document.querySelector("#swap")?.remove(); const box = document.body.appendChild(Object.assign(document.createElement("dialog"), { id: "swap", className: "sp-swaps" })); let from: string | undefined, line = "", wrong = false;
+  box.setAttribute("aria-labelledby", "swap-title"); box.onclose = () => box.remove(); box.onclick = (e) => { if (e.target === box) box.close(); }; box.onkeydown = (e) => e.stopPropagation(); /* the table has keys of its own */
+  const draw = (focus?: string) => {
+    const k = now!, hand = store.game!.observe(k.me).self.hand, left = unseen(k.save, k.me), out = hand.find((c) => c.instanceId === from), y = box.scrollTop;
+    const card = (n: string, attr: string, small: string, on: boolean, off = false) => `<button type="button" class="sp-pic" ${attr} ${on ? `aria-pressed="true"` : ""} ${off ? "disabled" : ""} aria-label="${esc(`${cardName(n)}${small ? `, ${small}` : ""}`)}"><img src="${art(n)}" data-n="${n}" alt=""><span>${esc(cardName(n))}</span>${small ? `<small>${small}</small>` : ""}</button>`;
+    box.innerHTML = `<header><h2 id="swap-title">Cambia una carta in mano</h2><button type="button" id="swap-end">Fatto</button></header>
+      <h3>Togli dalla mano</h3><div class="sp-pics">${hand.map((c) => card(c.cardNumber, `data-out="${c.instanceId}"`, "", c.instanceId === from)).join("")}</div>
+      <p role="status" class="${wrong ? "bad" : ""}">${line || "Il resto della partita non cambia, e il bot non lo sa. La partita diventa una prova: non conta nei risultati."}</p>
+      <h3>${out ? `Metti al posto di ${esc(cardName(out.cardNumber))}` : "Metti al suo posto"}</h3><div class="sp-pics">${sorted(left.keys()).map((n) => { const x = left.get(n)!; return card(n, `data-in="${n}"`, x === 0 ? "finite" : x === 1 ? "1 rimasta" : `${x} rimaste`, false, !out || !x || n === out.cardNumber); }).join("")}</div>`;
+    box.scrollTop = y; box.querySelector<HTMLElement>("#swap-end")!.onclick = () => box.close();
+    box.querySelectorAll<HTMLElement>("[data-out]").forEach((b) => (b.onclick = () => { from = from === b.dataset.out ? undefined : b.dataset.out; line = ""; wrong = false; draw(`[data-out="${b.dataset.out}"]`); }));
+    box.querySelectorAll<HTMLElement>("[data-in]").forEach((b) => (b.onclick = () => {
+      const n = b.dataset.in!, was = cardName(out!.cardNumber); wrong = false;
+      try { const m = swapCard(k.save, k.me, from!, n); sit({ ...k, save: { ...k.save, ...m }, swaps: (k.swaps ?? 0) + 1 }); line = `Al posto di ${esc(was)} ora hai ${esc(cardName(n))}.`; from = undefined; draw("#swap-end"); }
+      catch (e) { wrong = true; line = `Non posso mettere ${esc(cardName(n))} al posto di ${esc(was)}: ${esc(e instanceof Error ? e.message : String(e))}.`; draw(`[data-in="${n}"]`); }
+    }));
+    if (focus) box.querySelector<HTMLElement>(focus)?.focus({ preventScroll: true });
+  };
+  draw(); box.showModal();
 }
 function remember(k: Kept) { const i = games.findIndex((g) => g.id === k.id); if (i < 0) games.unshift(k); else games[i] = k; keep.set("games", games); cloud.save(k); }
 function sit(k: Kept, upTo = k.save.actions.length) {
@@ -131,7 +163,7 @@ const desk: Desk = {
 function editChosen() { note = ""; const own = shelf.get(choice.mine); edit(desk, own ?? { id: newId(), name: shelf.free(`${cardName(choice.mine)} modificata`), leader: choice.mine, cards: base(choice.mine), at: "" }); }
 function showHome() {
   if (!ALL.includes(choice.mine) && !shelf.get(choice.mine)) choice.mine = LEADERS[0]!; const draft = keep.get<MyDeck | null>("draft", null);
-  document.querySelector("#said")?.remove(); store.game = null; now = undefined; const real = games.filter((g) => g.retry === undefined && g.result), open = games.filter((g) => !g.result && !g.off && g.save.actions.length);
+  document.querySelector("#said")?.remove(); store.game = null; now = undefined; const real = games.filter((g) => !tried(g) && g.result), open = games.filter((g) => !g.result && !g.off && g.save.actions.length);
   const named = (ls: string[]) => ls.map((l) => [label(l), l] as const).sort((a, b) => a[0].localeCompare(b[0], "it")).map(([, l]) => l), rest = ALL.filter((l) => !LEADERS.includes(l));
   const groups = (on: string) => ([["I più giocati nei tornei", LEADERS], ["Tutti gli altri Leader", named(rest.filter((l) => !BUILT.has(l)))], ["Senza liste da torneo: mazzo provvisorio", named(rest.filter((l) => BUILT.has(l)))]] as const).map(([t, ls]) => `<optgroup label="${t}">${ls.map((l) => `<option value="${l}" ${l === on ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</optgroup>`).join("");
   const leaders = (id: string, on: string, extra: string) => `<select id="${id}">${extra}${groups(on)}</select>`;
@@ -145,7 +177,7 @@ function showHome() {
     <label>Comincia <select id="first">${[["random", "A caso"], ["me", "Io"], ["bot", "Il bot"]].map(([v, t]) => `<option value="${v}" ${choice.first === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
     ${note ? `<p class="sp-bad" role="alert">${esc(note)}</p>` : ""}<button class="sp-go" id="go" ${ready ? "" : "disabled"}>${ready ? "Gioca" : note.startsWith("Il bot non si") ? "Il bot non si è caricato" : "Sveglio il bot…"}</button></form>
   ${real.length ? `<section class="sp-card"><h2>Come vai</h2><table><thead><tr><th>Livello</th><th>Partite</th><th>Vinte da te</th></tr></thead><tbody>${LEVELS.map((x, i) => { const g = real.filter((k) => k.level === i + 1); return g.length ? `<tr><td>${x}</td><td>${g.length}</td><td>${rate(g.filter((k) => k.result === "win").length, g.length)}</td></tr>` : ""; }).join("")}</tbody></table></section>` : ""}
-  ${games.length ? `<section class="sp-card"><h2>Partite</h2>${undo.length ? `<p class="sp-undo" role="status">${undo.length === 1 ? "Partita annullata." : `${undo.length} partite annullate.`} <button type="button" id="undo">Ripristina</button></p>` : ""}${open.length > 1 ? `<p><button type="button" id="alloff">Annulla tutte le ${open.length} partite in corso</button></p>` : ""}<ul class="sp-games">${[...open, ...games.filter((g) => g.result)].slice(0, 40).map((g) => { return `<li><span class="sp-res ${g.result ?? "open"}">${g.result ? { win: "Vinta", loss: "Persa", draw: "Pari" }[g.result] : "In corso"}</span><span>${sides(g)} <small>${LEVELS[g.level - 1]}, ${new Date(g.at).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}${g.retry !== undefined ? ", ritentata" : ""}</small></span><span class="sp-two">${g.result ? `<button type="button" data-watch="${g.id}">Rivedi</button>` : ""}<button type="button" data-open="${g.id}">${g.result ? "Analizza" : "Riprendi"}</button>${g.result ? `<button type="button" data-hand="${g.id}">Mani e ricerche</button>` : `<button type="button" data-off="${g.id}">Annulla</button>`}</span></li>`; }).join("")}</ul>${__ONLINE__ ? "" : `<button type="button" id="save">Scarica tutte le partite</button>`}</section>` : ""}
+  ${games.length ? `<section class="sp-card"><h2>Partite</h2>${undo.length ? `<p class="sp-undo" role="status">${undo.length === 1 ? "Partita annullata." : `${undo.length} partite annullate.`} <button type="button" id="undo">Ripristina</button></p>` : ""}${open.length > 1 ? `<p><button type="button" id="alloff">Annulla tutte le ${open.length} partite in corso</button></p>` : ""}<ul class="sp-games">${[...open, ...games.filter((g) => g.result)].slice(0, 40).map((g) => { return `<li><span class="sp-res ${g.result ?? "open"}">${g.result ? { win: "Vinta", loss: "Persa", draw: "Pari" }[g.result] : "In corso"}</span><span>${sides(g)} <small>${LEVELS[g.level - 1]}, ${new Date(g.at).toLocaleDateString("it-IT", { day: "numeric", month: "short" })}${g.retry !== undefined ? ", ritentata" : ""}${g.save.config.recordedShuffles ? ", carte cambiate" : ""}</small></span><span class="sp-two">${g.result ? `<button type="button" data-watch="${g.id}">Rivedi</button>` : ""}<button type="button" data-open="${g.id}">${g.result ? "Analizza" : "Riprendi"}</button>${g.result ? `<button type="button" data-hand="${g.id}">Mani e ricerche</button>` : `<button type="button" data-off="${g.id}">Annulla</button>`}</span></li>`; }).join("")}</ul>${__ONLINE__ ? "" : `<button type="button" id="save">Scarica tutte le partite</button>`}</section>` : ""}
   <section class="sp-card"><h2>Hai partite salvate altrove?</h2><p>Carica il file scaricato da un'altra copia di questa pagina: le ritrovi nell'elenco, con la mano del bot.</p><input type="file" id="load" accept=".json,application/json" aria-label="File delle partite"></section>
   <footer>Motore e tavolo: open-optcg, © 2026 daavoo, licenza MIT, con le nostre correzioni alle regole.</footer></main>`;
   $("#mine").onchange = (e) => { choice.mine = (e.target as HTMLSelectElement).value; }; $("#edit").onclick = editChosen; $("#paste").onclick = () => { const o = $("#own"); o.hidden = !o.hidden; $("#paste").setAttribute("aria-expanded", String(!o.hidden)); if (!o.hidden) $("#list").focus(); };
