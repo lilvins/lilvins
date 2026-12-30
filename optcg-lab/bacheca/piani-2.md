@@ -35,3 +35,5 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 - Starvare perde: −21,5 (OP17-039), −29,8 (OP15-058), −17,0 (OP14-001), tutti contro OP18-079, 400 partite ciascuno contro nessun piano.
 - "Cerca la carta cardine" non ha mai passato la conferma, 0 su 9: probabile spiegazione: nelle partite di base era buona pescata.
 - Da ripensare, non confermato: OP13-001 contro OP15-058 senza OP18-031 presto (+2,2, +3,5, 0,0 nei giri).
+
+**Aiuto alla principale**: `insieme-b`, partite da 240 a 399 (`FROM=240`), partite alle 05:33 UTC.
