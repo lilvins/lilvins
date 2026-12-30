@@ -12,3 +12,4 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## occhio 2: fermato (05:28 UTC): Fermato dalla chat principale durante i dati: l'occhio 1 in partita non ha guadagnato (50,2% su 400), l'occhio 2 non serve stanotte. Nessun allenamento; dati cancellati.
 ## insieme-a (seme insieme-a-6e8db52c), fermata alle 240 con i<240 su richiesta: 318 partite in misure/notte/insieme-a.jsonl.gz, 0 errori: 240 con i<240 (complete) e 78 con i>=240 (le gioca anche notte-1: unire per i). Durata 1h24m (05:30:37-06:54:54 UTC). Percentuali non calcolate.
 ## esame-4 (4/12): 96 partite (tutte quelle assegnate), 0 errori, scored [1478093, 612587]; misure/notte/esame-4.jsonl.gz
+## esame-5 (5/12): 96 partite (tutte quelle assegnate), 0 errori, scored [1392933, 584174]; misure/notte/esame-5.jsonl.gz
