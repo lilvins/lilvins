@@ -12,7 +12,7 @@ def effect(R, name, seat=None):
 def entry(R, name, plan):
     out = []
     for t in plan:
-        w = t.get("when", {}); a, b = w.get("turnMin"), w.get("turnMax"); cards = [k[5:] for k, v in sorted(t["lean"].items(), key=lambda x: -(x[1] or 0)) if k.startswith("cast:")]
+        w = t.get("when", {}); a, b = w.get("turnMin"), w.get("turnMax"); cards = [k[4:] for k, v in sorted(t["lean"].items(), key=lambda x: -(x[1] or 0)) if k.startswith("put:")]
         if not cards or a is None: continue
         for c in cards:
             h = q = n = 0
