@@ -40,7 +40,10 @@ export class World {
   /** The world's own time: ahead of the clock on the wall by a fixed stretch, once the reader has skipped to the end of a marathon (`ahead` of w_now/state). */
   private real(): number { return this.clock() + (Number(this.state?.ahead) || 0); }
   /** An hour of the world as the reader's clock had it: what was skipped falls on the moment of the skip. */
-  shown(ms: number): number { const a = Number(this.state?.ahead) || 0, cut = Number(this.state?.aheadFrom) - a; return a && ms > cut ? Math.max(cut, ms - a) : ms; }
+  shown(ms: number): number {
+    const L = this.state?.leaps; if (Array.isArray(L) && L.length) { let i = L.length - 1; while (i >= 0 && !(ms > L[i][0])) i--; return i < 0 ? ms : Math.max(ms - L[i][1], L[i][0] - (i ? L[i - 1][1] : 0)); } // several jumps, one a round when the world is played as fast as the computer goes: [from, how far ahead since then]
+    const a = Number(this.state?.ahead) || 0, cut = Number(this.state?.aheadFrom) - a; return a && ms > cut ? Math.max(cut, ms - a) : ms;
+  }
   /** The reader's own choice, in ms: null follows the document. */
   private own: { id: string; ms: number; on?: number } | null = null; private race: any = null;
   /** The marathon is played before it is shown, and so is its playoff (`until`: when that ends), so the clock of the pages can run ahead of the real one, up to the last of the two. */

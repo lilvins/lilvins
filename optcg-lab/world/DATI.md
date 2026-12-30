@@ -10,6 +10,7 @@ Il mondo vive nell'archivio del sito (`db`), in raccolte che iniziano con `w_`. 
 ## `w_now/state`
 `{ v:1, at, until, start, placement, bots, bot, rules, season, seasonEnds, seasonStart, next: { id, title, at } | null, event: { id, title, start, end, turns, slot, played } | null, ahead, aheadFrom }`
 `ahead`: di quanti ms l'ora del mondo corre avanti su quella vera (il lettore ha saltato la fine della maratona del 29 dicembre 2026). Ogni ora scritta nei documenti è quella del mondo; la pagina la mostra tolta di `ahead`, e quello che cade tra `aheadFrom - ahead` e `aheadFrom` lo mostra fermo all'inizio del salto. Assenti: 0.
+`leaps`: tutti i salti, `[da quando (ora del mondo), di quanti ms avanti]`, uno per giro da quando le partite si giocano alla velocità del computer. La pagina toglie a ogni ora il salto che valeva allora. Se c'è, `aheadFrom` non serve.
 `at`: quando è stato scritto. `until`: fin dove il mondo è già scritto. `start`: quando il mondo è nato. `placement`: partite di piazzamento giocate tutte insieme prima di aprire. `bot`: versione della rete. `seasonStart`: quando è cominciata la season in corso: una partita di ladder iniziata prima appartiene a quella vecchia e non entra nei conti di adesso. `event`: la maratona annunciata, in corso o appena finita; `played`: turni già scritti, anche se non ancora visti; `slot`: durata di un turno in ms.
 
 ## `w_people/N` (N da 0 a 7, il bot numero k sta in k % 8)
