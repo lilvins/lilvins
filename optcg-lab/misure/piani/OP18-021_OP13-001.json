@@ -1,0 +1,901 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP13-001",
+ "base": {
+  "n": 1000,
+  "win": 45.3,
+  "first": 42.0,
+  "second": 48.6
+ },
+ "start": {
+  "go": "second",
+  "diff": -4.6,
+  "low": -8.5,
+  "high": -0.7,
+  "n": 2000,
+  "win": 45.4,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": -6.6,
+   "low": -12.3,
+   "high": -0.9
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con EB02-035, OP15-078; vale meno con OP18-118, OP18-076",
+  "second": "tieni la mano con PRB02-005, EB02-035; vale meno con OP18-118, OP18-075"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: niente (59%) → OP18-061 (46%) → EB02-035 (51%) → OP18-027 + OP18-034 (16%) → OP18-027 + OP18-034 (14%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-061, PRB02-005, OP18-034 con EB02-035. T1: EB02-017 → T3: OP18-061 o EB02-017 → T5: EB02-035 o PRB02-005 → T7: OP18-034 o EB02-035 → T9: OP18-034",
+    "plan": [
+     {
+      "say": "18-061, PRB02-005, 18-034 con EB02-035",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "18-061, PRB02-005, 18-034 con EB02-035",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "18-061, PRB02-005, 18-034 con EB02-035",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:PRB02-005": 9
+      }
+     },
+     {
+      "say": "18-061, PRB02-005, 18-034 con EB02-035",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "18-061, PRB02-005, 18-034 con EB02-035",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12
+      }
+     }
+    ],
+    "diff": -0.5,
+    "low": -5.4,
+    "high": 4.4,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "PRB02-005 a ogni turno dal 4 al 7. T3: OP18-061 → T5: PRB02-005 o EB02-035 → T7: PRB02-005 o OP18-034",
+    "plan": [
+     {
+      "say": "PRB02-005 a ogni turno dal 4 al 7",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12
+      }
+     },
+     {
+      "say": "PRB02-005 a ogni turno dal 4 al 7",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "PRB02-005 a ogni turno dal 4 al 7",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:OP18-034": 9
+      }
+     }
+    ],
+    "diff": -2.0,
+    "low": -5.4,
+    "high": 1.4,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "niente",
+     59,
+     42
+    ],
+    [
+     "EB02-017",
+     39,
+     43
+    ],
+    [
+     "OP09-069",
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     "OP18-061",
+     46,
+     42
+    ],
+    [
+     "niente",
+     28,
+     39
+    ],
+    [
+     "EB02-017 + OP18-061",
+     12,
+     54
+    ]
+   ],
+   [
+    [
+     "EB02-035",
+     51,
+     53
+    ],
+    [
+     "OP18-027 + OP18-061",
+     9,
+     35
+    ],
+    [
+     "PRB02-005",
+     7,
+     39
+    ]
+   ],
+   [
+    [
+     "OP18-027 + OP18-034",
+     16,
+     29
+    ],
+    [
+     "OP18-034 + OP18-072",
+     13,
+     34
+    ],
+    [
+     "OP18-027 + OP18-034 + OP18-061",
+     11,
+     54
+    ]
+   ],
+   [
+    [
+     "OP18-027 + OP18-034",
+     14,
+     55
+    ],
+    [
+     "OP18-118",
+     10,
+     16
+    ],
+    [
+     "OP18-061 + OP18-118",
+     5,
+     36
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP18-061 (56%) → PRB02-005 (34%) → EB02-035 + OP18-034 (42%) → OP18-027 + OP18-034 (16%) → OP18-027 (12%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-061, PRB02-005, OP18-034 con EB02-035. T2: OP18-061 o EB02-017 → T4: PRB02-005 o OP18-031 → T6: OP18-034 o EB02-035 → T8: OP18-034",
+    "plan": [
+     {
+      "say": "18-061, PRB02-005, 18-034 con EB02-035",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "18-061, PRB02-005, 18-034 con EB02-035",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "18-061, PRB02-005, 18-034 con EB02-035",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "18-061, PRB02-005, 18-034 con EB02-035",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12
+      }
+     }
+    ],
+    "diff": -1.0,
+    "low": -4.1,
+    "high": 2.1,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "PRB02-005 a ogni turno dal 4 al 7. T2: OP18-061 → T4: PRB02-005 → T6: PRB02-005 o OP18-034",
+    "plan": [
+     {
+      "say": "PRB02-005 a ogni turno dal 4 al 7",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12
+      }
+     },
+     {
+      "say": "PRB02-005 a ogni turno dal 4 al 7",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12
+      }
+     },
+     {
+      "say": "PRB02-005 a ogni turno dal 4 al 7",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:OP18-034": 9
+      }
+     }
+    ],
+    "diff": -1.0,
+    "low": -3.4,
+    "high": 1.4,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "OP18-061",
+     56,
+     53
+    ],
+    [
+     "niente",
+     20,
+     45
+    ],
+    [
+     "EB02-017",
+     18,
+     48
+    ]
+   ],
+   [
+    [
+     "PRB02-005",
+     34,
+     65
+    ],
+    [
+     "OP18-031",
+     13,
+     38
+    ],
+    [
+     "niente",
+     10,
+     37
+    ]
+   ],
+   [
+    [
+     "EB02-035 + OP18-034",
+     42,
+     63
+    ],
+    [
+     "OP18-027 + OP18-034",
+     10,
+     36
+    ],
+    [
+     "OP18-034 + OP18-072",
+     10,
+     36
+    ]
+   ],
+   [
+    [
+     "OP18-027 + OP18-034",
+     16,
+     49
+    ],
+    [
+     "EB02-035 + OP18-034",
+     8,
+     46
+    ],
+    [
+     "OP18-027 + OP18-034 + OP18-061",
+     7,
+     58
+    ]
+   ],
+   [
+    [
+     "OP18-027",
+     12,
+     56
+    ],
+    [
+     "OP18-118",
+     9,
+     31
+    ],
+    [
+     "EB02-035",
+     8,
+     49
+    ]
+   ]
+  ]
+ },
+ "plan": null,
+ "against": [
+  null,
+  "campo"
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "PRB02-005 toglie un DON!! attivo proprio al mazzo che si difende coi DON!! attivi, e poi EB02-035 regge la curva",
+   "say": "OP18-061, PRB02-005, OP18-034 con EB02-035",
+   "against": null,
+   "n": 400,
+   "diff": -0.8,
+   "low": -3.6,
+   "high": 2.1,
+   "p": 0.60217,
+   "first": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -5.4,
+    "high": 4.4,
+    "p": 0.84186
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -4.1,
+    "high": 2.1,
+    "p": 0.52771
+   },
+   "entered": "EB02-017@1 47/43; OP18-061@3 56/60; EB02-017@3 33/32; EB02-035@5 46/46; PRB02-005@5 11/7; OP18-034@7 92/89; EB02-035@7 26/20; OP18-034@9 82/47; OP18-061@2 57/57; EB02-017@2 30/30; PRB02-005@4 41/41; OP18-031@4 13/11; OP18-034@6 93/93; EB02-035@6 24/24; OP18-034@8 89/67",
+   "valid": true
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "Due PRB02-005 di fila: al turno 5 Luffy non fa OP13-027 e al 7 non fa EB04-007",
+   "say": "PRB02-005 a ogni turno dal 4 al 7",
+   "against": null,
+   "n": 400,
+   "diff": -1.5,
+   "low": -3.5,
+   "high": 0.5,
+   "p": 0.13239,
+   "first": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -5.4,
+    "high": 1.4,
+    "p": 0.24782
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -3.4,
+    "high": 1.4,
+    "p": 0.41461
+   },
+   "entered": "OP18-061@3 56/52; PRB02-005@5 20/12; EB02-035@5 46/46; PRB02-005@7 70/8; OP18-034@7 36/82; OP18-061@2 62/62; PRB02-005@4 62/62; PRB02-005@6 81/0; OP18-034@6 24/62",
+   "valid": true
+  },
+  {
+   "name": "senza-18-118",
+   "round": "prova",
+   "why": "Un solo corpo grande per 9 DON!!: Luffy ci mette un counter e ha EB04-007 pari",
+   "say": "Al posto di OP18-118 due corpi medi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -4.4,
+   "high": -0.6,
+   "p": 0.01129,
+   "first": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -8.3,
+    "high": -1.7,
+    "p": 0.00327
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -2.0,
+    "high": 2.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "sottomarino",
+   "round": "prova",
+   "why": "OP18-076 dà +1000 a ogni attacco subito: costringe Luffy a mettere DON!! negli attacchi, che poi non ha in difesa",
+   "say": "OP18-076 come primo stage",
+   "against": null,
+   "n": 400,
+   "diff": -0.2,
+   "low": -0.7,
+   "high": 0.2,
+   "p": 0.31731,
+   "first": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -1.5,
+    "high": 0.5,
+    "p": 0.31731
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Le due giocate che contano e chi le cerca",
+   "say": "Da primo tieni solo mani con una fra EB02-035 OP18-061 PRB02-005; da secondo con una fra PRB02-005 EB02-035 OP18-061",
+   "against": null,
+   "n": 400,
+   "diff": -3.0,
+   "low": -5.7,
+   "high": -0.3,
+   "p": 0.03234,
+   "first": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -8.4,
+    "high": 1.4,
+    "p": 0.1605
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -6.0,
+    "high": 1.0,
+    "p": 0.16454
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Il Leader di Luffy si alza girando DON!!: più attacchi, anche piccoli, e i DON!! finiscono",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -0.8,
+   "low": -5.7,
+   "high": 4.2,
+   "p": 0.76583,
+   "first": {
+    "n": 200,
+    "diff": -6.5,
+    "low": -13.0,
+    "high": 0.0,
+    "p": 0.051
+   },
+   "second": {
+    "n": 200,
+    "diff": 5.0,
+    "low": -2.2,
+    "high": 12.2,
+    "p": 0.17265
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "OP13-027 e OP18-031 rialzano DON!! ogni turno: tolti quelli la difesa finisce",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": 0.0,
+   "low": -3.4,
+   "high": 3.4,
+   "p": 1.0,
+   "first": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -7.0,
+    "high": 2.0,
+    "p": 0.275
+   },
+   "second": {
+    "n": 200,
+    "diff": 2.5,
+    "low": -2.4,
+    "high": 7.4,
+    "p": 0.31731
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-EB02-035-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 52%, senza il 30%, e oggi arriva solo nel 55% delle partite",
+   "say": "Da primo cerca EB02-035 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -4.0,
+   "low": -7.4,
+   "high": -0.6,
+   "p": 0.02222,
+   "first": {
+    "n": 200,
+    "diff": -8.0,
+    "low": -14.9,
+    "high": -1.1,
+    "p": 0.02222
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP15-078-primo",
+   "round": "prova",
+   "why": "in mano all'inizio vince il 52%, senza il 38%, e oggi arriva solo nel 30% delle partite",
+   "say": "Da primo cerca OP15-078 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -3.0,
+   "low": -6.3,
+   "high": 0.3,
+   "p": 0.07526,
+   "first": {
+    "n": 200,
+    "diff": -6.0,
+    "low": -12.6,
+    "high": 0.6,
+    "p": 0.07526
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-PRB02-005-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 2 vince il 65%, senza il 40%, e oggi arriva solo nel 34% delle partite",
+   "say": "Da secondo cerca PRB02-005 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 0.2,
+   "low": -2.6,
+   "high": 3.1,
+   "p": 0.86214,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -5.1,
+    "high": 6.1,
+    "p": 0.86214
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-EB02-035-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 58%, senza il 37%, e oggi arriva solo nel 56% delle partite",
+   "say": "Da secondo cerca EB02-035 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 2.2,
+   "low": -0.8,
+   "high": 5.3,
+   "p": 0.14844,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 4.5,
+    "low": -1.6,
+    "high": 10.6,
+    "p": 0.14844
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "giro2",
+   "why": "Il Leader di Luffy si alza girando DON!!: più attacchi, anche piccoli, e i DON!! finiscono",
+   "against": [
+    "prendi-colpi",
+    "campo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -2.5,
+   "low": -6.8,
+   "high": 1.8,
+   "p": 0.25735
+  },
+  {
+   "name": "cerca-EB02-035-secondo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 4 vince il 58%, senza il 37%, e oggi arriva solo nel 56% delle partite",
+   "against": [
+    "prendi-colpi",
+    "campo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 0.0,
+   "low": -4.7,
+   "high": 4.7,
+   "p": 1.0
+  },
+  {
+   "name": "campo",
+   "round": "giro2",
+   "why": "OP13-027 e OP18-031 rialzano DON!! ogni turno: tolti quelli la difesa finisce",
+   "against": [
+    "prendi-colpi",
+    "campo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -2.2,
+   "low": -5.6,
+   "high": 1.1,
+   "p": 0.18885
+  },
+  {
+   "name": "corri",
+   "round": "giro3",
+   "why": "Il Leader di Luffy si alza girando DON!!: più attacchi, anche piccoli, e i DON!! finiscono",
+   "against": [
+    "campo",
+    "campo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -4.0,
+   "low": -8.6,
+   "high": 0.6,
+   "p": 0.09094
+  },
+  {
+   "name": "cerca-EB02-035-secondo",
+   "round": "giro3",
+   "why": "in campo entro il suo turno 4 vince il 58%, senza il 37%, e oggi arriva solo nel 56% delle partite",
+   "against": [
+    "campo",
+    "campo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -3.2,
+   "low": -7.8,
+   "high": 1.3,
+   "p": 0.15801
+  },
+  {
+   "name": "campo",
+   "round": "giro3",
+   "why": "OP13-027 e OP18-031 rialzano DON!! ogni turno: tolti quelli la difesa finisce",
+   "against": [
+    "campo",
+    "campo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -6.0,
+   "low": -10.2,
+   "high": -1.8,
+   "p": 0.00489
+  }
+ ],
+ "confirm": null,
+ "state": "descrizione",
+ "seeds": {
+  "prova": "p3-prova-fdd111adfdb5",
+  "giro2": "p3-giro2-885a423208a0",
+  "giro3": "p3-giro3-8bea733fc8c0",
+  "conferma": "p3-conferma-9bf21492f714",
+  "base": "p3-base-ac46f94c0803"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}

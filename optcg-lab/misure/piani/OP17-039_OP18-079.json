@@ -1,0 +1,255 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP18-079",
+ "base": {
+  "n": 1000,
+  "win": 45.1,
+  "first": 33.6,
+  "second": 56.6
+ },
+ "start": {
+  "go": "second",
+  "diff": -21.8,
+  "low": -26.0,
+  "high": -17.6
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -23.0,
+  "low": -28.7,
+  "high": -17.3
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 43.3,
+  "first": 32.4,
+  "second": 54.2,
+  "diff": -21.8,
+  "low": -26.0,
+  "high": -17.6,
+  "p": 1e-24,
+  "go": "second"
+ },
+ "keep": {
+  "first": "In mano vince di più con OP08-051 (+14 ±9).",
+  "second": "Provato, non migliora: tenere solo con OP17-049. Nessuna carta sposta in modo chiaro."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (83%, vince 33%); turno 3: OP17-045 (55%, vince 36%); turno 5: OP17-049 (66%, vince 35%); turno 7: OP17-040 (74%, vince 34%); turno 9: OP17-048 (40%, vince 34%); turno 11: OP17-048+OP17-118 (49%, vince 41%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP17-050 (16%, vince 36%); turno 3: niente (12%, vince 25%); turno 5: OP17-044 (10%, vince 33%); turno 7: OP17-048 (12%, vince 27%); turno 9: OP17-040 (13%, vince 26%); turno 11: OP17-045+OP17-048+OP17-118 (13%, vince 40%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 3: OP17-052 (11%, vince 41%); turno 5: OP17-042 (5%, vince 30%); turno 7: OP17-040+OP17-050 (6%, vince 46%); turno 9: OP17-045+OP17-048 (9%, vince 54%); turno 11: OP17-040+OP17-118 (5%, vince 29%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "La scelta che conta è il dado: vai secondo. Non starvare: lasciare stare le Vite fino al turno 6 costa 21 punti, finché non sei avanti 14, perché intanto lui sviluppa gratis. Nemmeno correre solo sul Leader (−13) o solo sui Personaggi (−7,5). Curva di oggi, un corpo per turno; OP17-045 presto e OP17-049 al terzo turno da secondo sono le uniche due spinte sopra lo zero in prova, ma la conferma di OP17-049 dice che non bastano."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP17-045 (59%, vince 58%); turno 4: OP17-044 (28%, vince 59%); turno 6: OP17-040 (74%, vince 54%); turno 8: OP17-040 (33%, vince 52%); turno 10: OP17-048+OP17-118 (52%, vince 64%); turno 12: OP17-048+OP17-118 (25%, vince 56%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (31%, vince 55%); turno 4: OP17-045 (20%, vince 55%); turno 6: OP17-049 (17%, vince 70%); turno 8: OP17-048 (17%, vince 53%); turno 10: OP17-045+OP17-048+OP17-118 (11%, vince 71%); turno 12: OP17-045+OP17-048+OP17-118 (10%, vince 74%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP17-050 (7%, vince 60%); turno 4: OP17-042 (14%, vince 65%); turno 8: OP17-040+OP17-045 (14%, vince 68%); turno 10: OP17-048 (5%, vince 56%); turno 12: niente (9%, vince 43%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "La scelta che conta è il dado: vai secondo. Non starvare: lasciare stare le Vite fino al turno 6 costa 21 punti, finché non sei avanti 14, perché intanto lui sviluppa gratis. Nemmeno correre solo sul Leader (−13) o solo sui Personaggi (−7,5). Curva di oggi, un corpo per turno; OP17-045 presto e OP17-049 al terzo turno da secondo sono le uniche due spinte sopra lo zero in prova, ma la conferma di OP17-049 dice che non bastano."
+ },
+ "tried": [
+  {
+   "name": "kyo",
+   "n": 400,
+   "changed": 99,
+   "diff": -0.8,
+   "low": -6.1,
+   "high": 4.6,
+   "p": 0.784,
+   "why": "Le Trigger di Spandam rimuovono Personaggi fino a 8: OP17-045 in campo li salva scartando 2 carte. Prima OP17-045, poi i grossi"
+  },
+  {
+   "name": "linlin",
+   "n": 400,
+   "changed": 98,
+   "diff": -3.2,
+   "low": -8.4,
+   "high": 1.9,
+   "p": 0.212,
+   "why": "Con meno di 8 DON!! OP17-049 due volte: 7000 che pesca o fa scartare, e se una Trigger lo toglie costa meno di OP17-040"
+  },
+  {
+   "name": "starva",
+   "n": 400,
+   "changed": 100,
+   "diff": -21.5,
+   "low": -27.2,
+   "high": -15.8,
+   "p": 1.55e-13,
+   "why": "Le Vite di Spandam sono Trigger che rimuovono: non dargliele finché il campo non è pronto"
+  },
+  {
+   "name": "starva-avanti",
+   "n": 400,
+   "changed": 97,
+   "diff": -14.0,
+   "low": -19.4,
+   "high": -8.6,
+   "p": 3.53e-07,
+   "why": "Come sopra, ma si smette appena si è avanti sul tavolo"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 99,
+   "diff": -13.2,
+   "low": -18.3,
+   "high": -8.2,
+   "p": 3.19e-07,
+   "why": "Spandam vince la partita lunga coi suoi 10000 e le Vite che si rimette: chiudere prima"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -7.5,
+   "low": -13.4,
+   "high": -1.6,
+   "p": 0.0125,
+   "why": "I suoi Personaggi attaccano da soli: tolti quelli, le Vite non contano"
+  },
+  {
+   "name": "cerca-OP17-045-secondo",
+   "n": 400,
+   "changed": 30,
+   "diff": 3.2,
+   "low": -0.0,
+   "high": 6.5,
+   "p": 0.051,
+   "why": "OP17-045 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP17-049-secondo",
+   "n": 400,
+   "changed": 44,
+   "diff": 3.5,
+   "low": -0.6,
+   "high": 7.6,
+   "p": 0.0975,
+   "why": "OP17-049 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-OP17-049-secondo",
+    3.5
+   ],
+   [
+    "cerca-OP17-045-secondo",
+    3.2
+   ],
+   [
+    "kyo",
+    -0.8
+   ],
+   [
+    "linlin",
+    -3.2
+   ],
+   [
+    "pulisci",
+    -7.5
+   ],
+   [
+    "corsa",
+    -13.2
+   ],
+   [
+    "starva-avanti",
+    -14.0
+   ],
+   [
+    "starva",
+    -21.5
+   ]
+  ],
+  "best1": "cerca-OP17-049-secondo",
+  "round2": {
+   "theirs": "pulisci",
+   "mine": [
+    [
+     "cerca-OP17-045-secondo",
+     1.2
+    ],
+    [
+     "cerca-OP17-049-secondo",
+     0.5
+    ],
+    [
+     "kyo",
+     -2.5
+    ]
+   ]
+  },
+  "best2": "cerca-OP17-045-secondo",
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-OP17-049-secondo",
+     2.0
+    ],
+    [
+     "cerca-OP17-045-secondo",
+     0.0
+    ],
+    [
+     "kyo",
+     -4.5
+    ]
+   ]
+  },
+  "best3": "cerca-OP17-049-secondo",
+  "final": "cerca-OP17-049-secondo"
+ },
+ "confirm": {
+  "name": "cerca-OP17-049-secondo",
+  "against": "cerca-OP17-109-primo",
+  "n": 1000,
+  "changed": 43,
+  "diff": 0.7,
+  "low": -1.8,
+  "high": 3.2,
+  "p": 0.579
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "base/OP17-039/OP18-079": "474091710c8e",
+  "prova/OP17-039/OP18-079": "dd8705f8bb53",
+  "cardini/OP17-039/OP18-079": "467eb13307a0",
+  "giro2/OP17-039/OP18-079": "04dd60db22cd",
+  "giro3/OP17-039/OP18-079": "6db1a8d41331",
+  "risposta/OP17-039/OP18-079": "8e4b8445e3ca"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

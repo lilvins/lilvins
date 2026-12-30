@@ -2,6 +2,8 @@
 
 Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 28 dicembre 2026.
 
+Quanti bot e quanti piani ci sono: `REGISTRO.md`. Come si unisce tutto ogni giorno: `UNIFICAZIONE.md`.
+
 | Fase | Criterio | Esito |
 |---|---|---|
 | 0. Scelta della base | tabella con numeri misurati | superato |
@@ -275,6 +277,54 @@ Due difetti di `review.ts`: guardava solo fino alla fine del turno, e dopo la mo
 
 Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le parti, e la rete non ha un buon piano di curva. Usa anche la stessa idea della nuova analisi, il migliore di due seguiti, quindi non è un giudice del tutto indipendente. Delle partite vere, il turno 10 del 29 dicembre era già stato guardato in una prova con 40 posizioni prima di finire il codice; niente è stato scelto in base a quello.
 
+**Risultato della prima versione: superato** (seme e9bad995edaa46a5, 14 partite, 138 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 71 | 33 |
+| Nel riferimento non costano niente | 32 (45%) | 7 (21%) |
+| Di queste, con la mossa giocata sicuramente migliore | 3 | 0 |
+| Costo vero medio di una segnalazione | 2,4 ±0,6 punti | 8,1 ±1,0 |
+| Costo vero totale trovato | 170 | 268 |
+| Errori apposta che costano davvero (7) trovati | 6 | 6 |
+| Errori sicuri nel riferimento (31) trovati | 21 | 18 |
+
+- Solo sulle sei partite vere: senza costo 16 su 35 contro 4 su 12; errori sicuri (12) trovati 9 contro 7. La nuova segnala molto meno, e qualche errore vero lo perde.
+- **Turno 10 del 29 dicembre.** Costo nel riferimento: mossa 144 −2,0 ±8,3; mossa 158 −8,0 ±6,9; mossa 159 −1,5 ±7,1. Nessuna delle tre è un errore dimostrato, e alla 158 la mossa giocata è migliore dell'alternativa. La nuova analisi non ne segnala nessuna. Che il turno fosse il migliore in assoluto resta non dimostrato.
+
+**Seconda versione.** Guardando un errore apposta perso (18,5 punti) è emerso un difetto: l'alternativa si sceglieva guardando 2 turni e si misurava a 3, e così veniva scelta quella sbagliata. Ora si sceglie allo stesso orizzonte, in due giri. Il codice è cambiato, quindi si rimisura: **stesso criterio**, 8 partite simulate nuove, seme estratto al momento, una volta sola, sul ramo unito a quello comune.
+
+**Risultato della seconda versione: superato** (seme db5a4541a6e4cf2e, 8 partite simulate, 79 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 41 | 20 |
+| Nel riferimento non costano niente | 17 (41%) | 0 |
+| Costo vero medio di una segnalazione | 9,8 ±0,8 punti | 21,1 ±1,4 |
+| Costo vero totale trovato | 402 | 422 |
+| Errori apposta che costano davvero (8) trovati | 7 | 8 |
+| Errori sicuri nel riferimento (17) trovati | 13 | 14 |
+
+- Zero su 20 non vuol dire mai: con 20 casi la quota vera può arrivare a circa il 14%. E qui gli errori sono grossi, messi apposta: nelle partite vere sono più piccoli e più difficili da vedere. La seconda versione non è stata rimisurata sulle partite vere.
+
+**Tempi nel browser** (stesse pagine, stesse regole, 4 processori; "uno solo" imita un telefono lento, un telefono vero non è stato provato).
+
+| Partita | | Vecchia | Nuova |
+|---|---|---|---|
+| Normale, 225 mosse | primo risultato / fine | 163 / 163 s | 456 / 581 s |
+| Lunga, 371 mosse | primo risultato / fine | 422 / 493 s | 278 / 1343 s |
+| Normale, un processore solo | primo risultato / fine | 452 / 452 s | 1334 / 1745 s |
+
+- Le verifiche a fine partita hanno un tempo massimo, quindi un apparecchio lento prova meno posizioni: nella partita normale un errore da 1,3 punti (110) è segnalato con 4 processori e non con uno. Sugli errori piccoli il verdetto può cambiare da un apparecchio all'altro.
+- **Turno 10 con la seconda versione:** 144, 158 e 159 non segnalate. In tutta la partita: 298, 46, 51 e 208, contro 11 della vecchia.
+
+**Il cacciatore di errori** (`hunt.ts`, primo giro sulla maratona, blocco 1, seme caccia-c506a067). 19 partite in 49 minuti su 3 processori, 225 scelte sospette guardate a 3 turni, 42 rigiudicate a fine partita in 256 posizioni nuove.
+- 7 errori con l'intervallo tutto sopra lo zero, da 3 a 39 punti; 5 volte il bot aveva ragione a non giocare la preferita della rete. Circa 9 errori e 6 conferme l'ora con 3 processori.
+- Per tipo, errori e conferme insieme: 6 difese, 2 giocate, 1 effetto, 1 attacco, 1 ordine, 1 fine turno. Troppo pochi per dire che uno si ripete: nessuna regola scritta.
+- Con 42 prove e intervalli al 95%, circa una delle 12 può essere fortuna. Le continuazioni le gioca la rete, che non ha un piano di curva: stesso limite dell'analisi.
+- Mulligan esclusi: nella maratona la mano era vuota. Le 135 partite della parte 1 si rigiocano uguali con le regole `3c2b58`.
+- Le correzioni sono in `fixes/`, `fixes.ts` le rigioca tutte (12 su 12). Le partite `held` (15%, scelte per nome) servono solo a misurare.
+
 ## Il sistema che impara (29 dicembre 2026, in corso)
 
 **Punto di partenza, semi di sviluppo.** La rete W contro la rete originale vince il 75,2% ±4,4 sui dieci Leader principali (400 partite) e il 63,3% ±2,1 sugli altri 98 (1.200 partite): fuori dai dieci ha imparato molto meno. Misure fatte prima della correzione delle liste di OP13-001 e OP18-060.
@@ -317,6 +367,166 @@ Più tentativi, più severità: al tentativo k l'intervallo lascia fuori 0,05 ·
 - Giudizio: 2.400 partite di sviluppo contro W; con almeno il 51,5% un solo esame, con la regola qui sopra. Nessuna partita della maratona conta come prova di forza.
 - Se non passa, ai bot resta W e il risultato si scrive lo stesso.
 - Limite già noto: 7.006 lezioni non avevano dato guadagno, e imitare il pianificatore può insegnarne anche gli errori.
+
+**Le varianti, scritte il 29 dicembre alle 21:08 UTC, prima di allenare.** Lo studio parte appena le partite sono calcolate (scelta dell'utente), ma fino alla fine della maratona sul sito non si tocca niente dei bot. Controllo dei dati e domande dello studio in `misure/maratona.md`: 2.430 partite rigiocate uguali su 2.430, 441.352 scelte, 42.639 (9,7%) in cui la mossa giocata non è la preferita di W.
+
+Comune a tutte (`maratona.py`):
+- Si parte da W. Le righe sono le scelte delle partite non tenute fuori; la rete riceve quello che vedeva il giocatore in quel momento, e nient'altro.
+- *Righe che insegnano*: il bersaglio è 0,8 sulla mossa da imparare e 0,2 sulle probabilità di W. *Righe che tengono fermo*: tutte le altre, con bersaglio le probabilità di W. È il vincolo: dove non c'è niente da imparare la rete deve restare W. Ogni gruppo di 512 righe è per metà del primo tipo e per metà del secondo, quindi una riga che insegna pesa circa dieci volte una che tiene fermo.
+- Leader: le righe che insegnano si estraggono con probabilità inversa a quante ne ha quel Leader, fra un terzo e tre volte la mediana.
+- Valore: bersaglio l'esito della partita per chi muove (+1, −1), su tutte le righe, con peso un quarto di quello della mossa. La mossa non impara mai dall'esito.
+- Mulligan cambiati: li decide solo un gusto, quindi tengono fermo.
+- Passo 3e-5, gradiente tagliato a 0,5, si usa la media dei pesi lungo il percorso, come in `learn.py`. Ogni 100 passi si misura sulla parte tenuta fuori: errore sulle righe che insegnano, distanza da W sulle altre, errore del valore sull'esito. Ci si ferma quando l'errore sulle righe che insegnano non scende più per tre misure di fila, e si tiene la misura migliore. Al massimo 2.000 passi.
+- Prima: 200 scelte imparate a memoria in pochi minuti. Se non ci riesce, c'è un errore nel codice.
+
+Le varianti:
+- **A**: insegna ogni scelta in cui la mossa del pianificatore non è la preferita di W, tranne quelle che un gusto può aver deciso (il bot ha un gusto e il gusto preferisce la mossa giocata): quelle pesano zero.
+- **B**, la candidata principale: come A, ma insegna solo le scelte in cui la mossa del pianificatore resta migliore rivalutata su carte coperte nuove (`maratona.ts judge`: 4 distribuzioni nuove di ciò che il giocatore non vedeva, il turno come è stato giocato contro il turno come lo giocherebbe W dallo stesso punto, poi W per entrambi fino alla fine del turno avversario; differenza media sopra zero). Qui il gusto non serve escluderlo: lo giudica la rivalutazione. Le scelte che non reggono tengono fermo.
+- **C**: B più le lezioni di `lessons.ts` fatte con W su partite nuove; un quarto delle righe che insegnano in ogni gruppo viene da lì, con il bersaglio di `learn.py`.
+- **D**, solo se serve: media dei pesi fra W e la migliore delle tre.
+
+Giudizio, come scritto sopra: setaccio di 600 partite a variante contro W (`gate.py dev`, seme `setaccio-m`), le due migliori alle 2.400 di sviluppo (seme `sviluppo-m`, mai quelli dell'esame), e con almeno il 51,5% un solo esame. In più, prima di dare la rete ai bot: 200 partite con il pianificatore sopra la rete nuova contro il pianificatore sopra W, stesse liste e mescolate; l'intervallo al 95% non deve stare tutto sotto il 50% (con 200 partite il margine è di circa 7 punti: è un controllo contro un peggioramento grosso, non una prova di guadagno).
+
+**Primo tentativo, 30 dicembre: nessuna variante arriva all'esame.** Tutte e tre si fermano al passo 300 (`maratona.py`; la misura è sulle 241 partite tenute fuori). Partite contro W con `gate.py dev`, reti senza ricerca.
+
+| variante | righe che insegnano | mossa del pianificatore indovinata, tenute fuori | scelte di W rimaste uguali | setaccio, 600 partite | sviluppo, 2.400 partite |
+|---|---|---|---|---|---|
+| A | 35.142 | 17,5% | 96,1% | 50,7% (47,9–53,4) | 50,0% (48,8–51,3) |
+| B | 23.850 | 20,3% | 95,9% | 50,7% (48,0–53,4) | **49,5%** (48,2–50,8) |
+| C | 23.850 + 11.533 lezioni | 17,4% | 96,8% | 49,7% (47,1–52,3) | |
+| D, media di W e B | | | | 50,0% (47,5–52,5) | |
+
+- B, la candidata principale, perde con i dieci Leader principali: 47,7% (45,9–49,5) su 1.200 partite, e nel setaccio 48,0%. Con gli altri 98 sta al 51,3% (49,5–53,2), non dimostrato. A è pari a W in tutti e due i gruppi.
+- Sulle scelte cambiate delle partite tenute fuori (4.370 con il verdetto del giudice) la rete B gioca la mossa del pianificatore nel 19% dei casi in cui il giudice la dà molto migliore (oltre 5 punti di vittoria) e nel 14% dei casi in cui la dà uguale o peggiore: non distingue le correzioni dagli errori. Intanto cambia il 4% delle scelte su cui pianificatore e W erano d'accordo, che sono dieci volte di più.
+- Le lezioni (C) e la media con W (D) non aggiungono niente.
+
+**Secondo tentativo, scritto il 30 dicembre alle 00:30 UTC, prima di allenare.** Due ipotesi dal primo: insegnare fa danno dove W è già forte (i dieci Leader), e la rete spreca il poco che impara su correzioni piccole o sbagliate. Regole comuni come sopra, salvo dove detto. Tre varianti:
+- **E**: B, ma con i dieci Leader principali non si insegna niente: tutte le loro scelte tengono fermo.
+- **F**: si insegnano solo le correzioni grosse, differenza media del giudice sopra 0,05 (2,5 punti di vittoria). Le righe che insegnano si estraggono in proporzione a quella differenza (fra 0,05 e 0,3) oltre che al Leader, e sono un ottavo di ogni gruppo di 512 invece di metà: il vincolo pesa di più. Ci si ferma su un'altra misura, sempre sulle partite tenute fuori: il valore secondo il giudice di ciò che la rete giocherebbe nelle scelte cambiate (la mossa del pianificatore vale la sua differenza, quella di W zero), quando non sale più per tre misure. Massimo 1.000 passi.
+- **G**: F, senza insegnare con i dieci Leader principali.
+
+Giudizio identico e con gli stessi semi: setaccio di 600 partite, le due migliori alle 2.400 di sviluppo, con almeno il 51,5% un solo esame. `maratona.py` con `only98=1` (E, G), `least=0.05 by_gain=1 teach_share=0.125 stop=worth steps=1000` (F, G).
+
+**Secondo tentativo: nessuna variante arriva all'esame, ma G sta sopra W.** Stesse partite e stessi semi del primo.
+
+| variante | righe che insegnano | passo tenuto | setaccio, 600 partite | sviluppo, 2.400 partite | dieci Leader | altri 98 |
+|---|---|---|---|---|---|---|
+| E | 16.070 | 200 | 51,2% (48,5–53,8) | 50,8% (49,5–52,1) | 49,9% | 51,7% |
+| F | 9.018 | 900 | 51,0% (48,5–53,5) | | | |
+| G | 6.244 | 400 | 51,8% (49,4–54,3) | **51,2%** (50,1–52,4) | 51,0% | 51,4% |
+
+- G è la prima rete con l'intervallo di sviluppo tutto sopra il 50%, ma il 51,5% scritto prima non c'è: nessun esame.
+- E conferma la prima ipotesi a metà: senza insegnare con i dieci Leader la perdita di B lì sparisce (49,9% contro 47,7%) e con gli altri 98 resta un punto e mezzo, non dimostrato.
+- Quanto contano le partite in più (B allenata su un quarto, metà e tutte le partite, stessa misura sulle tenute fuori): l'errore migliore sulle mosse da imparare scende da 1,50 a 1,45 a 1,40, partendo da 1,77. Raddoppiare le partite dà poco: non è la quantità di dati a fermare la rete.
+
+**Terzo e ultimo tentativo, scritto il 30 dicembre alle 01:30 UTC, prima di allenare.** Ipotesi: una corsa sola si porta dietro del rumore, cioè scelte di W cambiate senza motivo e diverse a ogni corsa, mentre quello che impara dalle correzioni è lo stesso; la media dei pesi di più corse tiene il secondo e riduce il primo. Una sola variante:
+- **H**: media dei pesi di quattro corse di G con semi diversi (1, 2, 3, 4; la 1 è G), tutte di 400 passi come G.
+
+Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di sviluppo, con almeno il 51,5% un solo esame. Se non ci arriva resta W e ci si ferma.
+
+**Terzo tentativo: non arriva all'esame. Tre tentativi falliti: ci si ferma e resta W.**
+
+| variante | setaccio, 600 partite | sviluppo, 2.400 partite | dieci Leader | altri 98 |
+|---|---|---|---|---|
+| H | 51,0% (48,5–53,5) | 50,9% (49,7–52,0) | 50,8% | 50,9% |
+
+- Le quattro corse al passo 400 valgono, sulle scelte tenute fuori, 0,33, 0,30, 0,32 e 0,28; la loro media 0,32. In partita H sta tre decimi sotto G, dentro il rumore. L'ipotesi è scartata: quello che la rete impara è lo stesso a ogni corsa e non cresce mettendole insieme.
+- Nessun esame dato, `versions.json` non creato, nessun file di rete caricato. I 162 bot e lo sparring restano su W.
+
+**L'ostacolo più probabile: la rete non riconosce, da quello che vede della posizione, dove il pianificatore ha ragione.** Le prove, tutte sulle partite tenute fuori (4.370 scelte cambiate e giudicate):
+- Dopo l'allenamento la rete gioca la mossa del pianificatore circa una volta su sei: A 17,4%, B 17,9%, C 15,5%. G, che impara solo le correzioni grandi dei 98 Leader, gioca il 17% di quelle e il 10,3% di tutte.
+- Non cresce con le partite: la ricetta di G su un quarto, metà e tutte (1.524, 3.191, 6.244 righe che insegnano) dà 15%, 18%, 17%. Non cresce con i passi: il valore di F è fermo da 400 a 1.000. Non cresce con più corse: H.
+- Distingue poco le correzioni giuste dalle sbagliate: B gioca la mossa del pianificatore nel 20,5% dei casi in cui il giudice la conferma e nel 13,6% di quelli in cui no; G nel 15% e nel 7–9%.
+- Il conto torna con le partite: seguire sempre il pianificatore varrebbe +1,56 punti a scelta cambiata, le reti allenate ne prendono fra 0,24 e 0,33, un quinto. In partita il meglio è G, +1,2 punti (50,1–52,4), sotto la soglia.
+- In difesa le segue un po' di più che nel proprio turno, ma sempre poco: G 15,0% contro 9,1%, B 23,8% contro 16,4%. Le correzioni di difesa che il giudice conferma (398 su 879, in media +8,8 punti l'una) G le gioca nel 19,1% dei casi, B nel 26,6%.
+- Lettura, non dimostrata: le correzioni nascono dal guardare avanti (il turno provato fino in fondo, la risposta dell'avversario su carte nascoste estratte) e non da qualcosa che si legge nella posizione. Le più grandi sono in difesa e vanno nei due sensi: da passare a bloccare +5,3 punti (a 0 Vite +15,9), da bloccare a passare +4,7 (a 0 Vite +10,1), da evento contro a passare +5,6. W para sia troppo sia troppo poco, e quale delle due dipende dal seguito.
+
+**Una sola prossima mossa: il secondo sguardo nel pianificatore.** Non tocca la rete. Misurata per scelta, non ancora in partita (`maratona.sh second`, `maratona_secondo.py`, 30 dicembre 02:24 UTC).
+- Come: 2.654 scelte cambiate di 152 partite, rigiudicate su otto distribuzioni delle carte nascoste. Le prime quattro decidono (sono le stesse del primo giudizio: uguali 2.654 volte su 2.654), le altre quattro, mai usate per decidere, misurano.
+- Il pianificatore com'è: +1,59 ±0,36 punti a scelta cambiata. Se tiene il cambio solo quando le prime quattro lo danno migliore (63% dei cambi): +2,21 ±0,29. Guadagno +0,62 ±0,21, cioè +39%.
+- Il guadagno è tutto nel proprio turno: da +1,16 a +1,94 (+0,78 ±0,24). In difesa niente: +3,31 e +3,30.
+- I cambi che il secondo sguardo boccia (37%) valgono −1,67 ±0,55 sulle altre quattro distribuzioni: sono errori veri del pianificatore e si riconoscono prima di farli.
+- Costo: meno di mezzo secondo di processore a scelta cambiata, 8,7 a giocatore per partita, contro circa 19 s: meno di un quarto di tempo in più.
+- Limite: è una stima per scelta, fatta con lo stesso tipo di giudice che decide; i punti per scelta non si sommano in vittorie. Va misurata in partita: pianificatore con il secondo sguardo contro il pianificatore com'è, partite mai viste, entrambi i mazzi, metà da primo. 1.200 partite sono circa quattro ore su questa macchina (16 partite fra due pianificatori: 152 s). Criterio, da scrivere prima di giocare: intervallo al 95% tutto sopra il 50%. **Misurata il 30 dicembre: non dimostrato, 50,9% (49,0–52,9) su 1.200 partite; vedi "Risultato" più sotto.**
+
+**Le regole dei confronti: nota del 30 dicembre, 02:45 UTC.** Quattro messaggi della chat principale sono rimasti in coda e sono stati letti solo a lavoro chiuso; i primi due erano delle 21:12 e delle 21:50 UTC del 29. Chiedevano di giocare setaccio, sviluppo ed esame con le regole corrette `3c2b58`, in cui il mulligan si decide vedendo la mano. Non è stato fatto: tutti i confronti di questa sezione sono con le regole della maratona, `dc7f66`, W e candidata sullo stesso motore, cioè in un mondo in cui tutti cambiano la prima mano. Non sono mescolati con altro.
+- Nelle righe di allenamento il mulligan non insegna mai una mossa, perché non cambia mai. Ma le sue 4.890 scelte (1,1%) stavano fra quelle che tengono ferma la rete e nel valore: il peso zero chiesto non c'era.
+- **Rimisura, scritta prima di giocarla.** G e H contro W, 2.400 partite di sviluppo con lo stesso seme (`sviluppo-m`), regole `3c2b58`. Non è un quarto tentativo e non apre l'esame: i tre tentativi sono chiusi e resta W qualunque numero esca. Serve a sapere se il verdetto regge con le regole corrette e da quale rete parte il lavoro successivo (`SFIDA-MODELLI.md`). Un numero peggiore si scrive.
+
+**Rimisura fatta (30 dicembre, 02:48 UTC): il verdetto regge.** Regole `3c2b58`, 2.400 partite, stesso seme.
+
+| rete | sviluppo, regole corrette | dieci Leader | altri 98 | con le regole della maratona |
+|---|---|---|---|---|
+| G | 51,0% (49,7–52,3) | 51,1% | 50,9% | 51,2% (50,1–52,4) |
+| H | 50,6% (49,4–51,9) | 51,1% | 50,2% | 50,9% (49,7–52,0) |
+
+- Con il mulligan deciso vedendo la mano G e H restano dov'erano: un punto sopra W o meno, e ora l'intervallo di G tocca il 50%. Nessuna arriva al 51,5%. Resta W.
+- Per il lavoro successivo si parte da G, non da H.
+- `maratona.py` ora toglie dall'allenamento le scelte di mulligan della maratona (`mulligan=0`, il nuovo valore di partenza: 4.405 righe in meno fra quelle che tengono ferma la rete e 485 fra le tenute fuori, provato su 100 passi). Con `mulligan=1` rifà le corse del 30 dicembre com'erano, ed è quello che usa `maratona.sh`.
+
+**Il secondo sguardo in partita: criterio, scritto il 30 dicembre alle 03:06 UTC, prima di giocare.** Chiesto dalla chat principale, che riferisce il sì dell'utente; è una delle leve di `NOTTE.md`.
+- *Che cosa fa `proof`, e che cosa è stato misurato.* `proof` guarda solo la prima mossa di un piano nuovo, la giudica alla fine del proprio turno e mette sulla bilancia anche le probabilità della rete. La misura di `maratona_secondo.py` è un'altra: ogni mossa del proprio turno diversa dalla preferita della rete, anche quelle dopo la prima di un piano che si sta seguendo; quello che resta del piano contro il gioco della rete da lì in poi; 4 posizioni nuove; previsione alla fine del proprio turno (peso 0,3) e di quello avversario (0,7); il cambio si fa solo se in media vince.
+- Quindi un'opzione nuova in `plan.ts`, **`look`**, spenta di norma, che fa questo. `proof` resta com'è: la sta provando la chat del mondo.
+- Regola 1 con `look=4` (`mind-test.ts`, 8 partite): 1.914 scelte da una posizione vera e da una con le carte nascoste ridistribuite, 0 mosse diverse.
+- *La misura* (`sguardo.py`). A: il pianificatore con `look=4`. B: il pianificatore com'è (8 modi). Stessa rete W, regole `3c2b58`. 1.200 partite: 600 fra i dieci Leader principali e 600 fra gli altri 98, come in `gate.py`. Blocchi di 4 con le stesse liste e le stesse mescolate (`sfida.ts`): ognuno gioca tutti e due i mazzi e ogni mazzo vince il dado una volta con ognuno; chi vince il dado comincia. Seme estratto al lancio, dopo questo commit.
+- **Passa se l'intervallo al 95% sui 300 blocchi sta tutto sopra il 50%.** Tutto sotto: peggiora. Altrimenti: non dimostrato. I due gruppi si riportano e non decidono.
+- Nessuno sguardo ai risultati prima della fine. Una misura sola, comunque vada.
+- Si riporta anche quanto calcolo costa (posizioni chieste alla rete da A e da B) e quante volte lo sguardo annulla un cambio.
+- Prima, 16 partite su un altro seme per vedere che funzioni: non contate.
+- Attesa, scritta prima: per scelta lo sguardo valeva +0,62 punti a cambio. Quanto fa in partite non si sa.
+
+**Misura lanciata alle 03:11 UTC.** Seme `sguardo-59dc025ab25a21d5`; `sguardo.py run CARTELLA SEME 600`, riprende da dove si è fermata con lo stesso comando. Risultato atteso verso le 07:00 UTC.
+- La prova di 16 partite (seme `prova-sguardo-16`, non contate): 114 sguardi, 7 a partita, 49 cambi annullati (43%). Posizioni chieste alla rete: 111.942 con lo sguardo, 71.955 senza. **Costa il 56% di calcolo in più**: avevo stimato meno di un quarto, ed era sbagliato.
+
+**Risultato, 30 dicembre alle 05:38 UTC: non dimostrato. Il secondo sguardo non passa.**
+- 1.200 partite, 300 blocchi, 0 errori: **50,9% (49,0–52,9)**. L'intervallo comprende il 50%, e il criterio lo voleva tutto sopra.
+- I due gruppi, che non decidono: fra i dieci Leader principali 50,7% (47,8–53,6) su 600 partite; fra gli altri 98, 51,2% (48,5–53,8) su 600.
+- Da primo 49,5% di 600 partite, da secondo 52,3% di 600.
+- Costo: 7.614.590 posizioni chieste alla rete con lo sguardo, 5.173.616 senza: **+47,2% di calcolo**. 8.408 sguardi, 7,0 a partita; 3.599 cambi annullati (43%), come nella prova.
+- Tempi: 5.933 secondi il primo gruppo, con le prove delle partite coi piani sulla stessa macchina; 2.873 il secondo, a macchina libera. Finita alle 05:37 UTC, quasi un'ora e mezza prima del previsto.
+- Che cosa vuol dire. Il guadagno per scelta (+0,62 punti a cambio) non è diventato vittorie che 1.200 partite sappiano vedere: la misura distingue differenze da due punti in su, e un punto, se c'è, resta dentro l'intervallo. Con quattro volte le partite (4.800) l'intervallo sarebbe di ±1 punto, e sarebbe un'altra misura con un altro criterio: questa era una sola e non si ripete.
+- Quindi `look` resta spento (lo è di norma). Non è una leva per la notte: metà del calcolo in più per un guadagno non dimostrato. La prossima mossa indicata più sopra è stata provata e non ha retto in partita.
+
+**G rifatta da capo non è lo stesso file** (30 dicembre, 03:22 UTC). Stesse righe, stesso giudizio, stesso seme, stesso comando: al passo 0 i numeri sono identici, al passo 400 no (valore sulle partite tenute fuori 0,3274 contro 0,3294; somma sha256 diversa). Con due processori le somme si fanno in un ordine che cambia da una corsa all'altra, e in 400 passi la differenza cresce. Quindi:
+- la somma `836908c0…c145ba` riconosce il file di G che sta in questo contenitore, non una G rifatta;
+- dal 30 dicembre alle 12:24 UTC quel file sta anche nell'archivio privato del sito, sotto `nets/G/`, in sei pezzi fatti con `rete.py pack` (pesi `dd45d5e90defcce2`), caricati con il sì dell'utente; `rete.py unpack` lo ricompone;
+- una G rifatta è una sorella: stesso metodo, stessi numeri fino alla seconda cifra. Le quattro corse di H lo sono allo stesso modo. Il 51,0% (49,7–52,3) è misurato su G; per una sorella vale come attesa, non come misura.
+- Per rifarla in tre quarti d'ora invece di tre ore il giudizio della maratona ora è nel repo: `misure/maratona-giudizio.jsonl.gz` (42.639 righe di numeri, mezzo megabyte) e `maratona.sh judged`.
+
+**Strumenti per le partite coi piani** (30 dicembre, 03:40 UTC; provati, niente allenato).
+- `piani-partite.ts`: partite in cui tutti e due giocano il piano del proprio incrocio (`misure/piani/`): le sue tattiche pesano sulle probabilità della rete, mano iniziale compresa, il dado lo sceglie il piano, sopra c'è il pianificatore com'è sul sito. Incroci estratti fra quelli in cui almeno uno ha un piano non vuoto (oggi 8), liste da torneo. Le partite escono nella forma di quelle del mondo.
+- `maratona.ts scan` le rigioca e segna, scelta per scelta, se il piano sposta la preferita della rete e se il bot ha giocato quella mossa (colonna `lean`).
+- `maratona.ts judge` con `open=24` giudica anche le mani iniziali: tenere e cambiare, giocati fino in fondo dalla rete su 24 distribuzioni nuove di tutto quello che il giocatore non vede. Una mano sola non si giudica (lo scarto fra una distribuzione e l'altra è di 40–75 punti): si giudicano tutte insieme.
+- `maratona.py plans=CARTELLA` le legge per allenare; `hands=tell` conta e basta. Con le righe della maratona da sole dà gli stessi dati di prima (6.244 righe che insegnano, stessi numeri al passo 0).
+- Un comando: `maratona.sh piani 600`.
+- Regola 1 sui dati nuovi (`maratona.ts test` con `open=24`, finito alle 03:56 UTC): 201 scelte cambiate, fra cui tutte e 7 le mani iniziali, ognuna giudicata dalla posizione vera e da una con le carte nascoste ridistribuite. Carte nascoste spostate in 201 su 201, 0 differenze in quello che vede la rete, nelle mosse offerte e nei numeri del giudice. Il giudice che bara è scoperto 198 volte su 201. Le mani iniziali sono solo 7: a 600 partite il test va ripassato, e le controlla tutte.
+
+*Prova: 24 partite, 8 incroci, seme `piani-200`.* Rigiocate uguali 24 su 24. 5.624 scelte, 437 cambiate, tutte giudicate.
+
+| | scelte cambiate | valore medio (punti) | confermate (almeno 2,5) |
+|---|---|---|---|
+| mosse dei piani, proprio turno | 28 | −1,4 ±2,3 | 3 |
+| mosse dei piani, turno avversario | 2 | −1,3 | 0 |
+| mani iniziali decise dal piano | 7 su 48 | −4,8 ±11,3 | non si giudicano una per una |
+| cambi del pianificatore, proprio turno | 324 | +2,4 ±1,1 | 98 |
+| cambi del pianificatore, turno avversario | 76 | +4,7 ±3,0 | 32 |
+
+- **Le mosse dei piani sono poche**: il piano sposta la preferita della rete 1,8 volte a partita e il bot la gioca 1,5 volte (1,25 mosse e 0,3 mani iniziali). Su 600 partite: circa 750 mosse e 175 mani iniziali.
+- Di 30 mosse dei piani il giudice ne conferma 3. Se resta così, 600 partite danno circa 75 righe che insegnano, contro le 6.244 di G. È una prova di 24 partite e non dice se i piani sono buoni: il giudice guarda due turni avanti con la rete, e un piano può pagare più tardi.
+- Limite della conta: vede solo dove il piano cambia la mossa preferita. Dove cambia soltanto quello che il pianificatore esplora, non si vede.
+- Tempi con la misura dello sguardo in corso: 25 secondi a partita, 16 secondi per rigiocarle, 4 minuti e mezzo di giudizio. A macchina libera 600 partite sono circa un'ora e mezza più mezz'ora di giudizio.
+
+**Varianti, scritte il 30 dicembre alle 03:40 UTC, prima di allenare** (`SFIDA-MODELLI.md`, punto 1). Si allena solo quando la chat principale dice che i piani sono confermati. Tutte partono da W con il metodo di G: insegna una correzione solo se il giudice la conferma per almeno 2,5 punti, un ottavo di ogni gruppo insegna e il resto tiene ferma la rete, scelta del passo sul valore misurato nelle partite tenute fuori. Le scelte di mulligan della maratona non pesano.
+1. **S, solo studio**: è G, già allenata e misurata. Non si rifà.
+2. **P, solo piani**: insegnano solo le mosse dei piani confermate dal giudice, anche con i dieci Leader principali. Le scelte della maratona e il resto delle partite coi piani tengono ferma la rete.
+3. **SP, studio e piani**: le correzioni di G più quelle di P. Un quarto delle righe che insegnano viene dai piani, perché altrimenti sarebbero una su cento.
+4. **SPD, con più peso alla difesa**: come SP, ma una correzione nel turno avversario (blocchi, counter) è estratta il doppio delle volte.
+
+- *Mani iniziali.* Entrano in P, SP e SPD solo se, giudicate tutte insieme, valgono più di zero con l'intervallo al 95% tutto sopra. Altrimenti no, e si scrive.
+- *Scelta.* 600 partite di setaccio e 2.400 di sviluppo contro W (`gate.py`, stessi semi delle altre reti). Poi, solo per la migliore, 1.200 partite negli incroci dei piani con i piani da tutte e due le parti (`sfida.ts`), rete nuova contro W: lì deve servire. Vince la percentuale più alta sulle 2.400; a pari (meno di mezzo punto) la più semplice, nell'ordine scritto qui sopra.
+- *Attesa, scritta prima.* S ha dato un punto. Da P poco o niente sulle 2.400 partite, dove i piani non giocano: può mostrarsi solo negli incroci dei piani. Se le righe dei piani restano un centinaio, SP e SPD saranno sorelle di G.
+
+**Non allenate (30 dicembre, 08:22 UTC).** La chat principale ha chiuso la conferma dei piani: 70 conferme da 1.000 partite, 29 sopra lo zero e 38 sotto, media −0,14 punti; corrette insieme al 5% ne resta una, ed è un piano che peggiora (`NOTTE.md` sul ramo comune). Nessun piano confermato in positivo, quindi P, SP e SPD non si allenano: la condizione scritta qui sopra non si è avverata. Giocate solo le 28 partite di prova degli strumenti. Resta W.
 
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
@@ -388,3 +598,47 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - Nessun test lo vedeva perché l'Arbitro gioca con `ruleChecks.everyChoice` spento. Ora c'è `arbitro/H-mano.test.ts`, che lo accende.
 - Cambia la firma delle regole, da `dc7f66` a `3c2b58`: i risultati di una maratona giocati prima e dopo non si uniscono.
 - Aperti, con e senza questa correzione: 11 test dell'Arbitro falliti in G33, G34, G36 e G38.
+
+**Fine della maratona e finali.** L'utente ha saltato alla fine: ha vinto Tramontana (Buggy), 23 su 30, davanti a Bonaccia (Franky) e Attivo (Rocks); quattro Rocks nei primi otto. Le finali, al meglio delle tre con le regole corrette (`3c2b58`), sono 18 partite, `world/playoff-check.py` senza errori.
+
+- Il primo lancio è stato interrotto dal limite di tempo prima di scrivere: nessun risultato visto, rigiocato da capo con altri mescolamenti.
+- Mulligan: nella maratona 966 scelte su 972 (un pezzo) erano un cambio; nelle finali 27 su 36. Ora la scelta c'è, ma cambiare tre mani su quattro è molto: **da misurare** se è giusto.
+- Otto bot e tre partite a serie non dicono chi è più forte: è uno spettacolo, non una misura.
+
+**La ladder riparte, con un mondo più vivo** (richiesta dell'utente, 29 dicembre 2026, ore 23:05 UTC). Richiesta riordinata in `world/MONDO-VIVO.md`.
+
+- La maratona esce dalla prima pagina e dal menu quando è finita; resta raggiungibile da Tornei.
+- L'ora del mondo corre 3 ore e mezza avanti a quella vera (`ahead`, `world/DATI.md`), perché l'utente ha saltato alla fine: la pagina mostra le ore vere.
+- Fuori orario resta sveglio un bot su tre invece del 3%: di notte erano in linea 22 su 162.
+- `world/dopogara.py` ricava da una maratona i fatti che i bot possono citare, ognuno con quante partite ha dietro. Per Leader reggono sopra il 50%: Rocks 67,4% [61,6–72,7], Franky 62,9% [56,1–69,1], Buggy 61,2% [55,9–66,3]. Limite: la prima mano era vuota, e la ladder abbina i forti fra loro.
+- Un giro usava un processore su quattro, perché le partite mostrate dopo le prove dei gruppi si giocavano una alla volta. Ora si giocano insieme alle ranked e un processo libero prende la partita successiva.
+
+**Confronto fra due modi di fare lezioni** (stesse partite, stesse dimensioni, 2.400 partite di sviluppo a testa contro la rete di partenza, 95%). Nessuno dei due la batte.
+
+- Lezioni che giudicano il turno intero: 48,25% [46,85–49,65], peggio della partenza.
+- Lezioni che giudicano una mossa per volta: 50,0% [48,74–51,26], nessuna differenza visibile.
+- La rete in uso resta W. Nessuna prova finale: il passo di sviluppo non è superato.
+
+**Analisi nuova nello sparring** (ok dell'utente, 30 dicembre 2026). Lo sparring online non si costruisce più da `192acc8` ma dal ramo comune.
+
+- Entrano l'analisi nuova e le regole `3c2b58` con le carte corrette. Le 7 partite vere finite si riaprono tutte come registrate.
+- Prima di costruire: `search.ts` aveva ancora la memoria del fondo accesa (`recall: 1`). Il mondo non la usava, perché `bout.ts` non prende note; lo sparring sì, e avrebbe giocato peggio. Ora è spenta.
+- **Online dalle 00:58 UTC del 30 dicembre** (`sparring.html` costruito da `c0c2455`, le altre pagine da `85dffb9`; le modifiche fra i due, per lo sparring, sono opzioni spente).
+- Prove: 7 partite vere su 7 come registrate; regola 1 su 1.825 posizioni, zero dipendenze; partita intera nella pagina, zero errori. Prima prova dell'analisi: due controlli falliti sulla partita 21, che non ha errori chiari e quindi niente da mostrare a metà; rifatta sulla 10, tutti passati.
+- Tempi con altre prove in corso sulla stessa macchina: 10 minuti, 16 e 22; primo errore a schermo dopo 1-5 minuti.
+
+## Le carte che decidono, trovate da sole (30 dicembre 2026)
+
+`cardini.py`, `THEIRS` e `liste.ts`: come i bot arrivano ai piani senza che li suggerisca l'utente (`PIANI-MATCHUP.md`, fase G). Alla cieca, su Buggy contro Franky, il metodo trova il Luffy da 4 e, fatto cercare a Franky, il dado passa da −0,2 ±6,0 a −11,4 ±5,9: Buggy deve andare seconda. È un incrocio solo e la risposta era già nota: sugli altri 44 il metodo è da provare. Poi il modello nuovo e la sfida 100 contro 100 (`SFIDA-MODELLI.md`).
+
+## La notte del 30 dicembre 2026: un bot che batta nettamente quello di stamattina
+
+**Non riuscito.** Esame su 1.200 partite nuove, criterio scritto prima (`NOTTE.md`): il bot nuovo fa **51,4%** (49,3–53,5) contro lo sparring al livello massimo, con 2,33 volte il calcolo. Non dimostrato; "nettamente" chiedeva 55%.
+
+- Provate dieci cose sul pianificatore, un giudice nuovo e 71 conferme di piani per incrocio fra i dieci mazzi principali (1.000 partite l'una). Nessun piano migliora in modo dimostrato: 29 sopra lo zero, 39 sotto, media −0,15 punti. Tutti i 90 lati sono stati provati.
+- **Fuori dai dieci mazzi principali invece qualche piano regge**: cinque incroci confermati dalla chat dei matchup, +8,9 punti (6,3–11,5) nei sette provati insieme col bot che pianifica (`MATCHUP-RISULTATI.md`). È sempre lo stesso modo, non attaccare il Leader finché l'altro non ha i DON!! per la sua carta più cara; usato ovunque costa 16 punti.
+- **Riprovati al livello massimo dello sparring, reggono**: +9,4 punti (6,2–12,6) su 1.000 coppie di partite nuove. Quattro confermati su cinque; OP18-079 contro OP09-042 no (+0,5).
+- Con la rete W pensare di più rende circa un punto. Il limite è la rete.
+- Contro il bot del mondo, che pensa di meno: **54,4%** (51,8–57,0) su 800 partite, con 3,84 volte il calcolo. Batte, non nettamente.
+- Regola 1 rispettata: 80 scelte su 80 uguali con le carte coperte rimescolate.
+- Ai bot e allo sparring resta quello di stamattina.

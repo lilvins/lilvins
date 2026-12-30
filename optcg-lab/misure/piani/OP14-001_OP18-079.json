@@ -1,0 +1,283 @@
+{
+ "hero": "OP14-001",
+ "foe": "OP18-079",
+ "base": {
+  "n": 1000,
+  "win": 35.2,
+  "first": 31.8,
+  "second": 38.6
+ },
+ "start": {
+  "go": "same",
+  "diff": -4.2,
+  "low": -9.7,
+  "high": 1.3
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -6.8,
+  "low": -12.5,
+  "high": -1.1
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 34.1,
+  "first": 32.0,
+  "second": 36.2,
+  "diff": -4.2,
+  "low": -9.7,
+  "high": 1.3,
+  "p": 0.136,
+  "go": "same"
+ },
+ "keep": {
+  "first": "Provato, non migliora: tenere solo con EB05-001, OP14-013. In mano vince di più con EB05-001 (+16 ±8), OP15-009 (+12 ±10); di meno con EB05-006 (-12 ±11), PRB02-003 (-9 ±8).",
+  "second": "Provato, non migliora: tenere solo con EB05-001, OP14-013. Nessuna carta sposta in modo chiaro."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: OP14-013 (44%, vince 34%); turno 3: OP14-002 (40%, vince 31%); turno 5: EB05-001+OP14-002+PRB02-003 (9%, vince 41%); turno 7: EB05-001 (15%, vince 47%); turno 9: OP14-009 (50%, vince 36%); turno 11: OP17-005 (20%, vince 42%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: niente (39%, vince 30%); turno 3: niente (12%, vince 31%); turno 5: EB05-001+OP14-002+OP15-009 (7%, vince 51%); turno 7: EB05-001+OP14-013 (8%, vince 36%); turno 9: OP17-005 (8%, vince 34%); turno 11: OP14-009 (12%, vince 42%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP15-009 (7%, vince 35%); turno 3: OP14-013 (9%, vince 40%); turno 5: EB05-001+OP14-002+OP14-002 (7%, vince 30%); turno 7: OP14-015 (8%, vince 25%); turno 11: EB05-001 (9%, vince 19%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Incrocio sfavorevole (circa 35%). Il dado pende verso il secondo (−6,8 a chi comincia senza piani, −4,2 nelle partite di conferma, quest'ultimo non deciso). Non starvare (−17) e non correre solo sul Leader (−15). EB05-001 al terzo turno la giochi già quasi sempre: cercarla di più non rende. Non forzare OP15-009 (−4) né OP17-005 appena costa meno (−4)."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP14-013 (35%, vince 37%); turno 4: OP14-002 (41%, vince 37%); turno 6: EB05-001+OP14-002+PRB02-003 (10%, vince 39%); turno 8: EB05-001 (21%, vince 54%); turno 10: OP14-009 (42%, vince 47%); turno 12: OP17-005 (24%, vince 44%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (11%, vince 34%); turno 4: PRB02-003 (7%, vince 37%); turno 6: EB05-001 (8%, vince 29%); turno 8: EB05-001+OP14-013 (10%, vince 42%); turno 10: OP17-005 (10%, vince 33%); turno 12: OP14-009 (12%, vince 34%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP15-009 (9%, vince 49%); turno 4: OP14-013 (6%, vince 48%); turno 6: EB05-001+OP14-002+OP15-009 (7%, vince 67%); turno 8: OP14-015 (6%, vince 25%); turno 10: OP14-009+OP14-013 (10%, vince 43%); turno 12: EB05-001 (6%, vince 57%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Incrocio sfavorevole (circa 35%). Il dado pende verso il secondo (−6,8 a chi comincia senza piani, −4,2 nelle partite di conferma, quest'ultimo non deciso). Non starvare (−17) e non correre solo sul Leader (−15). EB05-001 al terzo turno la giochi già quasi sempre: cercarla di più non rende. Non forzare OP15-009 (−4) né OP17-005 appena costa meno (−4)."
+ },
+ "tried": [
+  {
+   "name": "bonney-koby",
+   "n": 400,
+   "changed": 99,
+   "diff": -5.8,
+   "low": -11.2,
+   "high": -0.3,
+   "p": 0.0381,
+   "why": "EB05-001 valeva +16 da primo; porta gratis OP14-002 e OP15-009, che salva Bonney dalle Trigger dando -2000 al Leader: 51% e 67% contro 31-39%"
+  },
+  {
+   "name": "mano-bonney",
+   "n": 400,
+   "changed": 14,
+   "diff": -2.0,
+   "low": -3.7,
+   "high": -0.3,
+   "p": 0.0195,
+   "why": "Solo mano e ricerche: OP14-013 e OP14-019 trovano EB05-001"
+  },
+  {
+   "name": "newgate-4",
+   "n": 400,
+   "changed": 72,
+   "diff": -3.8,
+   "low": -7.4,
+   "high": -0.1,
+   "p": 0.0415,
+   "why": "OP17-005 costa 4 in meno se Spandam ha un corpo da 10000 (OP18-113, OP16-119): giocarlo appena succede, con il Leader a 8000"
+  },
+  {
+   "name": "starva",
+   "n": 400,
+   "changed": 100,
+   "diff": -17.0,
+   "low": -21.9,
+   "high": -12.1,
+   "p": 1.44e-11,
+   "why": "Le Trigger tolgono EB05-001 e OP14-002: costruire il campo prima di attaccare le Vite"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -14.8,
+   "low": -19.2,
+   "high": -10.3,
+   "p": 7.26e-11,
+   "why": "Spandam vince la partita lunga con i suoi 10000: tanti attaccanti piccoli gonfiati dal Leader, subito sul Leader"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -2.5,
+   "low": -7.4,
+   "high": 2.4,
+   "p": 0.312,
+   "why": "OP14-002 e OP17-016 tolgono i piccoli e lo scambio di forza batte i grossi: pulire e pescare"
+  },
+  {
+   "name": "cerca-EB05-001-primo",
+   "n": 400,
+   "changed": 46,
+   "diff": 0.0,
+   "low": -3.3,
+   "high": 3.3,
+   "p": 1.0,
+   "why": "EB05-001 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP15-009-primo",
+   "n": 400,
+   "changed": 38,
+   "diff": -2.0,
+   "low": -5.6,
+   "high": 1.6,
+   "p": 0.276,
+   "why": "OP15-009 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-EB05-001-secondo",
+   "n": 400,
+   "changed": 42,
+   "diff": -3.0,
+   "low": -6.2,
+   "high": 0.2,
+   "p": 0.0625,
+   "why": "EB05-001 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP15-009-secondo",
+   "n": 400,
+   "changed": 39,
+   "diff": -4.0,
+   "low": -7.8,
+   "high": -0.2,
+   "p": 0.0373,
+   "why": "OP15-009 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-EB05-001-primo",
+    0.0
+   ],
+   [
+    "mano-bonney",
+    -2.0
+   ],
+   [
+    "cerca-OP15-009-primo",
+    -2.0
+   ],
+   [
+    "pulisci",
+    -2.5
+   ],
+   [
+    "cerca-EB05-001-secondo",
+    -3.0
+   ],
+   [
+    "newgate-4",
+    -3.8
+   ],
+   [
+    "cerca-OP15-009-secondo",
+    -4.0
+   ],
+   [
+    "bonney-koby",
+    -5.8
+   ],
+   [
+    "corsa",
+    -14.8
+   ],
+   [
+    "starva",
+    -17.0
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "cerca-OP18-113-secondo",
+   "mine": [
+    [
+     "mano-bonney",
+     -0.2
+    ],
+    [
+     "cerca-EB05-001-primo",
+     -3.5
+    ],
+    [
+     "cerca-OP15-009-primo",
+     -4.8
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "mano-bonney",
+     0.8
+    ],
+    [
+     "cerca-EB05-001-primo",
+     0.0
+    ],
+    [
+     "cerca-OP15-009-primo",
+     -3.5
+    ]
+   ]
+  },
+  "best3": "mano-bonney",
+  "final": "mano-bonney"
+ },
+ "confirm": {
+  "name": "mano-bonney",
+  "against": null,
+  "n": 1000,
+  "changed": 13,
+  "diff": -0.1,
+  "low": -1.2,
+  "high": 1.0,
+  "p": 0.862
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "base/OP14-001/OP18-079": "01892a37e9e3",
+  "prova/OP14-001/OP18-079": "f427f710624a",
+  "cardini/OP14-001/OP18-079": "92291edfe1b2",
+  "giro2/OP14-001/OP18-079": "27ddacc97d82",
+  "giro3/OP14-001/OP18-079": "dd7fa0a6319c",
+  "risposta/OP14-001/OP18-079": "989f24da2fbf"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

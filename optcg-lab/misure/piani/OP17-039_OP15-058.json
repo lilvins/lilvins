@@ -1,0 +1,1046 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP15-058",
+ "base": {
+  "n": 1000,
+  "win": 72.0,
+  "first": 85.4,
+  "second": 58.6
+ },
+ "start": {
+  "go": "first",
+  "diff": 19.8,
+  "low": 16.1,
+  "high": 23.5,
+  "n": 2000,
+  "win": 71.8,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": 26.8,
+   "low": 21.4,
+   "high": 32.2
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP17-050, OP17-055, OP17-049",
+  "second": "nessuna carta si stacca dalle altre: tieni come oggi"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "Corpi grandi in fila: OP17-049, OP17-040, OP17-048, OP17-118. T3: OP17-045 o OP17-054 → T5: OP17-049 o OP17-044 → T7: OP17-040 o OP17-048 → T9: OP17-048 o OP17-040 → T11: OP17-118",
+    "plan": [
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-054": 9
+      }
+     },
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-044": 9
+      }
+     },
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ],
+    "diff": 3.5,
+    "low": -1.0,
+    "high": 8.0,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP17-048 appena ci sono 7 DON!!, prima di OP17-040. T3: OP17-045 → T5: OP17-049 → T7: OP17-048 o OP17-040 → T9: OP17-048 o OP17-040",
+    "plan": [
+     {
+      "say": "17-048 appena ci sono 7 DON!!, prima di 17-040",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "17-048 appena ci sono 7 DON!!, prima di 17-040",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12
+      }
+     },
+     {
+      "say": "17-048 appena ci sono 7 DON!!, prima di 17-040",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "17-048 appena ci sono 7 DON!!, prima di 17-040",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     }
+    ],
+    "diff": 1.5,
+    "low": -3.0,
+    "high": 6.0,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "La curva che gioca oggi: niente (82%) → OP17-045 (54%) → OP17-049 (70%) → OP17-040 (56%) → OP17-048 (59%)",
+    "plan": [],
+    "diff": 0
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: da primo cerca OP17-050 (mano iniziale, ricerche) e giocala appena puoi. Perché: in mano all'inizio vince il 93%, senza il 84%, e oggi arriva solo nel 18% delle partite",
+  "today": [
+   [
+    [
+     "niente",
+     82,
+     84
+    ],
+    [
+     "OP17-050",
+     18,
+     93
+    ],
+    [
+     "OP09-056",
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     "OP17-045",
+     54,
+     86
+    ],
+    [
+     "OP17-054",
+     20,
+     87
+    ],
+    [
+     "OP17-045 + OP17-050",
+     10,
+     94
+    ]
+   ],
+   [
+    [
+     "OP17-049",
+     70,
+     89
+    ],
+    [
+     "OP17-044",
+     10,
+     78
+    ],
+    [
+     "OP17-046",
+     5,
+     87
+    ]
+   ],
+   [
+    [
+     "OP17-040",
+     56,
+     88
+    ],
+    [
+     "OP17-048",
+     27,
+     82
+    ],
+    [
+     "OP17-040 + OP17-050",
+     10,
+     90
+    ]
+   ],
+   [
+    [
+     "OP17-048",
+     59,
+     89
+    ],
+    [
+     "OP17-040",
+     9,
+     84
+    ],
+    [
+     "OP17-040 + OP17-054",
+     8,
+     83
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP17-045 (61%) → OP17-044 (37%) → OP17-040 (67%) → OP17-048 (62%) → OP17-048 + OP17-118 (20%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP17-048 appena ci sono 7 DON!!, prima di OP17-040. T2: OP17-045 → T4: OP17-042 o OP17-044 → T6: OP17-049 o OP17-040 → T8: OP17-048",
+    "plan": [
+     {
+      "say": "17-048 appena ci sono 7 DON!!, prima di 17-040",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "17-048 appena ci sono 7 DON!!, prima di 17-040",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-042": 12,
+       "put:OP17-044": 9
+      }
+     },
+     {
+      "say": "17-048 appena ci sono 7 DON!!, prima di 17-040",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "17-048 appena ci sono 7 DON!!, prima di 17-040",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12
+      }
+     }
+    ],
+    "diff": -0.5,
+    "low": -4.6,
+    "high": 3.6,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "Corpi grandi in fila: OP17-049, OP17-040, OP17-048, OP17-118. T2: OP17-045 o OP17-050 → T4: OP17-044 o OP17-042 → T6: OP17-040 o OP17-049 → T8: OP17-048 o OP17-040 → T10: OP17-118",
+    "plan": [
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
+      }
+     },
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9,
+       "put:OP17-054": 6
+      }
+     },
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "Corpi grandi in fila: 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ],
+    "diff": -3.0,
+    "low": -8.7,
+    "high": 2.7,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: da secondo cerca OP17-040 (mano iniziale, ricerche) e giocala appena puoi. Perché: in campo entro il suo turno 3 vince il 63%, senza il 49%, e oggi arriva solo nel 67% delle partite",
+  "today": [
+   [
+    [
+     "OP17-045",
+     61,
+     62
+    ],
+    [
+     "niente",
+     29,
+     50
+    ],
+    [
+     "OP17-050",
+     6,
+     69
+    ]
+   ],
+   [
+    [
+     "OP17-044",
+     37,
+     63
+    ],
+    [
+     "OP17-042",
+     18,
+     59
+    ],
+    [
+     "OP17-054",
+     10,
+     57
+    ]
+   ],
+   [
+    [
+     "OP17-040",
+     67,
+     63
+    ],
+    [
+     "OP17-049",
+     22,
+     52
+    ],
+    [
+     "OP17-049 + OP17-050",
+     2,
+     58
+    ]
+   ],
+   [
+    [
+     "OP17-048",
+     62,
+     66
+    ],
+    [
+     "OP17-040",
+     11,
+     56
+    ],
+    [
+     "OP17-042 + OP17-046",
+     4,
+     15
+    ]
+   ],
+   [
+    [
+     "OP17-048 + OP17-118",
+     20,
+     79
+    ],
+    [
+     "OP17-042 + OP17-046 + OP17-118",
+     10,
+     48
+    ],
+    [
+     "OP17-048",
+     8,
+     60
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "look for OP17-050, the card that decides this pairing",
+   "source": "cardini",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "OP15-058",
+    "second": false
+   },
+   "keep": [
+    "OP17-050"
+   ],
+   "lean": {
+    "take:OP17-050": 9
+   }
+  },
+  {
+   "say": "and play it as soon as it can be",
+   "source": "cardini",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "OP15-058",
+    "second": false,
+    "turnMax": 7
+   },
+   "lean": {
+    "put:OP17-050": 9
+   }
+  },
+  {
+   "say": "look for OP17-040, the card that decides this pairing",
+   "source": "cardini",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "OP15-058",
+    "second": true
+   },
+   "keep": [
+    "OP17-040"
+   ],
+   "lean": {
+    "take:OP17-040": 9
+   }
+  },
+  {
+   "say": "and play it as soon as it can be",
+   "source": "cardini",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "OP15-058",
+    "second": true,
+    "turnMax": 6
+   },
+   "lean": {
+    "put:OP17-040": 9
+   }
+  }
+ ],
+ "against": [
+  null,
+  null
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "Enel toglie solo corpi piccoli o indeboliti: un 7000 e poi un 8000 non cadono da soli, e OP17-040 alza il Leader di 3000 contro l'attacco del 10000",
+   "say": "Corpi grandi in fila: OP17-049, OP17-040, OP17-048, OP17-118",
+   "against": null,
+   "n": 400,
+   "diff": 0.2,
+   "low": -3.5,
+   "high": 4.0,
+   "p": 0.89667,
+   "first": {
+    "n": 200,
+    "diff": 3.5,
+    "low": -1.0,
+    "high": 8.0,
+    "p": 0.12536
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -8.7,
+    "high": 2.7,
+    "p": 0.30341
+   },
+   "entered": "OP17-045@3 72/74; OP17-054@3 17/15; OP17-049@5 60/62; OP17-044@5 22/19; OP17-040@7 68/71; OP17-048@7 27/22; OP17-048@9 73/63; OP17-040@9 14/19; OP17-118@11 64/57; OP17-045@2 65/65; OP17-050@2 14/14; OP17-044@4 32/38; OP17-042@4 25/17; OP17-054@4 35/14; OP17-040@6 70/71; OP17-049@6 22/20; OP17-048@8 81/67; OP17-040@8 14/20; OP17-118@10 57/57",
+   "valid": true
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "OP17-048 dà -3000 a ogni attacco: il 10000 di Enel scende a 7000. Prima arriva, prima l'unico attaccante vero si spegne",
+   "say": "OP17-048 appena ci sono 7 DON!!, prima di OP17-040",
+   "against": null,
+   "n": 400,
+   "diff": 0.5,
+   "low": -2.5,
+   "high": 3.5,
+   "p": 0.74615,
+   "first": {
+    "n": 200,
+    "diff": 1.5,
+    "low": -3.0,
+    "high": 6.0,
+    "p": 0.51329
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -4.6,
+    "high": 3.6,
+    "p": 0.80881
+   },
+   "entered": "OP17-045@3 76/76; OP17-049@5 69/69; OP17-048@7 37/21; OP17-040@7 59/72; OP17-048@9 73/62; OP17-040@9 18/21; OP17-045@2 64/64; OP17-042@4 34/18; OP17-044@4 38/41; OP17-049@6 24/22; OP17-040@6 68/68; OP17-048@8 86/64",
+   "valid": true
+  },
+  {
+   "name": "ferma-enel",
+   "round": "prova",
+   "why": "OP15-118 non si può togliere, ma OP17-054 gli vieta di attaccare per un turno e costa 3: giocata al turno 3 non ferma nessuno",
+   "say": "Tieni OP17-054 finché non è arrivato OP15-118, poi giocala",
+   "against": null,
+   "n": 400,
+   "diff": 0.5,
+   "low": -2.8,
+   "high": 3.8,
+   "p": 0.76355,
+   "first": {
+    "n": 200,
+    "diff": 3.0,
+    "low": -0.9,
+    "high": 6.9,
+    "p": 0.13239
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -7.0,
+    "high": 3.0,
+    "p": 0.43321
+   },
+   "entered": "OP17-054@6-11 76/30",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Il turno a vuoto è quello che costa: servono la giocata da 2 o quella da 5",
+   "say": "Da primo tieni solo mani con una fra OP17-049 OP17-050 OP17-045; da secondo con una fra OP17-045 OP17-042 OP17-044",
+   "against": null,
+   "n": 400,
+   "diff": 1.5,
+   "low": -1.3,
+   "high": 4.3,
+   "p": 0.28869,
+   "first": {
+    "n": 200,
+    "diff": 3.5,
+    "low": 0.6,
+    "high": 6.4,
+    "p": 0.01828
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -5.0,
+    "high": 4.0,
+    "p": 0.82766
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "eventi-in-difesa",
+   "round": "prova",
+   "why": "OP17-056 non può rimandare OP15-118; in difesa vale +2000 gratis",
+   "say": "Tieni OP17-055 e OP17-056 come counter",
+   "against": null,
+   "n": 400,
+   "diff": 0.2,
+   "low": -0.2,
+   "high": 0.7,
+   "p": 0.31731,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -0.5,
+    "high": 1.5,
+    "p": 0.31731
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Enel ha 6 DON!! e si difende con pochi eventi: più attacchi grossi di quanti eventi abbia",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -6.5,
+   "low": -11.6,
+   "high": -1.4,
+   "p": 0.01202,
+   "first": {
+    "n": 200,
+    "diff": -5.5,
+    "low": -12.6,
+    "high": 1.6,
+    "p": 0.12955
+   },
+   "second": {
+    "n": 200,
+    "diff": -7.5,
+    "low": -14.6,
+    "high": -0.4,
+    "p": 0.03776
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "I corpi piccoli di Enel portano i 4 DON!! dell'abilità: tolti quelli attacca solo OP15-118",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": 0.2,
+   "low": -4.0,
+   "high": 4.5,
+   "p": 0.9083,
+   "first": {
+    "n": 200,
+    "diff": 1.5,
+    "low": -4.8,
+    "high": 7.8,
+    "p": 0.64007
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -7.2,
+    "high": 5.2,
+    "p": 0.75237
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-049-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 89%, senza il 76%, e oggi arriva solo nel 71% delle partite",
+   "say": "Da primo cerca OP17-049 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 3.8,
+   "low": 1.1,
+   "high": 6.4,
+   "p": 0.00619,
+   "first": {
+    "n": 200,
+    "diff": 7.5,
+    "low": 2.1,
+    "high": 12.9,
+    "p": 0.00619
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-050-primo",
+   "round": "prova",
+   "why": "in mano all'inizio vince il 93%, senza il 84%, e oggi arriva solo nel 18% delle partite",
+   "say": "Da primo cerca OP17-050 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 2.8,
+   "low": 0.1,
+   "high": 5.4,
+   "p": 0.03948,
+   "first": {
+    "n": 200,
+    "diff": 5.5,
+    "low": 0.3,
+    "high": 10.7,
+    "p": 0.03948
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-048-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 66%, senza il 45%, e oggi arriva solo nel 63% delle partite",
+   "say": "Da secondo cerca OP17-048 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -5.5,
+   "high": 0.5,
+   "p": 0.10333,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -11.0,
+    "high": 1.0,
+    "p": 0.10333
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-040-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 63%, senza il 49%, e oggi arriva solo nel 67% delle partite",
+   "say": "Da secondo cerca OP17-040 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 0.2,
+   "low": -2.8,
+   "high": 3.3,
+   "p": 0.87309,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -5.6,
+    "high": 6.6,
+    "p": 0.87309
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-049-primo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 4 vince il 89%, senza il 76%, e oggi arriva solo nel 71% delle partite",
+   "against": [
+    "mano",
+    "ricicla"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.5,
+   "low": -4.8,
+   "high": 3.8,
+   "p": 0.82106
+  },
+  {
+   "name": "cerca-OP17-040-secondo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 3 vince il 63%, senza il 49%, e oggi arriva solo nel 67% delle partite",
+   "against": [
+    "mano",
+    "ricicla"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.8,
+   "low": -5.2,
+   "high": 3.7,
+   "p": 0.73916
+  },
+  {
+   "name": "cerca-OP17-050-primo",
+   "round": "giro2",
+   "why": "in mano all'inizio vince il 93%, senza il 84%, e oggi arriva solo nel 18% delle partite",
+   "against": [
+    "mano",
+    "ricicla"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 2.5,
+   "low": -1.4,
+   "high": 6.4,
+   "p": 0.21098
+  },
+  {
+   "name": "curva-1",
+   "round": "giro2",
+   "why": "Enel toglie solo corpi piccoli o indeboliti: un 7000 e poi un 8000 non cadono da soli, e OP17-040 alza il Leader di 3000 contro l'attacco del 10000",
+   "against": [
+    "mano",
+    "ricicla"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.8,
+   "low": -2.1,
+   "high": 3.6,
+   "p": 0.60184
+  },
+  {
+   "name": "cerca-OP17-049-primo",
+   "round": "giro3",
+   "why": "in campo entro il suo turno 4 vince il 89%, senza il 76%, e oggi arriva solo nel 71% delle partite",
+   "against": [
+    "curva-1",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.5,
+   "low": -4.6,
+   "high": 3.6,
+   "p": 0.81129
+  },
+  {
+   "name": "cerca-OP17-040-secondo",
+   "round": "giro3",
+   "why": "in campo entro il suo turno 3 vince il 63%, senza il 49%, e oggi arriva solo nel 67% delle partite",
+   "against": [
+    "curva-1",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 2.8,
+   "low": -1.2,
+   "high": 6.7,
+   "p": 0.17198
+  },
+  {
+   "name": "cerca-OP17-050-primo",
+   "round": "giro3",
+   "why": "in mano all'inizio vince il 93%, senza il 84%, e oggi arriva solo nel 18% delle partite",
+   "against": [
+    "curva-1",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 3.2,
+   "low": -0.4,
+   "high": 6.9,
+   "p": 0.07883
+  },
+  {
+   "name": "curva-1",
+   "round": "giro3",
+   "why": "Enel toglie solo corpi piccoli o indeboliti: un 7000 e poi un 8000 non cadono da soli, e OP17-040 alza il Leader di 3000 contro l'attacco del 10000",
+   "against": [
+    "curva-1",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 1.2,
+   "low": -2.0,
+   "high": 4.5,
+   "p": 0.45631
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": "cerca-OP17-050-primo",
+   "second": "cerca-OP17-040-secondo"
+  },
+  "n": 1000,
+  "diff": -0.1,
+  "low": -2.6,
+  "high": 2.4,
+  "p": 0.93801
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-8d7d87ee2652",
+  "giro2": "p3-giro2-75dbcb7aad7a",
+  "giro3": "p3-giro3-c88893b0dd0e",
+  "conferma": "p3-conferma-1711fa6f25b4",
+  "base": "p3-base-80075d1b1c3c"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {
+   "OP17-050": 71
+  },
+  "theirs": {}
+ }
+}

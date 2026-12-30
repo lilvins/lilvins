@@ -42,7 +42,7 @@ Valori piccoli (da 1 a 4) correggono; valori grandi snaturano il gioco e di soli
 
 class Live:
     def __init__(self, engine, work, bots, minutes):
-        self.W = tick.World(tick.engine(engine)); self.work = work; os.makedirs(work, exist_ok=True); self.lock = threading.RLock(); self.news = threading.Condition(self.lock); self.t0 = int(time.time() * 1000); self.end = self.t0 + minutes * MIN
+        self.W = tick.World(tick.engine(engine)); self.work = work; os.makedirs(work, exist_ok=True); self.lock = threading.RLock(); self.news = threading.Condition(self.lock); self.t0 = int(time.time() * 1000) + tick.AHEAD; self.end = self.t0 + minutes * MIN
         self.keys = {secrets.token_hex(3): b for b in bots}; self.msgs, self.tests, self.queue, self.old, self.log = [], {}, [], {b: [] for b in bots}, []; self.seen = {b: "" for b in bots}; self.read = {b: 0 for b in bots}; self.box = {b: [] for b in bots}; self.asked = {}; self.shown = {b: {b} for b in bots}; self.fun = []
         self.start = {b: dict(cards=dict(self.W.by[b]["cards"]), plans=list(self.W.by[b]["plans"])) for b in bots}; W = self.W; W.own = getattr(W, "own", {}); W.minds = getattr(W, "minds", {})
         self.plays = {}; import glob
@@ -70,7 +70,7 @@ class Live:
             if t["state"] != "coda": continue
             x = self.W.by[t["who"]]; t["base"], t["had"] = dict(x["cards"]), list(x["plans"]); t["drop"] = [p for p in t["drop"] if p in x["plans"]]; t["cards"] = changed(x["cards"], t["change"]) if t["change"] else dict(x["cards"]); self.queue.append(T)
             if not (t["change"] or t["add"] or t["drop"]) or t["cards"] is None: self.queue.remove(T); t.update(state="saltata")
-    now = property(lambda s: int(time.time() * 1000))
+    now = property(lambda s: int(time.time() * 1000) + tick.AHEAD)
     def nm(self, c): x = self.info.get(c); return f"{x['name']} {c} (c{x['cost']})" if x else c
     def elo(self, b): return [h for h in b["hist"] if h[0] <= self.now][-1]
     def group(self, b): return self.W.home.get(b)
@@ -257,7 +257,7 @@ def finish(work, out, engine=None, talks=None):
             if x["plans"] != s["plans"]: y["plans"] = [p for p in y["plans"] if p not in s["plans"] or p in x["plans"]] + [p for p in x["plans"] if p not in s["plans"] and p not in y["plans"]]
             assert x["cards"] == s["cards"], "a changed list has to be brought by hand"
         assert {g["id"]: sorted(g["members"]) for g in W.groups} == {g["id"]: sorted(g["members"]) for g in N.groups}, "the groups changed: bring them by hand"; W = N
-    now = int(time.time() * 1000) // MIN * MIN; ids = {}
+    now = (int(time.time() * 1000) + tick.AHEAD) // MIN * MIN; ids = {}
     for a in ("r", "bench", "facts"): W.__dict__.pop(a, None)
     said = {q: d["msgs"] for q, d, v in tick.rows(talks) if v == W.docs.get("w_talk/" + q) or sys.exit("the chat on the site has other versions: read again")} if talks else {}
     for q in {str(m["at"] // tick.TALK) for m in X["msgs"]} - W.talk.keys(): # the engine forgets old rooms, but a document is always written whole

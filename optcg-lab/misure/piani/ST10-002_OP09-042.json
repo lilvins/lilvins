@@ -1,0 +1,248 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP09-042",
+ "base": {
+  "n": 1000,
+  "win": 43.6,
+  "first": 46.4,
+  "second": 40.8
+ },
+ "start": {
+  "go": "same",
+  "diff": 1.4,
+  "low": -4.5,
+  "high": 7.3
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": 5.6,
+  "low": -0.2,
+  "high": 11.4
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 44.1,
+  "first": 44.8,
+  "second": 43.4,
+  "diff": 1.4,
+  "low": -4.5,
+  "high": 7.3,
+  "p": 0.641,
+  "go": "same"
+ },
+ "keep": {
+  "first": "In mano vince di più con EB04-007 (+11 ±9).",
+  "second": "Piano: tieni solo con EB01-061. In mano vince di più con EB04-007 (+12 ±9), EB01-061 (+10 ±9); di meno con OP15-078 (-10 ±9)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: ST31-005 (42%, vince 49%); turno 3: OP17-074 (36%, vince 44%); turno 5: EB01-061 (19%, vince 38%); turno 7: EB04-007 (66%, vince 48%); turno 9: EB04-007 (30%, vince 49%); turno 11: EB04-007 (39%, vince 46%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP01-016 (27%, vince 42%); turno 3: OP05-067 (11%, vince 51%); turno 5: niente (11%, vince 53%); turno 7: EB04-007+ST31-005 (10%, vince 46%); turno 9: P-107 (26%, vince 42%); turno 11: P-107 (8%, vince 59%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: niente (14%, vince 51%); turno 3: niente (10%, vince 53%); turno 5: EB01-061+OP01-016+ST31-005 (6%, vince 52%); turno 7: P-107 (7%, vince 35%); turno 9: EB04-007+EB05-033+OP05-119 (7%, vince 72%); turno 11: EB04-007+ST31-005 (8%, vince 60%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP01-016+ST31-005 (34%, vince 42%); turno 4: EB01-061 (17%, vince 46%); turno 6: EB04-007 (67%, vince 52%); turno 8: EB04-007 (29%, vince 26%); turno 10: EB04-007 (34%, vince 38%); turno 12: EB04-007 (24%, vince 49%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB04-002+ST31-005 (11%, vince 47%); turno 4: EB01-061+ST31-005 (13%, vince 56%); turno 6: niente (15%, vince 15%); turno 8: P-107 (24%, vince 46%); turno 10: EB05-033+OP05-119 (11%, vince 78%); turno 12: OP05-119 (16%, vince 41%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB04-002+OP01-016 (11%, vince 45%); turno 4: EB01-061+OP01-016 (11%, vince 39%); turno 6: ST31-005 (3%, vince 21%); turno 8: EB04-007+ST31-005 (13%, vince 47%); turno 10: OP05-119 (10%, vince 20%); turno 12: EB04-007+ST31-005 (9%, vince 69%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "combo-intera",
+   "n": 400,
+   "changed": 59,
+   "diff": -3.5,
+   "low": -7.6,
+   "high": 0.6,
+   "p": 0.0928,
+   "why": "OP05-119 con EB05-033 vinceva il 72 e il 78%, da solo il 20: aspettare l'altro pezzo e cercarli tutti e due"
+  },
+  {
+   "name": "zoro",
+   "n": 400,
+   "changed": 93,
+   "diff": 0.5,
+   "low": -4.5,
+   "high": 5.5,
+   "p": 0.845,
+   "why": "EB04-007 in mano valeva +11 e +12, da secondo al terzo turno 52% contro 15 senza: un 9000 che batte ogni 7000"
+  },
+  {
+   "name": "zoro-combo",
+   "n": 400,
+   "changed": 78,
+   "diff": -5.0,
+   "low": -9.8,
+   "high": -0.2,
+   "p": 0.0396,
+   "why": "Le due cose insieme"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -3.8,
+   "low": -8.8,
+   "high": 1.3,
+   "p": 0.142,
+   "why": "EB04-007 vince ogni scontro coi 7000"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 81,
+   "diff": -4.5,
+   "low": -8.3,
+   "high": -0.7,
+   "p": 0.0188,
+   "why": "Piu' tempo ha, piu' vince: arrivare al turno doppio"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -4.0,
+   "low": -8.9,
+   "high": 0.9,
+   "p": 0.108,
+   "why": "Buggy ha pochi counter: togliere Vite mentre rampa accorcia il turno doppio"
+  },
+  {
+   "name": "cerca EB04-007 da secondo",
+   "n": 400,
+   "changed": 35,
+   "diff": 3.8,
+   "low": 0.5,
+   "high": 7.0,
+   "p": 0.0239,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca P-107 da secondo",
+   "n": 400,
+   "changed": 28,
+   "diff": -0.2,
+   "low": -3.3,
+   "high": 2.8,
+   "p": 0.873,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  },
+  {
+   "name": "cerca EB01-061 da secondo",
+   "n": 400,
+   "changed": 29,
+   "diff": 3.0,
+   "low": -0.2,
+   "high": 6.2,
+   "p": 0.0625,
+   "why": "trovata da cardini.py: il suo arrivo sposta la partita"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca EB04-007 da secondo",
+    3.8
+   ],
+   [
+    "cerca EB01-061 da secondo",
+    3.0
+   ],
+   [
+    "zoro",
+    0.5
+   ],
+   [
+    "cerca P-107 da secondo",
+    -0.2
+   ],
+   [
+    "combo-intera",
+    -3.5
+   ],
+   [
+    "pulisci",
+    -3.8
+   ],
+   [
+    "corsa",
+    -4.0
+   ],
+   [
+    "difendi",
+    -4.5
+   ],
+   [
+    "zoro-combo",
+    -5.0
+   ]
+  ],
+  "best1": "cerca EB04-007 da secondo",
+  "round2": {
+   "theirs": "mano-alvida",
+   "mine": [
+    [
+     "cerca EB01-061 da secondo",
+     0.5
+    ],
+    [
+     "cerca EB04-007 da secondo",
+     -2.2
+    ],
+    [
+     "zoro",
+     -4.8
+    ]
+   ]
+  },
+  "best2": "cerca EB01-061 da secondo",
+  "final": "cerca EB01-061 da secondo"
+ },
+ "confirm": {
+  "name": "cerca EB01-061 da secondo",
+  "against": null,
+  "n": 1000,
+  "changed": 29,
+  "diff": -0.4,
+  "low": -2.4,
+  "high": 1.6,
+  "p": 0.692
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "prova/ST10-002/OP09-042": "f108abdeb594",
+  "giro2/ST10-002/OP09-042": "050ab4fbb9a0",
+  "risposta/ST10-002/OP09-042": "4dc40d84063b"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

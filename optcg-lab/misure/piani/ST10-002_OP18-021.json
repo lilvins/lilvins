@@ -1,0 +1,665 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP18-021",
+ "base": {
+  "n": 1000,
+  "win": 59.9,
+  "first": 54.4,
+  "second": 65.4
+ },
+ "start": {
+  "go": "second",
+  "diff": -5.0,
+  "low": -9.1,
+  "high": -0.9,
+  "n": 2000,
+  "win": 58.9,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": -11.0,
+   "low": -16.8,
+   "high": -5.2
+  }
+ },
+ "keep": {
+  "first": "nessuna carta si stacca dalle altre: tieni come oggi; vale meno con EB01-061",
+  "second": "tieni la mano con OP15-078; vale meno con ST18-001"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: ST31-005 (48%) → OP17-074 (39%) → EB01-061 (20%) → EB04-007 (72%) → EB04-007 (40%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "Cerca, accelera, EB04-007, P-107, OP05-119. T1: ST31-005 o OP01-016 → T3: OP17-074 o OP05-067 → T7: EB04-007 o P-107 → T9: P-107 o EB04-007",
+    "plan": [
+     {
+      "say": "Cerca, accelera, EB04-007, P-107, OP05-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107, OP05-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107, OP05-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107, OP05-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "diff": -3.0,
+    "low": -6.9,
+    "high": 0.9,
+    "n": 200,
+    "entered": false
+   }
+  ],
+  "say": "da primo tieni EB01-061 in mano. Perché: da primo non anticipa niente: EB04-007 arriva al turno 7 comunque, e in mano è un counter",
+  "today": [
+   [
+    [
+     "ST31-005",
+     48,
+     56
+    ],
+    [
+     "OP01-016",
+     25,
+     53
+    ],
+    [
+     "niente",
+     16,
+     47
+    ]
+   ],
+   [
+    [
+     "OP17-074",
+     39,
+     60
+    ],
+    [
+     "OP05-067",
+     12,
+     50
+    ],
+    [
+     "niente",
+     11,
+     48
+    ]
+   ],
+   [
+    [
+     "EB01-061",
+     20,
+     42
+    ],
+    [
+     "niente",
+     13,
+     62
+    ],
+    [
+     "OP17-074",
+     5,
+     46
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     72,
+     53
+    ],
+    [
+     "EB04-007 + OP01-016",
+     7,
+     56
+    ],
+    [
+     "EB04-007 + ST31-005",
+     7,
+     55
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     40,
+     49
+    ],
+    [
+     "P-107",
+     21,
+     55
+    ],
+    [
+     "EB04-007 + ST31-005",
+     7,
+     63
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP01-016 + ST31-005 (37%) → EB01-061 (17%) → EB04-007 (64%) → EB04-007 (36%) → EB04-007 (40%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "Cerca, accelera, EB04-007, P-107, OP05-119. T2: ST31-005 o OP01-016 → T4: EB01-061 o OP17-074 → T6: EB04-007 → T8: P-107 o EB04-007",
+    "plan": [
+     {
+      "say": "Cerca, accelera, EB04-007, P-107, OP05-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107, OP05-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107, OP05-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107, OP05-119",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "diff": -5.0,
+    "low": -10.3,
+    "high": 0.3,
+    "n": 200,
+    "entered": false
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "OP01-016 + ST31-005",
+     37,
+     71
+    ],
+    [
+     "niente",
+     13,
+     60
+    ],
+    [
+     "EB04-002 + ST31-005",
+     11,
+     58
+    ]
+   ],
+   [
+    [
+     "EB01-061",
+     17,
+     61
+    ],
+    [
+     "EB01-061 + OP01-016",
+     14,
+     70
+    ],
+    [
+     "EB01-061 + ST31-005",
+     9,
+     66
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     64,
+     68
+    ],
+    [
+     "niente",
+     14,
+     57
+    ],
+    [
+     "EB01-061",
+     3,
+     62
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     36,
+     66
+    ],
+    [
+     "P-107",
+     17,
+     71
+    ],
+    [
+     "EB04-007 + ST31-005",
+     9,
+     64
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     40,
+     70
+    ],
+    [
+     "OP05-119",
+     16,
+     58
+    ],
+    [
+     "P-107",
+     9,
+     84
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "Da primo tieni EB01-061 in mano",
+   "source": "piani-3",
+   "when": {
+    "leader": "ST10-002",
+    "foe": "OP18-021",
+    "second": false,
+    "turnMax": 7
+   },
+   "lean": {
+    "put:EB01-061": -9
+   }
+  }
+ ],
+ "against": [
+  "cerca-EB02-035-primo",
+  "corri"
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "Da secondo EB01-061 al turno 4 dà 7 DON!! al turno 6 e quindi EB04-007 un turno prima; da primo il turno 7 li ha già",
+   "say": "Cerca, accelera, EB04-007, P-107, OP05-119",
+   "against": null,
+   "n": 400,
+   "diff": -4.0,
+   "low": -7.4,
+   "high": -0.6,
+   "p": 0.02222,
+   "first": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -6.9,
+    "high": 0.9,
+    "p": 0.13239
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -10.3,
+    "high": 0.3,
+    "p": 0.06628
+   },
+   "entered": "ST31-005@1 47/47; OP01-016@1 19/19; OP17-074@3 39/39; OP05-067@3 13/6; EB04-007@7 96/89; P-107@7 3/9; P-107@9 21/17; EB04-007@9 70/72; ST31-005@2 64/65; OP01-016@2 48/52; EB01-061@4 54/54; OP17-074@4 24/23; EB04-007@6 67/66; P-107@8 19/34; EB04-007@8 77/61",
+   "valid": false
+  },
+  {
+   "name": "senza-EB01-061",
+   "round": "prova",
+   "why": "Da primo non anticipa niente: EB04-007 arriva al turno 7 comunque, e in mano è un counter",
+   "say": "Da primo tieni EB01-061 in mano",
+   "against": null,
+   "n": 400,
+   "diff": 1.5,
+   "low": -1.6,
+   "high": 4.6,
+   "p": 0.3429,
+   "first": {
+    "n": 200,
+    "diff": 3.0,
+    "low": -3.2,
+    "high": 9.2,
+    "p": 0.3429
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "due-turni",
+   "round": "prova",
+   "why": "OP05-119 restituisce 10 DON!! e dà un turno in più; con 0 DON!! EB05-033 pesca 3 e ne rimette 4: insieme il turno in più è vero",
+   "say": "OP05-119 solo con EB05-033 in mano, poi subito EB05-033",
+   "against": null,
+   "n": 400,
+   "diff": -4.0,
+   "low": -8.1,
+   "high": 0.1,
+   "p": 0.0542,
+   "first": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -10.3,
+    "high": 1.3,
+    "p": 0.12693
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -8.9,
+    "high": 1.9,
+    "p": 0.208
+   },
+   "entered": "OP05-119@9- 82/60",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "Il mazzo vive di chi cerca al primo turno",
+   "say": "Da primo tieni solo mani con una fra ST31-005 OP01-016 EB04-002 OP13-016; da secondo con una fra ST31-005 OP01-016 EB04-002 EB01-061",
+   "against": null,
+   "n": 400,
+   "diff": -1.8,
+   "low": -5.6,
+   "high": 2.1,
+   "p": 0.37809,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -4.8,
+    "high": 4.8,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -9.1,
+    "high": 2.1,
+    "p": 0.22245
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "prova",
+   "why": "Franky attacca con poco all'inizio: le Vite prese diventano carte per la combo",
+   "say": "Finché hai 3 o più Vite prendi i colpi e tieni la mano",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -5.0,
+   "high": -0.0,
+   "p": 0.04823,
+   "first": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -6.3,
+    "high": 1.3,
+    "p": 0.19595
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -6.0,
+    "high": 1.0,
+    "p": 0.16454
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Franky ha pochi bloccanti: i 9000 vanno sul Leader",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -5.5,
+   "low": -10.1,
+   "high": -0.9,
+   "p": 0.02042,
+   "first": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -8.5,
+    "high": 3.5,
+    "p": 0.41146
+   },
+   "second": {
+    "n": 200,
+    "diff": -8.5,
+    "low": -14.8,
+    "high": -2.2,
+    "p": 0.00852
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "I corpi di Franky sono 5000-7000: EB04-007 li batte tutti e Franky resta senza attaccanti",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": -1.5,
+   "low": -4.3,
+   "high": 1.3,
+   "p": 0.28869,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -3.3,
+    "high": 4.3,
+    "p": 0.79672
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -8.0,
+    "high": 1.0,
+    "p": 0.12536
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "senza-EB01-061",
+   "round": "giro2",
+   "why": "Da primo non anticipa niente: EB04-007 arriva al turno 7 comunque, e in mano è un counter",
+   "against": [
+    "corri",
+    "curva-1"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.5,
+   "low": -4.4,
+   "high": 3.4,
+   "p": 0.80281
+  },
+  {
+   "name": "campo",
+   "round": "giro2",
+   "why": "I corpi di Franky sono 5000-7000: EB04-007 li batte tutti e Franky resta senza attaccanti",
+   "against": [
+    "corri",
+    "curva-1"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -1.5,
+   "low": -4.0,
+   "high": 1.0,
+   "p": 0.23909
+  },
+  {
+   "name": "senza-EB01-061",
+   "round": "giro3",
+   "why": "Da primo non anticipa niente: EB04-007 arriva al turno 7 comunque, e in mano è un counter",
+   "against": [
+    "cerca-EB02-035-primo",
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 4.8,
+   "low": 1.0,
+   "high": 8.5,
+   "p": 0.01279
+  },
+  {
+   "name": "campo",
+   "round": "giro3",
+   "why": "I corpi di Franky sono 5000-7000: EB04-007 li batte tutti e Franky resta senza attaccanti",
+   "against": [
+    "cerca-EB02-035-primo",
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.5,
+   "low": -2.4,
+   "high": 3.4,
+   "p": 0.73916
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": "senza-EB01-061",
+   "second": null
+  },
+  "n": 1000,
+  "diff": 2.3,
+  "low": 0.6,
+  "high": 4.0,
+  "p": 0.00837
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-1f6ec5adebfc",
+  "giro2": "p3-giro2-a1770c6a5d33",
+  "giro3": "p3-giro3-a449dec165e9",
+  "conferma": "p3-conferma-3bc811f364ec",
+  "base": "p3-base-24a280c1b68e"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {
+   "EB02-035": 71
+  }
+ }
+}
