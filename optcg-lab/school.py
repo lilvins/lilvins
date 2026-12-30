@@ -23,6 +23,7 @@ def odds(D):
     top = np.full(k, -1e30); np.maximum.at(top, D["row"], lp); e = np.exp(lp - top[D["row"]]); pi = e / per(D, e)[D["row"]]; o = np.lexsort((-pi, D["row"])); return pi, o[np.unique(D["row"][o], return_index=True)[1]] - D["o0"], val
 def mark(tag):
     if C["memorize"]: M = subset(D, np.isin(np.arange(n), T)); r = dict(hit=round(float((odds(M)[1] == M["pick"]).mean()), 3)); log(f"step {steps} {json.dumps(r)}"); return r
+    if not held.any(): return dict(soft=float(steps))  # nothing held out: the last step is kept
     pi, b, val = odds(S); f = b == S["pick"]; soft = pi[S["o0"] + S["pick"]] - S["prior"][S["o0"] + S["pick"]]
     r = dict(worth=round(float((f * sg)[sj].sum() / sl.sum()), 3), soft=round(float((soft * sg)[sj].sum() / sl.sum()), 3), best=round(float((np.maximum(sg, 0))[sj].sum() / sl.sum()), 3), took_good=round(float(f[sj & (sg > 0)].mean()), 3), took_bad=round(float(f[sj & (sg <= 0)].mean()), 3), kept=round(float((b == S["fav"])[~sj].mean()), 4), value=round(float(np.abs(val - S["root"]).mean()), 4)); log(f"step {steps} {tag} {json.dumps(r)} | {np.linalg.norm(mean - base):.2f} from the start | {time.time()-t0:.0f}s"); return r
 key = lambda r: r.get("soft", 0); best, bad = (key(mark("before")), 0), 0

@@ -18,3 +18,11 @@ Partite nuove, la rete nuova contro G nelle stesse partite: stesso mazzo giallo,
 2. **Esame**: 2.400 partite nuove con Spritz, seme `spritz-esame`, mai usato prima. Entra per Spritz da +1 punto in su (la regola del 51% dell'utente); l'intervallo si scrive sempre.
 3. **Altri gialli**: 2.400 partite con gli altri Leader gialli del mondo, seme `gialli-esame`. Stessa soglia per darla anche a loro.
 4. Prima di metterla nei bot: 200 partite con il pianificatore; se l'intervallo sta tutto sotto zero non entra.
+
+## Varianti, scritte il 30 dicembre alle 18:10 UTC, prima di allenare
+Controllo superato: 100 correzioni imparate a memoria in 40 passi.
+- **S1**, la ricetta di G: le correzioni sono un ottavo di ogni gruppo di 512 scelte, il resto tiene ferma la rete.
+- **S2**: le correzioni sono metà di ogni gruppo.
+- **S3**, solo se S1 e S2 non passano il setaccio: il passo più forte (1e-4) con la quota migliore delle due.
+
+Quando fermarsi: due prove per variante, ognuna con 15 partite diverse tenute fuori, e si sommano (`soft`: punti guadagnati per scelta giudicata, secondo il giudice, su partite che la rete non ha visto). Con il passo migliore si allena una volta sola su tutte e 100 le partite, e quella rete va al setaccio.
