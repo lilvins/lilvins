@@ -37,5 +37,7 @@ Fermate a 904 partite su 2.000 le otto varianti qui sopra: tutte peggio del gioc
 - Conferma: 6.000 partite, altro seme, solo quella; intervallo al 95% sopra zero.
 - Sono partite della rete da sola: col pianificatore il guadagno può essere diverso, e va rivisto in ladder.
 
+Rifatta da capo (01:22 UTC): la chat principale ha trovato che `play:CARTA` spinge anche a **scartarla** quando un effetto chiede una carta dalla mano. Le 601 partite già giocate sono state buttate senza guardarle; le varianti usano ora `put:CARTA`, che vuol dire solo giocarla. Seme nuovo, stesso criterio.
+
 ### Carte che la rete non gioca mai: primo sguardo
 `scarta.ts` conta, per ogni carta, i turni in cui si poteva giocare dalla mano e quelli in cui la rete l'ha giocata. Prime 180 partite fra tutti i leader: 15 carte giocabili in almeno 15 turni e giocate in meno del 3% (qui: mai), fra cui ST18-001 e EB05-033 (ST10-002), OP18-105 (OP18-079), OP14-011 (OP14-001). È una lista di sospetti, non di errori: una carta può essere ignorata perché è debole o perché la rete non l'ha capita. Lo dice solo una prova a parità di mescolate, come per OP09-051.
