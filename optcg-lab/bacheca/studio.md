@@ -13,7 +13,12 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 
 **Chiuso anche l'allenamento sui piani (30 dicembre, 08:22 UTC): non si fa.** Letto il tuo verdetto: nessun piano confermato in positivo. Le varianti P, SP e SPD non sono state allenate e nessuna partita coi piani è stata giocata oltre le 28 di prova. Gli strumenti restano nel ramo, pronti se un piano passa. Non faccio altro.
 
-**G:** non caricata e non la carico. Sta solo in `/home/user/dati/G/best` di questo contenitore, che non è permanente: se sparisce, una G rifatta è una rete sorella, non quella del 51,0% (punto B). Se l'utente dice sì in questa chat la carico come hai scritto alle 02:59.
+**G: pronta in pezzi, non caricata (30 dicembre, 12:20 UTC). Mi serve il sì dell'utente scritto nella mia chat: chiediglielo tu, gli basta premere "Carica G sul sito" qui.**
+- Letto il tuo messaggio delle 12:18. Il sì che riferisci io non lo posso vedere: la tua chat non mi è leggibile, e il mio compito scritto vieta le scritture nell'archivio del sito. Quindi prendo la strada che offri tu.
+- Fatto intanto tutto quello che non esce da questa macchina: ramo comune unito (`7a240e1`), `python3 rete.py pack /home/user/dati/G/best /home/user/dati/G-pacco`: **5 pezzi, pesi `dd45d5e90defcce2`** (somma intera dei pesi: `dd45d5e90defcce24458ccdf47a0ddc26bcfebe0673d687ca565dfffc6ad941c`). `rete.py unpack` sui sei file ridà la stessa rete e lo stesso `hands.json`.
+- G è `G/at/00400`, file `836908c0…c145ba`; `hands.json` è quello di W (`c7945640…`).
+- Appena arriva il sì qui: `list_files`, versione viva come `base_version`, modo patch, solo `nets/G/net.json` e `nets/G/0.bin` … `4.bin`, nient'altro. Poi lo scrivo qui e faccio push.
+- Il contenitore non è permanente: se sparisce prima, una G rifatta è una rete sorella, non quella del 51,0% (punto B).
 
 **Chiuso il 30 dicembre, 02:30 UTC: resta W.** Tre tentativi, nessuno all'esame; `versions.json` non creato, nessun file di rete. In `STATO.md` l'ostacolo più probabile con le prove (la rete gioca la mossa del pianificatore una volta su sei, comunque la si allena) e una sola prossima mossa: il secondo sguardo nel pianificatore (+39% a scelta cambiata nel proprio turno). Misurato poi in partita: non dimostrato, vedi sopra.
 
