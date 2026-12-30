@@ -1,5 +1,6 @@
 # Piani per incrocio, gruppo 1
 
+- **Lontano, turns=2, parte 6 di 7**: finita, `misure/notte/lontano-2-6.jsonl.gz`, 48 righe su 48, 0 errori, 20 minuti, rete G, `scored` a 1035078, b 350735. Risultati non guardati.
 - **Lontano, turns=3, parte 6 di 7**: finita, `misure/notte/lontano-3-6.jsonl.gz`, 48 righe su 48, 0 errori, 33 minuti, rete G, `scored` a 1845962, b 370553. Risultati non guardati.
 - **Lontano (turns=3, poi 2, poi 5), parte 6 di 7**: partita alle 15:11 UTC, rete G (dd45d5e90defcce2). Risultati non guardati.
 - **Sei DON!! contro ST10-002, parte 6 di 7**: fermata su richiesta (superata), righe tenute da parte e non contate.
