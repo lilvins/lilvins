@@ -27,7 +27,7 @@ load = lambda p: json.load(open(p))
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 FIELD = load(LAB + "/field.json"); BOOK = load(LAB + "/tactics.json")["tactics"]
 PLANS = load(HERE + "/plans.json") if os.path.exists(HERE + "/plans.json") else {} # what matchup.py found, Leader by Leader
-PILOT = os.environ.get("PILOT", "ways=16,second=3,third=6,worlds=4") # like the site's sparring at its highest level (LEVEL4 in page/bot-worker.ts), as the user wants; the pilot that won the challenge of the 100 thinks 2.3 times longer and an hour of world would no longer fit in an hour (SFIDA-MODELLI.md); the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the quick ones of the trials by the network alone
+PILOT = os.environ.get("PILOT", "ways=16,second=3,third=6,worlds=4") # like the site's sparring at its highest level (LEVEL4 in page/bot-worker.ts), as the user wants; the pilot that won the challenge of the 100 thinks 2.3 times longer and an hour of world would no longer fit in an hour (SFIDA-MODELLI.md); the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the trials of the groups too, since the evening of 30 December 2026
 NETS = load(HERE + "/nets.json") if os.path.exists(HERE + "/nets.json") else {} # networks of their own: name -> {leaders, bots, weights}. Their folders are $NETS/NAME, taken from nets/NAME/ of the site (rete.py unpack)
 def own_net(b):
     """The folder of the network this bot plays with, None for the common one. A network that should be there and is not stops the world: nobody plays with the wrong one unnoticed."""
@@ -202,13 +202,14 @@ class World:
         aim = next((k for p in new["tactics"] if str(p) not in had for k in [BOOK.get(p, {}) if isinstance(p, str) else p] if (k.get("when") or {}).get("foe")), {}); die = aim.get("start"); foes = [x for x in self.bots if x["leader"] == (aim.get("when") or {}).get("foe") and x["id"] != b["id"]]
         for i, f in enumerate([self.r.choice(foes) for _ in range(n)] if foes else self.rivals(n)):
             if f["id"] == b["id"]: f = self.bots[(self.bots.index(f) + 1) % len(self.bots)]
-            for w, me in (("0", old), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=int(w == "1" and die == "second") if die and foes else i % 2, lean=True))
+            for w, me in (("0", old), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=int(w == "1" and die == "second") if die and foes else i % 2, lean=True, pilot=PILOT))
         won = [0.5 if m["won"] is None else 1 - m["won"] for m in self.bench.play(jobs)]
         return [won[2 * i + 1] - won[2 * i] for i in range(n)]
-    CONFIRM = 240 # pairs of matches; fixed on 29 December 2026, before the first confirmation was played
+    # The trials are played by the strongest bot as every other match (the user's rule, 30 December 2026). It plans whole turns: about 300 matches an hour on four cores, dozens of times slower than the network alone, so there are fewer of them and an idea grows over several rounds
+    PAIRS, HOURLY, CONFIRM = 30, 45, 120 # pairs of matches: one trial, all the trials of an hour of the world, a confirmation; fixed before the first was played
     def confirm(self, b, i, new, name, old=None):
         """A first measure that looks good may be luck: with a dozen trials a round, some are. The idea is played again on new shuffles, which count alone from here on. It is good only if their whole 95% interval is above zero."""
-        d = self.trial(b, new, self.CONFIRM, name, old); i["n"], i["sum"], i["sq"] = len(d), sum(d), sum(x * x for x in d); m, low, high = self.span(i); i["looks"] = 1; i["sure"] = low > 0
+        d = self.trial(b, new, self.CONFIRM, name, old); self.room = self.__dict__.get("room", 0) - self.CONFIRM; i["pilot"] = PILOT; i["n"], i["sum"], i["sq"] = len(d), sum(d), sum(x * x for x in d); m, low, high = self.span(i); i["looks"] = 1; i["sure"] = low > 0
         i["state"] = "buona" if low > 0 else "smentita" if high < 0 else "aperta"; return d
     def recheck(self):
         """Ideas called good before there was a confirmation."""
@@ -221,12 +222,16 @@ class World:
             data = dict(games=2 * i["n"], diff=round(100 * m, 1), low=round(100 * low, 1), high=round(100 * high, 1))
             self.fact(T, "conferma", [b["id"]], "g:" + self.home[b["id"]]["id"] if b["id"] in self.home else "mercato", leader=i["leader"], change=i["change"], plan=i["plan"], state=i["state"], **data)
             self.later.append([T, "idea", dict({k: i[k] for k in ("id", "leader", "change", "plan", "why", "source", "by", "state")}, last=T, **data)])
+    def going(self, b):
+        """An idea for its Leader that looks good so far and has too few matches to say: it goes on before anything new is begun."""
+        return next((i for i in sorted(self.ideas, key=lambda i: -i["n"]) if i["leader"] == b["leader"] and i["state"] == "aperta" and i.get("pilot") == PILOT and 0 < i["n"] < 180 and i["sum"] > 0 and b["id"] not in i["holders"] and (i["change"] is None or changed(b["cards"], i["change"])) and (i["plan"] is None or i["plan"] not in b["plans"])), None)
     def think(self, b):
         """What this bot would like to try: something asked in the chat, an idea of somebody else with the same Leader, a change seen in a real list, a plan."""
         r = self.r; mine = b["cards"]; seen = {i["id"] for i in self.ideas if b["id"] in i["tried"] and i["state"] != "aperta"}
         for a in self.asks:
             if a["who"] == b["id"] and a.get("plan") in b["plans"] and self.proven(b, a["plan"]): self.asks.remove(a); break # it plays that way already: the two sides of the trial would be the same bot
             if a["who"] == b["id"]: self.asks.remove(a); return self.idea(b, a.get("change"), a.get("plan"), a.get("why"), "chiesto in chat")
+        if i := self.going(b): return i
         for i in sorted(self.ideas, key=lambda i: -i["sum"]):
             if i["leader"] == b["leader"] and i["id"] not in seen and i["state"] in ("aperta", "buona") and i["n"] and b["id"] not in i["holders"] and (i["change"] is None or changed(mine, i["change"])) and (i["plan"] is None or i["plan"] not in b["plans"]) and r.random() < 0.6: return i
         plans = [k for k, t in BOOK.items() if k not in b["plans"] and (t.get("when") or {}).get("leader") in (None, b["leader"]) and not t.get("off")]
@@ -253,21 +258,19 @@ class World:
         if i["n"] < 2: return 0.0, -1.0, 1.0
         m = i["sum"] / i["n"]; h = 1.96 * math.sqrt(max(i["sq"] / i["n"] - m * m, 0) / (i["n"] - 1)); return m, m - h, m + h
     def session(self, t, g):
-        """Some members of a group meet, try one idea with many quick matches and show a few of them."""
+        """Some members of a group meet, try one idea with some matches and show a few of them."""
         here = [self.by[m] for m in g["members"] if self.by[m]["busy"] <= t + 8 * MIN and self.online(self.by[m], t)] # those who are about to finish a match are waited for
         if len(here) < 2: return False
         # who asked for something in the chat goes first: they used to wait for days
-        asked = {x["who"] for x in self.asks}; here.sort(key=lambda b: (b["id"] not in asked, b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0]; i = self.think(b)
+        asked = {x["who"] for x in self.asks}; here.sort(key=lambda b: (b["id"] not in asked, not self.going(b), b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0]; i = self.think(b)
         if not i: return False
         if BOOK.get(i["plan"], {}).get("start") and i["n"] and not i["sq"]: i.update(n=0, sum=0.0, looks=0) # looked at before 30 December 2026 with the seat given: those matches measured nothing
+        if i.get("pilot") != PILOT: i.update(n=0, sum=0.0, sq=0.0, looks=0, pilot=PILOT, sure=bool(i["plan"] and i.get("sure"))) # measured with the network alone, which is another player: it starts again
         cards = changed(b["cards"], i["change"]) if i["change"] else b["cards"]; plans = b["plans"] + [i["plan"]] if i["plan"] else b["plans"]
         if cards is None or (i["change"] and self.bench.legal(b["leader"], cards)): i["state"] = "impossibile"; return False
-        T = "t" + secrets.token_hex(4); new = self.side(b, cards, plans, i["plan"]); d = self.trial(b, new, 30, f"{T}a"); quick = sum(d) / len(d); fresh = []
-        # the first look only decides whether it is worth going on; what counts is measured on new shuffles
-        if quick > -0.05 or i["n"]: fresh = self.trial(b, new, 120, f"{T}b")
+        T = "t" + secrets.token_hex(4); new = self.side(b, cards, plans, i["plan"]); self.room -= self.PAIRS; fresh = self.trial(b, new, self.PAIRS, f"{T}b")
         i["n"] += len(fresh); i["sum"] += sum(fresh); i["sq"] += sum(x * x for x in fresh); i["tried"].append(b["id"]); m, low, high = self.span(i)
-        if fresh: look = fresh
-        else: look = d
+        look = fresh
         sm = sum(look) / len(look); sh = 1.96 * float(np.std(look, ddof=1)) / math.sqrt(len(look)); looks = i["looks"] = i.get("looks", 0) + 1; z = {1: 1.0, 2: 1.15, 3: 1.25}.get(looks, 1.35) # looking again and again finds good news by chance: the bar rises
         half = (high - low) / 2; good = fresh and m - z * half > 0; bad = not fresh or (i["n"] >= 360 and high < 0.03) or high < 0
         if good and not i.get("sure"):
@@ -277,7 +280,7 @@ class World:
         # the matches to watch are played later, together with the ranked ones of these minutes: each has its place in time before it is known how long the one before lasts
         foes = [who[1 + k % (len(who) - 1)] for k in range(self.r.choice([1, 2, 2, 3]))]; jobs = [dict(id=self.seed(at + k * 8 * MIN), a=new, b=self.side(p), pilot=PILOT) for k, p in enumerate(foes)]
         for x in who: x["busy"] = at + len(foes) * 8 * MIN; x["queue"] = None
-        g["next"] = t + self.r.randint(150, 330) * MIN; self.wait.append((jobs, lambda got: self.finish(g, b, i, who, foes, jobs, got, new, cards, plans, T, start, at, look, sm, sh, m, low, high, fresh, verdict))); return True
+        g["next"] = t + self.r.randint(*((40, 90) if verdict == "incerta" and self.going(b) is i else (150, 330))) * MIN; self.wait.append((jobs, lambda got: self.finish(g, b, i, who, foes, jobs, got, new, cards, plans, T, start, at, look, sm, sh, m, low, high, fresh, verdict))); return True
     def finish(self, g, b, i, who, foes, jobs, got, new, cards, plans, T, start, at, look, sm, sh, m, low, high, fresh, verdict):
         """The group's matches are shown one after the other, then it draws its conclusions."""
         names = []
@@ -291,7 +294,7 @@ class World:
         self.fact(start, "si comincia a provare", [x["id"] for x in who], "g:" + g["id"], test=T, leader=b["leader"], change=i["change"], plan=i["plan"], source=i["source"], why=i["why"], first=i["by"])
         self.fact(at, "esito della prova", [x["id"] for x in who], "g:" + g["id"], test=T, leader=b["leader"], change=i["change"], plan=i["plan"], verdict=verdict, games=2 * len(look), diff=round(100 * sm, 1), low=round(100 * (sm - sh), 1), high=round(100 * (sm + sh), 1), all=self.tests[T]["all"])
         self.later.append([at, "idea", dict({k: i[k] for k in ("id", "leader", "change", "plan", "why", "source", "by", "state")}, games=2 * i["n"], diff=round(100 * m, 1), low=round(100 * low, 1), high=round(100 * high, 1), last=at)])
-        if verdict == "tenuta" or (verdict == "incerta" and m > 0.02 and b["role"] == "deckbuilder"): self.adopt(at, b, i, cards, plans, T, None)
+        if verdict == "tenuta" or (verdict == "incerta" and i["n"] >= 120 and m > 0.02 and b["role"] == "deckbuilder"): self.adopt(at, b, i, cards, plans, T, None)
     def adopt(self, t, b, i, cards, plans, test, taught):
         if b["id"] in i["holders"]: return
         i["holders"].append(b["id"]); old = b["decks"][-1]
@@ -343,15 +346,16 @@ class World:
         """Minute by minute: finished players rest, meet a group or look for a ranked match."""
         soon = [self.home[i]["id"] for i in {x["who"]: 0 for x in self.asks} if i in self.home]; soon = [g for g in self.groups if g["id"] in soon]; self.r.shuffle(soon)
         for g in soon[:4]: g["next"] = min(g["next"], self.until + self.r.randint(5, 30) * MIN) # what somebody asked for in the chat is tried before long
-        t = self.until; self.around = []; self.wait = []; left = QUOTA; ahead = 3 if FIT else 4 # no match is shorter than this many minutes, so those that start within it can be played together
+        t = self.until; self.room = min(self.__dict__.get("room", 0), 0) + self.HOURLY * (end - t) // HOUR; self.around = []; self.wait = []; # a confirmation is paid back by the trials after it
+        left = QUOTA; ahead = 3 if FIT else 4 # no match is shorter than this many minutes, so those that start within it can be played together
         while t < end:
             todo = []
             for m in range(t, min(t + ahead * MIN, end), MIN):
                 self.now = m
                 if self.next and m >= self.next["at"]: self.cup(m)
                 if self.next and 0 <= self.next["at"] - m - 24 * HOUR < MIN: self.fact(m, "coppa annunciata", [self.r.choice(self.groups)["captain"]], "tornei", title=self.next["title"], when=self.next["at"], cup=self.next["id"]); self.cups[self.next["id"]] = dict(v=1, id=self.next["id"], title=self.next["title"], at=m, start=self.next["at"], end=None, entries=[], rounds=[], champion=None)
-                ready = [g for g in self.groups if g["next"] <= m]; self.r.shuffle(ready)
-                for g in [] if QUOTA else ready[:1]:
+                ready = [g for g in self.groups if g["next"] <= m]; self.r.shuffle(ready); wants = {x["who"] for x in self.asks}; ready.sort(key=lambda g: not any(m in wants or self.going(self.by[m]) for m in g["members"]))
+                for g in [] if QUOTA or self.room < self.PAIRS else ready[:1]:
                     if not self.session(m, g): g["next"] = m + 20 * MIN
                 if m % (10 * MIN) < MIN: self.spread(m)
                 for a, b in self.pairs(m): a["busy"] = b["busy"] = m + ahead * MIN; todo.append((m, a, b)) # until the match says how long it lasts
