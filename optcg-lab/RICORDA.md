@@ -6,4 +6,6 @@
 
 **Opzione separata.** Il 29 dicembre il bot che ricordava anche il fondo del mazzo aveva perso (46,4%), e la memoria era stata spenta tutta, con dentro le poche carte della mano che già ricordava. `recall=2` ricorda solo la mano avversaria. Spenta, le partite sono identiche a prima.
 
-**Criterio, scritto prima di giocare.** Il bot dello sparring (`ways=16,second=3,third=6,worlds=4`) con `recall=2` contro lo stesso senza (`misure/notte/ricorda.spec.json`): 2.400 partite nuove a blocchi di 4, metà da primo, contate una volta sola. Entra se vince almeno il 51%. Tra 50 e 51 resta spenta e si riprova insieme alla prossima rete. Sotto 50 si cerca il perché prima di riprovare. Seme estratto alla partenza, dopo l'esame del guardare lontano, che occupa tutte le macchine.
+**Criterio, scritto prima di giocare.** Il bot dello sparring (`ways=16,second=3,third=6,worlds=4`) con `recall=2` contro lo stesso senza (`misure/notte/ricorda.spec.json`): 2.400 partite nuove a blocchi di 4, metà da primo, contate una volta sola. Entra se vince almeno il 51%. Tra 50 e 51 resta spenta e si riprova insieme alla prossima rete. Sotto 50 si cerca il perché prima di riprovare. Seme estratto alla partenza (30 dicembre 2026, 21:55 UTC): `ricorda-57ab2c822b11`, sei parti, una per macchina.
+
+`NET=RETE_G python3 sfida.py run misure/notte/ricorda.spec.json 2400 ricorda-57ab2c822b11 CARTELLA P/6`
