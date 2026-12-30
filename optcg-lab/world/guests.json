@@ -1,6 +1,6 @@
 {"bots": [
   {"id": "g01", "name": "Ponente", "leader": "EB05-010", "list": 1, "style": "aggressivo", "tactics": ["face"], "trust": 0.4, "level": "forte"},
-  {"id": "g02", "name": "Grecale", "leader": "OP18-079", "list": 1, "style": "istintivo", "tactics": [], "level": "forte"},
+  {"id": "g02", "name": "Grecale", "leader": "OP18-079", "list": 1, "style": "istintivo", "tactics": ["big-079-042"], "level": "forte"},
   {"id": "g03", "name": "Vedetta", "leader": "OP14-001", "list": 1, "style": "controllo", "tactics": ["board"], "trust": 0.4, "level": "forte"},
   {"id": "g04", "name": "Stiva", "leader": "OP18-060", "list": 2, "style": "muro", "tactics": ["guard-life"], "trust": 0.4, "level": "forte"},
   {"id": "g05", "name": "Argano", "leader": "OP13-001", "list": 2, "style": "incassatore", "tactics": ["take-life"], "level": "medio"},

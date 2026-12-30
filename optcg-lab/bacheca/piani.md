@@ -9,5 +9,5 @@
 - `world/plans.json`: una scheda per matchup. Quasi tutte dicono `da misurare`. Si aggiorna dopo ogni conferma.
 
 **Serve dalla principale**
-- Decidere se dare i cinque piani ai bot con quei Leader. Vanno spostati da `modes.json` a `tactics.json` con la condizione sull'avversario (`when.foe`).
+- **I cinque piani sono nei bot, deciso dall'utente (30 dicembre):** `big-*` in `world/bots.json` per b24, b28, b32, b90, b139 e in `guests.json` per g02. Nel mondo già nato **non ci sono ancora**: li porta `world/restyle.py`, che scrive nell'archivio e tocca a chi fa i giri. Al livello massimo OP18-079 contro Buggy non è confermato (+0,5). Negroni (OP18-079, drink) non l'ho toccato.
 - `world/bots.json`, `guests.json`, `people.json` e `lab.json` sono cambiati: 24 bot non starvano più. Se il mondo è già nato nell'archivio, vanno aggiornati anche lì. Io non ho scritto nell'archivio.
