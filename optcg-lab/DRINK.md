@@ -37,3 +37,36 @@ Scritte dopo un solo setaccio: la lista più vicina alla media di ognuno dei 108
 2. **Prova col pilota del mondo** (piani di turno, livello massimo) sulle poche liste rimaste.
 3. **Conferma**: al massimo 5 mazzi, Leader diversi, lista bloccata, seme estratto al momento, una volta sola, 160 partite a testa col pilota del mondo contro lo stesso campo. Un mazzo **regge** se il suo intervallo, corretto per il numero di mazzi (Bonferroni), sta tutto sopra il 50%. Si iscrivono i migliori 4 anche se non reggono tutti, dicendolo.
 4. Si riporta anche chi va peggio del previsto.
+
+## Risultati delle prove (30 dicembre 2026)
+
+**Setaccio, sola rete.** 108 Leader, poi 166 liste del campo e 460 varianti mie: circa 27.000 partite. Serve a scartare, non a dire quanto è forte un mazzo.
+
+**Prova col pilota del mondo**, 40 partite a lista contro i primi 32, stesse mescolate (intervallo al 95%, non corretto per le 8 liste):
+
+| Lista | Vinte |
+|---|---|
+| Enel OP05-098, mia | 65,8% [50,7–80,9] |
+| Rocks OP17-039, la lista migliore della maratona | 63,2% [48,5–77,8] |
+| Spandam OP18-079, mia | 60,0% [40,4–79,6] |
+| Buggy OP09-042, la lista che ha vinto la maratona | 55,3% [37,1–73,5] |
+| Bonney EB04-001 | 47,5% [34,2–60,8] |
+| Sabo OP13-004 | 45,0% [29,3–60,7] |
+| Robin EB05-010 | 45,0% [29,3–60,7] |
+| Luffy OP13-001, mia | 37,5% [20,3–54,7] |
+
+I numeri sono stati letti a 317 partite su 320: ultime tre escluse dalla tabella, la scelta non dipende da quelle.
+
+**Che cosa è andato peggio del previsto**
+- **Hancock EB05-028, l'idea su cui contavo di più, non funziona.** Mani da 9 carte se ne vedono tante, eppure ogni copia ha tolto circa un punto in Rocks e in Crocodile.
+- Crocodile, Linlin e Hancock OP14-041 non sono mai stati vicini al 50%.
+- Luffy OP13-001 è buono con la sola rete e il peggiore col pilota vero.
+- Bonney, Sabo e Robin battono qualche Leader in alto, ma perdono con gli altri.
+
+**I quattro iscritti** (`world/drink.json`)
+- **Negroni**, Spandam: senza Buster Call e Vice Ammiragli, quattro Fukurou e quattro Linlin.
+- **Spritz**, Enel: senza Gecko Moria, con quattro Franky OP07-107 e tre Pudding evento.
+- **Daiquiri**, Rocks: quattro Kaido e quattro Streusen al posto di Captain John e Hancock. Con la sola rete +5 sulla lista della maratona, non dimostrato. È un ritocco di un mazzo già in alto, non un'idea nuova.
+- **Mojito**, Buggy: due bloccanti da 4 completi e tre Buggy da 10. Con la sola rete pari alla lista che ha vinto la maratona (+0,8 [−5,7, +7,3]).
+
+**Cambio al criterio.** L'utente ha chiesto di non aspettare: i quattro si iscrivono prima della conferma, che era comunque un voto sulla forza e non un filtro. La conferma da 160 partite a testa si fa lo stesso, su queste liste bloccate e un seme nuovo.
