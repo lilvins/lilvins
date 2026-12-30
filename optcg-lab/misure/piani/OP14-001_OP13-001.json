@@ -759,9 +759,95 @@
    }
   }
  ],
+ "both": {
+  "plan": "newgate-scontato / oggi",
+  "theirs": "oggi / oggi",
+  "entries": [
+   {
+    "say": "newgate-scontato",
+    "source": "piani",
+    "when": {
+     "leader": "OP14-001",
+     "foe": "OP13-001",
+     "theirs": {
+      "power": 10000
+     },
+     "second": false
+    },
+    "lean": {
+     "put:OP17-005": 14
+    }
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "newgate-scontato / oggi",
+    "n": 400,
+    "diff": -0.2,
+    "low": -1.1,
+    "high": 0.6,
+    "first": -0.5,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "pulire-presto / oggi",
+    "n": 400,
+    "diff": 0.8,
+    "low": -0.3,
+    "high": 1.8,
+    "first": 1.5,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "newgate-scontato / oggi",
+    "n": 400,
+    "diff": 0.2,
+    "low": -0.6,
+    "high": 1.1,
+    "first": 0.5,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "pulire-presto / oggi",
+    "n": 400,
+    "diff": -0.2,
+    "low": -1.1,
+    "high": 0.6,
+    "first": -0.5,
+    "second": 0.0
+   }
+  ],
+  "confirm": {
+   "name": "newgate-scontato / oggi",
+   "n": 1000,
+   "diff": 0.1,
+   "low": -0.4,
+   "high": 0.6,
+   "p": 0.706,
+   "first": 0.2,
+   "second": 0.0,
+   "enters": []
+  },
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 9.2,
+   "low": 5.2,
+   "high": 13.2,
+   "first": 64.4,
+   "second": 55.2
+  }
+ },
  "seeds": {
   "base": "a703bd5f1ec9c126",
   "conferma": "9fe58b85ba10c3cd",
+  "confermag": "986f6bb3a94daf4e",
+  "giro2": "8e604727a0015ba1",
+  "giro3": "0b9c5a347bffda1d",
   "prova": "23ecbb65febcc744"
  },
  "rules": "cda6b02",

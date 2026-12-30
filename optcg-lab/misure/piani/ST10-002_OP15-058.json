@@ -815,9 +815,86 @@
    }
   }
  ],
+ "both": {
+  "plan": "muro / muro",
+  "theirs": "oggi / oggi",
+  "entries": [
+   {
+    "say": "muro",
+    "source": "piani",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP15-058",
+     "turnMax": 9,
+     "second": false
+    },
+    "lean": {
+     "guard": 4
+    }
+   },
+   {
+    "say": "muro",
+    "source": "piani",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP15-058",
+     "turnMax": 9,
+     "second": true
+    },
+    "lean": {
+     "guard": 4
+    }
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "muro / muro",
+    "n": 400,
+    "diff": 0.2,
+    "low": -3.0,
+    "high": 3.5,
+    "first": 3.5,
+    "second": -3.0
+   },
+   {
+    "round": 3,
+    "name": "muro / muro",
+    "n": 400,
+    "diff": 2.5,
+    "low": -0.6,
+    "high": 5.6,
+    "first": 1.0,
+    "second": 4.0
+   }
+  ],
+  "confirm": {
+   "name": "muro / muro",
+   "n": 1000,
+   "diff": 0.4,
+   "low": -1.5,
+   "high": 2.3,
+   "p": 0.677,
+   "first": 1.6,
+   "second": -0.8,
+   "enters": []
+  },
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 12.6,
+   "low": 8.5,
+   "high": 16.7,
+   "first": 50.7,
+   "second": 38.1
+  }
+ },
  "seeds": {
   "base": "19c8f701e8493df5",
   "conferma": "2831a24fcbaa8f43",
+  "confermag": "543060bcb4304397",
+  "giro2": "6e7939cfc1a469f9",
+  "giro3": "a9bcf2350c63644a",
   "prova": "83694467c06984e2"
  },
  "rules": "cda6b02",

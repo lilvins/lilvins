@@ -740,7 +740,8 @@
    "high": 0.9,
    "p": 0.307,
    "first": -2.0,
-   "second": 0.0
+   "second": 0.0,
+   "enters": []
   },
   "start": {
    "go": "same",

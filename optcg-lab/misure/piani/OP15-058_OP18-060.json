@@ -783,9 +783,83 @@
    }
   }
  ],
+ "both": {
+  "plan": "tieni-enel / oggi",
+  "theirs": "oggi / oggi",
+  "entries": [
+   {
+    "say": "tieni-enel",
+    "source": "piani",
+    "when": {
+     "leader": "OP15-058",
+     "foe": "OP18-060",
+     "turnMax": 2,
+     "second": false
+    },
+    "keep": [
+     "OP15-118"
+    ],
+    "lean": {}
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "enel-subito / enel-subito",
+    "n": 400,
+    "diff": -2.0,
+    "low": -4.5,
+    "high": 0.5,
+    "first": -2.0,
+    "second": -2.0
+   },
+   {
+    "round": 2,
+    "name": "holly-ohm / non-uccidere",
+    "n": 400,
+    "diff": -2.0,
+    "low": -4.8,
+    "high": 0.8,
+    "first": -1.0,
+    "second": -3.0
+   },
+   {
+    "round": 2,
+    "name": "tieni-enel / holly-ohm",
+    "n": 400,
+    "diff": 0.0,
+    "low": -2.1,
+    "high": 2.1,
+    "first": 0.5,
+    "second": -0.5
+   }
+  ],
+  "confirm": {
+   "name": "tieni-enel / oggi",
+   "n": 1000,
+   "diff": -0.6,
+   "low": -1.8,
+   "high": 0.6,
+   "p": 0.33,
+   "first": -1.2,
+   "second": 0.0,
+   "enters": []
+  },
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 24.1,
+   "low": 20.2,
+   "high": 28.0,
+   "first": 51.3,
+   "second": 27.2
+  }
+ },
  "seeds": {
   "base": "cdffc90790ad4b96",
   "conferma": "3ebab661cd5da600",
+  "confermag": "e074b0aad802d285",
+  "giro2": "f5946fc56d559ab7",
   "prova": "68c893d1417abec1"
  },
  "rules": "cda6b02",

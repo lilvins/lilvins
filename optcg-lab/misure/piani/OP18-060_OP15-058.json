@@ -265,7 +265,7 @@
  "second": {
   "curves": [
    {
-    "say": "gioco di oggi. turno 2: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084), poi Cerberus (OP18-085); turno 4: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 6: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 8: Saint Shamrock (OP18-119), poi Saint Killingham (OP18-083), poi Sleeptids (OP18-093); turno 10: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064), poi Sleeptids (OP18-093); turno 12: Sleeptids (OP18-093), poi Saint Killingham (OP18-064), poi Saint Killingham (OP18-083)",
+    "say": "gioco di oggi. turno 2: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084), poi Cerberus (OP18-085); turno 4: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 6: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 8: Saint Shamrock (OP18-119), poi Saint Killingham (OP18-083), poi Sleeptids (OP18-093); turno 10: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064), poi Saint Killingham (OP18-083); turno 12: Sleeptids (OP18-093), poi Saint Killingham (OP18-064), poi Saint Killingham (OP18-083)",
     "plan": [
      {
       "say": "gioco di oggi",
@@ -344,7 +344,7 @@
       "lean": {
        "put:OP18-065": 12,
        "put:OP18-064": 9,
-       "put:OP18-093": 6
+       "put:OP18-083": 6
       }
      },
      {
@@ -816,9 +816,68 @@
    }
   }
  ],
+ "both": {
+  "plan": "oggi / oggi",
+  "theirs": "tieni-enel / oggi",
+  "entries": [],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "cerca-OP18-084-primo / oggi",
+    "n": 400,
+    "diff": -1.8,
+    "low": -4.1,
+    "high": 0.6,
+    "first": -3.5,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "muro / oggi",
+    "n": 400,
+    "diff": -0.2,
+    "low": -2.5,
+    "high": 2.0,
+    "first": -0.5,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "cerca-OP18-084-primo / oggi",
+    "n": 400,
+    "diff": -0.2,
+    "low": -3.3,
+    "high": 2.8,
+    "first": -0.5,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "muro / oggi",
+    "n": 400,
+    "diff": -2.5,
+    "low": -5.3,
+    "high": 0.3,
+    "first": -5.0,
+    "second": 0.0
+   }
+  ],
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 24.1,
+   "low": 20.2,
+   "high": 28.0,
+   "first": 72.8,
+   "second": 48.7
+  }
+ },
  "seeds": {
   "base": "cdffc90790ad4b96",
   "conferma": "0a45ea66f5db4c14",
+  "confermag": "a34955760c44a997",
+  "giro2": "41f0312f8dc3b5e0",
+  "giro3": "406e50d9f3853329",
   "prova": "b03ef1073e583d2c"
  },
  "rules": "cda6b02",

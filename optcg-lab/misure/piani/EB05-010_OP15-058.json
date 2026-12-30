@@ -736,8 +736,95 @@
    "lean": {}
   }
  ],
+ "both": {
+  "plan": "oggi / tieni-motore",
+  "theirs": "oggi / oggi",
+  "entries": [
+   {
+    "say": "tieni-motore",
+    "source": "piani",
+    "when": {
+     "leader": "EB05-010",
+     "foe": "OP15-058",
+     "turnMax": 2,
+     "second": true
+    },
+    "keep": [
+     "EB05-050",
+     "OP13-113",
+     "EB05-052"
+    ],
+    "lean": {}
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "oggi / tieni-motore",
+    "n": 400,
+    "diff": 0.2,
+    "low": -1.9,
+    "high": 2.4,
+    "first": 0.0,
+    "second": 0.5
+   },
+   {
+    "round": 2,
+    "name": "oggi / cerca-EB05-052-secondo",
+    "n": 400,
+    "diff": -1.8,
+    "low": -4.8,
+    "high": 1.3,
+    "first": 0.0,
+    "second": -3.5
+   },
+   {
+    "round": 3,
+    "name": "oggi / tieni-motore",
+    "n": 400,
+    "diff": 2.0,
+    "low": -0.2,
+    "high": 4.2,
+    "first": 0.0,
+    "second": 4.0
+   },
+   {
+    "round": 3,
+    "name": "oggi / cerca-EB05-052-secondo",
+    "n": 400,
+    "diff": 0.2,
+    "low": -2.8,
+    "high": 3.3,
+    "first": 0.0,
+    "second": 0.5
+   }
+  ],
+  "confirm": {
+   "name": "oggi / tieni-motore",
+   "n": 1000,
+   "diff": 0.1,
+   "low": -1.3,
+   "high": 1.5,
+   "p": 0.889,
+   "first": 0.0,
+   "second": 0.2,
+   "enters": []
+  },
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 13.1,
+   "low": 10.2,
+   "high": 16.0,
+   "first": 91.6,
+   "second": 78.5
+  }
+ },
  "seeds": {
   "conferma": "cf70f6e755b5f7b1",
+  "confermag": "c4ac8283eaf68239",
+  "giro2": "cd735e126aed83d6",
+  "giro3": "a0139965a78809bc",
   "prova": "f6c513a461928223",
   "base": "f29db4abbaa686b2"
  },

@@ -945,7 +945,58 @@
    "high": 1.1,
    "p": 0.453,
    "first": -1.6,
-   "second": 0.2
+   "second": 0.2,
+   "enters": [
+    {
+     "second": false,
+     "turn": 3,
+     "card": "OP18-061",
+     "today": 55,
+     "plan": 56
+    },
+    {
+     "second": false,
+     "turn": 5,
+     "card": "PRB02-005",
+     "today": 6,
+     "plan": 12
+    },
+    {
+     "second": true,
+     "turn": 2,
+     "card": "OP18-061",
+     "today": 51,
+     "plan": 51
+    },
+    {
+     "second": true,
+     "turn": 4,
+     "card": "OP18-031",
+     "today": 12,
+     "plan": 22
+    },
+    {
+     "second": true,
+     "turn": 6,
+     "card": "OP18-034",
+     "today": 81,
+     "plan": 81
+    },
+    {
+     "second": true,
+     "turn": 8,
+     "card": "OP18-034",
+     "today": 62,
+     "plan": 64
+    },
+    {
+     "second": true,
+     "turn": 10,
+     "card": "OP18-118",
+     "today": 12,
+     "plan": 14
+    }
+   ]
   },
   "start": {
    "go": "second",

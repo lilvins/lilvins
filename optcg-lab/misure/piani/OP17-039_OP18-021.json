@@ -253,7 +253,7 @@
     "trial": 0.5
    }
   ],
-  "say": "Kyo al turno 3, Linlin al 5, poi il pezzo più grosso. Con Shiki in campo entro il turno 7 si vince il 70%, senza il 44%: può essere anche solo una buona pescata, e forzarlo al posto di Newgate non ha reso."
+  "say": "Kyo al turno 3, Linlin al 5, poi il pezzo più grosso. Con Shiki in campo entro il turno 7 si vince il 70%, senza il 44%: può essere anche solo una buona pescata, e forzarlo al posto di Newgate non è mai stato confermato. La curva Kyo, Linlin, Shiki è quella che ha retto meglio: +4 da primo contro Franky col suo piano."
  },
  "second": {
   "curves": [
@@ -507,7 +507,7 @@
   ],
   "say": "È il lato buono. Un Personaggio da 6000 al turno 4, Newgate al 6, Shiki all'8, Rocks da 10 al 10."
  },
- "strategy": "Rocks è il mazzo che vince a partita lunga: sviluppa un pezzo più grosso ogni turno e non deve correre. Pulire il campo a tutti i costi, usare Gloriosa appena si può e scartare di continuo per le abilità in prova sono andati peggio del gioco di oggi. Da secondo, prendere i colpi finché si hanno 3 Vite sembrava utile ma non è confermato.",
+ "strategy": "Rocks è il mazzo che vince a partita lunga: sviluppa un pezzo più grosso ogni turno e non deve correre. Pulire il campo a tutti i costi, usare Gloriosa appena si può e scartare di continuo per le abilità in prova sono andati peggio del gioco di oggi. Il piano «Kyo, Linlin, Shiki da primo; da secondo prendere i colpi finché si hanno 3 Vite» è il segnale migliore del gruppo: +2,0 in conferma e +3,5 contro Franky col suo piano, in due serie separate di 1.000 partite. Resta un indizio finché non passa la correzione per il numero di prove.",
  "tried": [
   {
    "name": "shiki-presto",
@@ -853,7 +853,30 @@
    "high": 6.3,
    "p": 0.0145,
    "first": 4.0,
-   "second": 3.0
+   "second": 3.0,
+   "enters": [
+    {
+     "second": false,
+     "turn": 3,
+     "card": "OP17-045",
+     "today": 61,
+     "plan": 61
+    },
+    {
+     "second": false,
+     "turn": 5,
+     "card": "OP17-049",
+     "today": 53,
+     "plan": 53
+    },
+    {
+     "second": false,
+     "turn": 7,
+     "card": "OP17-048",
+     "today": 29,
+     "plan": 74
+    }
+   ]
   },
   "start": {
    "go": "second",
