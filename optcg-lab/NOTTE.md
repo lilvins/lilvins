@@ -250,6 +250,8 @@ Il vantaggio visto a fine turno non regge la risposta avversaria. Quasi metà (2
 
 **`calm` esce subito (15:35 UTC, nessuna partita della prova giocata).** Fermata a 65 partite, 422 posizioni: l'errore sale di 0,025 (0,005 / 0,044). L'ipotesi era sbagliata: quei DON!! dicono alla rete qualcosa di vero, in media. Sulla posizione di partenza `calm` da solo sceglie ancora Merry 10 volte su 10; `turns=2`, con e senza `calm`, sceglie Shark 10 su 10. Si prova quindi solo `turns=2`, `3` e `5`.
 
+**Conteggi, ognuno una volta sola con tutte e sette le parti, 400 partite, 0 errori.** `turns=3`: 50,7% (47,2–54,3), sotto il 51%. `turns=2`: **54,8%** (51,0–58,5), da primo 58,5%, da secondo 51,0% (18:20 UTC). `turns=5`: in corso. L'esame va alla percentuale più alta quando c'è anche quella; fino ad allora nei bot non cambia niente. Il 54,8% è il migliore di tre tentativi, quindi l'esame può dare meno.
+
 ## Rocks 10 tenuto e giocato, non usato come counter (30 dicembre, 17:20 UTC)
 
 Trovato dall'utente in una partita vinta contro un bot del mondo con `OP17-039`: al turno 10 il bot para con `OP17-118` pur avendo in mano due counter evento che bastavano, e il turno dopo aveva 10 DON!!.
