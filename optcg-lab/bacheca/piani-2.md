@@ -58,3 +58,4 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 - **N=5: completa, 48 righe**, ognuna una volta sola, 0 errori, 46 minuti, 1 lanci. `scored [2566068, 282545] chiusure [1, 1, 1, 1]`. `misure/notte/lontano-5-5.jsonl.gz`.
 
 **Partite di Spritz, giudice delle scelte, parte 5 di 7** (`school.sh 5`): partita alle 17:21 UTC, rete G (`dd45d5e90defcce2`), patch delle regole `3c2b58`.
+Completa: `misure/spritz/judge-5.jsonl.gz`, 12 partite su 12, 546 righe (534 scelte, nessuna doppia), 0 errori, nessun "ends another way", 25 minuti con `school.ts` corretto (d379fa2); nessuna riga con il difetto. Il computer è libero.
