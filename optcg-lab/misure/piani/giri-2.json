@@ -1058,5 +1058,139 @@
   },
   "best3": null,
   "final": null
+ },
+ "OP15-058/OP13-001": {
+  "round1": [
+   [
+    "mano-enel",
+    0.2
+   ],
+   [
+    "curva-enel",
+    -0.2
+   ],
+   [
+    "cerca-OP15-118-primo",
+    -0.2
+   ],
+   [
+    "holly",
+    -0.8
+   ],
+   [
+    "difendi",
+    -1.2
+   ],
+   [
+    "cerca-OP15-071-primo",
+    -2.2
+   ],
+   [
+    "pulisci",
+    -6.2
+   ],
+   [
+    "corsa",
+    -7.8
+   ]
+  ],
+  "best1": "mano-enel",
+  "round2": {
+   "theirs": "senza-robin",
+   "mine": [
+    [
+     "cerca-OP15-118-primo",
+     0.2
+    ],
+    [
+     "curva-enel",
+     -0.8
+    ],
+    [
+     "mano-enel",
+     -1.2
+    ]
+   ]
+  },
+  "best2": "cerca-OP15-118-primo",
+  "final": "cerca-OP15-118-primo"
+ },
+ "OP13-001/OP15-058": {
+  "round1": [
+   [
+    "senza-robin",
+    2.2
+   ],
+   [
+    "blocca-enel",
+    -0.2
+   ],
+   [
+    "difendi",
+    -0.8
+   ],
+   [
+    "cerca-ST31-005-secondo",
+    -1.5
+   ],
+   [
+    "zoro-roger",
+    -2.2
+   ],
+   [
+    "cerca-ST31-005-primo",
+    -2.2
+   ],
+   [
+    "cerca-ST21-003-secondo",
+    -2.5
+   ],
+   [
+    "curva-7000",
+    -2.8
+   ],
+   [
+    "corsa",
+    -5.5
+   ]
+  ],
+  "best1": "senza-robin",
+  "round2": {
+   "theirs": "mano-enel",
+   "mine": [
+    [
+     "senza-robin",
+     3.5
+    ],
+    [
+     "blocca-enel",
+     -0.5
+    ],
+    [
+     "difendi",
+     -3.2
+    ]
+   ]
+  },
+  "best2": "senza-robin",
+  "round3": {
+   "theirs": "cerca-OP15-118-primo",
+   "mine": [
+    [
+     "senza-robin",
+     0.0
+    ],
+    [
+     "difendi",
+     -0.2
+    ],
+    [
+     "blocca-enel",
+     -1.0
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
  }
 }
