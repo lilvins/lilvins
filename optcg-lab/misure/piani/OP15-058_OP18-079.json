@@ -32,7 +32,7 @@
  },
  "keep": {
   "first": "In mano vince di più con OP15-118 (+13 ±8); di meno con ST10-010 (-10 ±9).",
-  "second": "Piano: tieni solo con OP15-118. In mano vince di più con OP15-118 (+17 ±8), OP15-067 (+12 ±9); di meno con ST10-010 (-16 ±9), OP05-077 (-11 ±9)."
+  "second": "Provato, non migliora: tenere solo con OP15-118. In mano vince di più con OP15-118 (+17 ±8), OP15-067 (+12 ±9); di meno con ST10-010 (-16 ±9), OP05-077 (-11 ±9)."
  },
  "first": {
   "curves": [
@@ -52,7 +52,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Non starvare, mai: lasciare le Vite fino al turno 7 costa 30 punti, il risultato peggiore di tutte le prove. Anche correre solo sul Leader ne perde 10,5. Il dado è incerto: senza piani meglio secondo (−7,4 a chi comincia), coi piani in gioco la differenza non si vede. OP15-118 appena puoi, più di uno se arriva: cercarlo di più non aggiunge niente. Alterna Vite e Personaggi scegliendo l'attacco che passa."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Non starvare, mai: lasciare le Vite fino al turno 7 costa 30 punti, il risultato peggiore di tutte le prove. Anche correre solo sul Leader ne perde 10,5. Il dado è incerto: senza piani meglio secondo (−7,4 a chi comincia), coi piani in gioco la differenza non si vede. OP15-118 appena puoi, più di uno se arriva: cercarlo di più non aggiunge niente. Alterna Vite e Personaggi scegliendo l'attacco che passa."
  },
  "tried": [
   {
@@ -240,6 +240,7 @@
   "high": 1.9,
   "p": 0.376
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/OP15-058/OP18-079": "cf702c811ed1",

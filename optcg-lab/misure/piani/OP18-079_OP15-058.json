@@ -47,12 +47,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP13-113 (5%, vince 82%); turno 3: OP18-110 (2%, vince 60%); turno 5: EB05-051 (7%, vince 51%); turno 7: OP18-103 (5%, vince 52%); turno 9: OP18-100 (12%, vince 70%); turno 11: OP18-113 (10%, vince 76%)",
+    "say": "turno 1: OP13-113 (5%, vince 82%); turno 5: EB05-051 (7%, vince 51%); turno 7: OP18-103 (5%, vince 52%); turno 9: OP18-100 (12%, vince 70%); turno 11: OP18-113 (10%, vince 76%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Sei favorito (circa 71%). Prendere le prime Vite invece di difenderle ha dato +2,2, +3,5 e +3,2 nei tre giri, ma in conferma +1,5 con un margine che comprende lo zero: non basta per dire che funziona. OP17-109 al secondo turno, poi OP18-100, OP18-113 o OP16-119, OP17-112. Non correre solo sul Leader (−8) né solo sui Personaggi (−7,5)."
  },
  "second": {
   "curves": [
@@ -62,17 +62,17 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: OP17-095 (0%, vince 100%); turno 4: niente (18%, vince 64%); turno 6: OP18-103 (10%, vince 79%); turno 8: OP18-113 (21%, vince 88%); turno 10: OP16-119 (13%, vince 75%); turno 12: OP16-119 (15%, vince 74%)",
+    "say": "turno 4: niente (18%, vince 64%); turno 6: OP18-103 (10%, vince 79%); turno 8: OP18-113 (21%, vince 88%); turno 10: OP16-119 (13%, vince 75%); turno 12: OP16-119 (15%, vince 74%)",
     "plan": [],
     "from": "oggi"
    },
    {
-    "say": "turno 2: OP18-110 (0%, vince 0%); turno 4: OP17-109+OP18-110 (11%, vince 78%); turno 6: OP17-109 (7%, vince 74%); turno 8: OP18-100 (14%, vince 71%); turno 10: OP18-113 (11%, vince 78%); turno 12: OP18-113 (14%, vince 88%)",
+    "say": "turno 4: OP17-109+OP18-110 (11%, vince 78%); turno 6: OP17-109 (7%, vince 74%); turno 8: OP18-100 (14%, vince 71%); turno 10: OP18-113 (11%, vince 78%); turno 12: OP18-113 (14%, vince 88%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Sei favorito (circa 71%). Prendere le prime Vite invece di difenderle ha dato +2,2, +3,5 e +3,2 nei tre giri, ma in conferma +1,5 con un margine che comprende lo zero: non basta per dire che funziona. OP17-109 al secondo turno, poi OP18-100, OP18-113 o OP16-119, OP17-112. Non correre solo sul Leader (−8) né solo sui Personaggi (−7,5)."
  },
  "tried": [
   {
@@ -240,6 +240,7 @@
   "high": 4.5,
   "p": 0.326
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/OP15-058/OP18-079": "cf702c811ed1",
