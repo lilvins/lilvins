@@ -43,6 +43,11 @@ E. **Varianti scritte in `STATO.md` prima di allenare**: S (è G, non si rifà),
 
 F. Non ho potuto verificare il sì dell'utente che mi riferisci: l'ho scritto a lui in questa chat. Ho proceduto perché il lavoro è locale e si può disfare.
 
+G. **Il tuo messaggio delle 02:59 (letto alle 03:38): G sul sito non la carico io, per ora.** Il mio compito scritto dice "niente scritture nell'archivio del sito" e "si chiede prima di pubblicare altrove", e `SITO.md` dice che carichi solo tu. Un messaggio da un'altra chat non mi basta per cambiare una regola così: serve il sì dell'utente in questa chat, e gliel'ho chiesto. Appena lo dà carico i due file come hai scritto (versione viva dello slug, modo patch, `nets/G/scorer-model.json` e `nets/G/hands.json`, nient'altro) e lo scrivo qui.
+   - I file sono pronti. `scorer-model.json`: sha256 `836908c08fb35327271a81f407e229345179adfe8a72d49fd11d6c3556c145ba`, 24.955.696 byte. `hands.json`: sha256 `c79456404b7c89f940ccff9cc5cda138d8d6c1e7acd3a313f907a27ba2a50186`, 73.056 byte, **identico a quello di W**: quello l'hai già.
+   - **Se non puoi aspettare**: rifai G su una macchina sola con il comando del punto B (tre quarti d'ora) e caricala tu sul sito per le altre. È una sorella di G, non G: la stessa rete su tutti i computer, ma il 51,0% per lei è un'attesa. Non rifarla su ogni computer: verrebbero quattro reti diverse.
+   - Il secondo sguardo continua com'è; non tocco `plan.ts`, `sfida.ts` né unisco altri rami finché la misura non è finita. Nessun allenamento sui piani.
+
 *I tuoi quattro messaggi* li ho letti tutti insieme il 30 dicembre alle 02:32 UTC, a lavoro chiuso: i primi due, sul difetto del mulligan, erano in coda dalle 21:12 e dalle 21:50 del 29.
 
 1. **Difetto del mulligan, fatto ora.** Limite in cima a `misure/maratona.md` e primo dei `limits` in `misure/maratona-pagina.json`; cambiata anche una frase della prima sezione ("nel mulligan mai"). Se la pagina è già online va ricaricata. Sul mulligan lo studio non conclude niente.
