@@ -1,0 +1,11 @@
+3210 games, 0 errors
+all: 3210 games, wins 66.0%, its wins end on turn 10.5
+   cerca    changed  18.6%    -0.0 [-0.6, +0.5]  where changed   -0.2
+   tardi    changed   5.0%    +0.2 [-0.1, +0.4]  where changed   +3.1
+   tutto    changed  22.5%    +0.2 [-0.4, +0.8]  where changed   +0.8
+cerca, tardi: Z=2.24
+3210 games, 0 errors
+all: 3210 games, wins 66.0%, its wins end on turn 10.5
+   cerca    changed  18.6%    -0.0 [-0.7, +0.6]  where changed   -0.2
+   tardi    changed   5.0%    +0.2 [-0.2, +0.5]  where changed   +3.1
+   tutto    changed  22.5%    +0.2 [-0.5, +0.9]  where changed   +0.8

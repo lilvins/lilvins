@@ -103,3 +103,7 @@ Osservazione dell'utente: il mazzo vive di OP12-015 (rivela due Eventi) che cala
 - **Prova**: `starve.ts`, solo rete G, ST30-001 contro gli altri 107 Leader, 30 partite l'uno, metà da primo, seme `catena-d879ed49e34b`, piani `misure/catena.json`. `cerca`: prende OP12-015, poi ST31-001, poi il secondo Evento. `tardi`: catena anche con 6 DON!! o più. `tutto`: insieme.
 - **Domanda principale**: `tutto`. Passa se l'intervallo al 95% sta sopra lo zero. `cerca` e `tardi` si scrivono, con intervallo allargato (Z=2,24), e servono a capire quale parte conta.
 - Solo rete: se passa va riprovato col bot che pianifica i turni prima di darlo a qualcuno.
+
+**Esito (15:43 UTC): non passa.** 3.210 partite, 0 errori, contate una volta sola (`misure/catena-esito.txt`): `tutto` **+0,2 punti** (−0,4/+0,8), `cerca` −0,0 (−0,7/+0,6), `tardi` +0,2 (−0,2/+0,5). Nessun piano va ai bot.
+
+Controllo dopo, sulle 600 partite di `catena.ts` con le stesse mescolate: con `tutto` la ricerca prende OP12-015 l'84-89% delle volte invece del 44-62%, ma le catene salgono solo da 0,51 a 0,57 a partita. Quindi la prova dice che cercare così non serve; non dice quanto varrebbe fare molte più catene. Solo rete, liste dell'archivio.
