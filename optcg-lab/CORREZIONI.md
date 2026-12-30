@@ -13,6 +13,8 @@ In più un controllo che `INDAGINE.md` non aveva: lo stesso bot di oggi con un a
 
 Nota (23:15 UTC, prima dei numeri): le 120 partite si ripetono identiche solo con le regole con cui erano state giocate (patch di `186ae61`), quindi il passo 1 gira con quelle; il passo 2 con le regole di adesso. Le partite che non tornano uguali si scartano e si contano.
 
+Nota (01:20 UTC del 30 dicembre): il passo 1 è stato fermato dal limite di due ore del sistema a 67 partite su 120, nessuna a metà. Riprende da lì con le altre 53, stesso seme e stesse regole (`DONE`); il numero di partite resta quello fissato.
+
 **Passo 2, quello che decide.** Una sola sfida con `arena.ts`: il bot con tutte le correzioni passate, insieme, contro il bot di oggi. Dieci Leader, blocchi di 4, seme nuovo, 1.200 partite, nessuna sbirciata che faccia fermare prima. Passa se l'intervallo al 95% (sui blocchi) sta tutto sopra il 50%. Si misura anche quanto costa in tempo di calcolo.
 
 Se passa, si accende nel mondo per tutti i bot insieme, mai per qualcuno.
