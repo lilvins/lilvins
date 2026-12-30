@@ -23,11 +23,13 @@ def build(kit, out, *flags):
     os.makedirs(out, exist_ok=True); kit, out = map(os.path.abspath, (kit, out)); text = f"--text={kit}/printed.json"; run = lambda *a: subprocess.run([here + "/run.sh", *a], check=True)
     if "--front" not in flags:
         for d in ("weights", "art"): shutil.rmtree(f"{out}/{d}", ignore_errors=True)
-        run("page/build.ts", kit + "/net", kit + "/net.wasm", out + "/sparring.html", "--online", text, f"--art={kit}/art")
+        run("page/build.ts", kit + "/net", kit + "/net.wasm", out + "/sparring.html", "--online", text, f"--art={kit}/art", f"--nets={kit}/nets")
+        for n, x in (load(here + "/world/nets.json") if os.path.exists(here + "/world/nets.json") else {}).items(): # networks of their own: the weights must be the ones that passed the exam
+            w = base64.b64decode(load(f"{kit}/nets/{n}/scorer-model.json")["data"]); assert hashlib.sha256(w).hexdigest()[:16] == x["weights"], f"{n} in {kit}/nets is another network"; shutil.rmtree(f"{out}/nets/{n}", ignore_errors=True); subprocess.run([sys.executable, here + "/rete.py", "pack", f"{kit}/nets/{n}", f"{out}/nets/{n}"], check=True)
         m = load(kit + "/net/scorer-model.json"); m.pop("data"); save(out + "/kit/model.json", m); save(out + "/kit/hands.json", open(kit + "/net/hands.json", "rb").read()); save(out + "/kit/net.wasm", open(kit + "/net.wasm", "rb").read()); save(out + "/kit/printed.json", open(kit + "/printed.json", "rb").read())
     shutil.rmtree(out + "/cups", ignore_errors=True); shutil.copytree(kit + "/world/cups", out + "/cups"); shutil.copy(kit + "/world/world.json", out); shutil.copy(here + "/lavori.json", out); shutil.copy(here + "/tabellone.json", out); run("page/world-build.ts", out, text)
     commit = git("rev-parse", "HEAD").stdout.strip(); save(out + "/site.json", {"commit": commit, "files": facts(out)}); print(len(files(out)) + 1, "files, from", commit[:7])
-KIND = {"bot": ("weights/", "kit/"), "art": ("art/",), "world": ("world.json", "cups/"), "all": ("weights/", "kit/", "art/", "world.json", "cups/")}
+KIND = {"bot": ("weights/", "kit/"), "nets": ("nets/",), "art": ("art/",), "world": ("world.json", "cups/"), "all": ("weights/", "kit/", "art/", "world.json", "cups/")}
 def batches(site, what="all"):
     out, size = [[]], 0
     for f, (n, _) in load(site)["files"].items():
