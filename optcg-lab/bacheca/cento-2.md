@@ -10,3 +10,4 @@
 - 16:07 lontano-3 2/7 finita: 64 righe (tutte), 0 errori, 49 minuti compresa una ripresa per memoria.
 - 16:25 lontano-2 2/7 finita: 64 righe (tutte), 0 errori, 17 minuti.
 - 17:58 giudice Spritz 2/7 finito: 16 partite su 16, 780 righe, 0 errori; misure/spritz/judge-2.jsonl.gz. Riprende lontano-5.
+- 18:19 lontano-5 2/7 finita: 64 righe (tutte), 0 errori; circa 60 minuti di gioco, in tre riprese (memoria, poi pausa per Spritz).
