@@ -8,7 +8,7 @@ def plan(h, f, name, why, first={}, second={}, keep=None, keep1=None, keep2=None
     for sec, K in ((False, keep1 or keep), (True, keep2 or keep)):
         if K: add({"second": sec}, {}, keep=K)
     for sec, T in ((False, first), (True, second)):
-        for t, cards in T.items(): n = 2 * t - (not sec); add({"second": sec, "turnMin": n, "turnMax": n}, {"play:" + c: w for c, w in zip(cards, W)})
+        for t, cards in T.items(): n = 2 * t - (not sec); add({"second": sec, "turnMin": n, "turnMax": n}, {"put:" + c: w for c, w in zip(cards, W)})
     if take: add({}, {"take:" + c: 9 - i for i, c in enumerate(take)})
     for when, lean in more: add(when, lean)
     assert e, name; C.setdefault(h, {}).setdefault(f, {})[name] = {"why": why, "plan": e}
@@ -28,9 +28,9 @@ take(h, f, "Le carte in mano servono per OP17-040 e OP17-048 e per reggere il tu
 
 h, f = "ST10-002", "OP17-039"
 plan(h, f, "combo", "La partita si vince col turno doppio: OP05-119 e poi EB05-033 a 0 DON!! (pesca 3 e 4 DON!!). Cercare i due pezzi e la rampa", keep=["EB05-033", "OP05-119", "EB01-061"], take=["OP05-119", "EB05-033", "EB04-007"])
-plan(h, f, "combo-intera", "OP05-119 senza EB05-033 in mano lascia a 0 DON!! contro un campo pieno: aspettare l'altro pezzo", more=[({"lacks": ["EB05-033"]}, {"play:OP05-119": -12})])
+plan(h, f, "combo-intera", "OP05-119 senza EB05-033 in mano lascia a 0 DON!! contro un campo pieno: aspettare l'altro pezzo", more=[({"lacks": ["EB05-033"]}, {"put:OP05-119": -12})])
 plan(h, f, "rampa", "OP17-074 ed EB01-061 anticipano EB04-007 e il turno doppio di un turno", {1: ["ST31-005", "OP01-016", "EB04-002"], 2: ["OP17-074", "OP05-067"], 3: ["EB01-061", "EB04-007"], 4: ["EB04-007", "P-107"]}, {1: ["OP01-016", "ST31-005", "EB04-002"], 2: ["EB01-061", "OP17-074"], 3: ["EB04-007"], 4: ["P-107", "EB04-007"]}, keep=["EB01-061", "OP17-074"])
-plan(h, f, "rampa-combo", "Tutte e due: rampa nei primi tre turni, ricerche sui due pezzi, OP05-119 solo con EB05-033 in mano", {2: ["OP17-074", "OP05-067"], 3: ["EB01-061", "EB04-007"], 4: ["EB04-007", "P-107"]}, {2: ["EB01-061", "OP17-074"], 3: ["EB04-007"], 4: ["P-107", "EB04-007"]}, take=["OP05-119", "EB05-033", "EB04-007"], more=[({"lacks": ["EB05-033"]}, {"play:OP05-119": -12})])
+plan(h, f, "rampa-combo", "Tutte e due: rampa nei primi tre turni, ricerche sui due pezzi, OP05-119 solo con EB05-033 in mano", {2: ["OP17-074", "OP05-067"], 3: ["EB01-061", "EB04-007"], 4: ["EB04-007", "P-107"]}, {2: ["EB01-061", "OP17-074"], 3: ["EB04-007"], 4: ["P-107", "EB04-007"]}, take=["OP05-119", "EB05-033", "EB04-007"], more=[({"lacks": ["EB05-033"]}, {"put:OP05-119": -12})])
 guard(h, f, "Più tempo ha, più vince: difendere le Vite per arrivare a 10 DON!!")
 clean(h, f, "Senza OP17-040 e OP17-049 in campo Rocks non ha pescate né difesa")
 
@@ -46,7 +46,7 @@ h, f = "OP13-001", "OP17-039"
 plan(h, f, "robin", "OP18-031 si sdraia al posto di chi verrebbe rimosso (OP17-046, OP17-056) e rialza un DON!!: in mano valeva +24 da secondo e +11 da primo", {3: ["OP18-031", "OP13-027"], 4: ["OP18-034", "OP13-027"]}, {2: ["OP18-031"], 3: ["OP18-034", "OP13-027"]}, keep=["OP18-031"], take=["OP18-031", "OP18-034", "OP13-027"])
 plan(h, f, "mano-robin", "Solo la mano, per separarla dalla curva", keep=["OP18-031"], take=["OP18-031"])
 plan(h, f, "curva-franky", "ST31-005 e i cercatori, poi OP18-034 che mette OP13-027 gratis: due corpi da 7000 e 2 DON!! per difendere, poi OP18-118", {1: ["ST31-005", "EB02-017", "OP01-016"], 2: ["OP01-016", "EB02-017", "ST31-005"], 3: ["OP13-027", "OP18-031"], 4: ["OP18-034", "EB04-007"], 5: ["OP18-118", "EB04-007"]}, {1: ["EB02-017", "OP01-016", "ST31-005"], 2: ["OP18-031", "OP01-016"], 3: ["OP18-034", "OP13-027"], 4: ["EB04-007", "OP18-034"], 5: ["OP18-118", "EB04-007"]}, keep1=["OP18-034", "OP18-031"], keep2=["OP18-034", "OP18-031"], take=["OP18-034", "OP13-027", "OP18-031"])
-plan(h, f, "nami-tardi", "OP14-031 dopo il turno 7: sdraia due Personaggi e rialza 5 DON!!, cioè +10000 di difesa nel turno di Rocks", more=[({"turnMin": 7}, {"play:OP14-031": 7})])
+plan(h, f, "nami-tardi", "OP14-031 dopo il turno 7: sdraia due Personaggi e rialza 5 DON!!, cioè +10000 di difesa nel turno di Rocks", more=[({"turnMin": 7}, {"put:OP14-031": 7})])
 guard(h, f, "Il Leader difende coi DON!!: tenere le Vite costa poco e la partita lunga gli conviene")
 race(h, f, "Rocks scarta carte per difendersi: tanti attacchi al Leader gli svuotano la mano")
 
@@ -71,7 +71,7 @@ plan(h, f, "sanji-pudding", "EB02-035 al terzo turno (costo 5, 7000) valeva +27 
 plan(h, f, "mano-sanji", "Solo mano e ricerche, per separarle dalla curva", keep=["EB02-035", "OP18-027"], take=["EB02-035", "OP18-027", "OP18-034"])
 plan(h, f, "curva-27", "OP18-027 rialza 2 DON!! e OP18-034 porta un altro corpo: due Personaggi per turno, uno in più dei due che OP18-064 può fermare", {2: ["OP18-061", "EB02-017"], 3: ["EB02-035", "OP18-027"], 4: ["OP18-034", "OP18-027"], 5: ["OP18-034", "OP18-027"]}, {2: ["OP18-061", "EB02-017"], 3: ["OP18-034", "OP18-027"], 4: ["OP18-034", "OP18-027"], 5: ["OP18-027", "OP18-034"]})
 race(h, f, "I suoi Personaggi tornano dal cimitero e fanno pescare il Leader: batterli non serve, meglio le Vite")
-plan(h, f, "squalo", "OP18-076 presto: +1000 a Leader e due Personaggi annulla un attacco da 6000 per turno", more=[({"turnMax": 8}, {"play:OP18-076": 6})])
+plan(h, f, "squalo", "OP18-076 presto: +1000 a Leader e due Personaggi annulla un attacco da 6000 per turno", more=[({"turnMax": 8}, {"put:OP18-076": 6})])
 take(h, f, "Il Leader pesca con gli stage e OP09-078: tenere la mano per i counter da 3000 dopo OP18-119")
 
 h, f = "OP18-060", "OP18-021"
@@ -85,15 +85,15 @@ take(h, f, "Tenere la mano per gli scarti di OP18-083 e OP18-119, che tornano da
 h, f = "OP18-021", "EB05-010"
 plan(h, f, "sanji-pudding", "EB02-035 al terzo turno: 7000 contro i suoi 6000, valeva +18 in mano da primo", {1: ["EB02-017"], 2: ["OP18-061", "EB02-017"], 3: ["EB02-035", "OP18-027"], 4: ["OP18-034", "EB02-035"]}, {1: ["OP18-061", "EB02-017"], 2: ["OP18-031", "PRB02-005"], 3: ["OP18-034", "EB02-035"], 4: ["OP18-034", "OP18-027"]}, keep=["EB02-035", "OP18-027"], take=["EB02-035", "OP18-034", "OP18-027"])
 plan(h, f, "mano-sanji", "Solo mano e ricerche, per separarle dalla curva", keep=["EB02-035", "OP18-027"], take=["EB02-035", "OP18-027", "OP18-034"])
-plan(h, f, "luffy-6", "EB02-061 entra con rapidità, si rialza e riprende una Vita: con 3 Vite o meno chiude", more=[({"foeLifeMax": 3}, {"play:EB02-061": 8, "take:EB02-061": 6})])
+plan(h, f, "luffy-6", "EB02-061 entra con rapidità, si rialza e riprende una Vita: con 3 Vite o meno chiude", more=[({"foeLifeMax": 3}, {"put:EB02-061": 8, "take:EB02-061": 6})])
 race(h, f, "Se batto i suoi Personaggi il Leader si rimette una Vita: attaccare il Leader e lasciarli stare")
 clean(h, f, "Il contrario della corsa: la Vita la rimette una volta per turno, ma i corpi li perde")
-plan(h, f, "squalo", "OP18-076 presto contro attacchi da 6000 e 7000", more=[({"turnMax": 8}, {"play:OP18-076": 6})])
+plan(h, f, "squalo", "OP18-076 presto contro attacchi da 6000 e 7000", more=[({"turnMax": 8}, {"put:OP18-076": 6})])
 
 h, f = "EB05-010", "OP18-021"
 plan(h, f, "gloriosa", "EB05-052 da 6000 salva una Vita quando serve: da secondo in mano valeva +17. Da primo EB05-055", {2: ["OP17-109", "OP13-113"], 3: ["EB05-055", "EB05-052"], 4: ["EB05-016", "EB05-055"]}, {1: ["OP13-113", "EB05-050"], 2: ["EB05-052", "OP17-109"], 3: ["EB05-016", "EB05-055"]}, keep1=["EB05-055", "EB05-052"], keep2=["EB05-052"])
 plan(h, f, "robin-nami", "EB05-016 porta EB05-055 gratis: due corpi da 6000 e una Vita nello stesso turno", {2: ["OP17-109"], 3: ["EB05-052", "EB05-055"], 4: ["EB05-016", "OP13-031"]}, {2: ["EB05-052", "OP17-109"], 3: ["EB05-016", "OP13-031", "EB05-055"]}, keep=["EB05-016", "EB05-055", "EB05-052"], take=["EB05-016", "EB05-055"])
-plan(h, f, "shanks", "OP17-022 appena si arriva a 10 DON!!: sdraia tutto e attacca subito; OP17-114 al suo posto vinceva poco", more=[({"turnMin": 10}, {"play:OP17-022": 9, "play:OP17-114": -3}), ({}, {"take:OP17-022": 5})])
+plan(h, f, "shanks", "OP17-022 appena si arriva a 10 DON!!: sdraia tutto e attacca subito; OP17-114 al suo posto vinceva poco", more=[({"turnMin": 10}, {"put:OP17-022": 9, "put:OP17-114": -3}), ({}, {"take:OP17-022": 5})])
 race(h, f, "Franky pesca ogni turno: la partita lunga è sua")
 take(h, f, "Con 2 Vite o meno le mie Trigger giocano Personaggi gratis: farsi prendere le prime")
 clean(h, f, "I suoi 7000 attaccano due volte coi suoi stage: tolti dal campo gli stage non servono")

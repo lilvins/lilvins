@@ -41,7 +41,7 @@
        "turnMax": 1
       },
       "lean": {
-       "play:OP17-050": 12
+       "put:OP17-050": 12
       }
      },
      {
@@ -55,9 +55,9 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-054": 9,
-       "play:OP17-052": 6
+       "put:OP17-045": 12,
+       "put:OP17-054": 9,
+       "put:OP17-052": 6
       }
      },
      {
@@ -71,9 +71,9 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP17-049": 12,
-       "play:OP17-046": 9,
-       "play:OP17-042": 6
+       "put:OP17-049": 12,
+       "put:OP17-046": 9,
+       "put:OP17-042": 6
       }
      },
      {
@@ -87,8 +87,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP17-040": 12,
-       "play:OP17-048": 9
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
       }
      },
      {
@@ -102,8 +102,8 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP17-048": 12,
-       "play:OP17-040": 9
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
       }
      },
      {
@@ -117,8 +117,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-050": 9
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
       }
      },
      {
@@ -132,9 +132,9 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP17-046": 12,
-       "play:OP17-042": 9,
-       "play:OP17-044": 6
+       "put:OP17-046": 12,
+       "put:OP17-042": 9,
+       "put:OP17-044": 6
       }
      },
      {
@@ -148,8 +148,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP17-040": 12,
-       "play:OP17-049": 9
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
       }
      },
      {
@@ -163,8 +163,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP17-048": 12,
-       "play:OP17-040": 9
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
       }
      }
     ]
@@ -242,8 +242,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-054": 9
+       "put:OP17-045": 12,
+       "put:OP17-054": 9
       }
      },
      {
@@ -257,8 +257,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP17-046": 12,
-       "play:OP17-049": 9
+       "put:OP17-046": 12,
+       "put:OP17-049": 9
       }
      },
      {
@@ -272,8 +272,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP17-040": 12,
-       "play:OP17-048": 9
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
       }
      },
      {
@@ -287,8 +287,8 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP17-048": 12,
-       "play:OP17-040": 9
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
       }
      },
      {
@@ -302,8 +302,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-050": 9
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
       }
      },
      {
@@ -317,8 +317,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP17-046": 12,
-       "play:OP17-042": 9
+       "put:OP17-046": 12,
+       "put:OP17-042": 9
       }
      },
      {
@@ -332,8 +332,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP17-040": 12,
-       "play:OP17-046": 9
+       "put:OP17-040": 12,
+       "put:OP17-046": 9
       }
      },
      {
@@ -347,8 +347,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP17-048": 12,
-       "play:OP17-040": 9
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
       }
      }
     ]
@@ -448,7 +448,7 @@
        "turnMax": 1
       },
       "lean": {
-       "play:OP17-050": 12
+       "put:OP17-050": 12
       }
      },
      {
@@ -462,9 +462,9 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-052": 12,
-       "play:OP17-045": 9,
-       "play:OP17-054": 6
+       "put:OP17-052": 12,
+       "put:OP17-045": 9,
+       "put:OP17-054": 6
       }
      },
      {
@@ -478,8 +478,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP17-049": 12,
-       "play:OP17-042": 9
+       "put:OP17-049": 12,
+       "put:OP17-042": 9
       }
      },
      {
@@ -493,8 +493,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP17-048": 12,
-       "play:OP17-040": 9
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
       }
      },
      {
@@ -508,8 +508,8 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP17-048": 12,
-       "play:OP17-040": 9
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
       }
      },
      {
@@ -523,8 +523,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-050": 9
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
       }
      },
      {
@@ -538,8 +538,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP17-044": 12,
-       "play:OP17-042": 9
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
       }
      },
      {
@@ -553,8 +553,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP17-049": 12,
-       "play:OP17-040": 9
+       "put:OP17-049": 12,
+       "put:OP17-040": 9
       }
      },
      {
@@ -568,8 +568,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP17-048": 12,
-       "play:OP17-040": 9
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
       }
      }
     ]
@@ -588,7 +588,7 @@
        "turnMax": 1
       },
       "lean": {
-       "play:OP17-050": 12
+       "put:OP17-050": 12
       }
      },
      {
@@ -602,8 +602,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-052": 9
+       "put:OP17-045": 12,
+       "put:OP17-052": 9
       }
      },
      {
@@ -617,8 +617,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP17-049": 12,
-       "play:OP17-044": 9
+       "put:OP17-049": 12,
+       "put:OP17-044": 9
       }
      },
      {
@@ -632,8 +632,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP17-040": 12,
-       "play:OP17-048": 9
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
       }
      },
      {
@@ -647,7 +647,7 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP17-048": 12
+       "put:OP17-048": 12
       }
      },
      {
@@ -661,8 +661,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-050": 9
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
       }
      },
      {
@@ -676,8 +676,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP17-044": 12,
-       "play:OP17-042": 9
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
       }
      },
      {
@@ -691,8 +691,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP17-040": 12,
-       "play:OP17-049": 9
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
       }
      },
      {
@@ -706,8 +706,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP17-048": 12,
-       "play:OP17-040": 9
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
       }
      }
     ]
@@ -841,7 +841,7 @@
        "turnMax": 1
       },
       "lean": {
-       "play:OP17-050": 12
+       "put:OP17-050": 12
       }
      },
      {
@@ -855,8 +855,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-052": 9
+       "put:OP17-045": 12,
+       "put:OP17-052": 9
       }
      },
      {
@@ -870,8 +870,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP17-049": 12,
-       "play:OP17-044": 9
+       "put:OP17-049": 12,
+       "put:OP17-044": 9
       }
      },
      {
@@ -885,8 +885,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP17-040": 12,
-       "play:OP17-049": 9
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
       }
      },
      {
@@ -900,8 +900,8 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP17-048": 12,
-       "play:OP17-045": 9
+       "put:OP17-048": 12,
+       "put:OP17-045": 9
       }
      },
      {
@@ -915,8 +915,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-050": 9
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
       }
      },
      {
@@ -930,8 +930,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP17-042": 12,
-       "play:OP17-044": 9
+       "put:OP17-042": 12,
+       "put:OP17-044": 9
       }
      },
      {
@@ -945,8 +945,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP17-040": 12,
-       "play:OP17-049": 9
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
       }
      },
      {
@@ -960,8 +960,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-040": 9
+       "put:OP17-045": 12,
+       "put:OP17-040": 9
       }
      },
      {
@@ -975,8 +975,8 @@
        "turnMax": 10
       },
       "lean": {
-       "play:OP17-118": 12,
-       "play:OP17-048": 9
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
       }
      }
     ]
@@ -995,8 +995,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-052": 9
+       "put:OP17-045": 12,
+       "put:OP17-052": 9
       }
      },
      {
@@ -1010,7 +1010,7 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP17-049": 12
+       "put:OP17-049": 12
       }
      },
      {
@@ -1024,8 +1024,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP17-049": 12,
-       "play:OP17-040": 9
+       "put:OP17-049": 12,
+       "put:OP17-040": 9
       }
      },
      {
@@ -1039,8 +1039,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP17-045": 12,
-       "play:OP17-050": 9
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
       }
      },
      {
@@ -1054,8 +1054,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP17-042": 12,
-       "play:OP17-044": 9
+       "put:OP17-042": 12,
+       "put:OP17-044": 9
       }
      },
      {
@@ -1069,8 +1069,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP17-049": 12,
-       "play:OP17-040": 9
+       "put:OP17-049": 12,
+       "put:OP17-040": 9
       }
      },
      {
@@ -1084,8 +1084,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP17-049": 12,
-       "play:OP17-040": 9
+       "put:OP17-049": 12,
+       "put:OP17-040": 9
       }
      },
      {
@@ -1099,8 +1099,8 @@
        "turnMax": 10
       },
       "lean": {
-       "play:OP17-118": 12,
-       "play:OP17-048": 9
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
       }
      }
     ]
@@ -1244,7 +1244,7 @@
        ]
       },
       "lean": {
-       "play:OP05-119": -12
+       "put:OP05-119": -12
       }
      }
     ]
@@ -1291,9 +1291,9 @@
        "turnMax": 1
       },
       "lean": {
-       "play:ST31-005": 12,
-       "play:OP01-016": 9,
-       "play:EB04-002": 6
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
       }
      },
      {
@@ -1307,8 +1307,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-074": 12,
-       "play:OP05-067": 9
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
       }
      },
      {
@@ -1322,8 +1322,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:EB01-061": 12,
-       "play:EB04-007": 9
+       "put:EB01-061": 12,
+       "put:EB04-007": 9
       }
      },
      {
@@ -1337,8 +1337,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:EB04-007": 12,
-       "play:P-107": 9
+       "put:EB04-007": 12,
+       "put:P-107": 9
       }
      },
      {
@@ -1352,9 +1352,9 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP01-016": 12,
-       "play:ST31-005": 9,
-       "play:EB04-002": 6
+       "put:OP01-016": 12,
+       "put:ST31-005": 9,
+       "put:EB04-002": 6
       }
      },
      {
@@ -1368,8 +1368,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:EB01-061": 12,
-       "play:OP17-074": 9
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
       }
      },
      {
@@ -1383,7 +1383,7 @@
        "turnMax": 6
       },
       "lean": {
-       "play:EB04-007": 12
+       "put:EB04-007": 12
       }
      },
      {
@@ -1397,8 +1397,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:P-107": 12,
-       "play:EB04-007": 9
+       "put:P-107": 12,
+       "put:EB04-007": 9
       }
      }
     ]
@@ -1417,8 +1417,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-074": 12,
-       "play:OP05-067": 9
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
       }
      },
      {
@@ -1432,8 +1432,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:EB01-061": 12,
-       "play:EB04-007": 9
+       "put:EB01-061": 12,
+       "put:EB04-007": 9
       }
      },
      {
@@ -1447,8 +1447,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:EB04-007": 12,
-       "play:P-107": 9
+       "put:EB04-007": 12,
+       "put:P-107": 9
       }
      },
      {
@@ -1462,8 +1462,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:EB01-061": 12,
-       "play:OP17-074": 9
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
       }
      },
      {
@@ -1477,7 +1477,7 @@
        "turnMax": 6
       },
       "lean": {
-       "play:EB04-007": 12
+       "put:EB04-007": 12
       }
      },
      {
@@ -1491,8 +1491,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:P-107": 12,
-       "play:EB04-007": 9
+       "put:P-107": 12,
+       "put:EB04-007": 9
       }
      },
      {
@@ -1519,7 +1519,7 @@
        ]
       },
       "lean": {
-       "play:OP05-119": -12
+       "put:OP05-119": -12
       }
      }
     ]
@@ -1549,6 +1549,778 @@
       "when": {
        "leader": "ST10-002",
        "foe": "OP17-039"
+      },
+      "lean": {
+       "board": 4,
+       "face": -2.0
+      }
+     }
+    ]
+   }
+  },
+  "OP18-060": {
+   "combo-intera": {
+    "why": "OP05-119 con EB05-033 in mano vinceva dall'83 al 90%, senza molto meno: aspettare l'altro pezzo, e giocarli appena ci sono tutti e due",
+    "plan": [
+     {
+      "say": "combo-intera",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -12
+      }
+     },
+     {
+      "say": "combo-intera",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "hand": [
+        "EB05-033",
+        "OP05-119"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": 8
+      }
+     },
+     {
+      "say": "combo-intera",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060"
+      },
+      "lean": {
+       "take:OP05-119": 7,
+       "take:EB05-033": 7
+      }
+     }
+    ]
+   },
+   "rampa": {
+    "why": "EB01-061 da secondo e OP17-074 da primo portano EB04-007 un turno prima; Gunko fa tornare i Personaggi dal cimitero, quindi servono corpi che vincano ogni scontro",
+    "plan": [
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "EB01-061",
+       "OP01-016",
+       "EB04-002"
+      ]
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "EB01-061",
+       "OP17-074",
+       "EB04-007"
+      ]
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:ST31-005": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   },
+   "roger": {
+    "why": "P-107 da 10000 e il Leader a 8000 per il turno avversario: chiede troppi counter a chi ha corpi da 6000",
+    "plan": [
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "P-107",
+       "EB04-007"
+      ]
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "P-107",
+       "EB04-007"
+      ]
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060"
+      },
+      "lean": {
+       "take:EB04-007": 9
+      }
+     }
+    ]
+   },
+   "corsa": {
+    "why": "Gunko fa tornare i Personaggi dal cimitero: battere i Personaggi non serve, meglio le Vite",
+    "plan": [
+     {
+      "say": "corsa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060"
+      },
+      "lean": {
+       "face": 4,
+       "board": -4
+      }
+     }
+    ]
+   },
+   "pulisci": {
+    "why": "Il contrario della corsa: EB04-007 da 9000 vince ogni scontro, un campo vuoto non attacca e il turno doppio chiude",
+    "plan": [
+     {
+      "say": "pulisci",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-060"
+      },
+      "lean": {
+       "board": 4,
+       "face": -2.0
+      }
+     }
+    ]
+   }
+  },
+  "EB05-010": {
+   "combo-intera": {
+    "why": "OP05-119 con EB05-033 in mano vinceva dall'83 al 90%, senza molto meno: aspettare l'altro pezzo, e giocarli appena ci sono tutti e due",
+    "plan": [
+     {
+      "say": "combo-intera",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -12
+      }
+     },
+     {
+      "say": "combo-intera",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "hand": [
+        "EB05-033",
+        "OP05-119"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": 8
+      }
+     },
+     {
+      "say": "combo-intera",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010"
+      },
+      "lean": {
+       "take:OP05-119": 7,
+       "take:EB05-033": 7
+      }
+     }
+    ]
+   },
+   "rampa": {
+    "why": "EB01-061 da secondo e OP17-074 da primo portano EB04-007 un turno prima; Robin si rimette Vite e gioca Trigger gratis, quindi servono corpi che vincano ogni scontro",
+    "plan": [
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "EB01-061",
+       "OP01-016",
+       "EB04-002"
+      ]
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "EB01-061",
+       "OP17-074",
+       "EB04-007"
+      ]
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:ST31-005": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "rampa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   },
+   "roger": {
+    "why": "P-107 da 10000 e il Leader a 8000 per il turno avversario: chiede troppi counter a chi ha corpi da 6000",
+    "plan": [
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "P-107",
+       "EB04-007"
+      ]
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "P-107",
+       "EB04-007"
+      ]
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "roger",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010"
+      },
+      "lean": {
+       "take:EB04-007": 9
+      }
+     }
+    ]
+   },
+   "corsa": {
+    "why": "Robin si rimette Vite e gioca Trigger gratis: battere i Personaggi non serve, meglio le Vite",
+    "plan": [
+     {
+      "say": "corsa",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010"
+      },
+      "lean": {
+       "face": 4,
+       "board": -4
+      }
+     }
+    ]
+   },
+   "pulisci": {
+    "why": "Il contrario della corsa: EB04-007 da 9000 vince ogni scontro, un campo vuoto non attacca e il turno doppio chiude",
+    "plan": [
+     {
+      "say": "pulisci",
+      "source": "piani",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "EB05-010"
       },
       "lean": {
        "board": 4,
@@ -1601,8 +2373,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP18-031": 12,
-       "play:OP13-027": 9
+       "put:OP18-031": 12,
+       "put:OP13-027": 9
       }
      },
      {
@@ -1616,8 +2388,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:OP13-027": 9
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
       }
      },
      {
@@ -1631,7 +2403,7 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP18-031": 12
+       "put:OP18-031": 12
       }
      },
      {
@@ -1645,8 +2417,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:OP13-027": 9
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
       }
      },
      {
@@ -1748,9 +2520,9 @@
        "turnMax": 1
       },
       "lean": {
-       "play:ST31-005": 12,
-       "play:EB02-017": 9,
-       "play:OP01-016": 6
+       "put:ST31-005": 12,
+       "put:EB02-017": 9,
+       "put:OP01-016": 6
       }
      },
      {
@@ -1764,9 +2536,9 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP01-016": 12,
-       "play:EB02-017": 9,
-       "play:ST31-005": 6
+       "put:OP01-016": 12,
+       "put:EB02-017": 9,
+       "put:ST31-005": 6
       }
      },
      {
@@ -1780,8 +2552,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP13-027": 12,
-       "play:OP18-031": 9
+       "put:OP13-027": 12,
+       "put:OP18-031": 9
       }
      },
      {
@@ -1795,8 +2567,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:EB04-007": 9
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
       }
      },
      {
@@ -1810,8 +2582,8 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP18-118": 12,
-       "play:EB04-007": 9
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
       }
      },
      {
@@ -1825,9 +2597,9 @@
        "turnMax": 2
       },
       "lean": {
-       "play:EB02-017": 12,
-       "play:OP01-016": 9,
-       "play:ST31-005": 6
+       "put:EB02-017": 12,
+       "put:OP01-016": 9,
+       "put:ST31-005": 6
       }
      },
      {
@@ -1841,8 +2613,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP18-031": 12,
-       "play:OP01-016": 9
+       "put:OP18-031": 12,
+       "put:OP01-016": 9
       }
      },
      {
@@ -1856,8 +2628,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:OP13-027": 9
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
       }
      },
      {
@@ -1871,8 +2643,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:EB04-007": 12,
-       "play:OP18-034": 9
+       "put:EB04-007": 12,
+       "put:OP18-034": 9
       }
      },
      {
@@ -1886,8 +2658,8 @@
        "turnMax": 10
       },
       "lean": {
-       "play:OP18-118": 12,
-       "play:EB04-007": 9
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
       }
      },
      {
@@ -1917,7 +2689,7 @@
        "turnMin": 7
       },
       "lean": {
-       "play:OP14-031": 7
+       "put:OP14-031": 7
       }
      }
     ]
@@ -1951,6 +2723,334 @@
       "lean": {
        "face": 4,
        "board": -4
+      }
+     }
+    ]
+   }
+  },
+  "OP15-058": {
+   "curva-7000": {
+    "why": "Enel ha corpi da 2000 fino a OP15-118: OP13-027 e OP18-034 da 7000 li vincono tutti. Da secondo niente OP18-031, che in mano valeva -15: Enel non rimuove quasi niente",
+    "plan": [
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "EB02-017",
+       "OP01-016",
+       "OP18-034"
+      ]
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:ST31-005": 9
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB02-017": 12,
+       "put:OP01-016": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:ST31-005": 9,
+       "put:EB02-017": 6
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "curva-7000",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058"
+      },
+      "lean": {
+       "take:OP18-034": 9,
+       "take:OP13-027": 8,
+       "take:OP18-118": 7
+      }
+     }
+    ]
+   },
+   "senza-robin": {
+    "why": "Solo la parte su OP18-031: protegge da rimozioni che Enel non ha, meglio cercare al suo posto",
+    "plan": [
+     {
+      "say": "senza-robin",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-031": -8
+      }
+     }
+    ]
+   },
+   "blocca-enel": {
+    "why": "OP18-118 impedisce a OP15-118 di sdraiarsi, cioè di attaccare: cercarlo e giocarlo a 9 DON!!",
+    "plan": [
+     {
+      "say": "blocca-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058"
+      },
+      "lean": {
+       "take:OP18-118": 7
+      }
+     },
+     {
+      "say": "blocca-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "turnMin": 9
+      },
+      "lean": {
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   },
+   "zoro-roger": {
+    "why": "EB04-007 ottiene di attaccare subito i Personaggi quando Enel ha il suo da 8000 stampati, e il Leader difende a +2000",
+    "plan": [
+     {
+      "say": "zoro-roger",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "zoro-roger",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     },
+     {
+      "say": "zoro-roger",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "zoro-roger",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   },
+   "corsa": {
+    "why": "OP15-118 non si toglie e batterlo costa troppo: ignorarlo e colpire il Leader",
+    "plan": [
+     {
+      "say": "corsa",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058"
+      },
+      "lean": {
+       "face": 4,
+       "board": -4
+      }
+     }
+    ]
+   },
+   "difendi": {
+    "why": "I suoi attacchi sono pochi e piccoli: con i DON!! se ne ferma la maggior parte",
+    "plan": [
+     {
+      "say": "difendi",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058"
+      },
+      "lean": {
+       "guard": 4
       }
      }
     ]
@@ -1999,7 +3099,7 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-109": 12
+       "put:OP17-109": 12
       }
      },
      {
@@ -2013,8 +3113,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP17-109": 12,
-       "play:EB05-051": 9
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
       }
      },
      {
@@ -2028,7 +3128,7 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP17-109": 12
+       "put:OP17-109": 12
       }
      }
     ]
@@ -2075,8 +3175,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-109": 12,
-       "play:EB05-051": 9
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
       }
      },
      {
@@ -2090,8 +3190,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP17-109": 12,
-       "play:EB05-051": 9
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
       }
      },
      {
@@ -2105,8 +3205,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP18-099": 12,
-       "play:OP18-100": 9
+       "put:OP18-099": 12,
+       "put:OP18-100": 9
       }
      },
      {
@@ -2120,8 +3220,8 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP18-113": 12,
-       "play:OP16-119": 9
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
       }
      },
      {
@@ -2135,8 +3235,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP17-109": 12,
-       "play:EB05-051": 9
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
       }
      },
      {
@@ -2150,8 +3250,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP18-100": 12,
-       "play:OP18-103": 9
+       "put:OP18-100": 12,
+       "put:OP18-103": 9
       }
      },
      {
@@ -2165,8 +3265,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP18-113": 12,
-       "play:OP16-119": 9
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
       }
      },
      {
@@ -2180,8 +3280,8 @@
        "turnMax": 10
       },
       "lean": {
-       "play:OP17-112": 12,
-       "play:OP18-113": 9
+       "put:OP17-112": 12,
+       "put:OP18-113": 9
       }
      }
     ]
@@ -2200,7 +3300,7 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-109": 12
+       "put:OP17-109": 12
       }
      },
      {
@@ -2214,8 +3314,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP17-109": 12,
-       "play:EB05-051": 9
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
       }
      },
      {
@@ -2229,8 +3329,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP18-103": 12,
-       "play:OP18-099": 9
+       "put:OP18-103": 12,
+       "put:OP18-099": 9
       }
      },
      {
@@ -2244,8 +3344,8 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP18-113": 12,
-       "play:OP16-119": 9
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
       }
      },
      {
@@ -2259,7 +3359,7 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP17-109": 12
+       "put:OP17-109": 12
       }
      },
      {
@@ -2273,8 +3373,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP18-103": 12,
-       "play:OP18-100": 9
+       "put:OP18-103": 12,
+       "put:OP18-100": 9
       }
      },
      {
@@ -2288,8 +3388,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP18-113": 12,
-       "play:OP16-119": 9
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
       }
      },
      {
@@ -2303,7 +3403,7 @@
        "turnMax": 10
       },
       "lean": {
-       "play:OP17-112": 12
+       "put:OP17-112": 12
       }
      }
     ]
@@ -2405,7 +3505,7 @@
        "turnMax": 1
       },
       "lean": {
-       "play:EB02-017": 12
+       "put:EB02-017": 12
       }
      },
      {
@@ -2419,8 +3519,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP18-061": 12,
-       "play:EB02-017": 9
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
       }
      },
      {
@@ -2434,8 +3534,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:EB02-035": 12,
-       "play:OP18-027": 9
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
       }
      },
      {
@@ -2449,8 +3549,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:EB02-035": 9
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
       }
      },
      {
@@ -2464,8 +3564,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP18-061": 12,
-       "play:EB02-017": 9
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
       }
      },
      {
@@ -2479,8 +3579,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:PRB02-005": 12,
-       "play:OP18-061": 9
+       "put:PRB02-005": 12,
+       "put:OP18-061": 9
       }
      },
      {
@@ -2494,8 +3594,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:EB02-035": 9
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
       }
      },
      {
@@ -2509,8 +3609,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:OP18-027": 9
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
       }
      },
      {
@@ -2588,8 +3688,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP18-061": 12,
-       "play:EB02-017": 9
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
       }
      },
      {
@@ -2603,8 +3703,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:EB02-035": 12,
-       "play:OP18-027": 9
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
       }
      },
      {
@@ -2618,8 +3718,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:OP18-027": 9
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
       }
      },
      {
@@ -2633,8 +3733,8 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:OP18-027": 9
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
       }
      },
      {
@@ -2648,8 +3748,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP18-061": 12,
-       "play:EB02-017": 9
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
       }
      },
      {
@@ -2663,8 +3763,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:OP18-027": 9
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
       }
      },
      {
@@ -2678,8 +3778,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:OP18-027": 9
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
       }
      },
      {
@@ -2693,8 +3793,8 @@
        "turnMax": 10
       },
       "lean": {
-       "play:OP18-027": 12,
-       "play:OP18-034": 9
+       "put:OP18-027": 12,
+       "put:OP18-034": 9
       }
      }
     ]
@@ -2728,7 +3828,7 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP18-076": 6
+       "put:OP18-076": 6
       }
      }
     ]
@@ -2794,7 +3894,7 @@
        "turnMax": 1
       },
       "lean": {
-       "play:EB02-017": 12
+       "put:EB02-017": 12
       }
      },
      {
@@ -2808,8 +3908,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP18-061": 12,
-       "play:EB02-017": 9
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
       }
      },
      {
@@ -2823,8 +3923,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:EB02-035": 12,
-       "play:OP18-027": 9
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
       }
      },
      {
@@ -2838,8 +3938,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:EB02-035": 9
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
       }
      },
      {
@@ -2853,8 +3953,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP18-061": 12,
-       "play:EB02-017": 9
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
       }
      },
      {
@@ -2868,8 +3968,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP18-031": 12,
-       "play:PRB02-005": 9
+       "put:OP18-031": 12,
+       "put:PRB02-005": 9
       }
      },
      {
@@ -2883,8 +3983,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:EB02-035": 9
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
       }
      },
      {
@@ -2898,8 +3998,8 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP18-034": 12,
-       "play:OP18-027": 9
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
       }
      },
      {
@@ -2975,7 +4075,7 @@
        "foeLifeMax": 3
       },
       "lean": {
-       "play:EB02-061": 8,
+       "put:EB02-061": 8,
        "take:EB02-061": 6
       }
      }
@@ -3027,7 +4127,7 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP18-076": 6
+       "put:OP18-076": 6
       }
      }
     ]
@@ -3078,8 +4178,8 @@
        "turnMax": 1
       },
       "lean": {
-       "play:OP18-097": 12,
-       "play:OP18-084": 9
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
       }
      },
      {
@@ -3093,8 +4193,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP18-097": 12,
-       "play:OP18-084": 9
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
       }
      },
      {
@@ -3108,8 +4208,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP18-097": 12,
-       "play:OP18-084": 9
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
       }
      }
     ]
@@ -3156,8 +4256,8 @@
        "turnMax": 1
       },
       "lean": {
-       "play:OP18-097": 12,
-       "play:OP18-084": 9
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
       }
      },
      {
@@ -3171,8 +4271,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP18-084": 12,
-       "play:OP18-097": 9
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
       }
      },
      {
@@ -3186,8 +4286,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP18-083": 12,
-       "play:OP18-088": 9
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
       }
      },
      {
@@ -3201,8 +4301,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP18-119": 12,
-       "play:OP18-083": 9
+       "put:OP18-119": 12,
+       "put:OP18-083": 9
       }
      },
      {
@@ -3216,8 +4316,8 @@
        "turnMax": 9
       },
       "lean": {
-       "play:OP18-065": 12,
-       "play:OP18-119": 9
+       "put:OP18-065": 12,
+       "put:OP18-119": 9
       }
      },
      {
@@ -3231,8 +4331,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP18-084": 12,
-       "play:OP18-097": 9
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
       }
      },
      {
@@ -3246,8 +4346,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP18-083": 12,
-       "play:OP18-088": 9
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
       }
      },
      {
@@ -3261,8 +4361,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP18-083": 12,
-       "play:OP18-088": 9
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
       }
      },
      {
@@ -3276,7 +4376,7 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP18-119": 12
+       "put:OP18-119": 12
       }
      },
      {
@@ -3290,8 +4390,8 @@
        "turnMax": 10
       },
       "lean": {
-       "play:OP18-065": 12,
-       "play:OP18-119": 9
+       "put:OP18-065": 12,
+       "put:OP18-119": 9
       }
      },
      {
@@ -3323,8 +4423,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:OP18-083": 12,
-       "play:OP18-064": 9
+       "put:OP18-083": 12,
+       "put:OP18-064": 9
       }
      },
      {
@@ -3338,8 +4438,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:OP18-119": 12,
-       "play:OP18-088": 9
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
       }
      },
      {
@@ -3353,8 +4453,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:OP18-083": 12,
-       "play:OP18-064": 9
+       "put:OP18-083": 12,
+       "put:OP18-064": 9
       }
      },
      {
@@ -3368,8 +4468,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:OP18-088": 12,
-       "play:OP18-083": 9
+       "put:OP18-088": 12,
+       "put:OP18-083": 9
       }
      },
      {
@@ -3383,7 +4483,7 @@
        "turnMax": 8
       },
       "lean": {
-       "play:OP18-119": 12
+       "put:OP18-119": 12
       }
      }
     ]
@@ -3438,6 +4538,432 @@
      }
     ]
    }
+  },
+  "ST10-002": {
+   "cercatori": {
+    "why": "Senza OP18-084 o OP18-097 al primo turno vinceva il 19-21%: tenere solo mani con uno dei due",
+    "plan": [
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP18-084",
+       "OP18-097"
+      ]
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP18-084",
+       "OP18-097"
+      ]
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "cercatori",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     }
+    ]
+   },
+   "curva-83": {
+    "why": "OP18-083 con OP18-093 dal cimitero al terzo turno vinceva il 43%, OP18-088 il 21%: due corpi e due carte. Poi OP18-119 e OP18-065",
+    "plan": [
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP18-084",
+       "OP18-097",
+       "OP18-083"
+      ]
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP18-084",
+       "OP18-097",
+       "OP18-083"
+      ]
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-064": 9
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-119": 9
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-064": 9
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-119": 9
+      }
+     },
+     {
+      "say": "curva-83",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "take:OP18-083": 9,
+       "take:OP18-119": 8
+      }
+     }
+    ]
+   },
+   "gunko-10": {
+    "why": "OP18-065 è un bloccante da 11000 che ne porta un altro: regge il primo attacco del turno doppio. OP13-089 dal cimitero vinceva di più",
+    "plan": [
+     {
+      "say": "gunko-10",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-119": 9
+      }
+     },
+     {
+      "say": "gunko-10",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP18-065": 12
+      }
+     },
+     {
+      "say": "gunko-10",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12
+      }
+     },
+     {
+      "say": "gunko-10",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-065": 12
+      }
+     },
+     {
+      "say": "gunko-10",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-065": 12
+      }
+     },
+     {
+      "say": "gunko-10",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "take:OP18-065": 9,
+       "take:OP18-119": 8,
+       "take:OP18-083": 7
+      }
+     },
+     {
+      "say": "gunko-10",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "own:OP13-089": 6
+      }
+     }
+    ]
+   },
+   "corsa": {
+    "why": "Il turno doppio arriva verso il turno 9: prima di allora bisogna averlo a poche Vite",
+    "plan": [
+     {
+      "say": "corsa",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "face": 4,
+       "board": -4
+      }
+     }
+    ]
+   },
+   "difendi": {
+    "why": "Bloccanti e counter da 2000: arrivare vivi oltre il turno doppio, dopo il quale lui resta con pochi DON!!",
+    "plan": [
+     {
+      "say": "difendi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "guard": 4
+      }
+     }
+    ]
+   },
+   "pulisci": {
+    "why": "OP17-074 ed EB01-061 da 1000 sono la sua rampa e i suoi bloccanti: si tolgono senza spendere",
+    "plan": [
+     {
+      "say": "pulisci",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "board": 4,
+       "face": -2.0
+      }
+     }
+    ]
+   }
   }
  },
  "EB05-010": {
@@ -3483,8 +5009,8 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-109": 12,
-       "play:OP13-113": 9
+       "put:OP17-109": 12,
+       "put:OP13-113": 9
       }
      },
      {
@@ -3498,8 +5024,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:EB05-055": 12,
-       "play:EB05-052": 9
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
       }
      },
      {
@@ -3513,8 +5039,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:EB05-016": 12,
-       "play:EB05-055": 9
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
       }
      },
      {
@@ -3528,8 +5054,8 @@
        "turnMax": 2
       },
       "lean": {
-       "play:OP13-113": 12,
-       "play:EB05-050": 9
+       "put:OP13-113": 12,
+       "put:EB05-050": 9
       }
      },
      {
@@ -3543,8 +5069,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:EB05-052": 12,
-       "play:OP17-109": 9
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
       }
      },
      {
@@ -3558,8 +5084,8 @@
        "turnMax": 6
       },
       "lean": {
-       "play:EB05-016": 12,
-       "play:EB05-055": 9
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
       }
      }
     ]
@@ -3608,7 +5134,7 @@
        "turnMax": 3
       },
       "lean": {
-       "play:OP17-109": 12
+       "put:OP17-109": 12
       }
      },
      {
@@ -3622,8 +5148,8 @@
        "turnMax": 5
       },
       "lean": {
-       "play:EB05-052": 12,
-       "play:EB05-055": 9
+       "put:EB05-052": 12,
+       "put:EB05-055": 9
       }
      },
      {
@@ -3637,8 +5163,8 @@
        "turnMax": 7
       },
       "lean": {
-       "play:EB05-016": 12,
-       "play:OP13-031": 9
+       "put:EB05-016": 12,
+       "put:OP13-031": 9
       }
      },
      {
@@ -3652,8 +5178,8 @@
        "turnMax": 4
       },
       "lean": {
-       "play:EB05-052": 12,
-       "play:OP17-109": 9
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
       }
      },
      {
@@ -3667,9 +5193,9 @@
        "turnMax": 6
       },
       "lean": {
-       "play:EB05-016": 12,
-       "play:OP13-031": 9,
-       "play:EB05-055": 6
+       "put:EB05-016": 12,
+       "put:OP13-031": 9,
+       "put:EB05-055": 6
       }
      },
      {
@@ -3698,8 +5224,8 @@
        "turnMin": 10
       },
       "lean": {
-       "play:OP17-022": 9,
-       "play:OP17-114": -3
+       "put:OP17-022": 9,
+       "put:OP17-114": -3
       }
      },
      {
@@ -3762,6 +5288,774 @@
       "lean": {
        "board": 4,
        "face": -2.0
+      }
+     }
+    ]
+   }
+  },
+  "ST10-002": {
+   "linlin": {
+    "why": "OP17-112 valeva +25 in mano: 12000, una Vita, e i Trigger da 4000 diventano 8000. Tenerlo, cercarlo e giocarlo a 10 DON!!",
+    "plan": [
+     {
+      "say": "linlin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP17-112",
+       "OP17-114",
+       "EB05-052",
+       "OP13-031"
+      ]
+     },
+     {
+      "say": "linlin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP17-112",
+       "OP17-114",
+       "EB05-052",
+       "OP13-031"
+      ]
+     },
+     {
+      "say": "linlin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "take:OP17-112": 9
+      }
+     },
+     {
+      "say": "linlin",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "turnMin": 9
+      },
+      "lean": {
+       "put:OP17-112": 10
+      }
+     }
+    ]
+   },
+   "law": {
+    "why": "OP13-031 riprende in mano EB05-055 e lo rigioca: una Vita in più e due corpi; al quarto turno vinceva il 51% contro il 23%",
+    "plan": [
+     {
+      "say": "law",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP13-031",
+       "EB05-055",
+       "EB05-052"
+      ]
+     },
+     {
+      "say": "law",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP13-031",
+       "EB05-055",
+       "EB05-052"
+      ]
+     },
+     {
+      "say": "law",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "law",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "law",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP13-031": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "law",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "law",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP13-031": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "law",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP13-031": 12,
+       "put:EB05-055": 9
+      }
+     }
+    ]
+   },
+   "gloriosa-109": {
+    "why": "Prima OP17-109 per pescare, poi EB05-052 che para un colpo del turno doppio: tenerla in campo",
+    "plan": [
+     {
+      "say": "gloriosa-109",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "EB05-052",
+       "OP17-109"
+      ]
+     },
+     {
+      "say": "gloriosa-109",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "EB05-052",
+       "OP17-109"
+      ]
+     },
+     {
+      "say": "gloriosa-109",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "gloriosa-109",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "gloriosa-109",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:EB04-058": 9
+      }
+     },
+     {
+      "say": "gloriosa-109",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "gloriosa-109",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "gloriosa-109",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:EB05-055": 9
+      }
+     }
+    ]
+   },
+   "corsa": {
+    "why": "Il Luffy da 10 DON!! chiude da solo: correre finché rampa e ha corpi da 1000",
+    "plan": [
+     {
+      "say": "corsa",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "face": 4,
+       "board": -4
+      }
+     }
+    ]
+   },
+   "pulisci": {
+    "why": "I suoi rampatori da 1000 si battono gratis: meno bloccanti e meno attacchi nel turno doppio",
+    "plan": [
+     {
+      "say": "pulisci",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "board": 4,
+       "face": -2.0
+      }
+     }
+    ]
+   },
+   "difendi": {
+    "why": "Più Vite al turno doppio vuol dire sopravvivere: qui le Trigger contano meno",
+    "plan": [
+     {
+      "say": "difendi",
+      "source": "piani",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002"
+      },
+      "lean": {
+       "guard": 4
+      }
+     }
+    ]
+   }
+  }
+ },
+ "OP15-058": {
+  "OP13-001": {
+   "mano-enel": {
+    "why": "OP15-118 in mano valeva +24 da primo: è l'unico corpo che regge i suoi 7000 e non può essere rimosso",
+    "plan": [
+     {
+      "say": "mano-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP15-118",
+       "OP15-071"
+      ]
+     },
+     {
+      "say": "mano-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP15-118",
+       "OP12-071"
+      ]
+     },
+     {
+      "say": "mano-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001"
+      },
+      "lean": {
+       "take:OP15-118": 9
+      }
+     }
+    ]
+   },
+   "holly": {
+    "why": "OP15-071 rende OP15-061 un doppio attacco da 6000 nel suo turno: al secondo turno vinceva il 64% contro il 32% di media. Mette fretta prima che i suoi DON!! difendano",
+    "plan": [
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP15-118",
+       "OP15-071"
+      ]
+     },
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP15-118",
+       "OP15-071"
+      ]
+     },
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP15-061": 12,
+       "put:OP12-071": 9
+      }
+     },
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     },
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP15-061": 12,
+       "put:OP12-071": 9
+      }
+     },
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     },
+     {
+      "say": "holly",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     }
+    ]
+   },
+   "curva-enel": {
+    "why": "OP12-071 cerca gli Eventi, poi un OP15-118 per turno: più corpi da 10000 di quanti ne possa sdraiare",
+    "plan": [
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP15-118"
+      ]
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP15-118"
+      ]
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:ST10-010": 9
+      }
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:ST10-010": 9
+      }
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:ST10-010": 9
+      }
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-063": 9
+      }
+     },
+     {
+      "say": "curva-enel",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001"
+      },
+      "lean": {
+       "take:OP15-118": 9
+      }
+     }
+    ]
+   },
+   "corsa": {
+    "why": "Coi DON!! fermi a 6 la partita lunga è persa: tutto sul Leader finché spende DON!! per giocare",
+    "plan": [
+     {
+      "say": "corsa",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001"
+      },
+      "lean": {
+       "face": 4,
+       "board": -4
+      }
+     }
+    ]
+   },
+   "pulisci": {
+    "why": "OP18-031 e i cercatori sono piccoli: OP15-075 e gli attacchi li tolgono, e restano meno attaccanti",
+    "plan": [
+     {
+      "say": "pulisci",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001"
+      },
+      "lean": {
+       "board": 4,
+       "face": -2.0
+      }
+     }
+    ]
+   },
+   "difendi": {
+    "why": "Gli Eventi in mano danno +2000 l'uno: difendere le Vite e vincere con OP15-118",
+    "plan": [
+     {
+      "say": "difendi",
+      "source": "piani",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP13-001"
+      },
+      "lean": {
+       "guard": 4
       }
      }
     ]

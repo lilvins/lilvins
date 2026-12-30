@@ -52,8 +52,8 @@ def choose():
         print(h, f, k, d, "" if d > 0 else "-> nessuna conferma")
     json.dump(o, open(out + "/scelti-2.json", "w"), indent=1, ensure_ascii=False)
 def curves(plan, second):
-    e = [x for x in plan if any(k.startswith("play:") for k in x["lean"]) and x["when"].get("second") in (None, second) and "turnMin" in x["when"] and x["when"].get("turnMin") == x["when"].get("turnMax")]
-    return [[(x["when"]["turnMin"], y[0][5:]) for x in e for y in [sorted(x["lean"].items(), key=lambda z: -z[1])[i:i + 1]] if y] for i in range(3)]
+    e = [x for x in plan if any(k.startswith("put:") for k in x["lean"]) and x["when"].get("second") in (None, second) and "turnMin" in x["when"] and x["when"].get("turnMin") == x["when"].get("turnMax")]
+    return [[(x["when"]["turnMin"], y[0][4:]) for x in e for y in [sorted(x["lean"].items(), key=lambda z: -z[1])[i:i + 1]] if y] for i in range(3)]
 def deliver(only):
     C, chosen, words = load(out + "/candidati-2.json", {}), load(out + "/scelti-2.json", {}), load(out + "/testi-2.json", {}); seeds = load(out + "/semi-2.json", {})
     for h, f in PLANS:
