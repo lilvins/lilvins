@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """piani3.py: the candidates of group 3 (PIANI-MATCHUP.md, step B), each with its reason, written after the base games and before any trial. Writes misure/piani/candidati-3.json and the variants for starve.ts in runs/prova/.
-How the best is chosen, decided before the trial: 800 games for each plan, 400 from each seat; for each seat the candidate with the highest gain in that seat, only if above zero; the two halves together are the one plan that goes to the confirmation. A curve whose first cards do not come down more often than without it is not a candidate."""
+The names that begin with "cerca" come from cardini.py --top 2 on the base games, added before any trial.
+How the best is chosen is in scelta.py, decided before the trial."""
 import json, os
 K, F, S, E, G, L, W, R, P = "OP17-039 OP18-021 ST10-002 OP15-058 OP18-060 OP13-001 OP14-001 EB05-010 OP18-079".split()
 O = {}
@@ -192,8 +193,12 @@ m = spandam(R, "18-113 toglie una Vita quando entra e una quando muore: è più 
 way(m, "lascia-i-personaggi", "Quando un Personaggio di Robin cade, Robin rimette una Vita: toglierli non guadagna niente", "Attacca il Leader, non i Personaggi", {}, board=-4)
 hits(m, "Ogni Vita può essere un effetto"); race(m, "Robin rimette una Vita a turno: bisogna togliergliene due")
 
+def hinges(path):
+    for name, p in json.load(open(path)).items():
+        who, pair = name.split(": "); h, f = pair.split(" contro "); _, c, seat = who.split(" ", 2)
+        O[h, f][f"cerca-{c}-{seat.split()[-1]}"] = {"why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca", "say": f"{seat[0].upper() + seat[1:]} tieni solo mani con {c}, prendila quando puoi e giocala appena puoi", "plan": p}
 if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__)); os.makedirs(here + "/runs/prova", exist_ok=True); cards = {c for f in json.load(open(here + "/field.json")).values() for _, l in f for c in l}; lists = {l: {c for _, d in v for c in d} for l, v in json.load(open(here + "/field.json")).items()}; jobs = []
+    here = os.path.dirname(os.path.abspath(__file__)); os.makedirs(here + "/runs/prova", exist_ok=True); cards = {c for f in json.load(open(here + "/field.json")).values() for _, l in f for c in l}; lists = {l: {c for _, d in v for c in d} for l, v in json.load(open(here + "/field.json")).items()}; jobs = []; hinges(here + "/runs/cardini.json")
     for (h, f), C in O.items():
         for n, c in C.items():
             for t in c["plan"]:

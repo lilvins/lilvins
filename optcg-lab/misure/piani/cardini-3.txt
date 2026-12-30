@@ -1,0 +1,140 @@
+
+## EB05-010 contro OP18-079 (1000 partite): vince 42% da primo, 67% da secondo
+  da primo: OP17-109 in campo entro il suo turno 3: vince 49%, senza 32% (±9); arriva nel 61%
+  da secondo: OP18-031 in campo entro il suo turno 4: vince 82%, senza 65% (±11); arriva nel 11%
+  da secondo: EB05-050 in campo entro il suo turno 1: vince 75%, senza 62% (±8); arriva nel 38%
+  dado oggi: -25 punti a cominciare
+
+## OP13-001 contro OP18-021 (1000 partite): vince 51% da primo, 58% da secondo
+  da primo: ST31-005 in campo entro il suo turno 4: vince 56%, senza 26% (±11); arriva nel 86%
+  da primo: OP13-027 in campo entro il suo turno 3: vince 63%, senza 37% (±8); arriva nel 55%
+  da secondo: ST31-005 in campo entro il suo turno 4: vince 61%, senza 36% (±13); arriva nel 88%
+  da secondo: OP18-034 in campo entro il suo turno 4: vince 66%, senza 43% (±9); arriva nel 64%
+  dado oggi: -7 punti a cominciare
+  DADO: se comincia, OP18-021 ha PRB02-005 in campo entro il suo turno 2 nel 34%: 35% quando arriva, 60% quando no. Se la cerca (metà volte in più) il dado diventa circa -11
+  DADO: se comincia, OP18-021 ha EB02-035 in campo entro il suo turno 4 nel 56%: 42% quando arriva, 63% quando no. Se la cerca (metà volte in più) il dado diventa circa -12
+  DADO: se va secondo, OP18-021 ha EB02-035 in campo entro il suo turno 4 nel 55%: 48% quando arriva, 70% quando no. Se la cerca (metà volte in più) il dado diventa circa -0
+
+## OP13-001 contro OP18-060 (1000 partite): vince 82% da primo, 76% da secondo
+  da primo: OP13-027 in campo entro il suo turno 4: vince 85%, senza 44% (±17); arriva nel 93%
+  da primo: ST31-005 in campo entro il suo turno 4: vince 86%, senza 65% (±10); arriva nel 80%
+  da secondo: OP13-027 in campo entro il suo turno 4: vince 79%, senza 42% (±16); arriva nel 92%
+  da secondo: ST31-005 in campo entro il suo turno 2: vince 79%, senza 64% (±10); arriva nel 79%
+  dado oggi: +6 punti a cominciare
+
+## OP13-001 contro OP18-079 (1000 partite): vince 10% da primo, 15% da secondo
+  da primo: ST31-005 in campo entro il suo turno 4: vince 11%, senza 1% (±4); arriva nel 85%
+  dado oggi: -6 punti a cominciare
+
+## OP13-001 contro ST10-002 (1000 partite): vince 49% da primo, 49% da secondo
+  da primo: OP13-027 in campo entro il suo turno 3: vince 56%, senza 22% (±10); arriva nel 81%
+  da primo: ST31-005 in campo entro il suo turno 4: vince 53%, senza 30% (±11); arriva nel 85%
+  da secondo: ST31-005 in campo entro il suo turno 4: vince 52%, senza 25% (±12); arriva nel 88%
+  da secondo: OP13-027 in campo entro il suo turno 3: vince 51%, senza 32% (±13); arriva nel 89%
+  dado oggi: +1 punti a cominciare
+
+## OP14-001 contro OP15-058 (1000 partite): vince 81% da primo, 51% da secondo
+  da primo: EB05-001 in campo entro il suo turno 4: vince 84%, senza 49% (±14); arriva nel 90%
+  da primo: PRB02-003 in campo entro il suo turno 4: vince 86%, senza 74% (±7); arriva nel 55%
+  da secondo: OP17-005 in campo entro il suo turno 4: vince 59%, senza 42% (±9); arriva nel 53%
+  dado oggi: +30 punti a cominciare
+
+## OP14-001 contro OP17-039 (1000 partite): vince 39% da primo, 26% da secondo
+  da primo: EB05-001 in campo entro il suo turno 4: vince 42%, senza 8% (±10); arriva nel 92%
+  da primo: OP14-002 in campo entro il suo turno 4: vince 42%, senza 26% (±11); arriva nel 84%
+  da secondo: EB05-001 in campo entro il suo turno 3: vince 28%, senza 9% (±9); arriva nel 91%
+  dado oggi: +13 punti a cominciare
+
+## OP15-058 contro OP14-001 (1000 partite): vince 49% da primo, 19% da secondo
+  da secondo: OP15-118 in campo entro il suo turno 4: vince 22%, senza 8% (±7); arriva nel 80%
+  dado oggi: +30 punti a cominciare
+  DADO: se comincia, OP14-001 ha OP17-005 in campo entro il suo turno 4 nel 53%: 41% quando arriva, 58% quando no. Se la cerca (metà volte in più) il dado diventa circa +25
+  DADO: se va secondo, OP14-001 ha PRB02-003 in campo entro il suo turno 4 nel 55%: 14% quando arriva, 26% quando no. Se la cerca (metà volte in più) il dado diventa circa +33
+
+## OP15-058 contro OP17-039 (1000 partite): vince 41% da primo, 15% da secondo
+  da secondo: OP15-118 in campo entro il suo turno 3: vince 17%, senza 6% (±6); arriva nel 80%
+  dado oggi: +27 punti a cominciare
+
+## OP17-039 contro OP14-001 (1000 partite): vince 74% da primo, 61% da secondo
+  da primo: OP17-049 in campo entro il suo turno 3: vince 81%, senza 58% (±9); arriva nel 66%
+  da secondo: OP17-045 in campo entro il suo turno 2: vince 67%, senza 48% (±9); arriva nel 67%
+  da secondo: OP17-040 in campo entro il suo turno 3: vince 67%, senza 51% (±9); arriva nel 60%
+  dado oggi: +13 punti a cominciare
+
+## OP17-039 contro OP15-058 (1000 partite): vince 85% da primo, 59% da secondo
+  da primo: OP17-049 in campo entro il suo turno 4: vince 89%, senza 76% (±8); arriva nel 71%
+  da primo: OP17-050 in mano all'inizio: vince 93%, senza 84% (±6); arriva nel 18%
+  da secondo: OP17-048 in campo entro il suo turno 4: vince 66%, senza 45% (±9); arriva nel 63%
+  da secondo: OP17-040 in campo entro il suo turno 3: vince 63%, senza 49% (±9); arriva nel 67%
+  dado oggi: +27 punti a cominciare
+
+## OP18-021 contro OP13-001 (1000 partite): vince 42% da primo, 49% da secondo
+  da primo: EB02-035 in campo entro il suo turno 4: vince 52%, senza 30% (±8); arriva nel 55%
+  da primo: OP15-078 in mano all'inizio: vince 52%, senza 38% (±9); arriva nel 30%
+  da secondo: PRB02-005 in campo entro il suo turno 2: vince 65%, senza 40% (±9); arriva nel 34%
+  da secondo: EB02-035 in campo entro il suo turno 4: vince 58%, senza 37% (±9); arriva nel 56%
+  dado oggi: -7 punti a cominciare
+  DADO: se va secondo, OP13-001 ha OP13-027 in campo entro il suo turno 3 nel 55%: 37% quando arriva, 63% quando no. Se la cerca (metà volte in più) il dado diventa circa +1: SI RIBALTA o si decide lì, va rimisurato contro chi la cerca
+
+## OP18-021 contro OP18-079 (1000 partite): vince 9% da primo, 25% da secondo
+  da secondo: OP18-034 in campo entro il suo turno 4: vince 26%, senza 6% (±10); arriva nel 94%
+  dado oggi: -16 punti a cominciare
+
+## OP18-021 contro ST10-002 (1000 partite): vince 35% da primo, 46% da secondo
+  da primo: EB02-035 in campo entro il suo turno 4: vince 46%, senza 23% (±8); arriva nel 49%
+  da secondo: OP18-034 in campo entro il suo turno 3: vince 50%, senza 27% (±10); arriva nel 81%
+  da secondo: EB02-035 in campo entro il suo turno 3: vince 56%, senza 37% (±9); arriva nel 46%
+  dado oggi: -11 punti a cominciare
+
+## OP18-060 contro OP13-001 (1000 partite): vince 24% da primo, 18% da secondo
+  da primo: OP18-119 in campo entro il suo turno 4: vince 33%, senza 6% (±6); arriva nel 65%
+  da primo: OP18-097 in campo entro il suo turno 4: vince 26%, senza 3% (±6); arriva nel 92%
+  da secondo: OP18-119 in campo entro il suo turno 4: vince 20%, senza 7% (±7); arriva nel 86%
+  dado oggi: +6 punti a cominciare
+
+## OP18-060 contro OP18-079 (1000 partite): vince 20% da primo, 29% da secondo
+  da primo: OP18-084 in campo entro il suo turno 3: vince 25%, senza 4% (±6); arriva nel 79%
+  da primo: OP18-097 in campo entro il suo turno 4: vince 22%, senza 2% (±6); arriva nel 91%
+  da secondo: OP18-119 in campo entro il suo turno 4: vince 32%, senza 13% (±9); arriva nel 87%
+  dado oggi: -9 punti a cominciare
+
+## OP18-079 contro EB05-010 (1000 partite): vince 33% da primo, 58% da secondo
+  da primo: OP17-109 in campo entro il suo turno 3: vince 39%, senza 19% (±8); arriva nel 69%
+  da secondo: OP18-100 in campo entro il suo turno 3: vince 64%, senza 38% (±10); arriva nel 74%
+  da secondo: OP18-113 in campo entro il suo turno 4: vince 73%, senza 54% (±11); arriva nel 17%
+  dado oggi: -25 punti a cominciare
+
+## OP18-079 contro OP13-001 (1000 partite): vince 85% da primo, 90% da secondo
+  da primo: OP18-099 in campo entro il suo turno 4: vince 91%, senza 80% (±6); arriva nel 46%
+  dado oggi: -6 punti a cominciare
+
+## OP18-079 contro OP18-021 (1000 partite): vince 75% da primo, 91% da secondo
+  da primo: OP18-108 in mano all'inizio: vince 96%, senza 74% (±8); arriva nel 6%
+  da primo: OP18-112 in mano all'inizio: vince 90%, senza 74% (±10); arriva nel 8%
+  da secondo: OP18-100 in campo entro il suo turno 3: vince 94%, senza 85% (±6); arriva nel 64%
+  dado oggi: -16 punti a cominciare
+
+## OP18-079 contro OP18-060 (1000 partite): vince 71% da primo, 80% da secondo
+  da primo: OP17-109 in campo entro il suo turno 3: vince 75%, senza 61% (±9); arriva nel 71%
+  da primo: OP18-099 in campo entro il suo turno 4: vince 79%, senza 66% (±8); arriva nel 37%
+  da secondo: OP18-108 in campo entro il suo turno 2: vince 92%, senza 78% (±8); arriva nel 10%
+  da secondo: OP18-113 in campo entro il suo turno 4: vince 89%, senza 76% (±7); arriva nel 26%
+  dado oggi: -9 punti a cominciare
+
+## OP18-079 contro ST10-002 (1000 partite): vince 91% da primo, 94% da secondo
+  dado oggi: -3 punti a cominciare
+
+## ST10-002 contro OP13-001 (1000 partite): vince 51% da primo, 51% da secondo
+  da secondo: EB04-007 in campo entro il suo turno 4: vince 54%, senza 17% (±12); arriva nel 92%
+  da secondo: ST31-005 in campo entro il suo turno 2: vince 54%, senza 38% (±11); arriva nel 80%
+  dado oggi: +1 punti a cominciare
+
+## ST10-002 contro OP18-021 (1000 partite): vince 54% da primo, 65% da secondo
+  dado oggi: -11 punti a cominciare
+  DADO: se comincia, OP18-021 ha EB02-035 in campo entro il suo turno 3 nel 46%: 44% quando arriva, 63% quando no. Se la cerca (metà volte in più) il dado diventa circa -15
+  DADO: se va secondo, OP18-021 ha EB02-035 in campo entro il suo turno 4 nel 49%: 54% quando arriva, 77% quando no. Se la cerca (metà volte in più) il dado diventa circa -5
+
+## ST10-002 contro OP18-079 (1000 partite): vince 6% da primo, 9% da secondo
+  dado oggi: -3 punti a cominciare
+
+58 plans in runs/cardini.json

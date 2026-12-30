@@ -397,6 +397,142 @@
      }
     }
    ]
+  },
+  "cerca-OP17-049-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP17-049, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-049, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP15-058",
+      "second": false
+     },
+     "keep": [
+      "OP17-049"
+     ],
+     "lean": {
+      "take:OP17-049": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP15-058",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP17-049": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP17-050-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP17-050, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-050, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP15-058",
+      "second": false
+     },
+     "keep": [
+      "OP17-050"
+     ],
+     "lean": {
+      "take:OP17-050": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP15-058",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP17-050": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP17-048-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP17-048, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-048, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP15-058",
+      "second": true
+     },
+     "keep": [
+      "OP17-048"
+     ],
+     "lean": {
+      "take:OP17-048": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP15-058",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP17-048": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP17-040-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP17-040, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-040, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP15-058",
+      "second": true
+     },
+     "keep": [
+      "OP17-040"
+     ],
+     "lean": {
+      "take:OP17-040": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP15-058",
+      "second": true,
+      "turnMax": 6
+     },
+     "lean": {
+      "put:OP17-040": 9
+     }
+    }
+   ]
   }
  },
  "OP15-058_OP17-039": {
@@ -716,6 +852,40 @@
      },
      "lean": {
       "board": 3
+     }
+    }
+   ]
+  },
+  "cerca-OP15-118-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP15-118, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP15-118, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP15-058",
+      "foe": "OP17-039",
+      "second": true
+     },
+     "keep": [
+      "OP15-118"
+     ],
+     "lean": {
+      "take:OP15-118": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP15-058",
+      "foe": "OP17-039",
+      "second": true,
+      "turnMax": 6
+     },
+     "lean": {
+      "put:OP15-118": 9
      }
     }
    ]
@@ -1102,6 +1272,108 @@
      }
     }
    ]
+  },
+  "cerca-OP17-049-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP17-049, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-049, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP14-001",
+      "second": false
+     },
+     "keep": [
+      "OP17-049"
+     ],
+     "lean": {
+      "take:OP17-049": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP14-001",
+      "second": false,
+      "turnMax": 5
+     },
+     "lean": {
+      "put:OP17-049": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP17-045-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP17-045, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-045, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP14-001",
+      "second": true
+     },
+     "keep": [
+      "OP17-045"
+     ],
+     "lean": {
+      "take:OP17-045": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP14-001",
+      "second": true,
+      "turnMax": 4
+     },
+     "lean": {
+      "put:OP17-045": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP17-040-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP17-040, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-040, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP14-001",
+      "second": true
+     },
+     "keep": [
+      "OP17-040"
+     ],
+     "lean": {
+      "take:OP17-040": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP17-039",
+      "foe": "OP14-001",
+      "second": true,
+      "turnMax": 6
+     },
+     "lean": {
+      "put:OP17-040": 9
+     }
+    }
+   ]
   }
  },
  "OP14-001_OP17-039": {
@@ -1475,6 +1747,108 @@
      }
     }
    ]
+  },
+  "cerca-EB05-001-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con EB05-001, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for EB05-001, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP17-039",
+      "second": false
+     },
+     "keep": [
+      "EB05-001"
+     ],
+     "lean": {
+      "take:EB05-001": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP17-039",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:EB05-001": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP14-002-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP14-002, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP14-002, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP17-039",
+      "second": false
+     },
+     "keep": [
+      "OP14-002"
+     ],
+     "lean": {
+      "take:OP14-002": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP17-039",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP14-002": 9
+     }
+    }
+   ]
+  },
+  "cerca-EB05-001-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con EB05-001, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for EB05-001, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP17-039",
+      "second": true
+     },
+     "keep": [
+      "EB05-001"
+     ],
+     "lean": {
+      "take:EB05-001": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP17-039",
+      "second": true,
+      "turnMax": 6
+     },
+     "lean": {
+      "put:EB05-001": 9
+     }
+    }
+   ]
   }
  },
  "OP18-021_ST10-002": {
@@ -1754,6 +2128,108 @@
      },
      "lean": {
       "guard": 3
+     }
+    }
+   ]
+  },
+  "cerca-EB02-035-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con EB02-035, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for EB02-035, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "ST10-002",
+      "second": false
+     },
+     "keep": [
+      "EB02-035"
+     ],
+     "lean": {
+      "take:EB02-035": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "ST10-002",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:EB02-035": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-034-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-034, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-034, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "ST10-002",
+      "second": true
+     },
+     "keep": [
+      "OP18-034"
+     ],
+     "lean": {
+      "take:OP18-034": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "ST10-002",
+      "second": true,
+      "turnMax": 6
+     },
+     "lean": {
+      "put:OP18-034": 9
+     }
+    }
+   ]
+  },
+  "cerca-EB02-035-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con EB02-035, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for EB02-035, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "ST10-002",
+      "second": true
+     },
+     "keep": [
+      "EB02-035"
+     ],
+     "lean": {
+      "take:EB02-035": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "ST10-002",
+      "second": true,
+      "turnMax": 6
+     },
+     "lean": {
+      "put:EB02-035": 9
      }
     }
    ]
@@ -2415,6 +2891,142 @@
      }
     }
    ]
+  },
+  "cerca-EB02-035-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con EB02-035, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for EB02-035, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP13-001",
+      "second": false
+     },
+     "keep": [
+      "EB02-035"
+     ],
+     "lean": {
+      "take:EB02-035": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP13-001",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:EB02-035": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP15-078-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP15-078, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP15-078, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP13-001",
+      "second": false
+     },
+     "keep": [
+      "OP15-078"
+     ],
+     "lean": {
+      "take:OP15-078": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP13-001",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP15-078": 9
+     }
+    }
+   ]
+  },
+  "cerca-PRB02-005-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con PRB02-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for PRB02-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP13-001",
+      "second": true
+     },
+     "keep": [
+      "PRB02-005"
+     ],
+     "lean": {
+      "take:PRB02-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP13-001",
+      "second": true,
+      "turnMax": 4
+     },
+     "lean": {
+      "put:PRB02-005": 9
+     }
+    }
+   ]
+  },
+  "cerca-EB02-035-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con EB02-035, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for EB02-035, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP13-001",
+      "second": true
+     },
+     "keep": [
+      "EB02-035"
+     ],
+     "lean": {
+      "take:EB02-035": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP13-001",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:EB02-035": 9
+     }
+    }
+   ]
   }
  },
  "OP13-001_OP18-021": {
@@ -2779,6 +3391,142 @@
      }
     }
    ]
+  },
+  "cerca-ST31-005-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con ST31-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for ST31-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-021",
+      "second": false
+     },
+     "keep": [
+      "ST31-005"
+     ],
+     "lean": {
+      "take:ST31-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-021",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:ST31-005": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP13-027-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP13-027, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP13-027, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-021",
+      "second": false
+     },
+     "keep": [
+      "OP13-027"
+     ],
+     "lean": {
+      "take:OP13-027": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-021",
+      "second": false,
+      "turnMax": 5
+     },
+     "lean": {
+      "put:OP13-027": 9
+     }
+    }
+   ]
+  },
+  "cerca-ST31-005-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con ST31-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for ST31-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-021",
+      "second": true
+     },
+     "keep": [
+      "ST31-005"
+     ],
+     "lean": {
+      "take:ST31-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-021",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:ST31-005": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-034-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-034, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-034, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-021",
+      "second": true
+     },
+     "keep": [
+      "OP18-034"
+     ],
+     "lean": {
+      "take:OP18-034": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-021",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP18-034": 9
+     }
+    }
+   ]
   }
  },
  "OP18-021_OP18-079": {
@@ -3109,6 +3857,40 @@
       "EB02-035"
      ],
      "lean": {}
+    }
+   ]
+  },
+  "cerca-OP18-034-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-034, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-034, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP18-079",
+      "second": true
+     },
+     "keep": [
+      "OP18-034"
+     ],
+     "lean": {
+      "take:OP18-034": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-021",
+      "foe": "OP18-079",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP18-034": 9
+     }
     }
    ]
   }
@@ -3487,6 +4269,108 @@
      }
     }
    ]
+  },
+  "cerca-OP18-108-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP18-108, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-108, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-021",
+      "second": false
+     },
+     "keep": [
+      "OP18-108"
+     ],
+     "lean": {
+      "take:OP18-108": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-021",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP18-108": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-112-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP18-112, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-112, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-021",
+      "second": false
+     },
+     "keep": [
+      "OP18-112"
+     ],
+     "lean": {
+      "take:OP18-112": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-021",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP18-112": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-100-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-100, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-100, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-021",
+      "second": true
+     },
+     "keep": [
+      "OP18-100"
+     ],
+     "lean": {
+      "take:OP18-100": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-021",
+      "second": true,
+      "turnMax": 6
+     },
+     "lean": {
+      "put:OP18-100": 9
+     }
+    }
+   ]
   }
  },
  "ST10-002_OP13-001": {
@@ -3817,6 +4701,74 @@
      },
      "lean": {
       "board": 3
+     }
+    }
+   ]
+  },
+  "cerca-EB04-007-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con EB04-007, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for EB04-007, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "ST10-002",
+      "foe": "OP13-001",
+      "second": true
+     },
+     "keep": [
+      "EB04-007"
+     ],
+     "lean": {
+      "take:EB04-007": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "ST10-002",
+      "foe": "OP13-001",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:EB04-007": 9
+     }
+    }
+   ]
+  },
+  "cerca-ST31-005-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con ST31-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for ST31-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "ST10-002",
+      "foe": "OP13-001",
+      "second": true
+     },
+     "keep": [
+      "ST31-005"
+     ],
+     "lean": {
+      "take:ST31-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "ST10-002",
+      "foe": "OP13-001",
+      "second": true,
+      "turnMax": 4
+     },
+     "lean": {
+      "put:ST31-005": 9
      }
     }
    ]
@@ -4175,6 +5127,142 @@
      },
      "lean": {
       "guard": -6
+     }
+    }
+   ]
+  },
+  "cerca-OP13-027-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP13-027, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP13-027, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "ST10-002",
+      "second": false
+     },
+     "keep": [
+      "OP13-027"
+     ],
+     "lean": {
+      "take:OP13-027": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "ST10-002",
+      "second": false,
+      "turnMax": 5
+     },
+     "lean": {
+      "put:OP13-027": 9
+     }
+    }
+   ]
+  },
+  "cerca-ST31-005-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con ST31-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for ST31-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "ST10-002",
+      "second": false
+     },
+     "keep": [
+      "ST31-005"
+     ],
+     "lean": {
+      "take:ST31-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "ST10-002",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:ST31-005": 9
+     }
+    }
+   ]
+  },
+  "cerca-ST31-005-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con ST31-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for ST31-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "ST10-002",
+      "second": true
+     },
+     "keep": [
+      "ST31-005"
+     ],
+     "lean": {
+      "take:ST31-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "ST10-002",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:ST31-005": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP13-027-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP13-027, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP13-027, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "ST10-002",
+      "second": true
+     },
+     "keep": [
+      "OP13-027"
+     ],
+     "lean": {
+      "take:OP13-027": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "ST10-002",
+      "second": true,
+      "turnMax": 6
+     },
+     "lean": {
+      "put:OP13-027": 9
      }
     }
    ]
@@ -5166,6 +6254,40 @@
      }
     }
    ]
+  },
+  "cerca-OP15-118-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP15-118, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP15-118, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP15-058",
+      "foe": "OP14-001",
+      "second": true
+     },
+     "keep": [
+      "OP15-118"
+     ],
+     "lean": {
+      "take:OP15-118": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP15-058",
+      "foe": "OP14-001",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP15-118": 9
+     }
+    }
+   ]
   }
  },
  "OP14-001_OP15-058": {
@@ -5537,6 +6659,108 @@
      },
      "lean": {
       "guard": 3
+     }
+    }
+   ]
+  },
+  "cerca-EB05-001-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con EB05-001, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for EB05-001, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP15-058",
+      "second": false
+     },
+     "keep": [
+      "EB05-001"
+     ],
+     "lean": {
+      "take:EB05-001": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP15-058",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:EB05-001": 9
+     }
+    }
+   ]
+  },
+  "cerca-PRB02-003-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con PRB02-003, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for PRB02-003, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP15-058",
+      "second": false
+     },
+     "keep": [
+      "PRB02-003"
+     ],
+     "lean": {
+      "take:PRB02-003": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP15-058",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:PRB02-003": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP17-005-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP17-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP15-058",
+      "second": true
+     },
+     "keep": [
+      "OP17-005"
+     ],
+     "lean": {
+      "take:OP17-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP14-001",
+      "foe": "OP15-058",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP17-005": 9
      }
     }
    ]
@@ -5940,6 +7164,108 @@
      }
     }
    ]
+  },
+  "cerca-OP18-119-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP18-119, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-119, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP13-001",
+      "second": false
+     },
+     "keep": [
+      "OP18-119"
+     ],
+     "lean": {
+      "take:OP18-119": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP13-001",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP18-119": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-097-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP18-097, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-097, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP13-001",
+      "second": false
+     },
+     "keep": [
+      "OP18-097"
+     ],
+     "lean": {
+      "take:OP18-097": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP13-001",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP18-097": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-119-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-119, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-119, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP13-001",
+      "second": true
+     },
+     "keep": [
+      "OP18-119"
+     ],
+     "lean": {
+      "take:OP18-119": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP13-001",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP18-119": 9
+     }
+    }
+   ]
   }
  },
  "OP13-001_OP18-060": {
@@ -6221,6 +7547,142 @@
      },
      "lean": {
       "guard": -6
+     }
+    }
+   ]
+  },
+  "cerca-OP13-027-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP13-027, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP13-027, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-060",
+      "second": false
+     },
+     "keep": [
+      "OP13-027"
+     ],
+     "lean": {
+      "take:OP13-027": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-060",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP13-027": 9
+     }
+    }
+   ]
+  },
+  "cerca-ST31-005-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con ST31-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for ST31-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-060",
+      "second": false
+     },
+     "keep": [
+      "ST31-005"
+     ],
+     "lean": {
+      "take:ST31-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-060",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:ST31-005": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP13-027-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP13-027, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP13-027, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-060",
+      "second": true
+     },
+     "keep": [
+      "OP13-027"
+     ],
+     "lean": {
+      "take:OP13-027": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-060",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP13-027": 9
+     }
+    }
+   ]
+  },
+  "cerca-ST31-005-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con ST31-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for ST31-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-060",
+      "second": true
+     },
+     "keep": [
+      "ST31-005"
+     ],
+     "lean": {
+      "take:ST31-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-060",
+      "second": true,
+      "turnMax": 4
+     },
+     "lean": {
+      "put:ST31-005": 9
      }
     }
    ]
@@ -6643,6 +8105,108 @@
      }
     }
    ]
+  },
+  "cerca-OP18-084-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP18-084, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-084, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP18-079",
+      "second": false
+     },
+     "keep": [
+      "OP18-084"
+     ],
+     "lean": {
+      "take:OP18-084": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP18-079",
+      "second": false,
+      "turnMax": 5
+     },
+     "lean": {
+      "put:OP18-084": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-097-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP18-097, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-097, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP18-079",
+      "second": false
+     },
+     "keep": [
+      "OP18-097"
+     ],
+     "lean": {
+      "take:OP18-097": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP18-079",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP18-097": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-119-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-119, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-119, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP18-079",
+      "second": true
+     },
+     "keep": [
+      "OP18-119"
+     ],
+     "lean": {
+      "take:OP18-119": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-060",
+      "foe": "OP18-079",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP18-119": 9
+     }
+    }
+   ]
   }
  },
  "OP18-079_OP18-060": {
@@ -7019,6 +8583,142 @@
      }
     }
    ]
+  },
+  "cerca-OP17-109-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP17-109, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-109, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-060",
+      "second": false
+     },
+     "keep": [
+      "OP17-109"
+     ],
+     "lean": {
+      "take:OP17-109": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-060",
+      "second": false,
+      "turnMax": 5
+     },
+     "lean": {
+      "put:OP17-109": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-099-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP18-099, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-099, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-060",
+      "second": false
+     },
+     "keep": [
+      "OP18-099"
+     ],
+     "lean": {
+      "take:OP18-099": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-060",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP18-099": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-108-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-108, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-108, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-060",
+      "second": true
+     },
+     "keep": [
+      "OP18-108"
+     ],
+     "lean": {
+      "take:OP18-108": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-060",
+      "second": true,
+      "turnMax": 4
+     },
+     "lean": {
+      "put:OP18-108": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-113-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-113, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-113, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-060",
+      "second": true
+     },
+     "keep": [
+      "OP18-113"
+     ],
+     "lean": {
+      "take:OP18-113": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP18-060",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP18-113": 9
+     }
+    }
+   ]
   }
  },
  "OP13-001_OP18-079": {
@@ -7320,6 +9020,40 @@
       "OP13-027"
      ],
      "lean": {}
+    }
+   ]
+  },
+  "cerca-ST31-005-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con ST31-005, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for ST31-005, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-079",
+      "second": false
+     },
+     "keep": [
+      "ST31-005"
+     ],
+     "lean": {
+      "take:ST31-005": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP13-001",
+      "foe": "OP18-079",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:ST31-005": 9
+     }
     }
    ]
   }
@@ -7695,6 +9429,40 @@
      },
      "lean": {
       "board": 3
+     }
+    }
+   ]
+  },
+  "cerca-OP18-099-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP18-099, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-099, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP13-001",
+      "second": false
+     },
+     "keep": [
+      "OP18-099"
+     ],
+     "lean": {
+      "take:OP18-099": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "OP13-001",
+      "second": false,
+      "turnMax": 7
+     },
+     "lean": {
+      "put:OP18-099": 9
      }
     }
    ]
@@ -8090,6 +9858,108 @@
      }
     }
    ]
+  },
+  "cerca-OP17-109-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP17-109, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-109, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "EB05-010",
+      "foe": "OP18-079",
+      "second": false
+     },
+     "keep": [
+      "OP17-109"
+     ],
+     "lean": {
+      "take:OP17-109": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "EB05-010",
+      "foe": "OP18-079",
+      "second": false,
+      "turnMax": 5
+     },
+     "lean": {
+      "put:OP17-109": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-031-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-031, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-031, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "EB05-010",
+      "foe": "OP18-079",
+      "second": true
+     },
+     "keep": [
+      "OP18-031"
+     ],
+     "lean": {
+      "take:OP18-031": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "EB05-010",
+      "foe": "OP18-079",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP18-031": 9
+     }
+    }
+   ]
+  },
+  "cerca-EB05-050-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con EB05-050, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for EB05-050, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "EB05-010",
+      "foe": "OP18-079",
+      "second": true
+     },
+     "keep": [
+      "EB05-050"
+     ],
+     "lean": {
+      "take:EB05-050": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "EB05-010",
+      "foe": "OP18-079",
+      "second": true,
+      "turnMax": 2
+     },
+     "lean": {
+      "put:EB05-050": 9
+     }
+    }
+   ]
   }
  },
  "OP18-079_EB05-010": {
@@ -8463,6 +10333,108 @@
      },
      "lean": {
       "face": 3
+     }
+    }
+   ]
+  },
+  "cerca-OP17-109-primo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da primo tieni solo mani con OP17-109, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP17-109, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "EB05-010",
+      "second": false
+     },
+     "keep": [
+      "OP17-109"
+     ],
+     "lean": {
+      "take:OP17-109": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "EB05-010",
+      "second": false,
+      "turnMax": 5
+     },
+     "lean": {
+      "put:OP17-109": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-100-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-100, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-100, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "EB05-010",
+      "second": true
+     },
+     "keep": [
+      "OP18-100"
+     ],
+     "lean": {
+      "take:OP18-100": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "EB05-010",
+      "second": true,
+      "turnMax": 6
+     },
+     "lean": {
+      "put:OP18-100": 9
+     }
+    }
+   ]
+  },
+  "cerca-OP18-113-secondo": {
+   "why": "La trova cardini.py: quando arriva l'incrocio cambia (numeri in cardini-3.txt); la rete non la cerca",
+   "say": "Da secondo tieni solo mani con OP18-113, prendila quando puoi e giocala appena puoi",
+   "plan": [
+    {
+     "say": "look for OP18-113, the card that decides this pairing",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "EB05-010",
+      "second": true
+     },
+     "keep": [
+      "OP18-113"
+     ],
+     "lean": {
+      "take:OP18-113": 9
+     }
+    },
+    {
+     "say": "and play it as soon as it can be",
+     "source": "cardini",
+     "when": {
+      "leader": "OP18-079",
+      "foe": "EB05-010",
+      "second": true,
+      "turnMax": 8
+     },
+     "lean": {
+      "put:OP18-113": 9
      }
     }
    ]
