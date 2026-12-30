@@ -1,5 +1,5 @@
 # Carte nuove: controllo del pool contro i testi ufficiali
-Ramo `claude/optcg-carte`. Al massimo 2 Arbitri alla volta, solo testi, FAQ e regole. Ordine: 93 Leader, carte più presenti in `field.json`, resto. In tutto 47 lotti: tutti controllati e corretti (1.836 carte su 2.347 legali; le altre 511 non erano nell'elenco).
+Ramo `claude/optcg-carte`. Al massimo 2 Arbitri alla volta, solo testi, FAQ e regole. Ordine: 93 Leader, carte più presenti in `field.json`, resto. In tutto 47 lotti: tutti controllati e corretti (1.836 carte su 2.347 legali). Altre 511: 198 senza effetto, 309 con test dei lotti A-F, 4 senza testo ufficiale inglese. Dati stampati (costo, potere, counter, colore, tipo, attributo, Vite) di 2.343 carte uguali a quelli ufficiali. G48-G50 in corso: le 100 dei lotti A-F con pochi test.
 
 | Lotto | Carte | Test | Falliti quando scritti | Carte con difetti |
 |---|---|---|---|---|
