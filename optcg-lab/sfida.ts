@@ -3,7 +3,7 @@
 // Games come in blocks of 4 with the same two lists and the same shuffles: each system plays both decks, and each deck wins the die once with each. Whoever wins the die goes first unless its table says that second is better. Both see only what a player sees.
 import { existsSync, readFileSync } from "node:fs";
 import { applyOfferedAction, createGame, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
-import { Net } from "./net.js"; import { LEADERS } from "./meta.js"; import { FIELD, Rng } from "./imagine.js"; import { PLAN, Planner, type PlanOptions } from "./plan.js"; import { lean, type Tactic } from "./tactics.js"; import type { Mind } from "./search.js";
+import { Net } from "./net.js"; import { LEADERS } from "./meta.js"; import { FIELD, Rng } from "./imagine.js"; import { planned, PLAN, Planner, type PlanOptions } from "./plan.js"; import { lean, type Tactic } from "./tactics.js"; import type { Mind } from "./search.js";
 interface System { pilot: string; net?: string; die?: string; plans?: string }
 const [file, n0, seed] = process.argv.slice(2) as [string, string, string], spec = JSON.parse(readFileSync(file, "utf8")) as { a: System; b: System }, [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number], use = process.env.LEADERS?.split(",") ?? LEADERS;
 const nets = new Map<string, Net>(), load = async (d: string) => { if (!nets.has(d)) nets.set(d, await Net.load(d, 1, 32)); return nets.get(d)!; }, json = (f?: string) => (f && existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {});
@@ -22,4 +22,4 @@ async function play(i: number) {
 const done = new Set((process.env.DONE && existsSync(process.env.DONE) ? readFileSync(process.env.DONE, "utf8").trim().split("\n") : []).flatMap((l) => { try { return [JSON.parse(l).i as number]; } catch { return []; } }));
 const jobs = Array.from({ length: Number(n0) }, (_, i) => i).filter((i) => (i >> 2) % of === sh && !done.has(i));
 await Promise.all(Array.from({ length: Number(process.env.PAR ?? 16) }, async () => { for (let i; (i = jobs.shift()) !== undefined; ) try { await play(i); } catch (e) { process.stdout.write(JSON.stringify({ i, error: String(e).slice(0, 200) }) + "\n"); } }));
-process.stderr.write(JSON.stringify({ scored: sys.map((x) => x.work.scored) }) + "\n"); await new Promise((ok) => process.stdout.write("", ok)); process.exit(0);
+process.stderr.write(JSON.stringify({ scored: sys.map((x) => x.work.scored), planned }) + "\n"); await new Promise((ok) => process.stdout.write("", ok)); process.exit(0);
