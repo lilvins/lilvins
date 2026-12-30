@@ -1,5 +1,5 @@
 // robin.ts: does the bot know that Robin EB05-033 (opponent at least 6 DON!! ahead: draw 3, 4 more DON!!) cannot work against somebody who ends the turn on 6 DON!! or fewer?
-// robin.ts see FILE MOVE: what the network says of a saved position, with the bot's DON!! brought down to each number, in 24 imagined worlds. robin.ts play GAMES SEED FOE [PILOT] (LUFFY=, FOEPLAN=: plans in modes.json): ST10-002 against FOE, how often the combo comes and with how many DON!! on the other side.
+// robin.ts see FILE MOVE: what the network says of a saved position, with the bot's DON!! brought down to each number, in 24 imagined worlds. robin.ts turn FILE MOVE [PILOT]: the bot plays the rest of that turn again, without a plan and with each of FOEPLAN, and with how many DON!! it ends. robin.ts play GAMES SEED FOE [PILOT] (LUFFY=, FOEPLAN=: plans in modes.json): ST10-002 against FOE, how often the combo comes and with how many DON!! on the other side.
 import { readFileSync } from "node:fs";
 import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, toGameAction, observe, type GameState } from "@one-piece-sim/engine-core";
 import { resolveMatchDecks } from "@one-piece-sim/decks"; import type { PlayerId } from "@one-piece-sim/protocol";
@@ -7,7 +7,13 @@ import { Net } from "./net.js"; import { FIELD, imagine, knowledge, listWeights,
 const net = await Net.load(process.env.NET!, 1, 32), [what, ...arg] = process.argv.slice(2), other = (p: PlayerId): PlayerId => (p === "p1" ? "p2" : "p1");
 const down = (s: GameState, p: PlayerId, n: number): GameState => { const z = structuredClone(s) as any, x = z.players[p]; const from = [x.leaderAttachedDon, x.restedDon, x.activeDon, ...x.board.map((c: any) => c.attachedDon ?? [])]; while (dons(x) > n) { const f = from.find((y: any[]) => y.length)!; x.donDeck.push(f.pop()); } return z; };
 const modes = read(process.env.LAB_HOME + "/modes.json"), plans = (x?: string): Tactic[] => (x ?? "").split(",").filter(Boolean).map((k) => modes[k]!);
-if (what === "see") {
+if (what === "turn") {
+  const k = JSON.parse(readFileSync(arg[0]!, "utf8")).games[0], bot = other(k.me as PlayerId), D = resolveMatchDecks(k.save.config) as any, own: any = {}; for (const c of D[bot].cards) own[c] = (own[c] ?? 0) + 1; let s = createGame({ gameId: "g", ...D, seed: k.save.config.seed, startingPlayer: k.save.config.startingPlayer } as any) as GameState;
+  for (const id of k.save.actions.slice(0, Number(arg[1]))) { const L = getLegalActions(s, s.activePlayer), a = findOfferedAction(L, id)!; s = applyOfferedAction(s, toGameAction(a, s.revision), a).state; } const start = s, turn = s.turn;
+  for (const w of ["", ...(process.env.FOEPLAN ?? "").split(",").filter(Boolean)]) { s = start; const t = plans(w), P = new Planner(net, own, pilotOf(arg[2] ?? ""), { near: 0, nearNet: 0, ...(t.length ? { odds: (q, off, z, me) => lean(q, off, z, me, t), toll: (z, me) => toll(z, me, t) } : {}) } as Mind), said: string[] = [];
+    for (let n = 0; s.turn === turn && s.phase !== "finished" && n < 80; n++) { const p = s.activePlayer, L = getLegalActions(s, p); let x = L[0]!; if (L.length > 1) x = p === bot ? await P.choose(s, `turn/${w}`, undefined, L) : L.find((y) => /pass|skip/.test(y.actionId)) ?? L[0]!; if (p === bot && L.length > 1) said.push(((x as any).summary ?? x.type).slice(0, 38)); s = applyOfferedAction(s, toGameAction(x, s.revision), x).state; }
+    console.log(`${w || "no plan"}: ends on ${dons(s.players[bot])} DON!!, Life of the person ${s.players[other(bot)].life.length} | ${said.join("; ")}`); }
+} else if (what === "see") {
   const k = JSON.parse(readFileSync(arg[0]!, "utf8")).games[0], me = k.me as PlayerId, bot = other(me); let s = createGame({ gameId: "g", ...resolveMatchDecks(k.save.config), seed: k.save.config.seed, startingPlayer: k.save.config.startingPlayer } as any) as GameState;
   for (const id of k.save.actions.slice(0, Number(arg[1]))) { const L = getLegalActions(s, s.activePlayer), a = findOfferedAction(L, id)!; s = applyOfferedAction(s, toGameAction(a, s.revision), a).state; }
   console.log("turn", s.turn, "to move", s.activePlayer === bot ? "bot" : "person", "DON!! of the bot", dons(s.players[bot]), "of the person", dons(s.players[me])); const L = getLegalActions(s, s.activePlayer), kn = knowledge(s, bot, L), w = listWeights(s.players[me].leaderCardNumber, kn.seen);
