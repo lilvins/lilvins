@@ -230,7 +230,7 @@ class World:
         """Some members of a group meet, try one idea with many quick matches and show a few of them."""
         here = [self.by[m] for m in g["members"] if self.by[m]["busy"] <= t + 8 * MIN and self.online(self.by[m], t)] # those who are about to finish a match are waited for
         if len(here) < 2: return False
-        here.sort(key=lambda b: (b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0]; i = self.think(b)
+        asked = {x["who"] for x in self.asks}; here.sort(key=lambda b: (b["id"] not in asked, b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0] # who asked for something in the chat goes first: they used to wait for days; i = self.think(b)
         if not i: return False
         if BOOK.get(i["plan"], {}).get("start") and i["n"] and not i["sq"]: i.update(n=0, sum=0.0, looks=0) # looked at before 30 December 2026 with the seat given: those matches measured nothing
         cards = changed(b["cards"], i["change"]) if i["change"] else b["cards"]; plans = b["plans"] + [i["plan"]] if i["plan"] else b["plans"]
@@ -315,7 +315,7 @@ class World:
     def run(self, end):
         """Minute by minute: finished players rest, meet a group or look for a ranked match."""
         soon = [self.home[i]["id"] for i in {x["who"]: 0 for x in self.asks} if i in self.home]; soon = [g for g in self.groups if g["id"] in soon]; self.r.shuffle(soon)
-        for g in soon[:2]: g["next"] = min(g["next"], self.until + self.r.randint(5, 30) * MIN) # what somebody asked for in the chat is tried before long
+        for g in soon[:4]: g["next"] = min(g["next"], self.until + self.r.randint(5, 30) * MIN) # what somebody asked for in the chat is tried before long
         t = self.until; self.around = []; self.wait = []; ahead = 4 # no match is shorter than this many minutes, so those that start within it can be played together
         while t < end:
             todo = []
