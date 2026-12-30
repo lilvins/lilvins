@@ -1,0 +1,174 @@
+{
+ "dieci": [
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "mine": {
+     "cost": 5,
+     "count": 4
+    }
+   },
+   "lean": {
+    "put:OP09-051": 20
+   }
+  }
+ ],
+ "pro-vero": [
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "foeLife": 2
+   },
+   "lean": {},
+   "spare": {
+    "power": 7000,
+    "don": 99,
+    "by": 9,
+    "until": "OP09-051"
+   }
+  },
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "mine": {
+     "cost": 5,
+     "count": 4
+    }
+   },
+   "lean": {
+    "put:OP09-051": 20
+   }
+  }
+ ],
+ "pro-vero-alvida": [
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "foeLife": 2
+   },
+   "lean": {},
+   "spare": {
+    "power": 7000,
+    "don": 99,
+    "by": 9,
+    "until": "OP09-051"
+   }
+  },
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "mine": {
+     "cost": 5,
+     "count": 4
+    }
+   },
+   "lean": {
+    "put:OP09-051": 20
+   }
+  },
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039"
+   },
+   "lean": {
+    "put:EB05-021": 3
+   }
+  }
+ ],
+ "scoperti-vero": [
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "foeLife": 2
+   },
+   "lean": {},
+   "spare": {
+    "power": 7000,
+    "don": 1,
+    "by": 9,
+    "until": "OP09-051"
+   }
+  },
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "mine": {
+     "cost": 5,
+     "count": 4
+    }
+   },
+   "lean": {
+    "put:OP09-051": 20
+   }
+  }
+ ],
+ "avanti-vero": [
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "foeLife": 2,
+    "edge": {
+     "min": 1
+    }
+   },
+   "lean": {},
+   "spare": {
+    "power": 5000,
+    "don": 1,
+    "by": 9
+   }
+  },
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "mine": {
+     "cost": 5,
+     "count": 4
+    }
+   },
+   "lean": {
+    "put:OP09-051": 20
+   }
+  }
+ ],
+ "tardi-vero": [
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "foeLife": 2,
+    "turnMin": 9
+   },
+   "lean": {},
+   "spare": {
+    "power": 7000,
+    "don": 99,
+    "by": 9,
+    "until": "OP09-051"
+   }
+  },
+  {
+   "when": {
+    "leader": "OP09-042",
+    "foe": "OP17-039",
+    "mine": {
+     "cost": 5,
+     "count": 4
+    }
+   },
+   "lean": {
+    "put:OP09-051": 20
+   }
+  }
+ ]
+}

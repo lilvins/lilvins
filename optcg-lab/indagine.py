@@ -3,7 +3,7 @@
 For each kind of mistake: how often per game (one player) the cheap look found a better move, and how many points of win chance the switch is worth,
 priced only on the positions kept for the price, played to the end of the game ("fine"); "3 turni" is the network's opinion three turns later (for `plan`: the cheap look itself, so it flatters).
 A choice that the cheap look did not flag counts zero: it is the gain of a player that follows the network except where the look says otherwise. Intervals over games (both players of a game together)."""
-import collections, json, math, sys
+import collections, gzip, json, math, sys
 
 COUNTER = ("counter", "activate-counter-event")
 def kind(d):
@@ -41,7 +41,7 @@ def family(d):
 def load(files):
     games, decs = {}, []
     for f in files:
-        for l in open(f):
+        for l in (gzip.open(f, "rt") if f.endswith(".gz") else open(f)):
             d = json.loads(l)
             if d["t"] == "g": games[(f, d["i"])] = d
             elif d["t"] == "d": d["g"] = (f, d["i"]); decs.append(d)
