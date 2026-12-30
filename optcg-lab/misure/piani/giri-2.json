@@ -612,5 +612,135 @@
   },
   "best3": "cercatori",
   "final": "cercatori"
+ },
+ "OP18-021/EB05-010": {
+  "round1": [
+   [
+    "cerca-EB02-035-primo",
+    -0.2
+   ],
+   [
+    "squalo",
+    -0.5
+   ],
+   [
+    "mano-sanji",
+    -1.2
+   ],
+   [
+    "luffy-6",
+    -2.2
+   ],
+   [
+    "pulisci",
+    -2.5
+   ],
+   [
+    "sanji-pudding",
+    -3.0
+   ],
+   [
+    "corsa",
+    -5.5
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "cerca-EB05-052-secondo",
+   "mine": [
+    [
+     "cerca-EB02-035-primo",
+     1.8
+    ],
+    [
+     "squalo",
+     0.5
+    ],
+    [
+     "mano-sanji",
+     -5.5
+    ]
+   ]
+  },
+  "best2": "cerca-EB02-035-primo",
+  "final": "cerca-EB02-035-primo"
+ },
+ "EB05-010/OP18-021": {
+  "round1": [
+   [
+    "cerca-EB05-052-secondo",
+    1.8
+   ],
+   [
+    "cerca-EB05-055-secondo",
+    0.2
+   ],
+   [
+    "prendi",
+    -0.5
+   ],
+   [
+    "cerca-EB05-016-secondo",
+    -1.2
+   ],
+   [
+    "shanks",
+    -1.8
+   ],
+   [
+    "gloriosa",
+    -2.2
+   ],
+   [
+    "robin-nami",
+    -5.2
+   ],
+   [
+    "pulisci",
+    -6.8
+   ],
+   [
+    "corsa",
+    -9.5
+   ]
+  ],
+  "best1": "cerca-EB05-052-secondo",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-EB05-052-secondo",
+     2.5
+    ],
+    [
+     "cerca-EB05-055-secondo",
+     1.5
+    ],
+    [
+     "prendi",
+     1.0
+    ]
+   ]
+  },
+  "best2": "cerca-EB05-052-secondo",
+  "round3": {
+   "theirs": "cerca-EB02-035-primo",
+   "mine": [
+    [
+     "cerca-EB05-055-secondo",
+     0.2
+    ],
+    [
+     "cerca-EB05-052-secondo",
+     -1.0
+    ],
+    [
+     "prendi",
+     -2.2
+    ]
+   ]
+  },
+  "best3": "cerca-EB05-055-secondo",
+  "final": "cerca-EB05-055-secondo"
  }
 }
