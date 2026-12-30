@@ -422,6 +422,30 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, le due miglior
 
 Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di sviluppo, con almeno il 51,5% un solo esame. Se non ci arriva resta W e ci si ferma.
 
+**Terzo tentativo: non arriva all'esame. Tre tentativi falliti: ci si ferma e resta W.**
+
+| variante | setaccio, 600 partite | sviluppo, 2.400 partite | dieci Leader | altri 98 |
+|---|---|---|---|---|
+| H | 51,0% (48,5–53,5) | 50,9% (49,7–52,0) | 50,8% | 50,9% |
+
+- Le quattro corse al passo 400 valgono, sulle scelte tenute fuori, 0,33, 0,30, 0,32 e 0,28; la loro media 0,32. In partita H sta tre decimi sotto G, dentro il rumore. L'ipotesi è scartata: quello che la rete impara è lo stesso a ogni corsa e non cresce mettendole insieme.
+- Nessun esame dato, `versions.json` non creato, nessun file di rete caricato. I 162 bot e lo sparring restano su W.
+
+**L'ostacolo più probabile: la rete non riconosce, da quello che vede della posizione, dove il pianificatore ha ragione.** Le prove, tutte sulle partite tenute fuori (4.370 scelte cambiate e giudicate):
+- Dopo l'allenamento la rete gioca la mossa del pianificatore circa una volta su sei: A 17,4%, B 17,9%, C 15,5%, G 17%.
+- Non cresce con le partite: la ricetta di G su un quarto, metà e tutte (1.524, 3.191, 6.244 righe che insegnano) dà 15%, 18%, 17%. Non cresce con i passi: il valore di F è fermo da 400 a 1.000. Non cresce con più corse: H.
+- Distingue poco le correzioni giuste dalle sbagliate: B gioca la mossa del pianificatore nel 20,5% dei casi in cui il giudice la conferma e nel 13,6% di quelli in cui no; G nel 15% e nel 7–9%.
+- Il conto torna con le partite: seguire sempre il pianificatore varrebbe +1,56 punti a scelta cambiata, le reti allenate ne prendono fra 0,24 e 0,33, un quinto. In partita il meglio è G, +1,2 punti (50,1–52,4), sotto la soglia.
+- Lettura, non dimostrata: le correzioni nascono dal guardare avanti (il turno provato fino in fondo, la risposta dell'avversario su carte nascoste estratte) e non da qualcosa che si legge nella posizione. Le più grandi sono in difesa e vanno nei due sensi: da passare a bloccare +5,3 punti (a 0 Vite +15,9), da bloccare a passare +4,7 (a 0 Vite +10,1), da evento contro a passare +5,6. W para sia troppo sia troppo poco, e quale delle due dipende dal seguito.
+
+**Una sola prossima mossa: il secondo sguardo nel pianificatore.** Non tocca la rete. Misurata per scelta, non ancora in partita (`maratona.sh second`, `maratona_secondo.py`, 30 dicembre 02:24 UTC).
+- Come: 2.654 scelte cambiate di 152 partite, rigiudicate su otto distribuzioni delle carte nascoste. Le prime quattro decidono (sono le stesse del primo giudizio: uguali 2.654 volte su 2.654), le altre quattro, mai usate per decidere, misurano.
+- Il pianificatore com'è: +1,59 ±0,36 punti a scelta cambiata. Se tiene il cambio solo quando le prime quattro lo danno migliore (63% dei cambi): +2,21 ±0,29. Guadagno +0,62 ±0,21, cioè +39%.
+- Il guadagno è tutto nel proprio turno: da +1,16 a +1,94 (+0,78 ±0,24). In difesa niente: +3,31 e +3,30.
+- I cambi che il secondo sguardo boccia (37%) valgono −1,67 ±0,55 sulle altre quattro distribuzioni: sono errori veri del pianificatore e si riconoscono prima di farli.
+- Costo: meno di mezzo secondo di processore a scelta cambiata, 8,7 a giocatore per partita, contro circa 19 s: meno di un quarto di tempo in più.
+- Limite: è una stima per scelta, fatta con lo stesso tipo di giudice che decide; i punti per scelta non si sommano in vittorie. Va misurata in partita: pianificatore con il secondo sguardo contro il pianificatore com'è, partite mai viste, entrambi i mazzi, metà da primo. 1.200 partite sono circa quattro ore su questa macchina (16 partite fra due pianificatori: 152 s). Criterio, da scrivere prima di giocare: intervallo al 95% tutto sopra il 50%.
+
 ## Errori da persona per i bot medi e deboli (29 dicembre 2026)
 
 Nella Coppa Live, Bussola (medio) ha chiuso il turno con l'avversario a 0 Vite e un attacco che vinceva di sicuro: la mossa era sorteggiata, la rete si dava il 99%. Ora i sorteggi non ci sono più. Ogni bot medio ha due difetti suoi e ogni debole tre, scelti tra i 9 di `faults.json` e scritti in `world/bots.json`; `faults.ts` li applica. Se un difetto scatta si decide una volta per turno; il resto lo gioca la rete. Nessun difetto tocca un turno in cui l'avversario è a 0 Vite e un attacco può chiudere.
