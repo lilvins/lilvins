@@ -13,3 +13,4 @@ ESAME, parti 6 e 7 di 12 (rete W, seme `esame`; codice uguale al ramo comune 787
 - piani al livello massimo, parte 3 di 7: `misure/notte/piani-max-3.jsonl.gz`, 144 righe su 144, errori 0 (rigiocate 0); 09:19–09:56 UTC, tentativi 1
 - sfida 100 v 100, parte 4/7 partita alle 12:29 UTC (rete G `dd45d5e90defcce2`, PAR=10).
 - sfida 100 v 100, parte 4/7 consegnata: 428 righe su 428, errori 0, 75 minuti (PAR=10).
+- 128 modi, parte 4/7 partita (PAR=4, rete W).
