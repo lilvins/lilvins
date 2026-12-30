@@ -2,7 +2,7 @@
 
 Il mondo va avanti un giro alla volta, **alla velocità del computer** (richiesta dell'utente, 30 dicembre 2026: "non ha senso che rallentiamo tutto per avere il mondo vivo… che sia sempre in tempo reale, così non dobbiamo aspettare"). Appena un giro è caricato, tutte le sue partite sono finite per chi guarda: punti già contati, partite come replay. `tick.py next` lo fa da solo spostando l'ora del mondo (`leaps` in `DATI.md`); non c'è più margine da tenere e saltare un giro non rompe niente.
 
-Gli orari dei bot non contano più, così gioca chiunque a qualunque ora: a ogni ora di mondo ne tocca circa uno su tre, estratto a caso, e chi ha meno di 20 partite gioca sempre. Con `--live` gli orari tornano (anche per `talk`).
+Gli orari dei bot non contano più, così gioca chiunque a qualunque ora: a ogni ora di mondo ne tocca circa uno su tre, estratto a caso, e chi ha meno di 20 partite gioca sempre. Per guardare tante ranked mentre si giocano: `--live --ranked 100 --top 50 --fit 170 --lead 20` (solo i primi 50, partite mostrate in meno di 3 minuti, la prima parte 20 minuti dopo: il tempo di giocarle e caricarle). Con `--live` gli orari tornano (anche per `talk`).
 
 **Mondo in diretta**, solo quando l'utente lo chiede: `next … --live` scrive le partite a orario, come prima. Allora serve margine: 1 ora e mezza scritta in anticipo e un giro ogni ora.
 
