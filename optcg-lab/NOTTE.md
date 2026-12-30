@@ -45,7 +45,7 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 - **Risposta: fuori.** `late=6` da solo 50,5% (47,0–54,0) su 400 partite, il doppio delle domande.
 - **Rete G: non c'è.** Sta sul computer della chat dello studio, che per caricarla sul sito aspetta il sì dell'utente. Se arriva dopo, si prova a parte. (Il 51,0% misurato va da 49,7 a 52,3: non dimostrato.)
 - **Filo: fuori.** `carry=1` 50,2% (46,3–54,2) su 400 partite.
-- **Dubbio: fuori.** `sure=0.97` 49,2% (45,6–52,9) su 400 partite.
+- **Dubbio: prova nulla, errore mio.** `sure=0.97` è già il valore di norma del pianificatore (0,9 vale per la sola ricerca): il bot giocava contro sé stesso. Il 49,2% (45,6–52,9) su 400 partite dice solo quanto balla una prova da 400. L'idea non è stata provata.
 - **Innesto: fuori.** `grow=8` 46,5% (42,3–50,7) su 400 partite: provare più modi di giocare il turno peggiora. Lettura, non dimostrata: chi giudica le posizioni sbaglia, e più modi si provano più facilmente vince quello su cui sbaglia di più. Se è così conta la qualità del giudizio (occhio, mondi), non il numero di modi, e anche i 16 modi vanno guardati con sospetto (`profondo`).
 - **Occhio, allenamento:** sulle 1.453 partite tenute fuori l'errore scende da 0,6505 a 0,6164 (differenza 0,0341, da 0,0242 a 0,0440). Il meglio è dopo un solo giro dei dati: con più partite può scendere ancora. La prova in partita è in corso.
 
@@ -54,3 +54,18 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 1. **Occhio 2**: lo stesso allenamento che riparte dall'occhio 1 su 36.000 partite nuove (`occhio.py init=`). Prende il posto dell'occhio 1 solo se sulle partite nuove tenute fuori il suo errore è più basso con l'intervallo tutto da una parte.
 2. **Insieme**: tutto quello che è dentro finora (difesa, occhio) sul pianificatore dello sparring a 16 modi, contro lo sparring di stamattina, 400 partite di sviluppo. Serve a vedere se le leve si sommano, non a dimostrare.
 3. **Esame** come scritto sopra, una volta sola, col bot scelto prima di cominciarlo. L'occhio passa da un computer all'altro nel sito privato, dove sta già la rete (`rete.py`).
+- **Occhio 1: fuori.** 50,2% (46,6–53,9) su 400 partite. L'errore più basso non si è visto in gioco. Lettura, non dimostrata: ha imparato quale mazzo è favorito e quanto vale il vantaggio, non a distinguere due modi di giocare lo stesso turno. L'occhio 2 è stato fermato durante i dati.
+- **Mano iniziale: fuori.** `open=16` 50,7% (48,6–52,7) su 600 partite con la rete sola.
+
+## Terzo giro, scritto alle 05:40 UTC
+
+Il quadro: più modi non aiutano, un giudice migliore in media non aiuta, difendere meglio sì. Nello studio della maratona il 39% dei cambi nel proprio turno non regge a un secondo controllo, quelli in difesa sì. Quindi si prova a cambiare meno mosse ma più sicure nel proprio turno, e a pensare di più in difesa.
+
+| leva | che cosa cambia | prova |
+|---|---|---|
+| fiducia | `beta=20,gbeta=40`: nel proprio turno le posizioni immaginate pesano metà rispetto alla rete, in difesa come prima. Nessun calcolo in più | contro il bot del mondo, 400 partite |
+| secondo sguardo | `look=4`, della chat dello studio (`proof` era un'altra cosa) | la sua misura: 1.200 partite |
+| insieme A | difesa + `look=4`, a 16 modi | contro lo sparring di stamattina, 400 partite |
+| insieme B | difesa + `look=4` + mondi, a 16 modi | contro lo sparring di stamattina, 400 partite |
+
+**Scelta del bot per l'esame**: fra A e B quello con la percentuale più alta; a pari merito (meno di un punto) quello che calcola meno. `beta=20` si aggiunge se la sua prova dà almeno il 51%. Se nessuno dei due arriva al 51% l'esame non si gioca stanotte e si scrive perché. La prova `insieme` con l'occhio, già partita, finisce come controllo e non sceglie niente.

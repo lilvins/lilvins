@@ -1,6 +1,7 @@
 """maratona.py OUT_DIR variant=A|B|C rows=DIR [judge=DIR lessons=DIR] key=value ...: trains W on the choices of the marathon (the rows of `maratona.ts scan`; `judge` for B and C). STATO.md says what the variants are.
 Rows that teach: the target is `alpha` on the move to learn and the rest on W's own odds. Rows that hold: W's odds as they are, so that the network stays W where there is nothing to learn. Half of each batch is of either kind.
 The value learns the result of the match for the mover; the move never does. The matches held out (a tenth, by id) only say when to stop: every `every` steps the running average of the weights is marked on them, and OUT_DIR/best/ keeps the best mark (and OUT_DIR/at/STEP/ every one, unless keep=0).
+plans=DIR adds the matches played with the plans of the matchups on both sides (`piani-partite.ts`; DIR/scan and DIR/judge as `maratona.sh piani` leaves them). There only the plan's own moves teach: where the bot played the move its plan leans to against W's favourite, and the judge confirms it; with hands=1 the opening hands the plan kept or changed against W's advice too, all of them (one hand cannot be judged alone: `maratona.py OUT plans=DIR hands=tell` gives the verdict on all together). study=0: the marathon's choices only hold. plan_share: the part of the rows that teach drawn from the plans. defence=2: a choice in the opponent's turn is drawn twice as often.
 maratona.py OUT_DIR memorize=200 ...: the check before any long run: 200 choices learnt by heart.
 maratona.py OUT_DIR score=NET_DIR,NET_DIR rows=DIR judge=DIR: on the matches held out, how often each network plays the planner's move where the judge calls it better and where it does not (`follows`). Trains nothing."""
 import glob, json, os, sys, time
@@ -43,22 +44,33 @@ def follows(D, C, md, nets, log):
         o = np.lexsort((-lp, S["row"])); b1 = o[np.unique(S["row"][o], return_index=True)[1]] - S["o0"]; f = b1 == S["pick"]; third = ~f & (b1 != S["fav"]); g = f * d; se = 50 * g.std() / np.sqrt(n)
         log(f"  {name}: plays the planner's move in {100 * f.mean():.1f}% ({100 * f[good].mean():.1f}% where it is better, {100 * f[~good].mean():.1f}% where it is not), a third move in {100 * third.mean():.1f}%; worth {50 * g.mean():+.3f} points a choice (±{1.96 * se:.3f})")
 if __name__ == "__main__":
-    out = os.path.abspath(sys.argv[1]); C = dict(init=os.environ.get("NET", ""), rows="", judge="", lessons="", variant="A", score="", only98=0, least=0.0, by_gain=0, teach_share=0.5, stop="miss", part=1.0, minibatch=512, micro=64, lr=3e-5, max_grad=0.5, slow=0.01, alpha=0.8, value=0.25, value_on=1.0, steps=2000, every=100, patience=3, threads=3, memorize=0, seed=1, lesson_share=0.25, tau=0.03, files=0, note="", keep=1)
+    out = os.path.abspath(sys.argv[1]); C = dict(init=os.environ.get("NET", ""), rows="", judge="", lessons="", variant="A", score="", only98=0, least=0.0, by_gain=0, teach_share=0.5, stop="miss", part=1.0, mulligan=0, plans="", study=1, hands="0", plan_share=0.25, defence=1.0, minibatch=512, micro=64, lr=3e-5, max_grad=0.5, slow=0.01, alpha=0.8, value=0.25, value_on=1.0, steps=2000, every=100, patience=3, threads=3, memorize=0, seed=1, lesson_share=0.25, tau=0.03, files=0, note="", keep=1)
     for a in sys.argv[2:]: k, v = a.split("=", 1); assert k in C, k; C[k] = type(C[k])(v)
     os.makedirs(out, exist_ok=True); log = lambda x: (print(x, flush=True), open(out + "/log.txt", "a").write(x + "\n")); rng = np.random.default_rng(C["seed"]); t0 = time.time()
-    files = sorted(glob.glob(C["rows"] + "/rows-*.json")); files = files[:C["files"]] if C["files"] else files; D = join([load(f) for f in files]); n = len(D["nc"]); log(f"{n} choices of {len(np.unique(D['gid']))} matches read in {time.time()-t0:.0f}s | {json.dumps({k: v for k, v in C.items() if k != 'init'})}")
-    changed = D["pick"] != D["fav"]; mull = D["phase"] == 0; held = D["held"] == 1; V = C["variant"]
+    files = sorted(glob.glob(C["rows"] + "/rows-*.json")); files = files[:C["files"]] if C["files"] else files; Ds = [load(f) for f in files]; Ps = [load(f) for f in sorted(glob.glob(C["plans"] + "/scan/rows-*.json"))] if C["plans"] else []
+    for k, d in enumerate(Ds + Ps): d.setdefault("lean", np.zeros(len(d["nc"]), np.int32)); d["src"] = np.full(len(d["nc"]), int(k >= len(Ds)), np.int32)  # src 1: a match played with the plans
+    D = join(Ds + Ps); del Ds, Ps; n = len(D["nc"]); log(f"{n} choices of {len(np.unique(D['gid'] + 1000000 * D['src']))} matches read in {time.time()-t0:.0f}s | {json.dumps({k: v for k, v in C.items() if k != 'init'})}")
+    changed = D["pick"] != D["fav"]; mull = D["phase"] == 0; held = D["held"] == 1; V = C["variant"]; plan = D["src"] == 1; ours = plan & changed & (D["lean"] == 1)  # ours: the bot played the move its plan leans to, against W's favourite
     if C["score"]: follows(D, C, verdicts(D, C["judge"]), C["score"].split(","), log); sys.exit(0)
     if V == "A": teach = changed & ~mull & (D["taste"] != 1); drop = changed & ~mull & (D["taste"] == 1)
     else:
-        md = verdicts(D, C["judge"]); judged = np.isfinite(md); teach = changed & ~mull & judged & (md > C["least"]); drop = np.zeros(n, bool); D["gain"] = np.where(judged & changed & ~mull, md, 0).astype(np.float32); D["jd"] = (judged & changed & ~mull).astype(np.int32)
+        md = verdicts(D, C["judge"]); md = np.where(plan, verdicts(D, C["plans"] + "/judge"), md) if C["plans"] else md; judged = np.isfinite(md); teach = changed & ~mull & judged & (md > C["least"]) & ~plan; drop = np.zeros(n, bool); D["gain"] = np.where(judged & changed & ~mull, md, 0).astype(np.float32); D["jd"] = (judged & changed & ~mull).astype(np.int32)
         if C["only98"]: teach &= D["lead"] >= 10  # the ten main Leaders come first in leaders.ts: with them nothing is taught
+        if not C["study"]: teach[:] = False
+        if C["plans"]:
+            tp = ours & ~mull & judged & (md > C["least"]); th = ours & mull; hd = md[th & judged]; se = 50 * hd.std() / np.sqrt(max(1, len(hd)))
+            log(f"matches with the plans: {int(plan.sum())} choices, {int((plan & changed).sum())} changed, {int((ours & ~mull).sum())} of them the plan's own moves, judged {int((ours & ~mull & judged).sum())}, confirmed {int(tp.sum())} | opening hands: {int((plan & mull).sum())}, the plan's own {int(th.sum())}, all together worth {50 * hd.mean() if len(hd) else 0:+.2f} points (±{1.96 * se:.2f}) on {len(hd)} judged")
+            if C["hands"] == "tell": sys.exit(0)
+            teach |= tp | (th if C["hands"] == "1" else False)
         log(f"judged {int((judged & changed).sum())} of {int((changed & ~mull).sum())} changed choices; the planner's move stays better in {int(teach.sum())} ({100 * teach.sum() / max(1, (judged & changed).sum()):.1f}%), mean difference {50 * np.nanmean(md[changed & judged]):.2f} points")
+    if not C["mulligan"]: drop = drop | (mull & ~plan)  # with the marathon's rules the opening hand was judged without seeing it (fixed in 3c2b58): those choices carry no weight, not even to hold the network still. mulligan=1: as the attempts of 30 December were trained
     hold = ~teach & ~drop; one = onehot(D); a = np.where(teach, C["alpha"], 0.0)[D["row"]]; target = ((1 - a) * D["prior"] + a * one).astype(np.float32)
     some = (D["game"] // 10) % 1000 < 1000 * C["part"]  # part<1: fewer matches to learn from, to see what more matches would give
     tr_T, tr_H, te_T, te_H = np.flatnonzero(teach & ~held & some), np.flatnonzero(hold & ~held & some), teach & held, hold & held
     if C["memorize"]: tr_T = rng.choice(tr_T, C["memorize"], replace=False); tr_H = tr_T[:0]; target = one  # by heart: the move itself, nothing held
-    cnt = np.bincount(D["lead"][tr_T], minlength=200).astype(float); med = np.median(cnt[cnt > 0]); p = 1 / np.clip(cnt[D["lead"][tr_T]], med / 3, med * 3); p = p * np.clip(md[tr_T], max(C["least"], 1e-3), 0.3) if C["by_gain"] else p; p /= p.sum()
+    cnt = np.bincount(D["lead"][tr_T], minlength=200).astype(float); med = np.median(cnt[cnt > 0]); p = 1 / np.clip(cnt[D["lead"][tr_T]], med / 3, med * 3); p = p * np.clip(np.where(mull[tr_T], C["least"], md[tr_T]), max(C["least"], 1e-3), 0.3) if C["by_gain"] else p; p = p * np.where(D["own"][tr_T] == 0, C["defence"], 1.0); ip = plan[tr_T]
+    if ip.any() and not ip.all(): p[ip] *= C["plan_share"] / p[ip].sum(); p[~ip] *= (1 - C["plan_share"]) / p[~ip].sum()
+    p /= p.sum()
     log(f"variant {V}: {len(tr_T)} rows teach and {len(tr_H)} hold, of {int((~held).sum())}; held out {int(te_T.sum())} and {int(te_H.sum())} of {int(held.sum())} | {int((cnt > 0).sum())} Leaders, median {med:.0f} rows that teach, most {cnt.max():.0f}")
     L = None
     if V == "C":  # the lessons of lessons.ts, with the target of learn.py
