@@ -1,0 +1,1467 @@
+{
+"OP17-039_OP18-021": {
+"shiki-presto": {
+"why": "Shiki colpisce i Personaggi appena entra e batte i corpi da 7000 di Franky, che non ha modo di togliere un 9000: a 7 DON va prima di Newgate",
+"plan": [
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-045": 12,
+"put:OP17-052": 9,
+"put:OP17-054": 6
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP17-049": 12,
+"put:OP17-042": 9,
+"put:OP17-044": 6
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-040": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-049": 9,
+"put:OP17-040": 6
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-118": 12,
+"put:OP17-048": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP17-045": 12,
+"put:OP17-050": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP17-044": 12,
+"put:OP17-042": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP17-040": 12,
+"put:OP17-049": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-040": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-118": 12,
+"put:OP17-048": 9
+}
+}
+]
+},
+"linlin-kaido": {
+"why": "La mano di Franky è il suo scudo (gli Stage difendono): Linlin gli toglie carte, Kaido blocca il primo 7000",
+"plan": [
+{
+"say": "linlin-kaido",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-045": 12,
+"put:OP17-050": 9
+}
+},
+{
+"say": "linlin-kaido",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP17-049": 12,
+"put:OP17-042": 9
+}
+},
+{
+"say": "linlin-kaido",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-049": 9
+}
+},
+{
+"say": "linlin-kaido",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP17-045": 12,
+"put:OP17-050": 9
+}
+},
+{
+"say": "linlin-kaido",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP17-042": 12,
+"put:OP17-044": 9
+}
+},
+{
+"say": "linlin-kaido",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP17-049": 12,
+"put:OP17-040": 9
+}
+},
+{
+"say": "linlin-kaido",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-049": 9
+}
+}
+]
+},
+"gloriosa-mirata": {
+"why": "Quasi tutti i pezzi di Franky costano 5 o meno: Gloriosa ne mette uno da 7000 in fondo al mazzo per 4 DON",
+"plan": [
+{
+"say": "gloriosa-mirata",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"turnMin": 4,
+"turnMax": 9,
+"theirs": {
+"power": 7000
+}
+},
+"lean": {
+"put:OP17-046": 12
+}
+}
+]
+},
+"pulire": {
+"why": "Franky vince rialzando i Personaggi con Sunny: senza corpi gli Stage non fanno niente, e Rocks ha i pezzi più grossi",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"turnMax": 10
+},
+"lean": {
+"board": 4,
+"face": -2
+}
+}
+]
+},
+"custodire": {
+"why": "Rocks scarta spesso per le abilità: non buttare mai Shiki, Rocks da 10 e Newgate, che chiudono la partita",
+"plan": [
+{
+"say": "custodire",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021"
+},
+"lean": {
+"drop:OP17-118": -10,
+"drop:OP17-048": -10,
+"drop:OP17-040": -10,
+"drop:OP08-051": 5,
+"drop:OP17-055": 5
+}
+}
+]
+},
+"incassare": {
+"why": "Le carte in mano servono a Newgate, Shiki e Leader: finché ha 3 Vite prende i colpi",
+"plan": [
+{
+"say": "incassare",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-021",
+"life": 3
+},
+"lean": {
+"guard": -4
+}
+}
+]
+}
+},
+"OP18-021_OP17-039": {
+"robin-scudo": {
+"why": "Robin da 4 salva un pezzo da Gloriosa e dal rimbalzo e rialza un DON: va in campo prima dei pezzi grossi",
+"plan": [
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP18-061": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-031": 12,
+"put:EB02-035": 9,
+"put:OP18-027": 6
+}
+},
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 12
+}
+},
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-034": 12,
+"put:OP18-118": 9
+}
+},
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-061": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-031": 12,
+"put:OP18-061": 9
+}
+},
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-034": 12
+}
+},
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 12
+}
+},
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP18-118": 12,
+"put:OP18-034": 9
+}
+},
+{
+"say": "robin-scudo",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"turnMax": 8
+},
+"lean": {
+"take:OP18-031": 6
+}
+}
+]
+},
+"luffy-ritarda": {
+"why": "Luffy da 4 toglie un DON nel turno dopo: da secondo salta la Linlin da 5, da primo il Newgate da 6",
+"plan": [
+{
+"say": "luffy-ritarda",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP18-061": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "luffy-ritarda",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:PRB02-005": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-ritarda",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-061": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "luffy-ritarda",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:PRB02-005": 12,
+"put:OP18-061": 9
+}
+},
+{
+"say": "luffy-ritarda",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"turnMax": 8
+},
+"lean": {
+"take:PRB02-005": 9
+}
+}
+]
+},
+"due-da-settemila": {
+"why": "Franky più Sanji e Pudding: due corpi da 7000 nello stesso turno reggono Shiki meglio di un 7000 e un 6000",
+"plan": [
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB02-035": 12
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"turnMax": 8
+},
+"lean": {
+"take:EB02-035": 5
+}
+}
+]
+},
+"correre": {
+"why": "I Personaggi di Rocks non hanno counter: gli attacchi al Leader si fermano solo con gli Eventi, e a partita lunga Rocks è più forte",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"luffy-nove": {
+"why": "Luffy da 9 è l'unico corpo che Shiki non batte, rialza 3 DON e ferma un attaccante",
+"plan": [
+{
+"say": "luffy-nove",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-118": 12,
+"put:OP18-034": 9
+}
+},
+{
+"say": "luffy-nove",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP18-118": 12
+}
+},
+{
+"say": "luffy-nove",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP18-118": 12,
+"put:OP18-034": 9
+}
+},
+{
+"say": "luffy-nove",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 12,
+"turnMax": 12
+},
+"lean": {
+"put:OP18-118": 12
+}
+},
+{
+"say": "luffy-nove",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"turnMax": 8
+},
+"lean": {
+"take:OP18-118": 6
+}
+}
+]
+},
+"tieni-cercatori": {
+"why": "Senza un cercatore nei primi due turni Franky parte vuoto: tenere solo mani che ne hanno uno",
+"plan": [
+{
+"say": "tieni-cercatori",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP17-039",
+"turnMax": 2
+},
+"keep": [
+"OP18-061",
+"EB02-017",
+"OP18-038",
+"OP09-069",
+"OP08-067"
+],
+"lean": {}
+}
+]
+}
+},
+"OP17-039_OP18-060": {
+"newgate-doppio": {
+"why": "Newgate da 8000 regge quasi tutto Gunko tranne Shamrock e difende il Leader: meglio di Shiki, che attacca corpi che tornano",
+"plan": [
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-045": 12,
+"put:OP17-052": 9
+}
+},
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP17-049": 12,
+"put:OP17-044": 9
+}
+},
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP17-040": 12,
+"put:OP17-048": 9
+}
+},
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP17-040": 12,
+"put:OP17-048": 9
+}
+},
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-118": 12,
+"put:OP17-048": 9
+}
+},
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP17-045": 12,
+"put:OP17-050": 9
+}
+},
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP17-044": 12,
+"put:OP17-042": 9
+}
+},
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP17-040": 12,
+"put:OP17-049": 9
+}
+},
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP17-040": 12,
+"put:OP17-048": 9
+}
+},
+{
+"say": "newgate-doppio",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-118": 12,
+"put:OP17-048": 9
+}
+}
+]
+},
+"marlon-presto": {
+"why": "Un 5000 al secondo turno attacca mentre Gunko sta ancora preparando il cimitero, e riprende un counter",
+"plan": [
+{
+"say": "marlon-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-052": 12,
+"put:OP17-045": 9
+}
+},
+{
+"say": "marlon-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP17-049": 12,
+"put:OP17-044": 9
+}
+},
+{
+"say": "marlon-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP17-040": 12,
+"put:OP17-048": 9
+}
+},
+{
+"say": "marlon-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP17-045": 12
+}
+},
+{
+"say": "marlon-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP17-052": 12,
+"put:OP17-044": 9
+}
+},
+{
+"say": "marlon-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP17-040": 12,
+"put:OP17-049": 9
+}
+},
+{
+"say": "marlon-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP17-040": 12,
+"put:OP17-048": 9
+}
+}
+]
+},
+"non-uccidere": {
+"why": "I Personaggi di Gunko tornano dal cimitero quando vanno KO: batterli costa attacchi e non toglie niente",
+"plan": [
+{
+"say": "non-uccidere",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060"
+},
+"lean": {
+"board": -4,
+"face": 2
+}
+}
+]
+},
+"imbloccabile": {
+"why": "Gunko chiude dietro ai bloccanti da 9: l'Evento da 0 rende il Leader imbloccabile per un DON",
+"plan": [
+{
+"say": "imbloccabile",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"turnMin": 9
+},
+"lean": {
+"put:OP17-055": 10
+}
+}
+]
+},
+"custodire": {
+"why": "Rocks da 10 mette in campo due pezzi in un turno e in questo incrocio è la carta che pesa di più: non si scarta mai",
+"plan": [
+{
+"say": "custodire",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060"
+},
+"lean": {
+"drop:OP17-118": -10,
+"drop:OP17-040": -10,
+"drop:OP17-048": -10,
+"drop:OP08-051": 5,
+"drop:OP17-056": 5
+}
+}
+]
+},
+"pulire-presto": {
+"why": "Prima che Shamrock arrivi (turno 7 o 8) i corpi piccoli di Gunko valgono poco cimitero: toglierli subito",
+"plan": [
+{
+"say": "pulire-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"turnMax": 7
+},
+"lean": {
+"board": 4
+}
+}
+]
+}
+},
+"OP18-060_OP17-039": {
+"stage-subito": {
+"why": "Lo Stage sconta tutto e riempie il cimitero: prima cosa da giocare, poi Killingham che porta un bloccante, Shamrock e Gunko da 10",
+"plan": [
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:OP18-097": 12,
+"put:OP18-084": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP18-097": 12,
+"put:OP18-084": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-083": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-065": 12,
+"put:OP18-119": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP18-065": 12,
+"put:OP18-064": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-097": 12,
+"put:OP18-084": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-083": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-083": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "stage-subito",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP18-065": 12,
+"put:OP18-064": 9
+}
+}
+]
+},
+"sommers": {
+"why": "Sommers elimina John, Kaido, Gloriosa e Kyo, tutti da 4 o meno, appena ci sono 6 DON",
+"plan": [
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-083": 12
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-088": 12,
+"put:OP18-119": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-083": 12
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-088": 12,
+"put:OP18-083": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"turnMax": 8
+},
+"lean": {
+"take:OP18-088": 5
+}
+}
+]
+},
+"muro": {
+"why": "Il mazzo si rigenera: bloccare e difendere finché Shamrock torna più volte",
+"plan": [
+{
+"say": "muro",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039"
+},
+"lean": {
+"guard": 4
+}
+}
+]
+},
+"tieni-motore": {
+"why": "Senza Stage né ricerca nei primi turni la partita non parte",
+"plan": [
+{
+"say": "tieni-motore",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"turnMax": 2
+},
+"keep": [
+"OP18-097",
+"OP18-084",
+"OP18-095"
+],
+"lean": {}
+}
+]
+},
+"correre": {
+"why": "I Personaggi di Rocks non hanno counter: ogni attacco al Leader costa un Evento o una Vita",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"scarto-utile": {
+"why": "Quando si scarta, buttare Killingham e Sommers, che tornano dal cimitero, mai Shamrock o Gunko da 10",
+"plan": [
+{
+"say": "scarto-utile",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039"
+},
+"lean": {
+"drop:OP18-119": -10,
+"drop:OP18-065": -10,
+"drop:OP18-097": -10,
+"drop:OP18-083": 5,
+"drop:OP18-088": 5
+}
+}
+]
+}
+}
+}
