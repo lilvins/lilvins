@@ -642,8 +642,144 @@
    "lean": {}
   }
  ],
+ "both": {
+  "plan": "oggi / bonney",
+  "theirs": "oggi / oggi",
+  "entries": [
+   {
+    "say": "bonney",
+    "source": "piani",
+    "when": {
+     "leader": "OP14-001",
+     "foe": "ST10-002",
+     "second": true,
+     "turnMin": 2,
+     "turnMax": 2
+    },
+    "lean": {
+     "put:OP14-013": 12
+    }
+   },
+   {
+    "say": "bonney",
+    "source": "piani",
+    "when": {
+     "leader": "OP14-001",
+     "foe": "ST10-002",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4
+    },
+    "lean": {
+     "put:OP14-002": 12,
+     "put:OP14-013": 9
+    }
+   },
+   {
+    "say": "bonney",
+    "source": "piani",
+    "when": {
+     "leader": "OP14-001",
+     "foe": "ST10-002",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6
+    },
+    "lean": {
+     "put:EB05-001": 12
+    }
+   },
+   {
+    "say": "bonney",
+    "source": "piani",
+    "when": {
+     "leader": "OP14-001",
+     "foe": "ST10-002",
+     "second": true,
+     "turnMin": 8,
+     "turnMax": 8
+    },
+    "lean": {
+     "put:EB05-001": 12,
+     "put:PRB02-003": 9
+    }
+   },
+   {
+    "say": "bonney",
+    "source": "piani",
+    "when": {
+     "leader": "OP14-001",
+     "foe": "ST10-002",
+     "second": true,
+     "turnMin": 10,
+     "turnMax": 10
+    },
+    "lean": {
+     "put:OP14-009": 12,
+     "put:OP17-005": 9
+    }
+   },
+   {
+    "say": "bonney",
+    "source": "piani",
+    "when": {
+     "leader": "OP14-001",
+     "foe": "ST10-002",
+     "turnMax": 8,
+     "second": true
+    },
+    "lean": {
+     "take:EB05-001": 9
+    }
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "custodire / tieni-bonney",
+    "n": 400,
+    "diff": -0.8,
+    "low": -2.2,
+    "high": 0.7,
+    "first": 0.0,
+    "second": -1.5
+   },
+   {
+    "round": 2,
+    "name": "oggi / bonney",
+    "n": 400,
+    "diff": 0.5,
+    "low": -1.1,
+    "high": 2.1,
+    "first": 0.0,
+    "second": 1.0
+   }
+  ],
+  "confirm": {
+   "name": "oggi / bonney",
+   "n": 1000,
+   "diff": 0.4,
+   "low": -0.7,
+   "high": 1.5,
+   "p": 0.48,
+   "first": 0.2,
+   "second": 0.6,
+   "enters": []
+  },
+  "start": {
+   "go": "same",
+   "n": 2000,
+   "diff": 1.8,
+   "low": -0.5,
+   "high": 4.1,
+   "first": 91.0,
+   "second": 89.2
+  }
+ },
  "seeds": {
   "conferma": "b08e5e9f837696e5",
+  "confermag": "b5aace75d0b75f17",
+  "giro2": "89ffa105c4ca61a1",
   "prova": "bdb9d2c28122df77",
   "base": "c63aac4d2bb1d539"
  },

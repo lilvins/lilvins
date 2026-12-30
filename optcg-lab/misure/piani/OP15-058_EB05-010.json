@@ -485,9 +485,37 @@
    }
   }
  ],
+ "both": {
+  "plan": "oggi / oggi",
+  "theirs": "oggi / tieni-motore",
+  "entries": [],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "oggi / drago-gelo",
+    "n": 400,
+    "diff": -0.8,
+    "low": -2.5,
+    "high": 1.0,
+    "first": 0.0,
+    "second": -1.5
+   }
+  ],
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 13.1,
+   "low": 10.2,
+   "high": 16.0,
+   "first": 21.5,
+   "second": 8.4
+  }
+ },
  "seeds": {
   "base": "f29db4abbaa686b2",
   "conferma": "863254220e977782",
+  "confermag": "935e237e983645a0",
+  "giro2": "375fbb1b8693dfa1",
   "prova": "911e502125b5ce92"
  },
  "rules": "cda6b02",

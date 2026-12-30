@@ -664,8 +664,87 @@
    }
   }
  ],
+ "both": {
+  "plan": "oggi / oggi",
+  "theirs": "muro / muro",
+  "entries": [],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "correre / holly-ohm",
+    "n": 400,
+    "diff": -3.0,
+    "low": -7.4,
+    "high": 1.4,
+    "first": -7.5,
+    "second": 1.5
+   },
+   {
+    "round": 2,
+    "name": "tieni-enel / oggi",
+    "n": 400,
+    "diff": 0.5,
+    "low": -1.2,
+    "high": 2.2,
+    "first": 1.0,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "cerca-OP15-118-primo / oggi",
+    "n": 400,
+    "diff": -0.2,
+    "low": -2.5,
+    "high": 2.0,
+    "first": 0.0,
+    "second": -0.5
+   },
+   {
+    "round": 3,
+    "name": "correre / holly-ohm",
+    "n": 400,
+    "diff": -1.8,
+    "low": -6.1,
+    "high": 2.6,
+    "first": -1.5,
+    "second": -2.0
+   },
+   {
+    "round": 3,
+    "name": "tieni-enel / oggi",
+    "n": 400,
+    "diff": -1.5,
+    "low": -3.0,
+    "high": 0.0,
+    "first": -3.0,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "cerca-OP15-118-primo / oggi",
+    "n": 400,
+    "diff": -1.0,
+    "low": -3.2,
+    "high": 1.2,
+    "first": -2.0,
+    "second": 0.0
+   }
+  ],
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 12.6,
+   "low": 8.5,
+   "high": 16.7,
+   "first": 61.9,
+   "second": 49.3
+  }
+ },
  "seeds": {
   "conferma": "bed3371716253226",
+  "confermag": "e100b9b94bf91cc7",
+  "giro2": "b392b12bb2784fdd",
+  "giro3": "c08763fc5bb663d2",
   "prova": "4a898ec03314bdc7",
   "base": "19c8f701e8493df5"
  },

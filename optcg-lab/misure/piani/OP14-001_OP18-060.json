@@ -668,7 +668,23 @@
  "confirm": null,
  "state": "descrizione",
  "plan": [],
+ "both": {
+  "plan": "oggi / oggi",
+  "theirs": "oggi / oggi",
+  "entries": [],
+  "rounds": [],
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 6.3,
+   "low": 2.3,
+   "high": 10.3,
+   "first": 55.6,
+   "second": 49.3
+  }
+ },
  "seeds": {
+  "confermag": "dcc1d5ad85852a65",
   "prova": "c055d4ac2a6ac6e8",
   "base": "db2eff1eb7099219"
  },

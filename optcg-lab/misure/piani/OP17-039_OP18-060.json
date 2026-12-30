@@ -499,7 +499,7 @@
   ],
   "say": "Kyo al 2, John o Kaido al 4, Newgate al 6 (64% con lui in campo entro il turno 8, 42% senza), Rocks da 10 al 10."
  },
- "strategy": "Rocks è un po' favorito e lo resta giocando normale. Non serve evitare di battere i Personaggi che tornano dal cimitero: in prova sembrava utile da primo, nelle partite nuove no. Non scartare mai i pezzi grossi per le abilità è andato peggio (−5): in questo mazzo pescare vale più che tenerli. Rendere il Leader imbloccabile non è stato provato davvero (difetto dello strumento): si rifà con i piani di tutti e due.",
+ "strategy": "Rocks è un po' favorito e lo resta giocando normale. Non serve evitare di battere i Personaggi che tornano dal cimitero: in prova sembrava utile da primo, nelle partite nuove no. Non scartare mai i pezzi grossi per le abilità è andato peggio (−5): in questo mazzo pescare vale più che tenerli. Rendere il Leader imbloccabile con l'Evento appena si può è andato male (−5,5): meglio tenerlo per il colpo che chiude.",
  "tried": [
   {
    "name": "newgate-doppio",
@@ -843,7 +843,8 @@
    "high": 3.4,
    "p": 0.174,
    "first": 2.0,
-   "second": 0.8
+   "second": 0.8,
+   "enters": []
   },
   "start": {
    "go": "second",

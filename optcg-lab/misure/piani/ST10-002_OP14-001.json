@@ -727,9 +727,48 @@
    }
   }
  ],
+ "both": {
+  "plan": "oggi / oggi",
+  "theirs": "oggi / bonney",
+  "entries": [],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "oggi / muro",
+    "n": 400,
+    "diff": 0.0,
+    "low": -1.4,
+    "high": 1.4,
+    "first": 0.0,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "oggi / muro",
+    "n": 400,
+    "diff": -0.8,
+    "low": -2.0,
+    "high": 0.5,
+    "first": 0.5,
+    "second": -2.0
+   }
+  ],
+  "start": {
+   "go": "same",
+   "n": 2000,
+   "diff": 1.8,
+   "low": -0.5,
+   "high": 4.1,
+   "first": 10.8,
+   "second": 9.0
+  }
+ },
  "seeds": {
   "base": "c63aac4d2bb1d539",
   "conferma": "b3b6eabf3b04f058",
+  "confermag": "98184d9f148d63c6",
+  "giro2": "ab9bc24ae5ad3549",
+  "giro3": "cd6cb3041010d605",
   "prova": "0b3c98ecd704202a"
  },
  "rules": "cda6b02",

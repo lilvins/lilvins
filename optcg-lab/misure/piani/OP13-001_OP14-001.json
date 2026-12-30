@@ -947,9 +947,68 @@
    }
   }
  ],
+ "both": {
+  "plan": "oggi / oggi",
+  "theirs": "newgate-scontato / oggi",
+  "entries": [],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "sanji-franky / nami-difesa",
+    "n": 400,
+    "diff": -3.0,
+    "low": -6.7,
+    "high": 0.7,
+    "first": -4.0,
+    "second": -2.0
+   },
+   {
+    "round": 2,
+    "name": "oggi / sanji-franky",
+    "n": 400,
+    "diff": 0.2,
+    "low": -1.8,
+    "high": 2.3,
+    "first": 0.0,
+    "second": 0.5
+   },
+   {
+    "round": 3,
+    "name": "sanji-franky / nami-difesa",
+    "n": 400,
+    "diff": -2.5,
+    "low": -6.3,
+    "high": 1.3,
+    "first": -3.0,
+    "second": -2.0
+   },
+   {
+    "round": 3,
+    "name": "oggi / sanji-franky",
+    "n": 400,
+    "diff": -0.2,
+    "low": -3.1,
+    "high": 2.6,
+    "first": 0.0,
+    "second": -0.5
+   }
+  ],
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 9.2,
+   "low": 5.2,
+   "high": 13.2,
+   "first": 44.8,
+   "second": 35.6
+  }
+ },
  "seeds": {
   "base": "a703bd5f1ec9c126",
   "conferma": "5c3fbd6166438150",
+  "confermag": "895053a015027700",
+  "giro2": "55c1c05f6c147b4c",
+  "giro3": "a13d8b90cd332115",
   "prova": "3633a9ede2fbdd5b"
  },
  "rules": "cda6b02",

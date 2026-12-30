@@ -548,7 +548,7 @@
   ],
   "say": "Lilith o Atlas al 2, Gloriosa al 4 (62% con lei, 49% senza), Nami con Robin da 6 al 6, Shanks o Linlin al 10 quando chiudono."
  },
- "strategy": "Robin è favorito. È uno dei pochi piani che in conferma resta sopra lo zero, di poco: tenere una carta di partenza da primo e giocare Gloriosa al 4 da secondo. Con tanti piani provati può essere fortuna, decide la correzione finale. Da non fare: Shanks appena ci sono 10 DON (−5,5) e Pudding poi Robin per forza (−6).",
+ "strategy": "Robin è favorito. È uno dei pochi piani che in conferma resta sopra lo zero, di poco: tenere una carta di partenza da primo e giocare Gloriosa al 4 da secondo. Contro Law col suo piano regge la carta di partenza da primo (+2,8 da primo), mentre Gloriosa non è stata più scelta. Con tanti piani provati può essere fortuna, decide la correzione finale. Da non fare: Shanks appena ci sono 10 DON (−5,5) e Pudding poi Robin per forza (−6).",
  "tried": [
   {
    "name": "pudding-robin",
@@ -814,8 +814,75 @@
    }
   }
  ],
+ "both": {
+  "plan": "tieni-motore / oggi",
+  "theirs": "vite-chiuse / oggi",
+  "entries": [
+   {
+    "say": "tieni-motore",
+    "source": "piani",
+    "when": {
+     "leader": "EB05-010",
+     "foe": "OP14-001",
+     "turnMax": 2,
+     "second": false
+    },
+    "keep": [
+     "EB05-050",
+     "OP13-113",
+     "OP17-109"
+    ],
+    "lean": {}
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "tieni-motore / gloriosa-presto",
+    "n": 400,
+    "diff": -2.0,
+    "low": -4.4,
+    "high": 0.4,
+    "first": -1.0,
+    "second": -3.0
+   },
+   {
+    "round": 3,
+    "name": "tieni-motore / gloriosa-presto",
+    "n": 400,
+    "diff": 0.5,
+    "low": -2.0,
+    "high": 3.0,
+    "first": 2.0,
+    "second": -1.0
+   }
+  ],
+  "confirm": {
+   "name": "tieni-motore / oggi",
+   "n": 1000,
+   "diff": 1.4,
+   "low": 0.3,
+   "high": 2.5,
+   "p": 0.0102,
+   "first": 2.8,
+   "second": 0.0,
+   "enters": []
+  },
+  "start": {
+   "go": "first",
+   "n": 2000,
+   "diff": 14.2,
+   "low": 10.2,
+   "high": 18.2,
+   "first": 66.5,
+   "second": 52.3
+  }
+ },
  "seeds": {
   "conferma": "6348023a04d4c881",
+  "confermag": "f614a61193d7f7b4",
+  "giro2": "28fc86ce798c4cf5",
+  "giro3": "37332238772ac430",
   "prova": "54a0dedbcb46ddc4",
   "base": "59165e2d76d94d76"
  },
