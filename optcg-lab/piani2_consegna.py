@@ -33,7 +33,7 @@ def today(S, first):
         C = collections.defaultdict(list)
         for s in Q:
             if len(s[3]) > t: C["+".join(sorted(s[3][t])) or "niente"].append(s[0])
-        n = sum(map(len, C.values())); o.append([(k, round(100 * len(v) / n), round(rate(v))) for k, v in sorted(C.items(), key=lambda x: -len(x[1]))[:3]] if n >= 50 else [])
+        n = sum(map(len, C.values())); o.append([(k, round(100 * len(v) / n), round(rate(v))) for k, v in sorted(C.items(), key=lambda x: -len(x[1]))[:3]] if n >= 50 else []); o[-1] = [x for i, x in enumerate(o[-1]) if i == 0 or x[1] >= 5]
     return o
 def table(phase="prova"):
     C = load(out + "/candidati-2.json", {})
@@ -91,7 +91,7 @@ def lists(h, f, name, foe, D):
     return o
 def curves(plan, second):
     e = [x for x in plan if any(k.startswith("put:") for k in x["lean"]) and x["when"].get("second") in (None, second) and "turnMin" in x["when"] and x["when"].get("turnMin") == x["when"].get("turnMax")]
-    return [[(x["when"]["turnMin"], y[0][4:]) for x in e for y in [sorted(x["lean"].items(), key=lambda z: -z[1])[i:i + 1]] if y] for i in range(3)]
+    return [[(x["when"]["turnMin"], y[0][0][4:]) for x in e for y in [sorted(x["lean"].items(), key=lambda z: -z[1])[i:i + 1]] if y] for i in range(3)]
 def deliver(only):
     G, alone, words, seeds = (load(f"{out}/{x}-2.json", {}) for x in ("giri", "scelti", "testi", "semi"))
     for h, f in PLANS:
