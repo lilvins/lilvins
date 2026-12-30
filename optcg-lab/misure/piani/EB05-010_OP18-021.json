@@ -32,7 +32,7 @@
  },
  "keep": {
   "first": "Nessuna carta sposta in modo chiaro; di meno con OP18-031 (-13 ±11).",
-  "second": "Piano: tieni solo con EB05-055. In mano vince di più con EB05-052 (+17 ±9), OP13-031 (+14 ±13)."
+  "second": "Provato, non migliora: tenere solo con EB05-055. In mano vince di più con EB05-052 (+17 ±9), OP13-031 (+14 ±13)."
  },
  "first": {
   "curves": [
@@ -47,12 +47,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP13-113 (27%, vince 38%); turno 3: OP13-113 (2%, vince 44%); turno 5: OP17-109 (7%, vince 33%); turno 7: EB05-055+OP13-031 (11%, vince 34%); turno 9: EB05-055 (11%, vince 35%); turno 11: OP17-022 (12%, vince 61%)",
+    "say": "turno 1: OP13-113 (27%, vince 38%); turno 5: OP17-109 (7%, vince 33%); turno 7: EB05-055+OP13-031 (11%, vince 34%); turno 9: EB05-055 (11%, vince 35%); turno 11: OP17-022 (12%, vince 61%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo. EB05-052 al secondo turno ed EB05-055 al terzo sono la curva giusta e la fai già: cercarle di più non aggiunge niente. Non legarti a OP13-031 ed EB05-016 (−5), non correre sul Leader (−9,5) e non pensare solo ai suoi corpi (−7): scegli l'attacco volta per volta."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo. EB05-052 al secondo turno ed EB05-055 al terzo sono la curva giusta e la fai già: cercarle di più non aggiunge niente. Non legarti a OP13-031 ed EB05-016 (−5), non correre sul Leader (−9,5) e non pensare solo ai suoi corpi (−7): scegli l'attacco volta per volta."
  },
  "tried": [
   {
@@ -254,6 +254,25 @@
   "high": 1.7,
   "p": 0.84
  },
+ "lists": [
+  {
+   "deck": "OP18-021",
+   "card": "EB02-035",
+   "missing": 29,
+   "with": {
+    "n": 718,
+    "diff": -1.7,
+    "low": -4.1,
+    "high": 0.8
+   },
+   "without": {
+    "n": 282,
+    "diff": 3.5,
+    "low": 0.6,
+    "high": 6.4
+   }
+  }
+ ],
  "state": "conferma",
  "seeds": {
   "base/OP18-021/EB05-010": "6d33797d026d",

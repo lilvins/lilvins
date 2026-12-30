@@ -14,9 +14,13 @@
   "OP17-039": "Vai secondo. OP17-109 al secondo turno è già quello che fai: tenerlo di più non cambia niente. Non anticipare OP18-113 a tutti i costi: nelle partite di base vinceva di più, ma cercarlo e forzarlo ne perde (da −2 a −7 punti): era buona pescata. Non correre solo sul Leader (−13). OP16-119 e OP17-112 restano la chiusura."
  },
  "OP18-021": {
-  "OP18-060": "Vai secondo. EB02-035 in mano sembra vincere la partita (+27 da primo), ma cambiare mano per cercarlo ne perde 7: tieni le mani buone anche senza. Gioca come oggi: OP18-061 o EB02-017 per cercare, poi OP18-034 che porta un secondo corpo. Correre solo sul Leader non aiuta (−4, non decisa)."
+  "OP18-060": "Vai secondo. EB02-035 in mano sembra vincere la partita (+27 da primo), ma cambiare mano per cercarlo ne perde 7: tieni le mani buone anche senza. Gioca come oggi: OP18-061 o EB02-017 per cercare, poi OP18-034 che porta un secondo corpo. Correre solo sul Leader non aiuta (−4, non decisa).",
+  "EB05-010": "Vai secondo: è la scelta che vale di più. EB02-035 al terzo turno vinceva spesso nelle partite di base, ma cercarlo cambiando mano non rende, e forzare tutta la curva su di lui ne perde 3 (non deciso). Non anticipare EB02-061 per chiudere (−2) e non correre solo sul Leader (−5,5): battere i suoi corpi serve, anche se si rimette una Vita."
  },
  "OP18-060": {
   "OP18-021": "Vai secondo. OP18-084 o OP18-097 al primo turno sono la partenza giusta, ma tieni anche mani buone senza: il cambio duro per averli, in conferma, è costato 1,6 punti. Non correre sul Leader (−7). Curva di oggi: cercatori, OP18-083 o OP18-088, poi OP18-119 e OP18-065."
+ },
+ "EB05-010": {
+  "OP18-021": "Vai secondo. EB05-052 al secondo turno ed EB05-055 al terzo sono la curva giusta e la fai già: cercarle di più non aggiunge niente. Non legarti a OP13-031 ed EB05-016 (−5), non correre sul Leader (−9,5) e non pensare solo ai suoi corpi (−7): scegli l'attacco volta per volta."
  }
 }

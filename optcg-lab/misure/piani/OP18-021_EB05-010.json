@@ -31,7 +31,7 @@
   "go": "second"
  },
  "keep": {
-  "first": "Piano: tieni solo con EB02-035. In mano vince di più con EB02-035 (+19 ±10); di meno con OP18-034 (-11 ±9).",
+  "first": "Provato, non migliora: tenere solo con EB02-035. In mano vince di più con EB02-035 (+19 ±10); di meno con OP18-034 (-11 ±9).",
   "second": "Nessuna carta sposta in modo chiaro."
  },
  "first": {
@@ -47,12 +47,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP09-069 (1%, vince 43%); turno 3: EB02-017 (11%, vince 46%); turno 5: OP18-027+OP18-061 (9%, vince 47%); turno 7: EB02-035+OP18-034 (13%, vince 54%); turno 9: OP18-027+OP18-034 (8%, vince 62%); turno 11: OP18-061 (8%, vince 44%)",
+    "say": "turno 3: EB02-017 (11%, vince 46%); turno 5: OP18-027+OP18-061 (9%, vince 47%); turno 7: EB02-035+OP18-034 (13%, vince 54%); turno 9: OP18-027+OP18-034 (8%, vince 62%); turno 11: OP18-061 (8%, vince 44%)",
     "plan": [],
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo: è la scelta che vale di più. EB02-035 al terzo turno vinceva spesso nelle partite di base, ma cercarlo cambiando mano non rende, e forzare tutta la curva su di lui ne perde 3 (non deciso). Non anticipare EB02-061 per chiudere (−2) e non correre solo sul Leader (−5,5): battere i suoi corpi serve, anche se si rimette una Vita."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": ""
+  "say": "Vai secondo: è la scelta che vale di più. EB02-035 al terzo turno vinceva spesso nelle partite di base, ma cercarlo cambiando mano non rende, e forzare tutta la curva su di lui ne perde 3 (non deciso). Non anticipare EB02-061 per chiudere (−2) e non correre solo sul Leader (−5,5): battere i suoi corpi serve, anche se si rimette una Vita."
  },
  "tried": [
   {
@@ -208,6 +208,25 @@
   "high": 1.7,
   "p": 0.604
  },
+ "lists": [
+  {
+   "deck": "OP18-021",
+   "card": "EB02-035",
+   "missing": 29,
+   "with": {
+    "n": 708,
+    "diff": -0.1,
+    "low": -2.8,
+    "high": 2.6
+   },
+   "without": {
+    "n": 292,
+    "diff": -1.7,
+    "low": -5.9,
+    "high": 2.5
+   }
+  }
+ ],
  "state": "conferma",
  "seeds": {
   "base/OP18-021/EB05-010": "6d33797d026d",
