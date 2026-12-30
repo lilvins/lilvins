@@ -172,10 +172,12 @@ class World:
         return [self.r.choice(self.bots) for _ in range(n)]
     def trial(self, b, new, n, name, old=None):
         """The same matches with and without the idea: same opponent, same shuffles, half going first. Gives the differences."""
-        jobs = []
-        for i, f in enumerate(self.rivals(n)):
+        jobs = []; old = old or self.side(b); had = [str(p) for p in old["tactics"]]
+        # a plan for the die changes nothing while the seat is given: it is measured against the Leader it is for, choosing to go first against choosing as it says
+        die = next((k for p in new["tactics"] if str(p) not in had for k in [BOOK.get(p, {}) if isinstance(p, str) else p] if k.get("start")), None); foes = [x for x in self.bots if x["leader"] == (die or {}).get("when", {}).get("foe") and x["id"] != b["id"]]
+        for i, f in enumerate([self.r.choice(foes) for _ in range(n)] if foes else self.rivals(n)):
             if f["id"] == b["id"]: f = self.bots[(self.bots.index(f) + 1) % len(self.bots)]
-            for w, me in (("0", old or self.side(b)), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=i % 2, lean=True))
+            for w, me in (("0", old), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=int(w == "1" and die["start"] == "second") if foes else i % 2, lean=True))
         won = [0.5 if m["won"] is None else 1 - m["won"] for m in self.bench.play(jobs)]
         return [won[2 * i + 1] - won[2 * i] for i in range(n)]
     CONFIRM = 240 # pairs of matches; fixed on 29 December 2026, before the first confirmation was played
@@ -227,6 +229,7 @@ class World:
         if len(here) < 2: return False
         here.sort(key=lambda b: (b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0]; i = self.think(b)
         if not i: return False
+        if BOOK.get(i["plan"], {}).get("start") and i["n"] and not i["sq"]: i.update(n=0, sum=0.0, looks=0) # looked at before 30 December 2026 with the seat given: those matches measured nothing
         cards = changed(b["cards"], i["change"]) if i["change"] else b["cards"]; plans = b["plans"] + [i["plan"]] if i["plan"] else b["plans"]
         if cards is None or (i["change"] and self.bench.legal(b["leader"], cards)): i["state"] = "impossibile"; return False
         T = "t" + secrets.token_hex(4); new = self.side(b, cards, plans, i["plan"]); d = self.trial(b, new, 30, f"{T}a"); quick = sum(d) / len(d); fresh = []
