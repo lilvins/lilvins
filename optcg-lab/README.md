@@ -18,6 +18,7 @@ python3 twin.py 1000 seme random       # stesse partite su open-optcg e sul cont
 ./run.sh hidden-test.ts 40             # il bot vede solo ciò che vedrebbe un giocatore? (esce con errore se no)
 ./run.sh mind-test.ts 10               # e il giocatore che pianifica i turni?
 ./run.sh memory-test.ts 40             # cosa ricorda il bot delle carte finite sotto il mazzo, e solo ciò che un giocatore ricorderebbe
+./run.sh scordate.ts 40                # quante delle carte cercate e mostrate l'avversario tiene a mente
 ./run.sh imagine-test.ts 40            # e la ricerca in avanti? Le posizioni immaginate non devono dipendere dalle carte nascoste vere
 python3 arena.py net rules 400 seme    # bot contro bot sui 10 leader: random, rules (regole di open-optcg), net (la rete), search:worlds=4,... (rete e ricerca)
 ./run.sh parity.ts 100                 # la rete in ONNX sceglie come l'originale

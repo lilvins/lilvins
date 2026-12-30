@@ -2,7 +2,7 @@
 import { applyOfferedAction, observe, toGameAction, getLegalActions, type GameState } from "@one-piece-sim/engine-core";
 import { cardRegistry } from "@one-piece-sim/cards";
 import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
-import { imagine, knowledge, listWeights, type HandGuess } from "./imagine.js";
+import { imagine, knowledge, listWeights, type HandGuess, recallOf } from "./imagine.js";
 import { table, type Player, type Score } from "./net-core.js";
 
 export interface SearchOptions {
@@ -13,7 +13,7 @@ export interface SearchOptions {
   /** no search when the network is this sure */ sure: number; /** moves the network finds less likely than this are not tried */ floor: number;
   /** 1 = when the opponent could be beaten this turn, try every move that may do it */ lethal: number;
   /** 1 = deal the opponent the hands they are likelier to hold, not any hand */ hand: number;
-  /** 1 = keep in mind the cards put under the deck, or seen and left there (memory.ts). Off: with it the bot won 46.4% ±2.7 against itself without, 720 matches */ recall: number;
+  /** 1 = keep in mind the cards put under the deck, or seen and left there (memory.ts). Off: with it the bot won 46.4% ±2.7 against itself without, 720 matches. 2 = only the opponent's cards everybody saw go to their hand, searches above all */ recall: number;
 }
 /** What makes a bot itself. A plan moves the network's odds, and looking ahead can still overrule it; a taste only settles choices the bot finds about as good as each other. */
 export interface Mind {
@@ -66,7 +66,7 @@ export async function think(net: Player, s: GameState, own: List, seed: string, 
   const others = near ? order.filter((i) => !tried.includes(i) && off[i]!.type !== "pass") : [];
   if (s.phase === "mulligan" || tried.length + others.length < 2 || (!near && root.probs[best0]! >= opt.sure)) return { action: off[like ? pick(Array.from(root.probs, (p) => Math.log(Math.max(p, 1e-6))), off.map(like), mind!.nearNet) : best0]!, offered: off, root };
   counts.searched++; if (opt.hand && root.feat) guess ??= net.hands?.guess(root.feat);
-  const k = knowledge(s, viewer, legal, opt.recall > 0), w = listWeights(foe.leaderCardNumber, k.seen), got = new Map([...tried, ...others].map((i) => [i, [] as number[]])); let world = 0;
+  const k = knowledge(s, viewer, legal, recallOf(opt.recall)), w = listWeights(foe.leaderCardNumber, k.seen), got = new Map([...tried, ...others].map((i) => [i, [] as number[]])); let world = 0;
   const look1 = async (which: number[], n: number) => {
     await Promise.all(Array.from({ length: n }, async () => {
       const m = world++;
