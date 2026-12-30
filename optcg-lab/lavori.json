@@ -25,6 +25,10 @@
           "text": "Nello sparring, accanto alla mano, il pulsante Cambia carta mette al posto di una carta un'altra della tua lista ancora nel mazzo, per provare scenari diversi. Il bot non lo sa. Queste partite sono prove e non contano nei risultati."
         },
         {
+          "title": "Rifare il turno",
+          "text": "Nello sparring, accanto a Cambia carta, il pulsante Rifai il turno riporta la partita all'inizio del tuo ultimo turno, o di quelli prima. Torna avanti rimette tutto com'era finché non fai una mossa nuova. Le partite con un turno rifatto sono prove e non contano nei risultati."
+        },
+        {
           "title": "Replay delle partite",
           "text": "Ogni partita si rivede sul tavolo a giocate intere: chi attacca chi, potenze a confronto, counter, esito e perché. Linea del tempo, riassunto di ogni turno, momenti da trovare in fretta. Vale per i bot, per i tornei in diretta e per le tue partite finite, con gli errori dell'analisi segnati."
         },
