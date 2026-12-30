@@ -1,7 +1,7 @@
 // The page of the world of bots: the ranking, one bot at a time, and every match played again on the engine with both hands open. Reads world.json and cups/N.json, written by colony_pack.py.
 import type { PlayerId } from "@one-piece-sim/protocol";
 import { cardName } from "./say.js"; import { orderOf } from "./live-order.js"; import { mondo } from "./mondo.js"; import { rerun, tale, upTo, type Tale } from "./tale.js"; import { mountViewer, type Viewer } from "./viewer.js";
-import { pictures } from "./pictures.js"; import { BUILT } from "../built.js"; declare const __ART_FILES__: string[]; declare const __PLANS__: Record<string, string>; declare const __FAULTS__: Record<string, string>;
+import { arc } from "./arc.js"; import { pictures } from "./pictures.js"; import { BUILT } from "../built.js"; declare const __ART_FILES__: string[]; declare const __PLANS__: Record<string, string>; declare const __FAULTS__: Record<string, string>;
 type List = Record<string, number>; type Row = [cup: number, k: number, round: string, a: string, b: string, first: 0 | 1, won: -1 | 0 | 1, turns: number, lifeA: number, lifeB: number];
 interface Bot { id: string; name: string; leader: string; style: string; level: string; /** faults.json; missing in the seasons played when the mistakes were drawn at random */ faults?: string[]; trust?: number; says: string[]; deck: List; elo: number; off: number; hist: number[]; w: number; n: number; titles: number; finals: number; start: { first: [number, number]; second: [number, number] }; foes: Record<string, [number, number]>; did: Record<string, number>; curve: Record<string, [string, number][]> }
 interface World { bots: Bot[]; mean: Record<string, number>; cups: [number, string, string[]][]; matches: Row[] }
@@ -152,15 +152,17 @@ async function sparring() {
   } catch (e) { table = "no"; for (const s of theirs) s.remove(); theirs = []; part("world"); if (location.hash === "#sparring") app.innerHTML = `<p class="in">Non riesco ad aprire lo sparring: ${esc(e instanceof Error ? e.message : String(e))}. Ricarica la pagina.</p>`; }
 }
 // ---- the living world, when the store holds one; until then the first page is the archive of the old cups
-const M = mondo({ app, esc, img, pic, bar, foot, built: BUILT, plan: (x) => __PLANS__[x], fault: (x) => __FAULTS__[x], beat: tick, onAir: () => { if (!L) return null; const s = state(); return { title: L.title, text: s.text, past: s.over && clock() - legs.at(-1)!.to > 3 * 3600_000 }; }, art, open: enlarge, filming: (v) => { view = v; } }); let waiting = false;
+const M = mondo({ app, esc, img, pic, bar, foot, built: BUILT, plan: (x) => __PLANS__[x], fault: (x) => __FAULTS__[x], beat: tick, onAir: () => { if (!L) return null; const s = state(); return { title: L.title, text: s.text, past: s.over && clock() - legs.at(-1)!.to > 3 * 3600_000 }; }, art, open: enlarge, filming: (v) => { view = v; } }); let waiting = false, arcShown = false;
+// Spritz's training arc: its page is drawn once its first document is here, and from then on it moves by itself
+const A = arc({ app, esc, img, bar, foot, beat: tick, art, open: enlarge, filming: (v) => { view = v; }, fresh: () => { document.querySelector<HTMLElement>("#nav-arc")!.hidden = !A.ready; if (/^#arc\b/.test(location.hash) && !arcShown) route(); } });
 async function wake() {
   const use = (window as any).claude?.use; if (!use) return; waiting = true; const late = new Promise<null>((ok) => setTimeout(() => ok(null), 12_000)); let db: any = null;
   const all = (async () => { db = await use("db"); return !!db && (await M.open(db)); })().catch(() => false), show = () => { const was = waiting; waiting = false; document.querySelectorAll<HTMLElement>("nav [data-live]").forEach((a) => { a.hidden = !M.world.ready; }); if (M.world.ready) document.querySelector("#nav-home")!.textContent = "Ladder"; if (was || M.world.ready) route(); };
-  void Promise.race([all, late]).then(async (ok) => { show(); if (ok === null && (await all)) show(); }); void all.then(() => listen(db)).catch(() => undefined);
+  void Promise.race([all, late]).then(async (ok) => { show(); if (ok === null && (await all)) show(); }); void all.then(() => { if (db) A.open(db); return listen(db); }).catch(() => undefined);
 }
 const OLD = /^#(match|cup|live|archivio)\b/;
 function route() {
-  stop(); stop = () => {}; M.leave(); if (location.hash === "#sparring") return void sparring(); part("world"); if (location.hash === "#lavori") { scrollTo(0, 0); return void jobs(); } if (location.hash === "#matchup") { scrollTo(0, 0); return void chart(); } if (!OLD.test(location.hash) && (waiting || M.world.ready)) { scrollTo(0, 0); if (waiting) { app.innerHTML = `<p class="in" role="status">Carico la ladder…</p>`; return; } if (M.go(location.hash)) return; } const [k, x, y, z] = location.hash.slice(1).split("-"), b = by.get(x ?? ""), m = W.matches.find((r) => r[0] === Number(x) && r[1] === Number(y)); scrollTo(0, 0);
+  stop(); stop = () => {}; M.leave(); A.leave(); arcShown = false; if (location.hash === "#sparring") return void sparring(); part("world"); if (/^#arc\b/.test(location.hash)) { scrollTo(0, 0); arcShown = A.go(location.hash); return; } if (location.hash === "#lavori") { scrollTo(0, 0); return void jobs(); } if (location.hash === "#matchup") { scrollTo(0, 0); return void chart(); } if (!OLD.test(location.hash) && (waiting || M.world.ready)) { scrollTo(0, 0); if (waiting) { app.innerHTML = `<p class="in" role="status">Carico la ladder…</p>`; return; } if (M.go(location.hash)) return; } const [k, x, y, z] = location.hash.slice(1).split("-"), b = by.get(x ?? ""), m = W.matches.find((r) => r[0] === Number(x) && r[1] === Number(y)); scrollTo(0, 0);
   if (k === "live") { if (x) liveMatch(Number(x)); else onair(); } else if (k === "bot" && b) bot(b); else if (k === "cup" && W.cups.some((c) => c[0] === Number(x))) cup(Number(x)); else if (k === "match" && m) void match(m, z ?? ""); else home();
 }
 try {
