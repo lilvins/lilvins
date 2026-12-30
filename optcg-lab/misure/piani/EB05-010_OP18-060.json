@@ -1,0 +1,297 @@
+{
+ "hero": "EB05-010",
+ "foe": "OP18-060",
+ "base": {
+  "n": 1000,
+  "win": 67.5,
+  "first": 63.0,
+  "second": 72.0
+ },
+ "start": {
+  "go": "second",
+  "diff": -7.2,
+  "low": -12.8,
+  "high": -1.6
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -9.0,
+  "low": -14.3,
+  "high": -3.7
+ },
+ "plansBoth": {
+  "n": 1000,
+  "win": 69.4,
+  "first": 65.8,
+  "second": 73.0,
+  "diff": -7.2,
+  "low": -12.8,
+  "high": -1.6,
+  "p": 0.0121,
+  "go": "second"
+ },
+ "keep": {
+  "first": "Nessuna carta sposta in modo chiaro; di meno con OP17-022 (-11 ±10).",
+  "second": "Provato, non migliora: tenere solo con EB05-052. In mano vince di più con OP13-031 (+14 ±10), EB05-055 (+13 ±8), EB05-050 (+11 ±8); di meno con OP12-112 (-13 ±10), OP17-022 (-13 ±10)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (47%, vince 58%); turno 3: OP17-109 (62%, vince 64%); turno 5: EB05-055 (52%, vince 68%); turno 7: EB05-016+EB05-055 (23%, vince 68%); turno 9: EB04-058 (10%, vince 78%); turno 11: OP17-022 (26%, vince 81%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: EB05-050 (28%, vince 63%); turno 3: niente (34%, vince 63%); turno 5: EB05-052 (34%, vince 62%); turno 7: EB05-055 (15%, vince 59%); turno 9: EB05-055+OP17-109 (10%, vince 61%); turno 11: OP17-112 (16%, vince 72%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP13-113 (25%, vince 72%); turno 7: EB05-055+OP13-031 (8%, vince 76%); turno 9: EB05-055 (10%, vince 57%); turno 11: EB04-058 (9%, vince 63%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Sei favorito (circa 67%). Vai secondo. OP13-113 o EB05-050 al primo turno, EB05-052 al secondo, EB05-055 con EB05-016 al terzo, OP17-022 a 10 DON!!: lo fai già e forzarlo di più non aggiunge niente. Non inseguire i suoi Personaggi, che tornano dal cimitero (−7), ma nemmeno solo il Leader (−5)."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (39%, vince 64%); turno 4: EB05-052 (58%, vince 76%); turno 6: EB05-016+EB05-055 (35%, vince 77%); turno 8: EB05-055+OP17-109 (21%, vince 72%); turno 10: OP17-022 (26%, vince 81%); turno 12: OP17-022 (40%, vince 84%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP13-113 (22%, vince 74%); turno 4: OP17-109 (20%, vince 69%); turno 6: EB05-055 (25%, vince 72%); turno 8: EB05-055 (16%, vince 77%); turno 10: OP17-112 (20%, vince 67%); turno 12: OP17-114 (8%, vince 47%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB05-050 (16%, vince 83%); turno 4: EB05-050+OP17-109 (7%, vince 74%); turno 6: EB05-055+OP13-031 (15%, vince 85%); turno 8: EB05-016+EB05-055 (10%, vince 73%); turno 10: EB04-058 (8%, vince 82%); turno 12: EB05-055 (7%, vince 53%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Sei favorito (circa 67%). Vai secondo. OP13-113 o EB05-050 al primo turno, EB05-052 al secondo, EB05-055 con EB05-016 al terzo, OP17-022 a 10 DON!!: lo fai già e forzarlo di più non aggiunge niente. Non inseguire i suoi Personaggi, che tornano dal cimitero (−7), ma nemmeno solo il Leader (−5)."
+ },
+ "tried": [
+  {
+   "name": "law",
+   "n": 400,
+   "changed": 85,
+   "diff": -3.0,
+   "low": -7.5,
+   "high": 1.5,
+   "p": 0.195,
+   "why": "OP13-031 valeva +11 e +14 in mano: riprende EB05-055 e la rigioca per un'altra Vita. All'85% da secondo al terzo turno"
+  },
+  {
+   "name": "cercatori",
+   "n": 400,
+   "changed": 45,
+   "diff": -1.0,
+   "low": -4.5,
+   "high": 2.5,
+   "p": 0.572,
+   "why": "OP13-113 o EB05-050 al primo turno vincevano fino a 20 punti in più di niente: tenere solo mani con uno dei due"
+  },
+  {
+   "name": "shanks",
+   "n": 400,
+   "changed": 44,
+   "diff": -2.8,
+   "low": -5.8,
+   "high": 0.3,
+   "p": 0.0766,
+   "why": "OP17-022 sdraia i bloccanti da 3000 e attacca subito: 81-84% nel turno in cui entrava, OP17-114 fra 39 e 47%"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -4.8,
+   "low": -9.4,
+   "high": -0.1,
+   "p": 0.0472,
+   "why": "I suoi Personaggi, battuti, tornano dal cimitero e le fanno pescare: colpire il Leader"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -7.0,
+   "low": -11.7,
+   "high": -2.3,
+   "p": 0.00361,
+   "why": "Per tornare chiedono 2 carte dalla mano: batterli la svuota"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 81,
+   "diff": -1.5,
+   "low": -5.9,
+   "high": 2.9,
+   "p": 0.503,
+   "why": "Con 2 Vite o meno le Trigger giocano Personaggi gratis: prendere le prime"
+  },
+  {
+   "name": "cerca-EB05-055-primo",
+   "n": 400,
+   "changed": 37,
+   "diff": -3.0,
+   "low": -6.3,
+   "high": 0.3,
+   "p": 0.0753,
+   "why": "EB05-055 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-EB05-055-secondo",
+   "n": 400,
+   "changed": 33,
+   "diff": -1.5,
+   "low": -4.6,
+   "high": 1.6,
+   "p": 0.343,
+   "why": "EB05-055 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP13-031-secondo",
+   "n": 400,
+   "changed": 37,
+   "diff": -2.8,
+   "low": -6.0,
+   "high": 0.5,
+   "p": 0.0996,
+   "why": "OP13-031 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-EB05-050-secondo",
+   "n": 400,
+   "changed": 31,
+   "diff": -2.5,
+   "low": -5.7,
+   "high": 0.7,
+   "p": 0.13,
+   "why": "EB05-050 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-EB05-052-secondo",
+   "n": 400,
+   "changed": 30,
+   "diff": 0.8,
+   "low": -2.2,
+   "high": 3.7,
+   "p": 0.623,
+   "why": "EB05-052 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-EB05-052-secondo",
+    0.8
+   ],
+   [
+    "cercatori",
+    -1.0
+   ],
+   [
+    "prendi",
+    -1.5
+   ],
+   [
+    "cerca-EB05-055-secondo",
+    -1.5
+   ],
+   [
+    "cerca-EB05-050-secondo",
+    -2.5
+   ],
+   [
+    "shanks",
+    -2.8
+   ],
+   [
+    "cerca-OP13-031-secondo",
+    -2.8
+   ],
+   [
+    "law",
+    -3.0
+   ],
+   [
+    "cerca-EB05-055-primo",
+    -3.0
+   ],
+   [
+    "corsa",
+    -4.8
+   ],
+   [
+    "pulisci",
+    -7.0
+   ]
+  ],
+  "best1": "cerca-EB05-052-secondo",
+  "round2": {
+   "theirs": "gunko-1",
+   "mine": [
+    [
+     "cercatori",
+     -0.5
+    ],
+    [
+     "cerca-EB05-052-secondo",
+     -1.0
+    ],
+    [
+     "prendi",
+     -3.0
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-EB05-052-secondo",
+     0.5
+    ],
+    [
+     "prendi",
+     0.2
+    ],
+    [
+     "cercatori",
+     -3.0
+    ]
+   ]
+  },
+  "best3": "cerca-EB05-052-secondo",
+  "final": "cerca-EB05-052-secondo"
+ },
+ "confirm": {
+  "name": "cerca-EB05-052-secondo",
+  "against": null,
+  "n": 1000,
+  "changed": 32,
+  "diff": 0.6,
+  "low": -1.3,
+  "high": 2.5,
+  "p": 0.541
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "base/OP18-060/EB05-010": "903ded84e3f3",
+  "prova/EB05-010/OP18-060": "aaef9f1de334",
+  "cardini/EB05-010/OP18-060": "312cd3cb5917",
+  "giro2/EB05-010/OP18-060": "ca50ea5d449b",
+  "giro3/EB05-010/OP18-060": "8cf042431ba4",
+  "risposta/EB05-010/OP18-060": "06715707803a"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
