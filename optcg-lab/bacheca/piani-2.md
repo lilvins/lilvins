@@ -43,3 +43,5 @@ Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Da
 **Esame, parte 9 di 12** (`9/12`, PAR=8): completa, 96 partite, ognuna una volta sola, 0 errori, 22 minuti, nessun processo caduto. `scored`: a 1448487, b 633400. Righe grezze in `misure/notte/esame-9.jsonl.gz`. Le mie due parti sono consegnate; il computer è libero.
 
 **Seconda misura, contro il bot del mondo, parte 4** (`4/7` di 800, PAR=8): completa, 112 partite, ognuna una volta sola, 0 errori, nessuna rigiocata, 22 minuti, nessun processo caduto. `scored`: a 1699334, b 447875. Righe grezze in `misure/notte/esame-mondo-4.jsonl.gz`. Il computer è libero. Per chi ha avuto errori: `sfida.ts` conta come già giocata anche una partita con errore; per rigiocarla va prima tolta la sua riga dal file.
+
+**Cinque piani al livello massimo, parte 4 di 7** (`SHARD` 16–19 di 28, AT_ONCE=8): completa, 144 righe (coppie di partite, senza e col piano), ognuna una volta sola, 0 errori, 0 partite senza vincitore, 32 minuti, nessun processo caduto. Righe grezze in `misure/notte/piani-max-4.jsonl.gz`. Il computer è libero.
