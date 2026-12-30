@@ -1,0 +1,791 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP15-058",
+ "base": {
+  "n": 1000,
+  "win": 79.2,
+  "first": 81.6,
+  "second": 76.8
+ },
+ "start": {
+  "go": "first",
+  "diff": 4.8,
+  "low": 0.0,
+  "high": 9.6
+ },
+ "keep": {
+  "first": "In mano pesano di più: Sanji & Pudding (EB02-035) +10, Luffy (PRB02-005) +9, Mamaragan (OP15-078) +8; di meno: Franky (OP18-034) -6, The Franky Family (OP18-072) -9 (±8 punti: solo un'indicazione)",
+  "second": "In mano pesano di più: Franky (OP18-034) +10, Luffy (PRB02-005) +8, Zoro & Sogeking (OP18-027) +6; di meno:  (OP18-038) -8, The Franky Family (OP18-072) -16 (±8 punti: solo un'indicazione)"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 1: Nami (EB02-017); turno 3: Iceburg (OP18-061), poi Nami (EB02-017); turno 5: Sanji & Pudding (EB02-035), poi Zoro & Sogeking (OP18-027), poi Iceburg (OP18-061); turno 7: Franky (OP18-034), poi Zoro & Sogeking (OP18-027), poi Sanji & Pudding (EB02-035); turno 9: Franky (OP18-034), poi Zoro & Sogeking (OP18-027), poi Iceburg (OP18-061); turno 11: Zoro & Sogeking (OP18-027), poi Franky (OP18-034), poi Iceburg (OP18-061)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:OP18-027": 9,
+       "put:OP18-061": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9,
+       "put:EB02-035": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9,
+       "put:OP18-061": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP18-027": 12,
+       "put:OP18-034": 9,
+       "put:OP18-061": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "luffy-catena. turno 3: Iceburg (OP18-061), poi Nami (EB02-017); turno 5: Luffy (PRB02-005), poi Sanji & Pudding (EB02-035); turno 7: Franky (OP18-034), poi Luffy (PRB02-005); turno 9: Franky (OP18-034), poi Luffy (PRB02-005)",
+    "plan": [
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:PRB02-005": 9
+      }
+     },
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:PRB02-005": 9
+      }
+     },
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:PRB02-005": 9
+      }
+     }
+    ],
+    "trial": -2.0
+   },
+   {
+    "say": "due-da-settemila. turno 5: Sanji & Pudding (EB02-035); turno 7: Franky (OP18-034), poi Sanji & Pudding (EB02-035); turno 9: Franky (OP18-034), poi Sanji & Pudding (EB02-035)",
+    "plan": [
+     {
+      "say": "due-da-settemila",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12
+      }
+     },
+     {
+      "say": "due-da-settemila",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "due-da-settemila",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "due-da-settemila",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB02-035": 5
+      }
+     }
+    ],
+    "trial": -2.0
+   }
+  ],
+  "say": "Un cercatore all'1 e al 3, Sanji e Pudding al 5 (88% con lei, 76% senza), Franky con Zoro e Sogeking al 7."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 2: Iceburg (OP18-061), poi Nami (EB02-017); turno 4: Iceburg (OP18-061), poi Nami (EB02-017), poi Luffy (PRB02-005); turno 6: Franky (OP18-034), poi Sanji & Pudding (EB02-035), poi Zoro & Sogeking (OP18-027); turno 8: Franky (OP18-034), poi Zoro & Sogeking (OP18-027), poi Iceburg (OP18-061); turno 10: Zoro & Sogeking (OP18-027), poi Franky (OP18-034), poi Iceburg (OP18-061); turno 12: Zoro & Sogeking (OP18-027), poi Iceburg (OP18-061), poi Nami (EB02-017)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9,
+       "put:PRB02-005": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9,
+       "put:OP18-027": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9,
+       "put:OP18-061": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-027": 12,
+       "put:OP18-034": 9,
+       "put:OP18-061": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-027": 12,
+       "put:OP18-061": 9,
+       "put:EB02-017": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "luffy-catena. turno 2: Iceburg (OP18-061), poi Nami (EB02-017); turno 4: Luffy (PRB02-005); turno 6: Franky (OP18-034), poi Luffy (PRB02-005); turno 8: Franky (OP18-034), poi Luffy (PRB02-005)",
+    "plan": [
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12
+      }
+     },
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:PRB02-005": 9
+      }
+     },
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:PRB02-005": 9
+      }
+     },
+     {
+      "say": "luffy-catena",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:PRB02-005": 9
+      }
+     }
+    ],
+    "trial": 1.5
+   },
+   {
+    "say": "due-da-settemila. turno 6: Franky (OP18-034), poi Sanji & Pudding (EB02-035); turno 8: Franky (OP18-034), poi Sanji & Pudding (EB02-035)",
+    "plan": [
+     {
+      "say": "due-da-settemila",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "due-da-settemila",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "due-da-settemila",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP15-058",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB02-035": 5
+      }
+     }
+    ],
+    "trial": -0.5
+   }
+  ],
+  "say": "Iceburg al 2, Franky con un secondo Personaggio al 6: 82% con Franky entro il 6, 53% senza."
+ },
+ "strategy": "Franky è molto favorito, circa 8 volte su 10, e non deve inventare niente. L'unico errore vero è correre sul Leader ignorando il campo (−11 in prova). Il Luffy da 4 per togliere un DON a Enel non dà un guadagno misurabile.",
+ "tried": [
+  {
+   "name": "luffy-catena",
+   "why": "Enel ha al massimo 6 DON: ogni Luffy da 4 gliene toglie uno e gli impedisce l'Enel da 6. Giocarlo il turno prima, e ancora",
+   "n": 400,
+   "diff": -0.2,
+   "low": -2.8,
+   "high": 2.3,
+   "first": {
+    "diff": -2.0,
+    "low": -5.4,
+    "high": 1.4
+   },
+   "second": {
+    "diff": 1.5,
+    "low": -2.3,
+    "high": 5.3
+   }
+  },
+  {
+   "name": "due-da-settemila",
+   "why": "Enel toglie solo corpi piccoli: due 7000 per turno sono più di quanto riesca a fermare",
+   "n": 400,
+   "diff": -1.2,
+   "low": -3.6,
+   "high": 1.1,
+   "first": {
+    "diff": -2.0,
+    "low": -5.1,
+    "high": 1.1
+   },
+   "second": {
+    "diff": -0.5,
+    "low": -4.0,
+    "high": 3.0
+   }
+  },
+  {
+   "name": "fermare-enel",
+   "why": "Togliere l'Enel da 10000 costa troppo: Zoro e Sogeking gli vieta di piegarsi, quindi non attacca né blocca",
+   "n": 400,
+   "diff": -1.5,
+   "low": -4.1,
+   "high": 1.1,
+   "first": {
+    "diff": -2.0,
+    "low": -5.1,
+    "high": 1.1
+   },
+   "second": {
+    "diff": -1.0,
+    "low": -4.9,
+    "high": 2.9
+   }
+  },
+  {
+   "name": "correre",
+   "why": "Enel ha pochi corpi in difesa: andare sul Leader prima che i suoi Enel si accumulino",
+   "n": 400,
+   "diff": -10.8,
+   "low": -15.5,
+   "high": -6.0,
+   "first": {
+    "diff": -12.5,
+    "low": -19.2,
+    "high": -5.8
+   },
+   "second": {
+    "diff": -9.0,
+    "low": -15.1,
+    "high": -2.9
+   }
+  },
+  {
+   "name": "pulire",
+   "why": "Gli aiutanti da 2000 di Enel cadono con qualunque attacco: senza di loro resta un solo attaccante",
+   "n": 400,
+   "diff": 0.5,
+   "low": -2.5,
+   "high": 3.5,
+   "first": {
+    "diff": 0.5,
+    "low": -3.0,
+    "high": 4.0
+   },
+   "second": {
+    "diff": 0.5,
+    "low": -4.4,
+    "high": 5.4
+   }
+  },
+  {
+   "name": "tieni-luffy",
+   "why": "Il Luffy da 4 o Sanji e Pudding in mano iniziale: sono le due carte che vincono di più qui",
+   "n": 400,
+   "diff": -3.2,
+   "low": -6.8,
+   "high": 0.3,
+   "first": {
+    "diff": -0.5,
+    "low": -5.0,
+    "high": 4.0
+   },
+   "second": {
+    "diff": -6.0,
+    "low": -11.7,
+    "high": -0.3
+   }
+  },
+  {
+   "name": "cerca-EB02-035-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando EB02-035 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -0.8,
+   "low": -3.2,
+   "high": 1.7,
+   "first": {
+    "diff": -1.5,
+    "low": -6.4,
+    "high": 3.4
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-OP18-034-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-034 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -0.2,
+   "low": -3.8,
+   "high": 3.3,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -0.5,
+    "low": -7.5,
+    "high": 6.5
+   }
+  },
+  {
+   "name": "cerca-OP18-027-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-027 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -1.2,
+   "low": -4.8,
+   "high": 2.3,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -2.5,
+    "low": -9.6,
+    "high": 4.6
+   }
+  },
+  {
+   "name": "cerca-EB02-035-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando EB02-035 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -2.2,
+   "low": -5.1,
+   "high": 0.6,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -4.5,
+    "low": -10.1,
+    "high": 1.1
+   }
+  }
+ ],
+ "confirm": {
+  "name": "pulire / luffy-catena",
+  "n": 1000,
+  "diff": -1.4,
+  "low": -3.3,
+  "high": 0.5,
+  "p": 0.148,
+  "first": {
+   "diff": -1.2,
+   "low": -3.8,
+   "high": 1.4,
+   "win": 82.8
+  },
+  "second": {
+   "diff": -1.6,
+   "low": -4.4,
+   "high": 1.2,
+   "win": 75.2
+  }
+ },
+ "state": "conferma",
+ "plan": [
+  {
+   "say": "pulire",
+   "source": "piani",
+   "when": {
+    "leader": "OP18-021",
+    "foe": "OP15-058",
+    "turnMax": 8,
+    "second": false
+   },
+   "lean": {
+    "board": 4
+   }
+  },
+  {
+   "say": "luffy-catena",
+   "source": "piani",
+   "when": {
+    "leader": "OP18-021",
+    "foe": "OP15-058",
+    "second": true,
+    "turnMin": 2,
+    "turnMax": 2
+   },
+   "lean": {
+    "put:OP18-061": 12,
+    "put:EB02-017": 9
+   }
+  },
+  {
+   "say": "luffy-catena",
+   "source": "piani",
+   "when": {
+    "leader": "OP18-021",
+    "foe": "OP15-058",
+    "second": true,
+    "turnMin": 4,
+    "turnMax": 4
+   },
+   "lean": {
+    "put:PRB02-005": 12
+   }
+  },
+  {
+   "say": "luffy-catena",
+   "source": "piani",
+   "when": {
+    "leader": "OP18-021",
+    "foe": "OP15-058",
+    "second": true,
+    "turnMin": 6,
+    "turnMax": 6
+   },
+   "lean": {
+    "put:OP18-034": 12,
+    "put:PRB02-005": 9
+   }
+  },
+  {
+   "say": "luffy-catena",
+   "source": "piani",
+   "when": {
+    "leader": "OP18-021",
+    "foe": "OP15-058",
+    "second": true,
+    "turnMin": 8,
+    "turnMax": 8
+   },
+   "lean": {
+    "put:OP18-034": 12,
+    "put:PRB02-005": 9
+   }
+  },
+  {
+   "say": "luffy-catena",
+   "source": "piani",
+   "when": {
+    "leader": "OP18-021",
+    "foe": "OP15-058",
+    "turnMax": 8,
+    "second": true
+   },
+   "lean": {
+    "take:PRB02-005": 9
+   }
+  }
+ ],
+ "seeds": {
+  "base": "3728e7bbe45f0c21",
+  "conferma": "750c659f8947ab32",
+  "prova": "bad861f16cf98d8f"
+ },
+ "rules": "cda6b02",
+ "net": "sito 591e8563, kit/net"
+}
