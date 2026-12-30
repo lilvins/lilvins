@@ -1090,9 +1090,7 @@
 "lean": {
 "drop:OP17-118": -10,
 "drop:OP17-040": -10,
-"drop:OP17-048": -10,
-"drop:OP08-051": 5,
-"drop:OP17-056": 5
+"drop:OP17-048": -10
 }
 }
 ]
@@ -1110,6 +1108,138 @@
 },
 "lean": {
 "board": 4
+}
+}
+]
+},
+"cerca-OP17-049-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP17-049 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP17-049, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false
+},
+"keep": [
+"OP17-049"
+],
+"lean": {
+"take:OP17-049": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP17-049": 9
+}
+}
+]
+},
+"cerca-OP17-118-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP17-118 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP17-118, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false
+},
+"keep": [
+"OP17-118"
+],
+"lean": {
+"take:OP17-118": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP17-118": 9
+}
+}
+]
+},
+"cerca-OP17-040-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP17-040 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP17-040, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true
+},
+"keep": [
+"OP17-040"
+],
+"lean": {
+"take:OP17-040": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP17-040": 9
+}
+}
+]
+},
+"cerca-OP17-045-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP17-045 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP17-045, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true
+},
+"keep": [
+"OP17-045"
+],
+"lean": {
+"take:OP17-045": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "OP18-060",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP17-045": 9
 }
 }
 ]
@@ -1456,9 +1586,9162 @@
 "lean": {
 "drop:OP18-119": -10,
 "drop:OP18-065": -10,
-"drop:OP18-097": -10,
-"drop:OP18-083": 5,
-"drop:OP18-088": 5
+"drop:OP18-097": -10
+}
+}
+]
+},
+"cerca-OP18-119-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-119 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-119, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false
+},
+"keep": [
+"OP18-119"
+],
+"lean": {
+"take:OP18-119": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-119": 9
+}
+}
+]
+},
+"cerca-OP18-097-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-097 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-097, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false
+},
+"keep": [
+"OP18-097"
+],
+"lean": {
+"take:OP18-097": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-097": 9
+}
+}
+]
+},
+"cerca-OP18-085-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-085 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-085, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false
+},
+"keep": [
+"OP18-085"
+],
+"lean": {
+"take:OP18-085": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-085": 9
+}
+}
+]
+},
+"cerca-OP18-088-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-088 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-088, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false
+},
+"keep": [
+"OP18-088"
+],
+"lean": {
+"take:OP18-088": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-088": 9
+}
+}
+]
+},
+"cerca-OP18-119-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-119 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-119, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true
+},
+"keep": [
+"OP18-119"
+],
+"lean": {
+"take:OP18-119": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 9
+}
+}
+]
+},
+"cerca-OP18-083-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-083 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-083, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true
+},
+"keep": [
+"OP18-083"
+],
+"lean": {
+"take:OP18-083": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-083": 9
+}
+}
+]
+},
+"cerca-OP18-093-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-093 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-093, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true
+},
+"keep": [
+"OP18-093"
+],
+"lean": {
+"take:OP18-093": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-093": 9
+}
+}
+]
+},
+"cerca-OP18-097-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-097 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-097, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true
+},
+"keep": [
+"OP18-097"
+],
+"lean": {
+"take:OP18-097": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP17-039",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-097": 9
+}
+}
+]
+}
+},
+"OP17-039_EB05-010": {
+"shiki-presto": {
+"why": "I corpi di Robin si fermano a 6000 fino al turno 10: Shiki ne batte uno appena entra, e un altro ogni turno",
+"plan": [
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-045": 12,
+"put:OP17-052": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP17-049": 12,
+"put:OP17-044": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-040": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-040": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-118": 12,
+"put:OP17-048": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP17-045": 12,
+"put:OP17-050": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP17-044": 12,
+"put:OP17-042": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP17-049": 12,
+"put:OP17-040": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-040": 9
+}
+},
+{
+"say": "shiki-presto",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-118": 12,
+"put:OP17-048": 9
+}
+}
+]
+},
+"john-scudo": {
+"why": "Robin riattiva un Personaggio da 6000 e attacca due volte: John piegato la obbliga ad attaccare lui e protegge le Vite",
+"plan": [
+{
+"say": "john-scudo",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP17-044": 12,
+"put:OP17-049": 9
+}
+},
+{
+"say": "john-scudo",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-040": 9
+}
+},
+{
+"say": "john-scudo",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP17-044": 12,
+"put:OP17-048": 9
+}
+},
+{
+"say": "john-scudo",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP17-044": 12,
+"put:OP17-042": 9
+}
+},
+{
+"say": "john-scudo",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP17-040": 12,
+"put:OP17-049": 9
+}
+},
+{
+"say": "john-scudo",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP17-048": 12,
+"put:OP17-040": 9
+}
+}
+]
+},
+"vite-chiuse": {
+"why": "Le Vite di Robin sono piene di Trigger: finché ne ha 3 non dargliele nei primi turni, prima il campo",
+"plan": [
+{
+"say": "vite-chiuse",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"foeLife": 3,
+"turnMax": 6
+},
+"lean": {
+"face": -3,
+"board": 2
+}
+}
+]
+},
+"correre": {
+"why": "Robin rimette Vite ogni turno: a partita lunga vince lei, quindi si va sul Leader da subito",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"custodire": {
+"why": "Rocks da 10 e Shiki chiudono la partita: non si scartano mai per le abilità",
+"plan": [
+{
+"say": "custodire",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010"
+},
+"lean": {
+"drop:OP17-118": -10,
+"drop:OP17-048": -10
+}
+}
+]
+},
+"tieni-kyo": {
+"why": "Kyo al secondo turno pesca, attacca e salva un pezzo: si cambia la mano che non ce l'ha",
+"plan": [
+{
+"say": "tieni-kyo",
+"source": "piani",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"turnMax": 2
+},
+"keep": [
+"OP17-045"
+],
+"lean": {}
+}
+]
+},
+"cerca-OP17-049-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP17-049 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP17-049, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false
+},
+"keep": [
+"OP17-049"
+],
+"lean": {
+"take:OP17-049": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP17-049": 9
+}
+}
+]
+},
+"cerca-OP17-045-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP17-045 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP17-045, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false
+},
+"keep": [
+"OP17-045"
+],
+"lean": {
+"take:OP17-045": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-045": 9
+}
+}
+]
+},
+"cerca-OP08-051-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP08-051 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP08-051, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false
+},
+"keep": [
+"OP08-051"
+],
+"lean": {
+"take:OP08-051": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP08-051": 9
+}
+}
+]
+},
+"cerca-OP17-048-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP17-048 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP17-048, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true
+},
+"keep": [
+"OP17-048"
+],
+"lean": {
+"take:OP17-048": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP17-048": 9
+}
+}
+]
+},
+"cerca-OP17-045-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP17-045 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP17-045, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true
+},
+"keep": [
+"OP17-045"
+],
+"lean": {
+"take:OP17-045": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP17-039",
+"foe": "EB05-010",
+"second": true,
+"turnMax": 2
+},
+"lean": {
+"put:OP17-045": 9
+}
+}
+]
+}
+},
+"EB05-010_OP17-039": {
+"pudding-robin": {
+"why": "Pudding scarta un Trigger e pesca 3, poi Robin da 6 porta in campo anche Nami, cioè una Vita in più nello stesso turno",
+"plan": [
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:EB05-050": 12,
+"put:OP13-113": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-109": 12
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-055": 12,
+"put:EB05-052": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-016": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP17-114": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:EB05-050": 12,
+"put:OP13-113": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP17-109": 12,
+"put:EB05-052": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-016": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-055": 12,
+"put:OP17-114": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-016": 5
+}
+}
+]
+},
+"finale-shanks": {
+"why": "Shanks piega tutti i bloccanti e attacca subito: è la chiusura, non si scarta e si gioca a 10 DON",
+"plan": [
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": true,
+"turnMin": 12,
+"turnMax": 12
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039"
+},
+"lean": {
+"drop:OP17-022": -10,
+"drop:OP17-112": -10
+}
+}
+]
+},
+"megalo": {
+"why": "Rocks attacca con pezzi da 7000 e 8000, che restano piegati: Megalo ne elimina uno per 4 DON",
+"plan": [
+{
+"say": "megalo",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"turnMin": 6,
+"theirs": {
+"power": 7000
+}
+},
+"lean": {
+"put:EB04-018": 10
+}
+}
+]
+},
+"correre": {
+"why": "I Personaggi di Rocks non hanno counter: più attacchi al Leader col Personaggio riattivato, meno carte per le sue abilità",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"tieni-motore": {
+"why": "Atlas, Lilith o Pudding nei primi turni fanno partire il mazzo",
+"plan": [
+{
+"say": "tieni-motore",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"turnMax": 2
+},
+"keep": [
+"EB05-050",
+"OP13-113",
+"OP17-109"
+],
+"lean": {}
+}
+]
+},
+"incassare": {
+"why": "Le Vite di Robin sono Trigger utili: prendere i primi colpi e tenere la mano",
+"plan": [
+{
+"say": "incassare",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"life": 3
+},
+"lean": {
+"guard": -4
+}
+}
+]
+},
+"cerca-EB05-016-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-016 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-016, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": false
+},
+"keep": [
+"EB05-016"
+],
+"lean": {
+"take:EB05-016": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP17-039",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-016": 9
+}
+}
+]
+}
+},
+"OP18-021_OP15-058": {
+"luffy-catena": {
+"why": "Enel ha al massimo 6 DON: ogni Luffy da 4 gliene toglie uno e gli impedisce l'Enel da 6. Giocarlo il turno prima, e ancora",
+"plan": [
+{
+"say": "luffy-catena",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP18-061": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "luffy-catena",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:PRB02-005": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-catena",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 12,
+"put:PRB02-005": 9
+}
+},
+{
+"say": "luffy-catena",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-034": 12,
+"put:PRB02-005": 9
+}
+},
+{
+"say": "luffy-catena",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-061": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "luffy-catena",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:PRB02-005": 12
+}
+},
+{
+"say": "luffy-catena",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-034": 12,
+"put:PRB02-005": 9
+}
+},
+{
+"say": "luffy-catena",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 12,
+"put:PRB02-005": 9
+}
+},
+{
+"say": "luffy-catena",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"turnMax": 8
+},
+"lean": {
+"take:PRB02-005": 9
+}
+}
+]
+},
+"due-da-settemila": {
+"why": "Enel toglie solo corpi piccoli: due 7000 per turno sono più di quanto riesca a fermare",
+"plan": [
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB02-035": 12
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"turnMax": 8
+},
+"lean": {
+"take:EB02-035": 5
+}
+}
+]
+},
+"fermare-enel": {
+"why": "Togliere l'Enel da 10000 costa troppo: Zoro e Sogeking gli vieta di piegarsi, quindi non attacca né blocca",
+"plan": [
+{
+"say": "fermare-enel",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"theirs": {
+"power": 8000
+}
+},
+"lean": {
+"put:OP18-027": 12
+}
+}
+]
+},
+"correre": {
+"why": "Enel ha pochi corpi in difesa: andare sul Leader prima che i suoi Enel si accumulino",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"pulire": {
+"why": "Gli aiutanti da 2000 di Enel cadono con qualunque attacco: senza di loro resta un solo attaccante",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"turnMax": 8
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"tieni-luffy": {
+"why": "Il Luffy da 4 o Sanji e Pudding in mano iniziale: sono le due carte che vincono di più qui",
+"plan": [
+{
+"say": "tieni-luffy",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"turnMax": 2
+},
+"keep": [
+"PRB02-005",
+"EB02-035"
+],
+"lean": {}
+}
+]
+},
+"cerca-EB02-035-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB02-035 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB02-035, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": false
+},
+"keep": [
+"EB02-035"
+],
+"lean": {
+"take:EB02-035": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:EB02-035": 9
+}
+}
+]
+},
+"cerca-OP18-034-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-034 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-034, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"OP18-034"
+],
+"lean": {
+"take:OP18-034": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-034": 9
+}
+}
+]
+},
+"cerca-OP18-027-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-027 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-027, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"OP18-027"
+],
+"lean": {
+"take:OP18-027": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-027": 9
+}
+}
+]
+},
+"cerca-EB02-035-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB02-035 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB02-035, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"EB02-035"
+],
+"lean": {
+"take:EB02-035": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:EB02-035": 9
+}
+}
+]
+}
+},
+"OP15-058_OP18-021": {
+"enel-subito": {
+"why": "Enel da 6 con 10000 di potenza e senza rimozione possibile: cercarlo e giocarlo al terzo turno, poi un altro",
+"plan": [
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP15-067": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP12-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP15-067": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"turnMax": 8
+},
+"lean": {
+"take:OP15-118": 8
+}
+}
+]
+},
+"correre": {
+"why": "Franky a partita lunga ha più corpi: Shura attacca subito, tutto sul Leader",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"holly-ohm": {
+"why": "Holly dà doppio danno a sé e agli Ohm: due Vite per attacco sono la via più corta contro un mazzo più forte",
+"plan": [
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP15-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP15-118": 12,
+"put:OP15-071": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP15-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP15-118": 12,
+"put:OP15-071": 9
+}
+}
+]
+},
+"gamma-knife": {
+"why": "Franky ha due corpi da 7000: Gamma Knife li porta a 2000 e un aiutante li batte",
+"plan": [
+{
+"say": "gamma-knife",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"theirs": {
+"power": 7000
+}
+},
+"lean": {
+"put:OP05-077": 10,
+"board": 3
+}
+}
+]
+},
+"muro": {
+"why": "Gli Eventi danno +2000 ai pezzi di nome Enel gratis: difendere il Leader finché due Enel sono in campo",
+"plan": [
+{
+"say": "muro",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021"
+},
+"lean": {
+"guard": 4
+}
+}
+]
+},
+"tieni-enel": {
+"why": "Senza l'Enel da 6 il mazzo non ha un corpo che regga: tenere solo mani che ce l'hanno",
+"plan": [
+{
+"say": "tieni-enel",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-021",
+"turnMax": 2
+},
+"keep": [
+"OP15-118"
+],
+"lean": {}
+}
+]
+}
+},
+"OP18-021_OP14-001": {
+"luffy-caccia": {
+"why": "Il turno di Law è la Bonney da 5 a 5 DON: da secondo, Luffy da 4 gliene toglie uno e la salta. Cercarlo e giocarlo a 4 DON",
+"plan": [
+{
+"say": "luffy-caccia",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB02-035": 12,
+"put:OP18-027": 9
+}
+},
+{
+"say": "luffy-caccia",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-caccia",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-caccia",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-061": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "luffy-caccia",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:PRB02-005": 12,
+"put:OP18-061": 9
+}
+},
+{
+"say": "luffy-caccia",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-caccia",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-caccia",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:PRB02-005": 9
+}
+}
+]
+},
+"luffy-mulligan": {
+"why": "Come sopra, e da secondo si cambia la mano senza Luffy né un cercatore che lo trova",
+"plan": [
+{
+"say": "luffy-mulligan",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB02-035": 12,
+"put:OP18-027": 9
+}
+},
+{
+"say": "luffy-mulligan",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-mulligan",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-mulligan",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-061": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "luffy-mulligan",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:PRB02-005": 12,
+"put:OP18-061": 9
+}
+},
+{
+"say": "luffy-mulligan",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-mulligan",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-mulligan",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:PRB02-005": 9
+}
+},
+{
+"say": "luffy-mulligan",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 2
+},
+"keep": [
+"PRB02-005",
+"EB02-017",
+"OP18-038"
+],
+"lean": {}
+}
+]
+},
+"luffy-duro": {
+"why": "Come sopra, ma da secondo si tiene solo una mano che ha già il Luffy",
+"plan": [
+{
+"say": "luffy-duro",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB02-035": 12,
+"put:OP18-027": 9
+}
+},
+{
+"say": "luffy-duro",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-duro",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-duro",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-061": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "luffy-duro",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:PRB02-005": 12,
+"put:OP18-061": 9
+}
+},
+{
+"say": "luffy-duro",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-duro",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "luffy-duro",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:PRB02-005": 9
+}
+},
+{
+"say": "luffy-duro",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 2
+},
+"keep": [
+"PRB02-005"
+],
+"lean": {}
+}
+]
+},
+"due-da-settemila": {
+"why": "Law toglie corpi abbassandone la potenza: due 7000 nello stesso turno gli costano il doppio",
+"plan": [
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB02-035": 12,
+"put:OP18-027": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 12,
+"put:EB02-035": 9
+}
+},
+{
+"say": "due-da-settemila",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:EB02-035": 5
+}
+}
+]
+},
+"pulire": {
+"why": "Law scambia la potenza fra i suoi: senza corpi piccoli a cui darla non attacca. Batterli appena si piegano",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"fermare-bonney": {
+"why": "Zoro e Sogeking vieta a un pezzo da 6 o meno di piegarsi: tutte e due le Bonney ci cascano, e rialza 2 DON",
+"plan": [
+{
+"say": "fermare-bonney",
+"source": "piani",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"theirs": {
+"power": 7000
+}
+},
+"lean": {
+"put:OP18-027": 12
+}
+}
+]
+},
+"cerca-OP18-034-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-034 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-034, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"OP18-034"
+],
+"lean": {
+"take:OP18-034": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 9
+}
+}
+]
+},
+"cerca-OP18-061-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-061 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-061, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"OP18-061"
+],
+"lean": {
+"take:OP18-061": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-061": 9
+}
+}
+]
+},
+"cerca-EB02-035-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB02-035 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB02-035, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"EB02-035"
+],
+"lean": {
+"take:EB02-035": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:EB02-035": 9
+}
+}
+]
+},
+"cerca-EB02-017-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB02-017 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB02-017, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"EB02-017"
+],
+"lean": {
+"take:EB02-017": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:EB02-017": 9
+}
+}
+]
+},
+"cerca-PRB02-005-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando PRB02-005 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for PRB02-005, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true
+},
+"keep": [
+"PRB02-005"
+],
+"lean": {
+"take:PRB02-005": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 4
+},
+"lean": {
+"put:PRB02-005": 9
+}
+}
+]
+},
+"cerca-OP18-034-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-034 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-034, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true
+},
+"keep": [
+"OP18-034"
+],
+"lean": {
+"take:OP18-034": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 9
+}
+}
+]
+},
+"cerca-EB02-035-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB02-035 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB02-035, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true
+},
+"keep": [
+"EB02-035"
+],
+"lean": {
+"take:EB02-035": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-021",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:EB02-035": 9
+}
+}
+]
+}
+},
+"OP14-001_OP18-021": {
+"bonney": {
+"why": "Bonney da 5 pesca 2 e porta in campo due aiutanti: è il turno migliore del mazzo, va cercata e giocata appena si può",
+"plan": [
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP14-009": 12,
+"put:EB05-001": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP14-009": 12,
+"put:OP17-005": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-001": 9
+}
+}
+]
+},
+"tieni-bonney": {
+"why": "Tenere solo mani con la Bonney o con chi la cerca",
+"plan": [
+{
+"say": "tieni-bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"turnMax": 2
+},
+"keep": [
+"EB05-001",
+"OP14-013",
+"OP14-019"
+],
+"lean": {}
+}
+]
+},
+"finale-grosso": {
+"why": "Law da 9 e Newgate da 10 vincono le partite lunghe: non si scartano e si giocano appena ci sono i DON",
+"plan": [
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP14-009": 12
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP14-009": 12,
+"put:OP17-005": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true,
+"turnMin": 12,
+"turnMax": 12
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021"
+},
+"lean": {
+"drop:OP17-005": -10,
+"drop:OP14-009": -10
+}
+}
+]
+},
+"pulire": {
+"why": "Franky rialza i Personaggi con Sunny: batterli quando sono piegati, con la potenza scambiata",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"turnMax": 10
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"correre": {
+"why": "Law ha aiutanti che entrano e attaccano in tanti: colpire il Leader prima che Franky abbia tre Stage",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"incassare": {
+"why": "I counter da 2000 servono dopo il turno 8: all'inizio si prendono le Vite",
+"plan": [
+{
+"say": "incassare",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"life": 3
+},
+"lean": {
+"guard": -4
+}
+}
+]
+},
+"cerca-EB05-001-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+},
+"cerca-OP14-013-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP14-013 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP14-013, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false
+},
+"keep": [
+"OP14-013"
+],
+"lean": {
+"take:OP14-013": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP14-013": 9
+}
+}
+]
+},
+"cerca-OP14-002-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP14-002 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP14-002, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false
+},
+"keep": [
+"OP14-002"
+],
+"lean": {
+"take:OP14-002": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP14-002": 9
+}
+}
+]
+},
+"cerca-PRB02-003-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando PRB02-003 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for PRB02-003, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false
+},
+"keep": [
+"PRB02-003"
+],
+"lean": {
+"take:PRB02-003": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:PRB02-003": 9
+}
+}
+]
+},
+"cerca-EB05-001-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+},
+"cerca-OP14-013-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP14-013 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP14-013, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true
+},
+"keep": [
+"OP14-013"
+],
+"lean": {
+"take:OP14-013": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-021",
+"second": true,
+"turnMax": 4
+},
+"lean": {
+"put:OP14-013": 9
+}
+}
+]
+}
+},
+"ST10-002_OP15-058": {
+"rampa-zoro": {
+"why": "Bon Clay porta a 7 DON un turno prima: Zoro da 9000, che attacca subito i Personaggi perché Enel conta come 8000",
+"plan": [
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:ST31-005": 12,
+"put:OP01-016": 9,
+"put:EB04-002": 6
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-074": 12,
+"put:ST31-005": 9,
+"put:OP01-016": 6,
+"put:EB04-002": 4
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB01-061": 12
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB04-007": 12
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:EB04-007": 12,
+"put:P-107": 9
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP05-119": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:ST31-005": 12,
+"put:OP01-016": 9,
+"put:EB04-002": 6
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:EB01-061": 12
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB04-007": 12
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:EB04-007": 12,
+"put:P-107": 9
+}
+},
+{
+"say": "rampa-zoro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP05-119": 12,
+"put:EB04-007": 9
+}
+}
+]
+},
+"turno-in-piu": {
+"why": "Yamato, Bon Clay e il Leader portano a 10 DON al turno 7 o 8: Luffy da 10 e un altro turno, poi Robin da 1 ridà 4 DON e 3 carte",
+"plan": [
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-074": 12,
+"put:ST31-005": 9,
+"put:OP01-016": 6,
+"put:EB04-002": 4
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB01-061": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP05-119": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP05-119": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP05-119": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:ST31-005": 12,
+"put:OP01-016": 9,
+"put:EB04-002": 6
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:EB01-061": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB04-007": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP05-119": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP05-119": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"turnMax": 8
+},
+"lean": {
+"take:OP05-119": 6
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"don": {
+"behind": 6
+}
+},
+"lean": {
+"put:EB05-033": 14
+}
+}
+]
+},
+"robin-recupero": {
+"why": "Dopo Luffy da 10 si resta a zero DON ed Enel ne ha 6: Robin da 1 pesca 3 e ne rimette 4. La rete la gioca di rado",
+"plan": [
+{
+"say": "robin-recupero",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"don": {
+"behind": 6
+}
+},
+"lean": {
+"put:EB05-033": 14
+}
+}
+]
+},
+"muro": {
+"why": "Il mazzo vince tardi e ha tanti counter da 2000: difendere le Vite fino ai 10 DON",
+"plan": [
+{
+"say": "muro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"turnMax": 9
+},
+"lean": {
+"guard": 4
+}
+}
+]
+},
+"correre": {
+"why": "Il Leader ha 6000: ogni attacco senza DON costa già un counter a Enel, che ha poche carte",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"tieni-rampa": {
+"why": "Una mano senza rampa né ricerca arriva tardi a Zoro",
+"plan": [
+{
+"say": "tieni-rampa",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"turnMax": 2
+},
+"keep": [
+"EB01-061",
+"ST31-005",
+"OP01-016",
+"EB04-002"
+],
+"lean": {}
+}
+]
+},
+"cerca-EB04-007-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB04-007 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB04-007, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false
+},
+"keep": [
+"EB04-007"
+],
+"lean": {
+"take:EB04-007": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:EB04-007": 9
+}
+}
+]
+},
+"cerca-EB04-007-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB04-007 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB04-007, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"EB04-007"
+],
+"lean": {
+"take:EB04-007": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "ST10-002",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:EB04-007": 9
+}
+}
+]
+}
+},
+"OP15-058_ST10-002": {
+"enel-subito": {
+"why": "Enel da 10000 non si toglie con gli effetti: al terzo turno, e il secondo subito dopo, prima che Luffy arrivi a 10 DON",
+"plan": [
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP12-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"turnMax": 8
+},
+"lean": {
+"take:OP15-118": 9
+}
+}
+]
+},
+"tieni-enel": {
+"why": "Con Enel in mano iniziale si vince di più: cambiare le mani che non ce l'hanno",
+"plan": [
+{
+"say": "tieni-enel",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"turnMax": 2
+},
+"keep": [
+"OP15-118"
+],
+"lean": {}
+}
+]
+},
+"correre": {
+"why": "Luffy prepara i DON e non fa niente per tre turni: colpirlo prima di Zoro e del turno in più",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"aiutanti-in-mano": {
+"why": "Dal turno 5 gli aiutanti da 2000 in campo sono bersagli per Zoro: meglio tenerli come counter",
+"plan": [
+{
+"say": "aiutanti-in-mano",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"turnMin": 5
+},
+"lean": {
+"put:OP15-061": -7,
+"put:OP15-067": -7,
+"put:OP15-066": -7,
+"put:OP12-071": -5
+}
+}
+]
+},
+"holly-ohm": {
+"why": "Luffy ha pochi bloccanti all'inizio: Holly dà doppio danno a sé e agli Ohm dal turno 3",
+"plan": [
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP15-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP15-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP15-118": 12
+}
+}
+]
+},
+"muro": {
+"why": "Due Enel in campo vincono da soli: usare i +2000 gratis per il Leader finché ci sono",
+"plan": [
+{
+"say": "muro",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002"
+},
+"lean": {
+"guard": 4
+}
+}
+]
+},
+"cerca-OP15-118-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP15-118 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP15-118, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": false
+},
+"keep": [
+"OP15-118"
+],
+"lean": {
+"take:OP15-118": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP15-118": 9
+}
+}
+]
+},
+"cerca-OP15-060-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP15-060 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP15-060, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": false
+},
+"keep": [
+"OP15-060"
+],
+"lean": {
+"take:OP15-060": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP15-060": 9
+}
+}
+]
+},
+"cerca-OP15-118-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP15-118 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP15-118, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": true
+},
+"keep": [
+"OP15-118"
+],
+"lean": {
+"take:OP15-118": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "ST10-002",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP15-118": 9
+}
+}
+]
+}
+},
+"ST10-002_OP14-001": {
+"turno-in-piu": {
+"why": "Law fa più di noi ogni turno: l'unico modo di recuperare è un turno in più. Rampa, Luffy da 10 appena ci sono 10 DON, poi Robin da 1 (3 carte e 4 DON)",
+"plan": [
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-074": 12,
+"put:ST31-005": 9,
+"put:OP01-016": 6,
+"put:EB04-002": 4
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB01-061": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP05-119": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP05-119": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP05-119": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:ST31-005": 12,
+"put:OP01-016": 9,
+"put:EB04-002": 6
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:EB01-061": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB04-007": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP05-119": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP05-119": 12
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:OP05-119": 6
+}
+},
+{
+"say": "turno-in-piu",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"don": {
+"behind": 6
+}
+},
+"lean": {
+"put:EB05-033": 14
+}
+}
+]
+},
+"pulire": {
+"why": "Law attacca con corpi da 2000 a cui sposta la potenza: il Leader da 6000 li batte senza spendere DON. Togliere quelli piegati prima del Leader",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"turnMax": 9
+},
+"lean": {
+"board": 5
+}
+}
+]
+},
+"niente-bersagli": {
+"why": "Urouge e Rakuyo eliminano i corpi da 2000 o 3000 e Urouge pesca pure: dal turno 4 Nami, Bonney e Yamato restano in mano come counter",
+"plan": [
+{
+"say": "niente-bersagli",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"turnMin": 4
+},
+"lean": {
+"put:OP01-016": -7,
+"put:EB04-002": -7,
+"put:OP17-074": -7
+}
+}
+]
+},
+"robin-recupero": {
+"why": "A zero DON dopo Luffy da 10, Robin da 1 rimette in moto il mazzo: farlo sempre",
+"plan": [
+{
+"say": "robin-recupero",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"don": {
+"behind": 6
+}
+},
+"lean": {
+"put:EB05-033": 14
+}
+}
+]
+},
+"muro": {
+"why": "Arrivare vivi a 10 DON: counter e bloccanti da subito",
+"plan": [
+{
+"say": "muro",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"turnMax": 9
+},
+"lean": {
+"guard": 4
+}
+}
+]
+},
+"roger": {
+"why": "Roger da 10000 dà +2000 al Leader e regge i 7000 di Law meglio di Zoro",
+"plan": [
+{
+"say": "roger",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB01-061": 12
+}
+},
+{
+"say": "roger",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:P-107": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "roger",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:P-107": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "roger",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:EB01-061": 12
+}
+},
+{
+"say": "roger",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB04-007": 12
+}
+},
+{
+"say": "roger",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:P-107": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "roger",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:P-107": 12,
+"put:OP05-119": 9
+}
+},
+{
+"say": "roger",
+"source": "piani",
+"when": {
+"leader": "ST10-002",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:P-107": 4
+}
+}
+]
+}
+},
+"OP14-001_ST10-002": {
+"bonney": {
+"why": "Bonney da 5 appena si può, due turni di fila: tre corpi in un turno, e Luffy non ha modo di toglierne tanti",
+"plan": [
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP14-009": 12,
+"put:EB05-001": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP14-009": 12,
+"put:OP17-005": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-001": 9
+}
+}
+]
+},
+"correre": {
+"why": "Luffy vince solo arrivando a 10 DON: chiudere prima, tutto sul Leader",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"pulire": {
+"why": "Senza Nami, Bonney e Yamato Luffy non ha counter né bloccanti: Urouge li elimina e pesca",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"turnMax": 8
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"newgate-scontato": {
+"why": "Newgate costa 4 in meno se di là c'è un 10000 (Roger o Luffy da 10): allora va giocato subito",
+"plan": [
+{
+"say": "newgate-scontato",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"theirs": {
+"power": 10000
+}
+},
+"lean": {
+"put:OP17-005": 14
+}
+}
+]
+},
+"tieni-bonney": {
+"why": "La mano con Bonney o chi la cerca vince di più",
+"plan": [
+{
+"say": "tieni-bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"turnMax": 2
+},
+"keep": [
+"EB05-001",
+"OP14-013",
+"OP14-019"
+],
+"lean": {}
+}
+]
+},
+"custodire": {
+"why": "Law da 9 attacca subito e chiude: non si scarta né lui né Newgate",
+"plan": [
+{
+"say": "custodire",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002"
+},
+"lean": {
+"drop:OP17-005": -10,
+"drop:OP14-009": -10
+}
+}
+]
+},
+"cerca-EB05-001-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+},
+"cerca-OP14-002-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP14-002 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP14-002, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false
+},
+"keep": [
+"OP14-002"
+],
+"lean": {
+"take:OP14-002": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP14-002": 9
+}
+}
+]
+},
+"cerca-EB05-001-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": true
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "ST10-002",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+}
+},
+"OP15-058_OP18-060": {
+"enel-subito": {
+"why": "Gunko non ha modo di togliere un Enel da 10000: al terzo turno, e un altro subito dopo, prima di Shamrock",
+"plan": [
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP15-067": 12,
+"put:OP12-071": 9
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP12-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "enel-subito",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"turnMax": 8
+},
+"lean": {
+"take:OP15-118": 9
+}
+}
+]
+},
+"holly-ohm": {
+"why": "Gunko comincia a bloccare al turno 4 o 5: prima di allora Holly e Ohm tolgono due Vite per attacco",
+"plan": [
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP15-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP15-118": 12
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP15-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP15-118": 12,
+"put:OP15-071": 9
+}
+}
+]
+},
+"correre": {
+"why": "A partita lunga Gunko rigioca tutto dal cimitero: vincere prima, sempre sul Leader",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"non-uccidere": {
+"why": "Killingham, Sommers e Shamrock tornano quando vanno KO: attaccarli è sprecato",
+"plan": [
+{
+"say": "non-uccidere",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060"
+},
+"lean": {
+"board": -5
+}
+}
+]
+},
+"aiutanti-in-mano": {
+"why": "Sommers elimina tutto ciò che costa 4 o meno: dal turno 5 gli aiutanti restano in mano come counter",
+"plan": [
+{
+"say": "aiutanti-in-mano",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"turnMin": 5
+},
+"lean": {
+"put:OP15-061": -7,
+"put:OP15-067": -7,
+"put:OP15-066": -7,
+"put:OP12-071": -5
+}
+}
+]
+},
+"tieni-enel": {
+"why": "Con l'Enel da 6 in mano iniziale si vince di più: cambiare le altre mani",
+"plan": [
+{
+"say": "tieni-enel",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"turnMax": 2
+},
+"keep": [
+"OP15-118"
+],
+"lean": {}
+}
+]
+},
+"cerca-OP15-118-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP15-118 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP15-118, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": false
+},
+"keep": [
+"OP15-118"
+],
+"lean": {
+"take:OP15-118": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP15-118": 9
+}
+}
+]
+},
+"cerca-OP15-118-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP15-118 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP15-118, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": true
+},
+"keep": [
+"OP15-118"
+],
+"lean": {
+"take:OP15-118": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "OP18-060",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP15-118": 9
+}
+}
+]
+}
+},
+"OP18-060_OP15-058": {
+"killingham-presto": {
+"why": "Da secondo Killingham a 4 DON con lo Stage porta un bloccante: due corpi mentre Enel ha solo aiutanti; poi Shamrock e Gunko da 10",
+"plan": [
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:OP18-084": 12,
+"put:OP18-097": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP18-097": 12,
+"put:OP18-084": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-083": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-065": 12,
+"put:OP18-119": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-097": 12,
+"put:OP18-084": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-083": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-083": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-083": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP18-065": 12,
+"put:OP18-064": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"turnMax": 8
+},
+"lean": {
+"take:OP18-083": 5
+}
+}
+]
+},
+"sommers": {
+"why": "Sommers elimina qualunque aiutante o bloccante di Enel, che costano tutti 4 o meno",
+"plan": [
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-088": 12,
+"put:OP18-119": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-065": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-088": 12,
+"put:OP18-083": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"turnMax": 8
+},
+"lean": {
+"take:OP18-088": 5
+}
+}
+]
+},
+"correre": {
+"why": "Enel ha 6 DON e poche carte: tre attaccanti per turno finiscono i suoi counter",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"muro": {
+"why": "I bloccanti da 9 assorbono l'unico attacco grosso di Enel a turno: difendere e vincere tardi",
+"plan": [
+{
+"say": "muro",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058"
+},
+"lean": {
+"guard": 4
+}
+}
+]
+},
+"tieni-motore": {
+"why": "La Gunko da 1 è la carta iniziale che vince di più: tenere mani con lei, la ricerca o lo Stage",
+"plan": [
+{
+"say": "tieni-motore",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"turnMax": 2
+},
+"keep": [
+"OP18-084",
+"OP18-095",
+"OP18-097"
+],
+"lean": {}
+}
+]
+},
+"scarto-utile": {
+"why": "Scartare Killingham e Sommers, che tornano, mai Shamrock o Gunko da 10",
+"plan": [
+{
+"say": "scarto-utile",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058"
+},
+"lean": {
+"drop:OP18-119": -10,
+"drop:OP18-065": -10,
+"drop:OP18-097": -10
+}
+}
+]
+},
+"cerca-OP18-097-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-097 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-097, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false
+},
+"keep": [
+"OP18-097"
+],
+"lean": {
+"take:OP18-097": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-097": 9
+}
+}
+]
+},
+"cerca-OP18-119-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-119 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-119, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false
+},
+"keep": [
+"OP18-119"
+],
+"lean": {
+"take:OP18-119": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-119": 9
+}
+}
+]
+},
+"cerca-OP18-084-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-084 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-084, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false
+},
+"keep": [
+"OP18-084"
+],
+"lean": {
+"take:OP18-084": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-084": 9
+}
+}
+]
+},
+"cerca-OP18-093-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-093 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-093, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false
+},
+"keep": [
+"OP18-093"
+],
+"lean": {
+"take:OP18-093": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-093": 9
+}
+}
+]
+},
+"cerca-OP18-083-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-083 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-083, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"OP18-083"
+],
+"lean": {
+"take:OP18-083": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-083": 9
+}
+}
+]
+},
+"cerca-OP18-093-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-093 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-093, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"OP18-093"
+],
+"lean": {
+"take:OP18-093": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-093": 9
+}
+}
+]
+},
+"cerca-OP18-084-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-084 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-084, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"OP18-084"
+],
+"lean": {
+"take:OP18-084": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-084": 9
+}
+}
+]
+},
+"cerca-OP18-119-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-119 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-119, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"OP18-119"
+],
+"lean": {
+"take:OP18-119": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 9
+}
+}
+]
+}
+},
+"OP15-058_EB05-010": {
+"holly-ohm": {
+"why": "Holly è la carta che vince di più qui: doppio danno a sé e agli Ohm, e in difesa diventano da 6000 come i pezzi di Robin",
+"plan": [
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP15-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP15-071": 12,
+"put:OP15-118": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP15-118": 12,
+"put:OP15-071": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP15-071": 12,
+"put:OP15-061": 9
+}
+},
+{
+"say": "holly-ohm",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP15-118": 12,
+"put:OP15-071": 9
+}
+}
+]
+},
+"correre": {
+"why": "Robin rimette Vite ogni turno: solo una corsa può batterla",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"drago-gelo": {
+"why": "I pezzi di Robin hanno 6000 o meno: l'Evento da 0 li lascia piegati un turno e pesca, per un solo DON",
+"plan": [
+{
+"say": "drago-gelo",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010",
+"turnMin": 5,
+"theirs": {
+"power": 6000
+}
+},
+"lean": {
+"put:OP15-077": 9
+}
+}
+]
+},
+"pulire": {
+"why": "Se i suoi corpi da 6000 restano in campo ne attacca due per turno: usare Enel da 10000 per batterli",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010"
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"vite-chiuse": {
+"why": "Le Vite di Robin sono Trigger: finché ne ha 3 non dargliele, prima il campo",
+"plan": [
+{
+"say": "vite-chiuse",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010",
+"foeLife": 3,
+"turnMax": 6
+},
+"lean": {
+"face": -4
+}
+}
+]
+},
+"muro": {
+"why": "Eventi da +2000 gratis sul Leader finché non ci sono due Enel",
+"plan": [
+{
+"say": "muro",
+"source": "piani",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010"
+},
+"lean": {
+"guard": 4
+}
+}
+]
+},
+"cerca-OP15-071-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP15-071 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP15-071, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010",
+"second": false
+},
+"keep": [
+"OP15-071"
+],
+"lean": {
+"take:OP15-071": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP15-058",
+"foe": "EB05-010",
+"second": false,
+"turnMax": 3
+},
+"lean": {
+"put:OP15-071": 9
+}
+}
+]
+}
+},
+"EB05-010_OP15-058": {
+"pudding-robin": {
+"why": "Pudding pesca 3, Robin da 6 porta in campo Nami e una Vita: ogni turno due corpi contro i 6 DON di Enel",
+"plan": [
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:EB05-050": 12,
+"put:OP13-113": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-109": 12
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-055": 12,
+"put:EB05-052": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-016": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:EB05-055": 12,
+"put:EB04-058": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:EB05-050": 12,
+"put:OP13-113": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP17-109": 12,
+"put:EB05-052": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-016": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-055": 12,
+"put:OP17-109": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-016": 5
+}
+}
+]
+},
+"gloriosa-presto": {
+"why": "Gloriosa da 6000 al turno 4 attacca subito meglio di Pudding e può assorbire un danno, anche il doppio danno di Holly",
+"plan": [
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-109": 12
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-052": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-016": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:EB05-050": 12,
+"put:OP13-113": 9
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:EB05-052": 12
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-055": 12,
+"put:EB05-016": 9
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-052": 3
+}
+}
+]
+},
+"correre": {
+"why": "Enel si riprende solo con gli Enel da 6: attaccare il Leader da subito, due volte col Personaggio riattivato",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"pulire": {
+"why": "Gli aiutanti da 2000 e Holly piegata cadono con ogni attacco: resta un attaccante solo",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"turnMax": 8
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"finale-shanks": {
+"why": "Shanks piega gli Enel e i bloccanti e attacca subito: è la chiusura a 10 DON",
+"plan": [
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMin": 12,
+"turnMax": 12
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058"
+},
+"lean": {
+"drop:OP17-022": -10,
+"drop:OP17-112": -10
+}
+}
+]
+},
+"tieni-motore": {
+"why": "Atlas, Lilith o Gloriosa nei primi turni",
+"plan": [
+{
+"say": "tieni-motore",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"turnMax": 2
+},
+"keep": [
+"EB05-050",
+"OP13-113",
+"EB05-052"
+],
+"lean": {}
+}
+]
+},
+"cerca-EB05-055-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-055 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-055, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"EB05-055"
+],
+"lean": {
+"take:EB05-055": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-055": 9
+}
+}
+]
+},
+"cerca-EB05-052-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-052 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-052, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true
+},
+"keep": [
+"EB05-052"
+],
+"lean": {
+"take:EB05-052": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP15-058",
+"second": true,
+"turnMax": 4
+},
+"lean": {
+"put:EB05-052": 9
+}
+}
+]
+}
+},
+"OP18-060_OP14-001": {
+"killingham-presto": {
+"why": "Con lo Stage, Killingham al turno 4 porta anche un bloccante da 9: due corpi prima della Bonney di Law",
+"plan": [
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:OP18-084": 12,
+"put:OP18-097": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP18-097": 12,
+"put:OP18-084": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-083": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-065": 12,
+"put:OP18-064": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-097": 12,
+"put:OP18-084": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-083": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-083": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-064": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP18-065": 12,
+"put:OP18-064": 9
+}
+},
+{
+"say": "killingham-presto",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:OP18-083": 6,
+"take:OP18-097": 4
+}
+}
+]
+},
+"sommers": {
+"why": "Law riempie il campo di pezzi da 4 o meno (Urouge, Lucky Roux, Luffy): Sommers ne toglie uno appena entra, a 6 DON",
+"plan": [
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-083": 12
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-088": 12,
+"put:OP18-119": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-065": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-083": 12
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-088": 12,
+"put:OP18-083": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-088": 9
+}
+},
+{
+"say": "sommers",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:OP18-088": 6
+}
+}
+]
+},
+"bloccare-bonney": {
+"why": "Killingham viola vieta di attaccare a un pezzo da 7000 e a uno da 5000: spegne Bonney e un aiutante per un turno",
+"plan": [
+{
+"say": "bloccare-bonney",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-064": 12,
+"put:OP18-083": 9
+}
+},
+{
+"say": "bloccare-bonney",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-064": 12,
+"put:OP18-119": 9
+}
+},
+{
+"say": "bloccare-bonney",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-064": 12,
+"put:OP18-083": 9
+}
+},
+{
+"say": "bloccare-bonney",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 12,
+"put:OP18-064": 9
+}
+},
+{
+"say": "bloccare-bonney",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:OP18-064": 5
+}
+}
+]
+},
+"pulire": {
+"why": "Law dà la potenza ai corpi da 2000: batterli toglie gli attaccanti, e i nostri tornano dal cimitero",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001"
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"tieni-motore": {
+"why": "La Gunko da 1 o la ricerca nella mano iniziale",
+"plan": [
+{
+"say": "tieni-motore",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"turnMax": 2
+},
+"keep": [
+"OP18-084",
+"OP18-095",
+"OP18-097"
+],
+"lean": {}
+}
+]
+},
+"scarto-utile": {
+"why": "Scartare Killingham e Sommers, che tornano, mai Shamrock o Gunko da 10",
+"plan": [
+{
+"say": "scarto-utile",
+"source": "piani",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001"
+},
+"lean": {
+"drop:OP18-119": -10,
+"drop:OP18-065": -10,
+"drop:OP18-097": -10
+}
+}
+]
+},
+"cerca-OP18-119-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-119 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-119, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"OP18-119"
+],
+"lean": {
+"take:OP18-119": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-119": 9
+}
+}
+]
+},
+"cerca-OP18-084-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-084 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-084, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"OP18-084"
+],
+"lean": {
+"take:OP18-084": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-084": 9
+}
+}
+]
+},
+"cerca-OP18-097-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-097 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-097, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"OP18-097"
+],
+"lean": {
+"take:OP18-097": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-097": 9
+}
+}
+]
+},
+"cerca-OP18-083-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-083 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-083, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"OP18-083"
+],
+"lean": {
+"take:OP18-083": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP18-083": 9
+}
+}
+]
+},
+"cerca-OP18-084-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-084 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-084, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true
+},
+"keep": [
+"OP18-084"
+],
+"lean": {
+"take:OP18-084": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:OP18-084": 9
+}
+}
+]
+},
+"cerca-OP18-093-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-093 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-093, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true
+},
+"keep": [
+"OP18-093"
+],
+"lean": {
+"take:OP18-093": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-093": 9
+}
+}
+]
+},
+"cerca-OP18-083-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-083 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-083, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true
+},
+"keep": [
+"OP18-083"
+],
+"lean": {
+"take:OP18-083": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-083": 9
+}
+}
+]
+},
+"cerca-OP18-119-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP18-119 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP18-119, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true
+},
+"keep": [
+"OP18-119"
+],
+"lean": {
+"take:OP18-119": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP18-060",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-119": 9
+}
+}
+]
+}
+},
+"OP14-001_OP18-060": {
+"bonney": {
+"why": "Bonney a 5 e ancora al turno dopo: Gunko toglie un pezzo per volta, tre corpi in un turno lo superano",
+"plan": [
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP14-009": 12,
+"put:EB05-001": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP14-009": 12,
+"put:OP17-005": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-001": 9
+}
+}
+]
+},
+"correre": {
+"why": "Ciò che va KO torna dal cimitero: gli attacchi valgono solo sul Leader",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060"
+},
+"lean": {
+"face": 4,
+"board": -3
+}
+}
+]
+},
+"pulire-presto": {
+"why": "Fino al turno 6 Gunko ha solo corpi piccoli che non tornano da soli: Urouge e Rakuyo li tolgono e il motore si ferma",
+"plan": [
+{
+"say": "pulire-presto",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"turnMax": 6
+},
+"lean": {
+"board": 5
+}
+}
+]
+},
+"tieni-bonney": {
+"why": "Bonney o chi la cerca nella mano iniziale",
+"plan": [
+{
+"say": "tieni-bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"turnMax": 2
+},
+"keep": [
+"EB05-001",
+"OP14-013",
+"OP14-019"
+],
+"lean": {}
+}
+]
+},
+"finale-grosso": {
+"why": "Law da 9 e Newgate da 10 superano Shamrock da 9000: non si scartano",
+"plan": [
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP14-009": 12
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP14-009": 12,
+"put:OP17-005": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": true,
+"turnMin": 12,
+"turnMax": 12
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060"
+},
+"lean": {
+"drop:OP17-005": -10,
+"drop:OP14-009": -10
+}
+}
+]
+},
+"incassare": {
+"why": "I counter da 2000 servono quando attacca Shamrock: prima si prendono i colpi",
+"plan": [
+{
+"say": "incassare",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"life": 3
+},
+"lean": {
+"guard": -4
+}
+}
+]
+},
+"cerca-EB05-001-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+},
+"cerca-EB05-001-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": true
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP18-060",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+}
+},
+"OP13-001_OP14-001": {
+"sanji-franky": {
+"why": "Sanji da 5 rialza 2 DON e poi un altro: i DON restano per la difesa del Leader. Poi Franky che porta un secondo corpo",
+"plan": [
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:ST31-005": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:EB02-017": 12,
+"put:OP01-016": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP13-027": 12
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP18-034": 12,
+"put:OP13-027": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP18-118": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP18-118": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:ST31-005": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP18-031": 12,
+"put:EB02-017": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP13-027": 12,
+"put:OP18-034": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP18-034": 12,
+"put:OP13-027": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP18-118": 12,
+"put:EB04-007": 9
+}
+},
+{
+"say": "sanji-franky",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:OP13-027": 5
+}
+}
+]
+},
+"nami-difesa": {
+"why": "Nami da 4 piega due pezzi di Law e a fine turno rialza 5 DON: il Leader li usa per difendersi nel turno della Bonney. La rete la gioca poco",
+"plan": [
+{
+"say": "nami-difesa",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:OP14-031": 12
+}
+},
+{
+"say": "nami-difesa",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:OP13-027": 12,
+"put:OP14-031": 9
+}
+},
+{
+"say": "nami-difesa",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP13-027": 12,
+"put:OP14-031": 9
+}
+},
+{
+"say": "nami-difesa",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP14-031": 12
+}
+},
+{
+"say": "nami-difesa",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:OP13-027": 12,
+"put:OP14-031": 9
+}
+},
+{
+"say": "nami-difesa",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:OP13-027": 12,
+"put:OP14-031": 9
+}
+},
+{
+"say": "nami-difesa",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:OP14-031": 5
+}
+}
+]
+},
+"pulire": {
+"why": "Law ha corpi stampati da 2000 che attaccano con la potenza di un altro: piegati cadono con qualunque attacco",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"turnMax": 9
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"correre": {
+"why": "Law pesca con Bonney e Urouge: a lungo ha più carte, quindi si chiude prima",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"muro": {
+"why": "Con i DON rialzati la difesa costa poco: tenere le Vite e vincere con Luffy da 9 e Zoro",
+"plan": [
+{
+"say": "muro",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001"
+},
+"lean": {
+"guard": 4
+}
+}
+]
+},
+"tieni-sanji": {
+"why": "Sanji da 5 o Nami che cerca nella mano iniziale",
+"plan": [
+{
+"say": "tieni-sanji",
+"source": "piani",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"turnMax": 2
+},
+"keep": [
+"OP13-027",
+"EB02-017",
+"ST31-005"
+],
+"lean": {}
+}
+]
+},
+"cerca-ST31-005-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando ST31-005 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for ST31-005, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"ST31-005"
+],
+"lean": {
+"take:ST31-005": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:ST31-005": 9
+}
+}
+]
+},
+"cerca-EB02-017-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB02-017 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB02-017, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"EB02-017"
+],
+"lean": {
+"take:EB02-017": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP13-001",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:EB02-017": 9
+}
+}
+]
+}
+},
+"OP14-001_OP13-001": {
+"bonney": {
+"why": "La Bonney a 5 è il turno migliore, da rifare al turno dopo: Luffy piega i pezzi, ma non ne toglie",
+"plan": [
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP14-009": 12,
+"put:EB05-001": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP14-009": 12,
+"put:OP17-005": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-001": 9
+}
+}
+]
+},
+"correre": {
+"why": "Luffy si difende coi DON: molti attacchi piccoli gli costano più di uno grosso",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"pulire-presto": {
+"why": "Le Nami da 2000 sono il suo motore e i suoi counter: Urouge e Rakuyo le tolgono e Urouge pesca",
+"plan": [
+{
+"say": "pulire-presto",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"turnMax": 7
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"tieni-bonney": {
+"why": "Bonney o chi la cerca nella mano iniziale",
+"plan": [
+{
+"say": "tieni-bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"turnMax": 2
+},
+"keep": [
+"EB05-001",
+"OP14-013",
+"OP14-019"
+],
+"lean": {}
+}
+]
+},
+"newgate-scontato": {
+"why": "Luffy da 9 ha 10000: con lui in campo Newgate costa 6 e il Leader diventa 8000",
+"plan": [
+{
+"say": "newgate-scontato",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"theirs": {
+"power": 10000
+}
+},
+"lean": {
+"put:OP17-005": 14
+}
+}
+]
+},
+"finale-grosso": {
+"why": "Law da 9 attacca subito e supera i 9000: tenerlo per il turno 9 o 10, con Newgate dopo",
+"plan": [
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP14-009": 12
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP14-009": 12,
+"put:OP17-005": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true,
+"turnMin": 12,
+"turnMax": 12
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001"
+},
+"lean": {
+"drop:OP17-005": -10,
+"drop:OP14-009": -10
+}
+}
+]
+},
+"cerca-EB05-001-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+},
+"cerca-OP14-002-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP14-002 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP14-002, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false
+},
+"keep": [
+"OP14-002"
+],
+"lean": {
+"take:OP14-002": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMax": 7
+},
+"lean": {
+"put:OP14-002": 9
+}
+}
+]
+},
+"cerca-OP14-013-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP14-013 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP14-013, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false
+},
+"keep": [
+"OP14-013"
+],
+"lean": {
+"take:OP14-013": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP14-013": 9
+}
+}
+]
+},
+"cerca-EB05-001-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+},
+"cerca-OP14-002-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP14-002 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP14-002, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true
+},
+"keep": [
+"OP14-002"
+],
+"lean": {
+"take:OP14-002": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "OP13-001",
+"second": true,
+"turnMax": 8
+},
+"lean": {
+"put:OP14-002": 9
+}
+}
+]
+}
+},
+"OP14-001_EB05-010": {
+"bonney": {
+"why": "Bonney a 5 e ancora al turno dopo: più corpi di quanti Robin ne tolga",
+"plan": [
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP14-009": 12,
+"put:EB05-001": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP14-013": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-001": 12,
+"put:PRB02-003": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-001": 9
+}
+}
+]
+},
+"correre": {
+"why": "Robin rimette Vite con Nami e le Tre Generali: a lungo vince lei, quindi tutto sul Leader",
+"plan": [
+{
+"say": "correre",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010"
+},
+"lean": {
+"face": 4
+}
+}
+]
+},
+"vite-chiuse": {
+"why": "Le Vite di Robin danno Trigger (carte e Personaggi): fino al turno 6 non attaccarle, prima il campo",
+"plan": [
+{
+"say": "vite-chiuse",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"foeLife": 3,
+"turnMax": 6
+},
+"lean": {
+"face": -4,
+"board": 2
+}
+}
+]
+},
+"tieni-bonney": {
+"why": "Bonney o chi la cerca nella mano iniziale",
+"plan": [
+{
+"say": "tieni-bonney",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"turnMax": 2
+},
+"keep": [
+"EB05-001",
+"OP14-013",
+"OP14-019"
+],
+"lean": {}
+}
+]
+},
+"finale-grosso": {
+"why": "Robin non ha rimozioni per un 12000: Newgate e Law da 9 non si scartano e si giocano appena possibile",
+"plan": [
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:OP14-009": 12
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 12,
+"turnMax": 12
+},
+"lean": {
+"put:OP17-005": 12,
+"put:OP14-009": 9
+}
+},
+{
+"say": "finale-grosso",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010"
+},
+"lean": {
+"drop:OP17-005": -10,
+"drop:OP14-009": -10
+}
+}
+]
+},
+"vivi": {
+"why": "Vivi da 2 difende da 6000 come bloccante: ferma il Personaggio che Robin fa attaccare due volte",
+"plan": [
+{
+"say": "vivi",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP18-011": 12,
+"put:OP14-002": 9
+}
+},
+{
+"say": "vivi",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-001": 12,
+"put:OP18-011": 9
+}
+},
+{
+"say": "vivi",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP18-011": 12,
+"put:OP14-013": 9
+}
+},
+{
+"say": "vivi",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP14-002": 12,
+"put:OP18-011": 9
+}
+},
+{
+"say": "vivi",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-001": 12
+}
+},
+{
+"say": "vivi",
+"source": "piani",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"turnMax": 8
+},
+"lean": {
+"take:OP18-011": 3
+}
+}
+]
+},
+"cerca-EB05-001-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+},
+"cerca-OP14-013-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP14-013 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP14-013, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false
+},
+"keep": [
+"OP14-013"
+],
+"lean": {
+"take:OP14-013": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": false,
+"turnMax": 5
+},
+"lean": {
+"put:OP14-013": 9
+}
+}
+]
+},
+"cerca-EB05-001-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-001 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-001, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true
+},
+"keep": [
+"EB05-001"
+],
+"lean": {
+"take:EB05-001": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "OP14-001",
+"foe": "EB05-010",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-001": 9
+}
+}
+]
+}
+},
+"EB05-010_OP14-001": {
+"pudding-robin": {
+"why": "Pudding pesca 3, poi Robin da 6 porta in campo Nami e una Vita; Shanks o Linlin chiudono",
+"plan": [
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 1,
+"turnMax": 1
+},
+"lean": {
+"put:EB05-050": 12,
+"put:OP13-113": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-109": 12
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-055": 12,
+"put:EB05-052": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-016": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 9,
+"turnMax": 9
+},
+"lean": {
+"put:EB05-055": 12,
+"put:OP17-114": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:EB05-050": 12,
+"put:OP13-113": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:OP17-109": 12,
+"put:EB05-052": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-016": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 8,
+"turnMax": 8
+},
+"lean": {
+"put:EB05-055": 12,
+"put:OP17-109": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "pudding-robin",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-016": 5
+}
+}
+]
+},
+"gloriosa-presto": {
+"why": "Un 6000 al turno 4 batte tutti i corpi stampati da 2000 di Law, e può assorbire un danno",
+"plan": [
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 3,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-109": 12
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 5,
+"turnMax": 5
+},
+"lean": {
+"put:EB05-052": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 7,
+"turnMax": 7
+},
+"lean": {
+"put:EB05-016": 12,
+"put:EB05-055": 9
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 2,
+"turnMax": 2
+},
+"lean": {
+"put:OP13-113": 12,
+"put:EB05-050": 9
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 4,
+"turnMax": 4
+},
+"lean": {
+"put:EB05-052": 12
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 6,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-055": 12,
+"put:EB05-016": 9
+}
+},
+{
+"say": "gloriosa-presto",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"turnMax": 8
+},
+"lean": {
+"take:EB05-052": 3
+}
+}
+]
+},
+"pulire": {
+"why": "Law attacca coi corpi da 2000 a cui passa la potenza: batterli piegati, anche due per turno col Personaggio riattivato",
+"plan": [
+{
+"say": "pulire",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"turnMax": 9
+},
+"lean": {
+"board": 4
+}
+}
+]
+},
+"finale-shanks": {
+"why": "Shanks piega Lucky Roux e gli altri bloccanti e attacca subito: si tiene e si gioca a 10 DON",
+"plan": [
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMin": 11,
+"turnMax": 11
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 10,
+"turnMax": 10
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMin": 12,
+"turnMax": 12
+},
+"lean": {
+"put:OP17-022": 12,
+"put:OP17-112": 9
+}
+},
+{
+"say": "finale-shanks",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001"
+},
+"lean": {
+"drop:OP17-022": -10,
+"drop:OP17-112": -10
+}
+}
+]
+},
+"tieni-motore": {
+"why": "Atlas, Lilith o Pudding nella mano iniziale",
+"plan": [
+{
+"say": "tieni-motore",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"turnMax": 2
+},
+"keep": [
+"EB05-050",
+"OP13-113",
+"OP17-109"
+],
+"lean": {}
+}
+]
+},
+"incassare": {
+"why": "Le Vite sono Trigger: finché ne ha 3 prende i colpi e tiene i counter",
+"plan": [
+{
+"say": "incassare",
+"source": "piani",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"life": 3
+},
+"lean": {
+"guard": -4
+}
+}
+]
+},
+"cerca-OP17-109-primo": {
+"why": "Trovata da cardini.py nelle partite di base: quando OP17-109 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for OP17-109, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false
+},
+"keep": [
+"OP17-109"
+],
+"lean": {
+"take:OP17-109": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": false,
+"turnMax": 3
+},
+"lean": {
+"put:OP17-109": 9
+}
+}
+]
+},
+"cerca-EB05-052-secondo": {
+"why": "Trovata da cardini.py nelle partite di base: quando EB05-052 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+"plan": [
+{
+"say": "look for EB05-052, the card that decides this pairing",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true
+},
+"keep": [
+"EB05-052"
+],
+"lean": {
+"take:EB05-052": 9
+}
+},
+{
+"say": "and play it as soon as it can be",
+"source": "cardini",
+"when": {
+"leader": "EB05-010",
+"foe": "OP14-001",
+"second": true,
+"turnMax": 6
+},
+"lean": {
+"put:EB05-052": 9
 }
 }
 ]
