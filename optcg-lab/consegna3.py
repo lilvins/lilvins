@@ -35,6 +35,10 @@ def today(G):
             if len(g[3]) > t: c[" + ".join(sorted(g[3][t])) or "niente"].append(g[0])
         n = sum(map(len, c.values())); T.append([(k, round(100 * len(v) / n), round(100 * sum(v) / len(v))) for k, v in sorted(c.items(), key=lambda x: -len(x[1]))[:3]])
     return T
+FIELD = json.load(open("field.json"))
+def missing(h, plan):
+    "cards the plan asks for that more than 15% of this deck's lists do not have"
+    want = {k.split(":")[1] for t in plan or [] for k, v in t["lean"].items() if ":" in k and v > 0} | {c for t in plan or [] for c in t.get("keep", [])}; n = sum(a for a, _ in FIELD[h]); return sorted((c, round(100 * sum(a for a, l in FIELD[h] if c in l) / n)) for c in want if sum(a for a, l in FIELD[h] if c not in l) > .15 * n)
 def steps(plan, second): return " → ".join(f"T{t['when']['turnMin']}: " + " / ".join(k.split(":")[1] for k, _ in sorted(t["lean"].items(), key=lambda x: -x[1])) for t in plan if t["when"].get("second") == second)
 for p in sorted(glob.glob("runs/scelte/*_*.json")):
     if os.path.basename(p).count(".") > 1: continue
@@ -59,9 +63,11 @@ for p in sorted(glob.glob("runs/scelte/*_*.json")):
     tried = [{"name": n, "round": "prova", "why": x["why"], "say": x["say"], "against": None, **X["trial"][n]["all"], "first": X["trial"][n]["first"], "second": X["trial"][n]["second"], "entered": X["trial"][n]["entry"], "valid": X["trial"][n]["lands"]} for n, x in c.items()]
     tried += [{"name": t["name"], "round": r["round"], "why": c[t["name"]]["why"], "against": r["against"], **{q: t[q] for q in ("seat", "n", "diff", "low", "high", "p")}} for r in X["rounds"] for t in r["tried"]]
     out |= {"plan": X["plan"], "against": X["against"], "tried": tried, "confirm": {"name": {"first": X["best"][0], "second": X["best"][1]}, **e} if e else None, "state": state, "seeds": {q: S[f"{a}_{b}.{q}"] for a, b in ((h, f),) for q in ("prova", "giro2", "giro3", "conferma") if os.path.exists(f"{M}/{h}_{f}.{q}.jsonl.gz")} | {"base": S.get(f"{h}_{f}.base") or S.get(f"{f}_{h}.base")}, "rules": rules, "net": net}
+    lack, theirs = missing(h, X["plan"]), missing(f, json.load(open(f"runs/scelte/{f}_{h}.json"))["plan"] if os.path.exists(f"runs/scelte/{f}_{h}.json") else []); out["lists"] = {"mine": dict(lack), "theirs": dict(theirs)}
     json.dump(out, open(f"{M}/{h}_{f}.json", "w"), ensure_ascii=False, indent=1)
     lost = sorted((n for n in c if n not in X["best"]), key=lambda n: X["trial"][n]["all"]["diff"])
     if e: L.append(f"- **Quanto vale**: {num(e['diff'])} punti [{num(e['low'])}, {num(e['high'])}] su {e['n']} partite nuove, contro l'avversario col suo piano. " + ("L'intervallo sta sopra lo zero; il verdetto lo dà la chat principale." if e["low"] > 0 else "Peggiora: gioca come oggi." if e["high"] < 0 else "L'intervallo comprende lo zero: non migliora in modo sicuro, vale il gioco di oggi."))
     else: L.append("- **Quanto vale**: nessun piano è arrivato alla conferma. Vale il gioco di oggi.")
+    if lack or theirs: L.append("- **Liste**: " + "; ".join(([("il piano usa " + ", ".join(f"{c} (nel {q}% delle liste)" for c, q in lack))] if lack else []) + ([("il piano dell'avversario usa " + ", ".join(f"{c} (nel {q}% delle sue liste)" for c, q in theirs))] if theirs else [])) + ". Contro le altre liste vale meno.")
     L.append(f"- **Bocciati** ({len(lost)}), i peggiori: " + ", ".join(f"{c[n]['say'][0].lower() + c[n]['say'][1:]} ({num(X['trial'][n]['all']['diff'])})" for n in lost[:3]) + ".")
     open(f"{M}/{h}_{f}.md", "w").write("\n".join(L) + "\n"); print(h, f, go, d, e and (e["diff"], e["low"], e["high"], e["p"]))
