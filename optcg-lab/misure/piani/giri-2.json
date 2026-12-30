@@ -1340,5 +1340,185 @@
   },
   "best3": "prendi",
   "final": "prendi"
+ },
+ "OP18-060/EB05-010": {
+  "round1": [
+   [
+    "gunko-1",
+    1.5
+   ],
+   [
+    "cerca-OP18-084-primo",
+    0.2
+   ],
+   [
+    "cerca-OP18-084-secondo",
+    -0.2
+   ],
+   [
+    "cerca-OP18-097-primo",
+    -0.8
+   ],
+   [
+    "cerca-OP18-119-primo",
+    -1.0
+   ],
+   [
+    "pulisci",
+    -1.5
+   ],
+   [
+    "cerca-OP18-083-secondo",
+    -1.5
+   ],
+   [
+    "blocco-64",
+    -2.2
+   ],
+   [
+    "cerca-OP18-093-secondo",
+    -2.2
+   ],
+   [
+    "curva-83",
+    -4.5
+   ],
+   [
+    "cerca-OP18-083-primo",
+    -4.5
+   ],
+   [
+    "difendi",
+    -5.2
+   ],
+   [
+    "corsa",
+    -6.2
+   ]
+  ],
+  "best1": "gunko-1",
+  "round2": {
+   "theirs": "cerca-EB05-052-secondo",
+   "mine": [
+    [
+     "cerca-OP18-084-primo",
+     0.0
+    ],
+    [
+     "gunko-1",
+     -2.0
+    ],
+    [
+     "cerca-OP18-084-secondo",
+     -2.5
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-OP18-084-secondo",
+     0.0
+    ],
+    [
+     "gunko-1",
+     -0.2
+    ],
+    [
+     "cerca-OP18-084-primo",
+     -1.0
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
+ },
+ "EB05-010/OP18-060": {
+  "round1": [
+   [
+    "cerca-EB05-052-secondo",
+    0.8
+   ],
+   [
+    "cercatori",
+    -1.0
+   ],
+   [
+    "prendi",
+    -1.5
+   ],
+   [
+    "cerca-EB05-055-secondo",
+    -1.5
+   ],
+   [
+    "cerca-EB05-050-secondo",
+    -2.5
+   ],
+   [
+    "shanks",
+    -2.8
+   ],
+   [
+    "cerca-OP13-031-secondo",
+    -2.8
+   ],
+   [
+    "law",
+    -3.0
+   ],
+   [
+    "cerca-EB05-055-primo",
+    -3.0
+   ],
+   [
+    "corsa",
+    -4.8
+   ],
+   [
+    "pulisci",
+    -7.0
+   ]
+  ],
+  "best1": "cerca-EB05-052-secondo",
+  "round2": {
+   "theirs": "gunko-1",
+   "mine": [
+    [
+     "cercatori",
+     -0.5
+    ],
+    [
+     "cerca-EB05-052-secondo",
+     -1.0
+    ],
+    [
+     "prendi",
+     -3.0
+    ]
+   ]
+  },
+  "best2": null,
+  "round3": {
+   "theirs": null,
+   "mine": [
+    [
+     "cerca-EB05-052-secondo",
+     0.5
+    ],
+    [
+     "prendi",
+     0.2
+    ],
+    [
+     "cercatori",
+     -3.0
+    ]
+   ]
+  },
+  "best3": "cerca-EB05-052-secondo",
+  "final": "cerca-EB05-052-secondo"
  }
 }
