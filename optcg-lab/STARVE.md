@@ -78,3 +78,19 @@ Prima delle partite, 12:52 UTC. Buggy da torneo contro Franky, Rocks, Enel e Luf
 3. **Conferma**: 60 posizioni nuove a carta (12 e 24), seme F-5c9b9931. Confermata se il guadagno sta sopra zero corretto per il numero di carte provate (Benjamini-Hochberg, 5%).
 
 Dopo il provino (13:34 UTC), prima della conferma: passa una sola carta, OP18-051 contro Enel (+3,9). OP18-051 contro Franky (+1,6) non arriva alla soglia; la confermo lo stesso perché con la lista dell'utente era già passata, ma non la conto come trovata dal provino. Semi F-5c9b9931-0 e F-5c9b9931-1, 30 posizioni ognuno.
+
+### Risultati per incrocio
+
+OP18-051 (Merry Christmas) nel Buggy da torneo, da primo e da secondo. La rete non la gioca quasi mai (1 turno su 200 nel provino).
+
+| Buggy contro | Provino (16) | Conferma (posizioni nuove) | Esito |
+|---|---|---|---|
+| Franky | +1,6 ±2,6 | **+3,0 ±2,3** (56; scelta 13 volte, +12,8) | confermata |
+| Enel | +3,9 ±6,1 | −0,2 ±0,9 (60) | non confermata |
+| Luffy ST10-002 | 0, mai scelta; giocata sempre −40 | non provata | non serve |
+| Rocks | non provata: giocata 1 turno su 47, appena sopra il limite del 2% | non provata | da misurare |
+
+- **Il piano è dell'incrocio, non della carta**: la stessa carta nello stesso mazzo vale contro Franky e non contro Enel e Luffy.
+- Nessun'altra carta ignorata di Buggy ha superato il provino (27 prove): lì la rete fa quasi sempre bene a ignorarle.
+- Quanto pesa: contro Franky la carta è usabile circa una volta ogni quattro partite, quindi con le liste da torneo vale meno di un punto a partita. Con la lista dell'utente, che ne ha quattro, valeva +5,0.
+- **Difetto del metodo**: con la soglia a +2 il provino avrebbe scartato proprio la carta giusta (+1,6) e promosso quella sbagliata (+3,9). Sedici posizioni sono poche: ne servono di più, oppure la soglia va messa sulle scelte e non sulla media. La conferma contro Franky c'è solo perché la carta era già nota.
