@@ -11,6 +11,8 @@ import { PLAN, Planner } from "../plan.js";
 import { REVIEW, review, type Stage, type Verdict } from "../review.js";
 import { say, why, type Told } from "./say.js";
 import { lookAt, publicly } from "./seen.js";
+import { Watcher, across, choose, clean, free, view } from "./claude-view.js";
+import { advise, compare } from "./claude-advice.js";
 
 /** Shares the decisions out among the helpers, a few at a time. */
 class PoolNet implements Player {
@@ -65,9 +67,27 @@ async function judge(save: any, seat: PlayerId, id: number, told: Told) {
 let moving: Promise<unknown> | undefined;
 const calm: Player = { get rows() { return net.rows; }, get hands() { return net.hands; }, async score(d) { while (moving) await moving; return net.score(d); } };
 async function answer(m: any) { const due = move(m.save, m.level, m.net), wait = (moving = due.catch(() => undefined)); let actionId: string; try { actionId = await due; } finally { if (moving === wait) moving = undefined; } return { id: m.id, actionId, told: publicly(follow(m.save).at(-1)!, actionId) }; }
+/** Claude's seat: what it is told, kept up move by move. Only `doc` leaves the page; `keys` stays here and in the page. */
+let watch: { match: string; actions: string[]; w: Watcher } | undefined, latest = 0;
+function seatOf(save: any, seat: PlayerId, match: string) {
+  const states = follow(save); let same = watch?.match === match && watch.w.me === seat ? watch.actions.length : -1; if (same >= 0 && (same > save.actions.length || !watch!.actions.every((x, i) => x === save.actions[i]))) same = -1;
+  if (same < 0) { watch = { match, actions: [], w: new Watcher(seat, states[0]!) }; same = 0; }
+  for (let i = same; i < save.actions.length; i++) { const s = states[i]!; watch!.w.step(s, findOfferedAction(getLegalActions(s, s.activePlayer), save.actions[i])!, states[i + 1]!); watch!.actions.push(save.actions[i]); }
+  const s = states.at(-1)!, own = list(save.config, seat), x = view(watch!.w, s, own, match); clean(x.doc); return { ...x, s, own, w: watch!.w };
+}
+async function claude(m: any) {
+  if (m.ask === "pilot") return move(m.save, m.level); // the page's test plays the person's side with it
+  const x = seatOf(m.save, m.seat, m.match);
+  if (m.ask === "view") { latest++; return { doc: x.doc, one: !free(x.legal) ? [...x.off.keys()][0] : null, fresh: x.w.fresh }; }
+  if (m.ask === "play") { const id = choose(x.s, x.off, x.legal, m.key); return id ? { actionId: id, told: across(x.s, id) } : { actionId: null }; }
+  if (m.ask === "planner") { latest++; const a = await new Planner(net, x.own, { ...PLAN, ...LEVEL4, kill: 24 }).choose(x.s, `${m.match}/${x.doc.n}/planner`); return { actionId: a.actionId, told: across(x.s, a.actionId) }; }
+  const mine = m.ask === "lines" ? latest : ++latest, stop = () => mine !== latest, seed = `${m.match}/${x.doc.n}`, names = new Map(x.w.names);
+  if (m.ask === "lines") { const r = await compare(net, x.s, m.seat, x.own, names, `${seed}/lines`, { lines: m.lines, turns: m.turns ?? 5, worlds: m.worlds ?? 32, ms: m.ms ?? 15000 }); clean(r); return r; }
+  return advise(net, x.s, x.own, names, seed, (part) => { clean(part); self.postMessage({ id: m.id, part: structuredClone(part) }); }, stop);
+}
 self.onmessage = async ({ data: m }: MessageEvent) => {
   if (m.kind === "helper") { const w = await WasmNet.load(m.wasm, m.pack, m.raw), port: MessagePort = m.port; port.onmessage = ({ data }) => port.postMessage(w.runBatch(data)); port.postMessage("ready"); return; }
   if (m.kind === "bot") { await Promise.all(m.ports.map((p: MessagePort) => new Promise<void>((ok) => (p.onmessage = () => ok())))); const x = new PoolNet(m.ports, rowsOf(m.pack as Pack), widths(m.pack), m.hands ? new HandModel(m.hands) : undefined); if (m.name) nets.set(m.name, x); else net = x; self.postMessage({ ready: m.ports.length, name: m.name }); return; }
-  try { self.postMessage(m.kind === "hands" ? { id: m.id, review: openHand(m.save, m.seat) } : m.kind === "review" ? { id: m.id, review: await judge(m.save, m.seat, m.id, m.told ?? "self") } : await answer(m)); }
+  try { self.postMessage(m.kind === "claude" ? { id: m.id, review: await claude(m) } : m.kind === "hands" ? { id: m.id, review: openHand(m.save, m.seat) } : m.kind === "review" ? { id: m.id, review: await judge(m.save, m.seat, m.id, m.told ?? "self") } : await answer(m)); }
   catch (e) { self.postMessage({ id: m.id, error: e instanceof Error ? e.message : String(e) }); }
 };

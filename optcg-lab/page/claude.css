@@ -1,0 +1,10 @@
+/* The line that says Claude is thinking: above the table, out of the way of the hand. */
+#chair{position:fixed;z-index:60;left:50%;top:max(.5rem,env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:min(34rem,calc(100vw - 1rem));box-sizing:border-box;background:#1b201ef2;color:#eef0ea;border:1px solid #58625d;border-radius:9px;padding:.5rem .9rem;font:600 .95rem/1.35 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;pointer-events:none}
+#chair p{margin:0}
+#chair>div:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.5rem;pointer-events:auto}
+#chair button{min-height:2.6rem;padding:.4rem .9rem;border:1px solid #58625d;border-radius:7px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#chair button[hidden]{display:none}
+#chair button:hover:not(:disabled){border-color:#eef0ea}#chair button:focus-visible{outline:3px solid #e3a72f;outline-offset:2px}#chair button:disabled{opacity:.6}
+.sp-card[hidden]{display:none}
+/* The viewer of a private page never lets a file out: finished matches are in its store. */
+#save{display:none}
