@@ -742,5 +742,177 @@
   },
   "best3": "cerca-EB05-055-secondo",
   "final": "cerca-EB05-055-secondo"
+ },
+ "ST10-002/OP18-060": {
+  "round1": [
+   [
+    "cerca-EB01-061-secondo",
+    0.2
+   ],
+   [
+    "cerca-P-107-secondo",
+    -1.2
+   ],
+   [
+    "cerca-EB04-007-secondo",
+    -2.0
+   ],
+   [
+    "pulisci",
+    -3.5
+   ],
+   [
+    "roger",
+    -5.2
+   ],
+   [
+    "corsa",
+    -5.8
+   ],
+   [
+    "rampa",
+    -7.2
+   ],
+   [
+    "combo-intera",
+    -7.5
+   ]
+  ],
+  "best1": "cerca-EB01-061-secondo",
+  "round2": {
+   "theirs": "difendi",
+   "mine": [
+    [
+     "cerca-EB04-007-secondo",
+     1.0
+    ],
+    [
+     "cerca-P-107-secondo",
+     -1.8
+    ],
+    [
+     "cerca-EB01-061-secondo",
+     -1.8
+    ]
+   ]
+  },
+  "best2": "cerca-EB04-007-secondo",
+  "round3": {
+   "theirs": "cerca-OP18-083-secondo",
+   "mine": [
+    [
+     "cerca-EB04-007-secondo",
+     0.8
+    ],
+    [
+     "cerca-P-107-secondo",
+     -1.5
+    ],
+    [
+     "cerca-EB01-061-secondo",
+     -1.5
+    ]
+   ]
+  },
+  "best3": "cerca-EB04-007-secondo",
+  "final": "cerca-EB04-007-secondo"
+ },
+ "OP18-060/ST10-002": {
+  "round1": [
+   [
+    "difendi",
+    1.2
+   ],
+   [
+    "cerca-OP18-097-secondo",
+    0.5
+   ],
+   [
+    "cerca-OP18-083-secondo",
+    0.0
+   ],
+   [
+    "cerca-OP18-093-primo",
+    -0.2
+   ],
+   [
+    "cerca-OP18-097-primo",
+    -0.2
+   ],
+   [
+    "gunko-10",
+    -1.5
+   ],
+   [
+    "cerca-OP18-084-secondo",
+    -1.5
+   ],
+   [
+    "cercatori",
+    -1.8
+   ],
+   [
+    "cerca-OP18-119-primo",
+    -1.8
+   ],
+   [
+    "cerca-OP18-083-primo",
+    -2.2
+   ],
+   [
+    "cerca-OP18-093-secondo",
+    -2.2
+   ],
+   [
+    "pulisci",
+    -4.0
+   ],
+   [
+    "curva-83",
+    -8.8
+   ],
+   [
+    "corsa",
+    -9.2
+   ]
+  ],
+  "best1": "difendi",
+  "round2": {
+   "theirs": "cerca-EB01-061-secondo",
+   "mine": [
+    [
+     "cerca-OP18-083-secondo",
+     3.8
+    ],
+    [
+     "cerca-OP18-097-secondo",
+     2.5
+    ],
+    [
+     "difendi",
+     -1.0
+    ]
+   ]
+  },
+  "best2": "cerca-OP18-083-secondo",
+  "round3": {
+   "theirs": "cerca-EB04-007-secondo",
+   "mine": [
+    [
+     "difendi",
+     -0.5
+    ],
+    [
+     "cerca-OP18-097-secondo",
+     -1.2
+    ],
+    [
+     "cerca-OP18-083-secondo",
+     -1.5
+    ]
+   ]
+  },
+  "best3": null,
+  "final": null
  }
 }
