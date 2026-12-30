@@ -1,0 +1,583 @@
+{
+ "hero": "OP17-039",
+ "foe": "ST10-002",
+ "base": {
+  "n": 1000,
+  "win": 67.0,
+  "first": 67.4,
+  "second": 66.6
+ },
+ "start": {
+  "go": "first",
+  "diff": 4.0,
+  "low": 0.1,
+  "high": 7.9
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": 0.8,
+  "low": -4.6,
+  "high": 6.2
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 63.3,
+  "first": 65.3,
+  "second": 61.3,
+  "diff": 4.0,
+  "low": 0.1,
+  "high": 7.9,
+  "p": 0.0468,
+  "go": "first"
+ },
+ "keep": {
+  "first": "Piano: tieni solo con OP17-046, OP17-040. In mano vince di più con OP17-042 (+12 ±9), OP17-040 (+10 ±8).",
+  "second": "Piano: tieni solo con OP17-046, OP17-040. In mano vince di più con OP17-040 (+15 ±8), OP17-054 (+11 ±8)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 3: (); turno 5: (); turno 7: (); turno 9: ()",
+    "plan": [
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP17-046",
+       "OP17-040"
+      ]
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP17-046",
+       "OP17-040"
+      ]
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-054": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-046": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     }
+    ],
+    "from": "piano"
+   },
+   {
+    "say": "turno 3: (); turno 5: (); turno 7: (); turno 9: ()",
+    "plan": [],
+    "from": "piano"
+   },
+   {
+    "say": "turno 1: niente (80%, vince 68%); turno 3: OP17-045 (59%, vince 70%); turno 5: OP17-049 (61%, vince 69%); turno 7: OP17-040 (75%, vince 75%); turno 9: OP17-048 (64%, vince 72%); turno 11: OP17-042+OP17-042 (12%, vince 64%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP17-050 (20%, vince 68%); turno 3: niente (27%, vince 65%); turno 5: OP17-046 (21%, vince 74%); turno 7: OP17-048 (16%, vince 55%); turno 9: OP17-042+OP17-042 (7%, vince 59%); turno 11: OP17-042 (11%, vince 81%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP09-060 (0%, vince 0%); turno 3: OP17-054 (11%, vince 68%); turno 5: OP17-044 (9%, vince 53%); turno 7: OP17-046 (3%, vince 27%); turno 9: OP17-042+OP17-046 (6%, vince 47%); turno 11: OP17-048+OP17-118 (10%, vince 80%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: (); turno 4: (); turno 6: (); turno 8: ()",
+    "plan": [
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP17-046",
+       "OP17-040"
+      ]
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "OP17-046",
+       "OP17-040"
+      ]
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-054": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-046": 9
+      }
+     },
+     {
+      "say": "curva-gloriosa",
+      "source": "piani",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     }
+    ],
+    "from": "piano"
+   },
+   {
+    "say": "turno 2: (); turno 4: (); turno 6: (); turno 8: ()",
+    "plan": [],
+    "from": "piano"
+   },
+   {
+    "say": "turno 2: OP17-045 (60%, vince 65%); turno 4: OP17-046 (30%, vince 70%); turno 6: OP17-040 (68%, vince 74%); turno 8: OP17-048 (43%, vince 72%); turno 10: niente (38%, vince 48%); turno 12: OP17-046 (14%, vince 78%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (29%, vince 72%); turno 4: OP17-044 (29%, vince 69%); turno 6: OP17-049 (20%, vince 58%); turno 8: OP17-040 (32%, vince 72%); turno 10: OP17-048+OP17-118 (19%, vince 77%); turno 12: niente (12%, vince 58%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP17-050 (7%, vince 68%); turno 4: OP17-042 (16%, vince 64%); turno 6: OP17-046 (4%, vince 52%); turno 8: OP17-040+OP17-045 (7%, vince 54%); turno 10: OP17-048 (6%, vince 70%); turno 12: OP17-042 (10%, vince 83%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "curva-newgate",
+   "n": 400,
+   "changed": 87,
+   "diff": 4.2,
+   "low": -0.8,
+   "high": 9.3,
+   "p": 0.0988,
+   "why": "OP17-040 regge ogni scontro col Leader da 6000 (+3000 una volta per turno) e pesca; poi OP17-048. Prima OP17-049 o OP17-046, che toglie la rampa"
+  },
+  {
+   "name": "mano-newgate",
+   "n": 400,
+   "changed": 52,
+   "diff": 2.2,
+   "low": -2.7,
+   "high": 7.2,
+   "p": 0.371,
+   "why": "Come sopra ma tocca solo la mano: separa il cambio dalla curva"
+  },
+  {
+   "name": "curva-gloriosa",
+   "n": 400,
+   "changed": 88,
+   "diff": 2.2,
+   "low": -2.9,
+   "high": 7.4,
+   "p": 0.389,
+   "why": "OP17-046 mette in fondo OP17-074 o EB01-061 al turno in cui sono in campo: l'avversario perde corpo e bloccante mentre rampa"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -7.2,
+   "low": -12.4,
+   "high": -2.1,
+   "p": 0.00555,
+   "why": "L'avversario vince col turno doppio a 10 DON!!: bisogna chiudere prima"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -6.0,
+   "low": -11.0,
+   "high": -1.0,
+   "p": 0.0184,
+   "why": "Con OP05-119 rimette i suoi in fondo al mazzo: prima di allora i suoi corpi sono pochi e deboli, toglierli gli leva gli attacchi"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 43,
+   "diff": -0.8,
+   "low": -3.6,
+   "high": 2.1,
+   "p": 0.602,
+   "why": "Le carte in mano servono per OP17-040 e OP17-048 e per reggere il turno doppio, non per le prime Vite"
+  },
+  {
+   "name": "cerca-OP17-040-primo",
+   "n": 400,
+   "changed": 35,
+   "diff": -0.2,
+   "low": -3.3,
+   "high": 2.8,
+   "p": 0.873,
+   "why": "OP17-040 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP17-040-secondo",
+   "n": 400,
+   "changed": 38,
+   "diff": 1.2,
+   "low": -1.6,
+   "high": 4.1,
+   "p": 0.384,
+   "why": "OP17-040 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "curva-newgate",
+    4.2
+   ],
+   [
+    "mano-newgate",
+    2.2
+   ],
+   [
+    "curva-gloriosa",
+    2.2
+   ],
+   [
+    "cerca-OP17-040-secondo",
+    1.2
+   ],
+   [
+    "cerca-OP17-040-primo",
+    -0.2
+   ],
+   [
+    "prendi",
+    -0.8
+   ],
+   [
+    "pulisci",
+    -6.0
+   ],
+   [
+    "corsa",
+    -7.2
+   ]
+  ],
+  "best1": "curva-newgate",
+  "round2": {
+   "theirs": "rampa-combo",
+   "mine": [
+    [
+     "curva-gloriosa",
+     2.0
+    ],
+    [
+     "curva-newgate",
+     1.8
+    ],
+    [
+     "mano-newgate",
+     0.0
+    ]
+   ]
+  },
+  "best2": "curva-gloriosa",
+  "round3": {
+   "theirs": "combo",
+   "mine": [
+    [
+     "curva-gloriosa",
+     5.8
+    ],
+    [
+     "curva-newgate",
+     5.0
+    ],
+    [
+     "mano-newgate",
+     4.8
+    ]
+   ]
+  },
+  "best3": "curva-gloriosa",
+  "final": "curva-gloriosa"
+ },
+ "confirm": {
+  "name": "curva-gloriosa",
+  "against": "rampa-combo",
+  "n": 1000,
+  "changed": 88,
+  "diff": 5.5,
+  "low": 1.8,
+  "high": 9.2,
+  "p": 0.00383
+ },
+ "confirmNoPlan": {
+  "name": "curva-newgate",
+  "against": null,
+  "n": 1000,
+  "changed": 87,
+  "diff": -2.0,
+  "low": -5.1,
+  "high": 1.1,
+  "p": 0.202
+ },
+ "state": "conferma",
+ "seeds": {
+  "base/OP17-039/ST10-002": "7a4df45cc919",
+  "prova/OP17-039/ST10-002": "a19143404fb1",
+  "cardini/OP17-039/ST10-002": "24444387b973",
+  "giro2/OP17-039/ST10-002": "cce229f36a96",
+  "giro3/OP17-039/ST10-002": "2fff412be2df",
+  "conferma/OP17-039/ST10-002": "5a75a75a1ce6",
+  "risposta/OP17-039/ST10-002": "0139a8d785a1"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
