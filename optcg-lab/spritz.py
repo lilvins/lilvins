@@ -4,7 +4,7 @@
   spritz.py jobs PLAN.json               the lines bench.ts reads"""
 import json, random, secrets, sys
 dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")); docs = lambda p: [json.loads(l)["data"] for l in open(p, encoding="utf8") if l.strip()]
-PILOT = "ways=16,second=3,third=6,worlds=4"; FOES = {"OP17-039": "rocks", "OP18-021": "franky"}
+PILOT = "ways=16,second=3,third=6,worlds=4,turns=2"; FOES = {"OP17-039": "rocks", "OP18-021": "franky"}
 def plan(people, decks, out):
     all_ = {k: v for d in docs(decks) for k, v in d["decks"].items()}; bots = [b for d in docs(people) for b in d["bots"]]; seed = secrets.token_hex(8); r = random.Random(seed)
     def side(b):

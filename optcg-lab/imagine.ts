@@ -19,15 +19,18 @@ export class Rng {
 export interface Memory { id: Map<string, string>; mixed: { ids: string[]; cards: string[] }[] }
 /** What each player remembers in a position of a real game. A position without a note is played as if nothing had been kept in mind. */
 export const memories = new WeakMap<GameState, Partial<Record<PlayerId, Memory>>>();
+const inHand = (m: Memory | undefined, hand: readonly { instanceId: string }[]): Memory | undefined => m && { id: new Map(hand.flatMap((c) => (m.id.has(c.instanceId) ? [[c.instanceId, m.id.get(c.instanceId)!] as const] : []))), mixed: [] };
+/** The planner's option `recall`: 0 none, 1 everything, 2 the opponent's hand. */
+export const recallOf = (n: number): boolean | "hand" => (n === 2 ? "hand" : n > 0);
 export interface Known extends Memory { seen: List }
-/** What `viewer` can name: instance -> card for every hidden-zone card they have been shown, and how many copies of each card the opponent has shown in all. */
-export function knowledge(s: GameState, viewer: PlayerId, legal: readonly LegalAction[], recall = true): Known {
+/** What `viewer` can name: instance -> card for every hidden-zone card they have been shown, and how many copies of each card the opponent has shown in all. `recall`: true, everything the memory of the game holds; "hand", only the cards of the opponent's hand that everybody saw go there (searched and shown, or taken back from the table), nothing about decks and Life; false, no memory: what the log alone says, which misses every search. */
+export function knowledge(s: GameState, viewer: PlayerId, legal: readonly LegalAction[], recall: boolean | "hand" = true): Known {
   const o = observe(s, viewer, undefined, [...legal]), id = new Map<string, string>(), foe = viewer === "p1" ? "p2" : "p1";
   const { publicEvents, cardFacts, ...now } = o as any;
   const walk = (x: any) => { if (!x || typeof x !== "object") return; if (typeof x.instanceId === "string" && typeof x.cardNumber === "string") id.set(x.instanceId, x.cardNumber); for (const v of Array.isArray(x) ? x : Object.values(x)) walk(v); };
   walk({ ...now, stateHash: undefined });
   // Cards that went to the opponent's hand face up stay known until they leave it. With a memory of the game this comes from there: the log alone cannot tell when one of two copies has gone.
-  const held = new Map<string, string>(), kept = recall ? memories.get(s)?.[viewer] : undefined;
+  const held = new Map<string, string>(), kept = recall === "hand" ? inHand(memories.get(s)?.[viewer], s.players[foe].hand) : recall ? memories.get(s)?.[viewer] : undefined;
   if (!kept) for (const e of publicEvents) {
     if (e.type === "card-moved" && e.playerId === foe) {
       if (e.to === "hand" && e.cardNumber && e.cardInstanceId && !e.identityVisibleTo) held.set(e.cardInstanceId, e.cardNumber);

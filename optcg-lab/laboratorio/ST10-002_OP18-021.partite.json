@@ -1,0 +1,250 @@
+[
+ {
+  "i": 16,
+  "arm": "piano",
+  "what": "Stesse carte della partita 7, vinta dal bot a modo suo",
+  "look": [
+   {
+    "turn": 5,
+    "text": "Terzo turno: Giuro, Nami e il Leader attaccano a 6000. Due attacchi fermati, uno passa."
+   },
+   {
+    "turn": 6,
+    "text": "Il Leader di Franky uccide subito Giuro."
+   },
+   {
+    "turn": 11,
+    "text": "Franky è a 0 Vite: tre attacchi, tutti fermati."
+   },
+   {
+    "turn": 14,
+    "text": "Franky ha tre Personaggi grossi mai toccati e chiude."
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "arm": "piano",
+  "what": "Da secondo: Giuro rampa, Zoro scende, ma non si chiude",
+  "look": [
+   {
+    "turn": 6,
+    "text": "Giuro attacca, arriva il settimo DON!! e scende Zoro."
+   },
+   {
+    "turn": 10,
+    "text": "Franky va a 0 Vite."
+   },
+   {
+    "turn": 12,
+    "text": "Zoro attacca con 17000: Franky lo ferma lo stesso."
+   },
+   {
+    "turn": 13,
+    "text": "Vince Franky."
+   }
+  ]
+ },
+ {
+  "i": 28,
+  "arm": "piano",
+  "what": "Tre Zoro in campo e nessuno tocca i Personaggi di Franky",
+  "look": [
+   {
+    "turn": 5,
+    "text": "Tre attacchi da 6000, tutti fermati."
+   },
+   {
+    "turn": 11,
+    "text": "Scende il terzo Zoro, Franky resta a 0 Vite con tre attaccanti in campo."
+   },
+   {
+    "turn": 12,
+    "text": "Sei attacchi di Franky, partita finita."
+   }
+  ]
+ },
+ {
+  "i": 54,
+  "arm": "piano",
+  "what": "La combo Nika e Robin riesce, ma si perde lo stesso",
+  "look": [
+   {
+    "turn": 11,
+    "text": "Franky è sopra i 7 DON!!: scende Nika."
+   },
+   {
+    "turn": 12,
+    "text": "Turno in più: Robin, e si torna a 7 DON!!. Franky va a 0 Vite."
+   },
+   {
+    "turn": 13,
+    "text": "Luffy ha una Vita e il campo vuoto: Franky chiude."
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "arm": "piano-corretto-giuro-fermo@3",
+  "what": "Zoro, Zoro e Roger di fila: Franky resta a 1 Vita",
+  "look": [
+   {
+    "turn": 5,
+    "text": "Tre attacchi da 6000, tutti fermati."
+   },
+   {
+    "turn": 7,
+    "text": "Quarto turno: comincia la curva con Zoro."
+   },
+   {
+    "turn": 11,
+    "text": "Scende Roger, tre attacchi e nessuno passa."
+   },
+   {
+    "turn": 12,
+    "text": "Quattro Personaggi grossi di Franky attaccano, uno due volte."
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "arm": "piano-corretto-giuro-fermo@3",
+  "what": "Nika troppo presto, con Franky a 2 Vite",
+  "look": [
+   {
+    "turn": 6,
+    "text": "Giuro attacca e scende Zoro."
+   },
+   {
+    "turn": 8,
+    "text": "Zoro porta Franky a 2 Vite e il bot cala subito Nika: perde Zoro e Nami."
+   },
+   {
+    "turn": 13,
+    "text": "Franky è a 0 Vite e ferma ancora tutto."
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "arm": "oggi",
+  "what": "Stesse carte della partita 1, persa col piano",
+  "look": [
+   {
+    "turn": 5,
+    "text": "Giuro attacca a 7000, poi due Nami e il Leader a 8000: due attacchi invece di tre."
+   },
+   {
+    "turn": 11,
+    "text": "Franky è a 0 Vite. Zoro colpisce anche un Personaggio e Franky ci spende un'altra carta."
+   },
+   {
+    "turn": 13,
+    "text": "Il terzo attacco passa."
+   }
+  ]
+ },
+ {
+  "i": 120,
+  "arm": "piano",
+  "what": "Il piano perfetto da primo",
+  "look": [
+   {
+    "turn": 5,
+    "text": "Tre attacchi da 6000: Franky spende tre counter da 3000."
+   },
+   {
+    "turn": 7,
+    "text": "Zoro. Giuro è ancora vivo."
+   },
+   {
+    "turn": 11,
+    "text": "Due Zoro e il Leader, tutti sopra 10000."
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "arm": "piano",
+  "what": "Zoro, Roger e Nika per chiudere",
+  "look": [
+   {
+    "turn": 6,
+    "text": "Giuro attacca e scende Zoro."
+   },
+   {
+    "turn": 8,
+    "text": "Roger al turno dopo."
+   },
+   {
+    "turn": 10,
+    "text": "Franky va a 0 Vite, poi Nika."
+   },
+   {
+    "turn": 11,
+    "text": "Il doppio turno chiude."
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "arm": "piano",
+  "what": "La combo Nika e Robin che vince",
+  "look": [
+   {
+    "turn": 5,
+    "text": "Tre attacchi, tutti fermati."
+   },
+   {
+    "turn": 11,
+    "text": "Franky è a 8 DON!!: scende Nika."
+   },
+   {
+    "turn": 12,
+    "text": "Turno in più: Robin, poi il Leader e Nika a 12000."
+   }
+  ]
+ },
+ {
+  "i": 71,
+  "arm": "piano-tutti-attacchi",
+  "what": "Rimandare Zoro, quando va bene",
+  "look": [
+   {
+    "turn": 6,
+    "text": "Sesto DON!!: niente Zoro, tre attacchi da 6000. Ne passano due."
+   },
+   {
+    "turn": 12,
+    "text": "Nika per il doppio turno."
+   },
+   {
+    "turn": 13,
+    "text": "Si chiude."
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "arm": "piano-corretto-giuro-fermo@3",
+  "what": "Il piano corretto da primo: Zoro, Roger, Nika e Robin",
+  "look": [
+   {
+    "turn": 5,
+    "text": "Tre attacchi da 6000: Franky spende quattro carte."
+   },
+   {
+    "turn": 9,
+    "text": "Roger subito dopo Zoro."
+   },
+   {
+    "turn": 11,
+    "text": "Franky a 0 Vite, poi Nika."
+   },
+   {
+    "turn": 12,
+    "text": "Robin e l'ultimo attacco di Nika."
+   }
+  ]
+ }
+]

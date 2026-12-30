@@ -1,6 +1,6 @@
 // What a player still knows about cards that went out of sight: the ones they put under their deck and in which order, the ones they looked at and left on top or in Life, the opponent's that everybody saw go under.
 // A shuffle wipes it out. Cards the opponent moves where the player cannot follow them are forgotten (rule 1; checked by memory-test.ts).
-import { applyOfferedAction, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { applyOfferedAction, getLegalActions, searchRevealIsPublic, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
 import { knowledge, memories, type Known, type Memory } from "./imagine.js";
 
@@ -23,6 +23,16 @@ function movedIn(a: string[], b: string[]): string[] {
 }
 /** Every name written in the question being answered: the cards it is about. */
 function named(x: unknown, out = new Set<string>()): Set<string> { if (typeof x === "string") out.add(x); else if (x && typeof x === "object") for (const v of Object.values(x)) named(v, out); return out; }
+
+/** The cards `p` took from the deck with this move and had to show: the engine logs the move face down and says in a line of its own, to everybody, which card it was. Until 30 December 2026 nobody kept them in mind. */
+export function searched(s: GameState, t: GameState, p: PlayerId): Map<string, string> {
+  const out = new Map<string, string>(), ev = t.events.slice(s.events.length) as any[], shows = (r: any) => r?.type === "card-revealed" && r.playerId === p && r.visibleTo === undefined && searchRevealIsPublic(r.sourceCardNumber);
+  ev.forEach((e, i) => { if (e.type === "card-moved" && e.playerId === p && e.from === "deck" && e.to === "hand" && e.identityVisibleTo && shows(ev[i + 1]) && ev[i + 1].cardNumber === e.cardNumber) out.set(e.cardInstanceId, e.cardNumber); });
+  // The older searches hold the cards they look at and log no move.
+  const e = s.pendingEffect as { playerId?: PlayerId; sourceCardNumber?: string; revealed?: { instanceId: string; cardNumber: string }[] } | undefined;
+  if (e?.playerId === p && e.revealed) for (const r of ev) if (shows(r) && r.sourceCardNumber === e.sourceCardNumber) { const c = e.revealed.find((y) => y.cardNumber === r.cardNumber && !out.has(y.instanceId) && t.players[p].hand.some((h) => h.instanceId === y.instanceId)); if (c) out.set(c.instanceId, c.cardNumber); }
+  return out;
+}
 
 function next(s: GameState, t: GameState, v: PlayerId): Memory {
   const foe: PlayerId = v === "p1" ? "p2" : "p1", old = memories.get(s)?.[v], was = spots(s, v), now = spots(t, v), foeActs = s.activePlayer === foe;
@@ -48,6 +58,7 @@ function next(s: GameState, t: GameState, v: PlayerId): Memory {
   for (const [x, n] of now) { const w = was.get(x); if (w?.hidden && n.hidden && w.at === `${foe} hand` && n.at !== w.at) forget((_, y) => y.at === w.at); }
   // Cards that joined the opponent's hand for everyone to see.
   const taken = new Map<string, string>(); for (const e of t.events.slice(s.events.length) as any[]) if (e.type === "card-moved" && e.playerId === foe && e.to === "hand" && e.cardNumber && e.cardInstanceId && !e.identityVisibleTo) taken.set(e.cardInstanceId, e.cardNumber);
+  for (const [x, c] of searched(s, t, foe)) taken.set(x, c);
   const id = new Map<string, string>(), mixed: Memory["mixed"] = [], under = new Map<string, string[]>();
   if (shown.size > 1 && foeActs) mixed.push({ ids: [...shown.keys()].sort(), cards: [...shown.values()].sort() }); else for (const [x, c] of shown) id.set(x, c);
   for (const [x, c] of old?.id ?? []) if (now.get(x)?.hidden && !lost.has(x)) id.set(x, c);
