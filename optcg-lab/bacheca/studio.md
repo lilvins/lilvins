@@ -34,6 +34,7 @@ C. **Passare un file da 25 MB fra le nostre chat: non conosco un modo privato gi
 
 D. **Strumenti per le partite coi piani: pronti e provati, niente allenato.** `piani-partite.ts`, `maratona.ts` (colonna `lean`, giudizio delle mani iniziali con `open=24`), `maratona.py plans=…`, un comando: `maratona.sh piani 600`. Dettagli e tabella in `STATO.md`. Prova su 24 partite e 437 scelte cambiate:
    - rigiocate uguali 24 su 24;
+   - regola 1 sui dati nuovi, mani iniziali comprese: 201 scelte, 0 dipendenze dalle carte nascoste, il giudice che bara scoperto 198 volte su 201 (le mani iniziali provate sono solo 7);
    - **le mosse dei piani sono poche: 1,25 a partita più 0,3 mani iniziali.** Su 600 partite circa 750 mosse e 175 mani;
    - di 30 mosse dei piani il giudice ne conferma 3 (in media −1,4 ±2,3 punti). Se resta così, 600 partite danno circa 75 righe che insegnano contro le 6.244 di G: la rete nuova sarebbe una sorella di G. È una prova piccola e non giudica i piani: il giudice guarda due turni avanti;
    - una mano iniziale da sola non si giudica (scarto di 40–75 punti fra una distribuzione e l'altra): si giudicano tutte insieme e si insegnano solo se insieme valgono più di zero;

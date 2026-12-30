@@ -487,7 +487,7 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 - `maratona.ts judge` con `open=24` giudica anche le mani iniziali: tenere e cambiare, giocati fino in fondo dalla rete su 24 distribuzioni nuove di tutto quello che il giocatore non vede. Una mano sola non si giudica (lo scarto fra una distribuzione e l'altra è di 40–75 punti): si giudicano tutte insieme.
 - `maratona.py plans=CARTELLA` le legge per allenare; `hands=tell` conta e basta. Con le righe della maratona da sole dà gli stessi dati di prima (6.244 righe che insegnano, stessi numeri al passo 0).
 - Un comando: `maratona.sh piani 600`.
-- Regola 1 sui dati nuovi, mani iniziali comprese (`maratona.ts test` con `open=24`): in corso mentre scrivo, il risultato segue.
+- Regola 1 sui dati nuovi (`maratona.ts test` con `open=24`, finito alle 03:56 UTC): 201 scelte cambiate, fra cui tutte e 7 le mani iniziali, ognuna giudicata dalla posizione vera e da una con le carte nascoste ridistribuite. Carte nascoste spostate in 201 su 201, 0 differenze in quello che vede la rete, nelle mosse offerte e nei numeri del giudice. Il giudice che bara è scoperto 198 volte su 201. Le mani iniziali sono solo 7: a 600 partite il test va ripassato, e le controlla tutte.
 
 *Prova: 24 partite, 8 incroci, seme `piani-200`.* Rigiocate uguali 24 su 24. 5.624 scelte, 437 cambiate, tutte giudicate.
 
