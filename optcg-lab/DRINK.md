@@ -87,3 +87,20 @@ Seme `conferma-c2f825323922`, estratto al momento, una volta sola; 160 partite a
 - Limite: il campo sono i primi 32 di una maratona giocata con l'errore del mulligan, con le liste di allora. Se la ladder si adatta, i numeri scendono.
 
 **Prossima prova, criterio scritto prima.** Daiquiri contro la lista Rocks di `b151` (la migliore della maratona) e Mojito contro sé stesso senza i tre OP09-051 (+1 OP16-051, +2 OP18-047). Pilota del mondo, stesse mescolate nella coppia, seme nuovo, 160 partite a lista. Si cambia una lista solo se l'intervallo della differenza, corretto per due confronti, sta tutto sopra lo zero. Con questi numeri si vede solo un effetto da 12 punti circa in su: se non si vede, si scrive "non dimostrato".
+
+## Cambi per Daiquiri e Mojito (30 dicembre 2026, 02:00–05:20 UTC)
+
+Seme `cambi-f06307ab4fab`, 160 partite a lista, 640 in tutto (29 giocate prima di una pausa, le altre dopo, stesse mescolate). Criterio qui sopra.
+
+| Lista | Vinte | Differenza, corretta per due |
+|---|---|---|
+| Daiquiri | 59,4% [50,0–68,7] | |
+| Daiquiri con la lista di `b151` | 52,5% [44,6–60,4] | −6,9 [−17,0, +3,2] |
+| Mojito | 48,1% [39,1–57,1] | |
+| Mojito senza OP09-051 | 50,0% [39,8–60,2] | +1,9 [−9,1, +12,9] |
+
+**Non dimostrato, nessun cambio.** Il +8,5 che Mojito aveva con la sola rete non c'è col pilota vero. Daiquiri passa dal 44% della conferma al 59% di oggi con la stessa lista: insieme 166 su 320, 52%. È quanto ballano 160 partite.
+
+In ranked, letto dal sito alle 05:14 UTC, dopo 20-22 partite: Mojito 17/22 e 7º, Spritz 14/20 e 21º, Daiquiri 14/20 e 27º, Negroni 13/20 e 33º. Mojito resta com'è.
+
+**Prossima prova, criterio scritto prima.** Quattro liste Rocks per Daiquiri, scelte dal pilota del mondo e non dalla rete: quelle di `b09` e `b06`, la più giocata nei tornei veri, e la più lontana dalla sua fra quelle giocate più di una volta. Avversari: i primi 32 della ladder di adesso, senza i nostri. Seme nuovo, 96 partite a lista: servono solo a scegliere. La prima va alla conferma contro la lista di oggi: altro seme, 240 partite a testa, stesse mescolate, e contano solo quelle. Si cambia se l'intervallo al 95% della differenza sta tutto sopra lo zero.
