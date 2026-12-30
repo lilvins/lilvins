@@ -462,7 +462,7 @@ Giudizio identico e con gli stessi semi: setaccio di 600 partite, 2.400 di svilu
 - Per il lavoro successivo si parte da G, non da H.
 - `maratona.py` ora toglie dall'allenamento le scelte di mulligan della maratona (`mulligan=0`, il nuovo valore di partenza: 4.405 righe in meno fra quelle che tengono ferma la rete e 485 fra le tenute fuori, provato su 100 passi). Con `mulligan=1` rifà le corse del 30 dicembre com'erano, ed è quello che usa `maratona.sh`.
 
-**Il secondo sguardo in partita: criterio, scritto il 30 dicembre alle 03:25 UTC, prima di giocare.** Chiesto dalla chat principale, che riferisce il sì dell'utente; è una delle leve di `NOTTE.md`.
+**Il secondo sguardo in partita: criterio, scritto il 30 dicembre alle 03:06 UTC, prima di giocare.** Chiesto dalla chat principale, che riferisce il sì dell'utente; è una delle leve di `NOTTE.md`.
 - *Che cosa fa `proof`, e che cosa è stato misurato.* `proof` guarda solo la prima mossa di un piano nuovo, la giudica alla fine del proprio turno e mette sulla bilancia anche le probabilità della rete. La misura di `maratona_secondo.py` è un'altra: ogni mossa del proprio turno diversa dalla preferita della rete, anche quelle dopo la prima di un piano che si sta seguendo; quello che resta del piano contro il gioco della rete da lì in poi; 4 posizioni nuove; previsione alla fine del proprio turno (peso 0,3) e di quello avversario (0,7); il cambio si fa solo se in media vince.
 - Quindi un'opzione nuova in `plan.ts`, **`look`**, spenta di norma, che fa questo. `proof` resta com'è: la sta provando la chat del mondo.
 - Regola 1 con `look=4` (`mind-test.ts`, 8 partite): 1.914 scelte da una posizione vera e da una con le carte nascoste ridistribuite, 0 mosse diverse.

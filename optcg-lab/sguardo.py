@@ -29,7 +29,7 @@ def tell(out):
         full = [sum(b) / 4 for b in B.values() if len(b) == 4]; every += full; print(f"  {name}: {share(full)}; secs {open(f'{out}/{name}/secs.txt').read().split()}")
     print(f"the planner with {SPEC['a']['pilot']} against the planner as it is, seed {open(out + '/seed.txt').read().strip()}: {share(every)}; errors {bad}")
     print(f"  going first {100 * sum(first[0]) / len(first[0]):.1f}% of {len(first[0])}, second {100 * sum(first[1]) / len(first[1]):.1f}% of {len(first[1])}")
-    print(f"  positions asked of the network: {work[0]} with the look, {work[1]} without: {100 * (work[0] / work[1] - 1):+.1f}%; looks {did['looked']}, changes undone {did['undone']} ({100 * did['undone'] / max(1, did['looked']):.0f}%), {did['looked'] / (2 * len(every)):.1f} looks a game")
+    print(f"  positions asked of the network: {work[0]} with the look, {work[1]} without: {100 * (work[0] / work[1] - 1):+.1f}%; looks {did['looked']}, changes undone {did['undone']} ({100 * did['undone'] / max(1, did['looked']):.0f}%), {did['looked'] / (4 * len(every)):.1f} looks a game")
 if __name__ == "__main__":
     if sys.argv[1] == "run": run(os.path.abspath(sys.argv[2]), sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 600)
     tell(os.path.abspath(sys.argv[2]))
