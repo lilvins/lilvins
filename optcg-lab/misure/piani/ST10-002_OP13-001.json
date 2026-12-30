@@ -1,0 +1,748 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP13-001",
+ "base": {
+  "n": 1000,
+  "win": 51.0,
+  "first": 51.4,
+  "second": 50.6
+ },
+ "start": {
+  "go": "same",
+  "diff": 3.8,
+  "low": -0.2,
+  "high": 7.8,
+  "n": 2000,
+  "win": 52.3,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": 0.8,
+   "low": -5.1,
+   "high": 6.7
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP13-016",
+  "second": "nessuna carta si stacca dalle altre: tieni come oggi"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: ST31-005 (46%) → OP17-074 (37%) → EB01-061 (18%) → EB04-007 (66%) → EB04-007 (22%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "Cerca, accelera, EB04-007, P-107. T1: OP01-016 o ST31-005 → T3: OP17-074 o OP05-067 → T5: EB01-061 → T7: EB04-007 o P-107 → T9: P-107 o EB04-007",
+    "plan": [
+     {
+      "say": "Cerca, accelera, EB04-007, P-107",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:ST31-005": 9,
+       "put:OP13-016": 6
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "diff": -5.5,
+    "low": -10.7,
+    "high": -0.3,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: da primo tieni OP17-074 come counter. Perché: un corpo da 1000 per un DON!!: da primo il turno 7 arriva comunque e la mano si svuota",
+  "today": [
+   [
+    [
+     "ST31-005",
+     46,
+     50
+    ],
+    [
+     "OP01-016",
+     27,
+     56
+    ],
+    [
+     "EB04-002",
+     12,
+     44
+    ]
+   ],
+   [
+    [
+     "OP17-074",
+     37,
+     47
+    ],
+    [
+     "OP05-067",
+     12,
+     54
+    ],
+    [
+     "niente",
+     11,
+     45
+    ]
+   ],
+   [
+    [
+     "EB01-061",
+     18,
+     52
+    ],
+    [
+     "niente",
+     10,
+     48
+    ],
+    [
+     "EB01-061 + ST31-005",
+     5,
+     56
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     66,
+     53
+    ],
+    [
+     "P-107",
+     9,
+     48
+    ],
+    [
+     "EB04-007 + ST31-005",
+     9,
+     53
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     22,
+     44
+    ],
+    [
+     "P-107",
+     17,
+     53
+    ],
+    [
+     "EB04-007 + EB05-033 + OP05-119",
+     11,
+     85
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP01-016 + ST31-005 (39%) → EB01-061 + OP01-016 (14%) → EB04-007 (67%) → EB04-007 (28%) → EB04-007 (28%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "Cerca, accelera, EB04-007, P-107. T2: ST31-005 o OP01-016 → T4: EB01-061 o OP17-074 → T6: EB04-007 → T8: P-107 o EB04-007",
+    "plan": [
+     {
+      "say": "Cerca, accelera, EB04-007, P-107",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "Cerca, accelera, EB04-007, P-107",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "diff": -7.5,
+    "low": -11.7,
+    "high": -3.3,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "OP01-016 + ST31-005",
+     39,
+     54
+    ],
+    [
+     "EB04-002 + ST31-005",
+     11,
+     57
+    ],
+    [
+     "niente",
+     8,
+     43
+    ]
+   ],
+   [
+    [
+     "EB01-061 + OP01-016",
+     14,
+     52
+    ],
+    [
+     "EB01-061",
+     13,
+     43
+    ],
+    [
+     "EB01-061 + ST31-005",
+     13,
+     78
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     67,
+     62
+    ],
+    [
+     "niente",
+     12,
+     31
+    ],
+    [
+     "EB01-061",
+     4,
+     40
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     28,
+     41
+    ],
+    [
+     "P-107",
+     19,
+     56
+    ],
+    [
+     "EB04-007 + ST31-005",
+     13,
+     63
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     28,
+     52
+    ],
+    [
+     "EB05-033 + OP05-119",
+     17,
+     75
+    ],
+    [
+     "OP05-119",
+     9,
+     30
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "Da primo tieni 17-074 come counter",
+   "source": "piani-3",
+   "when": {
+    "leader": "ST10-002",
+    "foe": "OP13-001",
+    "second": false,
+    "turnMax": 5
+   },
+   "lean": {
+    "put:OP17-074": -9
+   }
+  }
+ ],
+ "against": [
+  "corri",
+  "corri"
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "EB04-007 prima di quello di Luffy: chi lo mette per primo costringe l'altro a girare DON!! in difesa",
+   "say": "Cerca, accelera, EB04-007, P-107",
+   "against": null,
+   "n": 400,
+   "diff": -6.5,
+   "low": -10.2,
+   "high": -2.8,
+   "p": 0.00057,
+   "first": {
+    "n": 200,
+    "diff": -5.5,
+    "low": -10.7,
+    "high": -0.3,
+    "p": 0.03948
+   },
+   "second": {
+    "n": 200,
+    "diff": -7.5,
+    "low": -11.7,
+    "high": -3.3,
+    "p": 0.0004
+   },
+   "entered": "OP01-016@1 43/28; ST31-005@1 31/45; OP13-016@1 1/2; OP17-074@3 43/40; OP05-067@3 17/14; EB01-061@5 50/51; EB04-007@7 96/87; P-107@7 3/12; P-107@9 27/22; EB04-007@9 69/67; ST31-005@2 65/65; OP01-016@2 58/59; EB01-061@4 52/53; OP17-074@4 29/27; EB04-007@6 75/74; P-107@8 16/37; EB04-007@8 82/59",
+   "valid": true
+  },
+  {
+   "name": "due-turni",
+   "round": "prova",
+   "why": "Il turno in più arriva quando Luffy ha già girato i DON!! per difendersi: nel secondo turno non li ha",
+   "say": "OP05-119 solo con EB05-033 in mano, poi subito EB05-033",
+   "against": null,
+   "n": 400,
+   "diff": -4.5,
+   "low": -8.1,
+   "high": -0.9,
+   "p": 0.0149,
+   "first": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -8.4,
+    "high": 1.4,
+    "p": 0.1605
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.5,
+    "low": -10.9,
+    "high": -0.1,
+    "p": 0.04657
+   },
+   "entered": "OP05-119@9- 59/77",
+   "valid": true
+  },
+  {
+   "name": "senza-17-074",
+   "round": "prova",
+   "why": "Un corpo da 1000 per un DON!!: da primo il turno 7 arriva comunque e la mano si svuota",
+   "say": "Da primo tieni OP17-074 come counter",
+   "against": null,
+   "n": 400,
+   "diff": 0.8,
+   "low": -2.1,
+   "high": 3.6,
+   "p": 0.60217,
+   "first": {
+    "n": 200,
+    "diff": 1.5,
+    "low": -4.1,
+    "high": 7.1,
+    "p": 0.60217
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "EB04-007 o chi lo trova",
+   "say": "Da primo tieni solo mani con una fra OP01-016 ST31-005 EB04-007 OP13-016; da secondo con una fra ST31-005 OP01-016 EB01-061 EB04-007",
+   "against": null,
+   "n": 400,
+   "diff": 1.2,
+   "low": -2.1,
+   "high": 4.6,
+   "p": 0.46633,
+   "first": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -3.4,
+    "high": 5.4,
+    "p": 0.65537
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.5,
+    "low": -3.4,
+    "high": 6.4,
+    "p": 0.54915
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "prova",
+   "why": "Le Vite prese presto sono i pezzi della combo",
+   "say": "Finché hai 3 o più Vite prendi i colpi e tieni la mano",
+   "against": null,
+   "n": 400,
+   "diff": 1.0,
+   "low": -1.5,
+   "high": 3.5,
+   "p": 0.43321,
+   "first": {
+    "n": 200,
+    "diff": 2.5,
+    "low": -2.0,
+    "high": 7.0,
+    "p": 0.275
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -3.4,
+    "high": 2.4,
+    "p": 0.73944
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Ogni attacco gli gira DON!!: attaccare sempre il Leader prepara il turno doppio",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -1.2,
+   "low": -6.4,
+   "high": 3.9,
+   "p": 0.63574,
+   "first": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -5.5,
+    "high": 7.5,
+    "p": 0.76355
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -10.6,
+    "high": 3.6,
+    "p": 0.33638
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "OP13-027 e OP18-031 rialzano DON!!: tolti quelli la difesa finisce",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": -1.8,
+   "low": -5.8,
+   "high": 2.3,
+   "p": 0.39974,
+   "first": {
+    "n": 200,
+    "diff": 3.0,
+    "low": -2.0,
+    "high": 8.0,
+    "p": 0.23886
+   },
+   "second": {
+    "n": 200,
+    "diff": -6.5,
+    "low": -12.4,
+    "high": -0.6,
+    "p": 0.03104
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-EB04-007-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 54%, senza il 17%, e oggi arriva solo nel 92% delle partite",
+   "say": "Da secondo cerca EB04-007 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 1.2,
+   "low": -2.3,
+   "high": 4.8,
+   "p": 0.4844,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -0.5,
+    "high": 1.5,
+    "p": 0.31731
+   },
+   "second": {
+    "n": 200,
+    "diff": 2.0,
+    "low": -4.9,
+    "high": 8.9,
+    "p": 0.57226
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-ST31-005-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 2 vince il 54%, senza il 38%, e oggi arriva solo nel 80% delle partite",
+   "say": "Da secondo cerca ST31-005 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -5.6,
+   "high": 0.6,
+   "p": 0.11248,
+   "first": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -1.5,
+    "high": 0.5,
+    "p": 0.31731
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -10.6,
+    "high": 1.6,
+    "p": 0.14844
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "giro2",
+   "why": "OP13-027 e OP18-031 rialzano DON!!: tolti quelli la difesa finisce",
+   "against": [
+    "corri",
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.0,
+   "low": -5.5,
+   "high": 1.5,
+   "p": 0.25773
+  },
+  {
+   "name": "cerca-EB04-007-secondo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 4 vince il 54%, senza il 17%, e oggi arriva solo nel 92% delle partite",
+   "against": [
+    "corri",
+    "corri"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -2.8,
+   "low": -7.8,
+   "high": 2.3,
+   "p": 0.28752
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "giro2",
+   "why": "Le Vite prese presto sono i pezzi della combo",
+   "against": [
+    "corri",
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.2,
+   "low": -2.7,
+   "high": 3.2,
+   "p": 0.86957
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "EB04-007 o chi lo trova",
+   "against": [
+    "corri",
+    "corri"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.8,
+   "low": -4.5,
+   "high": 3.0,
+   "p": 0.69141
+  },
+  {
+   "name": "senza-17-074",
+   "round": "giro2",
+   "why": "Un corpo da 1000 per un DON!!: da primo il turno 7 arriva comunque e la mano si svuota",
+   "against": [
+    "corri",
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 3.2,
+   "low": -1.4,
+   "high": 7.9,
+   "p": 0.17249
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": "senza-17-074",
+   "second": null
+  },
+  "n": 1000,
+  "diff": -0.2,
+  "low": -1.9,
+  "high": 1.5,
+  "p": 0.82101
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-24d57f177f1e",
+  "giro2": "p3-giro2-442b7332d3ed",
+  "conferma": "p3-conferma-eee0a0caa670",
+  "base": "p3-base-82864d8f2847"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}
