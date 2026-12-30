@@ -172,10 +172,12 @@ class World:
         return [self.r.choice(self.bots) for _ in range(n)]
     def trial(self, b, new, n, name, old=None):
         """The same matches with and without the idea: same opponent, same shuffles, half going first. Gives the differences."""
-        jobs = []
-        for i, f in enumerate(self.rivals(n)):
+        jobs = []; old = old or self.side(b); had = [str(p) for p in old["tactics"]]
+        # a plan for one Leader is measured against that Leader; one for the die changes nothing while the seat is given, so there it is choosing to go first against choosing as it says
+        aim = next((k for p in new["tactics"] if str(p) not in had for k in [BOOK.get(p, {}) if isinstance(p, str) else p] if (k.get("when") or {}).get("foe")), {}); die = aim.get("start"); foes = [x for x in self.bots if x["leader"] == (aim.get("when") or {}).get("foe") and x["id"] != b["id"]]
+        for i, f in enumerate([self.r.choice(foes) for _ in range(n)] if foes else self.rivals(n)):
             if f["id"] == b["id"]: f = self.bots[(self.bots.index(f) + 1) % len(self.bots)]
-            for w, me in (("0", old or self.side(b)), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=i % 2, lean=True))
+            for w, me in (("0", old), ("1", new)): jobs.append(dict(id=f"{name}/{i}/{w}", seed=f"{name}/{i}", a=dict(me, id="me", level="forte"), b=dict(self.side(f), id="foe"), first=int(w == "1" and die == "second") if die and foes else i % 2, lean=True))
         won = [0.5 if m["won"] is None else 1 - m["won"] for m in self.bench.play(jobs)]
         return [won[2 * i + 1] - won[2 * i] for i in range(n)]
     CONFIRM = 240 # pairs of matches; fixed on 29 December 2026, before the first confirmation was played
@@ -202,6 +204,9 @@ class World:
         for i in sorted(self.ideas, key=lambda i: -i["sum"]):
             if i["leader"] == b["leader"] and i["id"] not in seen and i["state"] in ("aperta", "buona") and i["n"] and b["id"] not in i["holders"] and (i["change"] is None or changed(mine, i["change"])) and (i["plan"] is None or i["plan"] not in b["plans"]) and r.random() < 0.6: return i
         plans = [k for k, t in BOOK.items() if k not in b["plans"] and (t.get("when") or {}).get("leader") in (None, b["leader"]) and not t.get("off")]
+        # a general plan thrown away with eight Leaders or more, and good with none, has had its answer: the matches go to something else (asking for it in the chat still works)
+        def spent(k): x = [i["state"] for i in self.ideas if i["plan"] == k]; return "buona" not in x and sum(y in ("scartata", "smentita") for y in x) >= 8
+        plans = [k for k in plans if not spent(k)]
         if plans and r.random() < 0.25: return self.idea(b, None, r.choice(plans), None, "piano")
         others = [x[1] for x in FIELD[b["leader"]]] + [d["cards"] for d in self.decks.values() if d["leader"] == b["leader"]]; r.shuffle(others)
         for o in others:
@@ -227,6 +232,7 @@ class World:
         if len(here) < 2: return False
         here.sort(key=lambda b: (b["role"] != "deckbuilder", b["tests"] + self.r.random() * 3)); b = here[0]; i = self.think(b)
         if not i: return False
+        if BOOK.get(i["plan"], {}).get("start") and i["n"] and not i["sq"]: i.update(n=0, sum=0.0, looks=0) # looked at before 30 December 2026 with the seat given: those matches measured nothing
         cards = changed(b["cards"], i["change"]) if i["change"] else b["cards"]; plans = b["plans"] + [i["plan"]] if i["plan"] else b["plans"]
         if cards is None or (i["change"] and self.bench.legal(b["leader"], cards)): i["state"] = "impossibile"; return False
         T = "t" + secrets.token_hex(4); new = self.side(b, cards, plans, i["plan"]); d = self.trial(b, new, 30, f"{T}a"); quick = sum(d) / len(d); fresh = []
@@ -448,6 +454,7 @@ def talk(out, file):
         (bad if why else ok).append((k, why, m))
     for k, why, m in bad: print(f"message {k}: {why} | {m['text'][:80]}")
     if bad: raise SystemExit(f"{len(bad)} of {len(got['msgs'])} messages to put right; nothing written")
+    for q in W.talk: W.talk[q] = [m for m in W.talk[q] if not m["id"].startswith(f"m{W.count}-")] # the chat of this round, written again: it takes the place of the first one
     ref = lambda f: next(({x: f[x]} for x in ("test", "match", "cup") if f and f.get(x)), None)
     for k, _, m in ok:
         q = str(m["at"] // TALK); x = dict(id=f"m{W.count}-{k}", at=m["at"], room=m["room"], who=m["who"], text=m["text"]); re_ = m.get("re")
@@ -461,7 +468,8 @@ def talk(out, file):
         b = W.by[a["who"]]; B = B or Bench(1)
         if a.get("change") and (changed(b["cards"], a["change"]) is None or B.legal(b["leader"], changed(b["cards"], a["change"]))): print("not a legal change:", a["who"], a["change"]); continue
         if a.get("plan") and a["plan"] not in BOOK: print("no such plan:", a["plan"]); continue
-        W.asks.append({k: a.get(k) for k in ("who", "change", "plan", "why")})
+        x = {k: a.get(k) for k in ("who", "change", "plan", "why")}
+        if x not in W.asks: W.asks.append(x)
     if B: B.close()
     W.docs = {p: v - 1 for p, v in W.docs.items() if v > 0 and os.path.exists(f"{out}/{p.replace('/', '__')}.json")} | {p: v for p, v in W.docs.items() if not os.path.exists(f"{out}/{p.replace('/', '__')}.json")}
     return W, got

@@ -16,6 +16,10 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 | risposta | `late=6`: gli ultimi tre modi giudicati dopo la risposta avversaria | pianificatore, 400 partite |
 | filo | `carry=1`: quello che resta di un piano di turno interrotto resta fra le scelte | pianificatore, 400 partite |
 | profondità | 16 modi invece di 8 | pianificatore, 400 partite |
+| innesto | `grow=8`: 8 modi nuovi nati dai migliori (un pezzo del piano, poi qualcosa d'altro, poi il resto): altro ordine, un attacco in più o in meno | pianificatore, 400 partite |
+| occhio | una seconda rete che dice solo chi sta vincendo, W allenata sui risultati di 30.000 partite nuove (`occhio.ts`, `occhio.py`), letta alla fine di ogni turno immaginato | errore sulle partite tenute fuori, poi pianificatore, 400 partite |
+| dubbio | `sure=0.97`: ci pensa anche quando la rete è sicura al 90-97% | pianificatore, 400 partite |
+| mondi | `second=6,third=12`: ogni modo giudicato in più posizioni immaginate | pianificatore, 400 partite |
 | secondo sguardo | `proof=4` | la misura della chat dello studio, 1.200 partite |
 
 **Setaccio** (scritto prima dei risultati). `sfida.ts`: i dieci Leader principali, liste da torneo, blocchi di 4 partite con le stesse mescolate, ogni sistema gioca tutti e due i mazzi e ogni mazzo vince il dado una volta con ognuno. Con 400 partite il margine è di 4-5 punti: serve a scegliere, non a dimostrare. Entra nel bot nuovo chi sta ad almeno il **51%**. I numeri del setaccio non si citano come guadagni.
@@ -27,3 +31,142 @@ Richiesta dell'utente (30 dicembre 2026, notte): "prova a fare in modo di avere 
 **Nettamente** vuol dire almeno il **55%** con l'intervallo al 95% tutto sopra il **52%**. Intervallo sopra il 50% ma non così: "batte, non nettamente". Altrimenti: non dimostrato. Si riporta anche quanto calcolo usa in più: una parte del guadagno può essere solo tempo.
 
 **Che cosa non cambia**: la sfida 100 contro 100 (`SFIDA-MODELLI.md`) si gioca dopo, con la rete allenata anche sui piani. Lì i vecchi restano quelli di stamattina in tutto; le leve passate le hanno solo i nuovi (prima il secondo sguardo era previsto per tutti e due i gruppi: cambiato con questa richiesta, prima di ogni partita della sfida). Il bot dello sparring e quelli del sito non cambiano da soli: si decide con l'utente.
+
+**Aggiunte alle 03:00 UTC, prima di ogni loro partita**: innesto, occhio e dubbio, stessa regola del 51%. L'occhio va in prova solo se il suo errore sulle partite tenute fuori è più basso di quello di W con l'intervallo al 95% tutto da una parte. Con nove leve e 400 partite l'una qualcuna passerà per fortuna: per questo conta solo l'esame.
+
+**Aggiunta alle 03:40 UTC, prima delle sue partite**: mondi. La chat del mondo ha visto che nelle scelte sbagliate basta cambiare seme per guadagnare 3,9 punti a partita (`CORREZIONI.md`): il pianificatore decide con troppo rumore. La stessa chat gioca 1.200 partite di `effect=4,late=6` contro il bot di oggi: valgono anche qui, con il suo criterio (intervallo sopra il 50%).
+
+**Due bot al posto di uno**: se tutte le leve insieme pensano più del doppio dello sparring di stamattina, l'esame resta uno (il bot intero), ma il rapporto dice quanto calcolo ha usato.
+
+## Risultati del setaccio
+
+- **Dado: fuori.** 50,7% (49,9–51,6) su 4.000 partite con la rete sola, sotto il 51% scritto prima. La scelta cambia chi comincia solo in 12 incroci su 33 e il guadagno atteso dalla tabella era circa un punto. Non si ritenta stanotte.
+- **Difesa: dentro.** 52,5% (49,1–55,9) su 400 partite; 2,2 volte le domande alla rete.
+- **Risposta: fuori.** `late=6` da solo 50,5% (47,0–54,0) su 400 partite, il doppio delle domande.
+- **Rete G: non c'è.** Sta sul computer della chat dello studio, che per caricarla sul sito aspetta il sì dell'utente. Se arriva dopo, si prova a parte. (Il 51,0% misurato va da 49,7 a 52,3: non dimostrato.)
+- **Filo: fuori.** `carry=1` 50,2% (46,3–54,2) su 400 partite.
+- **Dubbio: prova nulla, errore mio.** `sure=0.97` è già il valore di norma del pianificatore (0,9 vale per la sola ricerca): il bot giocava contro sé stesso. Il 49,2% (45,6–52,9) su 400 partite dice solo quanto balla una prova da 400. L'idea non è stata provata.
+- **Innesto: fuori.** `grow=8` 46,5% (42,3–50,7) su 400 partite: provare più modi di giocare il turno peggiora. Lettura, non dimostrata: chi giudica le posizioni sbaglia, e più modi si provano più facilmente vince quello su cui sbaglia di più. Se è così conta la qualità del giudizio (occhio, mondi), non il numero di modi, e anche i 16 modi vanno guardati con sospetto (`profondo`).
+- **Occhio, allenamento:** sulle 1.453 partite tenute fuori l'errore scende da 0,6505 a 0,6164 (differenza 0,0341, da 0,0242 a 0,0440). Il meglio è dopo un solo giro dei dati: con più partite può scendere ancora. La prova in partita è in corso.
+
+## Secondo giro, scritto alle 05:05 UTC
+
+1. **Occhio 2**: lo stesso allenamento che riparte dall'occhio 1 su 36.000 partite nuove (`occhio.py init=`). Prende il posto dell'occhio 1 solo se sulle partite nuove tenute fuori il suo errore è più basso con l'intervallo tutto da una parte.
+2. **Insieme**: tutto quello che è dentro finora (difesa, occhio) sul pianificatore dello sparring a 16 modi, contro lo sparring di stamattina, 400 partite di sviluppo. Serve a vedere se le leve si sommano, non a dimostrare.
+3. **Esame** come scritto sopra, una volta sola, col bot scelto prima di cominciarlo. L'occhio passa da un computer all'altro nel sito privato, dove sta già la rete (`rete.py`).
+- **Occhio 1: fuori.** 50,2% (46,6–53,9) su 400 partite. L'errore più basso non si è visto in gioco. Lettura, non dimostrata: ha imparato quale mazzo è favorito e quanto vale il vantaggio, non a distinguere due modi di giocare lo stesso turno. L'occhio 2 è stato fermato durante i dati.
+- **Mano iniziale: fuori.** `open=16` 50,7% (48,6–52,7) su 600 partite con la rete sola.
+
+## Terzo giro, scritto alle 05:40 UTC
+
+Il quadro: più modi non aiutano, un giudice migliore in media non aiuta, difendere meglio sì. Nello studio della maratona il 39% dei cambi nel proprio turno non regge a un secondo controllo, quelli in difesa sì. Quindi si prova a cambiare meno mosse ma più sicure nel proprio turno, e a pensare di più in difesa.
+
+| leva | che cosa cambia | prova |
+|---|---|---|
+| fiducia | `beta=20,gbeta=40`: nel proprio turno le posizioni immaginate pesano metà rispetto alla rete, in difesa come prima. Nessun calcolo in più | contro il bot del mondo, 400 partite |
+| secondo sguardo | `look=4`, della chat dello studio (`proof` era un'altra cosa) | la sua misura: 1.200 partite |
+| insieme A | difesa + `look=4`, a 16 modi | contro lo sparring di stamattina, 400 partite |
+| insieme B | difesa + `look=4` + mondi, a 16 modi | contro lo sparring di stamattina, 400 partite |
+
+**Scelta del bot per l'esame**: fra A e B quello con la percentuale più alta; a pari merito (meno di un punto) quello che calcola meno. `beta=20` si aggiunge se la sua prova dà almeno il 51%. Se nessuno dei due arriva al 51% l'esame non si gioca stanotte e si scrive perché. La prova `insieme` con l'occhio, già partita, finisce come controllo e non sceglie niente.
+
+**Piani, stato alle 05:35 UTC.** 65 conferme consegnate su circa 90. Corrette tutte insieme (Benjamini-Hochberg al 5%) ne passa una sola, e il suo piano **peggiora** (OP18-060 contro OP17-039, −4,8). Nessun piano in positivo regge: il migliore, `curva-gloriosa` di OP17-039 contro ST10-002, dà +5,5 (1,8–9,2) con p 0,004, e servirebbe 0,0015. Se resta così, per il criterio scritto in PIANI-MATCHUP.md il bot dell'esame gioca senza piani per incrocio, e il guadagno può venire solo dal pianificatore.
+
+**Setaccio, seguito (06:05 UTC).**
+- **Mondi: dentro.** `second=6,third=12` 53,8% (49,9–57,6) su 400 partite, 1,7 volte le domande alla rete.
+- **Secondo sguardo: da solo non dimostrato.** `look=4` 50,9% (49,0–52,9) su 1.200 partite, +47% di calcolo; il criterio della chat dello studio voleva l'intervallo tutto sopra il 50%. In A e B c'è già, perché il terzo giro è stato scritto e lanciato prima di questo numero. La regola di scelta non cambia: si sceglie fra A e B, e l'esame giudica il bot intero, non le singole leve. Va detto nel resoconto che questa parte non ha una prova sua.
+
+**Esame, come si gioca** (scritto alle 06:05 UTC, prima di sapere chi vince fra A e B). `misure/notte/esame.spec.json` riceve il bot scelto; 1.200 partite, seme `esame` in `semi.json`, divise in 12 parti (`sfida.py run … P/12`): due a ogni computer veloce, una a quello lento. Nessuno guarda percentuali parziali; il conto si fa una volta sola sulle 1.200 partite. Una partita con un errore del motore si rigioca una volta; se sbaglia ancora si toglie il suo blocco e si dice quanti sono.
+
+**Setaccio, chiusura (06:50 UTC).**
+- **Fiducia: dentro, di misura.** `beta=20,gbeta=40` 51,2% (47,5–55,0) su 400 partite, senza calcolo in più. Per la regola scritta si aggiunge al bot scelto fra A e B.
+- **Sedici modi (`profondo`)**: 51,0% (47,7–54,3) su 400 partite contro il bot del mondo, 1,7 volte le domande. Lo sparring di stamattina, l'avversario dell'esame, è quindi al più poco più forte del bot del mondo.
+- **Piani, verdetto: nessuno confermato in positivo.** 88 lati su 90 consegnati (manca OP09-042 contro OP17-039), 70 conferme da 1.000 partite: 29 sopra lo zero, 38 sotto, media −0,14 punti. Corrette insieme al 5% ne resta una, ed è un piano che peggiora. Il bot dell'esame gioca **senza piani per incrocio**. È il risultato meno atteso della notte, e va detto: finché decide la rete di oggi, piegarle la mano con un piano scritto non la fa vincere di più.
+
+**Scelta (07:15 UTC).** Contro lo sparring di stamattina, 400 partite ciascuna: **A 53,8% (50,6–56,9)**, B 49,2% (45,1–53,4). Si sceglie A. "Mondi", buono a 8 modi (53,8%), a 16 modi non porta niente: un'altra leva che da sola sembrava valere e insieme no. Per la regola del terzo giro si aggiunge `beta=20,gbeta=40`; A con questa aggiunta non è stato provato insieme prima dell'esame.
+Le 130 partite giocate per sbaglio da due computer sono uguali una per una.
+
+**Bot dell'esame**: `ways=16,second=3,third=6,worlds=4,gworlds=8,gturns=2,look=4,beta=20,gbeta=40`, rete W, senza piani, contro `ways=16,second=3,third=6,worlds=4`, rete W. Partito alle 07:15 UTC su sette computer.
+
+## Esito dell'esame (08:25 UTC): non dimostrato
+
+| | Risultato |
+|---|---|
+| Bot nuovo contro sparring di stamattina | **51,4%** (49,3–53,5), 1.200 partite, 300 blocchi da 4 |
+| Da primo / da secondo | 50,3% / 52,5%, 600 partite ciascuno |
+| Calcolo | 17,84 milioni di domande alla rete contro 7,65: **2,33 volte** |
+| Controlli | 1.200 partite distinte, nessuna mancante o doppia, 0 errori; contate una volta sola |
+
+**Verdetto, con la regola scritta prima: non dimostrato.** L'intervallo comprende il 50%. "Nettamente" voleva almeno 55% e tutto sopra il 52%: è lontano, e un vantaggio di 5 punti è escluso dai numeri. Peggio del previsto: nelle partite di prova lo stesso bot, senza `beta`, aveva fatto 53,8%.
+
+- **Perché la prova diceva di più.** A era la migliore fra tante, scelta sulle stesse 400 partite che la misuravano: una parte di quel 3,8 era fortuna. Per questo l'esame era su partite nuove.
+- **Regola 1, bot esatto dell'esame**: 80 scelte con le carte coperte rimescolate (40 qualunque, 40 solo in difesa), 80 uguali.
+- **Limiti.** `look=4` non ha una prova sua; A con `beta=20` non era stato provato insieme prima; i piani non c'entrano, perché nessuno è stato confermato.
+- **I Leader** vanno da 46% (OP13-001) a 56% (EB05-010) con 192–296 partite l'uno: non è una differenza da leggere, l'errore su ciascuno è di circa 6 punti.
+
+**Che cosa ha insegnato la notte.** Con la stessa rete il pianificatore è vicino al suo tetto: il doppio dei modi dà 51,0%, 2,33 volte il calcolo speso nei punti scelti meglio dà 51,4%. Un giudice con meno errore (`occhio-1`) non ha dato partite, i 90 piani fra i dieci mazzi principali nemmeno (ma vedi la correzione più sotto), la rete dello studio (G) circa un punto e non dimostrato. Quasi tutto quello che si guadagna pensando di più è già preso: per un salto netto serve una rete che giochi meglio, cioè molte più partite di allenamento di quante ne faccia un computer da 4 processori (`STATO.md`, "Prossimo passo").
+
+**Non cambia niente da solo**: sparring e sito restano col bot di stamattina finché non decide l'utente.
+
+**Seconda misura, scritta prima dell'esame e giocata lo stesso (dalle 08:35 UTC): 800 partite contro il bot del mondo** (8 modi), seme `esame-mondo`, 7 parti (`P/7`), una per computer. Non cambia il verdetto: serve a decidere se vale la pena cambiare i bot del mondo, che pensano di meno. Stesse regole dell'esame: conto unico alla fine, niente percentuali parziali.
+
+**Esito della seconda misura (09:08 UTC): batte il bot del mondo, non nettamente.** **54,4%** (51,8–57,0) su 800 partite, 200 blocchi, 0 errori, contate una volta sola; da primo 55,0%, da secondo 53,8%. Calcolo: 12,07 milioni di domande contro 3,14, cioè **3,84 volte**. L'intervallo è tutto sopra il 50% ma non sopra il 52%, e la stima è sotto il 55%: per la regola scritta prima, "batte, non nettamente".
+
+Le due misure vanno lette insieme:
+
+| Avversario di stamattina | Risultato | Calcolo in più | Verdetto |
+|---|---|---|---|
+| sparring al livello massimo (16 modi) | 51,4% (49,3–53,5), 1.200 partite | 2,33 volte | non dimostrato |
+| bot del mondo (8 modi) | 54,4% (51,8–57,0), 800 partite | 3,84 volte | batte, non nettamente |
+
+- La prima resta la misura principale: era l'avversario più forte di stamattina, e contro quello il guadagno non è dimostrato.
+- La seconda dice che i bot del mondo giocherebbero meglio, ma una parte del vantaggio è solo tempo di calcolo: lo sparring di stamattina, senza niente di nuovo, contro lo stesso avversario aveva fatto 51,0% (47,7–54,3) con 1,7 volte il calcolo.
+- Costo per il mondo: con la stessa macchina, quasi quattro volte meno partite. Decide l'utente.
+
+## Correzione sui piani e prova al livello massimo (scritta alle 09:11 UTC, prima di giocarla)
+
+Più sopra c'è scritto che i piani "non danno partite". **È vero solo per i 90 piani provati fra i dieci mazzi principali.** La chat dei matchup, cercando fra tutti i Leader, ne ha trovati cinque che reggono anche col bot che pianifica i turni (`MATCHUP-RISULTATI.md`): i sette candidati insieme fanno +8,9 punti (6,3–11,5) su 1.400 partite, verdetto ricalcolato qui dalle partite grezze. Il modo è sempre lo stesso, `starve-big`: niente attacchi al Leader finché l'altro non ha i DON!! per la sua carta più cara. In media su tutti gli incroci lo stesso modo costa 16 punti: vale solo dove è confermato. Uno dei cinque è fra i dieci mazzi principali (OP18-079 contro OP09-042).
+
+Quella prova usava il bot a 8 modi. Qui si chiede se i piani reggono **al livello massimo dello sparring di stamattina**, da tutte e due le parti.
+
+- I cinque confermati (`misure/candidati-piani-max.json`), 200 partite l'uno, ognuna giocata due volte con le stesse liste e mescolate: senza piano e col piano. `pilot.ts` con `PILOT="ways=16,second=3,third=6,worlds=4"`, rete W, seme `piani-max` in `semi.json`.
+- **Domanda principale**: la media dei cinque insieme. Reggono se l'intervallo al 95% sta tutto sopra lo zero; non reggono se sta tutto sotto; altrimenti non si sa.
+- Poi uno per uno, Benjamini-Hochberg al 5% sui cinque (`pilot.py`). Chi non passa da solo non è smentito: con 200 partite l'errore è di circa 8 punti.
+- Divise in 7 parti, una per computer: parte P gioca i pezzi `4P`, `4P+1`, `4P+2`, `4P+3` di 28 (`SHARD`), e consegna `misure/notte/piani-max-P.jsonl.gz`.
+- Un conto solo, a partite finite. Il guadagno riguarda questi cinque incroci e non il bot in generale.
+- Se reggono, entrano nel bot nuovo della sfida 100 contro 100 per i loro incroci.
+
+**Esito (10:15 UTC): reggono.** 1.000 coppie di partite, 0 errori, contate una volta sola. I cinque insieme: **+9,4 punti** (6,2–12,6). Uno per uno (`misure/notte/piani-max-esito.txt`):
+
+| Chi gioca | Contro | Vittorie senza → col piano | Punti | |
+|---|---|---|---|---|
+| OP09-081 | OP11-022 | 12,5% → 26,5% | +14,0 (6,8–21,2) | confermato |
+| OP16-080 | OP14-041 | 47,5% → 61,0% | +13,5 (4,3–22,7) | confermato |
+| OP09-081 | OP14-041 | 15,5% → 27,5% | +12,0 (4,3–19,7) | confermato |
+| OP17-058 | OP11-022 | 81,5% → 88,5% | +7,0 (1,3–12,7) | confermato |
+| OP18-079 | OP09-042 | 39,0% → 39,5% | +0,5 (−6,6–7,6) | **non regge a questo livello** |
+
+- È il primo pezzo della notte che regge su partite nuove e al livello massimo: **in questi quattro incroci il bot col piano batte nettamente lo stesso bot senza**. Non dice niente sugli altri incroci.
+- Quello caduto era l'unico fra i dieci mazzi principali: lì la notte non ha trovato nessun piano che aiuti.
+- Tutti e quattro hanno per avversario OP11-022 o OP14-041. La chat dei matchup non ha visto errori gravi dei bot con quei due mazzi, ma ha letto solo quattro partite: un difetto non è escluso. Contro persone non è misurato.
+- I quattro entrano nel bot nuovo della sfida 100 contro 100.
+
+## Chiusura dei piani fra i dieci mazzi principali (10:45 UTC)
+
+Giocato l'incrocio che mancava, OP09-042 contro OP17-039: il piano migliore di Buggy (`mano-alvida`) fa −0,5 (−2,4–1,4) su 1.000 partite nuove; per Rocks nessun candidato sopra lo zero, quindi niente conferma. **90 lati su 90.** In tutto 71 conferme: 29 sopra lo zero, 39 sotto, 3 a zero, media −0,15 punti. Corrette insieme (Benjamini-Hochberg al 5%) ne passa una sola, quella che peggiora (OP18-060 contro OP17-039, −4,8). Il verdetto non cambia: fra questi dieci mazzi nessun piano aiuta in modo dimostrato.
+
+**Dalla chat del mondo, stessa mattina** (`CORREZIONI.md`): `effect=4,late=6` contro il bot del mondo 52,7% (50,5–54,8) su 1.200 partite, circa quattro volte il calcolo. Il bot dell'esame, a spesa uguale, ha una stima più alta (54,4%): nella sfida resta quello. Le due cose insieme non sono state provate.
+
+## Proposta: allenare la rete molto di più (da decidere con l'utente, niente è partito)
+
+Tutto l'allenamento per self-play fatto finora sono circa 490 giri da 65.000 decisioni: **33 milioni di decisioni**, 190.000 partite, su un computer da 4 processori (circa 1,5 milioni l'ora). Le ultime corse non miglioravano più, e in un giro solo il 6% circa del segnale era utile, il resto rumore (`STATO.md`). L'ipotesi: con giri molto più grandi il rumore cala e la rete riprende a crescere.
+
+| Strada | Decisioni | Costo | Durata |
+|---|---|---|---|
+| i 7 computer di queste chat, pesi mediati fra loro a intervalli | circa 80 milioni in una notte, 2,5 volte tutto il fatto | zero | 8 ore |
+| una macchina a noleggio da 96 processori (AWS m7i.24xlarge) | circa 360 milioni, 11 volte tutto il fatto | 4,84 dollari l'ora a listino, 1,35–1,60 a prezzo variabile: da 15 a 50 dollari | 10 ore |
+
+- **Guadagno atteso: non lo sappiamo.** L'unico dato è un'ora di self-play da W su un computer: +0,8 ±1,4 punti. La strada gratis serve a vedere se l'ipotesi regge prima di spendere.
+- Le stime di velocità della macchina a noleggio sono in proporzione ai processori, non misurate.
+- Criterio, lo stesso di sempre: 2.400 partite di sviluppo contro W con almeno il 51,5%, poi un solo esame. Se non passa, resta W e non si spende.
+- I pesi devono passare da un computer all'altro per l'archivio privato del sito: serve il sì dell'utente. Mai nel repo, che è pubblico.

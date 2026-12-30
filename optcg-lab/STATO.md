@@ -627,3 +627,15 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 ## Le carte che decidono, trovate da sole (30 dicembre 2026)
 
 `cardini.py`, `THEIRS` e `liste.ts`: come i bot arrivano ai piani senza che li suggerisca l'utente (`PIANI-MATCHUP.md`, fase G). Alla cieca, su Buggy contro Franky, il metodo trova il Luffy da 4 e, fatto cercare a Franky, il dado passa da −0,2 ±6,0 a −11,4 ±5,9: Buggy deve andare seconda. È un incrocio solo e la risposta era già nota: sugli altri 44 il metodo è da provare. Poi il modello nuovo e la sfida 100 contro 100 (`SFIDA-MODELLI.md`).
+
+## La notte del 30 dicembre 2026: un bot che batta nettamente quello di stamattina
+
+**Non riuscito.** Esame su 1.200 partite nuove, criterio scritto prima (`NOTTE.md`): il bot nuovo fa **51,4%** (49,3–53,5) contro lo sparring al livello massimo, con 2,33 volte il calcolo. Non dimostrato; "nettamente" chiedeva 55%.
+
+- Provate dieci cose sul pianificatore, un giudice nuovo e 71 conferme di piani per incrocio fra i dieci mazzi principali (1.000 partite l'una). Nessun piano migliora in modo dimostrato: 29 sopra lo zero, 39 sotto, media −0,15 punti. Tutti i 90 lati sono stati provati.
+- **Fuori dai dieci mazzi principali invece qualche piano regge**: cinque incroci confermati dalla chat dei matchup, +8,9 punti (6,3–11,5) nei sette provati insieme col bot che pianifica (`MATCHUP-RISULTATI.md`). È sempre lo stesso modo, non attaccare il Leader finché l'altro non ha i DON!! per la sua carta più cara; usato ovunque costa 16 punti.
+- **Riprovati al livello massimo dello sparring, reggono**: +9,4 punti (6,2–12,6) su 1.000 coppie di partite nuove. Quattro confermati su cinque; OP18-079 contro OP09-042 no (+0,5).
+- Con la rete W pensare di più rende circa un punto. Il limite è la rete.
+- Contro il bot del mondo, che pensa di meno: **54,4%** (51,8–57,0) su 800 partite, con 3,84 volte il calcolo. Batte, non nettamente.
+- Regola 1 rispettata: 80 scelte su 80 uguali con le carte coperte rimescolate.
+- Ai bot e allo sparring resta quello di stamattina.

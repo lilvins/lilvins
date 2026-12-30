@@ -1,6 +1,6 @@
 """matchup.py: reads the games of matchup.ts and makes the plan of every matchup (MATCHUP.md).
-  look [ROUND...]             what each way to play does: on average, Leader by Leader, and where it looks best (rounds: largo mirato)
-  aim misure/candidati-mirato.json GAMES [TOP]  (then matchup.ts misure mirato 40 SEED that file) the pairs worth more games: estimated gain highest or most uncertain, the TOP most played Leaders first
+  look [ROUND...]             what each way to play does: on average, Leader by Leader, and where it looks best (rounds: largo mirato mirato2)
+  aim misure/candidati-mirato.json GAMES [TOP]  (then matchup.ts misure mirato 40 SEED that file) the pairs worth more games: estimated gain highest or most uncertain, the TOP most played Leaders only, no pair already aimed at
   pick ROUND PAIRS LEADERS [TOP]  the candidates for the confirmation, written to misure/candidati-ROUND*.json before it is played: PAIRS single matchups (400 games), LEADERS ways good for a Leader everywhere (2,000 games, opponents drawn)
   judge ROUND                 the confirmation: a plan passes if its interval, corrected for all the candidates of the round (Benjamini-Hochberg, 5%), is above zero
   plans                       writes world/plans.json
@@ -57,6 +57,7 @@ def fit(c, prior=PRIOR):
     who = u[0] + u[a] + u[b].mean(); q = np.zeros((N, 1 + 2 * N)); q[:, 0] = 1; q[np.arange(N), a] = 1; q[:, b] = 1 / N
     return dict(mean=w * Y + (1 - w) * base, sd=np.sqrt(np.where(w > 0, w * E, tp) + (1 - w) ** 2 * V), who=who, whosd=np.sqrt(np.einsum("ij,jk,ik->i", q, C, q)), all=u[0] + u[a].mean() + u[b].mean(), tau=[math.exp(x) for x in t], n=n.sum())
 
+AIMED = ["largo", "mirato", "mirato2"]
 gain = lambda m: lambda x: val(x["p"][m][0]) - val(x["w"]) if m in x["p"] else 0.0
 def simple(v): m = sum(v) / len(v); return m, (statistics.stdev(v) / math.sqrt(len(v)) if len(v) > 1 else 1.0)
 def fits(rounds):
@@ -76,16 +77,19 @@ def look(rounds):
         o = np.argsort(-a["mean"], axis=None)[:6]; print("   matchups, best:", ", ".join(f"{L[i//N]} v {L[i%N]} {100*a['mean'].flat[i]:+.1f}±{196*a['sd'].flat[i]:.1f}" for i in o))
 
 def aim(out, games, top=N):
-    _, A = fits(["largo", "mirato"]); got = []; top = int(top); S = np.stack([a["mean"] + a["sd"] for a in A.values()])
+    old = {(h, f) for x in glob.glob(f"{D}/candidati-mirato*.json") if os.path.basename(x) != os.path.basename(out) for h, f, *_ in json.load(open(x))}
+    _, A = fits(AIMED); got = []; top = int(top); S = np.stack([a["mean"] + a["sd"] for a in A.values()])
     for i in range(top):
-        for j in range(top): k = np.argsort(-S[:, i, j])[:2]; got.append((S[k[0], i, j], L[i], L[j], [MODES[x] for x in k if S[x, i, j] > 0]))
+        for j in range(top):
+            if (L[i], L[j]) in old: continue
+            k = np.argsort(-S[:, i, j])[:2]; got.append((S[k[0], i, j], L[i], L[j], [MODES[x] for x in k if S[x, i, j] > 0]))
     got = [g for g in sorted(got, reverse=True) if g[3]][: int(games) // 40]; json.dump([[h, f, 40, m] for _, h, f, m in got], open(out, "w")); print(len(got), "pairs, 40 games each")
 
 def pick(r, pairs, leaders, top=N):
     names = [f"{D}/candidati-{r}.json", f"{D}/candidati-{r}-ovunque.json"]; top = int(top)
     if any(map(os.path.exists, names)) or glob.glob(f"{D}/matchup-{r}-[0-9]*"): sys.exit("this round already has its candidates")
     before = {(h, f, m) for x in glob.glob(f"{D}/candidati-conferma*.json") if "ovunque" not in x for h, f, _, ms in json.load(open(x)) for m in ms}; wide = {(h, ms[0]) for x in glob.glob(f"{D}/candidati-conferma*-ovunque.json") for h, _, _, ms in json.load(open(x))}
-    _, A = fits(["largo", "mirato"]); T = [(a["mean"][i, j], L[i], L[j], m) for m, a in A.items() for i in range(top) for j in range(top) if a["mean"][i, j] > 0 and (L[i], L[j], m) not in before]; got = {}
+    _, A = fits(AIMED); T = [(a["mean"][i, j], L[i], L[j], m) for m, a in A.items() for i in range(top) for j in range(top) if a["mean"][i, j] > 0 and (L[i], L[j], m) not in before]; got = {}
     for x, h, f, m in sorted(T, reverse=True):
         if len(got) < int(pairs): got.setdefault((h, f), (x, m))
     W = sorted(((a["who"][i], L[i], m) for m, a in A.items() for i in range(top) if a["who"][i] > 0 and (L[i], m) not in wide), reverse=True); all_ = {}
@@ -139,7 +143,7 @@ def keeps(R, win):
     return {h: [c for _, c in sorted(v, reverse=True)[:4]] for h, v in out.items()}
 
 def plans():
-    R, A = fits(["largo", "mirato"]); R = {k: x for k, x in R.items() if k[0] == "largo"}; W = fit(cells(R, lambda x: val(x["w"])), (1, 1, 1))["mean"]
+    R, A = fits(AIMED); R = {k: x for k, x in R.items() if k[0] == "largo"}; W = fit(cells(R, lambda x: val(x["w"])), (1, 1, 1))["mean"]
     P = collections.defaultdict(dict)
     for (r, h, f, i), x in R.items(): P[h, f, i // 2][x["s"]] = val(x["w"])
     c = collections.defaultdict(list)
@@ -163,4 +167,4 @@ def plans():
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a: sys.exit(__doc__)
-    dict(look=lambda *r: look(r or ["largo", "mirato"]), aim=aim, pick=pick, judge=judge, plans=plans)[a[0]](*a[1:])
+    dict(look=lambda *r: look(r or AIMED), aim=aim, pick=pick, judge=judge, plans=plans)[a[0]](*a[1:])

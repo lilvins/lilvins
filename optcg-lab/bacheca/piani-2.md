@@ -1,10 +1,47 @@
-# Piani, gruppo 2 (12 incroci)
+# Piani, gruppo 2: finito (12 incroci su 12)
 
-- Rete del kit del sito, `fastnet`, 4 processi: circa 10 partite al secondo.
-- **Fase A finita**: 12.000 partite di base. **Fase B finita**: 142 candidati per 24 piani, motivo scritto prima (`piani2_candidati.py`). Fasi C, G e D in corso, un incrocio per volta.
-- I semi di ogni fase sono in `misure/piani/semi-2.json`, scritti prima di giocare. Lanciatore `piani2.py`, conti e consegna `piani2_consegna.py`.
-- Criterio, scritto prima delle prove: di ogni piano va in conferma solo il candidato col guadagno medio più alto su 400 partite, e solo se è sopra lo zero; conferma una volta sola, 1.000 partite nuove.
-- `tactics.ts`: preso quello del gruppo 1 (`put:`, `drop:`, `don`, `theirs`) e aggiunte, spente, `hand`, `lacks`, `lifeMax`, `foeLifeMax`. Le curve usano `put:`, non `play:`.
-- **Fase G, chiesta dalla principale**: 76 candidati di `cardini.py` in `misure/piani/cardini-2.json`, scritti prima di provarli, serie a parte. Poi giro 2 e 3 (`giri-2.json`) e conferma contro l'avversario col suo piano (`risposta`). Regola scritta in `rounds` di `piani2_consegna.py` prima di giocare: i tre migliori di ogni mazzo contro il migliore dell'altro; si conferma l'ultimo migliore, se sopra lo zero. Il dado viene dalle stesse partite di conferma, coi due piani in gioco.
-- OP17-039 contro ST10-002 ha anche la conferma contro nessun piano (`confirmNoPlan`), fatta prima della fase G. In `confirm` c'è sempre quella contro il piano avversario (`against`).
-- Incroci finiti: 3 su 12 (OP17-039 contro ST10-002, OP13-001, OP18-079). Fine prevista verso le 06:15 UTC. Le schede sono in `misure/piani/*.md`.
+Schede, dati e partite in `misure/piani/` (`EROE_NEMICO.md`, `.json`, `.jsonl.gz`); candidati e motivi in `candidati-2.json` e `cardini-2.json`, giri in `giri-2.json`.
+Conferme contro il piano avversario (`confirm.against`), 1.000 partite nuove. Dado: punti a chi comincia, coi piani in gioco e, accanto, senza.
+
+| Mazzo | Contro | Vince oggi | Dado, coi piani | Senza | Conferma |
+|---|---|---|---|---|---|
+| OP17-039 | ST10-002 | 67.0% | first +4.0 [+0.1, +7.9] | +0.8 | curva-gloriosa +5.5 [+1.8, +9.2] p 0.00383 |
+| ST10-002 | OP17-039 | 33.0% | first +4.0 [+0.1, +7.9] | +0.8 | rampa-combo +3.5 [+0.3, +6.7] p 0.0303 |
+| OP17-039 | OP13-001 | 52.4% | second -19.4 [-23.6, -15.2] | -13.6 | cerca-OP17-049-primo +1.0 [-1.0, +3.0] p 0.317 |
+| OP13-001 | OP17-039 | 47.6% | second -19.4 [-23.6, -15.2] | -13.6 | mano-robin +1.1 [-2.0, +4.2] p 0.493 |
+| OP17-039 | OP18-079 | 45.1% | second -21.8 [-26.0, -17.6] | -23.0 | cerca-OP17-049-secondo +0.7 [-1.8, +3.2] p 0.579 |
+| OP18-079 | OP17-039 | 54.9% | second -21.8 [-26.0, -17.6] | -23.0 | cerca-OP17-109-primo +0.2 [-0.7, +1.1] p 0.67 |
+| OP18-021 | OP18-060 | 63.3% | second -9.4 [-13.3, -5.5] | -7.4 | squalo +0.2 [-0.8, +1.2] p 0.706 |
+| OP18-060 | OP18-021 | 36.7% | second -9.4 [-13.3, -5.5] | -7.4 | cercatori -1.6 [-3.3, +0.1] p 0.0622 |
+| OP18-021 | EB05-010 | 57.5% | second -22.9 [-26.9, -18.9] | -16.2 | cerca-EB02-035-primo -0.6 [-2.9, +1.7] p 0.604 |
+| EB05-010 | OP18-021 | 42.5% | second -22.9 [-26.9, -18.9] | -16.2 | cerca-EB05-055-secondo -0.2 [-2.1, +1.7] p 0.84 |
+| ST10-002 | OP18-060 | 68.8% | same -2.0 [-7.6, +3.6] | +1.2 | cerca-EB04-007-secondo -0.4 [-2.2, +1.4] p 0.67 |
+| OP18-060 | ST10-002 | 31.2% | same -2.0 [-7.6, +3.6] | +1.2 | nessuna |
+| ST10-002 | EB05-010 | 69.0% | second -8.4 [-13.8, -3.0] | -8.4 | nessuna |
+| EB05-010 | ST10-002 | 31.0% | second -8.4 [-13.8, -3.0] | -8.4 | nessuna |
+| OP15-058 | OP13-001 | 20.2% | first +22.4 [+18.0, +26.8] | +24.4 | cerca-OP15-118-primo +0.5 [-0.7, +1.7] p 0.398 |
+| OP13-001 | OP15-058 | 79.8% | first +22.4 [+18.0, +26.8] | +24.4 | nessuna |
+| OP15-058 | OP18-079 | 29.3% | same -1.9 [-5.5, +1.7] | -7.4 | cerca-OP15-118-secondo +0.6 [-0.7, +1.9] p 0.376 |
+| OP18-079 | OP15-058 | 70.7% | same -1.9 [-5.5, +1.7] | -7.4 | prendi +1.5 [-1.5, +4.5] p 0.326 |
+| OP18-060 | EB05-010 | 32.5% | second -7.2 [-12.8, -1.6] | -9.0 | nessuna |
+| EB05-010 | OP18-060 | 67.5% | second -7.2 [-12.8, -1.6] | -9.0 | cerca-EB05-052-secondo +0.6 [-1.3, +2.5] p 0.541 |
+| OP13-001 | EB05-010 | 68.9% | second -5.3 [-9.0, -1.6] | +0.2 | curva-franky -0.9 [-3.8, +2.0] p 0.543 |
+| EB05-010 | OP13-001 | 31.1% | second -5.3 [-9.0, -1.6] | +0.2 | mano-52 -2.8 [-5.3, -0.3] p 0.0301 |
+| OP14-001 | OP18-079 | 35.2% | same -4.2 [-9.7, +1.3] | -6.8 | mano-bonney -0.1 [-1.2, +1.0] p 0.862 |
+| OP18-079 | OP14-001 | 64.8% | same -4.2 [-9.7, +1.3] | -6.8 | nessuna |
+
+- **Per la correzione**: 18 conferme. Sopra lo zero solo OP17-039 contro ST10-002 e ST10-002 contro OP17-039; contando solo il mio gruppo, Benjamini-Hochberg al 5% non le fa passare. OP17-039 contro ST10-002 ha anche `confirmNoPlan`, di un altro candidato.
+- Dove `final` di `giri-2.json` è vuoto da tutte e due le parti il dado è quello senza piani. Dove i piani in gioco non rendono, vale di più la colonna "Senza".
+- Starvare perde: −21,5 (OP17-039), −29,8 (OP15-058), −17,0 (OP14-001), tutti contro OP18-079, 400 partite ciascuno contro nessun piano.
+- "Cerca la carta cardine" non ha mai passato la conferma, 0 su 9: probabile spiegazione: nelle partite di base era buona pescata.
+- Da ripensare, non confermato: OP13-001 contro OP15-058 senza OP18-031 presto (+2,2, +3,5, 0,0 nei giri).
+
+**Aiuto alla principale**: `insieme-b`, partite da 240 a 399 (`FROM=240`), completa: 160 partite, ognuna una volta sola, 0 errori. In due tempi: 44 minuti con 4 processi (125 partite; il processo 0 ucciso per memoria esaurita dopo 5), poi 38 minuti per le 35 mancanti, stesso comando e stesso seme. `scored` in tutto: a 2990082, b 989654 (3.02 volte), senza le prime 5 partite del processo 0, il cui conteggio è andato perso. Righe grezze in `misure/notte/insieme-b-fondo.jsonl.gz` (sostituisce il file parziale da 125 righe); il risultato lo calcola la principale con l'altra parte. Attenzione: `sfida.py` non segnala un processo caduto, contare sempre le righe.
+
+**Esame, parte 8 di 12** (`8/12`, PAR=8): completa, 96 partite, ognuna una volta sola, 0 errori, 24 minuti, nessun processo caduto. `scored`: a 1298186, b 569779. Righe grezze in `misure/notte/esame-8.jsonl.gz`. Sono 96 e non 100 perché i 300 blocchi non si dividono in parti uguali: le parti 0, 1 e 2 hanno 112 partite, le altre nove 96, in tutto 1.200. Codice del bot identico al ramo comune prima di partire.
+
+**Esame, parte 9 di 12** (`9/12`, PAR=8): completa, 96 partite, ognuna una volta sola, 0 errori, 22 minuti, nessun processo caduto. `scored`: a 1448487, b 633400. Righe grezze in `misure/notte/esame-9.jsonl.gz`. Le mie due parti sono consegnate; il computer è libero.
+
+**Seconda misura, contro il bot del mondo, parte 4** (`4/7` di 800, PAR=8): completa, 112 partite, ognuna una volta sola, 0 errori, nessuna rigiocata, 22 minuti, nessun processo caduto. `scored`: a 1699334, b 447875. Righe grezze in `misure/notte/esame-mondo-4.jsonl.gz`. Il computer è libero. Per chi ha avuto errori: `sfida.ts` conta come già giocata anche una partita con errore; per rigiocarla va prima tolta la sua riga dal file.
+
+**Cinque piani al livello massimo, parte 4 di 7** (`SHARD` 16–19 di 28, AT_ONCE=8): completa, 144 righe (coppie di partite, senza e col piano), ognuna una volta sola, 0 errori, 0 partite senza vincitore, 32 minuti, nessun processo caduto. Righe grezze in `misure/notte/piani-max-4.jsonl.gz`. Il computer è libero.

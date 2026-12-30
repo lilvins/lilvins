@@ -1,0 +1,857 @@
+{
+ "hero": "OP18-079",
+ "foe": "EB05-010",
+ "base": {
+  "n": 1000,
+  "win": 45.3,
+  "first": 33.0,
+  "second": 57.6
+ },
+ "start": {
+  "go": "second",
+  "diff": -22.5,
+  "low": -26.6,
+  "high": -18.4,
+  "n": 2000,
+  "win": 48.0,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": -24.6,
+   "low": -30.4,
+   "high": -18.8
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP17-109",
+  "second": "tieni la mano con OP13-113; vale meno con OP18-112"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: niente (76%) → OP17-109 (60%) → niente (40%) → OP18-100 (59%) → OP16-119 (40%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-099 al turno 7, OP18-103 al 6, OP16-119 prima di OP18-113. T3: OP17-109 → T5: EB05-051 o OP17-109 → T7: OP18-099 o OP18-103 → T9: OP16-119 o OP18-113",
+    "plan": [
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-051": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-103": 9
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ],
+    "diff": -1.5,
+    "low": -8.2,
+    "high": 5.2,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP17-109, OP18-100 o OP18-099, poi OP18-113, poi OP17-112. T3: OP17-109 → T5: OP17-109 o EB05-051 → T7: OP18-099 o OP18-100 → T9: OP18-113 o OP16-119 → T11: OP17-112",
+    "plan": [
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-100": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     }
+    ],
+    "diff": -4.5,
+    "low": -11.5,
+    "high": 2.5,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "niente",
+     76,
+     34
+    ],
+    [
+     "OP18-110",
+     16,
+     29
+    ],
+    [
+     "OP13-113",
+     5,
+     35
+    ]
+   ],
+   [
+    [
+     "OP17-109",
+     60,
+     40
+    ],
+    [
+     "niente",
+     34,
+     23
+    ],
+    [
+     "OP18-110",
+     3,
+     25
+    ]
+   ],
+   [
+    [
+     "niente",
+     40,
+     27
+    ],
+    [
+     "OP17-109",
+     34,
+     45
+    ],
+    [
+     "EB05-051",
+     13,
+     23
+    ]
+   ],
+   [
+    [
+     "OP18-100",
+     59,
+     32
+    ],
+    [
+     "OP18-099",
+     23,
+     41
+    ],
+    [
+     "OP18-100 + OP18-110",
+     4,
+     19
+    ]
+   ],
+   [
+    [
+     "OP16-119",
+     40,
+     34
+    ],
+    [
+     "OP17-109 + OP18-100",
+     14,
+     34
+    ],
+    [
+     "OP18-113",
+     11,
+     45
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: niente (99%) → OP17-109 (46%) → OP18-100 (74%) → OP16-119 (44%) → OP17-112 (55%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-099 al turno 7, OP18-103 al 6, OP16-119 prima di OP18-113. T4: OP17-109 → T6: OP18-103 o OP18-100 → T8: OP16-119 o OP18-113",
+    "plan": [
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-103": 12,
+       "put:OP18-100": 9
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ],
+    "diff": -6.5,
+    "low": -12.4,
+    "high": -0.6,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP17-109, OP18-100 o OP18-099, poi OP18-113, poi OP17-112. T4: OP17-109 o OP18-110 → T6: OP18-100 o OP18-103 → T8: OP18-113 o OP16-119 → T10: OP17-112",
+    "plan": [
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:OP18-110": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-103": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     }
+    ],
+    "diff": -10.0,
+    "low": -17.1,
+    "high": -2.9,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "niente",
+     99,
+     58
+    ],
+    [
+     "OP13-113 + OP18-110",
+     0,
+     50
+    ],
+    [
+     "OP13-113",
+     0,
+     100
+    ]
+   ],
+   [
+    [
+     "OP17-109",
+     46,
+     60
+    ],
+    [
+     "niente",
+     18,
+     53
+    ],
+    [
+     "OP17-109 + OP18-110",
+     11,
+     65
+    ]
+   ],
+   [
+    [
+     "OP18-100",
+     74,
+     64
+    ],
+    [
+     "OP18-103",
+     8,
+     42
+    ],
+    [
+     "OP17-109",
+     6,
+     43
+    ]
+   ],
+   [
+    [
+     "OP16-119",
+     44,
+     55
+    ],
+    [
+     "OP18-100",
+     19,
+     53
+    ],
+    [
+     "OP18-113",
+     17,
+     73
+    ]
+   ],
+   [
+    [
+     "OP17-112",
+     55,
+     60
+    ],
+    [
+     "OP16-119",
+     11,
+     58
+    ],
+    [
+     "OP18-113",
+     10,
+     70
+    ]
+   ]
+  ]
+ },
+ "plan": null,
+ "against": [
+  "campo",
+  "campo"
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "OP18-113 toglie una Vita quando entra e una quando muore: è più di quante Robin ne rimetta",
+   "say": "OP17-109, OP18-100 o OP18-099, poi OP18-113, poi OP17-112",
+   "against": null,
+   "n": 400,
+   "diff": -7.2,
+   "low": -12.2,
+   "high": -2.3,
+   "p": 0.00433,
+   "first": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -11.5,
+    "high": 2.5,
+    "p": 0.20691
+   },
+   "second": {
+    "n": 200,
+    "diff": -10.0,
+    "low": -17.1,
+    "high": -2.9,
+    "p": 0.00567
+   },
+   "entered": "OP17-109@3 58/58; OP17-109@5 34/34; EB05-051@5 18/14; OP18-099@7 35/21; OP18-100@7 37/71; OP18-113@9 31/10; OP16-119@9 47/48; OP17-112@11 55/51; OP17-109@4 58/67; OP18-110@4 24/23; OP18-100@6 78/85; OP18-103@6 8/5; OP18-113@8 37/15; OP16-119@8 40/45; OP17-112@10 58/58",
+   "valid": true
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "OP16-119 e OP18-103 pareggiano le Vite di Robin",
+   "say": "OP18-099 al turno 7, OP18-103 al 6, OP16-119 prima di OP18-113",
+   "against": null,
+   "n": 400,
+   "diff": -4.0,
+   "low": -8.5,
+   "high": 0.5,
+   "p": 0.08293,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -8.2,
+    "high": 5.2,
+    "p": 0.66232
+   },
+   "second": {
+    "n": 200,
+    "diff": -6.5,
+    "low": -12.4,
+    "high": -0.6,
+    "p": 0.03104
+   },
+   "entered": "OP17-109@3 58/58; EB05-051@5 20/16; OP17-109@5 32/32; OP18-099@7 56/20; OP18-103@7 6/3; OP16-119@9 57/54; OP18-113@9 24/10; OP17-109@4 67/67; OP18-103@6 9/4; OP18-100@6 77/86; OP16-119@8 50/46; OP18-113@8 31/17",
+   "valid": true
+  },
+  {
+   "name": "tieni-17-114",
+   "round": "prova",
+   "why": "In campo è un 4000 per 8 DON!!; nelle Vite entra gratis, in mano è un counter",
+   "say": "Non giocare OP17-114 dalla mano",
+   "against": null,
+   "n": 400,
+   "diff": -3.5,
+   "low": -7.2,
+   "high": 0.2,
+   "p": 0.0644,
+   "first": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -8.8,
+    "high": 0.8,
+    "p": 0.10103
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -8.0,
+    "high": 2.0,
+    "p": 0.23886
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "OP17-109 cambia una carta con tre: è la mano intera",
+   "say": "Da primo tieni solo mani con una fra OP17-109 OP18-110; da secondo con una fra OP17-109 OP18-110 OP18-100",
+   "against": null,
+   "n": 400,
+   "diff": -1.5,
+   "low": -4.1,
+   "high": 1.1,
+   "p": 0.2565,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -4.8,
+    "high": 1.8,
+    "p": 0.36593
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -6.0,
+    "high": 3.0,
+    "p": 0.51329
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "buster-call",
+   "round": "prova",
+   "why": "OP18-117 lascia 5 corpi da 7000 e il campo nemico vuoto: costa tutte le Vite, quindi va fatta quando il turno dopo chiude",
+   "say": "OP18-117 dal turno 10, quando sei indietro sul tavolo",
+   "against": null,
+   "n": 400,
+   "diff": -1.5,
+   "low": -4.4,
+   "high": 1.4,
+   "p": 0.31731,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -5.8,
+    "high": 2.8,
+    "p": 0.49187
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -4.8,
+    "high": 1.8,
+    "p": 0.36593
+   },
+   "entered": "OP18-117@10- 0/0",
+   "valid": true
+  },
+  {
+   "name": "lascia-i-personaggi",
+   "round": "prova",
+   "why": "Quando un Personaggio di Robin cade, Robin rimette una Vita: toglierli non guadagna niente",
+   "say": "Attacca il Leader, non i Personaggi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -7.3,
+   "high": 2.3,
+   "p": 0.30738,
+   "first": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -5.9,
+    "high": 7.9,
+    "p": 0.7778
+   },
+   "second": {
+    "n": 200,
+    "diff": -6.0,
+    "low": -12.3,
+    "high": 0.3,
+    "p": 0.06246
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "prova",
+   "why": "Ogni Vita può essere un effetto",
+   "say": "Finché hai 3 o più Vite prendi i colpi e tieni la mano",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -7.6,
+   "high": 2.6,
+   "p": 0.33601,
+   "first": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -9.5,
+    "high": 5.5,
+    "p": 0.60009
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -9.8,
+    "high": 3.8,
+    "p": 0.38677
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Robin rimette una Vita a turno: bisogna togliergliene due",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -4.8,
+   "low": -10.3,
+   "high": 0.8,
+   "p": 0.09287,
+   "first": {
+    "n": 200,
+    "diff": -6.5,
+    "low": -14.2,
+    "high": 1.2,
+    "p": 0.10001
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -10.5,
+    "high": 4.5,
+    "p": 0.43123
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-109-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 39%, senza il 19%, e oggi arriva solo nel 69% delle partite",
+   "say": "Da primo cerca OP17-109 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -2.9,
+   "high": 1.9,
+   "p": 0.68372,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -5.8,
+    "high": 3.8,
+    "p": 0.68372
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP18-100-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 64%, senza il 38%, e oggi arriva solo nel 74% delle partite",
+   "say": "Da secondo cerca OP18-100 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -3.2,
+   "low": -6.8,
+   "high": 0.3,
+   "p": 0.07256,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -6.5,
+    "low": -13.6,
+    "high": 0.6,
+    "p": 0.07256
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP18-113-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 73%, senza il 54%, e oggi arriva solo nel 17% delle partite",
+   "say": "Da secondo cerca OP18-113 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.8,
+   "low": -6.8,
+   "high": 1.3,
+   "p": 0.17811,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.5,
+    "low": -13.5,
+    "high": 2.5,
+    "p": 0.17811
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "lascia-i-personaggi",
+   "round": "giro2",
+   "why": "Quando un Personaggio di Robin cade, Robin rimette una Vita: toglierli non guadagna niente",
+   "against": [
+    "campo",
+    "campo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.2,
+   "low": -6.9,
+   "high": 2.4,
+   "p": 0.34551
+  },
+  {
+   "name": "lascia-i-personaggi",
+   "round": "giro3",
+   "why": "Quando un Personaggio di Robin cade, Robin rimette una Vita: toglierli non guadagna niente",
+   "against": [
+    "campo",
+    "mano"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.8,
+   "low": -7.8,
+   "high": 2.3,
+   "p": 0.28296
+  }
+ ],
+ "confirm": null,
+ "state": "descrizione",
+ "seeds": {
+  "prova": "p3-prova-d25888890e88",
+  "giro2": "p3-giro2-0d6b7af9ae12",
+  "giro3": "p3-giro3-f569b85ac793",
+  "conferma": "p3-conferma-046eb0d18d3e",
+  "base": "p3-base-2b4cf029fe51"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}

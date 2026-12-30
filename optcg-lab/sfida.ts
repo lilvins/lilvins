@@ -1,14 +1,14 @@
 // sfida.ts SPEC.json games seed: two whole systems against each other on the ten meta Leaders: network, planner, die and plans together, each as it would really play. SHARD=i/n. One JSON line a game.
-// SPEC: { "a": SYSTEM, "b": SYSTEM, "lists"?: "field" }, SYSTEM: { "pilot": "ways=16,...", "net"?: DIR, "die"?: FILE ({ "ME FOE": points of going first }), "plans"?: FILE ({ "ME FOE": tactics }) }.
+// SPEC: { "a": SYSTEM, "b": SYSTEM, "lists"?: "field" }, SYSTEM: { "pilot": "ways=16,...", "net"?: DIR, "eye"?: DIR (who judges the positions looked ahead at), "die"?: FILE ({ "ME FOE": points of going first }), "plans"?: FILE ({ "ME FOE": tactics }) }.
 // Games come in blocks of 4 with the same two lists and the same shuffles: each system plays both decks, and each deck wins the die once with each. Whoever wins the die goes first unless its table says that second is better. Both see only what a player sees.
 import { existsSync, readFileSync } from "node:fs";
 import { applyOfferedAction, createGame, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
 import { Net } from "./net.js"; import { LEADERS } from "./meta.js"; import { FIELD, Rng } from "./imagine.js"; import { planned, PLAN, Planner, type PlanOptions } from "./plan.js"; import { lean, type Tactic } from "./tactics.js"; import type { Mind } from "./search.js";
-interface System { pilot: string; net?: string; die?: string; plans?: string }
+interface System { pilot: string; net?: string; eye?: string; die?: string; plans?: string }
 const [file, n0, seed] = process.argv.slice(2) as [string, string, string], spec = JSON.parse(readFileSync(file, "utf8")) as { a: System; b: System }, [sh, of] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number], use = process.env.LEADERS?.split(",") ?? LEADERS;
 const nets = new Map<string, Net>(), load = async (d: string) => { if (!nets.has(d)) nets.set(d, await Net.load(d, 1, 32)); return nets.get(d)!; }, json = (f?: string) => (f && existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {});
 const sys = await Promise.all([spec.a, spec.b].map(async (x) => { const net = await load(x.net ?? process.env.NET!), work = { scored: 0 }; // the same network with its own count of the positions it was asked about: that is the time it takes
-  const own = Object.create(net) as Net; own.score = (d) => { work.scored++; return net.score(d); }; return { net: own, work, die: json(x.die) as Record<string, number>, plans: json(x.plans) as Record<string, Tactic[]>, opt: { ...PLAN, ...Object.fromEntries(x.pilot.split(",").filter(Boolean).map((y) => { const [k, v] = y.split("="); if (!(k! in PLAN)) throw new Error(`no option ${k}`); return [k, Number(v)]; })) } as PlanOptions }; }));
+  const own = Object.create(net) as Net; own.score = (d) => { work.scored++; return net.score(d); }; if (x.eye) { const e = await load(x.eye); own.eye = { rows: e.rows, score: (d) => { work.scored++; return e.score(d); } }; } return { net: own, work, die: json(x.die) as Record<string, number>, plans: json(x.plans) as Record<string, Tactic[]>, opt: { ...PLAN, ...Object.fromEntries(x.pilot.split(",").filter(Boolean).map((y) => { const [k, v] = y.split("="); if (!(k! in PLAN)) throw new Error(`no option ${k}`); return [k, Number(v)]; })) } as PlanOptions }; }));
 type List = Record<string, number>; const deck = (l: string, x: List) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) }), draw = (l: string, r: Rng): List => { let z = r.int(FIELD[l]!.reduce((a, x) => a + x[0], 0)); return FIELD[l]!.find(([k]) => (z -= k) < 0)![1]; };
 const pairs = use.flatMap((a, i) => use.slice(i + 1).map((b) => [a, b] as const));
 async function play(i: number) {
@@ -20,6 +20,6 @@ async function play(i: number) {
   const mine = swap ? "p2" : "p1"; process.stdout.write(JSON.stringify({ i, a: two[swap], b: two[1 - swap], first: (first ? "p2" : "p1") === mine, w: s.winner === null || s.phase !== "finished" ? 0.5 : s.winner === mine ? 1 : 0, turns: s.turn }) + "\n");
 }
 const done = new Set((process.env.DONE && existsSync(process.env.DONE) ? readFileSync(process.env.DONE, "utf8").trim().split("\n") : []).flatMap((l) => { try { return [JSON.parse(l).i as number]; } catch { return []; } }));
-const jobs = Array.from({ length: Number(n0) }, (_, i) => i).filter((i) => (i >> 2) % of === sh && !done.has(i));
+const jobs = Array.from({ length: Number(n0) }, (_, i) => i).filter((i) => i >= Number(process.env.FROM ?? 0) && (i >> 2) % of === sh && !done.has(i));
 await Promise.all(Array.from({ length: Number(process.env.PAR ?? 16) }, async () => { for (let i; (i = jobs.shift()) !== undefined; ) try { await play(i); } catch (e) { process.stdout.write(JSON.stringify({ i, error: String(e).slice(0, 200) }) + "\n"); } }));
 process.stderr.write(JSON.stringify({ scored: sys.map((x) => x.work.scored), planned }) + "\n"); await new Promise((ok) => process.stdout.write("", ok)); process.exit(0);

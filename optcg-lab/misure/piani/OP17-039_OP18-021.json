@@ -253,7 +253,7 @@
     "trial": 0.5
    }
   ],
-  "say": "Kyo al turno 3, Linlin al 5, poi il pezzo più grosso. Con Shiki in campo entro il turno 7 si vince il 70%, senza il 44%: può essere anche solo una buona pescata, e forzarlo al posto di Newgate non ha reso."
+  "say": "Kyo al turno 3, Linlin al 5, poi il pezzo più grosso. Con Shiki in campo entro il turno 7 si vince il 70%, senza il 44%: può essere anche solo una buona pescata, ma metterlo al 7 al posto di Newgate è proprio ciò che il piano cambia (entra nel 74% delle partite invece del 29%), e ha dato +4 da primo contro Franky col suo piano."
  },
  "second": {
   "curves": [
@@ -507,7 +507,7 @@
   ],
   "say": "È il lato buono. Un Personaggio da 6000 al turno 4, Newgate al 6, Shiki all'8, Rocks da 10 al 10."
  },
- "strategy": "Rocks è il mazzo che vince a partita lunga: sviluppa un pezzo più grosso ogni turno e non deve correre. Pulire il campo a tutti i costi, usare Gloriosa appena si può e scartare di continuo per le abilità in prova sono andati peggio del gioco di oggi. Da secondo, prendere i colpi finché si hanno 3 Vite sembrava utile ma non è confermato.",
+ "strategy": "Rocks è il mazzo che vince a partita lunga: sviluppa un pezzo più grosso ogni turno e non deve correre. Pulire il campo a tutti i costi, usare Gloriosa appena si può e scartare di continuo per le abilità in prova sono andati peggio del gioco di oggi. Il piano «Kyo, Linlin, Shiki da primo; da secondo prendere i colpi finché si hanno 3 Vite» è il segnale migliore del gruppo: +2,0 in conferma e +3,5 contro Franky col suo piano, in due serie separate di 1.000 partite. Resta un indizio finché non passa la correzione per il numero di prove.",
  "tried": [
   {
    "name": "shiki-presto",
@@ -636,7 +636,8 @@
    "low": -1.7,
    "high": 5.3,
    "win": 73.0
-  }
+  },
+  "enters": []
  },
  "state": "conferma",
  "plan": [
@@ -699,9 +700,200 @@
    }
   }
  ],
+ "both": {
+  "plan": "linlin-kaido / incassare",
+  "theirs": "luffy-ritarda / robin-scudo",
+  "entries": [
+   {
+    "say": "linlin-kaido",
+    "source": "piani",
+    "when": {
+     "leader": "OP17-039",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3
+    },
+    "lean": {
+     "put:OP17-045": 12,
+     "put:OP17-050": 9
+    }
+   },
+   {
+    "say": "linlin-kaido",
+    "source": "piani",
+    "when": {
+     "leader": "OP17-039",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 5,
+     "turnMax": 5
+    },
+    "lean": {
+     "put:OP17-049": 12,
+     "put:OP17-042": 9
+    }
+   },
+   {
+    "say": "linlin-kaido",
+    "source": "piani",
+    "when": {
+     "leader": "OP17-039",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 7,
+     "turnMax": 7
+    },
+    "lean": {
+     "put:OP17-048": 12,
+     "put:OP17-049": 9
+    }
+   },
+   {
+    "say": "incassare",
+    "source": "piani",
+    "when": {
+     "leader": "OP17-039",
+     "foe": "OP18-021",
+     "life": 3,
+     "second": true
+    },
+    "lean": {
+     "guard": -4
+    }
+   }
+  ],
+  "rounds": [
+   {
+    "round": 2,
+    "name": "linlin-kaido / incassare",
+    "n": 400,
+    "diff": 0.8,
+    "low": -3.4,
+    "high": 4.9,
+    "first": 1.0,
+    "second": 0.5
+   },
+   {
+    "round": 2,
+    "name": "shiki-presto / oggi",
+    "n": 400,
+    "diff": 4.2,
+    "low": 0.7,
+    "high": 7.8,
+    "first": 8.5,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "cerca-OP17-048-primo / cerca-OP17-048-primo",
+    "n": 400,
+    "diff": 1.0,
+    "low": -2.7,
+    "high": 4.7,
+    "first": 2.0,
+    "second": 0.0
+   },
+   {
+    "round": 2,
+    "name": "cerca-OP17-048-secondo / cerca-OP17-048-secondo",
+    "n": 400,
+    "diff": -2.5,
+    "low": -5.5,
+    "high": 0.5,
+    "first": 0.0,
+    "second": -5.0
+   },
+   {
+    "round": 3,
+    "name": "linlin-kaido / incassare",
+    "n": 400,
+    "diff": 5.0,
+    "low": 0.9,
+    "high": 9.1,
+    "first": 9.5,
+    "second": 0.5
+   },
+   {
+    "round": 3,
+    "name": "shiki-presto / oggi",
+    "n": 400,
+    "diff": 1.0,
+    "low": -2.2,
+    "high": 4.2,
+    "first": 2.0,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "cerca-OP17-048-primo / cerca-OP17-048-primo",
+    "n": 400,
+    "diff": 4.2,
+    "low": 0.6,
+    "high": 7.9,
+    "first": 8.5,
+    "second": 0.0
+   },
+   {
+    "round": 3,
+    "name": "cerca-OP17-048-secondo / cerca-OP17-048-secondo",
+    "n": 400,
+    "diff": 0.2,
+    "low": -2.7,
+    "high": 3.2,
+    "first": 0.0,
+    "second": 0.5
+   }
+  ],
+  "confirm": {
+   "name": "linlin-kaido / incassare",
+   "n": 1000,
+   "diff": 3.5,
+   "low": 0.7,
+   "high": 6.3,
+   "p": 0.0145,
+   "first": 4.0,
+   "second": 3.0,
+   "enters": [
+    {
+     "second": false,
+     "turn": 3,
+     "card": "OP17-045",
+     "today": 61,
+     "plan": 61
+    },
+    {
+     "second": false,
+     "turn": 5,
+     "card": "OP17-049",
+     "today": 53,
+     "plan": 53
+    },
+    {
+     "second": false,
+     "turn": 7,
+     "card": "OP17-048",
+     "today": 29,
+     "plan": 74
+    }
+   ]
+  },
+  "start": {
+   "go": "second",
+   "n": 2000,
+   "diff": -16.2,
+   "low": -20.1,
+   "high": -12.3,
+   "first": 57.4,
+   "second": 73.6
+  }
+ },
  "seeds": {
   "base": "79a258749c46f551",
   "conferma": "ac7fb78f46b9911b",
+  "confermag": "bde80f09036f32fa",
+  "giro2": "19edb26acc8848c0",
+  "giro3": "25526aa688d2c801",
   "prova": "fb302418d15a7c98"
  },
  "rules": "cda6b02",

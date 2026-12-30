@@ -1,0 +1,250 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP18-060",
+ "base": {
+  "n": 1000,
+  "win": 63.3,
+  "first": 59.6,
+  "second": 67.0
+ },
+ "start": {
+  "go": "second",
+  "diff": -9.4,
+  "low": -13.3,
+  "high": -5.5
+ },
+ "startNoPlans": {
+  "go": "second",
+  "diff": -7.4,
+  "low": -13.0,
+  "high": -1.8
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 65.6,
+  "first": 60.9,
+  "second": 70.3,
+  "diff": -9.4,
+  "low": -13.3,
+  "high": -5.5,
+  "p": 1.91e-06,
+  "go": "second"
+ },
+ "keep": {
+  "first": "In mano vince di più con EB02-035 (+27 ±9), OP18-027 (+16 ±9).",
+  "second": "In mano vince di più con OP18-038 (+12 ±10); di meno con OP18-031 (-28 ±15)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (56%, vince 57%); turno 3: OP18-061 (43%, vince 65%); turno 5: EB02-035 (50%, vince 80%); turno 7: OP18-027+OP18-034 (15%, vince 67%); turno 9: OP18-027+OP18-034 (16%, vince 74%); turno 11: OP18-027 (12%, vince 53%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: EB02-017 (43%, vince 63%); turno 3: niente (26%, vince 52%); turno 5: OP18-027 (9%, vince 48%); turno 7: OP18-027+OP18-034+OP18-061 (12%, vince 82%); turno 9: OP18-118 (11%, vince 36%); turno 11: OP18-118 (11%, vince 41%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 3: EB02-017+OP18-061 (14%, vince 56%); turno 5: OP18-027+OP18-061 (8%, vince 58%); turno 7: OP18-034+OP18-072 (11%, vince 39%); turno 9: EB02-035+OP18-034 (7%, vince 67%); turno 11: EB02-061 (10%, vince 71%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Vai secondo. EB02-035 in mano sembra vincere la partita (+27 da primo), ma cambiare mano per cercarlo ne perde 7: tieni le mani buone anche senza. Gioca come oggi: OP18-061 o EB02-017 per cercare, poi OP18-034 che porta un secondo corpo. Correre solo sul Leader non aiuta (−4, non decisa)."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: OP18-061 (54%, vince 70%); turno 4: PRB02-005 (29%, vince 72%); turno 6: EB02-035+OP18-034 (40%, vince 78%); turno 8: OP18-027+OP18-034 (16%, vince 81%); turno 10: OP18-027 (16%, vince 68%); turno 12: EB02-061 (16%, vince 57%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB02-017 (21%, vince 67%); turno 4: niente (15%, vince 62%); turno 6: OP18-027+OP18-034 (13%, vince 66%); turno 8: EB02-035+OP18-034 (9%, vince 70%); turno 10: OP18-118 (10%, vince 59%); turno 12: OP18-118 (15%, vince 65%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: niente (16%, vince 58%); turno 4: OP18-031 (12%, vince 53%); turno 6: OP18-034+OP18-072 (10%, vince 54%); turno 8: OP18-034+OP18-072 (5%, vince 54%); turno 10: EB02-061 (7%, vince 72%); turno 12: OP18-027 (14%, vince 47%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": "Vai secondo. EB02-035 in mano sembra vincere la partita (+27 da primo), ma cambiare mano per cercarlo ne perde 7: tieni le mani buone anche senza. Gioca come oggi: OP18-061 o EB02-017 per cercare, poi OP18-034 che porta un secondo corpo. Correre solo sul Leader non aiuta (−4, non decisa)."
+ },
+ "tried": [
+  {
+   "name": "sanji-pudding",
+   "n": 400,
+   "changed": 82,
+   "diff": -5.5,
+   "low": -10.5,
+   "high": -0.5,
+   "p": 0.0327,
+   "why": "EB02-035 al terzo turno (costo 5, 7000) valeva +27 in mano da primo: cercarlo e tenere solo mani con lui o OP18-027"
+  },
+  {
+   "name": "mano-sanji",
+   "n": 400,
+   "changed": 76,
+   "diff": -7.2,
+   "low": -12.5,
+   "high": -2.0,
+   "p": 0.00694,
+   "why": "Solo mano e ricerche, per separarle dalla curva"
+  },
+  {
+   "name": "curva-27",
+   "n": 400,
+   "changed": 69,
+   "diff": -1.2,
+   "low": -5.0,
+   "high": 2.5,
+   "p": 0.508,
+   "why": "OP18-027 rialza 2 DON!! e OP18-034 porta un altro corpo: due Personaggi per turno, uno in più dei due che OP18-064 può fermare"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -4.0,
+   "low": -8.7,
+   "high": 0.7,
+   "p": 0.0938,
+   "why": "I suoi Personaggi tornano dal cimitero e fanno pescare il Leader: batterli non serve, meglio le Vite"
+  },
+  {
+   "name": "squalo",
+   "n": 400,
+   "changed": 18,
+   "diff": -0.5,
+   "low": -2.5,
+   "high": 1.5,
+   "p": 0.618,
+   "why": "OP18-076 presto: +1000 a Leader e due Personaggi annulla un attacco da 6000 per turno"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 37,
+   "diff": -1.0,
+   "low": -3.5,
+   "high": 1.5,
+   "p": 0.433,
+   "why": "Il Leader pesca con gli stage e OP09-078: tenere la mano per i counter da 3000 dopo OP18-119"
+  },
+  {
+   "name": "cerca-EB02-035-primo",
+   "n": 400,
+   "changed": 26,
+   "diff": -0.2,
+   "low": -3.5,
+   "high": 3.0,
+   "p": 0.882,
+   "why": "EB02-035 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP18-027-primo",
+   "n": 400,
+   "changed": 42,
+   "diff": -2.2,
+   "low": -6.2,
+   "high": 1.7,
+   "p": 0.264,
+   "why": "OP18-027 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-EB02-035-secondo",
+   "n": 400,
+   "changed": 28,
+   "diff": -1.0,
+   "low": -3.7,
+   "high": 1.7,
+   "p": 0.466,
+   "why": "EB02-035 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "cerca-EB02-035-primo",
+    -0.2
+   ],
+   [
+    "squalo",
+    -0.5
+   ],
+   [
+    "prendi",
+    -1.0
+   ],
+   [
+    "cerca-EB02-035-secondo",
+    -1.0
+   ],
+   [
+    "curva-27",
+    -1.2
+   ],
+   [
+    "cerca-OP18-027-primo",
+    -2.2
+   ],
+   [
+    "corsa",
+    -4.0
+   ],
+   [
+    "sanji-pudding",
+    -5.5
+   ],
+   [
+    "mano-sanji",
+    -7.2
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "cerca-OP18-084-secondo",
+   "mine": [
+    [
+     "squalo",
+     0.2
+    ],
+    [
+     "prendi",
+     -0.8
+    ],
+    [
+     "cerca-EB02-035-primo",
+     -1.8
+    ]
+   ]
+  },
+  "best2": "squalo",
+  "final": "squalo"
+ },
+ "confirm": {
+  "name": "squalo",
+  "against": "cercatori",
+  "n": 1000,
+  "changed": 13,
+  "diff": 0.2,
+  "low": -0.8,
+  "high": 1.2,
+  "p": 0.706
+ },
+ "lists": [],
+ "state": "conferma",
+ "seeds": {
+  "base/OP18-021/OP18-060": "2a63c1531649",
+  "prova/OP18-021/OP18-060": "bbb51815a97d",
+  "cardini/OP18-021/OP18-060": "40356d42e6ad",
+  "giro2/OP18-021/OP18-060": "b0c6f1eae120",
+  "risposta/OP18-021/OP18-060": "89e4d5dd5625"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

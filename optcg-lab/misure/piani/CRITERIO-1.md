@@ -22,3 +22,5 @@ Poi, finita la C: giri 2 e 3 contro il piano dell'avversario, conferma contro l'
 - **Dado**: dalle stesse 1.000 partite, primo contro secondo a parità di mescolata, con tutti e due i piani in gioco. Se l'intervallo al 95% contiene lo zero si scrive "è uguale".
 
 **Nota, 01:55 UTC.** `imbloccabile` (OP17-039 contro OP18-060) non ha cambiato nessuna delle 400 partite: gli Eventi usati dalla mano sono mosse di un altro tipo, che `put:` non vedeva. Non è un giudizio sulla strategia. Corretto in `tactics.ts` prima di giocare gli altri due candidati con Eventi (`gamma-knife`, `drago-gelo`); `imbloccabile` si riprova nel giro 2 della fase G.
+
+**Nota, 03:35 UTC, prima di giocare la fase G.** Il dado con i due piani è una cosa sola per incrocio, ma le conferme G sono due (una per mazzo, 1.000 partite ciascuna, stessi due piani in campo). Si usano insieme, 2.000 partite, così le due schede danno la stessa risposta. Se l'intervallo al 95% contiene lo zero: "è uguale".
