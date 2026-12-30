@@ -275,6 +275,54 @@ Due difetti di `review.ts`: guardava solo fino alla fine del turno, e dopo la mo
 
 Limiti del riferimento, noti prima: le partite le gioca la rete da entrambe le parti, e la rete non ha un buon piano di curva. Usa anche la stessa idea della nuova analisi, il migliore di due seguiti, quindi non è un giudice del tutto indipendente. Delle partite vere, il turno 10 del 29 dicembre era già stato guardato in una prova con 40 posizioni prima di finire il codice; niente è stato scelto in base a quello.
 
+**Risultato della prima versione: superato** (seme e9bad995edaa46a5, 14 partite, 138 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 71 | 33 |
+| Nel riferimento non costano niente | 32 (45%) | 7 (21%) |
+| Di queste, con la mossa giocata sicuramente migliore | 3 | 0 |
+| Costo vero medio di una segnalazione | 2,4 ±0,6 punti | 8,1 ±1,0 |
+| Costo vero totale trovato | 170 | 268 |
+| Errori apposta che costano davvero (7) trovati | 6 | 6 |
+| Errori sicuri nel riferimento (31) trovati | 21 | 18 |
+
+- Solo sulle sei partite vere: senza costo 16 su 35 contro 4 su 12; errori sicuri (12) trovati 9 contro 7. La nuova segnala molto meno, e qualche errore vero lo perde.
+- **Turno 10 del 29 dicembre.** Costo nel riferimento: mossa 144 −2,0 ±8,3; mossa 158 −8,0 ±6,9; mossa 159 −1,5 ±7,1. Nessuna delle tre è un errore dimostrato, e alla 158 la mossa giocata è migliore dell'alternativa. La nuova analisi non ne segnala nessuna. Che il turno fosse il migliore in assoluto resta non dimostrato.
+
+**Seconda versione.** Guardando un errore apposta perso (18,5 punti) è emerso un difetto: l'alternativa si sceglieva guardando 2 turni e si misurava a 3, e così veniva scelta quella sbagliata. Ora si sceglie allo stesso orizzonte, in due giri. Il codice è cambiato, quindi si rimisura: **stesso criterio**, 8 partite simulate nuove, seme estratto al momento, una volta sola, sul ramo unito a quello comune.
+
+**Risultato della seconda versione: superato** (seme db5a4541a6e4cf2e, 8 partite simulate, 79 scelte rigiudicate).
+
+| | Vecchia | Nuova |
+|---|---|---|
+| Segnalazioni ricontrollate | 41 | 20 |
+| Nel riferimento non costano niente | 17 (41%) | 0 |
+| Costo vero medio di una segnalazione | 9,8 ±0,8 punti | 21,1 ±1,4 |
+| Costo vero totale trovato | 402 | 422 |
+| Errori apposta che costano davvero (8) trovati | 7 | 8 |
+| Errori sicuri nel riferimento (17) trovati | 13 | 14 |
+
+- Zero su 20 non vuol dire mai: con 20 casi la quota vera può arrivare a circa il 14%. E qui gli errori sono grossi, messi apposta: nelle partite vere sono più piccoli e più difficili da vedere. La seconda versione non è stata rimisurata sulle partite vere.
+
+**Tempi nel browser** (stesse pagine, stesse regole, 4 processori; "uno solo" imita un telefono lento, un telefono vero non è stato provato).
+
+| Partita | | Vecchia | Nuova |
+|---|---|---|---|
+| Normale, 225 mosse | primo risultato / fine | 163 / 163 s | 456 / 581 s |
+| Lunga, 371 mosse | primo risultato / fine | 422 / 493 s | 278 / 1343 s |
+| Normale, un processore solo | primo risultato / fine | 452 / 452 s | 1334 / 1745 s |
+
+- Le verifiche a fine partita hanno un tempo massimo, quindi un apparecchio lento prova meno posizioni: nella partita normale un errore da 1,3 punti (110) è segnalato con 4 processori e non con uno. Sugli errori piccoli il verdetto può cambiare da un apparecchio all'altro.
+- **Turno 10 con la seconda versione:** 144, 158 e 159 non segnalate. In tutta la partita: 298, 46, 51 e 208, contro 11 della vecchia.
+
+**Il cacciatore di errori** (`hunt.ts`, primo giro sulla maratona, blocco 1, seme caccia-c506a067). 19 partite in 49 minuti su 3 processori, 225 scelte sospette guardate a 3 turni, 42 rigiudicate a fine partita in 256 posizioni nuove.
+- 7 errori con l'intervallo tutto sopra lo zero, da 3 a 39 punti; 5 volte il bot aveva ragione a non giocare la preferita della rete. Circa 9 errori e 6 conferme l'ora con 3 processori.
+- Per tipo, errori e conferme insieme: 6 difese, 2 giocate, 1 effetto, 1 attacco, 1 ordine, 1 fine turno. Troppo pochi per dire che uno si ripete: nessuna regola scritta.
+- Con 42 prove e intervalli al 95%, circa una delle 12 può essere fortuna. Le continuazioni le gioca la rete, che non ha un piano di curva: stesso limite dell'analisi.
+- Mulligan esclusi: nella maratona la mano era vuota. Le 135 partite della parte 1 si rigiocano uguali con le regole `3c2b58`.
+- Le correzioni sono in `fixes/`, `fixes.ts` le rigioca tutte (12 su 12). Le partite `held` (15%, scelte per nome) servono solo a misurare.
+
 ## Il sistema che impara (29 dicembre 2026, in corso)
 
 **Punto di partenza, semi di sviluppo.** La rete W contro la rete originale vince il 75,2% ±4,4 sui dieci Leader principali (400 partite) e il 63,3% ±2,1 sugli altri 98 (1.200 partite): fuori dai dieci ha imparato molto meno. Misure fatte prima della correzione delle liste di OP13-001 e OP18-060.
