@@ -68,6 +68,7 @@ def changed(cards, delta):
     out = dict(cards)
     for c, k in delta.items(): out[c] = out.get(c, 0) + k
     return {c: k for c, k in out.items() if k > 0} if all(v >= 0 for v in out.values()) else None
+LIVE = "--live" in sys.argv # matches at their hour, for a reader who watches: the bots keep their own hours too
 AHEAD = 0 # by how much the time of the world runs ahead of the real one, since the reader skipped to the end of a marathon: every hour written in the documents is the world's
 def rome(ms):
     """The hour of the day in Italy, with minutes, without needing the time zone files."""
@@ -89,6 +90,8 @@ class World:
     # who is around
     def online(self, b, t):
         if self.event and self.event["start"] <= t < self.event["end"]: return True # a marathon: nobody misses it
+        if not LIVE: # as fast as the computer the hour means nothing: about one in three, new names every hour of world, and whoever has just arrived always
+            return b["games"] < 20 or random.Random(f"{b['id']}/{int(t // HOUR)}").random() < 0.3
         r = random.Random(f"{b['id']}/{int((t - AHEAD + HOUR) // DAY)}"); h = rome(t)
         for a, z in b["hours"]:
             a += r.uniform(-0.5, 0.5); z += r.uniform(-0.5, 0.5); z += 24 if z <= a else 0

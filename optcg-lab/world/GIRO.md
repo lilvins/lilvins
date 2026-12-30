@@ -2,6 +2,8 @@
 
 Il mondo va avanti un giro alla volta, **alla velocità del computer** (richiesta dell'utente, 30 dicembre 2026: "non ha senso che rallentiamo tutto per avere il mondo vivo… che sia sempre in tempo reale, così non dobbiamo aspettare"). Appena un giro è caricato, tutte le sue partite sono finite per chi guarda: punti già contati, partite come replay. `tick.py next` lo fa da solo spostando l'ora del mondo (`leaps` in `DATI.md`); non c'è più margine da tenere e saltare un giro non rompe niente.
 
+Gli orari dei bot non contano più, così gioca chiunque a qualunque ora: a ogni ora di mondo ne tocca circa uno su tre, estratto a caso, e chi ha meno di 20 partite gioca sempre. Con `--live` gli orari tornano (anche per `talk`).
+
 **Mondo in diretta**, solo quando l'utente lo chiede: `next … --live` scrive le partite a orario, come prima. Allora serve margine: 1 ora e mezza scritta in anticipo e un giro ogni ora.
 
 Dal 29 dicembre 2026 sera tutti i bot giocano al massimo: le partite che si vedono sul sito le gioca il bot che pianifica il turno (`PILOT` in `tick.py`), le prove veloci la sola rete. Una partita costa circa 43 secondi di processore, un'ora di mondo circa mezz'ora su 4 processori: durante il giro la macchina deve essere libera.
