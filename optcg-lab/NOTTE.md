@@ -69,3 +69,5 @@ Il quadro: più modi non aiutano, un giudice migliore in media non aiuta, difend
 | insieme B | difesa + `look=4` + mondi, a 16 modi | contro lo sparring di stamattina, 400 partite |
 
 **Scelta del bot per l'esame**: fra A e B quello con la percentuale più alta; a pari merito (meno di un punto) quello che calcola meno. `beta=20` si aggiunge se la sua prova dà almeno il 51%. Se nessuno dei due arriva al 51% l'esame non si gioca stanotte e si scrive perché. La prova `insieme` con l'occhio, già partita, finisce come controllo e non sceglie niente.
+
+**Piani, stato alle 05:35 UTC.** 65 conferme consegnate su circa 90. Corrette tutte insieme (Benjamini-Hochberg al 5%) ne passa una sola, e il suo piano **peggiora** (OP18-060 contro OP17-039, −4,8). Nessun piano in positivo regge: il migliore, `curva-gloriosa` di OP17-039 contro ST10-002, dà +5,5 (1,8–9,2) con p 0,004, e servirebbe 0,0015. Se resta così, per il criterio scritto in PIANI-MATCHUP.md il bot dell'esame gioca senza piani per incrocio, e il guadagno può venire solo dal pianificatore.
