@@ -513,7 +513,7 @@
     }
    },
    {
-    "say": "with both in hand and fewer than 10 DON!! Giant does not give DON!! back",
+    "say": "with both in hand and fewer than 10 DON!! OP09-078 would put the combo off by a turn (its cost is DON!! -2): not while a hit can be taken",
     "source": "user",
     "when": {
      "leader": "ST10-002",
@@ -525,10 +525,10 @@
      "don": {
       "max": 9
      },
-     "life": 1
+     "life": 2
     },
     "lean": {
-     "use:OP09-078": -8
+     "cast:OP09-078": -18
     }
    },
    {
