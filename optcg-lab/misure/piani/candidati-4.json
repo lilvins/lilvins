@@ -365,6 +365,138 @@
       }
      }
     ]
+   },
+   "cerca EB05-021 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca OP09-048 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP09-048, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "keep": [
+       "OP09-048"
+      ],
+      "lean": {
+       "take:OP09-048": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP09-048": 9
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca OP09-048 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP09-048, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "keep": [
+       "OP09-048"
+      ],
+      "lean": {
+       "take:OP09-048": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP09-048": 9
+      }
+     }
+    ]
    }
   },
   "OP18-021": {
@@ -729,6 +861,138 @@
       "lean": {
        "board": 4,
        "face": -2.0
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca OP09-048 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP09-048, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "keep": [
+       "OP09-048"
+      ],
+      "lean": {
+       "take:OP09-048": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP09-048": 9
+      }
+     }
+    ]
+   },
+   "cerca ST25-003 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for ST25-003, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "keep": [
+       "ST25-003"
+      ],
+      "lean": {
+       "take:ST25-003": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:ST25-003": 9
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 9
       }
      }
     ]
@@ -1099,6 +1363,171 @@
       }
      }
     ]
+   },
+   "cerca EB05-021 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca OP09-048 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP09-048, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "keep": [
+       "OP09-048"
+      ],
+      "lean": {
+       "take:OP09-048": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP09-048": 9
+      }
+     }
+    ]
+   },
+   "cerca ST25-003 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for ST25-003, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": false
+      },
+      "keep": [
+       "ST25-003"
+      ],
+      "lean": {
+       "take:ST25-003": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST25-003": 9
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca OP09-048 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP09-048, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": true
+      },
+      "keep": [
+       "OP09-048"
+      ],
+      "lean": {
+       "take:OP09-048": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP09-048": 9
+      }
+     }
+    ]
    }
   },
   "OP15-058": {
@@ -1466,6 +1895,138 @@
       }
      }
     ]
+   },
+   "cerca EB05-021 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP15-058",
+       "second": false
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca ST25-003 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for ST25-003, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP15-058",
+       "second": false
+      },
+      "keep": [
+       "ST25-003"
+      ],
+      "lean": {
+       "take:ST25-003": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST25-003": 9
+      }
+     }
+    ]
+   },
+   "cerca OP16-056 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP16-056, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP15-058",
+       "second": true
+      },
+      "keep": [
+       "OP16-056"
+      ],
+      "lean": {
+       "take:OP16-056": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-047 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-047, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP15-058",
+       "second": true
+      },
+      "keep": [
+       "OP18-047"
+      ],
+      "lean": {
+       "take:OP18-047": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-047": 9
+      }
+     }
+    ]
    }
   },
   "OP18-060": {
@@ -1830,6 +2391,138 @@
       },
       "lean": {
        "guard": -5
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-060",
+       "second": false
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca OP09-056 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP09-056, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-060",
+       "second": false
+      },
+      "keep": [
+       "OP09-056"
+      ],
+      "lean": {
+       "take:OP09-056": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP09-056": 9
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca OP16-056 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP16-056, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-060",
+       "second": true
+      },
+      "keep": [
+       "OP16-056"
+      ],
+      "lean": {
+       "take:OP16-056": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-056": 9
       }
      }
     ]
@@ -2201,6 +2894,39 @@
       }
      }
     ]
+   },
+   "cerca EB05-021 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
    }
   },
   "OP14-001": {
@@ -2564,6 +3290,105 @@
       },
       "lean": {
        "guard": 4
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP14-001",
+       "second": false
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP14-001",
+       "second": true
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca OP09-057 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP09-057, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP14-001",
+       "second": true
+      },
+      "keep": [
+       "OP09-057"
+      ],
+      "lean": {
+       "take:OP09-057": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP09-057": 9
       }
      }
     ]
@@ -2931,6 +3756,171 @@
       "lean": {
        "face": 4,
        "board": -4
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca EB05-021 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca OP09-048 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP09-048, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "OP09-048"
+      ],
+      "lean": {
+       "take:OP09-048": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP09-048": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-053 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-053, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "OP18-053"
+      ],
+      "lean": {
+       "take:OP18-053": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-053": 9
+      }
+     }
+    ]
+   },
+   "cerca OP16-056 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP16-056, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "keep": [
+       "OP16-056"
+      ],
+      "lean": {
+       "take:OP16-056": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 9
       }
      }
     ]
@@ -3302,6 +4292,138 @@
       }
      }
     ]
+   },
+   "cerca EB05-021 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-021, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-079",
+       "second": false
+      },
+      "keep": [
+       "EB05-021"
+      ],
+      "lean": {
+       "take:EB05-021": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 9
+      }
+     }
+    ]
+   },
+   "cerca ST25-003 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for ST25-003, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-079",
+       "second": false
+      },
+      "keep": [
+       "ST25-003"
+      ],
+      "lean": {
+       "take:ST25-003": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:ST25-003": 9
+      }
+     }
+    ]
+   },
+   "cerca OP09-056 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP09-056, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-079",
+       "second": false
+      },
+      "keep": [
+       "OP09-056"
+      ],
+      "lean": {
+       "take:OP09-056": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP09-056": 9
+      }
+     }
+    ]
+   },
+   "cerca ST25-003 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for ST25-003, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-079",
+       "second": true
+      },
+      "keep": [
+       "ST25-003"
+      ],
+      "lean": {
+       "take:ST25-003": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST25-003": 9
+      }
+     }
+    ]
    }
   }
  },
@@ -3587,6 +4709,138 @@
       }
      }
     ]
+   },
+   "cerca OP17-049 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP17-049, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP17-049"
+      ],
+      "lean": {
+       "take:OP17-049": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 9
+      }
+     }
+    ]
+   },
+   "cerca OP17-048 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP17-048, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP17-048"
+      ],
+      "lean": {
+       "take:OP17-048": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   },
+   "cerca OP17-054 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP17-054, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP17-054"
+      ],
+      "lean": {
+       "take:OP17-054": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-054": 9
+      }
+     }
+    ]
+   },
+   "cerca OP17-044 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP17-044, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP17-044"
+      ],
+      "lean": {
+       "take:OP17-044": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-044": 9
+      }
+     }
+    ]
    }
   }
  },
@@ -3839,6 +5093,171 @@
       },
       "lean": {
        "guard": 4
+      }
+     }
+    ]
+   },
+   "cerca EB02-035 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB02-035, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "EB02-035"
+      ],
+      "lean": {
+       "take:EB02-035": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB02-035": 9
+      }
+     }
+    ]
+   },
+   "cerca PRB02-005 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for PRB02-005, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "PRB02-005"
+      ],
+      "lean": {
+       "take:PRB02-005": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-034 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-034, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP18-034"
+      ],
+      "lean": {
+       "take:OP18-034": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 9
+      }
+     }
+    ]
+   },
+   "cerca EB02-035 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB02-035, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "EB02-035"
+      ],
+      "lean": {
+       "take:EB02-035": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB02-035": 9
+      }
+     }
+    ]
+   },
+   "cerca OP15-078 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP15-078, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP15-078"
+      ],
+      "lean": {
+       "take:OP15-078": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-078": 9
       }
      }
     ]
@@ -4174,6 +5593,105 @@
       "lean": {
        "face": 4,
        "board": -4
+      }
+     }
+    ]
+   },
+   "cerca EB04-007 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB04-007, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "EB04-007"
+      ],
+      "lean": {
+       "take:EB04-007": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   },
+   "cerca P-107 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for P-107, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "P-107"
+      ],
+      "lean": {
+       "take:P-107": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 9
+      }
+     }
+    ]
+   },
+   "cerca EB01-061 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB01-061, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "EB01-061"
+      ],
+      "lean": {
+       "take:EB01-061": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 9
       }
      }
     ]
@@ -4593,6 +6111,72 @@
       }
      }
     ]
+   },
+   "cerca OP15-071 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP15-071, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP15-071"
+      ],
+      "lean": {
+       "take:OP15-071": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-071": 9
+      }
+     }
+    ]
+   },
+   "cerca OP15-118 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP15-118, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP15-118"
+      ],
+      "lean": {
+       "take:OP15-118": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 9
+      }
+     }
+    ]
    }
   }
  },
@@ -4978,6 +6562,138 @@
       }
      }
     ]
+   },
+   "cerca OP18-084 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-084, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP18-084"
+      ],
+      "lean": {
+       "take:OP18-084": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-084": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-119 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-119, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP18-119"
+      ],
+      "lean": {
+       "take:OP18-119": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-093 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-093, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP18-093"
+      ],
+      "lean": {
+       "take:OP18-093": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-093": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-097 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-097, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP18-097"
+      ],
+      "lean": {
+       "take:OP18-097": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-097": 9
+      }
+     }
+    ]
    }
   }
  },
@@ -5289,6 +7005,270 @@
       }
      }
     ]
+   },
+   "cerca OP13-027 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP13-027, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP13-027"
+      ],
+      "lean": {
+       "take:OP13-027": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP13-027": 9
+      }
+     }
+    ]
+   },
+   "cerca ST31-005 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for ST31-005, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "ST31-005"
+      ],
+      "lean": {
+       "take:ST31-005": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:ST31-005": 9
+      }
+     }
+    ]
+   },
+   "cerca OP12-037 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP12-037, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP12-037"
+      ],
+      "lean": {
+       "take:OP12-037": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP12-037": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-034 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-034, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP18-034"
+      ],
+      "lean": {
+       "take:OP18-034": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 9
+      }
+     }
+    ]
+   },
+   "cerca OP13-027 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP13-027, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP13-027"
+      ],
+      "lean": {
+       "take:OP13-027": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP13-027": 9
+      }
+     }
+    ]
+   },
+   "cerca ST31-005 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for ST31-005, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "ST31-005"
+      ],
+      "lean": {
+       "take:ST31-005": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST31-005": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-034 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-034, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP18-034"
+      ],
+      "lean": {
+       "take:OP18-034": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-031 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-031, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP18-031"
+      ],
+      "lean": {
+       "take:OP18-031": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 9
+      }
+     }
+    ]
    }
   }
  },
@@ -5593,6 +7573,204 @@
       },
       "lean": {
        "guard": 4
+      }
+     }
+    ]
+   },
+   "cerca EB05-001 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-001, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "EB05-001"
+      ],
+      "lean": {
+       "take:EB05-001": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 9
+      }
+     }
+    ]
+   },
+   "cerca OP14-002 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP14-002, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP14-002"
+      ],
+      "lean": {
+       "take:OP14-002": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP14-002": 9
+      }
+     }
+    ]
+   },
+   "cerca EB05-001 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-001, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "EB05-001"
+      ],
+      "lean": {
+       "take:EB05-001": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 9
+      }
+     }
+    ]
+   },
+   "cerca OP14-013 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP14-013, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP14-013"
+      ],
+      "lean": {
+       "take:OP14-013": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-013": 9
+      }
+     }
+    ]
+   },
+   "cerca OP14-002 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP14-002, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP14-002"
+      ],
+      "lean": {
+       "take:OP14-002": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP14-002": 9
+      }
+     }
+    ]
+   },
+   "cerca OP14-019 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP14-019, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP14-019"
+      ],
+      "lean": {
+       "take:OP14-019": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP14-019": 9
       }
      }
     ]
@@ -5930,6 +8108,72 @@
       }
      }
     ]
+   },
+   "cerca OP17-109 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP17-109, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP17-109"
+      ],
+      "lean": {
+       "take:OP17-109": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 9
+      }
+     }
+    ]
+   },
+   "cerca EB05-055 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for EB05-055, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "EB05-055"
+      ],
+      "lean": {
+       "take:EB05-055": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 9
+      }
+     }
+    ]
    }
   }
  },
@@ -6205,6 +8449,138 @@
       },
       "lean": {
        "guard": 4
+      }
+     }
+    ]
+   },
+   "cerca OP18-098 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-098, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP18-098"
+      ],
+      "lean": {
+       "take:OP18-098": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-098": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-099 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-099, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP18-099"
+      ],
+      "lean": {
+       "take:OP18-099": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 9
+      }
+     }
+    ]
+   },
+   "cerca OP17-109 da primo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP17-109, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP17-109"
+      ],
+      "lean": {
+       "take:OP17-109": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-109": 9
+      }
+     }
+    ]
+   },
+   "cerca OP18-100 da secondo": {
+    "why": "trovata da cardini.py: il suo arrivo sposta la partita",
+    "plan": [
+     {
+      "say": "look for OP18-100, the card that decides this pairing",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "keep": [
+       "OP18-100"
+      ],
+      "lean": {
+       "take:OP18-100": 9
+      }
+     },
+     {
+      "say": "and play it as soon as it can be",
+      "source": "cardini",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 9
       }
      }
     ]

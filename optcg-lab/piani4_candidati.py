@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """piani4_candidati.py: the plans of the nine Buggy pairings (both sides) the world chat wants to try, each with the reason written before its trial; writes misure/piani/candidati-4.json. Turns in `first` and `second` are the player's own turns: 3 is turn 5 going first and turn 6 going second."""
-import json, os
+import json, os, sys
 out = os.path.dirname(os.path.abspath(__file__)) + "/misure/piani/candidati-4.json"; C = {}
 W = (12, 9, 6, 4)
 def plan(h, f, name, why, first={}, second={}, keep=None, keep1=None, keep2=None, take=(), more=()):
@@ -82,5 +82,15 @@ plan(h, f, "pudding", "OP17-109 in mano valeva +12 da primo; al terzo turno 52% 
 plan(h, f, "blueno", "OP18-100 al terzo turno da secondo vinceva il 41%, OP18-103 il 21; poi OP17-112 a 10 DON!! con il 48", {2: ["OP17-109"], 3: ["OP17-109"], 4: ["OP18-099", "OP18-100"], 5: ["OP17-112", "OP16-119"]}, {2: ["OP17-109"], 3: ["OP18-100", "OP18-099"], 4: ["OP18-100", "OP16-119"], 5: ["OP17-112", "OP18-113"]}, take=["OP17-112"])
 plan(h, f, "carta-ignorata", "La rete non gioca mai OP18-105: giocarla quando si puo'", more=[({"turnMin": 5}, {"put:OP18-105": 14})])
 take(h, f, "Le mie Vite sono Trigger che rimuovono fino a costo 8: conviene farsele prendere presto"); clean(h, f, "Buggy ricostruisce con fatica dopo EB05-021: togliere corpi"); guard(h, f, "Con le Vite rimesse la partita lunga e' sua")
+# The cards that decide each pairing, found by cardini.py from the base games alone (phase G): one candidate a card.
+import glob, subprocess, tempfile
+def hinges():
+    here = os.path.dirname(os.path.abspath(__file__))
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run([sys.executable, here + "/cardini.py", *sorted(glob.glob(here + "/misure/piani/OP09-042_*.base.jsonl.gz")), "--plans", d + "/c.json"], check=True, stdout=subprocess.DEVNULL)
+        for k, e in json.load(open(d + "/c.json")).items():
+            w = e[0]["when"]; h, f = w["leader"], w["foe"]
+            if f in C.get(h, {}): C[h][f][k.split(":")[0]] = {"why": "trovata da cardini.py: il suo arrivo sposta la partita", "plan": e}
 if __name__ == "__main__":
+    hinges()
     json.dump(C, open(out, "w"), ensure_ascii=False, indent=1); print(sum(len(v) for v in C.values()), "plans,", sum(len(x) for v in C.values() for x in v.values()), "candidates", {f"{h}/{f}": len(x) for h, v in C.items() for f, x in v.items() if len(x) != 6})
