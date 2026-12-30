@@ -100,3 +100,13 @@ def weighed():
     left = lambda r: any(k in r["say"] for k in ("10-cost Luffy", "Robin", "then the DON!! of the Leader", "everybody attacks first"))
     return free([r for r in new_plan() if not left(r)])
 if __name__ == "__main__": json.dump({"piano-pesato": {"plan": weighed()}}, open(os.path.splitext(os.path.abspath(__file__))[0] + ".pesato.json", "w"), indent=1, ensure_ascii=False)
+# from the user: the combo is the base of the deck. The first thing to ask in every turn, and from the turn before, is when it can come down; the curve is for the turns in which it cannot. Whether everybody attacks before it stays a risk to weigh
+GIANT = "OP09-078"
+def combo_first():
+    both, ready = {"hand": [NIKA, ROBIN]}, {"hand": [NIKA, ROBIN], "foeDon": 7, "don": {"min": 10}, "active": {"min": 10}}
+    return weighed() + [t("half of the combo in hand: a searcher takes the other half, Robin", {"hand": [NIKA], "lacks": [ROBIN]}, {"take:" + ROBIN: 22}), t("half of the combo in hand: a searcher takes the other half, the 10-cost Luffy", {"hand": [ROBIN], "lacks": [NIKA]}, {"take:" + NIKA: 22}),
+        t("with both in hand Robin is not a counter, unless there is no Life left", dict(both, life=1), {"burn:" + ROBIN: -14}), t("with both in hand and fewer than 10 DON!! Giant does not give DON!! back", dict(both, don={"max": 9}, life=1), {"use:" + GIANT: -8}),
+        t("the combo can come down: nothing else is paid for", ready, {"put:" + NIKA: 6}, save=dict(card=NIKA, don=10, by=40)), t("the combo, at the latest when nobody can attack any more", dict(ready, canAttack=False), {"put:" + NIKA: 60}),
+        t("the DON!! of the Leader waits for the combo", dict(both, foeDon=7, don={"min": 10}), {"act:" + LEAD: -60}), t("after the 10-cost Luffy, the DON!! of the Leader", {"hand": [ROBIN], "don": {"max": 0}}, {"act:" + LEAD: 30}), t("then Robin at once, before an attack lets Franky give DON!! back", {"hand": [ROBIN], "don": {"min": 1, "max": 4, "behind": 6}}, {"put:" + ROBIN: 34}),
+        t("no 10-cost Luffy while Franky is on 6 DON!! or fewer and has more than 2 Life: Robin would do nothing", {"foeLife": 3, "foeDonMax": 6}, {"put:" + NIKA: -16})]
+if __name__ == "__main__": json.dump({"combo-prima": {"plan": combo_first()}}, open(os.path.splitext(os.path.abspath(__file__))[0] + ".combo-prima.json", "w"), indent=1, ensure_ascii=False)
