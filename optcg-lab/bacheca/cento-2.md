@@ -12,3 +12,4 @@
 - 17:58 giudice Spritz 2/7 finito: 16 partite su 16, 780 righe, 0 errori; misure/spritz/judge-2.jsonl.gz. Riprende lontano-5.
 - 18:19 lontano-5 2/7 finita: 64 righe (tutte), 0 errori; giocata in tre riprese, durata non misurata (memoria, poi pausa per Spritz).
 - 19:58 turno-1 parti 4-7/16 finite (rete G): 3300 partite l'una, 0 errori, 26 minuti; misure/turno/turno-1-{4..7}.jsonl.gz.
+- 21:44 lontano-esame 1/6: 208 partite (tutte quelle assegnate), 0 errori, 56 minuti, rete G; misure/notte/lontano-esame-1.jsonl.gz.
