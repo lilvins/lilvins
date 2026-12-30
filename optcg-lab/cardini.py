@@ -3,14 +3,16 @@
 For each deck, going first and second: cards whose arrival (in the opening hand kept, or in play by one of its first four turns) moves its win rate, with how often they arrive now. The average of a pairing hides them: a card that decides the games it is in, but comes in 3 of 10, looks like nothing.
 The die: what the choice of going first becomes against a player who looks for the other deck's hinge card. Where it turns over, the average of today says the wrong thing: it has to be measured again with THEIRS (starve.ts).
 A card played early in games that were won may only be a good draw, so these are candidates: --plans writes for each hinge a plan that looks for it (keep, take, put), ready for starve.ts. Corrected for the number of cards looked at (Benjamini-Hochberg, 5%)."""
-import json, sys, gzip, math, collections
+import json, sys, gzip, math, collections, os
 A = sys.argv[1:]; opt = lambda n, d=None: A[A.index(n) + 1] if n in A else d; NAMES = ("--of", "--vs", "--top", "--plans")
 files = [x for i, x in enumerate(A) if x not in NAMES and (i == 0 or A[i - 1] not in NAMES)]; of, vs, top, out = opt("--of"), opt("--vs"), int(opt("--top", "4")), opt("--plans")
+FIELD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "field.json"))); L = collections.defaultdict(list) # (deck, other) -> (deck first?, won, the other's list)
 S = collections.defaultdict(list) # (deck, other, first?) -> (won, hand, turns)
 for f in files:
     for l in (gzip.open if f.endswith("gz") else open)(f, "rt"):
         r = json.loads(l)
         if "error" in r or "o" not in r: continue
+        if "l" in r: L[r["h"], r["f"]].append((r["first"], r["w"], FIELD[r["f"]][r["l"][1]][1])); L[r["f"], r["h"]].append((not r["first"], 1 - r["w"], FIELD[r["h"]][r["l"][0]][1]))
         S[r["h"], r["f"], r["first"]].append((r["w"], r["o"][0] or [], r["c"][0])); S[r["f"], r["h"], not r["first"]].append((1 - r["w"], r["o"][1] or [], r["c"][1]))
 def gap(a, b):
     p, q = sum(a) / len(a), sum(b) / len(b); s = math.sqrt(p * (1 - p) / len(a) + q * (1 - q) / len(b) + 1e-9); return p, q, s, math.erfc(abs(p - q) / s / math.sqrt(2))
@@ -44,6 +46,14 @@ for (d, o) in sorted({k[:2] for k in S}):
         for x in H[first][:top]:
             t = [2 * i - (1 if first else 0) for i in ([x["how"]] if x["how"] != "hand" else [1, 4])]
             plans[f"cerca {x['card']} {'da primo' if first else 'da secondo'}: {d} contro {o}"] = [dict(say=f"look for {x['card']}, the card that decides this pairing", source="cardini", when=dict(leader=d, foe=o, second=not first), keep=[x["card"]], lean={f"take:{x['card']}": 9}), dict(say=f"and play it as soon as it can be", source="cardini", when=dict(leader=d, foe=o, second=not first, turnMax=max(t)), lean={f"put:{x['card']}": 9})]
+    # the lists: the average mixes lists that ask for opposite choices. Is the die another one against the lists that hold a card? A line only if it holds after looking at every card
+    G = L[d, o]; split = []
+    for c in sorted({c for *_, l in G for c in l}):
+        q = {(h, f): [w for f2, w, l in G if f2 == f and (c in l) == h] for h in (True, False) for f in (True, False)}
+        if min(map(len, q.values())) < 60: continue
+        m = {k: sum(v) / len(v) for k, v in q.items()}; a, b = m[True, True] - m[True, False], m[False, True] - m[False, False]; s = math.sqrt(sum(m[k] * (1 - m[k]) / len(v) for k, v in q.items()) + 1e-9); split.append((math.erfc(abs(a - b) / s / math.sqrt(2)), c, a, b, 1.96 * s, len(q[True, True]) + len(q[True, False])))
+    split.sort(); cut = max((i for i, x in enumerate(split) if x[0] <= .05 * (i + 1) / len(split)), default=-1)
+    for p, c, a, b, s, k in split[:cut + 1] or split[:1]: print(f"  LISTE: contro le liste di {o} con {c} ({k} partite) cominciare vale {100 * a:+.0f} punti, contro quelle senza {100 * b:+.0f} (differenza {100 * (a - b):+.0f} ±{100 * s:.0f})" + ("" if cut >= 0 else ", la più grande, ma può essere caso"))
     # the die: what the choice becomes if the other deck finds its hinge card half as often again, as somebody who looks for it does
     print(f"  dado oggi: {100 * (W[True] - W[False]):+.0f} punti a cominciare")
     for first in (True, False):
