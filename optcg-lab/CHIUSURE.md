@@ -22,3 +22,21 @@ Non basta una regola su Linlin: sulle prime 28 scelte con l'avversario a 1 o 2 V
 - Stesso turno, stesse mescolate, bot del mondo contro bot corretto; poi la rete gioca fino in fondo.
 - **Entra se** la differenza di partite vinte su tutte e 400 ha l'intervallo al 95% tutto sopra lo zero. Si guarda una volta sola, a 400. Le due metà si riportano a parte, senza decidere su quelle.
 - Se passa: controllo su partite intere nuove prima di proporla per il mondo, dove il pianificatore è comune a tutti.
+
+## Esito (30 dicembre 2026, 20:32 UTC): non passa, resta spenta
+
+400 partite, contate una volta sola, 0 errori. In 41 non c'era nessun turno con una chiusura possibile, quindi i turni confrontati sono 359 (`arc/contro/chiusure.jsonl`). Le ultime 21 posizioni le hanno giocate quattro processi invece di uno: stessi semi, stesso risultato dove si sovrappongono.
+
+| | turni | bot del mondo | bot corretto | differenza |
+|---|---|---|---|---|
+| **partite vinte, tutte** (decide questa) | 359 | 76,6% | 76,6% | **0,0** (−1,3 / +1,3), 3 meglio e 3 peggio |
+| partite vinte, Spritz | 162 | 76,5% | 76,5% | 0,0 (−2,4 / +2,4) |
+| partite vinte, altri Leader | 197 | 76,6% | 76,6% | 0,0 (−1,4 / +1,4) |
+| chiuse nel turno stesso, tutte | 359 | 25,1% | 30,6% | +5,6 (+3,2 / +7,9), 20 meglio e 0 peggio |
+
+- La correzione trova le chiusure, ma quasi sempre in partite che si vincevano lo stesso un turno dopo. Un guadagno sopra 1,3 punti a turno di questi è escluso.
+- Costa circa nove volte il tempo in quei turni (55 secondi contro 6).
+- Limite: dopo il turno provato gioca la rete da sola, dalle due parti.
+- Le partite intere previste in caso di successo non si giocano.
+
+**Il caso di Linlin con le altre correzioni che esistono già** (mossa 201, solo per capire, non è una prova): `effect=4` e `effect=4,late=6` si prendono la Vita per sé 4 volte su 4; `turns=2`, `3` e `5` (la prova "guarda troppo vicino" della chat principale) 12 su 12. `turns=2,kill=48,branch=12` toglie la Vita all'avversario e attacca il Leader 2 volte su 4. Guardare più avanti quindi non basta: serve anche provare le risposte agli effetti.
