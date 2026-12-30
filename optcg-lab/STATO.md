@@ -464,3 +464,7 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - **Online dalle 00:58 UTC del 30 dicembre** (`sparring.html` costruito da `c0c2455`, le altre pagine da `85dffb9`; le modifiche fra i due, per lo sparring, sono opzioni spente).
 - Prove: 7 partite vere su 7 come registrate; regola 1 su 1.825 posizioni, zero dipendenze; partita intera nella pagina, zero errori. Prima prova dell'analisi: due controlli falliti sulla partita 21, che non ha errori chiari e quindi niente da mostrare a metà; rifatta sulla 10, tutti passati.
 - Tempi con altre prove in corso sulla stessa macchina: 10 minuti, 16 e 22; primo errore a schermo dopo 1-5 minuti.
+
+## Le carte che decidono, trovate da sole (30 dicembre 2026)
+
+`cardini.py`, `THEIRS` e `liste.ts`: come i bot arrivano ai piani senza che li suggerisca l'utente (`PIANI-MATCHUP.md`, fase G). Alla cieca, su Buggy contro Franky, il metodo trova il Luffy da 4 e, fatto cercare a Franky, il dado passa da −0,2 ±6,0 a −11,4 ±5,9: Buggy deve andare seconda. È un incrocio solo e la risposta era già nota: sugli altri 44 il metodo è da provare. Poi il modello nuovo e la sfida 100 contro 100 (`SFIDA-MODELLI.md`).

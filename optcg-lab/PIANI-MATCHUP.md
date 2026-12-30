@@ -69,7 +69,7 @@ Tre chat, 12 incroci ciascuna (24 piani), da A a D. La principale fa E, F, il ve
 
 Richiesta dell'utente: "cerca di capire come far arrivare a quel livello tutti i bot, non solo quando intervengo io".
 
-**Che cosa mancava.** Buggy contro Franky: la media dice che il dado non conta (−0,2 ±5,4). Dentro la media, se Buggy comincia e Franky mette PRB02-005 al secondo turno Buggy vince l'11%, altrimenti il 48%; se Buggy va seconda, 37%. La carta arriva nel 30% delle partite perché la rete non la cerca, e proprio al 30% i due casi si pareggiano. Un giocatore la cerca. Due difetti del metodo, validi per ogni incrocio: la media nasconde le carte che decidono, e l'avversario non ha un piano.
+**Che cosa mancava** (la terza causa, le liste, è spiegata sotto). Buggy contro Franky: la media dice che il dado non conta (−0,2 ±5,4). Dentro la media, se Buggy comincia e Franky mette PRB02-005 al secondo turno Buggy vince l'11%, altrimenti il 48%; se Buggy va seconda, 37%. La carta arriva nel 30% delle partite perché la rete non la cerca, e proprio al 30% i due casi si pareggiano. Un giocatore la cerca. Due difetti del metodo, validi per ogni incrocio: la media nasconde le carte che decidono, e l'avversario non ha un piano.
 
 1. **Le carte che decidono.** `python3 cardini.py FILE.base.jsonl.gz [--plans OUT.json]`: per ogni mazzo, da primo e da secondo, le carte il cui arrivo sposta la partita, quante volte arrivano, e come cambia il dado se l'altro le cerca. Corretto per il numero di carte guardate. Provato alla cieca su Buggy contro Franky: trova da solo PRB02-005 (Franky, 89% contro 52%) ed EB05-021 (Buggy, 55% contro 13%). Con `--plans` scrive un candidato per ogni carta: cercarla, prenderla, giocarla. **Vale per entrambi i mazzi**: chi la possiede la cerca, l'altro sceglie il dado e il gioco sapendo che arriva.
 2. **Risposta a risposta.** `THEIRS=PIANO.json ./run.sh starve.ts …`: l'avversario gioca il suo piano in tutte le partite, con e senza il nostro. Giro 1: contro nessun piano (è la fase C). Giro 2: i tre migliori di ogni mazzo contro il migliore dell'altro. Giro 3: di nuovo, se il migliore è cambiato. Al massimo tre giri, 400 partite a candidato, mescolate nuove a ogni giro.
@@ -78,3 +78,18 @@ Richiesta dell'utente: "cerca di capire come far arrivare a quel livello tutti i
 5. **Alla rete.** I piani confermati entrano nelle partite di allenamento, da tutte e due le parti: così la rete impara a cercare le carte e ad aspettarsele, anche con mazzi mai studiati. È un esperimento, si misura come gli altri (chat dello studio).
 
 Limite: una carta giocata presto nelle partite vinte può essere solo una buona pescata. `cardini.py` propone, decide la prova con le stesse mescolate.
+
+### Prova del metodo su Buggy contro Franky (30 dicembre 2026)
+
+| Buggy vince | da primo | da secondo | cominciare vale |
+|---|---|---|---|
+| Fase A, nessun piano (1.000) | 37,0% | 37,2% | −0,2 ±6,0 |
+| Franky col piano scritto da `cardini.py`, `THEIRS` (1.000 nuove, seme `risposta-…`) | 31,2% | 42,6% | **−11,4 ±5,9** |
+| `world.ts`, Franky senza piano (600 coppie nuove, metà con la nostra lista) | 24,7% | 33,5% | **−8,8**, da −13,8 a −3,9 |
+| `world.ts`, Franky che cerca PRB02-005 (600 coppie nuove) | 21,8% | 33,5% | **−11,7**, da −16,5 a −6,8 |
+
+Torna quello che era già confermato il 29 dicembre (−11,0). Il Franky senza piano in `world.ts` dà già −8,8: fra le due prove senza piano la differenza sono soprattutto **le liste**. Un terzo dei Franky da torneo non ha PRB02-005, e nella fase A contro quelli cominciare vale +7,5 ±10,5, contro gli altri −4,3 ±6,9. Presi da soli questi due numeri non sono una prova. Il margine degli ultimi due piani fra loro (3 punti) può essere caso.
+
+- `liste.ts FILE SEME OUT`: aggiunge a ogni partita già giocata quale lista usavano i due mazzi (`l`); quelle nuove lo scrivono da sole. `cardini.py` allora dice se il dado cambia con le liste.
+- Da scrivere in ogni scheda: contro quali liste vale il piano, se una carta che decide manca in più del 15% delle liste dell'avversario.
+- Limite: un piano che cerca una carta scarta mani anche quando la lista non la contiene. Un piano per un bot va dato solo se la sua lista ha la carta.
