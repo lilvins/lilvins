@@ -10,3 +10,4 @@ ESAME, parti 6 e 7 di 12 (rete W, seme `esame`; codice uguale al ramo comune 787
 - parte 6: `misure/notte/esame-6.jsonl.gz`, 96 righe su 96, errori 0, scored a 1398324, b 612480 (4 processi su 4); 07:12–07:41 UTC, tentativi 1 (ultimo PAR=10)
 - parte 7: `misure/notte/esame-7.jsonl.gz`, 96 righe su 96, errori 0, scored a 1351417, b 591475 (4 processi su 4); 07:41–08:06 UTC, tentativi 1 (ultimo PAR=10)
 - contro il bot del mondo, parte 3/7: `misure/notte/esame-mondo-3.jsonl.gz`, 112 righe su 112, errori 0 (rigiocate 0), scored a 1603360, b 422413 (4 righe scored); 08:22–08:52 UTC, tentativi 1 (ultimo PAR=10)
+- piani al livello massimo, parte 3 di 7: `misure/notte/piani-max-3.jsonl.gz`, 144 righe su 144, errori 0 (rigiocate 0); 09:19–09:56 UTC, tentativi 1
