@@ -217,3 +217,27 @@ Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!"
 - Entra se la media è almeno +1 punto, la soglia chiesta dall'utente ("1% in più è comunque meglio di niente"). È "dimostrato" solo se tutto l'intervallo al 95% è sopra zero; se no si scrive che non lo è.
 - Sotto +1 resta fuori. Con 1.000 partite l'intervallo è largo circa 4 punti per parte.
 - Se entra, vale per tutti i bot con Franky OP18-021 e per lo sparring.
+
+## Il pianificatore guarda troppo vicino (30 dicembre 2026, 15:30 UTC, scritto prima di giocare)
+
+**Il caso.** Franky, turno 2: la rete da sola mette Shark Submerge OP18-076 (89%), il pianificatore la cambia in Mini-Merry OP18-078, con la rete W come con la G. `why-plan.ts`, 48 posizioni immaginate, Merry meno Shark in punti di vittoria previsti:
+
+| voto dato | differenza |
+|---|---|
+| a fine del proprio turno (com'è oggi) | +5,1 (4,4 / 5,9) |
+| dopo la risposta avversaria | −0,1 (−1,0 / 0,8) |
+| 3 turni avanti | +1,5 (−0,6 / 3,7) |
+| 4 turni avanti | +2,6 (0,4 / 4,8) |
+| 6 turni avanti | +4,2 (1,0 / 7,4) |
+
+Il vantaggio visto a fine turno non regge la risposta avversaria. Quasi metà (2,3 punti) viene dai DON!! che Mini-Merry sparge a fine turno su carte che non attaccano più: non servono a niente e tornano indietro, ma alla rete piacciono. **Attenzione**: più avanti Merry torna davanti, quindi che Shark sia la mossa giusta non è dimostrato. Lo misura `fork.ts` con partite intere.
+
+**La regola dell'utente**: il bot non valuta mai solo dentro un turno, guarda anche 3, 4, 5 turni avanti; meglio più lento che più scarso. Il calcolo in più non è quindi un motivo per scartare.
+
+**Le correzioni** (`plan.ts`): `calm=1`, il voto si chiede coi DON!! già ripresi dalle carte di chi ha finito il turno; `turns=N`, ogni modo di giocare il turno si giudica N turni avanti.
+
+**Sviluppo**: `turns=2`, `3` e `5` (scritto prima con `calm=1`, poi tolto, vedi sotto), contro il pilota di adesso (`ways=16,second=3,third=6,worlds=4`), rete G su entrambi, 400 partite l'uno, seme `lontano-28fa39785f2c`, in sette parti (`misure/notte/lontano-N.spec.json`).
+**Esame**: solo quello con la percentuale più alta, se arriva almeno al 51%, 1.200 partite nuove, seme in `semi.json` (`lontano-esame`). Si adotta dal 51%, come ha deciso l'utente; è dimostrato solo con tutto l'intervallo sopra il 50%. Se nessuno arriva al 51% non si adotta niente e si scrive.
+**Prima**: `tilt.ts`, 800 partite della sola rete. Se il voto coi DON!! ripresi sbaglia più di quello di adesso (errore quadratico medio sull'esito), `calm` esce.
+
+**`calm` esce subito (15:35 UTC, nessuna partita della prova giocata).** Fermata a 65 partite, 422 posizioni: l'errore sale di 0,025 (0,005 / 0,044). L'ipotesi era sbagliata: quei DON!! dicono alla rete qualcosa di vero, in media. Sulla posizione di partenza `calm` da solo sceglie ancora Merry 10 volte su 10; `turns=2`, con e senza `calm`, sceglie Shark 10 su 10. Si prova quindi solo `turns=2`, `3` e `5`.
