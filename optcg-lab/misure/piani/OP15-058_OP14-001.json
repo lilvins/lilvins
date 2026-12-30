@@ -1,0 +1,726 @@
+{
+ "hero": "OP15-058",
+ "foe": "OP14-001",
+ "base": {
+  "n": 1000,
+  "win": 34.2,
+  "first": 49.2,
+  "second": 19.2
+ },
+ "start": {
+  "go": "first",
+  "diff": 20.9,
+  "low": 17.0,
+  "high": 24.8,
+  "n": 2000,
+  "win": 33.5,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": 30.0,
+   "low": 24.9,
+   "high": 35.1
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP15-066, OP15-067; vale meno con OP15-075",
+  "second": "nessuna carta si stacca dalle altre: tieni come oggi"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP12-071 (40%) → OP15-067 (12%) → OP15-118 (37%) → OP15-118 (42%) → OP15-118 (22%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "Un piccolo a turno, OP15-118 al terzo, poi il secondo. T1: OP12-071 o OP15-066 → T3: OP15-067 o OP15-061 → T5: OP15-118 → T7: OP15-118 → T9: OP10-067 o OP15-118",
+    "plan": [
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-066": 9,
+       "put:OP15-061": 6
+      }
+     },
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP10-067": 12,
+       "put:OP15-118": 9
+      }
+     }
+    ],
+    "diff": -1.0,
+    "low": -4.9,
+    "high": 2.9,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "OP12-071",
+     40,
+     50
+    ],
+    [
+     "OP15-061",
+     21,
+     51
+    ],
+    [
+     "OP15-066",
+     15,
+     59
+    ]
+   ],
+   [
+    [
+     "OP15-067",
+     12,
+     53
+    ],
+    [
+     "niente",
+     10,
+     35
+    ],
+    [
+     "OP15-061",
+     7,
+     51
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     37,
+     61
+    ],
+    [
+     "OP15-061 + OP15-118",
+     11,
+     43
+    ],
+    [
+     "OP15-067 + OP15-118",
+     10,
+     42
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     42,
+     60
+    ],
+    [
+     "OP15-067 + OP15-118",
+     7,
+     24
+    ],
+    [
+     "OP15-061 + OP15-118",
+     7,
+     39
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     22,
+     57
+    ],
+    [
+     "ST10-010",
+     12,
+     56
+    ],
+    [
+     "OP12-063",
+     6,
+     57
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP12-071 + OP15-061 (16%) → niente (11%) → OP15-118 (22%) → OP15-118 (16%) → OP09-072 (7%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "Un piccolo a turno, OP15-118 al terzo, poi il secondo. T2: OP12-071 o OP15-061 → T4: OP15-067 o OP15-071 → T6: OP15-118 → T8: OP15-118 o ST10-010 → T10: OP10-067 o OP12-063",
+    "plan": [
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-071": 9
+      }
+     },
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:ST10-010": 9
+      }
+     },
+     {
+      "say": "Un piccolo a turno, 15-118 al terzo, poi il secondo",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP10-067": 12,
+       "put:OP12-063": 9
+      }
+     }
+    ],
+    "diff": 0.0,
+    "low": -3.4,
+    "high": 3.4,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "OP12-071 + OP15-061",
+     16,
+     28
+    ],
+    [
+     "OP12-071 + OP15-066",
+     10,
+     14
+    ],
+    [
+     "niente",
+     9,
+     13
+    ]
+   ],
+   [
+    [
+     "niente",
+     11,
+     15
+    ],
+    [
+     "OP15-067",
+     7,
+     28
+    ],
+    [
+     "OP15-071",
+     7,
+     26
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     22,
+     25
+    ],
+    [
+     "OP15-067 + OP15-118",
+     16,
+     16
+    ],
+    [
+     "OP15-061 + OP15-118",
+     15,
+     26
+    ]
+   ],
+   [
+    [
+     "OP15-118",
+     16,
+     32
+    ],
+    [
+     "OP12-071 + OP15-118",
+     9,
+     26
+    ],
+    [
+     "OP15-067 + OP15-118",
+     7,
+     23
+    ]
+   ],
+   [
+    [
+     "OP09-072",
+     7,
+     33
+    ],
+    [
+     "OP15-118",
+     7,
+     48
+    ],
+    [
+     "OP09-072 + OP12-071",
+     6,
+     10
+    ]
+   ]
+  ]
+ },
+ "plan": null,
+ "against": [
+  null,
+  null
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "Prima i piccoli che pescano e attaccano subito, poi OP15-118 che Law non toglie",
+   "say": "Un piccolo a turno, OP15-118 al terzo, poi il secondo",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -3.2,
+   "high": 2.2,
+   "p": 0.71559,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -4.9,
+    "high": 2.9,
+    "p": 0.61774
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -3.4,
+    "high": 3.4,
+    "p": 1.0
+   },
+   "entered": "OP12-071@1 46/46; OP15-066@1 16/12; OP15-061@1 22/26; OP15-067@3 46/56; OP15-061@3 59/57; OP15-118@5 59/60; OP15-118@7 57/54; OP10-067@9 23/12; OP15-118@9 41/24; OP12-071@2 47/47; OP15-061@2 52/50; OP15-067@4 55/49; OP15-071@4 11/18; OP15-118@6 70/70; OP15-118@8 47/37; ST10-010@8 27/16; OP10-067@10 32/14; OP12-063@10 29/21",
+   "valid": true
+  },
+  {
+   "name": "tuono",
+   "round": "prova",
+   "why": "OP15-075 fa K.O. fino a 3000: i corpi di Law sono stampati a 2000, ogni evento è una carta tolta per un DON!!",
+   "say": "OP15-075 appena c'è un bersaglio",
+   "against": null,
+   "n": 400,
+   "diff": -2.2,
+   "low": -5.9,
+   "high": 1.4,
+   "p": 0.23274,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -7.9,
+    "high": 4.9,
+    "p": 0.64797
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -8.0,
+    "high": 2.0,
+    "p": 0.23886
+   },
+   "entered": "OP15-075@3- 0/0",
+   "valid": true
+  },
+  {
+   "name": "sei-non-dieci",
+   "round": "prova",
+   "why": "Sopra i 10000 di OP15-118 Law gioca OP17-005 a 6 DON!!: se entra un turno dopo, Law gioca una carta in meno",
+   "say": "OP15-118 solo dal turno 7",
+   "against": null,
+   "n": 400,
+   "diff": 0.0,
+   "low": -4.2,
+   "high": 4.2,
+   "p": 1.0,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -5.8,
+    "high": 6.8,
+    "p": 0.8762
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -6.3,
+    "high": 5.3,
+    "p": 0.8661
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "eventi-in-difesa",
+   "round": "prova",
+   "why": "Law fa molti attacchi medi: gli eventi valgono +2000 l'uno",
+   "say": "Tieni OP15-074 e OP15-076 come counter",
+   "against": null,
+   "n": 400,
+   "diff": -2.0,
+   "low": -6.6,
+   "high": 2.6,
+   "p": 0.39409,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -7.0,
+    "high": 8.0,
+    "p": 0.89667
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -10.3,
+    "high": 1.3,
+    "p": 0.12693
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "OP15-118 al terzo turno o chi pesca",
+   "say": "Da primo tieni solo mani con una fra OP15-118 OP15-067 OP15-066; da secondo con una fra OP15-118 OP15-067 OP12-071",
+   "against": null,
+   "n": 400,
+   "diff": -1.8,
+   "low": -5.0,
+   "high": 1.5,
+   "p": 0.29661,
+   "first": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -7.4,
+    "high": 3.4,
+    "p": 0.46573
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -5.0,
+    "high": 2.0,
+    "p": 0.40574
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Le partite vinte finiscono al turno 11-12, quelle perse al 13-14",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -4.8,
+   "low": -9.3,
+   "high": -0.2,
+   "p": 0.04004,
+   "first": {
+    "n": 200,
+    "diff": -6.0,
+    "low": -13.2,
+    "high": 1.2,
+    "p": 0.10103
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -9.9,
+    "high": 2.9,
+    "p": 0.28558
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "Senza due corpi in campo Law non può scambiare la potenza",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": -4.5,
+   "low": -8.0,
+   "high": -1.0,
+   "p": 0.01142,
+   "first": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -10.2,
+    "high": 0.2,
+    "p": 0.05715
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -9.0,
+    "high": 1.0,
+    "p": 0.11532
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP15-118-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 22%, senza il 8%, e oggi arriva solo nel 80% delle partite",
+   "say": "Da secondo cerca OP15-118 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 1.0,
+   "low": -1.0,
+   "high": 3.0,
+   "p": 0.31731,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 2.0,
+    "low": -1.9,
+    "high": 5.9,
+    "p": 0.31731
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "sei-non-dieci",
+   "round": "giro2",
+   "why": "Sopra i 10000 di OP15-118 Law gioca OP17-005 a 6 DON!!: se entra un turno dopo, Law gioca una carta in meno",
+   "against": [
+    "difendi",
+    "senza-14-002"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -1.5,
+   "low": -5.7,
+   "high": 2.7,
+   "p": 0.47978
+  },
+  {
+   "name": "cerca-OP15-118-secondo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 4 vince il 22%, senza il 8%, e oggi arriva solo nel 80% delle partite",
+   "against": [
+    "difendi",
+    "senza-14-002"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -1.0,
+   "low": -4.3,
+   "high": 2.3,
+   "p": 0.55567
+  },
+  {
+   "name": "eventi-in-difesa",
+   "round": "giro2",
+   "why": "Law fa molti attacchi medi: gli eventi valgono +2000 l'uno",
+   "against": [
+    "difendi",
+    "senza-14-002"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -4.5,
+   "low": -9.3,
+   "high": 0.3,
+   "p": 0.06822
+  },
+  {
+   "name": "sei-non-dieci",
+   "round": "giro3",
+   "why": "Sopra i 10000 di OP15-118 Law gioca OP17-005 a 6 DON!!: se entra un turno dopo, Law gioca una carta in meno",
+   "against": [
+    null,
+    "senza-14-002"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.2,
+   "low": -6.0,
+   "high": 1.5,
+   "p": 0.2411
+  },
+  {
+   "name": "cerca-OP15-118-secondo",
+   "round": "giro3",
+   "why": "in campo entro il suo turno 4 vince il 22%, senza il 8%, e oggi arriva solo nel 80% delle partite",
+   "against": [
+    null,
+    "senza-14-002"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 0.0,
+   "low": -3.2,
+   "high": 3.2,
+   "p": 1.0
+  },
+  {
+   "name": "eventi-in-difesa",
+   "round": "giro3",
+   "why": "Law fa molti attacchi medi: gli eventi valgono +2000 l'uno",
+   "against": [
+    null,
+    "senza-14-002"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -4.5,
+   "low": -9.7,
+   "high": 0.7,
+   "p": 0.09107
+  }
+ ],
+ "confirm": null,
+ "state": "descrizione",
+ "seeds": {
+  "prova": "p3-prova-5564e603bbd8",
+  "giro2": "p3-giro2-52b0a902af37",
+  "giro3": "p3-giro3-3c560bde7344",
+  "conferma": "p3-conferma-0180ff311dda",
+  "base": "p3-base-9b637439cf94"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}

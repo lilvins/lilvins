@@ -1,0 +1,989 @@
+{
+ "hero": "OP13-001",
+ "foe": "OP18-021",
+ "base": {
+  "n": 1000,
+  "win": 54.7,
+  "first": 51.4,
+  "second": 58.0
+ },
+ "start": {
+  "go": "second",
+  "diff": -4.6,
+  "low": -8.5,
+  "high": -0.7,
+  "n": 2000,
+  "win": 54.6,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": -6.6,
+   "low": -12.3,
+   "high": -0.9
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con ST31-005; vale meno con OP18-118",
+  "second": "nessuna carta si stacca dalle altre: tieni come oggi; vale meno con OP18-118"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: ST31-005 (53%) → niente (21%) → OP13-027 (47%) → OP13-027 + OP18-034 (39%) → EB04-007 (50%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "ST31-004 appena ci sono 7 DON!!. T5: OP13-027 → T7: ST31-004 o OP18-034 → T9: ST31-004 o EB04-007",
+    "plan": [
+     {
+      "say": "ST31-004 appena ci sono 7 DON!!",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12
+      }
+     },
+     {
+      "say": "ST31-004 appena ci sono 7 DON!!",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST31-004": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "ST31-004 appena ci sono 7 DON!!",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:ST31-004": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "diff": -1.5,
+    "low": -5.0,
+    "high": 2.0,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "ST31-005 e chi cerca, OP13-027, OP18-034, EB04-007. T1: ST31-005 o EB02-017 → T3: ST31-005 o OP01-016 → T5: OP13-027 o OP18-031 → T7: OP18-034 o EB04-007 → T9: EB04-007 o OP18-118",
+    "plan": [
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:EB02-017": 9,
+       "put:OP01-016": 6
+      }
+     },
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB02-017": 6
+      }
+     },
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ],
+    "diff": -5.0,
+    "low": -10.3,
+    "high": 0.3,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "ST31-005",
+     53,
+     57
+    ],
+    [
+     "EB02-017",
+     20,
+     52
+    ],
+    [
+     "OP01-016",
+     13,
+     52
+    ]
+   ],
+   [
+    [
+     "niente",
+     21,
+     42
+    ],
+    [
+     "OP01-016",
+     15,
+     56
+    ],
+    [
+     "ST31-005",
+     13,
+     57
+    ]
+   ],
+   [
+    [
+     "OP13-027",
+     47,
+     63
+    ],
+    [
+     "OP18-031",
+     18,
+     39
+    ],
+    [
+     "niente",
+     10,
+     38
+    ]
+   ],
+   [
+    [
+     "OP13-027 + OP18-034",
+     39,
+     57
+    ],
+    [
+     "EB04-007",
+     23,
+     47
+    ],
+    [
+     "OP13-027",
+     16,
+     52
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     50,
+     53
+    ],
+    [
+     "OP18-118",
+     24,
+     45
+    ],
+    [
+     "ST31-004",
+     5,
+     72
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: EB02-017 + ST31-005 (33%) → OP18-031 (52%) → OP13-027 + OP18-034 (46%) → EB04-007 (53%) → EB04-007 (46%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "ST31-004 appena ci sono 7 DON!!. T6: OP18-034 o OP13-027 → T8: ST31-004 o EB04-007",
+    "plan": [
+     {
+      "say": "ST31-004 appena ci sono 7 DON!!",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "ST31-004 appena ci sono 7 DON!!",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST31-004": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "diff": -2.0,
+    "low": -5.7,
+    "high": 1.7,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "ST31-005 e chi cerca, OP13-027, OP18-034, EB04-007. T2: ST31-005 o OP01-016 → T4: OP18-031 o OP01-016 → T6: OP18-034 o OP13-027 → T8: EB04-007 → T10: EB04-007 o OP18-118",
+    "plan": [
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB02-017": 6
+      }
+     },
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "ST31-005 e chi cerca, 13-027, 18-034, EB04-007",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ],
+    "diff": -8.5,
+    "low": -14.0,
+    "high": -3.0,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: attacca più spesso i Personaggi girati. Perché: franky rialza i Personaggi con gli stage: senza Personaggi gli stage non servono",
+  "today": [
+   [
+    [
+     "EB02-017 + ST31-005",
+     33,
+     58
+    ],
+    [
+     "OP01-016 + ST31-005",
+     24,
+     67
+    ],
+    [
+     "ST31-005",
+     9,
+     74
+    ]
+   ],
+   [
+    [
+     "OP18-031",
+     52,
+     59
+    ],
+    [
+     "niente",
+     13,
+     55
+    ],
+    [
+     "ST31-005",
+     11,
+     60
+    ]
+   ],
+   [
+    [
+     "OP13-027 + OP18-034",
+     46,
+     66
+    ],
+    [
+     "OP13-027",
+     29,
+     48
+    ],
+    [
+     "OP13-027 + ST31-005",
+     6,
+     47
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     53,
+     58
+    ],
+    [
+     "OP13-027 + OP18-034",
+     10,
+     71
+    ],
+    [
+     "OP13-027",
+     9,
+     61
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     46,
+     68
+    ],
+    [
+     "OP18-118",
+     27,
+     52
+    ],
+    [
+     "OP18-118 + ST31-005",
+     6,
+     46
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "Attacca più spesso i Personaggi girati",
+   "source": "piani-3",
+   "when": {
+    "leader": "OP13-001",
+    "foe": "OP18-021",
+    "second": true
+   },
+   "lean": {
+    "board": 3
+   }
+  }
+ ],
+ "against": [
+  null,
+  null
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "OP13-027 rialza 3 DON!! nel turno in cui entra: si sviluppa e si difende insieme",
+   "say": "ST31-005 e chi cerca, OP13-027, OP18-034, EB04-007",
+   "against": null,
+   "n": 400,
+   "diff": -6.8,
+   "low": -10.5,
+   "high": -3.0,
+   "p": 0.00038,
+   "first": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -10.3,
+    "high": 0.3,
+    "p": 0.06628
+   },
+   "second": {
+    "n": 200,
+    "diff": -8.5,
+    "low": -14.0,
+    "high": -3.0,
+    "p": 0.00254
+   },
+   "entered": "ST31-005@1 45/45; EB02-017@1 24/24; OP01-016@1 16/16; ST31-005@3 31/40; OP01-016@3 44/33; EB02-017@3 31/32; OP13-027@5 65/64; OP18-031@5 22/19; OP18-034@7 57/49; EB04-007@7 36/17; EB04-007@9 53/58; OP18-118@9 29/28; ST31-005@2 57/67; OP01-016@2 45/38; EB02-017@2 33/46; OP18-031@4 62/49; OP01-016@4 16/12; OP18-034@6 66/64; OP13-027@6 90/92; EB04-007@8 78/57; EB04-007@10 43/52; OP18-118@10 41/35",
+   "valid": true
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "ST31-004 toglie 1000 per ogni carta in campo e può attaccare subito: contro corpi da 6000-7000 fa posto e colpisce",
+   "say": "ST31-004 appena ci sono 7 DON!!",
+   "against": null,
+   "n": 400,
+   "diff": -1.8,
+   "low": -4.3,
+   "high": 0.8,
+   "p": 0.17704,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -5.0,
+    "high": 2.0,
+    "p": 0.40574
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -5.7,
+    "high": 1.7,
+    "p": 0.28488
+   },
+   "entered": "OP13-027@5 68/68; ST31-004@7 3/0; OP18-034@7 77/50; ST31-004@9 6/6; EB04-007@9 81/60; OP18-034@6 76/70; OP13-027@6 90/91; ST31-004@8 14/3; EB04-007@8 81/57",
+   "valid": true
+  },
+  {
+   "name": "nami-in-difesa",
+   "round": "prova",
+   "why": "OP14-031 gira due corpi e lascia 5 DON!! attivi: per questo Leader sono fino a +10000 in difesa",
+   "say": "Dal turno 7 gioca OP14-031 per finire il turno con 5 DON!! attivi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -4.9,
+   "high": -0.1,
+   "p": 0.03962,
+   "first": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -7.0,
+    "high": 0.0,
+    "p": 0.05057
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -4.8,
+    "high": 1.8,
+    "p": 0.36593
+   },
+   "entered": "OP14-031@7- 100/27",
+   "valid": true
+  },
+  {
+   "name": "senza-18-118",
+   "round": "prova",
+   "why": "Franky non ha un attaccante solo da fermare: ne ha tanti medi",
+   "say": "EB04-007 al posto di OP18-118",
+   "against": null,
+   "n": 400,
+   "diff": -1.0,
+   "low": -3.1,
+   "high": 1.1,
+   "p": 0.34591,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -3.4,
+    "high": 3.4,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -4.4,
+    "high": 0.4,
+    "p": 0.10103
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "ST31-005 cerca e poi dà un DON!! al Leader, che ne ha bisogno per difendersi",
+   "say": "Da primo tieni solo mani con una fra ST31-005 OP13-027; da secondo con una fra ST31-005 OP01-016 OP13-027",
+   "against": null,
+   "n": 400,
+   "diff": -1.2,
+   "low": -4.2,
+   "high": 1.7,
+   "p": 0.39836,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -5.5,
+    "high": 2.5,
+    "p": 0.46738
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -4.9,
+    "high": 2.9,
+    "p": 0.61774
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Franky ha 5000 di Leader e gli stage come counter solo se li tiene: attacchi continui glieli tolgono",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -6.5,
+   "high": 1.5,
+   "p": 0.2247,
+   "first": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -5.1,
+    "high": 6.1,
+    "p": 0.86214
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.5,
+    "low": -11.4,
+    "high": 0.4,
+    "p": 0.06894
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "Franky rialza i Personaggi con gli stage: senza Personaggi gli stage non servono",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": 2.5,
+   "low": -0.9,
+   "high": 5.9,
+   "p": 0.14781,
+   "first": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -4.0,
+    "high": 6.0,
+    "p": 0.6955
+   },
+   "second": {
+    "n": 200,
+    "diff": 4.0,
+    "low": -0.6,
+    "high": 8.6,
+    "p": 0.08656
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "prova",
+   "why": "Le prime Vite sono carte; i DON!! si tengono per i turni degli attacchi multipli",
+   "say": "Finché hai 3 o più Vite prendi i colpi e tieni la mano",
+   "against": null,
+   "n": 400,
+   "diff": -1.0,
+   "low": -4.9,
+   "high": 2.9,
+   "p": 0.61774,
+   "first": {
+    "n": 200,
+    "diff": 2.0,
+    "low": -3.9,
+    "high": 7.9,
+    "p": 0.50558
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -9.0,
+    "high": 1.0,
+    "p": 0.11532
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-ST31-005-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 56%, senza il 26%, e oggi arriva solo nel 86% delle partite",
+   "say": "Da primo cerca ST31-005 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -5.8,
+   "high": 0.8,
+   "p": 0.1392,
+   "first": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -11.6,
+    "high": 1.6,
+    "p": 0.1392
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP13-027-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 63%, senza il 37%, e oggi arriva solo nel 55% delle partite",
+   "say": "Da primo cerca OP13-027 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -1.2,
+   "low": -4.0,
+   "high": 1.5,
+   "p": 0.3694,
+   "first": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -8.0,
+    "high": 3.0,
+    "p": 0.3694
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-ST31-005-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 61%, senza il 36%, e oggi arriva solo nel 88% delle partite",
+   "say": "Da secondo cerca ST31-005 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -0.8,
+   "low": -4.0,
+   "high": 2.5,
+   "p": 0.65537,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -8.1,
+    "high": 5.1,
+    "p": 0.65537
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP18-034-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 66%, senza il 43%, e oggi arriva solo nel 64% delle partite",
+   "say": "Da secondo cerca OP18-034 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -3.2,
+   "low": -6.6,
+   "high": 0.1,
+   "p": 0.0563,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -6.5,
+    "low": -13.2,
+    "high": 0.2,
+    "p": 0.0563
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "giro2",
+   "why": "Le prime Vite sono carte; i DON!! si tengono per i turni degli attacchi multipli",
+   "against": [
+    null,
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.2,
+   "low": -6.1,
+   "high": 1.6,
+   "p": 0.24899
+  },
+  {
+   "name": "campo",
+   "round": "giro2",
+   "why": "Franky rialza i Personaggi con gli stage: senza Personaggi gli stage non servono",
+   "against": [
+    null,
+    "corri"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 3.0,
+   "low": -0.5,
+   "high": 6.5,
+   "p": 0.08893
+  },
+  {
+   "name": "campo",
+   "round": "giro2",
+   "why": "Franky rialza i Personaggi con gli stage: senza Personaggi gli stage non servono",
+   "against": [
+    null,
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.2,
+   "low": -3.9,
+   "high": 3.4,
+   "p": 0.89287
+  },
+  {
+   "name": "corri",
+   "round": "giro2",
+   "why": "Franky ha 5000 di Leader e gli stage come counter solo se li tiene: attacchi continui glieli tolgono",
+   "against": [
+    null,
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.0,
+   "low": -7.0,
+   "high": 3.0,
+   "p": 0.42851
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "giro3",
+   "why": "Le prime Vite sono carte; i DON!! si tengono per i turni degli attacchi multipli",
+   "against": [
+    null,
+    "cerca-EB02-035-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -1.5,
+   "low": -5.0,
+   "high": 2.0,
+   "p": 0.39631
+  },
+  {
+   "name": "campo",
+   "round": "giro3",
+   "why": "Franky rialza i Personaggi con gli stage: senza Personaggi gli stage non servono",
+   "against": [
+    null,
+    "cerca-EB02-035-secondo"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 0.5,
+   "low": -2.9,
+   "high": 3.9,
+   "p": 0.77308
+  },
+  {
+   "name": "campo",
+   "round": "giro3",
+   "why": "Franky rialza i Personaggi con gli stage: senza Personaggi gli stage non servono",
+   "against": [
+    null,
+    "cerca-EB02-035-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.8,
+   "low": -6.3,
+   "high": 0.8,
+   "p": 0.13018
+  },
+  {
+   "name": "corri",
+   "round": "giro3",
+   "why": "Franky ha 5000 di Leader e gli stage come counter solo se li tiene: attacchi continui glieli tolgono",
+   "against": [
+    null,
+    "cerca-EB02-035-secondo"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.5,
+   "low": -6.8,
+   "high": 1.8,
+   "p": 0.25735
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": null,
+   "second": "campo"
+  },
+  "n": 1000,
+  "diff": 0.2,
+  "low": -1.6,
+  "high": 2.0,
+  "p": 0.82742
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-9e0948e82941",
+  "giro2": "p3-giro2-7622206bee8c",
+  "giro3": "p3-giro3-b4224bed8910",
+  "conferma": "p3-conferma-b46cfd24af1d",
+  "base": "p3-base-ac46f94c0803"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}

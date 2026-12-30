@@ -1,0 +1,876 @@
+{
+ "hero": "OP18-079",
+ "foe": "ST10-002",
+ "base": {
+  "n": 1000,
+  "win": 92.4,
+  "first": 91.0,
+  "second": 93.8
+ },
+ "start": {
+  "go": "second",
+  "diff": -2.8,
+  "low": -4.9,
+  "high": -0.7,
+  "n": 2000,
+  "win": 93.4,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": -2.8,
+   "low": -5.9,
+   "high": 0.3
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con EB05-051",
+  "second": "tieni la mano con OP18-104"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: niente (79%) → OP17-109 (63%) → niente (43%) → OP18-099 (48%) → OP16-119 (36%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-099 al turno 7, OP18-103 al 6, OP16-119 prima di OP18-113. T3: OP17-109 → T5: EB05-051 o OP17-109 → T7: OP18-099 o OP18-103 → T9: OP16-119 o OP18-113",
+    "plan": [
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-051": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-103": 9
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ],
+    "diff": -1.5,
+    "low": -4.4,
+    "high": 1.4,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP17-109, OP18-100 o OP18-099, poi OP18-113, poi OP17-112. T3: OP17-109 → T5: OP17-109 o EB05-051 → T7: OP18-099 o OP18-100 → T9: OP18-113 o OP16-119 → T11: OP17-112",
+    "plan": [
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-100": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     }
+    ],
+    "diff": -2.5,
+    "low": -6.5,
+    "high": 1.5,
+    "n": 200,
+    "entered": false
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "niente",
+     79,
+     91
+    ],
+    [
+     "OP18-110",
+     14,
+     90
+    ],
+    [
+     "OP13-113",
+     4,
+     89
+    ]
+   ],
+   [
+    [
+     "OP17-109",
+     63,
+     93
+    ],
+    [
+     "niente",
+     35,
+     89
+    ],
+    [
+     "OP18-110",
+     2,
+     62
+    ]
+   ],
+   [
+    [
+     "niente",
+     43,
+     90
+    ],
+    [
+     "OP17-109",
+     35,
+     93
+    ],
+    [
+     "EB05-051",
+     14,
+     92
+    ]
+   ],
+   [
+    [
+     "OP18-099",
+     48,
+     92
+    ],
+    [
+     "OP18-100",
+     42,
+     92
+    ],
+    [
+     "OP17-109",
+     2,
+     78
+    ]
+   ],
+   [
+    [
+     "OP16-119",
+     36,
+     93
+    ],
+    [
+     "OP18-113",
+     21,
+     91
+    ],
+    [
+     "OP18-100",
+     11,
+     95
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: niente (100%) → OP17-109 (67%) → OP18-100 (72%) → OP16-119 (39%) → niente (44%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP18-099 al turno 7, OP18-103 al 6, OP16-119 prima di OP18-113. T4: OP17-109 → T6: OP18-103 o OP18-100 → T8: OP16-119 o OP18-113",
+    "plan": [
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-103": 12,
+       "put:OP18-100": 9
+      }
+     },
+     {
+      "say": "18-099 al turno 7, 18-103 al 6, 16-119 prima di 18-113",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ],
+    "diff": -3.0,
+    "low": -6.1,
+    "high": 0.1,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP17-109, OP18-100 o OP18-099, poi OP18-113, poi OP17-112. T4: OP17-109 o OP18-110 → T6: OP18-100 o OP18-103 → T8: OP18-113 o OP16-119 → T10: OP17-112",
+    "plan": [
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:OP18-110": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-103": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "17-109, 18-100 o 18-099, poi 18-113, poi 17-112",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     }
+    ],
+    "diff": -5.0,
+    "low": -8.6,
+    "high": -1.4,
+    "n": 200,
+    "entered": false
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: attacca il Leader più spesso. Perché: ST10 si gioca tutto sul turno 10: va chiusa prima",
+  "today": [
+   [
+    [
+     "niente",
+     100,
+     94
+    ]
+   ],
+   [
+    [
+     "OP17-109",
+     67,
+     93
+    ],
+    [
+     "niente",
+     24,
+     96
+    ],
+    [
+     "OP18-110",
+     3,
+     94
+    ]
+   ],
+   [
+    [
+     "OP18-100",
+     72,
+     95
+    ],
+    [
+     "OP17-109",
+     9,
+     98
+    ],
+    [
+     "OP18-103",
+     6,
+     90
+    ]
+   ],
+   [
+    [
+     "OP16-119",
+     39,
+     94
+    ],
+    [
+     "OP18-113",
+     26,
+     95
+    ],
+    [
+     "OP18-099",
+     13,
+     92
+    ]
+   ],
+   [
+    [
+     "niente",
+     44,
+     89
+    ],
+    [
+     "OP17-112",
+     30,
+     99
+    ],
+    [
+     "OP18-113",
+     6,
+     100
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "Attacca il Leader più spesso",
+   "source": "piani-3",
+   "when": {
+    "leader": "OP18-079",
+    "foe": "ST10-002",
+    "second": true
+   },
+   "lean": {
+    "face": 3
+   }
+  }
+ ],
+ "against": [
+  "difendi",
+  null
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "OP18-113 leva Vite senza attaccare: ST10 non ha tempo per il turno doppio",
+   "say": "OP17-109, OP18-100 o OP18-099, poi OP18-113, poi OP17-112",
+   "against": null,
+   "n": 400,
+   "diff": -3.8,
+   "low": -6.5,
+   "high": -1.0,
+   "p": 0.00804,
+   "first": {
+    "n": 200,
+    "diff": -2.5,
+    "low": -6.5,
+    "high": 1.5,
+    "p": 0.2247
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -8.6,
+    "high": -1.4,
+    "p": 0.00663
+   },
+   "entered": "OP17-109@3 69/68; OP17-109@5 36/36; EB05-051@5 20/19; OP18-099@7 36/50; OP18-100@7 22/39; OP18-113@9 49/25; OP16-119@9 33/38; OP17-112@11 45/49; OP17-109@4 57/76; OP18-110@4 26/6; OP18-100@6 55/69; OP18-103@6 17/7; OP18-113@8 51/29; OP16-119@8 35/45; OP17-112@10 21/22",
+   "valid": false
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "OP16-119 rimette la Vita che il turno doppio toglie",
+   "say": "OP18-099 al turno 7, OP18-103 al 6, OP16-119 prima di OP18-113",
+   "against": null,
+   "n": 400,
+   "diff": -2.2,
+   "low": -4.4,
+   "high": -0.1,
+   "p": 0.03735,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -4.4,
+    "high": 1.4,
+    "p": 0.31731
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -6.1,
+    "high": 0.1,
+    "p": 0.05615
+   },
+   "entered": "OP17-109@3 67/66; EB05-051@5 27/26; OP17-109@5 36/36; OP18-099@7 53/49; OP18-103@7 14/4; OP16-119@9 49/40; OP18-113@9 31/24; OP17-109@4 78/78; OP18-103@6 19/5; OP18-100@6 47/69; OP16-119@8 54/46; OP18-113@8 30/30",
+   "valid": true
+  },
+  {
+   "name": "tieni-17-114",
+   "round": "prova",
+   "why": "In campo è un 4000 per 8 DON!!; nelle Vite entra gratis, in mano è un counter",
+   "say": "Non giocare OP17-114 dalla mano",
+   "against": null,
+   "n": 400,
+   "diff": -3.8,
+   "low": -6.2,
+   "high": -1.3,
+   "p": 0.0022,
+   "first": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -8.3,
+    "high": -0.7,
+    "p": 0.01878
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -6.4,
+    "high": 0.4,
+    "p": 0.08172
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "OP17-109 cambia una carta con tre: è la mano intera",
+   "say": "Da primo tieni solo mani con una fra OP17-109 OP18-110; da secondo con una fra OP17-109 OP18-110 OP18-100",
+   "against": null,
+   "n": 400,
+   "diff": 1.0,
+   "low": -0.5,
+   "high": 2.5,
+   "p": 0.20522,
+   "first": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -1.4,
+    "high": 3.4,
+    "p": 0.41461
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -1.0,
+    "high": 3.0,
+    "p": 0.31731
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "buster-call",
+   "round": "prova",
+   "why": "OP18-117 lascia 5 corpi da 7000 e il campo nemico vuoto: costa tutte le Vite, quindi va fatta quando il turno dopo chiude",
+   "say": "OP18-117 dal turno 10, quando sei indietro sul tavolo",
+   "against": null,
+   "n": 400,
+   "diff": 0.0,
+   "low": -1.0,
+   "high": 1.0,
+   "p": 1.0,
+   "first": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -2.2,
+    "high": 1.2,
+    "p": 0.56435
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.5,
+    "low": -0.5,
+    "high": 1.5,
+    "p": 0.31731
+   },
+   "entered": "OP18-117@10- 0/0",
+   "valid": true
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "prova",
+   "why": "ST10 attacca poco: le Vite sono effetti gratis",
+   "say": "Finché hai 3 o più Vite prendi i colpi e tieni la mano",
+   "against": null,
+   "n": 400,
+   "diff": -1.0,
+   "low": -4.1,
+   "high": 2.1,
+   "p": 0.52771,
+   "first": {
+    "n": 200,
+    "diff": -3.0,
+    "low": -8.0,
+    "high": 2.0,
+    "p": 0.23886
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -2.4,
+    "high": 4.4,
+    "p": 0.56435
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "ST10 si gioca tutto sul turno 10: va chiusa prima",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -1.0,
+   "low": -3.8,
+   "high": 1.8,
+   "p": 0.48005,
+   "first": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -8.4,
+    "high": 1.4,
+    "p": 0.1605
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.5,
+    "low": -1.4,
+    "high": 4.4,
+    "p": 0.31731
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "difendi",
+   "round": "prova",
+   "why": "Il turno doppio toglie due o tre Vite: meglio arrivarci pieni",
+   "say": "Spendi counter e bloccanti più volentieri",
+   "against": null,
+   "n": 400,
+   "diff": -1.2,
+   "low": -4.2,
+   "high": 1.7,
+   "p": 0.39836,
+   "first": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -7.5,
+    "high": 0.5,
+    "p": 0.08804
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -3.2,
+    "high": 5.2,
+    "p": 0.63801
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "OP17-109 cambia una carta con tre: è la mano intera",
+   "against": [
+    "curva-1",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.2,
+   "low": -1.5,
+   "high": 2.0,
+   "p": 0.78176
+  },
+  {
+   "name": "corri",
+   "round": "giro2",
+   "why": "ST10 si gioca tutto sul turno 10: va chiusa prima",
+   "against": [
+    "curva-1",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.5,
+   "low": -2.1,
+   "high": 1.1,
+   "p": 0.5274
+  },
+  {
+   "name": "mano",
+   "round": "giro2",
+   "why": "OP17-109 cambia una carta con tre: è la mano intera",
+   "against": [
+    "curva-1",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 0.2,
+   "low": -1.0,
+   "high": 1.5,
+   "p": 0.70576
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "giro2",
+   "why": "ST10 attacca poco: le Vite sono effetti gratis",
+   "against": [
+    "curva-1",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.2,
+   "low": -2.3,
+   "high": 1.8,
+   "p": 0.80859
+  },
+  {
+   "name": "mano",
+   "round": "giro3",
+   "why": "OP17-109 cambia una carta con tre: è la mano intera",
+   "against": [
+    "difendi",
+    null
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -1.2,
+   "low": -3.6,
+   "high": 1.1,
+   "p": 0.29709
+  },
+  {
+   "name": "corri",
+   "round": "giro3",
+   "why": "ST10 si gioca tutto sul turno 10: va chiusa prima",
+   "against": [
+    "difendi",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 1.2,
+   "low": 0.2,
+   "high": 2.3,
+   "p": 0.02462
+  },
+  {
+   "name": "mano",
+   "round": "giro3",
+   "why": "OP17-109 cambia una carta con tre: è la mano intera",
+   "against": [
+    "difendi",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 0.0,
+   "low": -1.6,
+   "high": 1.6,
+   "p": 1.0
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "giro3",
+   "why": "ST10 attacca poco: le Vite sono effetti gratis",
+   "against": [
+    "difendi",
+    null
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -1.2,
+   "low": -4.1,
+   "high": 1.6,
+   "p": 0.38423
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": null,
+   "second": "corri"
+  },
+  "n": 1000,
+  "diff": 0.0,
+  "low": -0.9,
+  "high": 0.9,
+  "p": 1.0
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-50f3df1184b3",
+  "giro2": "p3-giro2-54f9c6c03d5a",
+  "giro3": "p3-giro3-0cee2acad7f4",
+  "conferma": "p3-conferma-076ff5cfe1e7",
+  "base": "p3-base-c32f1ae4225b"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}

@@ -1,0 +1,811 @@
+{
+ "hero": "OP13-001",
+ "foe": "OP18-060",
+ "base": {
+  "n": 1000,
+  "win": 79.0,
+  "first": 81.8,
+  "second": 76.2
+ },
+ "start": {
+  "go": "first",
+  "diff": 11.2,
+  "low": 7.9,
+  "high": 14.5,
+  "n": 2000,
+  "win": 79.9,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": 5.6,
+   "low": 0.9,
+   "high": 10.3
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP13-027",
+  "second": "tieni la mano con OP05-038"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: ST31-005 (47%) → niente (20%) → OP13-027 (75%) → EB04-007 (34%) → OP18-118 (41%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "ST31-005, OP13-027, OP18-034, EB04-007 o OP18-118. T1: ST31-005 o EB02-017 → T3: ST31-005 o OP01-016 → T5: OP13-027 → T7: OP18-034 o EB04-007 → T9: OP18-118 o EB04-007",
+    "plan": [
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:EB02-017": 9,
+       "put:OP01-016": 6
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "diff": -5.0,
+    "low": -10.2,
+    "high": 0.2,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "ST31-005",
+     47,
+     85
+    ],
+    [
+     "EB02-017",
+     23,
+     81
+    ],
+    [
+     "OP01-016",
+     16,
+     81
+    ]
+   ],
+   [
+    [
+     "niente",
+     20,
+     73
+    ],
+    [
+     "ST31-005",
+     14,
+     90
+    ],
+    [
+     "OP01-016",
+     13,
+     79
+    ]
+   ],
+   [
+    [
+     "OP13-027",
+     75,
+     85
+    ],
+    [
+     "OP13-027 + ST31-005",
+     6,
+     93
+    ],
+    [
+     "OP18-031",
+     5,
+     48
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     34,
+     74
+    ],
+    [
+     "OP13-027 + OP18-034",
+     33,
+     90
+    ],
+    [
+     "OP13-027",
+     10,
+     98
+    ]
+   ],
+   [
+    [
+     "OP18-118",
+     41,
+     82
+    ],
+    [
+     "EB04-007",
+     31,
+     86
+    ],
+    [
+     "OP18-118 + ST31-005",
+     5,
+     88
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: EB02-017 + ST31-005 (28%) → OP18-031 (49%) → OP13-027 + OP18-034 (55%) → EB04-007 (54%) → OP18-118 (38%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "ST31-005, OP13-027, OP18-034, EB04-007 o OP18-118. T2: ST31-005 o OP01-016 → T4: OP18-031 → T6: OP18-034 o OP13-027 → T8: EB04-007 o OP13-027 → T10: OP18-118 o EB04-007",
+    "plan": [
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "ST31-005, 13-027, 18-034, EB04-007 o 18-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ],
+    "diff": -3.5,
+    "low": -9.3,
+    "high": 2.3,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "nessuna idea provata ha fatto meglio, gioca come oggi",
+  "today": [
+   [
+    [
+     "EB02-017 + ST31-005",
+     28,
+     73
+    ],
+    [
+     "OP01-016 + ST31-005",
+     23,
+     83
+    ],
+    [
+     "ST31-005",
+     7,
+     91
+    ]
+   ],
+   [
+    [
+     "OP18-031",
+     49,
+     74
+    ],
+    [
+     "niente",
+     14,
+     74
+    ],
+    [
+     "ST31-005",
+     10,
+     79
+    ]
+   ],
+   [
+    [
+     "OP13-027 + OP18-034",
+     55,
+     83
+    ],
+    [
+     "OP13-027",
+     18,
+     76
+    ],
+    [
+     "OP13-027 + OP18-034 + ST31-005",
+     8,
+     87
+    ]
+   ],
+   [
+    [
+     "EB04-007",
+     54,
+     74
+    ],
+    [
+     "OP13-027 + OP18-034",
+     13,
+     79
+    ],
+    [
+     "OP13-027 + OP13-027",
+     10,
+     85
+    ]
+   ],
+   [
+    [
+     "OP18-118",
+     38,
+     79
+    ],
+    [
+     "EB04-007",
+     34,
+     76
+    ],
+    [
+     "OP18-118 + ST31-005",
+     5,
+     65
+    ]
+   ]
+  ]
+ },
+ "plan": null,
+ "against": [
+  "mano",
+  null
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "OP13-027 al turno 5 e OP18-034 al 7: due corpi da 7000 prima di OP18-119",
+   "say": "ST31-005, OP13-027, OP18-034, EB04-007 o OP18-118",
+   "against": null,
+   "n": 400,
+   "diff": -4.2,
+   "low": -8.3,
+   "high": -0.2,
+   "p": 0.04202,
+   "first": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -10.2,
+    "high": 0.2,
+    "p": 0.05715
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -9.3,
+    "high": 2.3,
+    "p": 0.23625
+   },
+   "entered": "ST31-005@1 54/54; EB02-017@1 19/19; OP01-016@1 15/15; ST31-005@3 42/48; OP01-016@3 42/38; OP13-027@5 90/90; OP18-034@7 52/39; EB04-007@7 43/35; OP18-118@9 59/59; EB04-007@9 30/36; ST31-005@2 57/67; OP01-016@2 43/34; OP18-031@4 55/49; OP18-034@6 65/64; OP13-027@6 89/92; EB04-007@8 78/54; OP13-027@8 20/44; OP18-118@10 57/43; EB04-007@10 30/49",
+   "valid": true
+  },
+  {
+   "name": "sotto-i-bloccanti",
+   "round": "prova",
+   "why": "Gunko si difende con OP18-093 e OP18-065: OP17-022 li gira tutti, OP14-031 due, ST21-003 li ignora",
+   "say": "Dal turno 9 gioca chi gira o salta i bloccanti",
+   "against": null,
+   "n": 400,
+   "diff": -4.0,
+   "low": -6.5,
+   "high": -1.5,
+   "p": 0.00202,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -4.1,
+    "high": 2.1,
+    "p": 0.52771
+   },
+   "second": {
+    "n": 200,
+    "diff": -7.0,
+    "low": -10.8,
+    "high": -3.2,
+    "p": 0.00031
+   },
+   "entered": "OP17-022@9- 9/7; OP14-031@9- 87/29; ST21-003@9- 18/0",
+   "valid": true
+  },
+  {
+   "name": "lascia-i-personaggi",
+   "round": "prova",
+   "why": "I Personaggi di Gunko tornano dagli scarti quando cadono e gli fanno pescare 2: toglierli lo aiuta",
+   "say": "Attacca il Leader, non i Personaggi",
+   "against": null,
+   "n": 400,
+   "diff": 1.8,
+   "low": -1.2,
+   "high": 4.7,
+   "p": 0.24943,
+   "first": {
+    "n": 200,
+    "diff": 2.0,
+    "low": -1.4,
+    "high": 5.4,
+    "p": 0.24782
+   },
+   "second": {
+    "n": 200,
+    "diff": 1.5,
+    "low": -3.2,
+    "high": 6.2,
+    "p": 0.53224
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "nami-in-difesa",
+   "round": "prova",
+   "why": "5 DON!! attivi a fine turno e due corpi girati",
+   "say": "Dal turno 7 gioca OP14-031 per finire il turno con 5 DON!! attivi",
+   "against": null,
+   "n": 400,
+   "diff": -3.8,
+   "low": -7.0,
+   "high": -0.5,
+   "p": 0.02389,
+   "first": {
+    "n": 200,
+    "diff": 1.0,
+    "low": -2.7,
+    "high": 4.7,
+    "p": 0.59364
+   },
+   "second": {
+    "n": 200,
+    "diff": -8.5,
+    "low": -13.7,
+    "high": -3.3,
+    "p": 0.00124
+   },
+   "entered": "OP14-031@7- 100/32",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "OP13-027 è la carta che vince di più",
+   "say": "Da primo tieni solo mani con una fra OP13-027 ST31-005; da secondo con una fra OP13-027 ST31-005 OP05-038",
+   "against": null,
+   "n": 400,
+   "diff": -2.2,
+   "low": -4.9,
+   "high": 0.4,
+   "p": 0.09318,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -3.8,
+    "high": 1.8,
+    "p": 0.48005
+   },
+   "second": {
+    "n": 200,
+    "diff": -3.5,
+    "low": -7.5,
+    "high": 0.5,
+    "p": 0.08804
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "corri",
+   "round": "prova",
+   "why": "Gunko costruisce fino al turno 8: prima si colpisce, meglio è",
+   "say": "Attacca il Leader più spesso",
+   "against": null,
+   "n": 400,
+   "diff": -7.2,
+   "low": -11.8,
+   "high": -2.7,
+   "p": 0.0019,
+   "first": {
+    "n": 200,
+    "diff": -6.0,
+    "low": -12.0,
+    "high": -0.0,
+    "p": 0.04994
+   },
+   "second": {
+    "n": 200,
+    "diff": -8.5,
+    "low": -16.0,
+    "high": -1.0,
+    "p": 0.0254
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "prendi-colpi",
+   "round": "prova",
+   "why": "Gunko attacca poco all'inizio: le Vite prese sono carte",
+   "say": "Finché hai 3 o più Vite prendi i colpi e tieni la mano",
+   "against": null,
+   "n": 400,
+   "diff": -1.0,
+   "low": -3.5,
+   "high": 1.5,
+   "p": 0.43321,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -4.4,
+    "high": 1.4,
+    "p": 0.31731
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -4.6,
+    "high": 3.6,
+    "p": 0.80881
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP13-027-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 85%, senza il 44%, e oggi arriva solo nel 93% delle partite",
+   "say": "Da primo cerca OP13-027 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.2,
+   "low": -4.6,
+   "high": 0.1,
+   "p": 0.05894,
+   "first": {
+    "n": 200,
+    "diff": -4.5,
+    "low": -9.2,
+    "high": 0.2,
+    "p": 0.05894
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-ST31-005-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 86%, senza il 65%, e oggi arriva solo nel 80% delle partite",
+   "say": "Da primo cerca ST31-005 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -4.9,
+   "high": -0.1,
+   "p": 0.03962,
+   "first": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -9.8,
+    "high": -0.2,
+    "p": 0.03962
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP13-027-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 4 vince il 79%, senza il 42%, e oggi arriva solo nel 92% delle partite",
+   "say": "Da secondo cerca OP13-027 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -4.5,
+   "low": -7.7,
+   "high": -1.3,
+   "p": 0.00581,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -9.0,
+    "low": -15.4,
+    "high": -2.6,
+    "p": 0.00581
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-ST31-005-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 2 vince il 79%, senza il 64%, e oggi arriva solo nel 79% delle partite",
+   "say": "Da secondo cerca ST31-005 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -0.5,
+   "low": -3.5,
+   "high": 2.5,
+   "p": 0.74615,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -7.1,
+    "high": 5.1,
+    "p": 0.74615
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "lascia-i-personaggi",
+   "round": "giro2",
+   "why": "I Personaggi di Gunko tornano dagli scarti quando cadono e gli fanno pescare 2: toglierli lo aiuta",
+   "against": [
+    "cerca-OP18-097-primo",
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -0.5,
+   "low": -2.7,
+   "high": 1.7,
+   "p": 0.65504
+  },
+  {
+   "name": "lascia-i-personaggi",
+   "round": "giro2",
+   "why": "I Personaggi di Gunko tornano dagli scarti quando cadono e gli fanno pescare 2: toglierli lo aiuta",
+   "against": [
+    "cerca-OP18-097-primo",
+    "corri"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -3.0,
+   "low": -5.8,
+   "high": -0.2,
+   "p": 0.03312
+  },
+  {
+   "name": "nami-in-difesa",
+   "round": "giro2",
+   "why": "5 DON!! attivi a fine turno e due corpi girati",
+   "against": [
+    "cerca-OP18-097-primo",
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.8,
+   "low": -5.0,
+   "high": -0.5,
+   "p": 0.01574
+  },
+  {
+   "name": "lascia-i-personaggi",
+   "round": "giro3",
+   "why": "I Personaggi di Gunko tornano dagli scarti quando cadono e gli fanno pescare 2: toglierli lo aiuta",
+   "against": [
+    "mano",
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -2.5,
+   "low": -5.4,
+   "high": 0.4,
+   "p": 0.08558
+  },
+  {
+   "name": "lascia-i-personaggi",
+   "round": "giro3",
+   "why": "I Personaggi di Gunko tornano dagli scarti quando cadono e gli fanno pescare 2: toglierli lo aiuta",
+   "against": [
+    "mano",
+    "corri"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": 0.0,
+   "low": -2.9,
+   "high": 2.9,
+   "p": 1.0
+  },
+  {
+   "name": "nami-in-difesa",
+   "round": "giro3",
+   "why": "5 DON!! attivi a fine turno e due corpi girati",
+   "against": [
+    "mano",
+    "corri"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": -1.2,
+   "low": -3.6,
+   "high": 1.1,
+   "p": 0.29709
+  }
+ ],
+ "confirm": null,
+ "state": "descrizione",
+ "seeds": {
+  "prova": "p3-prova-8dd5bf492e7f",
+  "giro2": "p3-giro2-da12f709c0f1",
+  "giro3": "p3-giro3-89d8eb84dcaa",
+  "conferma": "p3-conferma-ab872004ac31",
+  "base": "p3-base-575796693a68"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {}
+ }
+}
