@@ -1,0 +1,14 @@
+// school-rows.ts JOBS.jsonl GAMES.jsonl JUDGE_DIR OUT_DIR: every choice of side `a` in a series of matches as rows for school.py, with what school.ts found. A choice confirmed by the judge carries the better move and its gain; all the others only hold the network still.
+// Rule 1: a row is what the player saw (observe) and the judge's gain on hands dealt again; who won is not in it.
+import { mkdirSync, readFileSync, readdirSync } from "node:fs"; import { gunzipSync } from "node:zlib"; import { applyOfferedAction, createGame, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { Net } from "./net.js"; import { ALL } from "./leaders.js"; import { write, nothing, type Row } from "./lessons.js"; import { deck, type List } from "./bout.js"; import { offers } from "./search.js";
+const [jobFile, gameFile, judged, out] = process.argv.slice(2) as [string, string, string, string], net = await Net.load(process.env.NET!, 1, 64), read = (f: string) => (f.endsWith(".gz") ? gunzipSync(readFileSync(f)) : readFileSync(f)).toString("utf8").split("\n").filter((l) => l[0] === "{").map((l) => JSON.parse(l));
+const jobs = new Map(read(jobFile).map((j) => [j.id, j])), J = new Map<string, any>(); for (const f of readdirSync(judged).filter((x) => /^judge-.*\.gz$/.test(x))) for (const r of read(`${judged}/${f}`)) if (r.move !== undefined && !r.error) J.set(`${r.game}/${r.move}`, r);
+const rows: Row[] = []; let no = 0; const n = { rows: 0, judged: 0, gain: 0 };
+for (const g of read(gameFile)) { const j = jobs.get(g.id)!, own = j.a.cards as List; let s = createGame({ gameId: "g", p1: deck(j.a.leader, own), p2: deck(j.b.leader, j.b.cards), seed: g.id, startingPlayer: g.first ? "p2" : "p1" } as any) as GameState; const at = no++;
+  for (const [i, m] of g.moves.entries()) { const L = getLegalActions(s, s.activePlayer) as any[], a = typeof m === "number" ? L[m] : L.find((x) => x.actionId === m); if (s.activePlayer === "p1" && L.length > 1) { const { d, off } = offers(s, net, own) as { d: any; off: any[] }; if (d) {
+      const r = await net.score(d), l = nothing(off.length), y = J.get(`${g.id}/${i}`), x = y?.alternatives?.[0]; n.rows++; if (y) n.judged++;
+      if (x) { const f = off.findIndex((o) => o.actionId === y.played), b = off.findIndex((o) => o.actionId === x.move); if (f >= 0 && b >= 0 && f !== b) { l.q[f] = 0; l.n[f] = x.n; l.q[b] = x.gain / 100; l.n[b] = x.n; l.sd[b] = (x.high - x.low) / 200 / 1.96; n.gain++; } } // q: points of victory, sd: its standard error
+      rows.push({ d, prior: Float32Array.from(r.probs), root: r.value, l: { ...l, v: r.value }, lead: ALL.indexOf(j.a.leader), foe: ALL.indexOf(j.b.leader), game: at, turn: s.turn, why: y ? 1 : 2 }); } }
+    s = applyOfferedAction(s, toGameAction(a, s.revision), a).state; } }
+mkdirSync(out, { recursive: true }); write(`${out}/rows`, rows, net.widths, n); console.log(JSON.stringify(n)); process.exit(0);
