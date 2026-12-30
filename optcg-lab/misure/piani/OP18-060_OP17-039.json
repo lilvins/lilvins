@@ -1,0 +1,859 @@
+{
+ "hero": "OP18-060",
+ "foe": "OP17-039",
+ "base": {
+  "n": 1000,
+  "win": 43.4,
+  "first": 40.8,
+  "second": 46.0
+ },
+ "start": {
+  "go": "same",
+  "diff": -5.2,
+  "low": -10.9,
+  "high": 0.5
+ },
+ "keep": {
+  "first": "provato: tieni-motore. In mano pesano di più: Abyss Pentagram (OP18-097) +13, Mamaragan (OP15-078) +8, Saint Gunko (OP18-084) +7; di meno: Saint Killingham (OP18-083) -8, I'll Make the Call (OP18-096) -11 (±10 punti: solo un'indicazione)",
+  "second": "provato: cerca-OP18-097-secondo. In mano pesano di più: Saint Gunko (OP18-084) +17, Mamaragan (OP15-078) +11, Abyss Pentagram (OP18-097) +6; di meno: Saint Killingham (OP18-064) -5, Sleeptids (OP18-093) -8 (±10 punti: solo un'indicazione)"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 1: Saint Gunko (OP18-084), poi Abyss Pentagram (OP18-097); turno 3: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084); turno 5: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Gunko (OP18-084); turno 7: Saint Shamrock (OP18-119), poi Saint Sommers (OP18-088), poi Cerberus (OP18-085); turno 9: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064), poi Saint Shamrock (OP18-119); turno 11: Saint Killingham (OP18-064), poi Saint Gunko (OP18-065), poi Saint Shamrock (OP18-119)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-093": 9,
+       "put:OP18-084": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9,
+       "put:OP18-085": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9,
+       "put:OP18-119": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP18-064": 12,
+       "put:OP18-065": 9,
+       "put:OP18-119": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "sommers. turno 5: Saint Killingham (OP18-083); turno 7: Saint Sommers (OP18-088), poi Saint Shamrock (OP18-119); turno 9: Saint Shamrock (OP18-119), poi Saint Sommers (OP18-088)",
+    "plan": [
+     {
+      "say": "sommers",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 12
+      }
+     },
+     {
+      "say": "sommers",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-088": 12,
+       "put:OP18-119": 9
+      }
+     },
+     {
+      "say": "sommers",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "sommers",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP18-088": 5
+      }
+     }
+    ],
+    "trial": 0.5
+   },
+   {
+    "say": "stage-subito. turno 1: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084); turno 3: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084); turno 5: Saint Killingham (OP18-083), poi Saint Sommers (OP18-088); turno 7: Saint Shamrock (OP18-119), poi Saint Sommers (OP18-088); turno 9: Saint Gunko (OP18-065), poi Saint Shamrock (OP18-119); turno 11: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064)",
+    "plan": [
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-119": 9
+      }
+     },
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9
+      }
+     }
+    ],
+    "trial": -4.5
+   }
+  ],
+  "say": "Gunko da 1 o Stage nei primi due turni, Killingham al 5, Shamrock al 7: con Shamrock entro il turno 7 si vince il 54%, senza il 16%."
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "gioco di oggi. turno 2: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084); turno 4: Saint Killingham (OP18-083), poi Sleeptids (OP18-093), poi Saint Sommers (OP18-088); turno 6: Saint Gunko (OP18-084), poi Saint Sommers (OP18-088), poi Saint Killingham (OP18-083); turno 8: Saint Shamrock (OP18-119), poi Cerberus (OP18-085), poi Saint Sommers (OP18-088); turno 10: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064), poi Saint Shamrock (OP18-119); turno 12: Saint Killingham (OP18-064), poi Saint Gunko (OP18-065), poi Saint Shamrock (OP18-119)",
+    "plan": [
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-093": 9,
+       "put:OP18-088": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-088": 9,
+       "put:OP18-083": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-085": 9,
+       "put:OP18-088": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9,
+       "put:OP18-119": 6
+      }
+     },
+     {
+      "say": "gioco di oggi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-064": 12,
+       "put:OP18-065": 9,
+       "put:OP18-119": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "stage-subito. turno 2: Abyss Pentagram (OP18-097), poi Saint Gunko (OP18-084); turno 4: Saint Killingham (OP18-083), poi Saint Sommers (OP18-088); turno 6: Saint Killingham (OP18-083), poi Saint Sommers (OP18-088); turno 8: Saint Shamrock (OP18-119), poi Saint Sommers (OP18-088); turno 10: Saint Gunko (OP18-065), poi Saint Killingham (OP18-064)",
+    "plan": [
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "stage-subito",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9
+      }
+     }
+    ],
+    "trial": -0.5
+   },
+   {
+    "say": "sommers. turno 4: Saint Killingham (OP18-083); turno 6: Saint Sommers (OP18-088), poi Saint Killingham (OP18-083); turno 8: Saint Shamrock (OP18-119), poi Saint Sommers (OP18-088)",
+    "plan": [
+     {
+      "say": "sommers",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-083": 12
+      }
+     },
+     {
+      "say": "sommers",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-088": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "sommers",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "sommers",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "OP17-039",
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP18-088": 5
+      }
+     }
+    ],
+    "trial": -3.0
+   }
+  ],
+  "say": "Stage e Gunko da 1 al turno 2, Killingham che porta un bloccante al 4, Shamrock all'8, Gunko da 10 al 10."
+ },
+ "strategy": "Il mazzo si gioca meglio da solo che con una regola fissa: tutte le forzature costano. Cambiare la mano per cercare una carta sola è la cosa peggiore: per Killingham da secondo −14 punti in prova, e il piano dello Stage ha perso quasi 5 punti in conferma. Le carte che accompagnano le vittorie qui sono buone pescate, non carte da inseguire. Non correre (−6) e non proteggere troppo gli scarti (−10): scartare e riprendere dal cimitero è il motore.",
+ "tried": [
+  {
+   "name": "stage-subito",
+   "why": "Lo Stage sconta tutto e riempie il cimitero: prima cosa da giocare, poi Killingham che porta un bloccante, Shamrock e Gunko da 10",
+   "n": 400,
+   "diff": -2.5,
+   "low": -7.9,
+   "high": 2.9,
+   "first": {
+    "diff": -4.5,
+    "low": -11.2,
+    "high": 2.2
+   },
+   "second": {
+    "diff": -0.5,
+    "low": -8.2,
+    "high": 7.2
+   }
+  },
+  {
+   "name": "sommers",
+   "why": "Sommers elimina John, Kaido, Gloriosa e Kyo, tutti da 4 o meno, appena ci sono 6 DON",
+   "n": 400,
+   "diff": -1.2,
+   "low": -5.4,
+   "high": 2.9,
+   "first": {
+    "diff": 0.5,
+    "low": -5.3,
+    "high": 6.3
+   },
+   "second": {
+    "diff": -3.0,
+    "low": -9.8,
+    "high": 3.8
+   }
+  },
+  {
+   "name": "muro",
+   "why": "Il mazzo si rigenera: bloccare e difendere finché Shamrock torna più volte",
+   "n": 400,
+   "diff": -4.2,
+   "low": -8.7,
+   "high": 0.2,
+   "first": {
+    "diff": -6.5,
+    "low": -11.7,
+    "high": -1.3
+   },
+   "second": {
+    "diff": -2.0,
+    "low": -8.9,
+    "high": 4.9
+   }
+  },
+  {
+   "name": "tieni-motore",
+   "why": "Senza Stage né ricerca nei primi turni la partita non parte",
+   "n": 400,
+   "diff": 2.8,
+   "low": -1.1,
+   "high": 6.6,
+   "first": {
+    "diff": 5.5,
+    "low": 0.3,
+    "high": 10.7
+   },
+   "second": {
+    "diff": 0.0,
+    "low": -4.8,
+    "high": 4.8
+   }
+  },
+  {
+   "name": "correre",
+   "why": "I Personaggi di Rocks non hanno counter: ogni attacco al Leader costa un Evento o una Vita",
+   "n": 400,
+   "diff": -6.5,
+   "low": -11.8,
+   "high": -1.2,
+   "first": {
+    "diff": -4.5,
+    "low": -11.8,
+    "high": 2.8
+   },
+   "second": {
+    "diff": -8.5,
+    "low": -15.7,
+    "high": -1.3
+   }
+  },
+  {
+   "name": "scarto-utile",
+   "why": "Quando si scarta, buttare Killingham e Sommers, che tornano dal cimitero, mai Shamrock o Gunko da 10",
+   "n": 400,
+   "diff": -10.5,
+   "low": -14.9,
+   "high": -6.1,
+   "first": {
+    "diff": -12.0,
+    "low": -18.0,
+    "high": -6.0
+   },
+   "second": {
+    "diff": -9.0,
+    "low": -15.5,
+    "high": -2.5
+   }
+  },
+  {
+   "name": "cerca-OP18-119-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-119 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": 0.8,
+   "low": -3.3,
+   "high": 4.8,
+   "first": {
+    "diff": 1.5,
+    "low": -6.5,
+    "high": 9.5
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-OP18-097-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-097 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": 0.8,
+   "low": -3.0,
+   "high": 4.5,
+   "first": {
+    "diff": 1.5,
+    "low": -5.9,
+    "high": 8.9
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-OP18-085-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-085 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -6.2,
+   "low": -10.4,
+   "high": -2.1,
+   "first": {
+    "diff": -12.5,
+    "low": -20.8,
+    "high": -4.2
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-OP18-088-primo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-088 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da primo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -1.8,
+   "low": -5.8,
+   "high": 2.3,
+   "first": {
+    "diff": -3.5,
+    "low": -11.5,
+    "high": 4.5
+   },
+   "second": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "cerca-OP18-119-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-119 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -4.8,
+   "low": -9.0,
+   "high": -0.5,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -9.5,
+    "low": -17.9,
+    "high": -1.1
+   }
+  },
+  {
+   "name": "cerca-OP18-083-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-083 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -7.2,
+   "low": -11.2,
+   "high": -3.3,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -14.5,
+    "low": -22.4,
+    "high": -6.6
+   }
+  },
+  {
+   "name": "cerca-OP18-093-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-093 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": -5.0,
+   "low": -9.1,
+   "high": -0.9,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": -10.0,
+    "low": -18.2,
+    "high": -1.8
+   }
+  },
+  {
+   "name": "cerca-OP18-097-secondo",
+   "why": "Trovata da cardini.py nelle partite di base: quando OP18-097 arriva si vince molto di più (o è solo una buona pescata: lo dice la prova). Da secondo cercarla, tenerla, giocarla",
+   "n": 400,
+   "diff": 2.0,
+   "low": -1.7,
+   "high": 5.7,
+   "first": {
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "second": {
+    "diff": 4.0,
+    "low": -3.5,
+    "high": 11.5
+   }
+  }
+ ],
+ "confirm": {
+  "name": "tieni-motore / cerca-OP18-097-secondo",
+  "n": 1000,
+  "diff": -4.8,
+  "low": -7.4,
+  "high": -2.2,
+  "p": 0.000318,
+  "first": {
+   "diff": -1.0,
+   "low": -3.9,
+   "high": 1.9,
+   "win": 45.4
+  },
+  "second": {
+   "diff": -8.6,
+   "low": -13.0,
+   "high": -4.2,
+   "win": 41.8
+  }
+ },
+ "state": "conferma",
+ "plan": [
+  {
+   "say": "tieni-motore",
+   "source": "piani",
+   "when": {
+    "leader": "OP18-060",
+    "foe": "OP17-039",
+    "turnMax": 2,
+    "second": false
+   },
+   "keep": [
+    "OP18-097",
+    "OP18-084",
+    "OP18-095"
+   ],
+   "lean": {}
+  },
+  {
+   "say": "look for OP18-097, the card that decides this pairing",
+   "source": "cardini",
+   "when": {
+    "leader": "OP18-060",
+    "foe": "OP17-039",
+    "second": true
+   },
+   "keep": [
+    "OP18-097"
+   ],
+   "lean": {
+    "take:OP18-097": 9
+   }
+  },
+  {
+   "say": "and play it as soon as it can be",
+   "source": "cardini",
+   "when": {
+    "leader": "OP18-060",
+    "foe": "OP17-039",
+    "second": true,
+    "turnMax": 6
+   },
+   "lean": {
+    "put:OP18-097": 9
+   }
+  }
+ ],
+ "seeds": {
+  "base": "6bc683f1716ea376",
+  "conferma": "9188a556a85ca16d",
+  "prova": "509e11bd1ae838d0"
+ },
+ "rules": "cda6b02",
+ "net": "sito 591e8563, kit/net"
+}

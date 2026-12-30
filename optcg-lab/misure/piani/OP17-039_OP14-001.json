@@ -1,0 +1,924 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP14-001",
+ "base": {
+  "n": 1000,
+  "win": 67.1,
+  "first": 73.6,
+  "second": 60.6
+ },
+ "start": {
+  "go": "first",
+  "diff": 13.7,
+  "low": 9.9,
+  "high": 17.5,
+  "n": 2000,
+  "win": 66.8,
+  "how": "tutti e due i mazzi col loro piano",
+  "noPlans": {
+   "diff": 13.0,
+   "low": 7.6,
+   "high": 18.4
+  }
+ },
+ "keep": {
+  "first": "tieni la mano con OP17-049",
+  "second": "tieni la mano con OP17-045, OP17-050"
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: niente (81%) → OP17-045 (52%) → OP17-049 (66%) → OP17-040 (45%) → OP17-048 (30%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP17-046 subito dopo EB05-001, anche due insieme. T3: OP17-045 → T5: OP17-049 → T7: OP17-046 o OP17-040 → T9: OP17-046 o OP17-048",
+    "plan": [
+     {
+      "say": "17-046 subito dopo EB05-001, anche due insieme",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "17-046 subito dopo EB05-001, anche due insieme",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12
+      }
+     },
+     {
+      "say": "17-046 subito dopo EB05-001, anche due insieme",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "17-046 subito dopo EB05-001, anche due insieme",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ],
+    "diff": -1.0,
+    "low": -5.8,
+    "high": 3.8,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP17-045, OP17-049, OP17-040, OP17-048, OP17-118. T3: OP17-045 → T5: OP17-049 o OP17-042 → T7: OP17-040 o OP17-048 → T9: OP17-048 → T11: OP17-118",
+    "plan": [
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12
+      }
+     },
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ],
+    "diff": -2.0,
+    "low": -8.5,
+    "high": 4.5,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: non giocare OP17-046 prima del turno 6. Perché: giocata presto toglie un costo 1 invece di EB05-001",
+  "today": [
+   [
+    [
+     "niente",
+     81,
+     73
+    ],
+    [
+     "OP17-050",
+     19,
+     77
+    ],
+    [
+     "OP09-056",
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     "OP17-045",
+     52,
+     76
+    ],
+    [
+     "OP17-054",
+     21,
+     74
+    ],
+    [
+     "OP17-045 + OP17-050",
+     10,
+     83
+    ]
+   ],
+   [
+    [
+     "OP17-049",
+     66,
+     81
+    ],
+    [
+     "OP17-046",
+     16,
+     64
+    ],
+    [
+     "OP17-044",
+     6,
+     38
+    ]
+   ],
+   [
+    [
+     "OP17-040",
+     45,
+     73
+    ],
+    [
+     "OP17-048",
+     15,
+     81
+    ],
+    [
+     "OP17-040 + OP17-050",
+     9,
+     76
+    ]
+   ],
+   [
+    [
+     "OP17-048",
+     30,
+     73
+    ],
+    [
+     "OP17-046 + OP17-046",
+     16,
+     84
+    ],
+    [
+     "OP17-046 + OP17-049",
+     12,
+     79
+    ]
+   ]
+  ]
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "La curva che gioca oggi: OP17-045 (61%) → OP17-044 (32%) → OP17-040 (61%) → OP17-048 (36%) → OP17-048 + OP17-118 (35%)",
+    "plan": [],
+    "diff": 0
+   },
+   {
+    "say": "OP17-045, OP17-049, OP17-040, OP17-048, OP17-118. T2: OP17-045 o OP17-050 → T4: OP17-042 o OP17-044 → T6: OP17-040 o OP17-049 → T8: OP17-048 → T10: OP17-118",
+    "plan": [
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
+      }
+     },
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-042": 12,
+       "put:OP17-044": 9
+      }
+     },
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12
+      }
+     },
+     {
+      "say": "17-045, 17-049, 17-040, 17-048, 17-118",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ],
+    "diff": -4.0,
+    "low": -10.5,
+    "high": 2.5,
+    "n": 200,
+    "entered": true
+   },
+   {
+    "say": "OP17-046 subito dopo EB05-001, anche due insieme. T2: OP17-045 → T4: OP17-042 o OP17-044 → T6: OP17-046 o OP17-040 → T8: OP17-046 o OP17-048",
+    "plan": [
+     {
+      "say": "17-046 subito dopo EB05-001, anche due insieme",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "17-046 subito dopo EB05-001, anche due insieme",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-042": 12,
+       "put:OP17-044": 9
+      }
+     },
+     {
+      "say": "17-046 subito dopo EB05-001, anche due insieme",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "17-046 subito dopo EB05-001, anche due insieme",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ],
+    "diff": -5.0,
+    "low": -11.3,
+    "high": 1.3,
+    "n": 200,
+    "entered": true
+   }
+  ],
+  "say": "la migliore idea provata, non confermata: da secondo cerca OP17-040 (mano iniziale, ricerche) e giocala appena puoi. Perché: in campo entro il suo turno 3 vince il 67%, senza il 51%, e oggi arriva solo nel 60% delle partite",
+  "today": [
+   [
+    [
+     "OP17-045",
+     61,
+     67
+    ],
+    [
+     "niente",
+     27,
+     46
+    ],
+    [
+     "OP17-050",
+     8,
+     68
+    ]
+   ],
+   [
+    [
+     "OP17-044",
+     32,
+     56
+    ],
+    [
+     "OP17-046",
+     18,
+     64
+    ],
+    [
+     "OP17-042",
+     14,
+     61
+    ]
+   ],
+   [
+    [
+     "OP17-040",
+     61,
+     67
+    ],
+    [
+     "OP17-046",
+     11,
+     51
+    ],
+    [
+     "OP17-049",
+     10,
+     63
+    ]
+   ],
+   [
+    [
+     "OP17-048",
+     36,
+     62
+    ],
+    [
+     "OP17-046 + OP17-046",
+     17,
+     76
+    ],
+    [
+     "OP17-042 + OP17-046",
+     14,
+     52
+    ]
+   ],
+   [
+    [
+     "OP17-048 + OP17-118",
+     35,
+     74
+    ],
+    [
+     "OP17-045 + OP17-048 + OP17-118",
+     8,
+     70
+    ],
+    [
+     "OP17-042 + OP17-046 + OP17-118",
+     8,
+     38
+    ]
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "say": "Non giocare 17-046 prima del turno 6",
+   "source": "piani-3",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "OP14-001",
+    "turnMax": 5,
+    "second": false
+   },
+   "lean": {
+    "put:OP17-046": -9
+   }
+  },
+  {
+   "say": "look for OP17-040, the card that decides this pairing",
+   "source": "cardini",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "OP14-001",
+    "second": true
+   },
+   "keep": [
+    "OP17-040"
+   ],
+   "lean": {
+    "take:OP17-040": 9
+   }
+  },
+  {
+   "say": "and play it as soon as it can be",
+   "source": "cardini",
+   "when": {
+    "leader": "OP17-039",
+    "foe": "OP14-001",
+    "second": true,
+    "turnMax": 6
+   },
+   "lean": {
+    "put:OP17-040": 9
+   }
+  }
+ ],
+ "against": [
+  "scudo-15-009",
+  "scudo-15-009"
+ ],
+ "tried": [
+  {
+   "name": "curva-1",
+   "round": "prova",
+   "why": "Law ha corpi stampati a 2000 e un solo scambio di potenza a turno: un corpo da 7000-9000 a turno lo sorpassa",
+   "say": "OP17-045, OP17-049, OP17-040, OP17-048, OP17-118",
+   "against": null,
+   "n": 400,
+   "diff": -3.0,
+   "low": -7.8,
+   "high": 1.8,
+   "p": 0.22489,
+   "first": {
+    "n": 200,
+    "diff": -2.0,
+    "low": -8.5,
+    "high": 4.5,
+    "p": 0.54713
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -10.5,
+    "high": 2.5,
+    "p": 0.22727
+   },
+   "entered": "OP17-045@3 63/63; OP17-049@5 67/68; OP17-042@5 17/1; OP17-040@7 76/52; OP17-048@7 23/13; OP17-048@9 83/35; OP17-118@11 75/75; OP17-045@2 64/64; OP17-050@2 11/11; OP17-042@4 35/16; OP17-044@4 32/37; OP17-040@6 66/58; OP17-049@6 24/14; OP17-048@8 86/37; OP17-118@10 70/74",
+   "valid": true
+  },
+  {
+   "name": "curva-2",
+   "round": "prova",
+   "why": "OP17-046 mette in fondo al mazzo un costo 5: EB05-001, il motore di Law, arriva al turno 5 o 6",
+   "say": "OP17-046 subito dopo EB05-001, anche due insieme",
+   "against": null,
+   "n": 400,
+   "diff": -3.0,
+   "low": -7.0,
+   "high": 1.0,
+   "p": 0.13847,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -5.8,
+    "high": 3.8,
+    "p": 0.68372
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.0,
+    "low": -11.3,
+    "high": 1.3,
+    "p": 0.12152
+   },
+   "entered": "OP17-045@3 64/64; OP17-049@5 75/72; OP17-046@7 54/33; OP17-040@7 39/52; OP17-046@9 42/42; OP17-048@9 54/36; OP17-045@2 64/64; OP17-042@4 35/16; OP17-044@4 33/38; OP17-046@6 46/24; OP17-040@6 43/59; OP17-046@8 43/39; OP17-048@8 51/39",
+   "valid": true
+  },
+  {
+   "name": "tieni-17-046",
+   "round": "prova",
+   "why": "Giocata presto toglie un costo 1 invece di EB05-001",
+   "say": "Non giocare OP17-046 prima del turno 6",
+   "against": null,
+   "n": 400,
+   "diff": 1.2,
+   "low": -1.3,
+   "high": 3.8,
+   "p": 0.33601,
+   "first": {
+    "n": 200,
+    "diff": 2.5,
+    "low": -1.0,
+    "high": 6.0,
+    "p": 0.16454
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": -3.4,
+    "high": 3.4,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "niente-17-118",
+   "round": "prova",
+   "why": "Un corpo da 10000 o più sconta di 4 il OP17-005 di Law",
+   "say": "Chiudi con OP17-048 e OP17-040, senza OP17-118",
+   "against": null,
+   "n": 400,
+   "diff": -2.2,
+   "low": -6.0,
+   "high": 1.5,
+   "p": 0.24088,
+   "first": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -9.0,
+    "high": 1.0,
+    "p": 0.11532
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -6.1,
+    "high": 5.1,
+    "p": 0.86214
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "mano",
+   "round": "prova",
+   "why": "OP17-045 pesca e protegge il primo corpo grande da una rimozione",
+   "say": "Da primo tieni solo mani con una fra OP17-045 OP17-049 OP17-050; da secondo con una fra OP17-045 OP17-050 OP17-046",
+   "against": null,
+   "n": 400,
+   "diff": -2.5,
+   "low": -6.0,
+   "high": 1.0,
+   "p": 0.16454,
+   "first": {
+    "n": 200,
+    "diff": -1.0,
+    "low": -5.8,
+    "high": 3.8,
+    "p": 0.68372
+   },
+   "second": {
+    "n": 200,
+    "diff": -4.0,
+    "low": -9.4,
+    "high": 1.4,
+    "p": 0.14298
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "campo",
+   "round": "prova",
+   "why": "I corpi di Law sono girati e valgono 2000 stampati: toglierli leva anche i bersagli dello scambio",
+   "say": "Attacca più spesso i Personaggi girati",
+   "against": null,
+   "n": 400,
+   "diff": -3.5,
+   "low": -7.6,
+   "high": 0.6,
+   "p": 0.0975,
+   "first": {
+    "n": 200,
+    "diff": -1.5,
+    "low": -6.4,
+    "high": 3.4,
+    "p": 0.54915
+   },
+   "second": {
+    "n": 200,
+    "diff": -5.5,
+    "low": -12.2,
+    "high": 1.2,
+    "p": 0.1072
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "difendi",
+   "round": "prova",
+   "why": "Law vince accumulando attacchi: mantenere le Vite porta la partita ai turni dei corpi grandi",
+   "say": "Spendi counter e bloccanti più volentieri",
+   "against": null,
+   "n": 400,
+   "diff": -3.0,
+   "low": -6.8,
+   "high": 0.8,
+   "p": 0.12624,
+   "first": {
+    "n": 200,
+    "diff": -5.5,
+    "low": -11.3,
+    "high": 0.3,
+    "p": 0.06136
+   },
+   "second": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -5.6,
+    "high": 4.6,
+    "p": 0.84775
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-049-primo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 81%, senza il 58%, e oggi arriva solo nel 66% delle partite",
+   "say": "Da primo cerca OP17-049 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": -0.2,
+   "low": -3.1,
+   "high": 2.6,
+   "p": 0.86214,
+   "first": {
+    "n": 200,
+    "diff": -0.5,
+    "low": -6.1,
+    "high": 5.1,
+    "p": 0.86214
+   },
+   "second": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-045-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 2 vince il 67%, senza il 48%, e oggi arriva solo nel 67% delle partite",
+   "say": "Da secondo cerca OP17-045 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 1.0,
+   "low": -0.4,
+   "high": 2.4,
+   "p": 0.15625,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 2.0,
+    "low": -0.8,
+    "high": 4.8,
+    "p": 0.15625
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "cerca-OP17-040-secondo",
+   "round": "prova",
+   "why": "in campo entro il suo turno 3 vince il 67%, senza il 51%, e oggi arriva solo nel 60% delle partite",
+   "say": "Da secondo cerca OP17-040 (mano iniziale, ricerche) e giocala appena puoi",
+   "against": null,
+   "n": 400,
+   "diff": 1.0,
+   "low": -1.9,
+   "high": 3.9,
+   "p": 0.50558,
+   "first": {
+    "n": 200,
+    "diff": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0
+   },
+   "second": {
+    "n": 200,
+    "diff": 2.0,
+    "low": -3.9,
+    "high": 7.9,
+    "p": 0.50558
+   },
+   "entered": "",
+   "valid": true
+  },
+  {
+   "name": "tieni-17-046",
+   "round": "giro2",
+   "why": "Giocata presto toglie un costo 1 invece di EB05-001",
+   "against": [
+    "scudo-15-009",
+    "scudo-15-009"
+   ],
+   "seat": "first",
+   "n": 400,
+   "diff": 0.8,
+   "low": -1.8,
+   "high": 3.3,
+   "p": 0.56403
+  },
+  {
+   "name": "cerca-OP17-045-secondo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 2 vince il 67%, senza il 48%, e oggi arriva solo nel 67% delle partite",
+   "against": [
+    "scudo-15-009",
+    "scudo-15-009"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -1.5,
+   "low": -3.8,
+   "high": 0.8,
+   "p": 0.20047
+  },
+  {
+   "name": "cerca-OP17-040-secondo",
+   "round": "giro2",
+   "why": "in campo entro il suo turno 3 vince il 67%, senza il 51%, e oggi arriva solo nel 60% delle partite",
+   "against": [
+    "scudo-15-009",
+    "scudo-15-009"
+   ],
+   "seat": "second",
+   "n": 400,
+   "diff": -0.2,
+   "low": -5.1,
+   "high": 4.6,
+   "p": 0.92004
+  }
+ ],
+ "confirm": {
+  "name": {
+   "first": "tieni-17-046",
+   "second": "cerca-OP17-040-secondo"
+  },
+  "n": 1000,
+  "diff": -2.2,
+  "low": -4.5,
+  "high": 0.1,
+  "p": 0.05671
+ },
+ "state": "conferma",
+ "seeds": {
+  "prova": "p3-prova-45ef375b6b6b",
+  "giro2": "p3-giro2-bb2c92c2cd2b",
+  "conferma": "p3-conferma-9308c4a84346",
+  "base": "p3-base-8002d88b7634"
+ },
+ "rules": "a63854",
+ "net": "4ecbf9c37dcc",
+ "lists": {
+  "mine": {},
+  "theirs": {
+   "OP15-009": 73
+  }
+ }
+}
