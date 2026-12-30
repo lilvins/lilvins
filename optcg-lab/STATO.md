@@ -461,3 +461,6 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 
 - Entrano l'analisi nuova e le regole `3c2b58` con le carte corrette. Le 7 partite vere finite si riaprono tutte come registrate.
 - Prima di costruire: `search.ts` aveva ancora la memoria del fondo accesa (`recall: 1`). Il mondo non la usava, perché `bout.ts` non prende note; lo sparring sì, e avrebbe giocato peggio. Ora è spenta.
+- **Online dalle 00:58 UTC del 30 dicembre** (`sparring.html` costruito da `c0c2455`, le altre pagine da `85dffb9`; le modifiche fra i due, per lo sparring, sono opzioni spente).
+- Prove: 7 partite vere su 7 come registrate; regola 1 su 1.825 posizioni, zero dipendenze; partita intera nella pagina, zero errori. Prima prova dell'analisi: due controlli falliti sulla partita 21, che non ha errori chiari e quindi niente da mostrare a metà; rifatta sulla 10, tutti passati.
+- Tempi con altre prove in corso sulla stessa macchina: 10 minuti, 16 e 22; primo errore a schermo dopo 1-5 minuti.
