@@ -1,6 +1,22 @@
-# Adesso: niente da fare (30 dicembre, 20:35 UTC)
+# Adesso: metà della prova sulla combinazione (30 dicembre, 23:00 UTC)
 
-La prova di `CHIUSURE.md` la finisce la chat dell'arco da sola: le posizioni 200-399 non servono più. Chi le ha già cominciate può fermarsi.
+Criterio in `CHIUSURE.md`, ultima parte. 400 semi: la chat dell'arco parte da 0 e sale, chi aiuta fa 200-399. Serve una macchina con 4 processori, circa 3 ore e mezza. Codice di questo ramo; reti G e S2 dal sito (`nets/G`, `nets/S2`, con `rete.py unpack`). `KIT` è un percorso assoluto.
+
+Controllo, circa 2 minuti:
+
+```
+OUT=/tmp/prova.jsonl SHARD=2/100000 NET=$KIT/nets/G MODEL=$KIT/nets/G NET2=$KIT/nets/S2 ./run.sh combo.ts 3 collaudo-1 $PWD/arc/jobs.jsonl - turns=2 turns=2,kill=48,branch=12,last=48
+```
+
+Deve dare `OP05-098` contro `OP18-021`, `turn` 19, `life` 0, `odds` 1, `same` [0,0,0], `won` 1 per tutti e tre. Se no, codice o rete sono diversi: fermarsi.
+
+Poi 4 processi staccati, `k` = 0, 1, 2, 3 (`mkdir -p arc/combo` prima; rilanciati uguali riprendono da dove erano):
+
+```
+FROM=200 SHARD=k/4 OUT=$PWD/arc/combo/aiuto-k.jsonl NET=$KIT/nets/G MODEL=$KIT/nets/G NET2=$KIT/nets/S2 ./run.sh combo.ts 400 combo-aa8b4488e482 $PWD/arc/jobs.jsonl - turns=2 turns=2,kill=48,branch=12,last=48
+```
+
+Non contare le vittorie a metà. Alla fine push dei quattro file su `claude/optcg-maratona-studio`.
 
 # Prima: le sconfitte di Spritz (finito)
 
