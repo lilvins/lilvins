@@ -104,3 +104,5 @@ Seme `cambi-f06307ab4fab`, 160 partite a lista, 640 in tutto (29 giocate prima d
 In ranked, letto dal sito alle 05:14 UTC, dopo 20-22 partite: Mojito 17/22 e 7º, Spritz 14/20 e 21º, Daiquiri 14/20 e 27º, Negroni 13/20 e 33º. Mojito resta com'è.
 
 **Prossima prova, criterio scritto prima.** Tre liste Rocks per Daiquiri, scelte dal pilota del mondo e non dalla rete: quelle di `b09` e `b06` (che è anche la più giocata nei tornei veri) e la più lontana dalla sua fra quelle giocate più di una volta. Avversari: i primi 32 della ladder di adesso, senza i nostri. Seme nuovo, 96 partite a lista: servono solo a scegliere. La prima va alla conferma contro la lista di oggi: altro seme, 240 partite a testa, stesse mescolate, e contano solo quelle. Si cambia se l'intervallo al 95% della differenza sta tutto sopra lo zero.
+
+**Scelta** (seme `rocks-ddf795f02280`, 96 partite a lista, intervalli corretti per tre): la più lontana 57,3% [45,0–69,6], `b06` 53,1% [42,2–64,1], `b09` 51,0% [40,7–61,4]. Va alla conferma la più lontana: rispetto a oggi ha 2 OP08-051, 3 OP17-041 e 3 OP17-044 al posto di 4 OP17-050 e 4 OP17-052.
