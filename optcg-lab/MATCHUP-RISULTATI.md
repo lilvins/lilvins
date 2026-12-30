@@ -6,7 +6,7 @@ Aggiornato il 30 dicembre 2026. Criterio in [MATCHUP.md](MATCHUP.md). Una partit
 
 - **Starvare sempre non conviene**: in media, su tutti i mazzi, costa da 7 a 16 punti secondo la variante.
 - **In alcuni matchup conviene, e molto.** Cinque piani hanno passato due prove con semi nuovi, la rete sola e il bot che pianifica i turni. Il modo è sempre `starve-big`: niente attacchi al Leader finché l'altro non ha i DON!! per la sua carta più cara.
-- **Secondo giro** (500 matchup nuovi, poi 66 candidati): ne passano quattro con la rete sola. Tre, tutti starvare, sono stati riprovati col bot che pianifica i turni e reggono tutti e tre. Manca il livello massimo.
+- **Secondo giro** (500 matchup nuovi, poi 66 candidati): ne passano quattro con la rete sola. Tre, tutti starvare, sono stati riprovati col bot che pianifica i turni e reggono tutti e tre. Al livello massimo ne regge uno: OP09-001 contro OP11-022.
 - Quasi tutti i matchup sono ancora da misurare. "Non aiuta" vale solo per i giocatori con cui è stato provato.
 
 ## Confermati
@@ -47,10 +47,23 @@ Prova che si accendono (rete sola, 8 partite per incrocio, non dice niente sulle
 | OP11-022 | OP11-022 | `starve-6` | +7,0 [+2,8, +11,2], 400 partite | da 50,2% a 55,2%: +5,0 [+2,1, +7,9], 400 partite |
 | OP11-022 | tutti | `take` | +2,8 [+0,7, +4,9], 2.000 partite | non provato |
 
-- Col bot che pianifica, i tre insieme fanno +6,8 [+4,4, +9,3] (1.200 partite, 0 errori, seme nuovo): `misure/pilota2-esito.txt`. Al livello massimo non sono ancora provati, e nei bot non ci sono.
+- Col bot che pianifica, i tre insieme fanno +6,8 [+4,4, +9,3] (1.200 partite, 0 errori, seme nuovo): `misure/pilota2-esito.txt`. Nei bot non ci sono.
 - OP09-081 contro ST21-001 passa per un soffio tutte e due le volte: è il più fragile, e il matchup resta quasi perso.
 - Contro OP11-022 starvare ha passato la conferma con la rete sola per cinque Leader, lui compreso (uno, EB03-001, da solo non è passato col bot che pianifica).
 - Scartato vuol dire "non provato", non "dannoso": con 400 partite un guadagno di 5 punti spesso non si distingue dal caso.
+
+### I tre al livello massimo
+
+Due prove separate, criteri scritti prima, 0 errori, numeri non sommati. Decide quella con la rete G, dei bot di oggi (altra chat, ramo `claude/optcg-livelli`, `misure/max2-esito.txt`); quella con la rete W è di riscontro (`misure/massimo2-esito.txt`).
+
+| Chi gioca | Contro | Rete G, 200 partite | Rete W, 400 partite | Esito |
+|---|---|---|---|---|
+| OP09-001 | OP11-022 | da 44,0% a 55,0%: +11,0 [+2,6, +19,4] | da 36,8% a 57,5%: +20,8 [+14,6, +26,9] | regge in tutte e due |
+| OP11-022 | OP11-022 | da 60,5% a 64,0%: +3,5 [−1,7, +8,7] | da 50,2% a 51,5%: +1,2 [−2,4, +4,9] | non passa |
+| OP09-081 | ST21-001 | da 11,0% a 10,0%: −1,0 [−7,8, +5,8] | da 7,0% a 9,0%: +2,0 [−2,1, +6,1] | non passa |
+| insieme | | +4,5 [+1,2, +7,8] | +8,0 [+5,7, +10,3] | |
+
+La media dei tre insieme sta sopra lo zero, ma la porta quasi tutta OP09-001. Gli altri due non si propongono per i bot.
 
 ## Perché conviene proprio lì (esplorativo)
 
