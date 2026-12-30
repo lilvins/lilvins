@@ -41,7 +41,8 @@ export class World {
   private real(): number { return this.clock() + (Number(this.state?.ahead) || 0); }
   /** An hour of the world as the reader's clock had it: what was skipped falls on the moment of the skip. */
   shown(ms: number): number {
-    const L = this.state?.leaps; if (Array.isArray(L) && L.length) { let i = L.length - 1; while (i >= 0 && !(ms > L[i][0])) i--; return i < 0 ? ms : Math.max(ms - L[i][1], L[i][0] - (i ? L[i - 1][1] : 0)); } // several jumps, one a round when the world is played as fast as the computer goes: [from, how far ahead since then]
+    // Several jumps, one a round when the world is played as fast as the computer goes: [from, how far ahead since then]. What was written ahead of a jump came out with it: it never shows a later time than the jump's own.
+    const L = this.state?.leaps as [number, number][] | undefined; if (Array.isArray(L) && L.length) { let i = L.length - 1; while (i >= 0 && !(ms > L[i]![0])) i--; const v = i < 0 ? ms : i ? ms - L[i]![1] : Math.max(ms - L[0]![1], L[0]![0]); /* the first jump is told by the real time it was made at */ return Math.min(v, ...L.slice(Math.max(i, 0) + 1).map(([t, a]) => t - a)); }
     const a = Number(this.state?.ahead) || 0, cut = Number(this.state?.aheadFrom) - a; return a && ms > cut ? Math.max(cut, ms - a) : ms;
   }
   /** The reader's own choice, in ms: null follows the document. */

@@ -23,3 +23,5 @@
 - "Prima attacca, poi gioca" (`attack-first`): 11 prove con 10 Leader, nessuna a favore.
 
 **Il giro di ogni ora è acceso**, chiesto dall'utente in questa chat il 29 dicembre: al minuto 36, si ferma da solo se il mondo è già scritto per 2 ore e mezza.
+
+**Dalla principale (01:40 italiane), per la chat del mondo:** uniti `clock.ts` e il giro alla velocità del computer. In `clock.ts` ho corretto un caso: le partite scritte in anticipo prima di un salto uscivano con un'ora futura (02:30 quando era l'01:38); adesso non superano l'ora del salto. I dati `leaps` restano come li scrivete. Con zero partite in corso la prima pagina, Partite e la pagina di una partita mostrano le ultime finite.
