@@ -214,6 +214,10 @@ Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!"
 
 **Sviluppo**: tre forze (`giant-a`, `giant-b`, `giant-c`), 400 partite l'una della sola rete e 16 col bot che pianifica, per vedere se la regola viene seguita. Si sceglie quella che vince di più nelle 400.
 
+**Sviluppo, primo giro (15:28 UTC)**, Franky con il piano meno Franky senza, 400 partite: `giant-a` −0,8 ±4,0, `giant-b` −4,8 ±4,5, `giant-c` −17,5 ±5,0. Peggio del previsto: più si obbliga a restituire DON!!, più si perde. Senza piano Robin funziona in 39 partite su 400, e lì Franky vince il 28% invece del 40%: toglierla gratis varrebbe circa un punto contro il Luffy del bot. Contro una persona, che la combo la cerca, può valere di più, ma qui non si misura.
+**Secondo giro, aggiunto prima di giocarlo**, stesse partite: `giant-r` (solo "Giant sul primo attacco se sei sopra 6", senza restituire apposta) e `giant-e` (come `giant-a`, più lieve e solo da 8 DON!! di Luffy). Alla prova va la migliore fra le cinque. Se nessuna è sopra zero si dice all'utente prima di spendere le 1.000 partite.
+**Esito del secondo giro (15:32 UTC)**: `giant-r` −1,2 ±2,6, `giant-e` −3,0 ±3,3. Nessuna delle cinque è sopra zero; la migliore resta `giant-a`, −0,8 ±4,0. Detto all'utente. Tutto lo sviluppo è della rete sola: la prova si fa con `giant-a` sul pianificatore, dopo quella sul guardare lontano, perché è lui che deve vedere il danno di Robin nel turno dopo. Il criterio non cambia.
+
 **Prova**: una forza sola, il pilota dello sparring al massimo su tutti e due i lati, rete G, Luffy con `robin-seven` (cala Robin solo quando funziona, come fa una persona). 1.000 partite senza il piano e le stesse 1.000 con il piano, in sette parti, seme `giant-003a0b971123`. Si conta una volta, a sette parti complete.
 
 - Entra se la media è almeno +1 punto, la soglia chiesta dall'utente ("1% in più è comunque meglio di niente"). È "dimostrato" solo se tutto l'intervallo al 95% è sopra zero; se no si scrive che non lo è.
@@ -245,3 +249,20 @@ Il vantaggio visto a fine turno non regge la risposta avversaria. Quasi metà (2
 **Prima**: `tilt.ts`, 800 partite della sola rete. Se il voto coi DON!! ripresi sbaglia più di quello di adesso (errore quadratico medio sull'esito), `calm` esce.
 
 **`calm` esce subito (15:35 UTC, nessuna partita della prova giocata).** Fermata a 65 partite, 422 posizioni: l'errore sale di 0,025 (0,005 / 0,044). L'ipotesi era sbagliata: quei DON!! dicono alla rete qualcosa di vero, in media. Sulla posizione di partenza `calm` da solo sceglie ancora Merry 10 volte su 10; `turns=2`, con e senza `calm`, sceglie Shark 10 su 10. Si prova quindi solo `turns=2`, `3` e `5`.
+
+**Conteggi, ognuno una volta sola con tutte e sette le parti, 400 partite, 0 errori.** `turns=3`: 50,7% (47,2–54,3), sotto il 51%. `turns=2`: **54,8%** (51,0–58,5), da primo 58,5%, da secondo 51,0% (18:20 UTC). `turns=5`: in corso. L'esame va alla percentuale più alta quando c'è anche quella; fino ad allora nei bot non cambia niente. Il 54,8% è il migliore di tre tentativi, quindi l'esame può dare meno.
+
+## Rocks 10 tenuto e giocato, non usato come counter (30 dicembre, 17:20 UTC)
+
+Trovato dall'utente in una partita vinta contro un bot del mondo con `OP17-039`: al turno 10 il bot para con `OP17-118` pur avendo in mano due counter evento che bastavano, e il turno dopo aveva 10 DON!!.
+- **In quella posizione** (`lines.ts`, stesse mani immaginate, rete sola): parare con i due eventi al posto del 10, −0,3 ±1,8 su 600; ma solo perché poi la rete non lo cala (0 volte su 100). Tenerlo e giocarlo il turno dopo: circa +20 punti (74% → 94%, 100 mondi; +22 in un primo giro da 80). Il primo giro diceva "mai giocato" per un errore di conteggio dello script: corretto e rifatto.
+- **In partite intere** (`neglect.ts`, 248 partite): giocabile in 245 turni, giocato in 94 (38%), usato 417 volte come counter.
+- Scartare `OP17-040` per pagare gli effetti, altra segnalazione: al turno 12 scartare un evento al suo posto dà +6,7 ±4,6 (240 mondi, il migliore di quattro confronti); al turno 11 niente di chiaro. Per ora solo un indizio.
+
+**Regole provate**: `ten-play` (si gioca appena si può), `ten-keep` (in più, di rado counter o scarto), `ten-hold` (in più, quasi mai counter o scarto). Sviluppo: rete sola contro nove Leader comuni, seme `ten-dev-1`, 400 partite per incrocio.
+**Prova**: la migliore dello sviluppo, una volta sola, seme `ten-prova-9f31c7`, 800 partite per incrocio (7.200). Entra fra i piani di serie di chi gioca `OP17-039` se tutto l'intervallo al 95% è sopra zero. Poi entra negli esempi per il prossimo allenamento della rete.
+
+**Esito dello sviluppo (16:48 UTC), peggio del previsto**, 3.600 partite, stesse mescolate con e senza: `ten-play` −1,06 ±0,88, `ten-keep` −1,25 ±1,04, `ten-hold` −2,56 ±1,17. Nessuna va alla prova. Giocarlo sempre è sbagliato: valeva 20 punti in quella posizione, non in generale. Si cerca quando conviene (`when.ts`: in posizioni sorteggiate, gli stessi mondi giocati fino in fondo lasciando fare alla rete, giocandolo subito, o a fine turno). Quello che se ne ricava è un'ipotesi nuova: si prova su semi nuovi, con lo stesso criterio.
+
+**Quando conviene, con `when.ts` (30 dicembre, 17:28 UTC).** 264 posizioni in cui il 10 si può giocare, 16 mescolate ciascuna, fino a fine partita, rete G da sola. Giocarlo per prima cosa quando la rete non lo farebbe toglie 13,8 punti (±4,8, 143 posizioni); quando lo giocherebbe comunque, cambia poco (−1,0 ±1,4). Nessun gruppo provato (vita, personaggi, mano, partita aperta) sta sopra zero, tranne "avversario con 0-2 personaggi", 13 posizioni, +3,8 ±11,3: non dice niente. La terza prova, giocarlo quando la rete chiuderebbe il turno, è uguale alla rete in tutte le posizioni: a quel punto i DON!! sono già spesi, quindi non misura nulla.
+Quindi nessuna regola sul 10. L'errore della partita stava nell'usarlo come counter in quella posizione, e un errore così si corregge con gli esempi (`SPRITZ.md`), non con una regola.

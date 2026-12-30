@@ -227,6 +227,22 @@
         "face": -14
       }
     },
+    "big-001-022": {
+      "sure": true,
+      "given": true,
+      "it": "Contro OP11-022 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
+      "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
+      "source": "MATCHUP.md on claude/optcg-livelli: +11.0 [+2.6, +19.4] at the highest level with network G (200 pairs); MATCHUP-RISULTATI.md on claude/optcg-alvida: +20.8 [+14.6, +26.9] with network W",
+      "when": {
+        "leader": "OP09-001",
+        "foe": "OP11-022",
+        "foeShort": true,
+        "noKill": true
+      },
+      "lean": {
+        "face": -14
+      }
+    },
     "big-079-042": {
       "it": "Contro OP09-042 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
       "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
