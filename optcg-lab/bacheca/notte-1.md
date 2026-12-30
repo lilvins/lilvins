@@ -11,5 +11,5 @@ scored, somma dei 4 processi [a, b]: [4378767, 1975441]
 scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 ## insieme (seme insieme-f1131803): fermata dalla chat principale a 116 partite su 400, prima di guardarne il risultato
 ## insieme-a-fondo: pronte le partite 240-399 (blocchi 60-99, seme insieme-a-6e8db52c), errori 0, in misure/notte/insieme-a-fondo.jsonl.gz; scored, somma dei 4 processi [a, b]: [2333506, 1004910]; codice non cambiato (partite 0-239 segnate come fatte in un file DONE a parte)
-## esame parte 2/12: 112 partite (28 blocchi), errori 0, scored [a, b] [1719852, 742116], misure/notte/esame-2.jsonl.gz
-## esame parte 3/12: 96 partite (24 blocchi), errori 0, scored [a, b] [1420206, 606994], misure/notte/esame-3.jsonl.gz
+## esame parte 2/12: 112 partite (28 blocchi), errori 0, scored [a, b] [1719852, 742116], misure/notte/esame-2.jsonl.gz; esame parte 3/12: 96 partite (24 blocchi), errori 0, scored [a, b] [1420206, 606994], misure/notte/esame-3.jsonl.gz
+## esame-mondo parte 0/7: 128 partite (32 blocchi), errori 0, scored [a, b] [2048165, 514303], misure/notte/esame-mondo-0.jsonl.gz
