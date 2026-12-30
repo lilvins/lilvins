@@ -52,7 +52,7 @@
     "from": "oggi"
    }
   ],
-  "say": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti), non tenere OP14-031 per dopo (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034."
+  "say": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti) e non forzare OP14-031 dal turno 7 (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034."
  },
  "second": {
   "curves": [
@@ -72,7 +72,7 @@
     "from": "oggi"
    }
   ],
-  "say": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti), non tenere OP14-031 per dopo (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034."
+  "say": "Vai secondo. OP18-031 è la carta che si nota di più: quando arrivava presto vinceva il 69% contro il 37%, ma cercarla apposta non rende: è in buona parte fortuna della mano. Non correre sul Leader (−13 punti) e non forzare OP14-031 dal turno 7 (−3,5). Sviluppa due corpi per turno con OP13-027 e OP18-034."
  },
  "tried": [
   {
