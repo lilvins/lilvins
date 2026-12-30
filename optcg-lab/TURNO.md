@@ -11,3 +11,11 @@ Chi vince il dado oggi va primo, salvo un piano che dica il contrario (`start: s
 **Criterio.** Si sceglie di andare secondi solo dove l'intervallo sta tutto sotto lo zero dopo la correzione per 66 incroci (Benjamini-Hochberg al 5%). Gli incroci scelti si rigiocano con mescolate nuove (seme `turno-esame`, 400 per incrocio): resta chi è ancora sotto lo zero, e il guadagno che si scrive è quello dell'esame, non quello della prima prova. Poi 200 partite con il bot che pianifica i turni sugli incroci rimasti presi insieme: se l'intervallo sta tutto sopra lo zero, la regola non entra.
 
 **Limite.** Vale per come gioca il bot, non per come gioca una persona: dove il bot sa sfruttare male un turno, la scelta può essere diversa da quella dei tornei. Il confronto con le statistiche si fa dopo e si scrive solo il verso, perché quei numeri sono privati.
+
+## Esito della prima prova (contata una volta sola il 30 dicembre 2026, 20:48 UTC)
+
+52.800 partite, 0 errori. In **47 incroci su 66** il turno conta con sicurezza, da 6 a 34 punti: in 22 conviene cominciare, in **25 andare secondi** (`misure/turno/scelti.txt`). I più grandi: Rocks–Spandam −23, Luffy OP13–Enel OP05 −21, Robin–Spandam −20, Rocks–Gunko −19. Spandam vuole il secondo turno contro tutti (contro OP15-058 e ST38-001 non è sicuro), OP15-058 vuole il primo contro quasi tutti.
+
+Confronto con le statistiche dei giocatori, solo il verso: su 18 incroci grandi **17 vanno dalla stessa parte**. L'unico diverso è OP18-079 contro OP15-058, poche partite da una parte e intervallo sopra lo zero dall'altra.
+
+Esame in corso: i 25 scelti, seme `turno-esame`, 400 mescolate nuove l'uno.
