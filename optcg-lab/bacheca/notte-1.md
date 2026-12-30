@@ -10,6 +10,5 @@ scored, somma dei 4 processi [a, b]: [4378767, 1975441]
   with the Leader on either side: EB05-010 51 (104), OP09-042 50 (64), OP13-001 56 (52), OP14-001 50 (88), OP15-058 49 (112), OP17-039 45 (92), OP18-021 49 (68), OP18-060 54 (68), OP18-079 54 (72), ST10-002 49 (80)
 scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 ## insieme (seme insieme-f1131803): fermata dalla chat principale a 116 partite su 400, prima di guardarne il risultato
-## insieme-a-fondo: pronte le partite 240-399 (blocchi 60-99, seme insieme-a-6e8db52c), errori 0, in misure/notte/insieme-a-fondo.jsonl.gz
-scored, somma dei 4 processi [a, b]: [2333506, 1004910]
-Codice non cambiato: le partite 0-239 erano segnate come già fatte in un file DONE a parte.
+## insieme-a-fondo: pronte le partite 240-399 (blocchi 60-99, seme insieme-a-6e8db52c), errori 0, in misure/notte/insieme-a-fondo.jsonl.gz; scored, somma dei 4 processi [a, b]: [2333506, 1004910]; codice non cambiato (partite 0-239 segnate come fatte in un file DONE a parte)
+## esame parte 2/12: 112 partite (28 blocchi), errori 0, scored [a, b] [1719852, 742116], misure/notte/esame-2.jsonl.gz
