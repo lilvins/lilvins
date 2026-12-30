@@ -1,0 +1,656 @@
+{
+ "hero": "OP13-001",
+ "foe": "EB05-010",
+ "base": {
+  "n": 1000,
+  "win": 68.9,
+  "first": 69.0,
+  "second": 68.8
+ },
+ "start": {
+  "go": "second",
+  "diff": -5.3,
+  "low": -9.0,
+  "high": -1.6
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": 0.2,
+  "low": -5.2,
+  "high": 5.6
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 68.8,
+  "first": 66.2,
+  "second": 71.5,
+  "diff": -5.3,
+  "low": -9.0,
+  "high": -1.6,
+  "p": 0.005,
+  "go": "second"
+ },
+ "keep": {
+  "first": "In mano vince di più con OP01-016 (+10 ±8).",
+  "second": "In mano vince di più con ST21-003 (+17 ±10)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: (); turno 3: (); turno 5: (); turno 7: (); turno 9: ()",
+    "plan": [
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB02-017": 6
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:ST31-005": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB02-017": 12,
+       "put:OP01-016": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12,
+       "put:ST31-005": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010"
+      },
+      "lean": {
+       "take:OP18-034": 9,
+       "take:OP13-027": 8,
+       "take:EB04-007": 7
+      }
+     }
+    ],
+    "from": "piano"
+   },
+   {
+    "say": "turno 1: (); turno 3: (); turno 7: (); turno 9: ()",
+    "plan": [],
+    "from": "piano"
+   },
+   {
+    "say": "turno 1: ()",
+    "plan": [],
+    "from": "piano"
+   },
+   {
+    "say": "turno 1: ST31-005 (46%, vince 72%); turno 3: niente (21%, vince 55%); turno 5: OP13-027 (71%, vince 72%); turno 7: EB04-007 (39%, vince 67%); turno 9: OP18-118 (38%, vince 72%); turno 11: EB04-007 (32%, vince 81%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: EB02-017 (25%, vince 68%); turno 3: OP01-016+ST31-005 (14%, vince 79%); turno 5: OP13-027+ST31-005 (12%, vince 62%); turno 7: OP13-027+OP18-034 (31%, vince 78%); turno 9: EB04-007 (37%, vince 75%); turno 11: OP18-118 (20%, vince 63%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP01-016 (14%, vince 81%); turno 3: ST31-005 (12%, vince 71%); turno 5: OP18-031 (5%, vince 74%); turno 7: OP13-027 (8%, vince 66%); turno 9: OP18-118+ST31-005 (3%, vince 62%); turno 11: EB04-007+ST31-005 (5%, vince 61%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: (); turno 4: (); turno 6: (); turno 8: (); turno 10: ()",
+    "plan": [
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB02-017": 6
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:ST31-005": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB02-017": 12,
+       "put:OP01-016": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12,
+       "put:ST31-005": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     },
+     {
+      "say": "curva-franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "EB05-010"
+      },
+      "lean": {
+       "take:OP18-034": 9,
+       "take:OP13-027": 8,
+       "take:EB04-007": 7
+      }
+     }
+    ],
+    "from": "piano"
+   },
+   {
+    "say": "turno 2: (); turno 4: (); turno 6: (); turno 8: (); turno 10: ()",
+    "plan": [],
+    "from": "piano"
+   },
+   {
+    "say": "turno 2: ()",
+    "plan": [],
+    "from": "piano"
+   },
+   {
+    "say": "turno 2: EB02-017+ST31-005 (34%, vince 74%); turno 4: OP18-031 (50%, vince 69%); turno 6: OP13-027+OP18-034 (53%, vince 73%); turno 8: EB04-007 (57%, vince 70%); turno 10: OP18-118 (38%, vince 61%); turno 12: EB04-007 (28%, vince 85%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP01-016+ST31-005 (24%, vince 70%); turno 4: ST31-005 (12%, vince 73%); turno 6: OP13-027 (18%, vince 65%); turno 8: OP13-027+OP18-034 (10%, vince 86%); turno 10: EB04-007 (36%, vince 79%); turno 12: OP18-118 (23%, vince 69%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: ST31-005 (7%, vince 81%); turno 4: niente (11%, vince 73%); turno 6: OP13-027+OP18-034+ST31-005 (9%, vince 72%); turno 8: OP13-027 (7%, vince 58%); turno 10: OP18-118+ST31-005 (4%, vince 84%); turno 12: OP14-031 (6%, vince 61%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "curva-franky",
+   "n": 400,
+   "changed": 95,
+   "diff": 0.8,
+   "low": -4.1,
+   "high": 5.6,
+   "p": 0.761,
+   "why": "OP13-027 e OP18-034 insieme al quarto turno vincevano il 78% da primo e l'87% da secondo, EB04-007 da solo il 67-70%: due corpi da 7000 contro i suoi 6000"
+  },
+  {
+   "name": "cercatori",
+   "n": 400,
+   "changed": 46,
+   "diff": -0.8,
+   "low": -4.7,
+   "high": 3.2,
+   "p": 0.71,
+   "why": "OP01-016 e ST31-005 in mano valevano da +4 a +10: tenere solo mani con chi cerca"
+  },
+  {
+   "name": "zoro-prima",
+   "n": 400,
+   "changed": 86,
+   "diff": -0.2,
+   "low": -3.4,
+   "high": 2.9,
+   "p": 0.876,
+   "why": "EB04-007 prima di OP18-118: +2000 al Leader nel suo turno, e a 9000 non lo batte nessuno; 79% contro 61% al quinto turno da secondo"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 99,
+   "diff": -1.8,
+   "low": -6.9,
+   "high": 3.4,
+   "p": 0.503,
+   "why": "Batterle i Personaggi le rimette una Vita per turno: attaccare solo il Leader"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 99,
+   "diff": -2.5,
+   "low": -7.1,
+   "high": 2.1,
+   "p": 0.292,
+   "why": "I miei 7000 e 9000 vincono ogni scontro coi suoi 6000: senza corpi le Vite rimesse non bastano"
+  },
+  {
+   "name": "difendi",
+   "n": 400,
+   "changed": 76,
+   "diff": -3.2,
+   "low": -7.0,
+   "high": 0.5,
+   "p": 0.089,
+   "why": "I DON!! rialzati da OP13-027 e OP18-031 difendono gratis: partita lunga"
+  },
+  {
+   "name": "cerca-ST31-005-primo",
+   "n": 400,
+   "changed": 30,
+   "diff": -2.8,
+   "low": -5.8,
+   "high": 0.3,
+   "p": 0.0766,
+   "why": "ST31-005 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP01-016-primo",
+   "n": 400,
+   "changed": 38,
+   "diff": -1.5,
+   "low": -4.5,
+   "high": 1.5,
+   "p": 0.33,
+   "why": "OP01-016 è una carta cardine da primo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-OP13-027-secondo",
+   "n": 400,
+   "changed": 35,
+   "diff": -1.2,
+   "low": -4.5,
+   "high": 2.0,
+   "p": 0.446,
+   "why": "OP13-027 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-ST31-005-secondo",
+   "n": 400,
+   "changed": 34,
+   "diff": -2.5,
+   "low": -5.2,
+   "high": 0.2,
+   "p": 0.0663,
+   "why": "ST31-005 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  },
+  {
+   "name": "cerca-ST21-003-secondo",
+   "n": 400,
+   "changed": 33,
+   "diff": -2.5,
+   "low": -5.8,
+   "high": 0.8,
+   "p": 0.139,
+   "why": "ST21-003 è una carta cardine da secondo, trovata da cardini.py nelle partite di base: cercarla, tenerla e giocarla appena si può"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "curva-franky",
+    0.8
+   ],
+   [
+    "zoro-prima",
+    -0.2
+   ],
+   [
+    "cercatori",
+    -0.8
+   ],
+   [
+    "cerca-OP13-027-secondo",
+    -1.2
+   ],
+   [
+    "cerca-OP01-016-primo",
+    -1.5
+   ],
+   [
+    "corsa",
+    -1.8
+   ],
+   [
+    "pulisci",
+    -2.5
+   ],
+   [
+    "cerca-ST31-005-secondo",
+    -2.5
+   ],
+   [
+    "cerca-ST21-003-secondo",
+    -2.5
+   ],
+   [
+    "cerca-ST31-005-primo",
+    -2.8
+   ],
+   [
+    "difendi",
+    -3.2
+   ]
+  ],
+  "best1": "curva-franky",
+  "round2": {
+   "theirs": null,
+   "mine": [
+    [
+     "zoro-prima",
+     0.8
+    ],
+    [
+     "cercatori",
+     -1.0
+    ],
+    [
+     "curva-franky",
+     -1.8
+    ]
+   ]
+  },
+  "best2": "zoro-prima",
+  "round3": {
+   "theirs": "prendi",
+   "mine": [
+    [
+     "curva-franky",
+     0.2
+    ],
+    [
+     "zoro-prima",
+     -0.5
+    ],
+    [
+     "cercatori",
+     -4.0
+    ]
+   ]
+  },
+  "best3": "curva-franky",
+  "final": "curva-franky"
+ },
+ "confirm": {
+  "name": "curva-franky",
+  "against": "mano-52",
+  "n": 1000,
+  "changed": 94,
+  "diff": -0.9,
+  "low": -3.8,
+  "high": 2.0,
+  "p": 0.543
+ },
+ "state": "conferma",
+ "seeds": {
+  "base/OP13-001/EB05-010": "f3e3d15d71a7",
+  "prova/OP13-001/EB05-010": "e6b4715f5a05",
+  "cardini/OP13-001/EB05-010": "06255857cf6d",
+  "giro2/OP13-001/EB05-010": "31b9cc59ddea",
+  "giro3/OP13-001/EB05-010": "f195793be9eb",
+  "risposta/OP13-001/EB05-010": "d9b29037ee23"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}

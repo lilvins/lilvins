@@ -1,0 +1,225 @@
+{
+ "hero": "EB05-010",
+ "foe": "OP13-001",
+ "base": {
+  "n": 1000,
+  "win": 31.1,
+  "first": 31.2,
+  "second": 31.0
+ },
+ "start": {
+  "go": "second",
+  "diff": -5.3,
+  "low": -9.0,
+  "high": -1.6
+ },
+ "startNoPlans": {
+  "go": "same",
+  "diff": 0.2,
+  "low": -5.2,
+  "high": 5.6
+ },
+ "plansBoth": {
+  "n": 2000,
+  "win": 31.1,
+  "first": 28.5,
+  "second": 33.8,
+  "diff": -5.3,
+  "low": -9.0,
+  "high": -1.6,
+  "p": 0.005,
+  "go": "second"
+ },
+ "keep": {
+  "first": "Piano: tieni solo con EB05-016, EB05-052, OP13-031. In mano vince di più con OP13-031 (+15 ±14), EB05-016 (+12 ±9); di meno con EB04-018 (-11 ±10).",
+  "second": "Piano: tieni solo con EB05-016, EB05-052, OP13-031. Nessuna carta sposta in modo chiaro; di meno con OP09-106 (-10 ±9)."
+ },
+ "first": {
+  "curves": [
+   {
+    "say": "turno 1: niente (41%, vince 28%); turno 3: OP17-109 (61%, vince 33%); turno 5: EB05-055 (50%, vince 28%); turno 7: EB05-016+EB05-055 (23%, vince 35%); turno 9: OP17-114 (49%, vince 38%); turno 11: OP17-114 (22%, vince 25%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: EB05-050 (32%, vince 35%); turno 3: niente (37%, vince 29%); turno 5: EB05-052 (33%, vince 40%); turno 7: EB05-055 (17%, vince 28%); turno 9: EB04-058 (9%, vince 24%); turno 11: OP17-112 (20%, vince 51%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 1: OP13-113 (28%, vince 31%); turno 3: OP13-113 (1%, vince 17%); turno 5: EB05-050+EB05-052 (3%, vince 21%); turno 7: EB05-055+OP13-031 (8%, vince 46%); turno 9: EB05-055 (8%, vince 28%); turno 11: EB04-058 (16%, vince 29%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "second": {
+  "curves": [
+   {
+    "say": "turno 2: niente (38%, vince 28%); turno 4: EB05-052 (51%, vince 34%); turno 6: EB05-016+EB05-055 (35%, vince 31%); turno 8: OP17-114 (43%, vince 34%); turno 10: OP17-114 (27%, vince 34%); turno 12: OP17-114 (25%, vince 37%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: OP13-113 (24%, vince 34%); turno 4: OP17-109 (20%, vince 29%); turno 6: EB05-055 (19%, vince 28%); turno 8: EB05-055 (12%, vince 34%); turno 10: OP17-112 (21%, vince 31%); turno 12: EB04-058 (21%, vince 27%)",
+    "plan": [],
+    "from": "oggi"
+   },
+   {
+    "say": "turno 2: EB05-050+OP13-113 (14%, vince 30%); turno 4: OP13-113+OP17-109 (11%, vince 32%); turno 6: EB05-055+OP13-031 (16%, vince 41%); turno 8: EB05-055+OP17-109 (7%, vince 23%); turno 10: EB04-058 (9%, vince 26%); turno 12: EB05-055 (7%, vince 36%)",
+    "plan": [],
+    "from": "oggi"
+   }
+  ],
+  "say": ""
+ },
+ "tried": [
+  {
+   "name": "robin-52",
+   "n": 400,
+   "changed": 93,
+   "diff": -1.5,
+   "low": -6.2,
+   "high": 3.2,
+   "p": 0.528,
+   "why": "EB05-016 valeva +12 in mano da primo e EB05-052 vinceva il 40% contro il 28% di EB05-055 al terzo turno: prima il corpo che salva una Vita, poi due insieme"
+  },
+  {
+   "name": "mano-52",
+   "n": 400,
+   "changed": 50,
+   "diff": -1.0,
+   "low": -5.3,
+   "high": 3.3,
+   "p": 0.651,
+   "why": "Solo la mano, per separarla dalla curva"
+  },
+  {
+   "name": "linlin-shanks",
+   "n": 400,
+   "changed": 72,
+   "diff": -0.5,
+   "low": -3.4,
+   "high": 2.4,
+   "p": 0.739,
+   "why": "I pezzi da 12000 sono gli unici che passano sopra ai suoi 9000 e 10000: cercarli e giocarli appena ci sono 10 DON!!, prima di OP17-114"
+  },
+  {
+   "name": "corsa",
+   "n": 400,
+   "changed": 100,
+   "diff": -4.2,
+   "low": -8.9,
+   "high": 0.4,
+   "p": 0.0731,
+   "why": "Ogni attacco al Leader gli costa DON!! che non usa per giocare"
+  },
+  {
+   "name": "prendi",
+   "n": 400,
+   "changed": 36,
+   "diff": -1.0,
+   "low": -3.9,
+   "high": 1.9,
+   "p": 0.506,
+   "why": "Con 2 Vite o meno le Trigger giocano Personaggi gratis: prendere le prime"
+  },
+  {
+   "name": "pulisci",
+   "n": 400,
+   "changed": 100,
+   "diff": -4.2,
+   "low": -7.9,
+   "high": -0.6,
+   "p": 0.0229,
+   "why": "OP18-031 e OP13-027 gli rialzano i DON!!: tolti quelli, la difesa si spegne"
+  }
+ ],
+ "rounds": {
+  "round1": [
+   [
+    "linlin-shanks",
+    -0.5
+   ],
+   [
+    "mano-52",
+    -1.0
+   ],
+   [
+    "prendi",
+    -1.0
+   ],
+   [
+    "robin-52",
+    -1.5
+   ],
+   [
+    "corsa",
+    -4.2
+   ],
+   [
+    "pulisci",
+    -4.2
+   ]
+  ],
+  "best1": null,
+  "round2": {
+   "theirs": "curva-franky",
+   "mine": [
+    [
+     "prendi",
+     2.5
+    ],
+    [
+     "mano-52",
+     -1.2
+    ],
+    [
+     "linlin-shanks",
+     -4.5
+    ]
+   ]
+  },
+  "best2": "prendi",
+  "round3": {
+   "theirs": "zoro-prima",
+   "mine": [
+    [
+     "mano-52",
+     1.2
+    ],
+    [
+     "prendi",
+     0.5
+    ],
+    [
+     "linlin-shanks",
+     -3.2
+    ]
+   ]
+  },
+  "best3": "mano-52",
+  "final": "mano-52"
+ },
+ "confirm": {
+  "name": "mano-52",
+  "against": "curva-franky",
+  "n": 1000,
+  "changed": 44,
+  "diff": -2.8,
+  "low": -5.3,
+  "high": -0.3,
+  "p": 0.0301
+ },
+ "state": "conferma",
+ "seeds": {
+  "base/OP13-001/EB05-010": "f3e3d15d71a7",
+  "prova/EB05-010/OP13-001": "145a2a439703",
+  "giro2/EB05-010/OP13-001": "380cbe7e7faf",
+  "giro3/EB05-010/OP13-001": "7c5dc5a88167",
+  "risposta/EB05-010/OP13-001": "ce9389517bed"
+ },
+ "rules": "3c2b58",
+ "net": "kit del sito"
+}
