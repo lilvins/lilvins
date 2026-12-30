@@ -34,6 +34,12 @@ Due passano la soglia scritta, ma **nessuna fa meglio del controllo**: in posizi
 
 **Passo 2, dettagli scritti prima di lanciarlo (03:30 UTC).** `arena.ts "plan:effect=4,late=6" plan`, liste da torneo (`LISTS=field`), regole e codice del commit fermo in una copia a parte, così un'unione nuova non cambia il bot a metà. 1.200 partite in 30 pezzi da 40, seme nuovo estratto al lancio, `arena-pezzi`. Si guarda solo alla fine. Resta il criterio di sopra: intervallo sui blocchi tutto sopra il 50%.
 
+**Risultato del passo 2 (10:12 UTC): passa.** 1.200 partite, 300 blocchi, 0 errori, 0 non finite, contate una volta sola: **52,7%** (da 50,5 a 54,8). Da primo e da secondo uguale, 52,7%. L'intervallo sta tutto sopra il 50%, come chiedeva il criterio, ma di poco: il guadagno vero può essere anche mezzo punto. `late=6` da sola, nella prova della principale (`NOTTE.md`), faceva 50,5% (47,0–54,0) su 400 partite: non si contraddicono. Parte del vantaggio può venire solo dal calcolo in più.
+
+**Costo, misurato dopo (10:22 UTC): quasi quattro volte.** Quattro partite della ladder uguali, su 4 processori: 107 secondi contro 28, mosse diverse in tutte e quattro. La stima del passo 1 (30% e 35% in più) era sbagliata. In un'ora di mondo resterebbe circa un quarto delle partite, perciò le correzioni **non sono accese**: il criterio è passato, ma un costo così non era previsto quando è stata approvata la prova, e decide l'utente. A parità di spesa la combinazione della notte (`NOTTE.md`, 54,4% contro lo stesso bot, 3,84 volte) ha una stima più alta; le due non si sono mai affrontate.
+
+La sfida è stata fermata tre volte dal limite di due ore e ripresa sui pezzi mancanti, stesso seme; nessun numero guardato prima della fine.
+
 **Piano di turno interrotto a metà**: lo misura la chat principale (`carry=1`, `NOTTE.md`), insieme a `late` da sola con 400 partite. Qui non si ripete.
 
 # Buggy contro Rocks: non piegare i pezzi
