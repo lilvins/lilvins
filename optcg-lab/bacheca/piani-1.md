@@ -1,6 +1,6 @@
 # Piani per incrocio, gruppo 1
 
-- **Partite di Spritz come lezioni (`school.sh`), parte 6 di 7**: partita alle 17:24 UTC, rete G, regole 3c2b58, `school.ts` del commit 0d4ab65. Intanto Lontano turns=5 è in pausa a 36 righe su 48 consegnabili, non chiuso.
+- **Partite di Spritz come lezioni (`school.sh`), parte 6 di 7**: ripartita alle 17:27 UTC con `school.ts` corretto (commit d379fa2: le righe col difetto si rifanno), rete G, regole 3c2b58. Intanto Lontano turns=5 è in pausa a 36 righe su 48 consegnabili, non chiuso.
 - **Lontano, turns=2, parte 6 di 7**: finita, `misure/notte/lontano-2-6.jsonl.gz`, 48 righe su 48, 0 errori, 20 minuti, rete G, `scored` a 1035078, b 350735. Risultati non guardati.
 - **Lontano, turns=3, parte 6 di 7**: finita, `misure/notte/lontano-3-6.jsonl.gz`, 48 righe su 48, 0 errori, 33 minuti, rete G, `scored` a 1845962, b 370553. Risultati non guardati.
 - **Lontano, turns=5, parte 6 di 7**: 36 righe su 48; un processo chiuso per memoria finita. Riprese alle 16:56 UTC le 12 mancanti (stessi `i`, stesso seme) con PAR=4 invece di 8. Risultati non guardati.
