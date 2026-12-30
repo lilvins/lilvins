@@ -1,14 +1,14 @@
 // hindsight.ts JOBS GAMES OUT.jsonl [CLAIMS_DIR]: looks at every match of a series (spritz.py jobs; bench.ts's answers) from the side of `a`. A won match gets only its curve. For a lost one it answers two questions kept apart (ARC.md).
-// Could it be won? The same cards and the same shuffles. At every choice of `a`, TRIES games to the end with the network alone, shared among all the moves on offer (all of them first, then the better half, twice more). The best ones are played again against the real opponent, who plans whole turns as in the match and does not see the cards; `a` goes on at its own level. Only a win there counts.
+// Could it be won? The same cards and the same shuffles. At every choice of `a`, TRIES tries of two turns with the network alone, which then gives its forecast, shared among all the moves on offer (all of them first, then the better half, twice more). The best ones are played again against the real opponent, who plans whole turns as in the match and does not see the cards; `a` goes on at its own level. Only a win there counts.
 // If one change is not enough a second is looked for inside the new match, then a third. Then the opponent thinks again with other seeds: where the answer is another and the match is lost, a move is looked for there too. What comes out is a tree: at this point X; if they answer Y, Z.
 // Could it be known? Each move of the tree against the one made in its place, in WORLDS positions with the hidden cards dealt again, both to the end of the game with the network.
 // Several processes can share OUT: each match is claimed by a folder in CLAIMS_DIR. ONLY=id,id picks matches; CHECK=1 only checks that the match is played again move by move by the same bots.
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs"; import { applyOfferedAction, createGame, getLegalActions, observe, toGameAction, type GameState } from "@one-piece-sim/engine-core"; import type { LegalAction, PlayerId } from "@one-piece-sim/protocol";
 import { Net, table } from "./net.js"; import { imagine, knowledge, listWeights, Rng } from "./imagine.js"; import { deck, NEAR, pilotOf, waysOf, type Side } from "./bout.js"; import { lean, liking, toll } from "./tactics.js"; import { Planner } from "./plan.js"; import { follow, type Mind } from "./search.js"; import { say } from "./page/say.js";
-const [jobFile, gameFile, out, claims = out + ".claims"] = process.argv.slice(2) as [string, string, string, string?], N = (k: string, d: number) => Number(process.env[k] ?? d), TRIES = N("TRIES", 128), WORLDS = N("WORLDS", 256), REAL = N("REAL", 8), DEEP = N("DEEP", 3), SEEDS = N("SEEDS", 4), AT_ONCE = N("AT_ONCE", 48), CUT = N("CUT", 0.9);
+const [jobFile, gameFile, out, claims = out + ".claims"] = process.argv.slice(2) as [string, string, string, string?], N = (k: string, d: number) => Number(process.env[k] ?? d), TRIES = N("TRIES", 128), WORLDS = N("WORLDS", 256), REAL = N("REAL", 8), DEEP = N("DEEP", 3), SEEDS = N("SEEDS", 4), AT_ONCE = N("AT_ONCE", 6);
 const lines = (f: string) => readFileSync(f, "utf8").split("\n").filter((l) => l[0] === "{").map((l) => JSON.parse(l)), net = await Net.load(process.env.NET!, 1, 32), me: PlayerId = "p1", foe: PlayerId = "p2";
 type Job = { id: string; a: Side; b: Side; first: 0 | 1; pilot: string }; type Move = number | string;
-const jobs = new Map<string, Job>(lines(jobFile).map((j) => [j.id, j])), step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state, count = { quick: 0, cut: 0, real: 0 };
+const jobs = new Map<string, Job>(lines(jobFile).map((j) => [j.id, j])), step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state, count = { quick: 0, asked: 0, real: 0 };
 const pool = async <T,>(n: number, of: number, f: (i: number) => Promise<T>): Promise<T[]> => { const r: T[] = new Array(n); let k = 0; await Promise.all(Array.from({ length: Math.min(of, n) }, async () => { for (let i; (i = k++) < n; ) r[i] = await f(i); })); return r; };
 /** The mind bout.ts gives a bot. */
 function mindOf(x: Side): Mind { const w = waysOf(x.tactics), t = waysOf(x.taste ?? []); return { near: NEAR.plan, nearNet: NEAR.net, ...(w.length ? { odds: (q, off, s, p) => lean(q, off, s, p, w), ...(w.some((y) => y.purse) ? { toll: (s, p) => toll(s, p, w) } : {}) } : {}), ...(t.length ? { like: (s, p, off) => liking(s, p, t, off) } : {}) }; }
@@ -18,25 +18,28 @@ const open = (j: Job) => createGame({ gameId: "g", p1: deck(j.a.leader, j.a.card
 function rerun(j: Job, moves: readonly Move[]): Film { let s = open(j); const states = [s], did: LegalAction[] = []; for (const m of moves) { const L = getLegalActions(s, s.activePlayer), a = typeof m === "number" ? L[m] : L.find((y) => y.actionId === m); if (!a) throw new Error("not the same rules"); did.push(a); s = step(s, a); states.push(s); } return { moves: [...moves], states, did, won: s.winner === me, turns: s.turn }; }
 /** What `a` may choose at a point: copies of the same move count once. */
 const offers = (s: GameState, j: Job) => { const L = getLegalActions(s, me); return L.length < 2 ? undefined : table(observe(s, me, undefined, L), net.rows, j.a.cards, L); };
-/** One try with the network alone on the real cards: `a` by chance from the network's odds, or its favourites without `rng`; the opponent always its favourite. Stops before the end when, at the start of a turn two or more after the choice, the network gives CUT or more to one side: then its forecast counts instead of the result. */
-async function quick(j: Job, s: GameState, a: LegalAction, rng?: Rng): Promise<number> {
-  count.quick++; const from = s.turn; let asked = s.turn; s = step(s, a);
+/** A point reached by the quick tries of one choice. They share the points they have in common, so that nothing is asked twice. `end`: how it went for `a`, 0 to 1. */
+interface Spot { s: GameState; off?: LegalAction[]; odds?: ArrayLike<number>; best: number; end?: number; next: Map<number, Promise<Spot>> }
+/** Plays on by itself up to the next choice, or to the end: the end of the match or the first turn that starts two or more after the choice (`till`), where the network's forecast counts. */
+async function reach(j: Job, s: GameState, till: number): Promise<Spot> {
   for (let n = 0; s.phase !== "finished" && n < 1500; n++) {
     const p = s.activePlayer, L = getLegalActions(s, p); if (L.length === 1) { s = step(s, L[0]!); continue; } const { d, off } = table(observe(s, p, undefined, L), net.rows, p === me ? j.a.cards : j.b.cards, L); if (!d) { s = step(s, off[0]!); continue; }
-    const { probs: q, value } = await net.score(d); if (s.turn !== asked) { asked = s.turn; if (s.turn >= from + 2 && Math.abs(value) >= CUT) { count.cut++; return (1 + (p === me ? value : -value)) / 2; } } let i = 0; if (rng && p === me) { let z = rng.unit(); while (i < off.length - 1 && (z -= q[i]!) > 0) i++; } else for (let k = 1; k < q.length; k++) if (q[k]! > q[i]!) i = k; s = step(s, off[i]!);
+    const { probs: q, value } = await net.score(d); count.asked++; if (s.turn >= till) return { s, best: 0, end: (1 + (p === me ? value : -value)) / 2, next: new Map() }; let best = 0; for (let k = 1; k < q.length; k++) if (q[k]! > q[best]!) best = k;
+    if (p === me) return { s, off, odds: q, best, next: new Map() }; s = step(s, off[best]!);
   }
-  return s.winner === me ? 1 : 0;
+  return { s, best: 0, end: s.winner === me ? 1 : 0, next: new Map() };
 }
+/** One try with the network alone on the real cards: `a` by chance from the network's odds, or its favourites without `rng`; the opponent always its favourite. */
+async function quick(j: Job, x: Spot, till: number, rng?: Rng): Promise<number> { count.quick++; for (;;) { if (x.end !== undefined) return x.end; let i = x.best; if (rng) { i = 0; let z = rng.unit(); while (i < x.off!.length - 1 && (z -= x.odds![i]!) > 0) i++; } let y = x.next.get(i); if (!y) x.next.set(i, (y = reach(j, step(x.s, x.off![i]!), till))); x = await y; } }
 interface Hope { i: number; a: LegalAction; share: number; n: number }
-/** Every choice of `a` from move `from` on: TRIES games each. */
+/** Every choice of `a` from move `from` on: TRIES tries each. */
 async function scan(j: Job, f: Film, from: number, seed: string): Promise<{ hopes: Hope[]; choices: number; tries: number; last: number }> {
   const spots = f.did.flatMap((did, i) => { const s = f.states[i]!; if (i < from || s.activePlayer !== me) return []; const t = offers(s, j); return t && t.off.length > 1 ? [{ i, s, off: t.off, at: t.off.findIndex((x) => x.actionId === (t.twin?.get(did.actionId) ?? did.actionId)), w: t.off.map(() => 0), top: t.off.map(() => 0), n: t.off.map(() => 0) }] : []; });
   const rate = (x: (typeof spots)[number], k: number) => (x.w[k]! + 0.5) / (x.n[k]! + 1), before = count.quick, t0 = performance.now();
-  for (let round = 0; round < 3; round++) { const work: [number, number, number][] = [];
-    spots.forEach((x, q) => { const all = x.off.map((_, k) => k), keep = round ? [...all].sort((a, b) => rate(x, b) - rate(x, a)).slice(0, Math.max(2, Math.ceil(all.length / 2 ** round))) : all, share = round === 0 ? TRIES / 2 : TRIES / 4; for (let t = 0; t < share; t++) { const k = keep[t % keep.length]!; work.push([q, k, x.n[k]!]); x.n[k]!++; } });
-    await pool(work.length, AT_ONCE, async (y) => { const [q, k, t] = work[y]!, x = spots[q]!; const v = await quick(j, x.s, x.off[k]!, t ? new Rng(`${seed}/${x.i}/${k}/${t}`) : undefined); x.w[k]! += v; x.top[k] = Math.max(x.top[k]!, v); });
-  }
-  if (process.env.TIMES) console.log(`scan ${seed}: ${spots.length} choices, ${count.quick - before} tries (${count.cut} cut in all), ${Math.round((performance.now() - t0) / 1000)} s, network ${Math.round(net.ms / 1000)} s in all`);
+  await pool(spots.length, AT_ONCE, async (y) => { const x = spots[y]!, till = x.s.turn + 2, roots = x.off.map(() => undefined as Promise<Spot> | undefined);
+    for (let round = 0; round < 3; round++) { const all = x.off.map((_, k) => k), keep = round ? all.sort((a, b) => rate(x, b) - rate(x, a)).slice(0, Math.max(2, Math.ceil(x.off.length / 2 ** round))) : all, share = round === 0 ? TRIES / 2 : TRIES / 4;
+      await Promise.all(Array.from({ length: share }, async (_, t) => { const k = keep[t % keep.length]!, m = x.n[k]!++, v = await quick(j, await (roots[k] ??= reach(j, step(x.s, x.off[k]!), till)), till, m ? new Rng(`${seed}/${x.i}/${k}/${m}`) : undefined); x.w[k]! += v; x.top[k] = Math.max(x.top[k]!, v); })); } });
+  if (process.env.TIMES) console.log(`scan ${seed}: ${spots.length} choices, ${count.quick - before} tries (${count.asked} questions in all), ${Math.round((performance.now() - t0) / 1000)} s, network ${Math.round(net.ms / 1000)} s in all`);
   const hopes = spots.flatMap((x) => x.off.map((a, k) => ({ i: x.i, a, share: (x.w[k]! + 0.5) / (x.n[k]! + 2), n: x.n[k]!, w: x.w[k]!, k })).filter((h) => h.k !== x.at)).sort((a, b) => b.share - a.share);
   return { hopes, choices: spots.length, tries: count.quick - before, last: Math.max(-1, ...spots.filter((x) => x.top.some((v) => v > 0.5)).map((x) => x.s.turn)) };
 }

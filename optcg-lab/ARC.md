@@ -17,4 +17,6 @@ Se non si trova niente si scrive "non trovata" e quanto si è cercato.
 
 ## Cambiato dopo aver misurato il costo, prima di analizzare la prima sconfitta
 
-Un tentativo fino a fine partita costa circa mezzo secondo di processore, e in una sconfitta Spritz ha un centinaio di scelte: 128 tentativi ciascuna sarebbero più di mezz'ora a sconfitta. I tentativi veloci si fermano quindi quando, almeno due turni dopo la scelta, la rete dà a uno dei due il 95% o più: conta quella previsione. Servono solo a proporre le mosse; a decidere resta la partita rigiocata per intero contro l'avversario vero.
+Un tentativo fino a fine partita costa quasi mezzo secondo di processore, e in una sconfitta Spritz ha più di cento scelte: 128 tentativi ciascuna sarebbero un'ora e mezza a sconfitta solo per proporre le mosse, e la ricerca si ripete a ogni correzione. I tentativi veloci si fermano quindi al primo turno che comincia almeno due turni dopo la scelta, e lì conta la previsione della rete. I tentativi della stessa scelta mettono in comune le posizioni uguali. Restano 128 per scelta e servono solo a proporre le mosse; a decidere resta la partita rigiocata per intero contro l'avversario vero.
+
+Una prima regola, fermarsi solo quando la rete dà il 95% a uno dei due, non bastava: è stata tolta prima di vedere il risultato di qualunque sconfitta.
