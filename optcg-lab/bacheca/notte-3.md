@@ -13,4 +13,5 @@ scored [a, b], somma dei 4 processi: [2538111, 1528100]
 scored [a, b], somma dei 4 processi: [1482040, 609336]
 ## esame-mondo parte 2/7 (8da6159, PAR=10): 112 righe, errori 0, scored [a, b] somma dei 4 processi: [1761877, 456690]
 ## piani-max parte P=2 (877489c, AT_ONCE=9): 144 righe, errori 0
-## sfida parte 3/7: partita alle 12:29 UTC (6eb6253, G dd45d5e90defcce2, PAR=10), 428 righe attese
+## sfida parte 3/7 (6eb6253, G dd45d5e90defcce2, PAR=10): consegnata, 428 righe, errori 0, circa 126 minuti
+## modi128 parte 3/7: partita alle 14:35 UTC (PAR=4, rete W)
