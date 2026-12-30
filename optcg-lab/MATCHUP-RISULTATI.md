@@ -6,7 +6,7 @@ Aggiornato il 30 dicembre 2026. Criterio in [MATCHUP.md](MATCHUP.md). Una partit
 
 - **Starvare sempre non conviene**: in media, su tutti i mazzi, costa da 7 a 16 punti secondo la variante.
 - **In alcuni matchup conviene, e molto.** Cinque piani hanno passato due prove con semi nuovi, la rete sola e il bot che pianifica i turni. Il modo è sempre `starve-big`: niente attacchi al Leader finché l'altro non ha i DON!! per la sua carta più cara.
-- **Secondo giro** (500 matchup nuovi, poi 66 candidati): ne passano quattro, per ora con la rete sola.
+- **Secondo giro** (500 matchup nuovi, poi 66 candidati): ne passano quattro con la rete sola. Tre, tutti starvare, sono stati riprovati col bot che pianifica i turni e reggono tutti e tre. Manca il livello massimo.
 - Quasi tutti i matchup sono ancora da misurare. "Non aiuta" vale solo per i giocatori con cui è stato provato.
 
 ## Confermati
@@ -42,12 +42,13 @@ Prova che si accendono (rete sola, 8 partite per incrocio, non dice niente sulle
 
 | Chi gioca | Contro | Modo | Rete sola | Bot che pianifica |
 |---|---|---|---|---|
-| OP09-001 | OP11-022 | `starve-big` | +14,0 [+5,6, +22,4], 400 partite | in corso |
-| OP09-081 | ST21-001 | `starve-big` | +7,5 [+0,1, +14,9], 400 partite | in corso |
-| OP11-022 | OP11-022 | `starve-6` | +7,0 [+2,8, +11,2], 400 partite | in corso |
+| OP09-001 | OP11-022 | `starve-big` | +14,0 [+5,6, +22,4], 400 partite | da 40,0% a 51,5%: +11,5 [+5,5, +17,5], 400 partite |
+| OP09-081 | ST21-001 | `starve-big` | +7,5 [+0,1, +14,9], 400 partite | da 6,8% a 10,8%: +4,0 [+0,7, +7,3], 400 partite |
+| OP11-022 | OP11-022 | `starve-6` | +7,0 [+2,8, +11,2], 400 partite | da 50,2% a 55,2%: +5,0 [+2,1, +7,9], 400 partite |
 | OP11-022 | tutti | `take` | +2,8 [+0,7, +4,9], 2.000 partite | non provato |
 
-- OP09-081 contro ST21-001 passa per un soffio: è il più fragile.
+- Col bot che pianifica, i tre insieme fanno +6,8 [+4,4, +9,3] (1.200 partite, 0 errori, seme nuovo): `misure/pilota2-esito.txt`. Al livello massimo non sono ancora provati, e nei bot non ci sono.
+- OP09-081 contro ST21-001 passa per un soffio tutte e due le volte: è il più fragile, e il matchup resta quasi perso.
 - Contro OP11-022 starvare ha passato la conferma con la rete sola per cinque Leader, lui compreso (uno, EB03-001, da solo non è passato col bot che pianifica).
 - Scartato vuol dire "non provato", non "dannoso": con 400 partite un guadagno di 5 punti spesso non si distingue dal caso.
 
