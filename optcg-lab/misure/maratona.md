@@ -2,6 +2,11 @@
 
 2.430 partite, 162 bot, 108 Leader, tutte giocate dal bot che pianifica il turno sopra la rete W (regole `dc7f66`, codice `2411b1d1de`). Strumenti: `maratona.ts` (rigioca e interroga la rete), `maratona_studio.py` (i conti di questa pagina).
 
+**Limite trovato dopo le partite** (dalla chat principale, commit `cda6b02` del ramo comune; aggiunto qui il 30 dicembre alle 02:45 UTC). Con le regole `dc7f66` 107 Leader su 108 decidevano il mulligan vedendo zero carte, e cambiavano sempre la prima mano. Dopo il cambio la mano era giusta e il resto della partita è regolare. Corretto con le regole `3c2b58`. Per questo studio:
+- **sul mulligan non si conclude niente**: la domanda resta senza risposta;
+- la forza dei Leader e degli incroci (domanda 2) vale per un mondo in cui tutti cambiano la prima mano; i mazzi che vivono di una carta precisa in apertura ne risentono di più;
+- i confronti fra reti dell'allenamento (`STATO.md`) sono giocati con le stesse regole `dc7f66`, W e candidata sullo stesso motore.
+
 ## Controllo dei dati
 
 `./run.sh maratona.ts '{"mode":"scan",...}'`, 4 processi, 5 minuti.
@@ -64,7 +69,7 @@ In tutto il 9,7% delle scelte (da 9,5 a 9,8); tolte quelle che un gusto può ave
 
 - Il pianificatore cambia soprattutto **l'ordine del turno**: DON!!, attacchi e carte, una scelta su sei o sette. In difesa e nella chiusura cambia meno.
 - Fra le scelte cambiate del proprio turno le più frequenti sono: un altro attacco (16,5%), un attacco al posto di un DON!! (11,7%), un DON!! al posto di un attacco (11,6%), un DON!! a un'altra carta (11,2%), un'altra carta (10,6%), un attacco al posto di una carta (10,1%).
-- Dove la mossa è cambiata W era incerta: dava alla sua preferita 0,59 di mediana, contro 0,98 dove non è cambiata. Il mulligan non cambia mai: lì il pianificatore non entra e nessun gusto lo tocca.
+- Dove la mossa è cambiata W era incerta: dava alla sua preferita 0,59 di mediana, contro 0,98 dove non è cambiata. Il mulligan non cambia mai: lì il pianificatore non entra e nessun gusto lo tocca. Ma con queste regole la rete lo decideva senza vedere la mano (limite in cima): il dato non dice niente su come si fa il mulligan.
 - **Cambiare spesso non vuol dire guadagnare molto**: quanto vale ogni cambio è alla domanda 5.
 
 ### 2. Leader e incroci

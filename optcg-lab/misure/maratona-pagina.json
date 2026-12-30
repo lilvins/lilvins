@@ -2,6 +2,7 @@
  "v": 1,
  "title": "Lo studio della maratona",
  "limits": [
+  "In questa maratona quasi tutti i Leader (107 su 108) decidevano il mulligan senza vedere la mano, e la cambiavano sempre: un difetto delle regole, corretto dopo. Dopo il cambio la partita è regolare. Quindi la forza dei Leader vale per un mondo in cui tutti cambiano la prima mano, e sul mulligan qui non si conclude niente.",
   "Tutte le 2.430 partite le ha giocate lo stesso bot: il pianificatore di turno sopra la rete W. Qui si vede come gioca quel bot con Leader e mazzi diversi, non chi è più forte fra giocatori diversi.",
   "Con 30 partite a testa il margine è di circa 18 punti: chi ha vinto la maratona non è per forza il più forte. Per Leader si sommano tutti i bot che lo giocano; gli intervalli sono al 95% e dove si confrontano 108 Leader insieme vale la correzione per il numero di confronti.",
   "Le sei domande sono state scritte prima di guardare i numeri. Tutte le partite sono state rigiocate dalle mosse salvate: 2.430 su 2.430 finiscono come registrate."
@@ -11,7 +12,7 @@
    "h": "Dove il pianificatore cambia la mossa della rete",
    "text": [
     "In una scelta su dieci (9,7% di 441.352) la mossa giocata non è quella che la rete avrebbe fatto da sola.",
-    "Cambia soprattutto l'ordine del turno: a chi dare un DON!! (16,1%), con chi attaccare e chi (15,4%), quale carta giocare (14,1%). In difesa cambia meno (5,7%), nel mulligan mai.",
+    "Cambia soprattutto l'ordine del turno: a chi dare un DON!! (16,1%), con chi attaccare e chi (15,4%), quale carta giocare (14,1%). In difesa cambia meno (5,7%). Sul mulligan non si conclude niente: vedi i limiti.",
     "Dove cambia, la rete era incerta: dava alla sua mossa preferita 0,59 di mediana, contro 0,98 nelle altre scelte."
    ]
   },
