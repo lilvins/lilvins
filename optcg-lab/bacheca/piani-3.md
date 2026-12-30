@@ -1,6 +1,8 @@
 # Piani, gruppo 3 (12 incroci)
 
-- **Stato (30/12, 06:29 UTC)**: 12 incroci su 12 finiti, con partite, .json e schede .md in `misure/piani/` (fasi A, C, G e D). Fine prevista verso le 06:29 UTC. Candidati in `candidati-3.json`, criterio in `scelta.py`.
+- **Stato: FINITO (30/12, 06:29 UTC).** 12 incroci su 12, 24 piani, con partite, `.json` e schede `.md` in `misure/piani/` (fasi A, C, G e D). Candidati in `candidati-3.json`, criterio in `scelta.py`.
+- **Risultato**: 18 piani arrivati alla conferma, 6 senza candidati validi. Solo due hanno l'intervallo sopra lo zero: OP14-001 contro OP17-039 (+1,8 [+0,5, +3,1], p 0,0063) e ST10-002 contro OP18-021 (+2,3 [+0,6, +4,0], p 0,0084). Corretti per le 18 conferme di questo gruppo (Benjamini-Hochberg) hanno q 0.075 e 0.075: **sopra 0,05, quindi non provati** da soli. Il conto su tutti i gruppi e il verdetto sono della principale.
+- Le voci "Da non fare" vengono dalle prove, non da una conferma su partite nuove, e non sono corrette per il numero di prove.
 - **Attenzione, vale per tutti i gruppi**: in `tactics.ts` il peso `play:CARTA` vale anche quando un effetto chiede di **scartare** dalla mano. Con i mazzi che pagano scartando (Rocks, Gunko, Law, Spandam…) la curva butta via proprio la carta che vuole giocare. Trovato e verificato in partita.
 - Lo ha trovato anche il gruppo 1, per conto suo: uso il suo `tactics.ts` (commit 22a6c66), con `put:CARTA` (solo giocarla) e `drop:CARTA` (solo scartarla). `put:` conta anche una carta mossa nelle Vite o solo mostrata: per Spandam lo tengo presente nelle finestre di turno.
 - Aggiunta e spenta in `tactics.ts`: condizione `hand` ("ho tutte queste carte in mano"), per le giocate a due carte. **Limite**: `second` si legge dai turni pari e dispari; dopo il turno in più di OP05-119 si inverte.
