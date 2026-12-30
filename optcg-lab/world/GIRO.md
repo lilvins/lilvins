@@ -13,7 +13,7 @@ Per rigiocare partite già scritte ma non ancora viste: `tick.py cut ENGINE PLAY
 Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net`.
 
 1. **Leggere.** `db_list` della raccolta `w_engine` con `as_file`, salvata in un file.
-2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 1`. L'ora del mondo corre avanti di 3 ore e mezza su quella vera (`ahead` nel motore, dopo il salto dell'utente alla fine della maratona): `tick.py` e la pagina ne tengono conto da soli. Stampa quante partite, quante insieme, da quanto era fermo.
+2. **Giocare.** `python3 world/tick.py next FILE OUT --hours 1`. Se l'utente vuole tante ranked in fretta: `--hours 6 --ranked 250` mette tutti sulla ladder, senza prove dei gruppi, e si ferma a 250. L'ora del mondo corre avanti di 3 ore e mezza su quella vera (`ahead` nel motore, dopo il salto dell'utente alla fine della maratona): `tick.py` e la pagina ne tengono conto da soli. Stampa quante partite, quante insieme, da quanto era fermo.
 3. **Parlare.** Leggi `OUT/facts.json`: cosa è successo, a chi, con che numeri, e come parla ognuno (`voice`). Scrivi `OUT/talk.json`:
 
    ```json
