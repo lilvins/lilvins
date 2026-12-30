@@ -36,3 +36,7 @@ Una mappa grande di tutti i matchup: ogni incrocio apre il suo studio, con il pi
 ## Mai più il bot veloce (regola dell'utente, 30 dicembre 2026)
 
 In questo laboratorio gioca solo il bot che pianifica, da tutte e due le parti, nelle partite da guardare e nelle prove: `PILOT="ways=16,second=3,third=6,worlds=4"`. Il bot veloce non si usa per nessuno dei due mazzi, nemmeno per una prova di passaggio. I numeri raccolti prima di questa regola sono del bot veloce: non valgono come verdetto e vanno rifatti. `bivio.ts` e `rischio.ts` fanno ancora rispondere il bot veloce: prima di riusarli vanno passati al bot che pianifica.
+
+## Un errore alla volta (regola dell'utente, 30 dicembre 2026)
+
+Quando in una partita si trova un errore, l'analisi si ferma lì: quello che viene dopo nasce dall'errore. Si corregge, si rigioca la stessa partita con le stesse mescolate e si riparte da quella nuova.
