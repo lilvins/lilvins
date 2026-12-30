@@ -42,12 +42,12 @@
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP17-050 (19%, vince 50%); turno 3: OP17-054 (15%, vince 43%); turno 5: OP17-044 (11%, vince 33%); turno 7: OP17-048 (17%, vince 54%); turno 9: OP17-040 (4%, vince 33%); turno 11: OP17-042 (9%, vince 56%)",
+    "say": "turno 1: OP17-050 (19%, vince 50%); turno 3: OP17-054 (15%, vince 43%); turno 5: OP17-044 (11%, vince 33%); turno 7: OP17-048 (17%, vince 54%); turno 11: OP17-042 (9%, vince 56%)",
     "plan": [],
     "from": "oggi"
    },
    {
-    "say": "turno 1: OP09-060 (0%, vince 0%); turno 3: OP17-045+OP17-050 (10%, vince 44%); turno 5: OP17-042 (5%, vince 35%); turno 7: OP17-040+OP17-050 (3%, vince 44%); turno 9: OP17-042+OP17-042 (3%, vince 19%); turno 11: OP17-042+OP17-042 (9%, vince 36%)",
+    "say": "turno 3: OP17-045+OP17-050 (10%, vince 44%); turno 5: OP17-042 (5%, vince 35%); turno 11: OP17-042+OP17-042 (9%, vince 36%)",
     "plan": [],
     "from": "oggi"
    }
@@ -67,7 +67,7 @@
     "from": "oggi"
    },
    {
-    "say": "turno 2: OP17-050 (6%, vince 46%); turno 4: OP17-045 (10%, vince 53%); turno 6: OP17-049+OP17-050 (3%, vince 54%); turno 8: OP17-042+OP17-046 (5%, vince 62%); turno 10: OP17-045+OP17-048+OP17-118 (7%, vince 56%); turno 12: OP17-054 (10%, vince 60%)",
+    "say": "turno 2: OP17-050 (6%, vince 46%); turno 4: OP17-045 (10%, vince 53%); turno 8: OP17-042+OP17-046 (5%, vince 62%); turno 10: OP17-045+OP17-048+OP17-118 (7%, vince 56%); turno 12: OP17-054 (10%, vince 60%)",
     "plan": [],
     "from": "oggi"
    }
@@ -254,6 +254,7 @@
   "high": 3.0,
   "p": 0.317
  },
+ "lists": [],
  "state": "conferma",
  "seeds": {
   "base/OP17-039/OP13-001": "29756f5d8bd7",
