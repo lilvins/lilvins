@@ -11,6 +11,11 @@ Richiesta dell'utente (30 dicembre 2026): un conto sempre ordinato di bot e pian
 7. **Tutti i mazzi.** Dall'esame, i mazzi in cui il bot pensa peggio rispetto al campione, corretti per quanti sono: diventano il lavoro del giorno dopo.
 8. **Riferire.** Conto, cosa è entrato, cosa no, esito dell'esame, programma di domani. Dieci righe.
 
+## Due strade per i piani
+
+- **Con l'utente**: la chat "Laboratorio dei piani" (ramo `claude/optcg-laboratorio-piani`) prova quelli che spiega a voce, con le contromosse. Qui entra solo ciò che ha retto anche col bot che pianifica.
+- **Da solo**: il traguardo resta che il bot li trovi senza aiuto. Ogni piano del laboratorio dice anche perché il bot non l'aveva visto; quando un motivo si ripete si corregge quello, e si controlla se il bot ritrova da solo i piani già noti che nessuno gli ha dato.
+
 ## Prossima unificazione
 
 - Controllare che i quattro piani dimostrati siano tutti online: il 30 dicembre alle 13:52 UTC c'era solo `big-080-041`; mancavano a b32 e b90, li deve dare `tick.py next` dal giro orario.
