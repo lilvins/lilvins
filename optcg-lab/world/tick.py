@@ -454,6 +454,7 @@ def talk(out, file):
         (bad if why else ok).append((k, why, m))
     for k, why, m in bad: print(f"message {k}: {why} | {m['text'][:80]}")
     if bad: raise SystemExit(f"{len(bad)} of {len(got['msgs'])} messages to put right; nothing written")
+    for q in W.talk: W.talk[q] = [m for m in W.talk[q] if not m["id"].startswith(f"m{W.count}-")] # the chat of this round, written again: it takes the place of the first one
     ref = lambda f: next(({x: f[x]} for x in ("test", "match", "cup") if f and f.get(x)), None)
     for k, _, m in ok:
         q = str(m["at"] // TALK); x = dict(id=f"m{W.count}-{k}", at=m["at"], room=m["room"], who=m["who"], text=m["text"]); re_ = m.get("re")
@@ -467,7 +468,8 @@ def talk(out, file):
         b = W.by[a["who"]]; B = B or Bench(1)
         if a.get("change") and (changed(b["cards"], a["change"]) is None or B.legal(b["leader"], changed(b["cards"], a["change"]))): print("not a legal change:", a["who"], a["change"]); continue
         if a.get("plan") and a["plan"] not in BOOK: print("no such plan:", a["plan"]); continue
-        W.asks.append({k: a.get(k) for k in ("who", "change", "plan", "why")})
+        x = {k: a.get(k) for k in ("who", "change", "plan", "why")}
+        if x not in W.asks: W.asks.append(x)
     if B: B.close()
     W.docs = {p: v - 1 for p, v in W.docs.items() if v > 0 and os.path.exists(f"{out}/{p.replace('/', '__')}.json")} | {p: v for p, v in W.docs.items() if not os.path.exists(f"{out}/{p.replace('/', '__')}.json")}
     return W, got
