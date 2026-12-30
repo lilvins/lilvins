@@ -67,3 +67,14 @@ Aggiunto il 29 dicembre 2026, prima del giro largo. Il criterio qui sopra non è
 - `matchup.py` legge i pezzi: `look`, `aim`, `pick`, `judge`, `plans` (istruzioni in testa al file). Provato su partite finte: con 40 candidati senza nessun effetto vero, un giro ne conferma almeno uno per sbaglio nel 2,7% dei casi.
 - Con 4 partite a coppia la stima del singolo matchup è molto debole, e può ingannare: sulle partite finte, in quattro modi su dieci i 100 matchup "migliori" sembravano guadagnare da 1 a 3 punti e in realtà non guadagnavano niente. Serve solo a scegliere dove guardare, mai a dire che un piano funziona.
 - Aggiunta più severa, decisa prima di vedere i risultati: anche i piani "per quel Leader ovunque" si correggono per il numero di candidati, non solo quelli coppia per coppia.
+
+## Prova col bot che pianifica i turni (passo 4)
+
+Scritto il 30 dicembre 2026, prima di giocarla. Script `pilot.ts`, seme `6913d0f6920faf85`, candidati `misure/candidati-pilota1.json`: i sette matchup confermati in `misure/conferma1-esito.txt`, 200 partite l'uno.
+
+- Da tutte e due le parti gioca il bot che pianifica i turni, con le opzioni normali di `plan.ts` (8 modi, 3 posizioni immaginate): più forte della rete sola, più debole del livello 4 del sito, che costerebbe più del doppio.
+- Ogni partita si gioca due volte, senza e con il piano, stesse liste e mescolate. Il piano sposta le probabilità della rete, ma la ricerca può scartarlo.
+- **Domanda principale**, una sola: la media dei sette insieme. I piani **reggono** se l'intervallo al 95% sta tutto sopra lo zero, **non reggono** se sta tutto sotto; altrimenti non si sa.
+- Matchup per matchup: Benjamini-Hochberg al 5% sui sette. Con 200 partite l'errore è circa 8 punti, quindi un matchup che non passa qui non è smentito.
+- Si guarda una volta sola, a partite finite. Le 30 partite di prova del costo hanno un altro seme e non contano.
+- `take` per OP15-058 non si rifà: con +2 punti servirebbero migliaia di partite.
