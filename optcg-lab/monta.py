@@ -8,16 +8,16 @@ import argparse, json, os
 here = os.path.dirname(os.path.abspath(__file__)); at = here + "/misure/notte2/"
 A = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); A.add_argument("what", choices=("giro2", "esame", "forte")); A.add_argument("--in", dest="one", default=""); A.add_argument("--in2", dest="two", default=""); A.add_argument("--d", action="store_true"); A.add_argument("--leaders", default=""); A.add_argument("--name", default=""); A.add_argument("--weights", default=""); a = A.parse_args()
 G1 = json.load(open(at + "giro1.json")); LEV = {l["name"]: l for l in G1["levers"]}; one, two, own = ([x for x in s.split(",") if x] for s in (a.one, a.two, a.leaders))
-assert set(one) <= set(LEV), f"unknown: {set(one) - set(LEV)}"; assert set(two) <= {"D", "leader", "curve"}
+assert set(one) <= set(LEV), f"unknown: {set(one) - set(LEV)}"; assert set(two) <= {"D", "leader", "curve", "cautela", "difesa", "coraggio"}
 def flat(pilot): # later options win over earlier ones, as in sfida.ts
     o = {}
     for x in pilot.split(","): k, v = x.split("="); o[k] = v
     return ",".join(f"{k}={v}" for k, v in o.items())
 base = {"pilot": flat(",".join([G1["base"]["pilot"]] + [LEV[n]["pilot"] for n in one])), "die": G1["base"]["die"], **({"hints": LEV["idee"]["hints"]} if "idee" in one else {})}
 nets = {l: "$NET_" + l.replace("-", "_") for l in own}
-more = {"D": {"net": "$NETD"}, "leader": {"nets": "reti-leader.json"}, "curve": {"pilot": "hints=3", "hints": "curve.json"}}
+more = {"D": {"net": "$NETD"}, "leader": {"nets": "reti-leader.json"}, "curve": {"pilot": "hints=3", "hints": "curve.json"}, "cautela": {"pilot": "doubt=1"}, "difesa": {"pilot": "gworlds=16"}, "coraggio": {"pilot": "beta=80,gbeta=40"}}
 if a.what == "giro2":
-    levers = [{"name": n, **more[n]} for n in (["D"] if a.d else []) + (["leader"] if own else []) + ["curve"]]
+    levers = [{"name": n, **more[n]} for n in (["D"] if a.d else []) + (["leader"] if own else []) + ["curve", "cautela", "coraggio"] + ([] if "difesa" in one else ["difesa"])]
     if own: json.dump(nets, open(at + "reti-leader.json", "w"))
     out = {"base": base, "levers": levers}
 else:

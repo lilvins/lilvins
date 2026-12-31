@@ -255,10 +255,10 @@
   ]
  },
  "second": {
-  "say": "4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112.",
+  "say": "4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112.",
   "curves": [
    {
-    "say": "Aspetta i suoi DON. Non regala Vite finché l'altro non può giocare la carta più cara. 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112",
+    "say": "Aspetta i suoi DON. Non regala Vite finché l'altro non può giocare la carta più cara. 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112",
     "plan": [
      {
       "say": "Aspetta i suoi DON",
@@ -286,7 +286,7 @@
       },
       "lean": {
        "put:OP18-100": 12,
-       "put:OP18-103": 9
+       "put:OP17-109": 9
       }
      },
      {
@@ -468,5 +468,5 @@
  },
  "close": "Dopo il suo turno grande, con OP18-113 e OP17-112 che tolgono due Vite senza attaccare.",
  "avoid": "Attaccare il Leader nei primi turni. Aspettare valeva +10 con la rete sola e +9,5 con un pianificatore vecchio, ma solo +0,5 col bot al massimo: è un indizio, non una prova.",
- "from": "chi comincia: misure/turno; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 32%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 32%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
 }

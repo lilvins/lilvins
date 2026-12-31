@@ -13,10 +13,10 @@
   "second": "Una cerca con EB05-052."
  },
  "first": {
-  "say": "1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016 o EB05-055; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022.",
+  "say": "1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-055 o EB05-016; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022.",
   "curves": [
    {
-    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016 o EB05-055; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
+    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-055 o EB05-016; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
     "plan": [
      {
       "say": "Nami e Robin",
@@ -73,8 +73,8 @@
        "turnMax": 7
       },
       "lean": {
-       "put:EB05-016": 12,
-       "put:EB05-055": 9
+       "put:EB05-055": 12,
+       "put:EB05-016": 9
       }
      },
      {
@@ -505,5 +505,5 @@
  },
  "close": "Quando gli resta solo un corpo che para: PRB02-003 si gira e il Leader è scoperto.",
  "avoid": "OP17-022 appena possibile (−5,5) e OP17-109 poi EB05-016 per forza (−6).",
- "from": "chi comincia: misure/turno; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 60%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 60%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
 }

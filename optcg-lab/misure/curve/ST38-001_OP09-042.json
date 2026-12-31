@@ -200,7 +200,7 @@
     ]
    },
    {
-    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 1 DON!!: OP14-087 o OP09-056; 3 DON!!: OP14-099 o OP18-054; 5 DON!!: EB01-027 o OP18-050; 7 DON!!: ST38-008; 9 DON!!: OP18-046 o OP14-120; 10 DON!!: OP14-120 o ST38-008",
+    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 1 DON!!: OP14-087 o OP09-056; 3 DON!!: OP14-087 o OP14-099; 5 DON!!: OP14-091 o EB01-027; 7 DON!!: ST38-008; 9 DON!!: OP18-046 o OP14-120; 10 DON!!: OP14-120 o ST38-008",
     "plan": [
      {
       "say": "Cerca, Daz, Crocodile",
@@ -228,8 +228,8 @@
        "turnMax": 3
       },
       "lean": {
-       "put:OP14-099": 12,
-       "put:OP18-054": 9
+       "put:OP14-087": 12,
+       "put:OP14-099": 9
       }
      },
      {
@@ -243,8 +243,8 @@
        "turnMax": 5
       },
       "lean": {
-       "put:EB01-027": 12,
-       "put:OP18-050": 9
+       "put:OP14-091": 12,
+       "put:EB01-027": 9
       }
      },
      {
@@ -483,7 +483,7 @@
     ]
    },
    {
-    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 2 DON!!: OP14-087 o OP14-099; 4 DON!!: OP14-091 o OP16-056; 6 DON!!: EB01-027 o OP18-050; 8 DON!!: OP14-120 o ST38-008; 10 DON!!: OP18-046 o ST38-008",
+    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 2 DON!!: OP14-087 o OP14-099; 4 DON!!: OP14-091 o OP16-056; 6 DON!!: OP14-091 o EB01-027; 8 DON!!: ST38-008 o OP14-120; 10 DON!!: OP18-046 o ST38-008",
     "plan": [
      {
       "say": "Cerca, Daz, Crocodile",
@@ -526,8 +526,8 @@
        "turnMax": 6
       },
       "lean": {
-       "put:EB01-027": 12,
-       "put:OP18-050": 9
+       "put:OP14-091": 12,
+       "put:EB01-027": 9
       }
      },
      {
@@ -541,8 +541,8 @@
        "turnMax": 8
       },
       "lean": {
-       "put:OP14-120": 12,
-       "put:ST38-008": 9
+       "put:ST38-008": 12,
+       "put:OP14-120": 9
       }
      },
      {
@@ -566,5 +566,5 @@
  },
  "close": "Con OP18-047 che rende il Leader impossibile da bloccare, più due DON!! dati da OP18-046.",
  "avoid": "Scambiare corpi alla pari dopo i suoi 9 DON!!: ne ha sempre di più.",
- "from": "chi comincia: misure/turno; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
 }

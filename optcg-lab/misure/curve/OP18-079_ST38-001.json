@@ -268,10 +268,10 @@
   ]
  },
  "second": {
-  "say": "2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
+  "say": "2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
   "curves": [
    {
-    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
     "plan": [
      {
       "say": "Pesca e colpi grossi",
@@ -313,7 +313,7 @@
       },
       "lean": {
        "put:OP18-100": 12,
-       "put:OP18-103": 9
+       "put:OP17-109": 9
       }
      },
      {
@@ -481,5 +481,5 @@
  },
  "close": "Con OP18-113 e OP17-112. Il suo Leader si difende a 7000 dopo OP18-046, quindi conta attacchi da 9000 in su.",
  "avoid": "Puntare tutto su un corpo solo: OP14-120 e OP18-050 lo tengono fermo.",
- "from": "chi comincia: misure/turno; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
 }
