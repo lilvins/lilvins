@@ -111,7 +111,7 @@
     ]
    },
    {
-    "say": "Enel attacca subito. Curva di Vite, poi EB02-052 da 11000 che attacca nel turno in cui entra. 3 DON!!: OP17-109; 5 DON!!: OP15-113 o EB04-058; 7 DON!!: EB04-058; 9 DON!!: OP16-119 o OP17-114",
+    "say": "Enel attacca subito. Curva di Vite, poi EB02-052 da 11000 che attacca nel turno in cui entra. 3 DON!!: OP17-109; 5 DON!!: OP15-113 o EB04-058; 7 DON!!: EB04-058; 9 DON!!: OP16-119 o OP17-114; a 10 DON!!: EB02-052, altrimenti OP17-112",
     "plan": [
      {
       "say": "Enel attacca subito",
@@ -202,7 +202,7 @@
     ]
    },
    {
-    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 3 DON!!: OP17-109 o OP17-107; 9 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112",
+    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 3 DON!!: OP17-109 o OP17-107; 9 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112; OP11-106 appena c'è un corpo fino a costo 5 che conta; EB01-059 a due Vite o meno, sul più grosso",
     "plan": [
      {
       "say": "Pulisci e riparti",
@@ -370,7 +370,7 @@
     ]
    },
    {
-    "say": "Enel attacca subito. Curva di Vite, poi EB02-052 da 11000 che attacca nel turno in cui entra. 4 DON!!: OP15-113 o OP17-109; 6 DON!!: EB04-058; 8 DON!!: OP16-119 o OP17-114",
+    "say": "Enel attacca subito. Curva di Vite, poi EB02-052 da 11000 che attacca nel turno in cui entra. 4 DON!!: OP15-113 o OP17-109; 6 DON!!: EB04-058; 8 DON!!: OP16-119 o OP17-114; a 10 DON!!: EB02-052, altrimenti OP17-112",
     "plan": [
      {
       "say": "Enel attacca subito",
@@ -447,7 +447,7 @@
     ]
    },
    {
-    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 4 DON!!: OP17-109 o OP15-113; 8 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112",
+    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 4 DON!!: OP17-109 o OP15-113; 8 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112; OP11-106 appena c'è un corpo fino a costo 5 che conta; EB01-059 a due Vite o meno, sul più grosso",
     "plan": [
      {
       "say": "Pulisci e riparti",

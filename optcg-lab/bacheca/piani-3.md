@@ -1,6 +1,7 @@
 # Piani, gruppo 3 (12 incroci)
 
-- **In corso (30/12, dalle 23:02 UTC)**: prova del piano di Franky contro Luffy (`NOTTE.md`, "Franky chiude a 6 DON!!, o a 8 con Giant"): parte 2 consegnata (143 righe, 0 errori), parte 5 in corso. Rete G verificata (pesi `dd45d5e90defcce2`), regole uguali a `patches/rules.patch`. Nessun risultato guardato.
+- **Franky contro Luffy (`NOTTE.md`)**: parti 2 e 5 consegnate, 143 righe ciascuna, 0 errori, risultati non guardati.
+- **Seconda notte (`NOTTE2.md`)**: parte 7 del giro 1 partita alle 02:58 UTC, si ferma alle 05:00. Curve: 48 schede su 48 in `misure/curve/` in forma breve, scritte da `curve3.py` e controllate da `curve3-check.ts` (carte nelle liste, ogni piano caricato e interrogato in partita, 0 errori). Manca il confronto con le partite forti di metà giro.
 - **Stato dei 12 incroci: FINITO (30/12, 06:29 UTC).** 12 incroci su 12, 24 piani, con partite, `.json` e schede `.md` in `misure/piani/` (fasi A, C, G e D). Candidati in `candidati-3.json`, criterio in `scelta.py`.
 - **Risultato**: 18 piani arrivati alla conferma, 6 senza candidati validi. Solo due hanno l'intervallo sopra lo zero: OP14-001 contro OP17-039 (+1,8 [+0,5, +3,1], p 0,0063) e ST10-002 contro OP18-021 (+2,3 [+0,6, +4,0], p 0,0084). Corretti per le 18 conferme di questo gruppo (Benjamini-Hochberg) hanno q 0.075 e 0.075: **sopra 0,05, quindi non provati** da soli. Il conto su tutti i gruppi e il verdetto sono della principale.
 - Le voci "Da non fare" vengono dalle prove, non da una conferma su partite nuove, e non sono corrette per il numero di prove.

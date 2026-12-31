@@ -13,10 +13,10 @@
   "second": "OP11-106 con OP15-113."
  },
  "first": {
-  "say": "3 DON!!: OP17-109 o OP17-107; 9 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112.",
+  "say": "3 DON!!: OP17-109 o OP17-107; 9 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112; OP11-106 appena c'è un corpo fino a costo 5 che conta; EB01-059 a due Vite o meno, sul più grosso.",
   "curves": [
    {
-    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 3 DON!!: OP17-109 o OP17-107; 9 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112",
+    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 3 DON!!: OP17-109 o OP17-107; 9 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112; OP11-106 appena c'è un corpo fino a costo 5 che conta; EB01-059 a due Vite o meno, sul più grosso",
     "plan": [
      {
       "say": "Pulisci e riparti",
@@ -275,10 +275,10 @@
   ]
  },
  "second": {
-  "say": "4 DON!!: OP17-109 o OP15-113; 8 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112.",
+  "say": "4 DON!!: OP17-109 o OP15-113; 8 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112; OP11-106 appena c'è un corpo fino a costo 5 che conta; EB01-059 a due Vite o meno, sul più grosso.",
   "curves": [
    {
-    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 4 DON!!: OP17-109 o OP15-113; 8 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112",
+    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 4 DON!!: OP17-109 o OP15-113; 8 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112; OP11-106 appena c'è un corpo fino a costo 5 che conta; EB01-059 a due Vite o meno, sul più grosso",
     "plan": [
      {
       "say": "Pulisci e riparti",

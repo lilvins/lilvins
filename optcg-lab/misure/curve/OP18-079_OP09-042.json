@@ -108,7 +108,7 @@
     ]
    },
    {
-    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 3 DON!!: OP17-109; 5 DON!!: OP17-109; 9 DON!!: OP18-113 o OP16-119; 10 DON!!: OP17-112",
+    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 3 DON!!: OP17-109; 5 DON!!: OP17-109; 9 DON!!: OP18-113 o OP16-119; 10 DON!!: OP17-112; a 6 o 7 DON!! metti OP18-113 fra le Vite",
     "plan": [
      {
       "say": "Trigger preparata nelle Vite",
@@ -188,7 +188,7 @@
     ]
    },
    {
-    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 3 DON!!: OP17-109; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119",
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 3 DON!!: OP17-109; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119; OP18-117 a 10 DON!! solo se il tavolo è perso",
     "plan": [
      {
       "say": "Buster Call da dietro",
@@ -335,7 +335,7 @@
     ]
    },
    {
-    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 4 DON!!: OP17-109; 8 DON!!: OP18-113 o OP18-099; 10 DON!!: OP17-112",
+    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 4 DON!!: OP17-109; 8 DON!!: OP18-113 o OP18-099; 10 DON!!: OP17-112; a 6 o 7 DON!! metti OP18-113 fra le Vite",
     "plan": [
      {
       "say": "Trigger preparata nelle Vite",
@@ -401,7 +401,7 @@
     ]
    },
    {
-    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 4 DON!!: OP17-109; 6 DON!!: OP18-100; 8 DON!!: OP16-119",
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 4 DON!!: OP17-109; 6 DON!!: OP18-100; 8 DON!!: OP16-119; OP18-117 a 10 DON!! solo se il tavolo è perso",
     "plan": [
      {
       "say": "Buster Call da dietro",

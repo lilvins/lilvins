@@ -204,7 +204,7 @@
     ]
    },
    {
-    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016; 9 DON!!: EB05-055 o OP17-114",
+    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016; 9 DON!!: EB05-055 o OP17-114; OP17-022 a 10 DON!! solo quando chiude; se ha ancora 4 Vite, OP17-112",
     "plan": [
      {
       "say": "Shanks chiude",
@@ -461,7 +461,7 @@
     ]
    },
    {
-    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: EB05-055 o OP17-114",
+    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: EB05-055 o OP17-114; OP17-022 a 10 DON!! solo quando chiude; se ha ancora 4 Vite, OP17-112",
     "plan": [
      {
       "say": "Shanks chiude",

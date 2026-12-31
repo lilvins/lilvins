@@ -191,6 +191,7 @@ S = {
   "Riempi il cimitero nei primi turni con OP14-087 e OP14-099: a dieci carte gli eventi da counter funzionano, e ST38-008 ha qualcosa di buono da riprendere. Non eliminare i suoi corpi che lasciano qualcosa, attacca il Leader.",
   "OP14-087 con OP14-099", "OP14-087 con OP14-091", "Con OP18-046 a 9 o 10 DON!!: carte, DON!! per tutti e un Leader difficile da colpire.", "Eliminare OP14-091 o ST38-008 con un attacco quando potevi colpire il Leader."),
 }}
+NOTE = {SH: "OP17-022 a 10 DON!! solo quando chiude; se ha ancora 4 Vite, OP17-112", MG: "EB04-018 appena c'è un corpo girato fino a 8000 che conta", BC: "OP18-117 a 10 DON!! solo se il tavolo è perso", TP: "a 6 o 7 DON!! metti OP18-113 fra le Vite", PU: "OP11-106 appena c'è un corpo fino a costo 5 che conta; EB01-059 a due Vite o meno, sul più grosso", EA: "a 10 DON!!: EB02-052, altrimenti OP17-112", BE: "appena OP14-091 è in campo il Leader lo sacrifica e ne esce un corpo da 5"}
 def turn_table():
     D = collections.defaultdict(lambda: [0, 0]) # won: 0 = the first named wins; first: 1 = the second named begins
     for f in glob.glob(here + "/misure/turno/turno-*.jsonl.gz"):
@@ -217,7 +218,7 @@ def build(h, o, name):
     for seat, two in (("first", False), ("second", True)):
         T = {t: c.split() for t, c in sorted(turns.items()) if (t % 2 == 0) == two}; w = {"leader": h, "foe": o, "second": two}
         plan = [{"say": name, "source": "piani-3", "when": {**w, "turnMin": t, "turnMax": 12 if t >= 10 else t}, "lean": {f"put:{c}": 12 - 3 * i for i, c in enumerate(C)}} for t, C in T.items()] + [{"say": name, "source": "piani-3", "when": {**w, **r}, "lean": l} for r, l in rules]
-        line = "; ".join(f"{DON[t]} DON!!: " + " o ".join(C) for t, C in T.items()); out[seat] = {"say": f"{name}. {say}. {line}", "plan": plan}
+        line = "; ".join(f"{DON[t]} DON!!: " + " o ".join(C) for t, C in T.items()) + ("; " + NOTE[name] if name in NOTE else ""); out[seat] = {"say": f"{name}. {say}. {line}", "plan": plan}
     return out
 def main():
     D = turn_table(); os.makedirs(here + "/misure/curve", exist_ok=True)

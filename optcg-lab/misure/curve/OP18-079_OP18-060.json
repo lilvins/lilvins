@@ -203,7 +203,7 @@
     ]
    },
    {
-    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 3 DON!!: OP17-109; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119",
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 3 DON!!: OP17-109; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119; OP18-117 a 10 DON!! solo se il tavolo è perso",
     "plan": [
      {
       "say": "Buster Call da dietro",
@@ -431,7 +431,7 @@
     ]
    },
    {
-    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 4 DON!!: OP17-109; 6 DON!!: OP18-100; 8 DON!!: OP16-119",
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 4 DON!!: OP17-109; 6 DON!!: OP18-100; 8 DON!!: OP16-119; OP18-117 a 10 DON!! solo se il tavolo è perso",
     "plan": [
      {
       "say": "Buster Call da dietro",
