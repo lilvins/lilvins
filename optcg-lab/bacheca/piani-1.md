@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Esame di ST30-001 (`ace-7baac23c754a`), parte 1 di 6**: partito alle 20:52 UTC, pesi controllati (`87c4412da6e746bd`), 68 coppie. Risultati non guardati.
+
 - **Macchina libera** dalle 20:10 UTC. Pronta per la rete di ST30-001 o per la prova contro il bot del 29 (parte 4), al via della principale. Reti G, D e W già qui.
 
 - **Merry Christmas, parte 1: finito** alle 20:10 UTC, 167 righe su 167 in `misure/natale/natale-1.jsonl.gz`, 0 errori, risultato non guardato.
