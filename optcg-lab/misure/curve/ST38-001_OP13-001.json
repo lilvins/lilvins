@@ -1,0 +1,570 @@
+{
+ "hero": "ST38-001",
+ "foe": "OP13-001",
+ "sure": "idea",
+ "start": {
+  "go": "first",
+  "why": "Quasi uguale: vince 50 volte su 100 da primo e 44 da secondo (800 partite della rete da sola)."
+ },
+ "role": "Pari: vince chi fa più attacchi, perché ognuno gli costa DON!!.",
+ "idea": "Il suo Leader si difende girando i DON!!. Con i corpi che si rimpiazzano puoi attaccare con tre o quattro per turno. EB04-007 da 9000 a 7 DON!! è il problema: tienilo fermo con OP14-120, perché eliminarlo non puoi.",
+ "keep": {
+  "first": "OP14-087 con EB01-027.",
+  "second": "OP14-087 con OP14-091."
+ },
+ "first": {
+  "say": "1 DON!!: OP14-087 o OP09-056; 3 DON!!: OP14-087 o OP14-099; 5 DON!!: OP14-091 o EB01-027; 7 DON!!: ST38-008; 9 DON!!: OP18-046 o OP14-120; 10 DON!!: OP14-120 o ST38-008.",
+  "curves": [
+   {
+    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 1 DON!!: OP14-087 o OP09-056; 3 DON!!: OP14-087 o OP14-099; 5 DON!!: OP14-091 o EB01-027; 7 DON!!: ST38-008; 9 DON!!: OP18-046 o OP14-120; 10 DON!!: OP14-120 o ST38-008",
+    "plan": [
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP14-099": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP14-091": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST38-008": 12
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP14-120": 12,
+       "put:ST38-008": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Svuota la mano. ST38-003 e OP05-082 fanno scartare chi tiene tante carte. 1 DON!!: OP14-087 o OP05-082; 3 DON!!: OP05-082 o OP14-099; 5 DON!!: ST38-003 o EB01-027; 7 DON!!: ST38-008; 9 DON!!: OP14-120 o OP18-046",
+    "plan": [
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP05-082": 9
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP05-082": 12,
+       "put:OP14-099": 9
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:ST38-003": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST38-008": 12
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-120": 12,
+       "put:OP18-046": 9
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5
+      },
+      "lean": {
+       "act:OP05-082": 7
+      }
+     }
+    ]
+   },
+   {
+    "say": "Ferma il più grosso. OP18-050, OP16-056 e OP14-120 tengono fermo un attaccante per turno. 1 DON!!: OP14-087 o OP09-056; 5 DON!!: OP18-050 o OP16-056; 7 DON!!: ST38-008 o OP18-050; 9 DON!!: OP14-120; 10 DON!!: OP18-046 o OP14-120",
+    "plan": [
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-050": 12,
+       "put:OP16-056": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:OP18-050": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-120": 12
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7
+      },
+      "lean": {
+       "act:OP16-056": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP14-087 o OP14-099; 4 DON!!: OP14-091 o OP16-056; 6 DON!!: OP14-091 o EB01-027; 8 DON!!: ST38-008 o OP14-120; 10 DON!!: OP18-046 o ST38-008.",
+  "curves": [
+   {
+    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 2 DON!!: OP14-087 o OP14-099; 4 DON!!: OP14-091 o OP16-056; 6 DON!!: OP14-091 o EB01-027; 8 DON!!: ST38-008 o OP14-120; 10 DON!!: OP18-046 o ST38-008",
+    "plan": [
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP14-099": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-091": 12,
+       "put:OP16-056": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP14-091": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:ST38-008": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Svuota la mano. ST38-003 e OP05-082 fanno scartare chi tiene tante carte. 2 DON!!: OP14-087 o OP05-082; 4 DON!!: OP14-091 o OP16-056; 6 DON!!: ST38-003 o EB01-027; 8 DON!!: ST38-008 o OP14-120; 10 DON!!: OP18-046",
+    "plan": [
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP05-082": 9
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-091": 12,
+       "put:OP16-056": 9
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:ST38-003": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12
+      }
+     },
+     {
+      "say": "Svuota la mano",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 5
+      },
+      "lean": {
+       "act:OP05-082": 7
+      }
+     }
+    ]
+   },
+   {
+    "say": "Ferma il più grosso. OP18-050, OP16-056 e OP14-120 tengono fermo un attaccante per turno. 2 DON!!: OP14-087 o OP09-056; 4 DON!!: OP16-056 o OP14-091; 6 DON!!: OP18-050 o EB01-027; 8 DON!!: OP14-120; 10 DON!!: OP18-046 o OP14-120",
+    "plan": [
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:OP14-091": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-050": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP14-120": 12
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 7
+      },
+      "lean": {
+       "act:OP16-056": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Nel turno di OP18-046, che dà due DON!! a ogni corpo.",
+ "avoid": "Attaccare con un corpo solo.",
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+}

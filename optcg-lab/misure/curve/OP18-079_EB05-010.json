@@ -1,0 +1,519 @@
+{
+ "hero": "OP18-079",
+ "foe": "EB05-010",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Provato: vince 39 volte su 100 da primo e 57 da secondo (1600 partite della rete da sola); confermato su mescolate nuove e, tutte e 18 le coppie insieme, col bot più forte."
+ },
+ "role": "Difendi tu fino a 6 DON!!, poi il tavolo diventa tuo.",
+ "idea": "Lui parte prima e ti colpisce fin dai primi turni. Le Vite che perdi presto possono dare Trigger che eliminano, quindi non spendere tutta la mano per salvarle. Dai 6 DON!! metti OP18-100, poi OP16-119, e fagli finire gli attacchi facili.",
+ "keep": {
+  "first": "OP17-109.",
+  "second": "OP17-109 con una cerca."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-109; 5 DON!!: EB05-051 o OP17-109; 7 DON!!: OP18-100; 9 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-114 o OP17-112.",
+  "curves": [
+   {
+    "say": "Vite come muro. OP17-114, OP16-119 e il Leader rimettono Vite. 3 DON!!: OP17-109; 5 DON!!: EB05-051 o OP17-109; 7 DON!!: OP18-100; 9 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-114 o OP17-112",
+    "plan": [
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-051": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP17-112": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "lifeMax": 2,
+       "turnMin": 7
+      },
+      "lean": {
+       "act:OP18-079": 6,
+       "use:OP17-114": 6,
+       "put:OP17-114": 4
+      }
+     }
+    ]
+   },
+   {
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 1 DON!!: OP18-110; 3 DON!!: OP17-109; 5 DON!!: OP17-109 o EB05-051; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "plan": [
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-110": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 3 DON!!: OP17-109; 5 DON!!: OP17-109; 9 DON!!: OP18-113 o OP16-119; 10 DON!!: OP17-112; a 6 o 7 DON!! metti OP18-113 fra le Vite",
+    "plan": [
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 6,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-100": 10,
+       "put:OP18-113": 5,
+       "use:OP18-099": 8,
+       "use:OP18-100": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-109; 8 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-114 o OP17-112.",
+  "curves": [
+   {
+    "say": "Vite come muro. OP17-114, OP16-119 e il Leader rimettono Vite. 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-109; 8 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-114 o OP17-112",
+    "plan": [
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-109": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP17-112": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "lifeMax": 2,
+       "turnMin": 7
+      },
+      "lean": {
+       "act:OP18-079": 6,
+       "use:OP17-114": 6,
+       "put:OP17-114": 4
+      }
+     }
+    ]
+   },
+   {
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "plan": [
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-110": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 4 DON!!: OP17-109; 8 DON!!: OP18-113 o OP18-099; 10 DON!!: OP17-112; a 6 o 7 DON!! metti OP18-113 fra le Vite",
+    "plan": [
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-100": 10,
+       "put:OP18-113": 5,
+       "use:OP18-099": 8,
+       "use:OP18-100": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con OP17-112, quando i suoi 6000 si sono girati per attaccare.",
+ "avoid": "La curva rigida con OP18-113 e poi OP17-112: −7,2 punti. Tieni una Vita di scorta per OP17-022, che gira i tuoi bloccanti.",
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 45%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+}

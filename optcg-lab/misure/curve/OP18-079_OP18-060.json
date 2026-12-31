@@ -1,0 +1,502 @@
+{
+ "hero": "OP18-079",
+ "foe": "OP18-060",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Indizio: vince 72 volte su 100 da primo e 80 da secondo (1600 partite della rete da sola)."
+ },
+ "role": "Controlli tu: rimandare in fondo al mazzo è l'unico modo di toglierli davvero.",
+ "idea": "I suoi corpi, se li elimini, tornano dal cimitero. Le Trigger di OP18-099, OP18-103 e OP18-113 invece li mettono in fondo al mazzo. Tieni quelle carte fra le Vite prima dei suoi 8 DON!!, il turno di OP18-119.",
+ "keep": {
+  "first": "OP17-109.",
+  "second": "OP17-109 con OP18-109 o OP18-100."
+ },
+ "first": {
+  "say": "1 DON!!: OP18-110; 3 DON!!: OP17-109; 5 DON!!: OP17-109 o EB05-051; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
+  "curves": [
+   {
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 1 DON!!: OP18-110; 3 DON!!: OP17-109; 5 DON!!: OP17-109 o EB05-051; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "plan": [
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-110": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Vite come muro. OP17-114, OP16-119 e il Leader rimettono Vite. 3 DON!!: OP17-109; 5 DON!!: EB05-051 o OP17-109; 7 DON!!: OP18-100; 9 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-114 o OP17-112",
+    "plan": [
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-051": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP17-112": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "lifeMax": 2,
+       "turnMin": 7
+      },
+      "lean": {
+       "act:OP18-079": 6,
+       "use:OP17-114": 6,
+       "put:OP17-114": 4
+      }
+     }
+    ]
+   },
+   {
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 3 DON!!: OP17-109; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119; OP18-117 a 10 DON!! solo se il tavolo è perso",
+    "plan": [
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 10,
+       "edge": {
+        "max": -1.5
+       }
+      },
+      "lean": {
+       "put:OP18-117": 12,
+       "use:OP18-117": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
+  "curves": [
+   {
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "plan": [
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-110": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Vite come muro. OP17-114, OP16-119 e il Leader rimettono Vite. 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-109; 8 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-114 o OP17-112",
+    "plan": [
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-109": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP17-112": 9
+      }
+     },
+     {
+      "say": "Vite come muro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "lifeMax": 2,
+       "turnMin": 7
+      },
+      "lean": {
+       "act:OP18-079": 6,
+       "use:OP17-114": 6,
+       "put:OP17-114": 4
+      }
+     }
+    ]
+   },
+   {
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 4 DON!!: OP17-109; 6 DON!!: OP18-100; 8 DON!!: OP16-119; OP18-117 a 10 DON!! solo se il tavolo è perso",
+    "plan": [
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "edge": {
+        "max": -1.5
+       }
+      },
+      "lean": {
+       "put:OP18-117": 12,
+       "use:OP18-117": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con OP17-112 a 10 DON!!, quando ha usato le carte da scartare per far tornare i corpi.",
+ "avoid": "Correre sul Leader (−5,2) e tenere OP17-114 in mano (−4).",
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 75%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+}
