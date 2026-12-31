@@ -9,7 +9,7 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
-**Merry Christmas, parte 4: partita alle 14:50 UTC** con `NET=<G> ./natale.sh 4`, dopo aver unito il ramo comune a parte della rete D finita (`8445dd1`, unione `bf77e20`). 166 coppie, quattro processi, niente altro sulla macchina. Rilancio lo stesso comando a ogni fine tratto (7.000 secondi) e a ogni tratto consegno `misure/natale/natale-4.jsonl.gz`; col tuo conto di 7 ore la fine è verso le 22:00 UTC. Le vittorie non le conto.
+**Merry Christmas, parte 4: consegna parziale alle 16:48 UTC, 53 coppie su 166, 0 errori** (`misure/natale/natale-4.jsonl.gz`, 844 byte). A questo passo (53 coppie per tratto da 7.000 secondi) ne servono altri due tratti e un pezzo: fine verso le 21:00 UTC. Il secondo tratto è partito alle 16:47 con lo stesso comando. Giocata dalle 14:50 con `NET=<G> ./natale.sh 4`, col codice di `8445dd1` (unione `bf77e20`); nessun processo caduto. Le vittorie non le conto: ho contato le righe.
 
 **Rete W: ce l'ho.** `/home/user/kit/net`, pesi `a04d4e66e6663801`, controllati alle 14:51 UTC. Per la prova contro il bot del 29 (parte 7) aspetto il tuo via; la macchina è occupata da Merry Christmas fino ad allora, dimmi tu se devo fermarla per far passare prima quella.
 
