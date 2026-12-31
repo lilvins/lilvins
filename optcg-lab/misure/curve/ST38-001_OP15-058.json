@@ -1,0 +1,547 @@
+{
+ "hero": "ST38-001",
+ "foe": "OP15-058",
+ "sure": "idea",
+ "start": {
+  "go": "first",
+  "why": "Indizio: vince 79 volte su 100 da primo e 62 da secondo (800 partite della rete da sola)."
+ },
+ "role": "Controlli tu: ha 6 DON!! e corpi da 2000.",
+ "idea": "Parti primo e metti un corpo da 6000 per turno: EB01-027 con tre o quattro eventi nel cimitero è più grosso di quasi tutto. OP15-118 non si può togliere con gli effetti finché ha 6 DON!! o meno, però si può tenere fermo con OP14-120.",
+ "keep": {
+  "first": "OP14-087 con EB01-027.",
+  "second": "OP14-087 con OP14-091."
+ },
+ "first": {
+  "say": "1 DON!!: OP14-087 o OP09-056; 3 DON!!: OP14-087 o OP14-099; 5 DON!!: OP14-091 o EB01-027; 7 DON!!: ST38-008; 9 DON!!: OP18-046 o OP14-120; 10 DON!!: OP14-120 o ST38-008.",
+  "curves": [
+   {
+    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 1 DON!!: OP14-087 o OP09-056; 3 DON!!: OP14-087 o OP14-099; 5 DON!!: OP14-091 o EB01-027; 7 DON!!: ST38-008; 9 DON!!: OP18-046 o OP14-120; 10 DON!!: OP14-120 o ST38-008",
+    "plan": [
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP14-099": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP14-091": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST38-008": 12
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP14-120": 12,
+       "put:ST38-008": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Crocodile elimina. ST38-008 usato per togliere un corpo fino a costo 5 invece che per riprenderne uno. 1 DON!!: OP14-087 o OP09-056; 3 DON!!: OP18-054 o OP14-099; 5 DON!!: EB01-027; 7 DON!!: ST38-008; 9 DON!!: ST38-008 o OP14-120; 10 DON!!: OP18-046",
+    "plan": [
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-054": 12,
+       "put:OP14-099": 9
+      }
+     },
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-027": 12
+      }
+     },
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST38-008": 12
+      }
+     },
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12
+      }
+     }
+    ]
+   },
+   {
+    "say": "Bentham si trasforma. Il Leader sacrifica OP14-091: pesca una carta e mette gratis un corpo da 5. 1 DON!!: OP14-087 o OP09-056; 5 DON!!: OP14-091; 7 DON!!: ST38-008 o EB01-027; 9 DON!!: OP18-046 o OP14-120; appena OP14-091 è in campo il Leader lo sacrifica e ne esce un corpo da 5",
+    "plan": [
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP14-091": 12
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "mine": {
+        "cost": 4,
+        "count": 1
+       }
+      },
+      "lean": {
+       "act:ST38-001": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP14-087 o OP14-099; 4 DON!!: OP14-091 o OP16-056; 6 DON!!: OP14-091 o EB01-027; 8 DON!!: ST38-008 o OP14-120; 10 DON!!: OP18-046 o ST38-008.",
+  "curves": [
+   {
+    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 2 DON!!: OP14-087 o OP14-099; 4 DON!!: OP14-091 o OP16-056; 6 DON!!: OP14-091 o EB01-027; 8 DON!!: ST38-008 o OP14-120; 10 DON!!: OP18-046 o ST38-008",
+    "plan": [
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP14-099": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-091": 12,
+       "put:OP16-056": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP14-091": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:ST38-008": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Crocodile elimina. ST38-008 usato per togliere un corpo fino a costo 5 invece che per riprenderne uno. 2 DON!!: OP14-087 o OP14-099; 4 DON!!: OP14-091; 6 DON!!: EB01-027; 8 DON!!: ST38-008; 10 DON!!: OP18-046 o OP14-120",
+    "plan": [
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP14-099": 9
+      }
+     },
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-091": 12
+      }
+     },
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB01-027": 12
+      }
+     },
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST38-008": 12
+      }
+     },
+     {
+      "say": "Crocodile elimina",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Bentham si trasforma. Il Leader sacrifica OP14-091: pesca una carta e mette gratis un corpo da 5. 2 DON!!: OP14-087 o OP09-056; 4 DON!!: OP14-091; 6 DON!!: EB01-027 o OP18-050; 8 DON!!: ST38-008 o OP14-120; 10 DON!!: OP18-046; appena OP14-091 è in campo il Leader lo sacrifica e ne esce un corpo da 5",
+    "plan": [
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-091": 12
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB01-027": 12,
+       "put:OP18-050": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 5,
+       "mine": {
+        "cost": 4,
+        "count": 1
+       }
+      },
+      "lean": {
+       "act:ST38-001": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Dai 7 DON!! con ST38-008 e il corpo che riporta dal cimitero.",
+ "avoid": "Usare ST38-008 per eliminare un corpo da 1 DON!!: riprendi un corpo tuo, vale di più.",
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+}

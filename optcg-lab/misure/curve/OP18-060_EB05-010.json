@@ -1,0 +1,448 @@
+{
+ "hero": "OP18-060",
+ "foe": "EB05-010",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Provato con una prova scritta prima: cominciare costa circa 6 punti."
+ },
+ "role": "Difendi e fai durare la partita, ma non oltre i suoi 10 DON!!.",
+ "idea": "Robin guadagna una Vita quando le elimini certi Personaggi, quindi non eliminare tutto quello che puoi. Da secondo OP18-084 e lo Stage al turno 2 sono la partenza migliore che si è vista. Colpisci il Leader con i corpi che tornano: se te li elimina, li rigiochi.",
+ "keep": {
+  "first": "OP18-084 o OP18-097 per partire. OP18-119 in mano va bene solo se c'è anche una partenza. Se la mano è discreta tienila: cambiarla per cercare una carta sola è costato fino a 14 punti.",
+  "second": "OP18-084 e OP18-097 insieme sono la mano migliore: al turno 4 OP18-083 costa 4. Una mano con uno solo dei due va già bene. Qui OP18-084 vale più di tutte."
+ },
+ "first": {
+  "say": "Turno 1: OP18-084, se no OP18-097; turno 3: OP18-097, se no OP18-084; turno 5: OP18-083, se no OP18-088; turno 7: OP18-119, se no OP18-088; turno 9: OP18-065, se no OP18-064; turno 11: OP18-065, se no OP18-064. In alternativa, «dal cimitero in anticipo»: turno 1: OP18-084, se no OP18-097; turno 3: OP18-097, se no OP18-084; turno 5: OP18-096, se no OP18-083; turno 7: OP18-119, se no OP18-096.",
+  "curves": [
+   {
+    "say": "Stage, poi OP18-083 e OP18-119",
+    "plan": [
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "dal cimitero in anticipo",
+    "plan": [
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-096": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-096": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "eliminare i piccoli",
+    "plan": [
+     {
+      "say": "eliminare i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "eliminare i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-088": 12,
+       "put:OP18-119": 9
+      }
+     },
+     {
+      "say": "eliminare i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-065": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "Turno 2: OP18-097, se no OP18-084; turno 4: OP18-083, se no OP18-088; turno 6: OP18-083, se no OP18-088; turno 8: OP18-119, se no OP18-088; turno 10: OP18-065, se no OP18-064. In alternativa, «dal cimitero in anticipo»: turno 2: OP18-084, se no OP18-097; turno 4: OP18-096, se no OP18-083; turno 6: OP18-088, se no OP18-083; turno 8: OP18-119, se no OP18-096.",
+  "curves": [
+   {
+    "say": "Stage, poi OP18-083 e OP18-119",
+    "plan": [
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "dal cimitero in anticipo",
+    "plan": [
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-096": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-088": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-096": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "eliminare i piccoli",
+    "plan": [
+     {
+      "say": "eliminare i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-096": 9
+      }
+     },
+     {
+      "say": "eliminare i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-088": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "eliminare i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "eliminare i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-088": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Prima del turno 10 suo: OP17-022 gira tutto il tuo campo e attacca subito. Se ci arrivi, tieni una mano piena di counter.",
+ "avoid": "Correre sul Leader (6 punti in meno), chiuderti in difesa (5 in meno) e forzare OP18-083 da primo (4 e mezzo in meno).",
+ "from": "1000 partite della rete da sola (28 vinte su 100 da primo, 37 da secondo), 180 partite del bot che pianifica i turni (33 da primo, 39 da secondo). Le curve sono ragionate sulle carte e sulle partite di oggi: nessuna ha ancora battuto il gioco del bot in una prova scritta prima."
+}
