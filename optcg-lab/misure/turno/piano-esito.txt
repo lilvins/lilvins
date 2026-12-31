@@ -1,0 +1,20 @@
+all 18 pairings together: going first -15.7 [-22.3, -9.1], 306 shuffles
+OP17-039 v OP13-001: going first -47.1 [-76.7, -17.4], 17 shuffles, OP17-039 47% first 94% second -> SECOND
+OP18-079 v OP05-098: going first -35.3 [-58.7, -11.9], 17 shuffles, OP18-079 47% first 82% second -> SECOND
+OP17-039 v OP18-060: going first -35.3 [-64.1, -6.5], 17 shuffles, OP17-039 29% first 65% second
+OP17-039 v OP18-079: going first -35.3 [-76.3, +5.7], 17 shuffles, OP17-039 35% first 71% second
+OP18-021 v OP05-098: going first -23.5 [-55.1, +8.0], 17 shuffles, OP18-021 47% first 71% second
+EB05-010 v OP18-079: going first -23.5 [-59.3, +12.2], 17 shuffles, EB05-010 41% first 65% second
+OP17-039 v OP05-098: going first -17.6 [-36.3, +1.0], 17 shuffles, OP17-039 59% first 76% second
+ST10-002 v OP05-098: going first -17.6 [-36.3, +1.0], 17 shuffles, ST10-002 6% first 24% second
+ST38-001 v OP05-098: going first -17.6 [-36.3, +1.0], 17 shuffles, ST38-001 12% first 29% second
+OP13-001 v OP05-098: going first -17.6 [-42.8, +7.5], 17 shuffles, OP13-001 24% first 41% second
+OP18-021 v EB05-010: going first -17.6 [-42.8, +7.5], 17 shuffles, OP18-021 65% first 82% second
+OP18-021 v OP18-079: going first -11.8 [-34.8, +11.3], 17 shuffles, OP18-021 6% first 18% second
+OP17-039 v OP18-021: going first -5.9 [-32.3, +20.5], 17 shuffles, OP17-039 59% first 65% second
+OP13-001 v OP18-079: going first -5.9 [-37.2, +25.4], 17 shuffles, OP13-001 18% first 24% second
+OP18-060 v OP05-098: going first -5.9 [-41.4, +29.7], 17 shuffles, OP18-060 59% first 65% second
+OP18-060 v EB05-010: going first +0.0 [-23.8, +23.8], 17 shuffles, OP18-060 24% first 24% second
+EB05-010 v OP05-098: going first +11.8 [-16.8, +40.3], 17 shuffles, EB05-010 71% first 59% second
+ST10-002 v EB05-010: going first +23.5 [+2.7, +44.3], 17 shuffles, ST10-002 88% first 65% second
+2 of 18 pairings are sure; 2 of them ask to go second
