@@ -23,6 +23,6 @@ async function game(i: number, arm: Arm) {
   }
   return { first: i % 2 ? 0 : 1, w: s.winner === "p1" ? 1 : s.winner === "p2" ? 0 : 0.5, turns: s.turn, o, log, ...(process.env.MOVES ? { seed: g, lists: [own.p1, own.p2], moves } : {}) };
 }
-const jobs = Array.from({ length: Number(n) }, (_, i) => i).filter((i) => (process.env.ONLY ? process.env.ONLY.split(",").map(Number).indexOf(i) % of === sh : (i >> 1) % of === sh)).flatMap((i) => arms.map(([name, a]) => [i, name, a] as const)).filter(([i, name]) => !done.has(`${i} ${name}`));
+const jobs = Array.from({ length: Number(n) }, (_, i) => i).filter((i) => (process.env.ONLY ? ((k) => k >= 0 && k % of === sh)(process.env.ONLY.split(",").map(Number).indexOf(i)) : (i >> 1) % of === sh)).flatMap((i) => arms.map(([name, a]) => [i, name, a] as const)).filter(([i, name]) => !done.has(`${i} ${name}`));
 await Promise.all(Array.from({ length: Number(process.env.PAR ?? (pilot ? 4 : 12)) }, async () => { for (let j; (j = jobs.shift()); ) { let row: any; try { row = { i: j[0], arm: j[1], ...(await game(j[0], j[2])) }; } catch (e) { row = { i: j[0], arm: j[1], error: String(e).slice(0, 200) }; } if (out) appendFileSync(out, JSON.stringify(row) + "\n"); else process.stdout.write(JSON.stringify(row) + "\n"); } }));
 await new Promise((ok) => process.stdout.write("", ok)); process.exit(0);
