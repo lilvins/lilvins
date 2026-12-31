@@ -13,12 +13,14 @@ Dall'utente, 31 dicembre 2026, dopo aver battuto Spritz (livello massimo) con Bu
 
 Attenzione: nelle stesse partite, fino al turno 8, dei 35 corpi piegati ne sparisce 2 prima del turno dopo. Quindi il danno dei Generals sui pezzi piegati qui si vede poco: se il piano vale, può valere anche per altro (vite date presto a Enel, chi resta dritto para). È un'ipotesi da una partita sola: decide la prova.
 
-## Prova pronta, scritta prima di giocare
+## Prova, scritta prima di giocare
 
 `arc/buggy-enel.json`, stessa lista di b03 tre volte:
 - `oggi`: nessun piano;
-- `dritti-10`: i corpi di costo 5 o più non attaccano se nel turno dopo potrebbero essere battuti con al massimo 6 DON!!, finché OP09-051 non è in campo;
-- `dritti-8`: lo stesso, solo fino al turno 8.
+- `dritti-4`: i corpi di costo 5 o più restano dritti finché non sono in quattro, poi attaccano (è il gioco dell'utente);
+- `dritti-10`: restano dritti finché OP09-051 non è in campo.
+
+**NON FARE PARTIRE ANCORA (31 dicembre, 17:00 UTC).** La prima versione dei piani (spinta 8) non cambiava niente: in una partita di controllo i pezzi si piegavano lo stesso. Corretta (spinta 1000, `few` in `tactics.ts`), in controllo adesso. Il via lo do sulla bacheca.
 
 Avversario: Spritz con la sua rete S2 (`arc/buggy-enel-avversario.json`). Bot di `forte.json` da tutte e due le parti, mai la sola rete. 400 partite per versione, stesse mescolate, metà da primo, seme `dritti-7c41e09ab2`, contate una volta sola:
 
