@@ -15,3 +15,14 @@ Una partita vera finora: Franky (Claude) contro Buggy, vinta da Claude al turno 
 4. **Sunny e la soglia dei 7000.** Un secondo DON su un Personaggio che si vuole riattivare con Sunny lo porta a 8000 e lo rende non sceglibile. Claude ci è cascato al turno 11 (gli è costato 1000 di potenza, cioè un counter da 4000 diventato da 3000). Da controllare: il pianificatore lo tiene in conto quando mette i DON prima della seconda Sunny?
 5. **Che cosa ha fatto bene Buggy.** Attaccare prima con Alvida per annullare Robin e solo dopo giocare la rimozione; concentrare gli attacchi sui Personaggi riposati invece che sulle Vite, facendo spendere tre Stage da 3000 come counter. Da provare come linea del bot quando gioca Buggy.
 6. **Counter per salvare un Personaggio che cade all'attacco dopo (segnalato dall'avversario, turno 10).** Leader 5000 su un Luffy riposato da 5000: Claude ha speso l'altro Luffy (1000), come volevano rete (93%) e pianificatore; subito dopo Alvida da 7000 l'ha messo KO lo stesso. L'avversario puntava a togliere carte, non Vite. Restava un solo altro bersaglio riposato, Sanji & Pudding. Non è stato confrontato con lo sguardo. Da provare: dallo stesso punto, counter contro passare, con mescolate uguali; e in generale se il bot spende counter su un Personaggio che non può comunque difendere fino a fine turno.
+
+## Pilota alla cieca con il laboratorio dei piani (31 dicembre 2026): non passa
+
+24 posizioni nuove di ST10-002 contro OP18-021, 16 mescolate l'una; linee scritte da Claude senza bot. Tabella e limiti: ramo `claude/optcg-laboratorio-piani`, `laboratorio/pilota/esito.txt` e `CRITERIO.md`.
+
+- Principale (18 disaccordi): linea meno bot **−2,1 ±5,0**, 102 vinte su 288 contro 108. Claude da solo non migliora il bot; esclusi solo i guadagni medi grandi.
+- Il bot che cerca molto di più nello stesso turno: −1,0 ±3,9. Più calcolo dentro il turno non basta.
+- Controlli: linea 58 su 96, bot 65 su 96 (−7,3 ±9,7).
+- Indizi, non prove: P06, al turno 9 prendere EB04-007 (9 su 16) invece del counter ST18-001 (5 su 16); P23, turno 1, la linea 2 su 16 contro 6 su 16.
+- Limite dell'estrazione: almeno otto posizioni erano già decise e cinque chiedevano solo se dare un DON riposato.
+- Se si rifà: solo posizioni ancora aperte (bot fra 30% e 70% in una prova corta su mescolate separate) e con scelte davvero diverse.
