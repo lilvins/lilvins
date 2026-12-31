@@ -23,15 +23,16 @@ export interface PlanOptions extends SearchOptions {
    *  `proof` is another thing: only the first move of a new plan, judged at the end of my turn, with the network's odds in the scale. */ look: number;
   /** how many of the plans known for this match (`hint` of the mind) add a way to play this turn, the one each of them would play: suggestions, judged like all the others. 0 = none */ hints: number;
   /** 1: the forecast is asked with the DON!! given to the cards of the player whose turn is over taken back, rested, as they will be anyway: they no longer add power, but the network likes to see them there. 0 = as the table stands */ calm: number;
+  /** the way chosen for the turn is put in order before it is played, with the same moves and the same DON!!: an Event that only draws goes first, and attacks that owe nothing to the cards played this turn go before those cards. Attacks go first only if, in this many new positions, that does not come out worse by more than the noise. 0 = off */ tidy: number;
 }
-export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, branch: 0, last: 0, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0, hints: 0 };
+export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, branch: 0, last: 0, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0, hints: 0, tidy: 0 };
 type List = Record<string, number>;
 /** A choice of the player in a way to play the turn: what the table looked like, which option was taken, and how much the player likes it. */
-interface Point { seen: string; key: string; like: number }
+interface Point { seen: string; key: string; like: number; /** a free move of the main phase of this turn: its type */ free?: string }
 interface Way { points: Point[]; v: number[]; first: number; /** from a suggestion no other way matched */ hint?: true; /** the line that tries to end the game now */ kill?: { first: number; line: Line; before: boolean; say?: string[]; /** its first move, when that is a card or an answer */ open?: LegalAction } }
 /** A way to win this turn: the first move, the answers to the effects it opens, then the attacks. */
 interface Try { action: LegalAction; before: boolean; line: Line; say?: string[] }
-export const planned = { searches: 0, followed: 0, changed: 0, runs: 0, kills: 0, strikes: 0, effects: 0, turned: 0, kept: 0, carried: 0, opened: 0, dealt: 0, grown: 0, bred: 0, /** ways from suggestions, and those played */ hinted: 0, took: 0, again: 0, /** lines weighed to the end of the match, and choices that changed */ judged: 0, overruled: 0, /** second looks, changes they undid, their milliseconds */ looked: 0, undone: 0, lookms: 0 };
+export const planned = { searches: 0, followed: 0, changed: 0, runs: 0, kills: 0, strikes: 0, effects: 0, turned: 0, kept: 0, carried: 0, opened: 0, dealt: 0, grown: 0, bred: 0, /** ways from suggestions, and those played */ hinted: 0, took: 0, again: 0, /** turns put in order: draws, attacks; attacks left where they were */ drawn: 0, fronted: 0, stayed: 0, /** lines weighed to the end of the match, and choices that changed */ judged: 0, overruled: 0, /** second looks, changes they undid, their milliseconds */ looked: 0, undone: 0, lookms: 0 };
 const bare = (a: LegalAction) => a.actionId.slice(a.actionId.indexOf(":") + 1), step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
 /** An option, by name: the same card in the same place. A card in a deck or in Life goes by what the option says about it, which is all the player knows. */
 function keyOf(s: GameState, a: LegalAction): string {
@@ -90,7 +91,7 @@ export class Planner {
         if (!a && keys) { if (s.phase === "main" && !s.pendingEffect) { while (left.length && !(a = keys.get(left[0]!.key))) left.shift(); if (a) left.shift(); } else if ((a = keys.get(left[0]!.key))) left.shift(); }
       }
       if (!a) { const p = await says(); let i = 0; if (rng && mine) { let z = rng.unit(); while (i < off.length - 1 && (z -= p[i]!) > 0) i++; } else for (let j = 1; j < p.length; j++) if (p[j]! > p[i]!) i = j; a = off[i]!; }
-      if (mine) points.push({ seen: (x.seen ??= table(s, viewer, off)), key: keyOf(s, a), like: this.mind?.like?.(s, viewer, off)?.(a) ?? 0 }); x = this.go(x, a);
+      if (mine) points.push({ seen: (x.seen ??= table(s, viewer, off)), key: keyOf(s, a), like: this.mind?.like?.(s, viewer, off)?.(a) ?? 0, ...(s.turn === turn && s.turnPlayerId === viewer && s.phase === "main" && !s.pendingEffect && !s.activeAttack ? { free: a.type } : {}) }); x = this.go(x, a);
     }
   }
   /** The second look (`look`): what is left of a plan against the network's own way from here, in `n` new positions, to the end of the opponent's turn. False when the plan does not win there. */
@@ -142,6 +143,27 @@ export class Planner {
       left.sort((a, b) => b.won / Math.max(1, b.of) - a.won / Math.max(1, a.of) || b.line.p - a.line.p); left = left.slice(0, keep); if (left[0] && left[0].won === left[0].of && left[0].of >= 8) n = Math.min(n, 16);
     }
     const b = left[0]; return b && b.of ? { first: b.first, line: b.line, before: b.before, ...(b.say ? { say: b.say } : {}), p: b.won / b.of } : undefined;
+  }
+  /** An Event that only draws: nothing else on the table changes and no question is asked. */
+  private draws(s: GameState, a: LegalAction, me: PlayerId): boolean {
+    if (a.type !== "activate-main" || !s.players[me].hand.some((c) => c.instanceId === a.sourceInstanceId)) return false;
+    try { const z = step(s, a), foe = me === "p1" ? "p2" : "p1", p = s.players[me], q = z.players[me], f = (x: GameState) => { const y = x.players[foe]; return [y.life.length, y.hand.length, y.trash.length, ...y.board.map((c) => `${c.instanceId}${c.rested}`)].join(); };
+      return !z.pendingEffect && z.phase === "main" && z.activePlayer === me && q.hand.length >= p.hand.length && q.deck.length < p.deck.length && q.board.length === p.board.length && q.life.length === p.life.length && f(z) === f(s); } catch { return false; }
+  }
+  /** The same moves in a better order (`tidy`). */
+  private async tidied(best: Way, s: GameState, viewer: PlayerId, off: LegalAction[], names: string[], world: () => { z: GameState; list: List } | undefined): Promise<Way> {
+    const end = best.points.findIndex((p, i) => p.free === "pass" || (i > 0 && !p.free && best.points[i - 1]!.free === "pass")), upTo = end < 0 ? best.points.length : end, tail = best.points.slice(upTo), units: { points: Point[]; type: string }[] = []; if (!best.points[0]?.free) return best;
+    for (const p of best.points.slice(0, upTo)) { const u = units.at(-1); if (!p.free) { u!.points.push(p); continue; } if (u?.type === "attach-don" && (p.free === "attach-don" || p.free === "attack")) { u.points.push(p); u.type = p.free; } else units.push({ points: [p], type: p.free }); }
+    const same = (a: typeof units, b: typeof units) => a.every((u, i) => u === b[i]), flat = (l: typeof units) => [...l.flatMap((u) => u.points), ...tail], opts = new Map(off.map((a, i) => [names[i]!, a]));
+    const draw = units.filter((u) => { const a = opts.get(u.points[0]!.key); return a && this.draws(s, a, viewer); }); let order = [...draw, ...units.filter((u) => !draw.includes(u))], from = best;
+    const make = async (list: typeof units) => { const x = world(), first = names.indexOf(list[0]!.points[0]!.key); if (!x || first < 0) return; const g = await this.run(x.z, viewer, x.list, flat(list), undefined).catch(() => undefined); return g && g.points[0]?.key === list[0]!.points[0]!.key ? { points: g.points, v: best.v, first } as Way : undefined; };
+    if (draw.length) { if (same(order, units)) return best; const w = await make(order); if (w) { planned.drawn++; return w; } return best; } // the rest of the turn is thought again with the new card in hand
+    const last = order.map((u) => u.type).lastIndexOf("attack"), head = order.slice(0, last + 1); if (last < 0 || !head.some((u) => u.type === "play-card")) return from;
+    const mine = s.players[viewer], here = new Set([`${viewer}-leader`, ...mine.board.map((c) => c.instanceId)]), able = new Set(getLegalActions(s, viewer).flatMap((a) => (a.type === "attack" ? [a.attackerInstanceId] : []))), hits = (u: (typeof units)[number]) => u.type === "attack" && [...here].some((id) => able.has(id) && u.points.some((p) => p.free === "attack" && p.key.includes(id)));
+    const cut = head.findIndex((u) => u.type === "play-card"), move = head.slice(cut).filter(hits); if (!move.length) return from; order = [...head.slice(0, cut), ...move, ...head.slice(cut).filter((u) => !move.includes(u)), ...order.slice(last + 1)];
+    const w = await make(order); if (!w) return from; const keys = new Set(w.points.map((p) => p.key)); if (order.some((u) => u.type !== "attach-don" && !keys.has(u.points[0]!.key))) return from; // a move got lost on the way
+    const v = await this.again([from, w], viewer, this.opt.tidy, this.opt.turns, world); if (!v) return from; const d = v[1]!.map((x, i) => x - v[0]![i]!), m = d.reduce((a, b) => a + b, 0) / d.length, e = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / Math.max(1, d.length - 1) / d.length);
+    if (m + e < 0) { planned.stayed++; return from; } planned.fronted++; return w;
   }
   async choose(s: GameState, seed: string, guess?: HandGuess, legal: LegalAction[] = getLegalActions(s, s.activePlayer)): Promise<LegalAction> {
     const a = await this.first(s, seed, guess, legal); if (!this.opt.effect || !s.pendingEffect || s.turnPlayerId !== s.activePlayer || s.phase === "mulligan") return a;
@@ -226,6 +248,7 @@ export class Planner {
     }
     if (this.diary) { const by = new Map<number, Way>(); for (const y of all) if (y !== base && !y.kill && y.first !== base.first && y.v.length > 1) { const z = by.get(y.first); if (!z || y.v.length > z.v.length || (y.v.length === z.v.length && mean(y) > mean(z))) by.set(y.first, y); } if (!best.kill) this.note(order[0]!, best.first, base.v.slice(1), [...by].map(([i, y]) => [i, y.v.slice(1)] as const)); }
     if (o.look && !best.kill && best.first !== order[0] && !(await this.holds(best.points, viewer, o.look, () => world(m++)))) { this.plan = []; return off[order[0]!]!; }
+    if (o.tidy && !best.kill && s.phase === "main" && !s.pendingEffect && !s.activeAttack) best = await this.tidied(best, s, viewer, off, names, () => world(m++));
     if (grown.includes(best)) planned.bred++; if (best.hint) { planned.took++; this.took++; } if (best.first !== order[0]) planned.changed++; if (best.kill) planned.strikes++; this.plan = best.kill ? [] : best.points.slice(1); /* the winning line is worked out again after every answer */ return off[best.first]!;
   }
 }

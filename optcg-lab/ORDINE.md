@@ -1,0 +1,30 @@
+# L'ordine del turno: stesse mosse, messe in fila meglio
+
+Dall'utente, giocando due partite contro Spritz al livello massimo (31 dicembre 2026). Tre mosse segnalate, ritrovate nelle partite salvate:
+
+| Che cosa ha fatto il bot | Che cosa era meglio | Che cosa risulta |
+|---|---|---|
+| A 2 vite para il primo attacco con un counter da 2000, poi prende il secondo | Prendere tutti e due: il Leader rimette una vita, si resta a 1 lo stesso e con una carta in più in mano | Il conto dell'utente torna. Non è fisso: rifatta 12 volte, la scelta è "non parare" 8 volte |
+| Cala OP15-103 e solo dopo usa EB05-059, che pesca | Prima si pesca: se arriva OP17-109 si cala quella | Difetto fisso: 8 volte su 8 in cui la cala. Nelle 100 partite dell'arco l'Evento viene dopo un'altra carta 24 volte su 53 (`abitudini-spritz.ts`). OP15-103 non è Big Mom Pirates, quindi l'Evento non la protegge |
+| Cala OP16-119 con tutti i DON!!, poi attacca col Leader | Prima l'attacco, che non costa niente: chi difende non sa ancora che cosa arriva | 3 volte su 4 |
+
+**Perché succede.** Il pianificatore prova turni interi già scritti e li giudica alla fine: se le mosse sono le stesse, due ordini gli sembrano pari. Non vede che pescare prima lascia ancora scegliere, né che l'avversario difende sapendone di meno.
+
+**Differenza dalla vecchia regola.** `attack-first` spingeva ad attaccare prima in tutto il turno e cambiava anche *quali* mosse si facevano: 11 prove, nessuna a favore. Qui le mosse e i DON!! del turno scelto restano quelli.
+
+## La modifica: `tidy` in `plan.ts`, spenta di norma
+
+Scelto il turno, prima di giocarlo:
+1. un Evento che pesca e basta va per primo, poi il turno si ripensa con la carta nuova in mano;
+2. gli attacchi di chi era già in campo vanno prima delle carte calate. Si controlla in 8 posizioni nuove: se così va peggio di più del rumore, resta l'ordine di prima.
+
+Nelle posizioni dell'utente: Evento prima 3 volte su 3, attacco prima 3 su 3 (nella quarta il Leader non attacca). Spenta, il bot sceglie come prima: 8 su 8.
+
+Il caso delle 2 vite non è toccato da questa modifica: è una scelta di difesa, da studiare a parte.
+
+## Prova, scritta prima di giocare
+
+- Spritz con `tidy=8` (`arc/ordine.json`) contro gli stessi 32 avversari e le stesse 600 mescolate di `oggi` in `arc/liste-conferma2.json` (seme `conferma2-f9d9da414bf5`, `k` 0-599): il confronto è a coppie con quelle partite, il cui punteggio non è stato ancora guardato. Tutto il resto è il bot di `forte.json`.
+- Contata una volta sola, con tutte e 600.
+- Intervallo al 95% tutto sopra lo zero: si accende per Spritz e si prova su tutti i Leader. Tutto sotto lo zero: resta spenta. In mezzo non è dimostrato niente: si riporta il numero e decide l’utente.
+- La prova dice solo quanto rende contro altri bot. Contro una persona, che ragiona su che cosa arriva, l'attacco prima può valere di più: qui non si misura.
