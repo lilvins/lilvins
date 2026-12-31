@@ -21,3 +21,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 ## notte2 giro 1 parte 6 (1575b19, rete G): finale alle 05:00, 93 partite, errori 0, 99 minuti
 ## notte2 giro 2 parte 6 (c5f99d0, rete G): finale alle 06:30, 85 partite, errori 0, 87 minuti
 ## notte2 esame parte 6 (2cc3300, rete G): finale, 160 partite di 160, errori 0, circa 145 minuti
+## giant parte 3 quarto 2 (a7bb1ed, rete G): finale, 36 coppie, errori 0, 29 minuti
