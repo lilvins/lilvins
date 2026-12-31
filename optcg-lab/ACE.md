@@ -16,6 +16,8 @@ Scritto alle 16:30 UTC, prima di allenare e di giocare le prove.
 
 **Dal giro 29 (17:25 UTC)** c'è anche che cosa fare a 4 DON!! senza combo, chiesto all'utente: calare il Luffy verde da 6000 (ST30-012) e passare, poi al turno dopo due searchini e la combo; se manca anche quello, continuare a cercare. Il Luffy rosso senza Sanji non si cala: lo ha confermato l'utente. Anche questo è da provare, non una regola.
 
+**Dal giro 60 (18:31 UTC)** la spinta a giocare searchini passa da 1 a 2 e vale anche dopo la prima combo, finché manca un pezzo; quando un searchino guarda le carte vale ogni pezzo che manca, non solo il primo. Motivo: confrontato con partite di giocatori forti che l'utente ci ha dato (restano private), il bot fa la prima combo in tempo come loro ma poi smette di cercare e la seconda non arriva quasi mai; la rete in allenamento, guardata al giro 58, faceva lo stesso. Quella guardata ha usato partite sue (seme `ace-turni`, rete da sola) e non serve a scegliere niente: il criterio qui sotto non cambia.
+
 ## Criterio
 Sempre coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una volta ST30-001 ha la rete nuova, una volta G; l'avversario ha sempre G (`pair.ts`).
 1. **Scelta** fra le reti dei giri 40, 80 e 120: 1.200 coppie ciascuna, sola rete, seme `ace-sviluppo`. Va avanti la migliore.
