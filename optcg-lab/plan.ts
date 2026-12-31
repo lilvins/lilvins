@@ -11,7 +11,7 @@ export interface PlanOptions extends SearchOptions {
   /** ways drawn by chance from the network's odds, beyond its favourite one after each of the likeliest first moves */ ways: number;
   /** further imagined positions for the better half, then for the best quarter */ second: number; third: number;
   /** hands to work out a win this turn against (lethal.ts); 0 = never look for one */ kill: number; /** a win this likely is played without asking the network */ force: number;
-  /** near the end of the game, 0 = off. When one of the two is on `END` Life or fewer the plans are judged in this many times the positions, the network's favourite is never played unasked, and a plan after which the opponent's best attacks get through the hand (`resist`) is worth `GRIM` of its forecast */ end: number;
+  /** near the end of the game, 0 = off. When one of the two is on `END` Life or fewer the plans are judged in this many times the positions, the network's favourite is never played unasked, and a plan after which the opponent's best attacks get through the hand (`resist`) is worth `GRIM` of its forecast */ end: number; /** turns those choices are played on for; 99 = to the end of the match, no forecast */ far: number;
   /** three corrections from INDAGINE.md, all off at 0. Inside an effect of my turn: positions to choose the best other option in, three turns ahead (as many twice over price it) */ effect: number;
   /** the last three ways are judged again after the opponent's answer, in this many new positions */ late: number; /** the network's favourite is left only if the other way still wins in this many new positions */ proof: number;
   /** when a plan for the turn breaks (another card was drawn, a target is gone), what is left of it is tried again beside the new ways, so that DON!! already given are not forgotten */ carry: number;
@@ -23,12 +23,12 @@ export interface PlanOptions extends SearchOptions {
    *  `proof` is another thing: only the first move of a new plan, judged at the end of my turn, with the network's odds in the scale. */ look: number;
   /** 1: the forecast is asked with the DON!! given to the cards of the player whose turn is over taken back, rested, as they will be anyway: they no longer add power, but the network likes to see them there. 0 = as the table stands */ calm: number;
 }
-export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, end: 0, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0 };
+export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, end: 0, far: 3, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0 };
 const END = 1, GRIM = 0.25;
 type List = Record<string, number>;
 /** A choice of the player in a way to play the turn: what the table looked like, which option was taken, and how much the player likes it. */
 interface Point { seen: string; key: string; like: number }
-interface Way { points: Point[]; v: number[]; first: number; /** the line that tries to end the game now */ kill?: { first: number; line: Line; before: boolean } }
+interface Way { points: Point[]; v: number[]; first: number; /** a cheap card tried first */ start?: string; /** the line that tries to end the game now */ kill?: { first: number; line: Line; before: boolean } }
 export const planned = { searches: 0, followed: 0, changed: 0, runs: 0, kills: 0, strikes: 0, effects: 0, turned: 0, kept: 0, carried: 0, opened: 0, dealt: 0, grown: 0, bred: 0, again: 0, /** second looks, changes they undid, their milliseconds */ looked: 0, undone: 0, lookms: 0, /** ends of a turn in which the hand was weighed against the next attacks, and those it does not live through */ grim: 0, dead: 0, /** choices near the end made by playing on to my next turn */ last: 0 };
 const bare = (a: LegalAction) => a.actionId.slice(a.actionId.indexOf(":") + 1), step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
 /** An option, by name: the same card in the same place. A card in a deck or in Life goes by what the option says about it, which is all the player knows. */
@@ -54,7 +54,7 @@ export class Planner {
   private plan: Point[] = []; private left?: { points: Point[]; turn: number } | undefined; /** a win already proven: its DON!! are given without working it out again, until the attack */ private march?: { on: March; turn: number } | undefined;
   /** what the last search for a win this turn found: odds by the powers, odds on the engine, thousands of counter it asks */ said: { powers: number; engine: number; asks: number } | undefined;
   constructor(readonly net: Player, readonly own: List, readonly opt: PlanOptions, readonly mind?: Mind) {}
-  /** the last choice near the end: DON!! given by each way (-1 = one of the network's) and its forecast, -100 to 100 */ sums: { then?: string; don: number; v: number }[] | undefined;
+  /** the last choice near the end: DON!! given by each way (-1 = one of the network's) and its forecast, -100 to 100 */ sums: { start?: string; then?: string; don: number; v: number }[] | undefined;
   /** set while a search near the end of the game runs: what counters are worth there */ private grim: { probe?: Probe } | undefined;
   /** The network's odds; the player's own go through its plans. */
   private async odds(s: GameState, viewer: PlayerId, d: any, off: readonly LegalAction[]) { const r = await this.net.score(d); return this.mind?.odds && s.activePlayer === viewer ? { ...r, probs: this.mind.odds(r.probs, off, s, viewer) as any as typeof r.probs } : r; }
@@ -186,6 +186,8 @@ export class Planner {
         const order = f.swings.filter((y) => y.over >= 0 && !y.again).sort((a, b) => b.over - a.over), line: Line = { order, give: order.map(() => 0), p: 0, asks: 0, then: n }, a = (order.length ? new March(line).next(off, viewer) : undefined) ?? off.find((y) => y.type === "play-card" && s.players[viewer].hand.some((c) => c.instanceId === y.cardInstanceId && c.cardNumber === n)), first = a ? off.indexOf(a) : -1; if (first < 0) continue;
         const hit = { first, line, before: false, p: 0 }, g = await this.run(x.z, viewer, x.list, undefined, undefined, undefined, line).catch(() => undefined); if (g) keeps.push({ points: g.points, v: [g.v], first, kill: hit });
       }
+      // And: a cheap card first (a search may find what the turn needs), then on as the network goes.
+      const cheap = new Set<string>(); if (x) for (const [i, y] of off.entries()) if (y.type === "play-card") { const n = s.players[viewer].hand.find((c) => c.instanceId === y.cardInstanceId)?.cardNumber; if (!n || cheap.has(n) || cheap.size > 2 || ((cardRegistry.get(n) as any)?.cost ?? 9) > 2) continue; cheap.add(n); const g = await this.run(x.z, viewer, x.list, undefined, y).catch(() => undefined); if (g?.points.length) keeps.push({ points: g.points, v: [g.v], first: i, start: n }); }
       if (x && enough(f)) { const h = b.holds(s, viewer, 64), had = new Set<string>(); for (let c = 0; c <= Math.min(5, f.don); c++) { const line = solve({ ...f, don: f.don - c }, h); if (!line) continue; line.stop = true; const a = new March(line).next(off, viewer), first = a ? off.indexOf(a) : -1, id = line.order.map((y, i) => `${y.id}${y.again ?? ""}${line.give[i]}`).join(); if (first < 0 || had.has(id)) continue; had.add(id); const hit = { first, line, before: false, p: line.p }, g = await this.run(x.z, viewer, x.list, undefined, undefined, undefined, line).catch(() => undefined); if (g) keeps.push({ points: g.points, v: [g.v], first, kill: hit }); } }
     }
     const base = ways[0]!, mean = (x: Way) => { const v = x.v.length > 1 ? x.v.slice(1) : x.v; return v.reduce((a, b) => a + b, 0) / v.length; }; // the first position chose the ways, so it does not judge them
@@ -204,8 +206,8 @@ export class Planner {
       await Promise.all(Array.from({ length: worlds }, async () => { const x = world(m++); if (!x) return; const r = await Promise.all(ways.map((y) => (y.kill ? this.run(x.z, viewer, x.list, undefined, y.kill.before ? off[y.first] : undefined, undefined, y.kill.line) : this.run(x.z, viewer, x.list, y.points, undefined)).catch(() => undefined))); if (r.every((y) => y)) ways.forEach((y, i) => y.v.push(r[i]!.v)); }));
     }
     if (keeps.length) { // to the end of my next turn, in new positions: does it end now, do I live, do I win then?
-      const top = [...ways].sort((a, b) => worth(b) - worth(a)).slice(0, 3), all = [...top, ...keeps], v = await this.again(all, viewer, 8 * o.end, 3, () => world(m++));
-      if (v) { const avg = v.map((x) => x.reduce((a, b) => a + b, 0) / x.length), i = avg.indexOf(Math.max(...avg)), best = all[i]!; planned.last++; this.sums = all.map((y, j) => ({ ...(y.kill?.line.then ? { then: y.kill.line.then } : {}), don: y.kill ? y.kill.line.give.reduce((a, b) => a + b, 0) : -1, v: Math.round(100 * avg[j]!) })); const a = off[best.first]!; if (best.first !== order[0]) planned.changed++;
+      const top = [...ways].sort((a, b) => worth(b) - worth(a)).slice(0, 3), all = [...top, ...keeps], v = await this.again(all, viewer, 8 * o.end, o.far, () => world(m++));
+      if (v) { const avg = v.map((x) => x.reduce((a, b) => a + b, 0) / x.length), i = avg.indexOf(Math.max(...avg)), best = all[i]!; planned.last++; this.sums = all.map((y, j) => ({ ...(y.start ? { start: y.start } : {}), ...(y.kill?.line.then ? { then: y.kill.line.then } : {}), don: y.kill ? y.kill.line.give.reduce((a, b) => a + b, 0) : -1, v: Math.round(100 * avg[j]!) })); const a = off[best.first]!; if (best.first !== order[0]) planned.changed++;
         if (best.kill) { this.plan = []; const on = new March(best.kill.line); on.next(off, viewer); if (a.type === "attach-don") this.march = { on, turn: s.turn }; } else this.plan = best.points.slice(1); return a; }
     }
     if (o.late && ways.length > 1) { // the opponent's answer counts too
