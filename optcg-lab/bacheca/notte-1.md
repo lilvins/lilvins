@@ -14,3 +14,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 ## esame parte 2/12: 112 partite (28 blocchi), errori 0, scored [a, b] [1719852, 742116], misure/notte/esame-2.jsonl.gz; esame parte 3/12: 96 partite (24 blocchi), errori 0, scored [a, b] [1420206, 606994], misure/notte/esame-3.jsonl.gz
 ## esame-mondo parte 0/7: 128 partite (32 blocchi), errori 0, scored [a, b] [2048165, 514303], misure/notte/esame-mondo-0.jsonl.gz; piani-max parte 0/7: 144 righe, errori 0, misure/notte/piani-max-0.jsonl.gz
 - 04:10 UTC giro 1 parte 0, metà giro: 58 partite, errori 0, 83 minuti; continua fino alle 05:00
+- 05:00 UTC giro 1 parte 0 finale: 88 partite, errori 0, 133 minuti (02:47-05:00)
