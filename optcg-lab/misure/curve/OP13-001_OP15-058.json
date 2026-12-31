@@ -1,0 +1,450 @@
+{
+ "hero": "OP13-001",
+ "foe": "OP15-058",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "why": "Vale circa 22 punti: da primo ne vinci più di 90 su 100."
+ },
+ "role": "Comandi tu: campo prima, Leader poi.",
+ "idea": "Enel ha una sola carta che ti dà fastidio, OP15-118 da 10000, e non la puoi togliere con gli effetti. Ma puoi girarla con OP15-032 e batterla con OP18-118, oppure ignorarla e parare: attacca una volta per turno, e il tuo Leader con i DON!! pronti la ferma. Tutto il resto del suo mazzo è da 2000.",
+ "keep": {
+  "first": "ST31-005 o uno dei cercatori (EB02-017, OP01-016), meglio se con OP13-027. Tieni anche una mano discreta senza ST31-005: cambiarla per cercarla non ha reso. OP18-118 in mano dall'inizio è un peso.",
+  "second": "ST31-005 e un cercatore, OP13-027 per il turno 6. ST21-003 è utile, OP18-031 qui no: non ha quasi niente da proteggere."
+ },
+ "first": {
+  "say": "Turno 1: ST31-005, se no EB02-017 o OP01-016; turno 3: OP01-016, se no EB02-017 o ST31-005; turno 5: OP13-027, se no OP18-031; turno 7: OP18-034, se no EB04-007; turno 9: OP18-118, se no EB04-007; turno 11: EB04-007, se no OP18-118. In alternativa, «il 9000 al settimo o ottavo»: turno 5: OP13-027, se no OP18-031; turno 7: EB04-007, se no OP18-034; turno 9: OP18-034, se no OP18-118; turno 11: EB04-007, se no OP18-118.",
+  "curves": [
+   {
+    "say": "OP13-027 e poi OP18-034",
+    "plan": [
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:EB02-017": 9,
+       "put:OP01-016": 6
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:EB02-017": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "il 9000 al settimo o ottavo",
+    "plan": [
+     {
+      "say": "il 9000 al settimo o ottavo",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "il 9000 al settimo o ottavo",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "il 9000 al settimo o ottavo",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-118": 9
+      }
+     },
+     {
+      "say": "il 9000 al settimo o ottavo",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "girare i grossi e batterli",
+    "plan": [
+     {
+      "say": "girare i grossi e batterli",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12,
+       "put:OP14-031": 9
+      }
+     },
+     {
+      "say": "girare i grossi e batterli",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP14-031": 12,
+       "put:OP15-032": 9
+      }
+     },
+     {
+      "say": "girare i grossi e batterli",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP15-032": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "Turno 2: ST31-005, se no EB02-017 o OP01-016; turno 4: OP18-031, se no OP01-016; turno 6: OP13-027, se no OP18-034; turno 8: OP18-034, se no EB04-007; turno 10: OP18-118, se no EB04-007. In alternativa, «il 9000 al settimo o ottavo»: turno 4: OP18-031; turno 6: OP18-034, se no OP13-027; turno 8: EB04-007, se no OP18-034; turno 10: EB04-007, se no OP18-118.",
+  "curves": [
+   {
+    "say": "OP13-027 e poi OP18-034",
+    "plan": [
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:EB02-017": 9,
+       "put:OP01-016": 6
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP13-027": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "il 9000 al settimo o ottavo",
+    "plan": [
+     {
+      "say": "il 9000 al settimo o ottavo",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12
+      }
+     },
+     {
+      "say": "il 9000 al settimo o ottavo",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "il 9000 al settimo o ottavo",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "il 9000 al settimo o ottavo",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "girare i grossi e batterli",
+    "plan": [
+     {
+      "say": "girare i grossi e batterli",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-031": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "girare i grossi e batterli",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP13-027": 12,
+       "put:OP15-032": 9
+      }
+     },
+     {
+      "say": "girare i grossi e batterli",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-032": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "girare i grossi e batterli",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:OP14-031": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Dal turno 7: i suoi 6 DON!! non bastano per parare tre attacchi da 7000.",
+ "avoid": "Correre sul Leader senza campo: 5 punti e mezzo in meno.",
+ "from": "1000 partite della rete da sola (92 vinte su 100 da primo, 68 da secondo), 211 partite del bot che pianifica i turni (93 da primo, 64 da secondo). Le curve sono ragionate sulle carte e sulle partite di oggi: nessuna ha ancora battuto il gioco del bot in una prova scritta prima."
+}
