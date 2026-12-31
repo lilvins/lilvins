@@ -28,9 +28,14 @@
    "nota": "8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida"
   },
   {
+   "nome": "sparring al massimo, senza sguardo lontano",
+   "stato": "sostituito",
+   "nota": "16 modi, 4 mondi, due riprove: in uso fino al 30 dicembre 2026"
+  },
+  {
    "nome": "sparring al massimo",
    "stato": "in uso",
-   "nota": "sparring e bot del mondo: 16 modi, 4 mondi, due riprove"
+   "nota": "come sopra, e giudica una posizione giocando avanti due turni invece di uno (`turns=2`): 53,8% (51,6–55,9) contro quello di prima, 1.200 partite. Sparring, bot del mondo e tutte le prove"
   },
   {
    "nome": "pilota della sfida",

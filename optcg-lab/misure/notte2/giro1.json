@@ -1,0 +1,11 @@
+{
+  "base": { "pilot": "ways=16,second=3,third=6,worlds=4,turns=2,recall=2", "die": "dado.json" },
+  "levers": [
+    { "name": "difesa", "pilot": "gworlds=16" },
+    { "name": "mondi", "pilot": "second=6,third=12" },
+    { "name": "effetti", "pilot": "effect=4" },
+    { "name": "fiducia", "pilot": "beta=20,gbeta=40" },
+    { "name": "idee", "pilot": "hints=3", "hints": "idee.json" },
+    { "name": "mano", "pilot": "open=8" }
+  ]
+}
