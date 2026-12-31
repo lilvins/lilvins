@@ -29,7 +29,7 @@ dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 FIELD = load(LAB + "/field.json"); BOOK = load(LAB + "/tactics.json")["tactics"]
 PLANS = load(HERE + "/plans.json") if os.path.exists(HERE + "/plans.json") else {} # what matchup.py found, Leader by Leader
 PILOT = os.environ.get("PILOT", load(LAB + "/forte.json")["pilot"]) # like the site's sparring at its highest level (forte.json), as the user wants; the pilot that won the challenge of the 100 thinks 2.3 times longer and an hour of world would no longer fit in an hour (SFIDA-MODELLI.md); the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the trials of the groups too, since the evening of 30 December 2026
-NETS = load(HERE + "/nets.json") if os.path.exists(HERE + "/nets.json") else {} # networks of their own: name -> {leaders, bots, weights}. Their folders are $NETS/NAME, taken from nets/NAME/ of the site (rete.py unpack)
+NETS = load(os.environ.get("NETS_FILE", HERE + "/nets.json")) # networks of their own: name -> {leaders, bots, weights}. Their folders are $NETS/NAME, taken from nets/NAME/ of the site (rete.py unpack)
 def own_net(b):
     """The folder of the network this bot plays with, None for the common one. A network that should be there and is not stops the world: nobody plays with the wrong one unnoticed."""
     n = next((n for n, x in NETS.items() if b["id"] in x.get("bots", []) or b["leader"] in x.get("leaders", [])), None)

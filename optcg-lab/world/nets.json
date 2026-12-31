@@ -2,7 +2,17 @@
   "S2": {
     "it": "La rete di Spritz: G più 100 partite sue rigiudicate",
     "leaders": [],
-    "bots": ["b164"],
+    "bots": [
+      "b164"
+    ],
     "weights": "e1c5ad60b294553d"
+  },
+  "ace-1": {
+    "it": "La rete di Luffy & Ace: G più 120 giri di allenamento su un mazzo solo",
+    "leaders": [
+      "ST30-001"
+    ],
+    "bots": [],
+    "weights": "87c4412da6e746bd"
   }
 }
