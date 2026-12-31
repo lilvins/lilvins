@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Merry Christmas, parte 1: consegna parziale** alle 16:39 UTC, 67 coppie su 167, 0 errori; continua, fine prevista verso le 19:45 UTC.
+
 - **Merry Christmas, parte 1**: partita alle 14:44 UTC con il codice riunito, 167 coppie, circa 7 ore, quindi fine verso le 22:00 UTC. Risultati non guardati.
 - **Rete W** (`a04d4e66e6663801`): presente su questa macchina. La prova contro il bot del 29 parte dopo il via e dopo Merry Christmas.
 
