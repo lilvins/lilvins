@@ -17,4 +17,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 ## modi128 parte 3/7: partita alle 14:35 UTC (PAR=4, rete W)
 ## spritz parte 3 (d379fa2): completa, 793 righe, 16 partite chiuse, errori 0
 ## lontano parte 3/7 (e602e6e, rete G, PAR=8): N=3, 2, 5 consegnate, 64 righe l'una, errori 0; modi128 3/7 consegnata, 64 righe, errori 0 (2 processi chiusi per memoria con PAR=4, finita con PAR=2)
-## giant parte 1 (9a7e3ed, rete G): consegnata, 143 righe, errori 0
+## giant parti 1 e 4 (9a7e3ed, rete G): consegnate, 143 righe l'una, errori 0
