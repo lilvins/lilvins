@@ -1,0 +1,9 @@
+// vite.ts FILE.jsonl: every attack on the Leader of the hero in matches of piano.ts (MOVES=1), played again without a network: what it met, what the hero had in hand to stop it (counters, by cards), what it did, and the Life left. One JSON line per attack.
+import { readFileSync } from "node:fs"; import { createGame, getLegalActions } from "@one-piece-sim/engine-core"; import { cardRegistry } from "@one-piece-sim/cards"; import { advance } from "./memory.js";
+const deck = (l: string, x: any) => ({ leader: l, cards: Object.entries(x).flatMap(([c, m]) => Array(m as number).fill(c)) });
+for (const l of readFileSync(process.argv[2]!, "utf8").trim().split("\n")) { const r = JSON.parse(l); let s: any = createGame({ gameId: "g", p1: deck("ST10-002", r.lists[0]), p2: deck("OP18-021", r.lists[1]), seed: r.seed, startingPlayer: r.first ? "p1" : "p2" } as any), hit: any;
+  const end = () => { if (hit) { const q = s.players.p1; console.log(JSON.stringify({ ...hit, spent: hit.spent, after: q.life.length })); hit = undefined; } };
+  for (const [k, m] of r.moves.entries()) { const a: any = (getLegalActions(s, s.activePlayer) as any)[m], q = s.players.p1; if (a.type === "attack" || a.type === "pass" && s.activePlayer === "p2") end();
+    if (a.type === "attack" && s.activePlayer === "p2" && a.targetInstanceId.endsWith("p1-leader")) hit = { i: r.i, w: r.w, first: r.first, t: s.turn, move: k, power: a.attackPower, before: q.life.length, hand: q.hand.map((c: any) => c.cardNumber + ":" + ((cardRegistry.get(c.cardNumber) as any)?.counter ?? 0)), spent: [] as string[] };
+    else if (hit && s.activePlayer === "p1" && (a.type === "counter" || a.type === "activate-counter-event" || a.type === "block")) hit.spent.push(a.type === "counter" ? q.hand.find((c: any) => c.instanceId === a.cardInstanceId)?.cardNumber : a.sourceCardNumber ?? "block");
+    s = advance(s, a); } end(); }
