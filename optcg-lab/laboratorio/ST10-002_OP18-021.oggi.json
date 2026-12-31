@@ -620,7 +620,8 @@
      },
      "knows": [
       "OP09-078"
-     ]
+     ],
+     "life": 1
     },
     "lean": {
      "put:OP05-119": 6
@@ -630,6 +631,71 @@
      "don": 10,
      "by": 40,
      "free": true
+    }
+   },
+   {
+    "say": "the combo can come down: nothing else is paid for, and whether to attack before it is for the planner to weigh",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ],
+     "lifeMax": 0,
+     "foeLife": 2
+    },
+    "lean": {
+     "put:OP05-119": 6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40,
+     "free": true
+    }
+   },
+   {
+    "say": "no Life left and Franky on 1 or 0: the attacks first, even against a Giant that was shown",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ],
+     "lifeMax": 0,
+     "foeLifeMax": 1
+    },
+    "lean": {
+     "put:OP05-119": 6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40
     }
    },
    {
@@ -653,7 +719,36 @@
       "OP09-078"
      ],
      "foeDonMax": 8,
-     "foeLife": 1
+     "foeLife": 1,
+     "life": 1
+    },
+    "lean": {
+     "put:OP05-119": 60
+    }
+   },
+   {
+    "say": "Franky showed a Giant and is on 7 or 8 DON!!: the 10-cost Luffy before any attack, or the Giant takes the DON!! down to 6",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ],
+     "foeDonMax": 8,
+     "foeLife": 2,
+     "lifeMax": 0
     },
     "lean": {
      "put:OP05-119": 60
