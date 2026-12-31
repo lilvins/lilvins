@@ -26,6 +26,7 @@ Mr.4 & Miss.MerryChristmas OP18-051 era confermata con la rete sola: +3,0 ±2,3 
 - Limite noto: se la rete è già sicura della sua mossa oltre il 97% il bot non cerca, e il suggerimento non viene chiesto.
 
 - **Esito (contato una volta sola il 31 dicembre alle 21:53 UTC, `natale.py`): passa ed è dimostrato.** 1.000 coppie, 0 errori. Nelle 482 in cui il suggerimento aveva qualcosa da dire Buggy vince il 40,9% invece del 33,4%: **+7,5 punti [+4,8, +10,1]**. Su tutte le 1.000: 36,6% contro 33,0%, +3,6 [+2,3, +4,9]. Il bot lo ha scelto in 170 partite: lì passa dal 29,4% al 50,6%. Resta un incrocio sfavorevole a Buggy.
+- **Acceso il 31 dicembre alle 22:20 UTC** (`forte.json`: `hints=1`, `ideas` = `idee-forti.json`). Controlli: tre partite di altri incroci, o di Buggy senza la carta, sono identiche mossa per mossa a prima; regola 1: 803 scelte in Buggy contro Franky, 0 dipendono da carte nascoste. Vale per ogni lista di Buggy con OP18-051.
 
 ## 3. La lista di Spritz
 
