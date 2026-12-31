@@ -1,0 +1,433 @@
+{
+ "hero": "OP18-060",
+ "foe": "ST38-001",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "why": "La rete dice 47 da primo e 42 da secondo: una differenza piccola."
+ },
+ "role": "Pari: due mazzi che rigiocano i loro pezzi.",
+ "idea": "Anche i suoi corpi tornano quando li elimini, ma costano meno dei tuoi e sono più piccoli. Tu vinci se OP18-119 arriva puntuale. OP18-088 toglie OP14-091 e ST38-010, che però chiamano un altro corpo dalla mano o dal cimitero: usalo quando la sua mano è corta. OP18-064 vale di più, perché ferma senza eliminare.",
+ "keep": {
+  "first": "OP18-084 o OP18-097 per partire. OP18-119 in mano va bene solo se c'è anche una partenza. Se la mano è discreta tienila: cambiarla per cercare una carta sola è costato fino a 14 punti.",
+  "second": "OP18-084 e OP18-097 insieme sono la mano migliore: al turno 4 OP18-083 costa 4. Una mano con uno solo dei due va già bene."
+ },
+ "first": {
+  "say": "Turno 1: OP18-084, se no OP18-097; turno 3: OP18-097, se no OP18-084; turno 5: OP18-083, se no OP18-088; turno 7: OP18-119, se no OP18-088; turno 9: OP18-065, se no OP18-064; turno 11: OP18-065, se no OP18-064. In alternativa, «fermare due attacchi»: turno 5: OP18-064, se no OP18-083; turno 7: OP18-119, se no OP18-064; turno 9: OP18-064, se no OP18-065.",
+  "curves": [
+   {
+    "say": "Stage, poi OP18-083 e OP18-119",
+    "plan": [
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "fermare due attacchi",
+    "plan": [
+     {
+      "say": "fermare due attacchi",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-064": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "fermare due attacchi",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-064": 9
+      }
+     },
+     {
+      "say": "fermare due attacchi",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-064": 12,
+       "put:OP18-065": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "dal cimitero in anticipo",
+    "plan": [
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-096": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-096": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "Turno 2: OP18-097, se no OP18-084; turno 4: OP18-083, se no OP18-088; turno 6: OP18-083, se no OP18-088; turno 8: OP18-119, se no OP18-088; turno 10: OP18-065, se no OP18-064. In alternativa, «fermare due attacchi»: turno 6: OP18-064, se no OP18-088; turno 8: OP18-119, se no OP18-064; turno 10: OP18-064, se no OP18-065.",
+  "curves": [
+   {
+    "say": "Stage, poi OP18-083 e OP18-119",
+    "plan": [
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-097": 12,
+       "put:OP18-084": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-083": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "Stage, poi OP18-083 e OP18-119",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-065": 12,
+       "put:OP18-064": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "fermare due attacchi",
+    "plan": [
+     {
+      "say": "fermare due attacchi",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-064": 12,
+       "put:OP18-088": 9
+      }
+     },
+     {
+      "say": "fermare due attacchi",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-064": 9
+      }
+     },
+     {
+      "say": "fermare due attacchi",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-064": 12,
+       "put:OP18-065": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "dal cimitero in anticipo",
+    "plan": [
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-084": 12,
+       "put:OP18-097": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-096": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-088": 12,
+       "put:OP18-083": 9
+      }
+     },
+     {
+      "say": "dal cimitero in anticipo",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-060",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-119": 12,
+       "put:OP18-096": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con OP18-065 e OP18-119 in campo: lui ne ferma uno per turno, l'altro passa.",
+ "avoid": "Eliminare i suoi Personaggi quando può rispondere col cimitero pieno: gli fai pescare e giocare.",
+ "from": "800 partite della rete da sola per il dado (47 da primo, 42 da secondo). Le curve sono un ragionamento sulle carte: nessuna ha ancora battuto il gioco del bot in una prova scritta prima."
+}

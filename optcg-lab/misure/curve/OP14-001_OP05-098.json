@@ -1,0 +1,455 @@
+{
+ "hero": "OP14-001",
+ "foe": "OP05-098",
+ "sure": "idea",
+ "start": {
+  "go": "first",
+  "why": "In 800 partite la rete dice 36 da primo e 39 da secondo: è pari, e di solito questo mazzo vuole cominciare."
+ },
+ "role": "Corri tu, ma l'ultimo giro va preparato.",
+ "idea": "Le sue risposte costano poco: OP11-106 elimina fino a costo 5, cioè proprio EB05-001. Quindi non puntare su un pezzo solo: gioca lei e altri due corpi, e tieni OP15-009 come protezione. A zero Vite ne riprende una ogni turno: ti servono molti attacchi nello stesso turno, e lo scambio di forze del Leader è fatto per questo.",
+ "keep": {
+  "first": "EB05-001, oppure chi la trova: OP14-013 e OP14-019. Con OP14-002 per il turno 3 è la mano ideale. Una mano senza nessuna delle tre si cambia; con una sola si tiene. OP15-009 qui è utile.",
+  "second": "EB05-001 o chi la trova (OP14-013, OP14-019), più un corpo per il turno 4. OP14-009 e OP17-005 insieme nella mano iniziale sono troppo pesanti. OP15-009 qui è utile."
+ },
+ "first": {
+  "say": "Turno 3: OP15-009, se no OP14-002; turno 5: EB05-001; turno 7: EB05-001, se no OP15-009; turno 9: OP14-009. In alternativa, «EB05-001 due turni di fila»: turno 1: OP14-013; turno 3: OP14-002, se no OP14-013 o OP18-011; turno 5: EB05-001, se no PRB02-003; turno 7: EB05-001, se no OP14-007 o OP14-015; turno 9: OP14-009, se no EB05-001; turno 11: OP17-005, se no OP14-009.",
+  "curves": [
+   {
+    "say": "EB05-001 protetta da OP15-009",
+    "plan": [
+     {
+      "say": "EB05-001 protetta da OP15-009",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-009": 12,
+       "put:OP14-002": 9
+      }
+     },
+     {
+      "say": "EB05-001 protetta da OP15-009",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "EB05-001 protetta da OP15-009",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP15-009": 9
+      }
+     },
+     {
+      "say": "EB05-001 protetta da OP15-009",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-009": 12
+      }
+     }
+    ]
+   },
+   {
+    "say": "EB05-001 due turni di fila",
+    "plan": [
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-013": 12
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:OP14-013": 9,
+       "put:OP18-011": 6
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-007": 9,
+       "put:OP14-015": 6
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:EB05-001": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:OP14-009": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-001": 5
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-005 a 6 DON!!",
+    "plan": [
+     {
+      "say": "OP17-005 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "OP17-005 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": false,
+       "theirs": {
+        "power": 10000
+       }
+      },
+      "lean": {
+       "put:OP17-005": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "Turno 2: OP15-009, se no OP14-013; turno 4: OP14-002, se no OP15-009; turno 6: EB05-001; turno 8: EB05-001, se no OP15-009; turno 10: OP14-009. In alternativa, «EB05-001 due turni di fila»: turno 2: OP14-013, se no OP14-010; turno 4: OP14-002, se no PRB02-003; turno 6: EB05-001, se no OP14-007; turno 8: EB05-001, se no OP14-015; turno 10: OP14-009, se no OP17-005; turno 12: OP17-005, se no OP14-009.",
+  "curves": [
+   {
+    "say": "EB05-001 protetta da OP15-009",
+    "plan": [
+     {
+      "say": "EB05-001 protetta da OP15-009",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP15-009": 12,
+       "put:OP14-013": 9
+      }
+     },
+     {
+      "say": "EB05-001 protetta da OP15-009",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:OP15-009": 9
+      }
+     },
+     {
+      "say": "EB05-001 protetta da OP15-009",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "EB05-001 protetta da OP15-009",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP15-009": 9
+      }
+     },
+     {
+      "say": "EB05-001 protetta da OP15-009",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP14-009": 12
+      }
+     }
+    ]
+   },
+   {
+    "say": "EB05-001 due turni di fila",
+    "plan": [
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-013": 12,
+       "put:OP14-010": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-007": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-015": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:OP17-005": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:OP14-009": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-001": 5
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-005 a 6 DON!!",
+    "plan": [
+     {
+      "say": "OP17-005 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "OP17-005 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP05-098",
+       "second": true,
+       "theirs": {
+        "power": 10000
+       }
+      },
+      "lean": {
+       "put:OP17-005": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con quattro attaccanti contro una Vita. OP14-009 e OP14-015 attaccano appena entrano: tienili per quel turno.",
+ "avoid": "Portarlo a zero Vite senza poter finire. OP16-119 e OP14-104 da 10000 scontano la tua OP17-005: non dimenticartene.",
+ "from": "800 partite della rete da sola per il dado (36 da primo, 39 da secondo). Le curve sono un ragionamento sulle carte: nessuna ha ancora battuto il gioco del bot in una prova scritta prima."
+}
