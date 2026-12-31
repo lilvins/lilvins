@@ -62,3 +62,7 @@ La C è anche quasi la stessa lista arrivata 5ª al Regional di Utrecht del 6 di
 | **120** | **58,6%** | **+16,4 [+13,4, +19,5]** | 0,79 |
 
 Va avanti il giro 120. Il guadagno non viene dalla seconda combo: due o più combo restano 47 partite su 1.200 (G 32) e i searchini dal 3° turno proprio non sono aumentati. Che cosa fa di meglio è ancora da capire.
+
+Dove guadagna (stesse 1.200 coppie, indicativo: i gruppi sono piccoli): Buggy 46 → 75, Franky 43 → 65, Rocks 37 → 48, Luffy RP 16 → 29, Spandam 9 → 18. Uguale da primo e da secondo. Luffy RP e Spandam restano i due nettamente sfavoriti.
+
+La lista C è confermata dall'utente (31 dicembre). L'esame si gioca con `ace-esame.sh`; l'elenco delle carte è in `misure/ace/lista.json`.
