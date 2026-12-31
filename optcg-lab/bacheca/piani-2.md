@@ -72,4 +72,4 @@ Completa: `misure/notte/lontano-esame-4.jsonl.gz`, 192 righe (48 per file), ognu
 
 **Seconda notte (`NOTTE2.md`).**
 - **Curve: 48 schede su 48** in `misure/curve/` (OP15-058, OP18-060, OP13-001, OP14-001 contro tutti e dodici, specchi compresi), da due a tre curve per lato, con i nomi uguali da primo e da secondo come li legge `idee.py`. Le controlla `./run.sh curve-test.ts misure/curve/*.json`: carte nelle liste di quel Leader, ogni piano ascoltato da `tactics.ts` nel suo turno e nel suo posto. 48 incroci, 288 curve, 0 errori. Nessuna è «provato»: il dado ha le sue prove (scritte nella scheda), le curve sono indizi o idee.
-- **Giro 1, parte 4 di 9**: partita alle 02:47 UTC con `notte2.sh`, rete G.
+- **Giro 1, parte 4 di 9: consegnata, incompleta.** 95 partite su 400 (22 blocchi interi da quattro, gli altri a metà), 0 errori, dalle 02:47 alle 05:00 UTC con `notte2.sh`, rete G, un riavvio alle 04:44 per il limite delle due ore. File `misure/notte2/giro1-80a2325d-4.jsonl.gz`. Risultati non contati. Le curve non sono state ritoccate con queste partite: troppo poche per incrocio.
