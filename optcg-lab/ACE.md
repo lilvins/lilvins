@@ -16,6 +16,10 @@ Scritto alle 16:30 UTC, prima di allenare e di giocare le prove.
 
 **Dal giro 29 (17:25 UTC)** c'è anche che cosa fare a 4 DON!! senza combo, chiesto all'utente: calare il Luffy verde da 6000 (ST30-012) e passare, poi al turno dopo due searchini e la combo; se manca anche quello, continuare a cercare. Il Luffy rosso senza Sanji non si cala: lo ha confermato l'utente. Anche questo è da provare, non una regola.
 
+**Dal giro 60 (18:31 UTC)** la spinta a giocare searchini passa da 1 a 2 e vale anche dopo la prima combo, finché manca un pezzo; quando un searchino guarda le carte vale ogni pezzo che manca, non solo il primo. Motivo: confrontato con partite di giocatori forti che l'utente ci ha dato (restano private), il bot fa la prima combo in tempo come loro ma poi smette di cercare e la seconda non arriva quasi mai; la rete in allenamento, guardata al giro 58, faceva lo stesso. Quella guardata ha usato partite sue (seme `ace-turni`, rete da sola) e non serve a scegliere niente: il criterio qui sotto non cambia.
+
+**Dal giro 79 (19:11 UTC) la lista principale è la C**, chiesta dall'utente al posto della A: 4ª alla ChinoizeCup #155 del 29 dicembre (81 giocatori, 6-1), ultima versione di una lista arrivata 2ª anche alla #149 e alla #151 (la B). OP01-016 4, EB02-017 4, EB04-002 3, OP15-009 2, OP12-015 4, ST30-012 3, ST21-014 4, ST31-001 4, ST31-005 4, OP04-016 4, OP17-017 4, OP18-038 4, OP12-037 3, OP13-040 2, OP06-017 1. In allenamento esce 14 volte su 31, la B 4, altre tredici liste una volta ciascuna; la A è tolta. **Scelta, setaccio ed esame si giocano solo con la C.** Nessuna di quelle prove era cominciata; i numeri del criterio non cambiano.
+
 ## Criterio
 Sempre coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una volta ST30-001 ha la rete nuova, una volta G; l'avversario ha sempre G (`pair.ts`).
 1. **Scelta** fra le reti dei giri 40, 80 e 120: 1.200 coppie ciascuna, sola rete, seme `ace-sviluppo`. Va avanti la migliore.
@@ -44,3 +48,31 @@ Se il setaccio non passa: al massimo altre due varianti, poi ci si ferma.
 - Da primo la combo arriva in tempo molto più spesso che da secondo. Se convenga anche andare primi lo diranno le partite, non questo conto.
 - Mano iniziale: tenere solo con almeno tre fra searchini, Luffy rosso e Sanji (o con Luffy e Sanji insieme) dà 0-2 punti in più che tenere con due, ma cambia la mano nel 41-50% delle partite: differenza dentro l'errore.
 - **A 4 DON!! senza combo**: con il Luffy verde al posto delle cercate la combo entro 6 DON!! scende da 91% a 86% (lista B) e da 84% a 80% (lista A). Fra le sole partite in cui a 4 DON!! la combo non c'era: da 83% a 74% e da 70% a 61%. È il prezzo di un corpo da 6000 un turno prima; se valga la pena lo diranno le partite.
+
+**La lista C da sola** (`solitario.ts`, 2.000 partite, seme `lista-31`, errore circa ±2 punti): da primo entro 5 DON!! 86%, da secondo a 4 DON!! 48% e entro 6 90%, almeno due combo 51%. Con lo stesso seme la B fa 85, 46, 91 e 55; la A 81, 47, 85 e 37. La C vale la B; contro la A il guadagno è sulla seconda combo.
+
+La C è anche quasi la stessa lista arrivata 5ª al Regional di Utrecht del 6 dicembre (47 carte su 50 uguali). Nella stessa prova da sola la lista di Utrecht fa 84, 47, 91 e 50; quella 2ª alla Treasure Cup di Peoria 85, 51, 92 e 45; quella nei primi 16 al Regional di Parigi, con due OP15-032, 81, 45, 86 e 34.
+
+**Scelta** (31 dicembre, 20:37 UTC; 1.200 coppie ciascuna, sola rete, seme `ace-sviluppo`, lista C, avversario sempre G; con G al suo posto ST30-001 vince il 42,2%).
+
+| giro | vinte | differenza da G | combo a partita (G 0,71) |
+|---|---|---|---|
+| 40 | 50,2% | +8,1 [+5,1, +11,1] | 0,72 |
+| 80 | 53,3% | +11,2 [+8,2, +14,2] | 0,76 |
+| **120** | **58,6%** | **+16,4 [+13,4, +19,5]** | 0,79 |
+
+Va avanti il giro 120. Il guadagno non viene dalla seconda combo: due o più combo restano 47 partite su 1.200 (G 32) e i searchini dal 3° turno proprio non sono aumentati. Che cosa fa di meglio è ancora da capire.
+
+Dove guadagna (stesse 1.200 coppie, indicativo: i gruppi sono piccoli): Buggy 46 → 75, Franky 43 → 65, Rocks 37 → 48, Luffy RP 16 → 29, Spandam 9 → 18. Uguale da primo e da secondo. Luffy RP e Spandam restano i due nettamente sfavoriti.
+
+La lista C è confermata dall'utente (31 dicembre). L'esame si gioca con `ace-esame.sh`; l'elenco delle carte è in `misure/ace/lista.json`.
+
+**Setaccio: passato** (31 dicembre, 20:51 UTC). 3.000 coppie nuove, sola rete, seme `ace-setaccio`: 56,8% contro 42,7% di G, **+14,0 [+12,2, +15,9]**. Meglio contro tutti e tredici i Leader provati, anche se contro Mr. 0 e Teach la differenza non si distingue da zero. Combo a partita 0,79 contro 0,72; due o più combo 118 partite contro 69.
+
+Controllo fuori dal criterio, perché in allenamento gli avversari erano G e D: 1.200 coppie contro la rete W, mai incontrata, seme `ace-altra`: 56,9% contro 41,1%, +15,8 [+12,8, +18,9]. Non ha imparato solo a battere quei due.
+
+**Esame** (scritto alle 20:52 UTC, prima di giocarlo). 400 coppie, bot più forte da tutte e due le parti, seme tirato al momento `ace-7baac23c754a`, sei macchine, rete `87c4412da6e746bd` (`nets/ace-1/` del sito). Si conta una volta sola, quando ci sono tutte le parti. Che cosa ci si aspetta: un guadagno più piccolo che con la rete sola, perché il pianificatore corregge già una parte degli errori di G. Con 400 coppie l'intervallo è largo circa 5 punti per parte.
+
+```
+NET=RETE_G NETA=RETE_ACE ./ace-esame.sh P 6 ace-7baac23c754a
+```
