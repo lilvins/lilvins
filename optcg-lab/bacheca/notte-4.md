@@ -12,3 +12,4 @@
 - Giro 1, parte 2/9 (finale): `misure/notte2/giro1-80a2325d-2.jsonl.gz`, 118 partite, 0 errori, 132 min. Non contate.
 - Giro 2, parte 2/9: `misure/notte2/giro2-3bf8bd02-2.jsonl.gz`, 87 partite, 0 errori, 86 min. Non contate.
 - Esame della notte, parte 2/10 (finale): `misure/notte2/esame2-21e5a671-2.jsonl.gz`, 160 partite su 160, 0 errori, 151 min. Non contate.
+- Franky 6 DON!!, parte 3 quarto 3: `misure/notte/giant-3-3.jsonl.gz`, 35 coppie, 0 errori (.err vuoti), 36 min. Non contate. Questa sessione ha finito.
