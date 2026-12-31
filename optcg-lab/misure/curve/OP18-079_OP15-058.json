@@ -268,10 +268,10 @@
   ]
  },
  "second": {
-  "say": "2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
+  "say": "2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
   "curves": [
    {
-    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
     "plan": [
      {
       "say": "Pesca e colpi grossi",
@@ -313,7 +313,7 @@
       },
       "lean": {
        "put:OP18-100": 12,
-       "put:OP18-103": 9
+       "put:OP17-109": 9
       }
      },
      {
@@ -481,5 +481,5 @@
  },
  "close": "Con OP18-113: una Vita in meno appena entra, un'altra se lo elimina.",
  "avoid": "Attaccare solo il Leader (−8) o solo i Personaggi (−7,5).",
- "from": "chi comincia: misure/turno; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 71%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 71%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
 }

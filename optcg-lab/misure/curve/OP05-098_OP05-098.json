@@ -533,5 +533,5 @@
  },
  "close": "Con OP17-112 e almeno tre corpi da 4000 con Trigger già in campo.",
  "avoid": "Portarlo a zero Vite nel tuo ultimo attacco: la Vita che rimette gli dà un altro turno.",
- "from": "nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+ "from": "ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
 }

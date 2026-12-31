@@ -533,5 +533,5 @@
  },
  "close": "Con EB02-052 a 10 DON!!, che attacca subito: aspettare un turno gli regala un altro corpo da 10000.",
  "avoid": "Tenere gli attacchi per dopo: contro questo mazzo aspettare è costato caro a tutti quelli provati.",
- "from": "chi comincia: misure/turno; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
 }
