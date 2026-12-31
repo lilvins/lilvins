@@ -11,7 +11,7 @@ export interface PlanOptions extends SearchOptions {
   /** ways drawn by chance from the network's odds, beyond its favourite one after each of the likeliest first moves */ ways: number;
   /** further imagined positions for the better half, then for the best quarter */ second: number; third: number;
   /** hands to work out a win this turn against (lethal.ts); 0 = never look for one */ kill: number; /** a win this likely is played without asking the network */ force: number;
-  /** near the end of the game, 0 = off. When one of the two is on `END` Life or fewer the plans are judged in this many times the positions, the network's favourite is never played unasked, and a plan after which the opponent's best attacks get through the hand (`resist`) is worth `GRIM` of its forecast */ end: number; /** turns those choices are played on for; 99 = to the end of the match, no forecast */ far: number;
+  /** near the end of the game, 0 = off. When one of the two is on `END` Life or fewer the plans are judged in this many times the positions, the network's favourite is never played unasked, and a plan after which the opponent's best attacks get through the hand (`resist`) is worth `GRIM` of its forecast */ end: number; /** 1: in an imagined position a plan does not end the turn if the hand is not the one it was made with; without it a search is judged as if what it finds were never used */ fresh: number; /** turns those choices are played on for; 99 = to the end of the match, no forecast */ far: number;
   /** three corrections from INDAGINE.md, all off at 0. Inside an effect of my turn: positions to choose the best other option in, three turns ahead (as many twice over price it) */ effect: number;
   /** the last three ways are judged again after the opponent's answer, in this many new positions */ late: number; /** the network's favourite is left only if the other way still wins in this many new positions */ proof: number;
   /** when a plan for the turn breaks (another card was drawn, a target is gone), what is left of it is tried again beside the new ways, so that DON!! already given are not forgotten */ carry: number;
@@ -23,13 +23,14 @@ export interface PlanOptions extends SearchOptions {
    *  `proof` is another thing: only the first move of a new plan, judged at the end of my turn, with the network's odds in the scale. */ look: number;
   /** 1: the forecast is asked with the DON!! given to the cards of the player whose turn is over taken back, rested, as they will be anyway: they no longer add power, but the network likes to see them there. 0 = as the table stands */ calm: number;
 }
-export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, end: 0, far: 3, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0 };
+export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, end: 0, fresh: 0, far: 3, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0 };
 const END = 1, GRIM = 0.25;
 type List = Record<string, number>;
 /** A choice of the player in a way to play the turn: what the table looked like, which option was taken, and how much the player likes it. */
-interface Point { seen: string; key: string; like: number }
+interface Point { seen: string; key: string; like: number; /** the hand it was made with */ hand?: string }
+const handOf = (s: GameState, me: PlayerId): string => s.players[me].hand.map((c) => c.cardNumber).sort().join();
 interface Way { points: Point[]; v: number[]; first: number; /** a cheap card tried first */ start?: string; /** the line that tries to end the game now */ kill?: { first: number; line: Line; before: boolean } }
-export const planned = { searches: 0, followed: 0, changed: 0, runs: 0, kills: 0, strikes: 0, effects: 0, turned: 0, kept: 0, carried: 0, opened: 0, dealt: 0, grown: 0, bred: 0, again: 0, /** second looks, changes they undid, their milliseconds */ looked: 0, undone: 0, lookms: 0, /** ends of a turn in which the hand was weighed against the next attacks, and those it does not live through */ grim: 0, dead: 0, /** choices near the end made by playing on to my next turn */ last: 0 };
+export const planned = { searches: 0, followed: 0, changed: 0, runs: 0, kills: 0, strikes: 0, effects: 0, turned: 0, kept: 0, carried: 0, opened: 0, dealt: 0, grown: 0, bred: 0, again: 0, /** second looks, changes they undid, their milliseconds */ looked: 0, undone: 0, lookms: 0, /** ends of a turn in which the hand was weighed against the next attacks, and those it does not live through */ grim: 0, dead: 0, /** ends of a turn a plan no longer decided */ fresh: 0, /** choices near the end made by playing on to my next turn */ last: 0 };
 const bare = (a: LegalAction) => a.actionId.slice(a.actionId.indexOf(":") + 1), step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
 /** An option, by name: the same card in the same place. A card in a deck or in Life goes by what the option says about it, which is all the player knows. */
 function keyOf(s: GameState, a: LegalAction): string {
@@ -80,10 +81,12 @@ export class Planner {
         if (!a && march && s.turn === turn && s.phase === "main" && !s.pendingEffect) a = march.next(off, viewer) ?? (line!.then && !thrown && (a = off.find((x) => x.type === "play-card" && s.players[viewer].hand.some((h) => h.instanceId === x.cardInstanceId && h.cardNumber === line!.then))) && (thrown = true) ? a : undefined) ?? (line!.stop ? off.find((x) => x.type === "pass") : undefined);
         const keys = left.length ? new Map(off.map((x) => [keyOf(s, x), x])) : undefined;
         // An option that is not there (another card was drawn, a target is gone) is left out of the plan; a question the plan did not expect is answered by the network.
-        if (!a && keys) { if (s.phase === "main" && !s.pendingEffect) { while (left.length && !(a = keys.get(left[0]!.key))) left.shift(); if (a) left.shift(); } else if ((a = keys.get(left[0]!.key))) left.shift(); }
+        if (!a && keys) { if (s.phase === "main" && !s.pendingEffect) { while (left.length && !(a = keys.get(left[0]!.key))) left.shift();
+          // The plan ends the turn, but with other cards in hand than when it was made (a search found something else): the network goes on from here.
+          if (a?.type === "pass" && this.opt.fresh && left[0]!.hand !== undefined && left[0]!.hand !== handOf(s, viewer)) { a = undefined; left = []; planned.fresh++; } else if (a) left.shift(); } else if ((a = keys.get(left[0]!.key))) left.shift(); }
       }
       if (!a) { const p = await says(); let i = 0; if (rng && mine) { let z = rng.unit(); while (i < off.length - 1 && (z -= p[i]!) > 0) i++; } else for (let j = 1; j < p.length; j++) if (p[j]! > p[i]!) i = j; a = off[i]!; }
-      if (mine) points.push({ seen: (x.seen ??= table(s, viewer, off)), key: keyOf(s, a), like: this.mind?.like?.(s, viewer, off)?.(a) ?? 0 }); x = this.go(x, a);
+      if (mine) points.push({ hand: handOf(s, viewer), seen: (x.seen ??= table(s, viewer, off)), key: keyOf(s, a), like: this.mind?.like?.(s, viewer, off)?.(a) ?? 0 }); x = this.go(x, a);
     }
   }
   /** The second look (`look`): what is left of a plan against the network's own way from here, in `n` new positions, to the end of the opponent's turn. False when the plan does not win there. */
