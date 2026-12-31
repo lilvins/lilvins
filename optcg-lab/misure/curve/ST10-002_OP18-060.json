@@ -214,7 +214,7 @@
    }
   ]
  },
- "close": "A 10 DON!!: OP05-119 solo con EB05-033 in mano. Restituisci tutti i DON!!, giochi un altro turno, e lì EB05-033 pesca 3 carte e ti ridà 4 DON!!. Fallo quando il campo lo permette, non appena hai i pezzi. ST21-003 toglie i bloccanti OP18-093 a un attaccante.",
+ "close": "A 10 DON!!: prima attacca con tutti, poi OP05-119, che manda gli altri tuoi Personaggi in fondo al mazzo e ti dà un altro turno. Fallo solo con EB05-033 in mano: ti ridà 4 DON!! e, se lui ne ha almeno 6 più di te, ti fa pescare 3 carte. Fallo quando il campo lo permette, non appena hai i pezzi. ST21-003 toglie i bloccanti OP18-093 a un attaccante.",
  "avoid": "Forzare: il turno doppio a ogni costo perde 7,5 punti, i DON!! a ogni costo 7, P-107 a ogni costo 5.",
  "from": "1000 partite della rete da sola in misure/piani (vince 68,8%: 69,4 da primo, 68,2 da secondo); un piano rigiocato su 1000 partite nuove: -0,4 punti [-2,2, +1,4]; prova del dado turno-1, 400 mescolate: cominciare vale -1,8 [-8,1, +4,6], vince 66% da primo e 68% da secondo; la curva scritta qui non è stata provata in questa forma."
 }

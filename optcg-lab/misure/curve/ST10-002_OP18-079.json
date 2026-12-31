@@ -8,7 +8,7 @@
   "why": "Le prove vanno tutte dalla stessa parte, ma di poco e senza conferma: 10 vittorie su 100 da secondo, 7 da primo."
  },
  "role": "Lui rimette Vite e ha un corpo grosso a ogni turno; tu hai solo il turno doppio.",
- "idea": "Quasi perso per il bot. Le sue Vite rendono inutile una corsa breve: l'unica strada è arrivare vivo a 10 DON!! e fare due turni di fila con campo già pieno.",
+ "idea": "Quasi perso per il bot. Le sue Vite rendono inutile una corsa breve: l'unica strada è arrivare vivo a 10 DON!! con lui già a poche Vite e fare due turni di fila. I suoi Trigger mandano in fondo un costo fino a 8: OP05-119 si salva.",
  "keep": {
   "first": "Una carta che dà DON!! con chi cerca; OP09-078 vale poco.",
   "second": "EB01-061 con chi cerca."
@@ -233,7 +233,7 @@
    }
   ]
  },
- "close": "A 10 DON!!: OP05-119 solo con EB05-033 in mano. Restituisci tutti i DON!!, giochi un altro turno, e lì EB05-033 pesca 3 carte e ti ridà 4 DON!!. Attacca il Leader anche prima, così arrivi al turno doppio con lui a poche Vite.",
+ "close": "A 10 DON!!: prima attacca con tutti, poi OP05-119, che manda gli altri tuoi Personaggi in fondo al mazzo e ti dà un altro turno. Fallo solo con EB05-033 in mano: ti ridà 4 DON!! e, se lui ne ha almeno 6 più di te, ti fa pescare 3 carte. Attacca il Leader anche prima, così arrivi al turno doppio con lui a poche Vite.",
  "avoid": "Lasciargli le Vite nei primi turni (−6): intanto lui costruisce.",
  "from": "1000 partite della rete da sola in misure/piani (vince 7,6%: 6,2 da primo, 9,0 da secondo); un piano rigiocato su 1000 partite nuove: -0,9 punti [-2,1, +0,3]; prova del dado turno-1, 400 mescolate: cominciare vale -7,5 [-11,2, -3,8], vince 4% da primo e 11% da secondo; la curva scritta qui non è stata provata in questa forma."
 }

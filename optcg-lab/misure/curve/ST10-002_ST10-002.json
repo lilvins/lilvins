@@ -304,7 +304,7 @@
    }
   ]
  },
- "close": "A 10 DON!!: OP05-119 solo con EB05-033 in mano. Restituisci tutti i DON!!, giochi un altro turno, e lì EB05-033 pesca 3 carte e ti ridà 4 DON!!.",
+ "close": "A 10 DON!!: prima attacca con tutti, poi OP05-119, che manda gli altri tuoi Personaggi in fondo al mazzo e ti dà un altro turno. Fallo solo con EB05-033 in mano: ti ridà 4 DON!! e, se lui ne ha almeno 6 più di te, ti fa pescare 3 carte.",
  "avoid": "Spendere EB05-033 come counter da 2000: è metà del turno che vince la partita.",
  "from": "specchio: nessuna partita di prova, solo ragionamento sulle carte; la curva scritta qui non è stata provata in questa forma."
 }

@@ -8,7 +8,7 @@
   "why": "Da secondo vinci 72 volte su 100, da primo 64."
  },
  "role": "Sei favorito: lei allunga, ma a partita lunga il turno doppio è tuo.",
- "idea": "Il suo colpo grosso è OP17-022 a 10 DON!!, lo stesso momento del tuo turno doppio: da secondo arrivi nello stesso giro ma ne fai due. EB04-007 batte tutti i suoi 6000.",
+ "idea": "Il suo colpo grosso è OP17-022 a 10 DON!!, cioè al turno 11 se comincia lei: da secondo tu arrivi al turno doppio al 10, un attimo prima. EB04-007 batte tutti i suoi 6000.",
  "keep": {
   "first": "OP15-078 e chi cerca; EB01-061 pesa.",
   "second": "EB04-002 ed EB04-007; OP05-067 pesa."
@@ -215,7 +215,7 @@
    }
   ]
  },
- "close": "A 10 DON!!: OP05-119 solo con EB05-033 in mano. Restituisci tutti i DON!!, giochi un altro turno, e lì EB05-033 pesca 3 carte e ti ridà 4 DON!!. Qui, quando riesce, vinci 9 volte su 10.",
+ "close": "A 10 DON!!: prima attacca con tutti, poi OP05-119, che manda gli altri tuoi Personaggi in fondo al mazzo e ti dà un altro turno. Fallo solo con EB05-033 in mano: ti ridà 4 DON!! e, se lui ne ha almeno 6 più di te, ti fa pescare 3 carte. Qui, quando riesce, vinci 9 volte su 10.",
  "avoid": "Forzare i DON!! in più, P-107 o il turno doppio quando non vengono da soli: costa da 3 a 8 punti.",
  "from": "1000 partite della rete da sola in misure/piani (vince 69,0%: 64,8 da primo, 73,2 da secondo); nessun piano provato è arrivato alla conferma; prova del dado turno-1, 400 mescolate: cominciare vale -9,0 [-15,3, -2,7], vince 61% da primo e 70% da secondo; andare secondi è confermato dall'esame turno-esame (TURNO.md); la curva scritta qui non è stata provata in questa forma."
 }

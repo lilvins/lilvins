@@ -5,10 +5,10 @@
  "start": {
   "go": "first",
   "sure": "indizio",
-  "why": "L'altro esplode appena ha 5 DON!!: cominciando arrivi a 5 DON!! prima di lui e gli togli due carte dalla mano quando ne ha più bisogno."
+  "why": "L'altro esplode appena ha 5 DON!!: cominciando arrivi a 5 DON!! prima di lui, e OP17-049 entra quando lui ha ancora bisogno di ogni carta."
  },
  "role": "Lui corre: riempie il campo due pezzi alla volta. Tu difendi fino a OP17-048, poi comandi tu.",
- "idea": "Dal terzo turno lui spende 5 DON!! e una carta e mette EB05-021 insieme a un altro pezzo da 7000. Le tue rimozioni da 4 DON!! non arrivano a quei costi, quindi la risposta è avere corpi più grossi: OP17-049 gli svuota la mano, poi OP17-048 batte un 7000 a ogni turno.",
+ "idea": "Dal terzo turno lui spende 5 DON!! e una carta e mette EB05-021 insieme a un altro pezzo da 7000. Le tue rimozioni da 4 DON!! non arrivano a quei costi, quindi la risposta è avere corpi più grossi: OP17-049 ti fa pescare 2 carte o ne fa scartare 2 a lui (sceglie lui), poi OP17-048 batte un 7000 girato a ogni turno.",
  "keep": {
   "first": "OP17-049 (la carta che pesa di più qui), OP17-048, più OP17-045 o OP17-054 per il turno 3.",
   "second": "OP17-045 e un corpo da 4; OP17-050 da solo non basta."
@@ -17,10 +17,10 @@
   "say": "3 DON!!: OP17-045 o OP17-054. 5 DON!!: OP17-049. 7 DON!!: OP17-048 prima di OP17-040. 9 DON!!: l'altro dei due. 11: OP17-118.",
   "curves": [
    {
-    "say": "mano vuota e poi il 9000",
+    "say": "OP17-049 e poi il 9000",
     "plan": [
      {
-      "say": "mano vuota e poi il 9000",
+      "say": "OP17-049 e poi il 9000",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -37,7 +37,7 @@
       }
      },
      {
-      "say": "mano vuota e poi il 9000",
+      "say": "OP17-049 e poi il 9000",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -52,7 +52,7 @@
       }
      },
      {
-      "say": "mano vuota e poi il 9000",
+      "say": "OP17-049 e poi il 9000",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -67,7 +67,7 @@
       }
      },
      {
-      "say": "mano vuota e poi il 9000",
+      "say": "OP17-049 e poi il 9000",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -82,7 +82,7 @@
       }
      },
      {
-      "say": "mano vuota e poi il 9000",
+      "say": "OP17-049 e poi il 9000",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -97,7 +97,7 @@
       }
      },
      {
-      "say": "mano vuota e poi il 9000",
+      "say": "OP17-049 e poi il 9000",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -261,10 +261,10 @@
     ]
    },
    {
-    "say": "prima la sua mano",
+    "say": "OP17-049 a 6 DON!!",
     "plan": [
      {
-      "say": "prima la sua mano",
+      "say": "OP17-049 a 6 DON!!",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -278,7 +278,7 @@
       }
      },
      {
-      "say": "prima la sua mano",
+      "say": "OP17-049 a 6 DON!!",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -292,7 +292,7 @@
       }
      },
      {
-      "say": "prima la sua mano",
+      "say": "OP17-049 a 6 DON!!",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -307,7 +307,7 @@
       }
      },
      {
-      "say": "prima la sua mano",
+      "say": "OP17-049 a 6 DON!!",
       "source": "curve",
       "when": {
        "leader": "OP17-039",
@@ -321,7 +321,7 @@
       }
      },
      {
-      "say": "prima la sua mano",
+      "say": "OP17-049 a 6 DON!!",
       "source": "curve",
       "when": {
        "leader": "OP17-039",

@@ -262,7 +262,7 @@
    }
   ]
  },
- "close": "Portalo a 1 Vita con i corpi normali, poi OP05-119: nel turno in più servono tre attacchi, cioè l'ultima Vita, quella che rimette e il colpo finale.",
- "avoid": "Iniziare il turno doppio con lui a 3 Vite e un solo attaccante: restituisci 10 DON!! per niente.",
+ "close": "Nel turno di OP05-119 attacca prima con tutti e portalo a zero Vite: ne rimette una. Nel turno in più restano il Leader e OP05-119, e lui può rimetterne un'altra: servono anche corpi che lo abbiano già svuotato di carte.",
+ "avoid": "Iniziare il turno doppio con lui a 3 o 4 Vite: nel turno in più attaccano solo il Leader e OP05-119.",
  "from": "prova del dado turno-1, 400 mescolate: cominciare vale -6,2 [-10,5, -2,0], vince 16% da primo e 22% da secondo; andare secondi è confermato dall'esame turno-esame (TURNO.md); la curva scritta qui non è stata provata in questa forma."
 }
