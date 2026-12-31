@@ -33,9 +33,14 @@
    "nota": "16 modi, 4 mondi, due riprove: in uso fino al 30 dicembre 2026"
   },
   {
+   "nome": "sparring al massimo, 30 dicembre",
+   "stato": "sostituito",
+   "nota": "16 modi, 4 mondi, giudica una posizione giocando avanti due turni (`turns=2`): 53,8% (51,6–55,9) contro quello di prima, 1.200 partite. In uso fino al 31 dicembre 2026"
+  },
+  {
    "nome": "sparring al massimo",
    "stato": "in uso",
-   "nota": "come sopra, e giudica una posizione giocando avanti due turni invece di uno (`turns=2`): 53,8% (51,6–55,9) contro quello di prima, 1.200 partite. Sparring, bot del mondo e tutte le prove"
+   "nota": "`forte.json`: come sopra, più prove per ogni modo di giocare il turno, ricorda le carte cercate, 16 mani possibili quando difende, dà più peso a quello che misura, va secondo in 18 incroci: **55,0% (53,0–57,0)** contro quello del 30 dicembre, 1.600 partite (`NOTTE2.md`); 2,07 volte il calcolo"
   },
   {
    "nome": "pilota della sfida",
