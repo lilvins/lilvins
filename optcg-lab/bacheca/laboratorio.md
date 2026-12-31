@@ -27,3 +27,5 @@
 - 31 dicembre: **`recall` senza memoria non fa niente e non avvisa.** `piano.ts` e `bivio.ts` leggevano il pilota di `forte.json` ma applicavano le mosse senza `advance` (`memory.ts`): i bot dimenticavano le carte mostrate. Corretti. Chi usa quel pilota in un altro strumento controlli che ci sia `advance`. Corretto anche `ONLY` in `piano.ts`, che con un processo solo rigiocava tutto.
 
 - **Combo subito a 3 vite** (partita 1 di `lab-studio-8`, turno 9, 40 mescolate, bot di `forte.json`): 33 su 40 contro 32 attaccando prima (+2,5 ±14,9), pari. Indizio: conviene subito se OP18-021 ha OP09-078, attaccare prima se non ce l'ha. Nessuna regola nel piano.
+
+- **Prima la combo se si sa di OP09-078** (regola dell'utente, `lab-studio-9`, 20 partite l'uno): 5 vinte contro 5 (0,0 ±14,2), combo 7 contro 6 su 8 pronte. In uso, non provato che migliori. Nei turni con combo pronta OP18-021 aveva OP09-078 21 volte su 28, Luffy lo sapeva 1 volta. `combo subito` nelle otto situazioni: -11,5 ±15,8. `tactics.ts` ora legge `knows`/`doubts`/`gone`/`fresh`. In corso: la situazione a 0 vite, 40 mescolate.
