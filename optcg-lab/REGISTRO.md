@@ -17,7 +17,7 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Piani buoni con la rete sola, da provare col bot forte | 1 |
 | Piani scartati dopo una prima conferma | 4 |
 | Dieci mazzi principali: lati studiati / idee provate / arrivate alla conferma / buone | 90 / 859 / 71 / 0 |
-| Modi di giocare scritti: per i bot / da studio | 20 / 23 |
+| Modi di giocare scritti: per i bot / da studio | 21 / 23 |
 
 ## Reti
 

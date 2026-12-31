@@ -70,3 +70,5 @@
 **Un giro del mondo perso** (03:05 UTC): giro e prova di Spritz insieme hanno finito la memoria. Ora `tick.py` rimpiazza un processo che cade e gli fa rigiocare le stesse partite. Riparte più leggero, senza idee nuove da provare.
 
 **Spritz con S2 in classifica: da quando vale** (31 dicembre 2026). La prima ranked con S2 comincia alle 04:50 UTC, ora del mondo (partita `1998622_d8b6b9`, l'81ª di Spritz, persa contro b136); la seconda alle 05:03, vinta contro b24. Fino a 56 vinte su 80 giocava G. Gioca `ways=16,second=3,third=6,worlds=4,turns=2`.
+
+**Spritz va secondo: provato** (08:24 UTC del 31 dicembre 2026, `SECONDO.md`). 160 mescolate giocate da tutte e due le parti contro otto dei primi dieci, S2 e `turns=2`: 110 vinte da secondo, 94 da primo, **+10,0 punti (95%: +0,4 / +19,6)**. Criterio passato di poco. Dal prossimo giro b164 sceglie di andare secondo contro tutti (`spritz-second` in `tactics.json`, con `bots`: vale solo per lui). Sparring non toccato. Se l'arco di Spritz usa ancora le sue partite, da ora la sua scelta al dado è questa.

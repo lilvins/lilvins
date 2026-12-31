@@ -133,10 +133,10 @@ class World:
         """Only a plan with a measured gain changes how a bot plays. Everything else it likes is a taste: it settles choices the bot finds about as good as each other."""
         return bool(BOOK.get(p, {}).get("sure")) or any(i["plan"] == p and i["leader"] == b["leader"] and i["state"] == "buona" and i.get("sure") for i in self.ideas)
     def equip(self):
-        """Plans confirmed for one matchup (`given` in tactics.json, as the user decided on 30 December 2026) are standard for whoever plays that Leader, whether the bot is here already or comes later."""
+        """Plans confirmed for one matchup (`given` in tactics.json, as the user decided on 30 December 2026) are standard for whoever plays that Leader, whether the bot is here already or comes later; with `bots`, only for those."""
         for b in self.bots:
             for p, t in BOOK.items():
-                if t.get("given") and (t.get("when") or {}).get("leader") == b["leader"] and p not in b["plans"]:
+                if t.get("given") and (t.get("when") or {}).get("leader") == b["leader"] and b["id"] in t.get("bots", [b["id"]]) and p not in b["plans"]:
                     b["plans"] = b["plans"] + [p]; self.fact(self.until + MIN, "piano di serie", [b["id"]], "g:" + self.home[b["id"]]["id"] if b["id"] in self.home else "mercato", leader=b["leader"], plan=p)
         self.asks = [a for a in self.asks if not (a.get("plan") and not a.get("change") and BOOK.get(a["plan"], {}).get("given") and a["plan"] in self.by[a["who"]]["plans"])] # nothing left to try
     def side(self, b, cards=None, plans=None, trying=None):
