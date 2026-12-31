@@ -185,6 +185,12 @@ Leader per Leader, da una parte o dall'altra (indizi, poche partite l'uno): OP05
 - **Le partite non si ripetono identiche da una macchina all'altra.** 16 partite della parte 0 le hanno giocate due macchine: mosse diverse in tutte, vincitore diverso in 6. Il codice è lo stesso, e qui la stessa partita rigiocata tre volte, da sola e insieme ad altre, esce identica: cambia il modo di calcolare la rete, che dipende dal processore (`fastnet`: AMX, numeri a 8 bit o ONNX). Provato: col calcolo a 8 bit la partita 1449 esce qui identica, mossa per mossa, a quella dell'altra macchina. Le due squadre di una partita usano sempre lo stesso, quindi il confronto resta alla pari.
   Nel conto vale la copia della macchina a cui la parte era assegnata, come deciso prima di guardare; con le altre 16 verrebbe 54,9% (52,8 – 56,9).
 
+### Dove gioca adesso
+
+- **Sparring e pagina Piani**: online dalle 09:43 UTC (versione `1798710232-4826`, commit `5c0d19b`). Provato nella pagina: una partita intera senza errori; su questa macchina di solito muove in 1,5 secondi, una mossa su dieci sopra i 18, la più lenta 27.
+- **Mondo dei bot**: dal primo giro dopo l'unione di questo ramo in `claude/optcg-mondo` (`tick.py` legge `forte.json`). Spritz tiene la rete S2: con S2 il pilota nuovo non è stato provato a parte.
+- La chat del mondo può di nuovo aggiornare i file del sito: `site.json` dice `5c0d19b`.
+
 ## Le altre chat
 
 Decise alle 02:47 UTC, dopo aver controllato che il lavoro di quelle chiuse fosse tutto su GitHub. Una chat chiusa si può sempre riaprire.
