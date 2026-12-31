@@ -76,3 +76,9 @@ Controllo fuori dal criterio, perché in allenamento gli avversari erano G e D: 
 ```
 NET=RETE_G NETA=RETE_ACE ./ace-esame.sh P 6 ace-7baac23c754a
 ```
+
+## Esito dell'esame (31 dicembre, 22:29 UTC, contato una volta sola)
+
+**Passa ed è dimostrato: 55,5% contro 47,2%, +8,25 punti [+3,35, +13,15]**, 400 coppie col bot al massimo, 0 errori, sei macchine (`misure/ace/ace-7baac23c754a-0..5.jsonl.gz`). Il criterio chiedeva almeno +1. La rete `ace-1` gioca Luffy & Ace ST30-001 in `world/nets.json` e nel giro di ranked a quote.
+
+Per avversario le partite sono poche: solo contro Buggy il guadagno è chiaro da solo (66 coppie, +20 ±12); con Franky, Rocks e Mr. 0 va nella stessa direzione. Resta sotto contro Luffy RP (31% su 36), Enel giallo (36% su 22), Law (39% su 28) e Spandam (1 su 8): lì il mazzo va ancora capito. Andando primo e secondo il guadagno c'è in tutti e due i casi.

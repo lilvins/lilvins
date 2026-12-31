@@ -4,8 +4,10 @@
   tick.py event play PART RESULTS                                 plays a part, on any machine with the same code and networks; run again, it goes on from where it was
   quote.py join ENGINE OUT QUOTE.json RESULTS... [--late LEADER]   points, times and documents, as after any round (GIRO.md, from point 3)
 
+  quote.py live ENGINE OUT QUOTE.json RESULTS... --site SITE.json [--late LEADER]   the ladder as it stands with the matches played so far, counted again from the start each time: OUT/live-N.json, only people, matches and clock, never the engine. SITE.json keeps the versions the site has; once OUT/live-N.json are loaded, OUT/site.json takes its place. The final join gets --site too
+
 ENGINE as in tick.py. Between jobs and join the ladder waits: the top 50 are those of the moment of jobs. Nobody meets the same opponent twice; opponents are near in points, except for the new bots, who have none yet and meet half the best and half the others. In this round the new bots play no mirror and do not meet each other; everybody else may play mirrors. The matches count for the ladder like any other."""
-import collections, json, os, random, secrets, sys, time
+import collections, glob, hashlib, json, os, random, secrets, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tick as T
 MIN, load, dump = T.MIN, T.load, T.dump
@@ -69,19 +71,31 @@ def main():
         for k in range(parts): open(f"{out}/part-{k + 1}.jsonl", "w").writelines(dump(j) + "\n" for j in jobs[k::parts])
         gap = sorted(abs(W.by[p]["elo"] - W.by[q]["elo"]) for p, q in pairs if p not in new and q not in new); mirrors = sum(W.by[p]["leader"] == W.by[q]["leader"] for p, q in pairs)
         print(f"{len(jobs)} matches in {parts} parts, {1 + at[-1][0]} turns; {collections.Counter(want.values())} bots by number of matches; points apart: median {gap[len(gap) // 2]}, at most {gap[-1]}; {mirrors} mirrors, none of the new bots"); return
-    assert mode == "join", "jobs or join"
+    assert mode in ("join", "live"), "jobs, live or join"; site = load(opt("--site", "")) if os.path.exists(opt("--site", "")) else {}
     Q = load(a[2]); assert Q["count"] == W.count, "the ladder has gone on since the pairs were drawn: join on the engine they were drawn from"; assert all(T.key(b["leader"], b["cards"]) == Q["keys"][b["id"]] for b in W.bots), "a list has changed since"
     files = [[json.loads(l) for l in open(p)] for p in a[3:] if p.endswith(".jsonl")]; marks = collections.Counter(dump(f[0]) for f in files); usual = json.loads(marks.most_common(1)[0][0]); late = opt("--late", ""); lead = {b["id"]: b["leader"] for b in W.bots}
     # with --late LEADER, the matches of that Leader may have been played later, when it had got a network of its own: same rules, same pilot, and nobody else's matches in those files
     assert usual["rules"] == T.RULES and all(f[0] == usual or late and {**f[0], "code": 0} == {**usual, "code": 0} and all(late in (lead[x["a"]], lead[x["b"]]) for x in f[1:]) for f in files), f"the parts were not played by the same bot: {marks}"
-    got = {}; [got.setdefault(x["id"], x) for f in files for x in f[1:] if "error" not in x]; miss = [g[0] for g in Q["games"] if g[0] not in got]; assert not miss, f"{len(miss)} matches missing, {miss[:3]}: nothing written"
+    got = {}; [got.setdefault(x["id"], x) for f in files for x in f[1:] if "error" not in x]; miss = [g[0] for g in Q["games"] if g[0] not in got]; assert mode == "live" or not miss, f"{len(miss)} matches missing, {miss[:3]}: nothing written"
     W.r, W.facts, W.t0 = r, [], min(g[1] for g in Q["games"]); n0 = {b["id"]: b["games"] for b in W.bots}
     for id_, t, p, q in sorted(Q["games"], key=lambda g: g[1]):
-        W.now = t; x = got[id_]; assert [x["a"], x["b"]] == [p, q]; W.ranked(t, W.by[p], W.by[q], x, fit=Q["slot"] - 40_000); W.count += 1
-    assert all(b["games"] - n0[b["id"]] == Q["want"][b["id"]] for b in W.bots); W.until = max([Q["end"]] + [b["busy"] for b in W.bots])
+        if id_ not in got: continue
+        W.r = random.Random(id_); W.now = t; x = got[id_]; assert [x["a"], x["b"]] == [p, q]; W.ranked(t, W.by[p], W.by[q], x, fit=Q["slot"] - 40_000); W.count += 1
+    assert mode == "live" or all(b["games"] - n0[b["id"]] == Q["want"][b["id"]] for b in W.bots); W.until = max([Q["end"]] + [b["busy"] for b in W.bots])
     # as fast as the computer (tick.py, main): everything just written is over for whoever reads
-    real = int(time.time() * 1000); T.leap(W, max(T.AHEAD, -(-(W.until + MIN - real) // MIN) * MIN), W.t0); now = real + T.AHEAD; f, u = W.facts, W.t0; del W.r; T.write(W, out, now); W.facts, W.t0 = f, u; T.facts(W, out)
-    top = sorted(W.bots, key=lambda b: -b["elo"]); print(len(Q["games"]), "ranked;", "; ".join(f"{i} {1 + top.index(W.by[i])}th, {W.by[i]['elo']} points" for i in Q["new"]))
+    real = int(time.time() * 1000); ahead = site.get("ahead") or max(T.AHEAD, -(-(W.until + MIN - real) // MIN) * MIN); T.leap(W, ahead, W.t0); now = real + T.AHEAD; f, u = W.facts, W.t0; del W.r; was = dict(W.docs)
+    if site and mode == "join": W.docs.update(site["docs"]); [W.marks.pop(p, None) for p in site["docs"]] # what the live ladder wrote is written again, on the versions it left
+    T.write(W, out, now); W.facts, W.t0 = f, u; T.facts(W, out)
+    if mode == "live":
+        docs, marks, calls, size = site.get("docs", {}), site.get("marks", {}), [[]], 0; [os.remove(x) for x in glob.glob(out + "/writes-*.json") + glob.glob(out + "/live-*.json") + glob.glob(out + "/delete.json")]
+        for x in sorted(glob.glob(out + "/w_*.json"), key=lambda x: "w_now__" in x): # the clock last: it is what tells an open page to read again
+            path = os.path.basename(x)[:-5].replace("__", "/", 1); d = load(x); h = hashlib.sha256(dump({k: v for k, v in d.items() if k != "at"}).encode()).hexdigest()[:12]
+            if path.split("/")[0] not in ("w_people", "w_play", "w_cups", "w_now") or (path != "w_now/state" and marks.get(path) == h): continue
+            n = os.path.getsize(x); v = docs.get(path, was.get(path, 0)); docs[path], marks[path] = v + 1, h
+            if len(calls[-1]) == 45 or size + n > 800_000: calls.append([]); size = 0
+            calls[-1].append(dict(op="set", path=path, file_path=os.path.abspath(x), **({"ifVersion": v} if v else {}))); size += n
+        [open(f"{out}/live-{i}.json", "w").write(json.dumps(c)) for i, c in enumerate(calls)]; json.dump(dict(ahead=ahead, docs=docs, marks=marks, games=len(got)), open(out + "/site.json", "w")); print(sum(map(len, calls)), "documents in", len(calls), "calls")
+    top = sorted(W.bots, key=lambda b: -b["elo"]); print(len(got), "ranked of", len(Q["games"]), ";", "; ".join(f"{i} {1 + top.index(W.by[i])}th, {W.by[i]['elo']} points" for i in Q["new"]))
 
 
 if __name__ == "__main__": main()
