@@ -25,8 +25,8 @@ Coordina tutte le chat per arrivare a un modello più forte di quello di adesso,
 | 04:10 | consegna di metà giro, serve alla rete e alle curve | tutte |
 | subito – 05:10 | **Rete D**, dalle partite forti | studio |
 | subito – 05:10 | **Curve**: un piano per ognuno dei 144 incroci | piani-1, piani-2, piani-3 |
-| 05:20 – 06:20 | **Giro 2**: rete D, reti per Leader, curve nuove | tutte |
-| dalle 06:30 | **Esame** contro il bot di adesso | tutte |
+| 05:20 – 06:30 | **Giro 2**: curve nuove, cautela | tutte |
+| dalle 06:40 | **Esame** contro il bot di adesso | tutte |
 | dopo | il nuovo va allo sparring e ai bot del mondo, le curve sul sito | principale e mondo |
 
 I dodici Leader: OP09-042, OP17-039, OP18-021, ST10-002, OP15-058, OP18-060, OP13-001, OP14-001, EB05-010, OP18-079, OP05-098, ST38-001.
@@ -99,7 +99,16 @@ Come si ragiona, in ordine: leggere davvero le carte del mazzo (motore e liste d
 
 ## Giro 2
 
-Base: il bot nuovo uscito dal giro 1. Correzioni: `D` (la rete nuova), `leader` (le reti per Leader che la chat dello studio ha promosso), `curve` (i suggerimenti dalle 144 schede, al posto dei vecchi). Seme `giro2-3bf8bd02`, dalle 05:20 alle 06:20, stessa regola: entra dal 51% in su. Se una non è pronta alle 05:20, resta fuori. Il file lo scrive la principale.
+Base: il bot nuovo uscito dal giro 1. Seme `giro2-3bf8bd02`, dalle 05:20 alle 06:30, stessa regola: entra dal 51% in su. Il file lo scrive `monta.py`.
+
+**Che cosa c'è dentro, riscritto alle 04:50 UTC prima di contare il giro 1.** La rete `D` e le reti per Leader non ci sono: la chat dello studio ha fatto sette allenamenti su 564 partite e nessuno batte G sulle partite tenute da parte (il migliore +0,037 punti a scelta, da −0,008 a +0,096; il suo criterio voleva l'intervallo sopra zero). Restano:
+
+- `curve`: i suggerimenti dalle 144 schede, al posto di quelli vecchi.
+- `cautela` (`doubt=1`, nuova): una mossa diversa da quella preferita dalla rete si gioca solo se è migliore di più di un errore standard, misurato sulle stesse posizioni immaginate. Viene da un conto della chat dello studio sul giro 1, fatto senza guardare le correzioni: quando il bot lascia la preferita, di quello che prometteva ne arriva davvero circa un decimo (0,09, da −0,01 a 0,19). Fra tante opzioni misurate poche volte la migliore è in parte la più fortunata. Non costa calcolo in più.
+
+Se `idee` non è entrata nel giro 1, `curve` porta con sé `hints=3`.
+
+**Correzione a una riga della tabella del giro 1:** `fiducia` (`beta=20,gbeta=40`) vuol dire dare più peso alla prima scelta della rete nel proprio turno, non meno.
 
 ## Esame
 

@@ -14,7 +14,7 @@
   "second": "EB04-007 ed EB01-061; P-107 e OP09-078 in mano pesano."
  },
  "first": {
-  "say": "1 DON!!: ST31-005. 3 DON!!: OP17-074. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!: EB04-007 o P-107.",
+  "say": "1 DON!!: ST31-005. 3 DON!!: OP17-074, o carte che cercano. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!: EB04-007 o P-107.",
   "curves": [
    {
     "say": "EB04-007 in fila",
@@ -47,7 +47,8 @@
       },
       "lean": {
        "put:OP17-074": 12,
-       "put:OP05-067": 9
+       "put:OP05-067": 9,
+       "put:ST31-005": 6
       }
      },
      {
@@ -199,5 +200,5 @@
  },
  "close": "Dal turno 9, quando ha finito gli Eventi: P-107 e EB04-007 attaccano insieme sotto un Leader difeso.",
  "avoid": "Giocare OP05-119 appena puoi (−9): restituisci 10 DON!! e resti scoperto. Anche cambiare mano per cercare DON!! costa (−5).",
- "from": "1000 partite della rete da sola in misure/piani (vince 42,1%: 49,2 da primo, 35,0 da secondo); un piano rigiocato su 1000 partite nuove: +0,3 punti [-1,8, +2,4]; prova del dado turno-1, 400 mescolate: cominciare vale +16,8 [+10,7, +22,8], vince 48% da primo e 32% da secondo; la curva scritta qui non è stata provata in questa forma."
+ "from": "1000 partite della rete da sola in misure/piani (vince 42,1%: 49,2 da primo, 35,0 da secondo); un piano rigiocato su 1000 partite nuove: +0,3 punti [-1,8, +2,4]; prova del dado turno-1, 400 mescolate: cominciare vale +16,8 [+10,7, +22,8], vince 48% da primo e 32% da secondo; che cosa mette da solo il bot più forte con questo mazzo nel giro 1, contro tutti gli avversari insieme: da primo (37 partite) ST31-005 al turno 3 (14), EB01-061 al turno 5 (18), EB04-007 al turno 7 (30), EB04-007 al turno 9 (23); da secondo (36 partite) ST31-005 al turno 2 (21), EB04-002 al turno 4 (13), EB04-007 al turno 6 (19), EB04-007 al turno 8 (25), OP05-119 al turno 10 (15) (poche partite per incrocio, quindi qui non si guarda chi vince); la curva scritta qui non è stata provata in questa forma."
 }

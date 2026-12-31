@@ -568,5 +568,5 @@
  },
  "close": "Quando ha finito la mano, con OP18-046 che dà due DON!! a ogni corpo.",
  "avoid": "Mettere OP14-091 da solo sul tavolo: OP17-046 lo manda via senza farti prendere niente.",
- "from": "chi comincia: misure/turno; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
 }
