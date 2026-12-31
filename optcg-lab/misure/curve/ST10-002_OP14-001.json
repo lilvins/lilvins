@@ -1,0 +1,215 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP14-001",
+ "sure": "idea",
+ "start": {
+  "go": "first",
+  "sure": "idea",
+  "why": "È pari: si vince circa una volta su dieci da tutti e due i lati."
+ },
+ "role": "Lui riempie il campo di corpi piccoli che diventano grossi; tu devi sopravvivere.",
+ "idea": "Quasi perso per il bot. I suoi corpi piccoli mandano KO i tuoi da 2000 e pescano: dal turno 4 OP01-016, EB04-002 e OP17-074 sono più utili in mano come counter. Il tuo Leader da 6000 batte i suoi corpi da 2000 girati senza spendere DON!!.",
+ "keep": {
+  "first": "EB04-002, OP09-078 ed EB04-007.",
+  "second": "EB04-007 con ST31-005 ed EB01-061."
+ },
+ "first": {
+  "say": "1 DON!!: OP01-016 o ST31-005. 3 DON!!: OP17-074. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!: EB04-007.",
+  "curves": [
+   {
+    "say": "reggi fino a EB04-007",
+    "plan": [
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 4
+      },
+      "lean": {
+       "board": 2,
+       "guard": 1
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: ST31-005. 4 DON!!: EB01-061. 6 DON!! più uno: EB04-007. 8 DON!!: EB04-007.",
+  "curves": [
+   {
+    "say": "reggi fino a EB04-007",
+    "plan": [
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP05-119": 9
+      }
+     },
+     {
+      "say": "reggi fino a EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4
+      },
+      "lean": {
+       "board": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Se arrivi vivo al turno 10, il turno doppio con EB05-033 è la strada più realistica.",
+ "avoid": "Forzare OP05-119 (−6) e lasciare corpi da 2000 in campo dal turno 4 in poi.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 8,3%: 8,2 da primo, 8,4 da secondo); un piano rigiocato su 1000 partite nuove: -0,7 punti [-1,5, +0,1]; prova del dado turno-1, 400 mescolate: cominciare vale +0,2 [-3,4, +3,9], vince 10% da primo e 9% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

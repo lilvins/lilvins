@@ -1,0 +1,212 @@
+{
+ "hero": "OP09-042",
+ "foe": "OP09-042",
+ "sure": "idea",
+ "start": {
+  "go": "first",
+  "sure": "idea",
+  "why": "Nessuna prova: è lo specchio. Chi comincia arriva per primo ai 5 DON!! del Leader, e in quasi tutti gli altri incroci questo mazzo preferisce cominciare."
+ },
+ "role": "Vince chi fa per primo il turno con EB05-021 e non resta indietro.",
+ "idea": "Il Leader gira 5 DON!!, scarta una carta e mette EB05-021 dalla mano, che pesca 2 e porta un altro pezzo. I corpi sono uguali, quindi conta chi ha più carte: dopo il primo giro batti i Personaggi girati. EB05-021 quando attacca annulla l'effetto di un bloccante. OP16-056 si toglie dal campo per fermare l'attaccante migliore e pescare 2.",
+ "keep": {
+  "first": "EB05-021 con ST25-003 o OP09-048, oppure chi la cerca.",
+  "second": "EB05-021 con OP16-056."
+ },
+ "first": {
+  "say": "1 e 3 DON!!: OP09-056. 5 DON!!: EB05-021 con ST25-003. 7 DON!!: EB05-021 con OP09-048. 9 DON!!: OP16-056 e poi il Leader.",
+  "curves": [
+   {
+    "say": "primo turno grosso",
+    "plan": [
+     {
+      "say": "primo turno grosso",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP09-056": 12
+      }
+     },
+     {
+      "say": "primo turno grosso",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "primo turno grosso",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "primo turno grosso",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:ST25-003": 9
+      }
+     },
+     {
+      "say": "primo turno grosso",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "primo turno grosso",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "lean": {
+       "put:ST25-003": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP09-056. 4 DON!!: OP16-056 per rallentarlo. 6 DON!!: EB05-021 con OP09-048 come bloccante. 8 DON!!: EB05-021 con ST25-003.",
+  "curves": [
+   {
+    "say": "rallenta e rispondi",
+    "plan": [
+     {
+      "say": "rallenta e rispondi",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "rallenta e rispondi",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:ST25-001": 9
+      }
+     },
+     {
+      "say": "rallenta e rispondi",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "rallenta e rispondi",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "rallenta e rispondi",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "rallenta e rispondi",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "lean": {
+       "put:OP09-048": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con cinque corpi da costo 5 in su OP09-051 resta in campo e ne toglie uno: è il pezzo che spezza la parità.",
+ "avoid": "Giocare OP09-051 con meno di quattro corpi grossi: torna in fondo al mazzo.",
+ "from": "specchio: nessuna partita di prova, solo ragionamento sulle carte; la curva scritta qui non è stata provata in questa forma."
+}

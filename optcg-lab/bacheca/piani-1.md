@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Curve, 4 Leader contro 12**: prima stesura completa alle 02:55 UTC, 46 schede in `misure/curve/` (OP09-042 e OP18-021 fra loro le scrive la principale). 111 piani, tutti caricati con `tactics.ts` (`curve-carica.ts`), ogni codice controllato nelle liste. `sure` dice quanto vale il piano; quanto vale la scelta del dado è a parte, in `start.sure`, perché nelle 18 coppie è provato solo quello. Seguono ritocchi.
+- **Giro 1 (`giro1-80a2325d`), parte 3 di 9**: partito alle 02:47 UTC, si ferma alle 05:00. Risultati non guardati.
 - **Memoria delle carte mostrate (`ricorda`), parte 5 di 6**: finita, `misure/notte/ricorda-5.jsonl.gz`, 400 righe su 400, 0 errori, 66 minuti, ultimo giro con PAR=8, rete G, regole 3c2b58, `scored` a 2493639, b 2466415. Risultati non guardati.
 - **Esame del guardare lontano, turns=2, parte 3 di 6**: finito, `misure/notte/lontano-esame-3.jsonl.gz`, 192 righe su 192 (i blocchi da 4 non si dividono in parti uguali: non 200), 0 errori, 63 minuti, ultimo giro con PAR=8, rete G, regole 3c2b58, `scored` a 3905800, b 1256250. Risultati non guardati.
 - **Primo o secondo (`turno-1`), parti 12-15 di 16**: finite, `misure/turno/turno-1-P.jsonl.gz`, 13200 partite su 13200, 0 errori, 30 minuti, rete G, regole 3c2b58. Risultati non guardati.

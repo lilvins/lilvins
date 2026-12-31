@@ -1,0 +1,311 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP17-039",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "sure": "indizio",
+  "why": "Quasi pari: +4 punti coi due piani in gioco, circa zero nella prova con la rete di oggi."
+ },
+ "role": "Tu corri verso i 10 DON!!, lui corre verso il tuo Leader.",
+ "idea": "A corpi contro corpi perdi: i suoi sono più grossi a ogni turno. Il piano è arrivare presto a 10 DON!! con OP05-119 ed EB05-033 in mano. EB04-007 serve a reggere in mezzo, non a vincere.",
+ "keep": {
+  "first": "Una carta che dà DON!! (OP17-074, EB01-061) con una che cerca.",
+  "second": "EB04-007 ed EB01-061."
+ },
+ "first": {
+  "say": "1 DON!!: ST31-005 o OP01-016. 3 DON!!: OP17-074. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!, col DON!! del Leader 10: OP05-119.",
+  "curves": [
+   {
+    "say": "DON!! in più e turno doppio",
+    "plan": [
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "lean": {
+       "take:OP05-119": 9,
+       "take:EB05-033": 6
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "hand": [
+        "OP05-119"
+       ],
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -6
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false,
+       "hand": [
+        "OP05-119",
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": 6
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "lean": {
+       "take:EB05-033": 4,
+       "spend:EB05-033": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: ST31-005 e OP01-016. 4 DON!!: EB01-061. 6 DON!! più uno: EB04-007. 8 DON!!: P-107. 10 DON!!: OP05-119.",
+  "curves": [
+   {
+    "say": "DON!! in più e turno doppio",
+    "plan": [
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "lean": {
+       "take:OP05-119": 9,
+       "take:EB05-033": 6
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:OP05-119": 9
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "hand": [
+        "OP05-119"
+       ],
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -6
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true,
+       "hand": [
+        "OP05-119",
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": 6
+      }
+     },
+     {
+      "say": "DON!! in più e turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "lean": {
+       "take:EB05-033": 4,
+       "spend:EB05-033": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "A 10 DON!!: OP05-119 solo con EB05-033 in mano. Restituisci tutti i DON!!, giochi un altro turno, e lì EB05-033 pesca 3 carte e ti ridà 4 DON!!. Con il turno doppio al turno 9 o 10 vinci circa due volte su tre.",
+ "avoid": "Chiuderti in difesa (−6) e giocare OP05-119 da solo.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 33,0%: 33,4 da primo, 32,6 da secondo); un piano rigiocato su 1000 partite nuove: +3,5 punti [+0,3, +6,7]; prova del dado turno-1, 400 mescolate: cominciare vale -1,5 [-7,9, +4,9], vince 34% da primo e 36% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

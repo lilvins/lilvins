@@ -1,0 +1,295 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP13-001",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "sure": "provato",
+  "why": "È l'incrocio dove andare secondi è confermato meglio: anche il bot che pianifica i turni vince molto di più."
+ },
+ "role": "Lui difende coi DON!! attivi, tu fai crescere il campo finché non bastano più.",
+ "idea": "Il suo Leader si difende girando i DON!! che ha lasciato attivi: ogni attacco forte gliene fa spendere. Serve un numero alto di attacchi, non uno solo enorme. OP18-031 si gira per salvare un pezzo dalle rimozioni: battila quando è girata.",
+ "keep": {
+  "first": "OP17-049 con OP17-045.",
+  "second": "OP17-045 e OP17-048: sono le due carte che pesano di più."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-045. 5 DON!!: OP17-049. 7 DON!!: OP17-040. 9 DON!!: OP17-048. 11: OP17-118.",
+  "curves": [
+   {
+    "say": "un corpo per turno",
+    "plan": [
+     {
+      "say": "un corpo per turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "keep": [
+       "OP17-049"
+      ],
+      "lean": {
+       "take:OP17-049": 9
+      }
+     },
+     {
+      "say": "un corpo per turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-054": 9
+      }
+     },
+     {
+      "say": "un corpo per turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-044": 9
+      }
+     },
+     {
+      "say": "un corpo per turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "un corpo per turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "un corpo per turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP17-045. 4 DON!!: OP17-044. 6 DON!!: OP17-040 o OP17-049. 8 DON!!: OP17-048. 10 DON!!: OP17-118 con OP17-048.",
+  "curves": [
+   {
+    "say": "curva pari",
+    "plan": [
+     {
+      "say": "curva pari",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true
+      },
+      "keep": [
+       "OP17-045",
+       "OP17-048"
+      ],
+      "lean": {
+       "take:OP17-045": 9,
+       "take:OP17-048": 6
+      }
+     },
+     {
+      "say": "curva pari",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "curva pari",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "curva pari",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "curva pari",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "curva pari",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-049 a 6 DON!!",
+    "plan": [
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12
+      }
+     },
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-049": 12
+      }
+     },
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12
+      }
+     },
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Dal turno 10: tre o quattro attacchi nello stesso turno finiscono i suoi DON!! attivi e i counter.",
+ "avoid": "Fissarsi su un solo bersaglio: solo Leader −6, solo Personaggi −9, tutto sul Leader a 2 Vite −5.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 52,4%: 45,6 da primo, 59,2 da secondo); un piano rigiocato su 1000 partite nuove: +1,0 punti [-1,0, +3,0]; prova del dado turno-1, 400 mescolate: cominciare vale -14,8 [-21,3, -8,2], vince 46% da primo e 61% da secondo; andare secondi è confermato dall'esame turno-esame (TURNO.md); la curva scritta qui non è stata provata in questa forma."
+}

@@ -1,0 +1,250 @@
+{
+ "hero": "OP09-042",
+ "foe": "OP17-039",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "sure": "indizio",
+  "why": "Cominciando esplodi a 5 DON!! prima che arrivi OP17-048."
+ },
+ "role": "Tu corri a riempire il campo, lui recupera coi pezzi grossi dal turno 8.",
+ "idea": "Il Leader gira 5 DON!!, scarta una carta e mette EB05-021 dalla mano, che pesca 2 e porta un altro pezzo. ST25-003 è il compagno migliore: protegge gli altri scartando una carta, e lui vive di rimozioni. Devi essere in vantaggio prima dei suoi 7 e 8 DON!!, perché OP17-048 batte i tuoi 7000 uno alla volta.",
+ "keep": {
+  "first": "EB05-021 (è la carta che pesa di più), oppure OP09-056 e OP09-057 per trovarla.",
+  "second": "EB05-021, oppure chi la cerca."
+ },
+ "first": {
+  "say": "1 e 3 DON!!: OP09-056 o OP09-057. 5 DON!!: EB05-021 con ST25-003. 7 DON!!: di nuovo, con OP09-048. 9 DON!!: prima OP16-056, poi il Leader.",
+  "curves": [
+   {
+    "say": "EB05-021 con ST25-003",
+    "plan": [
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "keep": [
+       "EB05-021",
+       "OP09-056",
+       "OP09-057"
+      ],
+      "lean": {
+       "take:EB05-021": 9,
+       "take:OP09-056": 6,
+       "take:OP09-057": 3
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP09-056": 12
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": false
+      },
+      "lean": {
+       "put:ST25-003": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP09-056. 4 DON!!: OP16-056. 6 DON!!: EB05-021 con ST25-003. 8 DON!!: con OP09-048. 10 DON!!: OP16-056 e il Leader.",
+  "curves": [
+   {
+    "say": "EB05-021 con ST25-003",
+    "plan": [
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "keep": [
+       "EB05-021",
+       "OP09-056",
+       "OP09-057"
+      ],
+      "lean": {
+       "take:EB05-021": 9,
+       "take:OP09-056": 6,
+       "take:OP09-057": 3
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:ST25-001": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP17-039",
+       "second": true
+      },
+      "lean": {
+       "put:ST25-003": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Fra il turno 9 e il 10, prima di OP17-118: OP18-047 rende il Leader imbloccabile e OP16-056 si toglie dal campo per fermare OP17-048.",
+ "avoid": "Correre sul Leader (−11) e pulire il campo a ogni costo (−7): conta avere più corpi di lui.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 58,4%: 60,8 da primo, 56,0 da secondo); un piano rigiocato su 1000 partite nuove: -0,5 punti [-2,4, +1,4]; prova del dado turno-1, 400 mescolate: cominciare vale +9,8 [+3,7, +15,8], vince 68% da primo e 58% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

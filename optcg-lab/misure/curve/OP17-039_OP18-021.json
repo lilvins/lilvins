@@ -1,0 +1,254 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP18-021",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "sure": "provato",
+  "why": "È la scelta che vale di più qui: da secondo OP17-040 e OP17-048 arrivano in tempo per i suoi due corpi del turno con 6 DON!!."
+ },
+ "role": "Lui costruisce due corpi per turno, tu uno più grosso: a partita lunga vinci tu.",
+ "idea": "Ogni Stage che ha in mano è un counter da 3000: OP17-049 gli toglie proprio quelli. Poi OP17-048 colpisce un 7000 appena entra, e lui non ha modo di togliere un 9000. Finché hai 3 Vite prendi i colpi e tieni le carte.",
+ "keep": {
+  "first": "OP17-048, OP17-044 o OP17-049 con un corpo da 2 o 3.",
+  "second": "OP17-045 con OP17-044 o OP17-042."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-045. 5 DON!!: OP17-049. 7 DON!!: OP17-048, prima di OP17-040. 9 DON!!: OP17-048 o OP17-040.",
+  "curves": [
+   {
+    "say": "OP17-049 poi OP17-048",
+    "plan": [
+     {
+      "say": "OP17-049 poi OP17-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
+      }
+     },
+     {
+      "say": "OP17-049 poi OP17-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "OP17-049 poi OP17-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-049": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "lunga",
+    "plan": [
+     {
+      "say": "lunga",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-052": 9,
+       "put:OP17-054": 6
+      }
+     },
+     {
+      "say": "lunga",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-042": 9,
+       "put:OP17-044": 6
+      }
+     },
+     {
+      "say": "lunga",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "lunga",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "lunga",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP17-045. 4 DON!!: OP17-044 o OP17-042. 6 DON!!: OP17-040. 8 DON!!: OP17-048. 10 DON!!: OP17-118.",
+  "curves": [
+   {
+    "say": "prendi i colpi e costruisci",
+    "plan": [
+     {
+      "say": "prendi i colpi e costruisci",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
+      }
+     },
+     {
+      "say": "prendi i colpi e costruisci",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "prendi i colpi e costruisci",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "prendi i colpi e costruisci",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "prendi i colpi e costruisci",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "prendi i colpi e costruisci",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-021",
+       "second": true,
+       "life": 3
+      },
+      "lean": {
+       "guard": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Dopo il turno 10, quando OP17-118 porta tre corpi grossi in campo. Lui ha solo OP18-072 come bloccante: OP17-055 lo salta.",
+ "avoid": "Pulire il campo a ogni costo (−4 in prova) e usare OP17-046 appena si può (−5,5): costruire vale di più.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 62,5%: 53,6 da primo, 71,4 da secondo); un piano rigiocato su 1000 partite nuove: +2,0 punti [-0,6, +4,6]; prova del dado turno-1, 400 mescolate: cominciare vale -11,8 [-18,4, -5,1], vince 54% da primo e 66% da secondo; andare secondi è confermato dall'esame turno-esame (TURNO.md); la curva scritta qui non è stata provata in questa forma."
+}

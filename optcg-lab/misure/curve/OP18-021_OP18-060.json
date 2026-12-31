@@ -1,0 +1,189 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP18-060",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "sure": "indizio",
+  "why": "Con i due piani in gioco da secondo vinci 70 volte su 100, da primo 61."
+ },
+ "role": "Tu fai pressione mentre lui prepara il cimitero.",
+ "idea": "I suoi corpi tornano quando vanno KO, ma pagando carte. Prima di OP18-119, cioè dei suoi 8 DON!!, ha solo corpi da 6000: due 7000 per turno passano. I suoi OP18-093 bloccano ma hanno 3000 di potenza.",
+ "keep": {
+  "first": "EB02-035 e OP18-027 sono ottime, ma non cambiare una mano buona per cercarle.",
+  "second": "OP18-061 con OP18-034; tieni pure chi cerca."
+ },
+ "first": {
+  "say": "1 DON!!: EB02-017. 3 DON!!: OP18-061. 5 DON!!: EB02-035. 7 DON!!: OP18-034 con OP18-027 e OP18-061.",
+  "curves": [
+   {
+    "say": "due corpi al 7",
+    "plan": [
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9,
+       "put:OP18-061": 6
+      }
+     },
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP18-061. 4 DON!!: PRB02-005. 6 DON!!: OP18-034 con EB02-035. 8 DON!!: OP18-034 con OP18-027.",
+  "curves": [
+   {
+    "say": "OP18-034 a 6 DON!!",
+    "plan": [
+     {
+      "say": "OP18-034 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "OP18-034 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "OP18-034 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "OP18-034 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "OP18-034 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-027": 12,
+       "put:OP18-034": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Prima che OP18-119 e OP18-065 siano insieme in campo: mescola Leader e bloccanti girati.",
+ "avoid": "Cambiare mano per cercare EB02-035 (−7) e correre solo sul Leader (−4).",
+ "from": "1000 partite della rete da sola in misure/piani (vince 63,3%: 59,6 da primo, 67,0 da secondo); un piano rigiocato su 1000 partite nuove: +0,2 punti [-0,8, +1,2]; prova del dado turno-1, 400 mescolate: cominciare vale -4,8 [-10,6, +1,1], vince 60% da primo e 65% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

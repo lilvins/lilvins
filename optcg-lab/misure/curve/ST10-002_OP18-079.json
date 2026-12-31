@@ -1,0 +1,239 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP18-079",
+ "sure": "idea",
+ "start": {
+  "go": "second",
+  "sure": "idea",
+  "why": "Le prove vanno tutte dalla stessa parte, ma di poco e senza conferma: 10 vittorie su 100 da secondo, 7 da primo."
+ },
+ "role": "Lui rimette Vite e ha un corpo grosso a ogni turno; tu hai solo il turno doppio.",
+ "idea": "Quasi perso per il bot. Le sue Vite rendono inutile una corsa breve: l'unica strada è arrivare vivo a 10 DON!! e fare due turni di fila con campo già pieno.",
+ "keep": {
+  "first": "Una carta che dà DON!! con chi cerca; OP09-078 vale poco.",
+  "second": "EB01-061 con chi cerca."
+ },
+ "first": {
+  "say": "1 DON!!: ST31-005. 3 DON!!: OP17-074. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!: P-107.",
+  "curves": [
+   {
+    "say": "DON!! in più, poi P-107",
+    "plan": [
+     {
+      "say": "DON!! in più, poi P-107",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "DON!! in più, poi P-107",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "DON!! in più, poi P-107",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12
+      }
+     },
+     {
+      "say": "DON!! in più, poi P-107",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "DON!! in più, poi P-107",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "DON!! in più, poi P-107",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "DON!! in più, poi P-107",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": false,
+       "hand": [
+        "OP05-119"
+       ],
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: ST31-005 e OP01-016. 4 DON!!: EB01-061. 6 DON!! più uno: EB04-007. 8 DON!!: P-107. 10 DON!!: OP05-119 con EB05-033.",
+  "curves": [
+   {
+    "say": "DON!! in più, poi turno doppio",
+    "plan": [
+     {
+      "say": "DON!! in più, poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "DON!! in più, poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "DON!! in più, poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "DON!! in più, poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "DON!! in più, poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "DON!! in più, poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP18-079",
+       "second": true,
+       "hand": [
+        "OP05-119"
+       ],
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "A 10 DON!!: OP05-119 solo con EB05-033 in mano. Restituisci tutti i DON!!, giochi un altro turno, e lì EB05-033 pesca 3 carte e ti ridà 4 DON!!. Attacca il Leader anche prima, così arrivi al turno doppio con lui a poche Vite.",
+ "avoid": "Lasciargli le Vite nei primi turni (−6): intanto lui costruisce.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 7,6%: 6,2 da primo, 9,0 da secondo); un piano rigiocato su 1000 partite nuove: -0,9 punti [-2,1, +0,3]; prova del dado turno-1, 400 mescolate: cominciare vale -7,5 [-11,2, -3,8], vince 4% da primo e 11% da secondo; la curva scritta qui non è stata provata in questa forma."
+}
