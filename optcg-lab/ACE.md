@@ -66,3 +66,13 @@ Va avanti il giro 120. Il guadagno non viene dalla seconda combo: due o più com
 Dove guadagna (stesse 1.200 coppie, indicativo: i gruppi sono piccoli): Buggy 46 → 75, Franky 43 → 65, Rocks 37 → 48, Luffy RP 16 → 29, Spandam 9 → 18. Uguale da primo e da secondo. Luffy RP e Spandam restano i due nettamente sfavoriti.
 
 La lista C è confermata dall'utente (31 dicembre). L'esame si gioca con `ace-esame.sh`; l'elenco delle carte è in `misure/ace/lista.json`.
+
+**Setaccio: passato** (31 dicembre, 20:51 UTC). 3.000 coppie nuove, sola rete, seme `ace-setaccio`: 56,8% contro 42,7% di G, **+14,0 [+12,2, +15,9]**. Meglio contro tutti e tredici i Leader provati, anche se contro Mr. 0 e Teach la differenza non si distingue da zero. Combo a partita 0,79 contro 0,72; due o più combo 118 partite contro 69.
+
+Controllo fuori dal criterio, perché in allenamento gli avversari erano G e D: 1.200 coppie contro la rete W, mai incontrata, seme `ace-altra`: 56,9% contro 41,1%, +15,8 [+12,8, +18,9]. Non ha imparato solo a battere quei due.
+
+**Esame** (scritto alle 20:52 UTC, prima di giocarlo). 400 coppie, bot più forte da tutte e due le parti, seme tirato al momento `ace-7baac23c754a`, sei macchine, rete `87c4412da6e746bd` (`nets/ace-1/` del sito). Si conta una volta sola, quando ci sono tutte le parti. Che cosa ci si aspetta: un guadagno più piccolo che con la rete sola, perché il pianificatore corregge già una parte degli errori di G. Con 400 coppie l'intervallo è largo circa 5 punti per parte.
+
+```
+NET=RETE_G NETA=RETE_ACE ./ace-esame.sh P 6 ace-7baac23c754a
+```
