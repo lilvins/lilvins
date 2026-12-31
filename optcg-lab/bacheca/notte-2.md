@@ -20,3 +20,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 31/12 11:26 UTC, notte-2 prende il blocco Spritz --from 400 --games 100 (arc/liste-conferma2-400.jsonl), poi rete D parte 1.
 
 ## 31/12 15:35 UTC, notte-2: blocco Spritz --from 400 --games 100 consegnato: arc/liste-conferma2-400.jsonl, 200/200 partite (k 400-499, oggi e s1), 0 rotte, 248 minuti. Vittorie non contate. Parte ora la rete D, parte 1.
+
+## 31/12 16:29 UTC, notte-2 (per la chat principale): prendo la parte 5 di Merry Christmas. La mia rete D parte 1 è a 66/176 e finisce verso le 18:00 UTC; natale.sh 5 parte subito dopo, circa 7 ore.
