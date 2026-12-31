@@ -1,0 +1,420 @@
+{
+ "hero": "OP13-001",
+ "foe": "OP05-098",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Provato con una prova scritta prima: cominciare costa circa 21 punti con la rete."
+ },
+ "role": "Costruisci tu, poi colpi tutti insieme.",
+ "idea": "A zero Vite ne riprende una, una volta per turno, e OP17-114, EB04-058 e OP15-113 gliene danno altre. Colpirlo a pezzi non serve: fai un campo largo e scegli un turno per chiudere. OP18-031 e OP18-026 proteggono da OP11-106 e da EB01-059.",
+ "keep": {
+  "first": "ST31-005 o uno dei cercatori (EB02-017, OP01-016), meglio se con OP13-027. Tieni anche una mano discreta senza ST31-005: cambiarla per cercarla non ha reso. OP18-118 in mano dall'inizio è un peso.",
+  "second": "ST31-005 più un cercatore, e OP18-031 per il turno 4. OP05-038 è una buona difesa da tenere."
+ },
+ "first": {
+  "say": "Turno 5: OP18-031, se no OP13-027; turno 7: OP18-034, se no OP13-027; turno 9: EB04-007, se no OP18-118. In alternativa, «OP13-027 e poi OP18-034»: turno 1: ST31-005, se no EB02-017 o OP01-016; turno 3: OP01-016, se no EB02-017 o ST31-005; turno 5: OP13-027, se no OP18-031; turno 7: OP18-034, se no EB04-007; turno 9: OP18-118, se no EB04-007; turno 11: EB04-007, se no OP18-118.",
+  "curves": [
+   {
+    "say": "OP18-031 di guardia",
+    "plan": [
+     {
+      "say": "OP18-031 di guardia",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-031": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "OP18-031 di guardia",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "OP18-031 di guardia",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP13-027 e poi OP18-034",
+    "plan": [
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:EB02-017": 9,
+       "put:OP01-016": 6
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP01-016": 12,
+       "put:EB02-017": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP13-027": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "chiudere in un turno",
+    "plan": [
+     {
+      "say": "chiudere in un turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST31-004": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "chiudere in un turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:ST31-004": 9
+      }
+     },
+     {
+      "say": "chiudere in un turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-022": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "Turno 4: OP18-031; turno 6: OP18-034, se no OP13-027; turno 8: OP13-027, se no OP18-034; turno 10: EB04-007, se no OP18-118. In alternativa, «OP13-027 e poi OP18-034»: turno 2: ST31-005, se no EB02-017 o OP01-016; turno 4: OP18-031, se no OP01-016; turno 6: OP13-027, se no OP18-034; turno 8: OP18-034, se no EB04-007; turno 10: OP18-118, se no EB04-007.",
+  "curves": [
+   {
+    "say": "OP18-031 di guardia",
+    "plan": [
+     {
+      "say": "OP18-031 di guardia",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12
+      }
+     },
+     {
+      "say": "OP18-031 di guardia",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP13-027": 9
+      }
+     },
+     {
+      "say": "OP18-031 di guardia",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP13-027": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "OP18-031 di guardia",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP13-027 e poi OP18-034",
+    "plan": [
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:EB02-017": 9,
+       "put:OP01-016": 6
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP13-027": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "OP13-027 e poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-118": 12,
+       "put:EB04-007": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "chiudere in un turno",
+    "plan": [
+     {
+      "say": "chiudere in un turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST31-004": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "chiudere in un turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-022": 12,
+       "put:OP18-118": 9
+      }
+     },
+     {
+      "say": "chiudere in un turno",
+      "source": "curve",
+      "when": {
+       "leader": "OP13-001",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-022": 12,
+       "put:OP18-118": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con quattro attaccanti contro una Vita: il primo la toglie, il secondo toglie quella che riprende, gli altri due coprono un counter e un bloccante.",
+ "avoid": "Portarlo a zero Vite in un turno in cui non puoi finire: gli fai solo un regalo.",
+ "from": "800 partite della rete da sola per il dado (38 da primo, 59 da secondo). Le curve sono un ragionamento sulle carte: nessuna ha ancora battuto il gioco del bot in una prova scritta prima."
+}

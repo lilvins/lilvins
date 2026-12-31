@@ -1,0 +1,7 @@
+864 games in full blocks, 0 errors, 56 games outside
+  mondi        52.6% [49.9, 55.2]
+  difesa       51.0% [48.2, 53.7]
+  idee         50.5% [47.8, 53.3]
+  mano         48.6% [46.0, 51.3]
+  effetti      48.0% [45.4, 50.7]
+  fiducia      47.9% [45.2, 50.6]

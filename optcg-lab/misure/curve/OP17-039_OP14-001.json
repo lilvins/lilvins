@@ -1,0 +1,282 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP14-001",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "sure": "indizio",
+  "why": "Il turno dell'altro è a 5 DON!! con EB05-001: cominciando hai OP17-049 in campo prima."
+ },
+ "role": "Lui corre con molti corpi piccoli che si scambiano la potenza; tu difendi e poi schiacci.",
+ "idea": "I suoi corpi da 2000 attaccano solo se un Personaggio grosso presta la potenza. Togli quello, cioè EB05-001, con OP17-046 appena entra, e il suo turno si sgonfia. OP17-040 e OP17-048 battono tutto fino ai suoi 9 DON!!.",
+ "keep": {
+  "first": "OP17-049.",
+  "second": "OP17-045 con OP17-040; OP17-050 va bene."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-045. 5 DON!!: OP17-049. 7 DON!!: OP17-040, oppure OP17-046 se c'è EB05-001. 9 DON!!: OP17-048.",
+  "curves": [
+   {
+    "say": "corpi grandi",
+    "plan": [
+     {
+      "say": "corpi grandi",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false
+      },
+      "keep": [
+       "OP17-049"
+      ],
+      "lean": {
+       "take:OP17-049": 9
+      }
+     },
+     {
+      "say": "corpi grandi",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "corpi grandi",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "corpi grandi",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "corpi grandi",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "corpi grandi",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-046 su EB05-001",
+    "plan": [
+     {
+      "say": "OP17-046 su EB05-001",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "OP17-046 su EB05-001",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12
+      }
+     },
+     {
+      "say": "OP17-046 su EB05-001",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "OP17-046 su EB05-001",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-046": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP17-045. 4 DON!!: OP17-044 o OP17-042. 6 DON!!: OP17-040. 8 DON!!: OP17-048. 10 DON!!: OP17-118.",
+  "curves": [
+   {
+    "say": "OP17-040 a 6 DON!!",
+    "plan": [
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true
+      },
+      "keep": [
+       "OP17-040",
+       "OP17-045"
+      ],
+      "lean": {
+       "take:OP17-040": 9,
+       "take:OP17-045": 6
+      }
+     },
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-050": 9
+      }
+     },
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Quando ha finito i corpi piccoli: ha 5 Vite, quindi servono due turni di attacchi grossi. Attento a OP17-005, che costa 4 in meno se hai OP17-118 in campo.",
+ "avoid": "Giocare OP17-046 prima del turno 6: toglie un costo 1 e poi manca per EB05-001.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 67,1%: 73,6 da primo, 60,6 da secondo); un piano rigiocato su 1000 partite nuove: -2,2 punti [-4,5, +0,1]; prova del dado turno-1, 400 mescolate: cominciare vale +10,2 [+4,1, +16,4], vince 70% da primo e 60% da secondo; che cosa mette da solo il bot più forte con questo mazzo nel giro 1, contro tutti gli avversari insieme: da primo (31 partite) OP17-045 al turno 3 (18), OP17-049 al turno 5 (19), OP17-040 al turno 7 (21), OP17-048 al turno 9 (13); da secondo (32 partite) OP17-045 al turno 2 (10), OP17-044 al turno 4 (13), OP17-040 al turno 6 (25), OP17-048 al turno 8 (17), OP17-118 al turno 10 (19) (poche partite per incrocio, quindi qui non si guarda chi vince); la curva scritta qui non è stata provata in questa forma."
+}
