@@ -88,3 +88,5 @@ Bot di Buggy che hanno la carta in lista: b02 (2), b03 (3), b04 (2), b05 (2), b1
 - **La rete di un bot è scritta dentro le parti** (`net` nei lati, messa da `jobs`). Ora ce l'ha solo b164 (S2). Se passa la rete di Luffy & Ace, `nets.json` da solo non basta: in tutte le parti va aggiunto `"net"` ai lati di b167 e b61, prima che qualcuno cominci. Gli accoppiamenti restano questi.
 
 **Parte `mondo` partita** (31 dicembre 2026, 22:33 UTC, 89 partite). Se `quote.sh` dice «this machine would play with something else» con codice `787297ccb0`: la rete è la stessa, ma `scorer-model.json` è salvato senza spazi, e la firma conta i byte del file. Rimedio: rileggerlo e riscriverlo con `json.dump` normale in una cartella nuova, poi usare quella come NET; la firma diventa `003c01104b`.
+
+**Parte `mondo` consegnata** (1 gennaio 2027, 00:00 UTC circa): 89 partite su 89, 0 errori, `ris-mondo.jsonl` su questo ramo. Macchina libera per altre code. La rete `ace-1` è già installata qui. La ladder riparte quando il `join` è sul sito.
