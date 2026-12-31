@@ -50,23 +50,32 @@ RULES = hashlib.sha1(open(LAB + "/patches/rules.patch", "rb").read()).hexdigest(
 class Bench:
     """Four workers that play matches on order (bench.ts)."""
     def __init__(self, n=int(os.environ.get("JOBS", "4"))):
-        self.w = [subprocess.Popen([LAB + "/run.sh", "bench.ts"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1) for _ in range(n)]
+        self.w = [self.worker() for _ in range(n)]; self.fell = 0
         for w in self.w: assert w.stdout.readline().strip() == "ready"
         self.played = 0
+    def worker(self): return subprocess.Popen([LAB + "/run.sh", "bench.ts"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
     def play(self, jobs):
         """Plays them all and gives the results in the same order."""
         import threading
         got, line, lock, hold = {}, list(jobs)[::-1], threading.Lock(), max(1, min(12, len(jobs) // (2 * len(self.w)))) # a worker takes the next match when it ends one, so that none stands idle while another has a queue
-        def go(w):
-            out = 0
+        def go(k):
+            out = {} # what this worker has in hand: if it dies (no memory left), another takes its place and plays the same matches, which have their own seeds
             while True:
-                while out < hold:
-                    with lock: j = line.pop() if line else None
-                    if j is None: break
-                    w.stdin.write(dump(j) + "\n"); out += 1
-                if not out: return
-                w.stdin.flush(); x = json.loads(w.stdout.readline()); got[x["id"]] = x; out -= 1
-        t = [threading.Thread(target=go, args=(w,)) for w in self.w[:len(jobs)]]
+                w = self.w[k]
+                try:
+                    while len(out) < hold:
+                        with lock: j = line.pop() if line else None
+                        if j is None: break
+                        out[j["id"]] = j; w.stdin.write(dump(j) + "\n")
+                    if not out: return
+                    w.stdin.flush(); x = w.stdout.readline()
+                    if not x: raise BrokenPipeError
+                    x = json.loads(x); got[x["id"]] = x; del out[x["id"]]
+                except (BrokenPipeError, json.JSONDecodeError):
+                    with lock: self.fell += 1; line.extend(out.values()); out.clear()
+                    if self.fell > 12: return
+                    w.kill(); w.wait(); print("a worker fell and was replaced", file=sys.stderr, flush=True); self.w[k] = self.worker(); assert self.w[k].stdout.readline().strip() == "ready"
+        t = [threading.Thread(target=go, args=(k,)) for k in range(min(len(self.w), len(jobs)))]
         [x.start() for x in t]; [x.join() for x in t]; self.played += len(jobs)
         bad = [x for x in got.values() if "error" in x]
         if bad: raise SystemExit(f"{len(bad)} of {len(jobs)} matches broke: {bad[:3]}")
@@ -124,10 +133,10 @@ class World:
         """Only a plan with a measured gain changes how a bot plays. Everything else it likes is a taste: it settles choices the bot finds about as good as each other."""
         return bool(BOOK.get(p, {}).get("sure")) or any(i["plan"] == p and i["leader"] == b["leader"] and i["state"] == "buona" and i.get("sure") for i in self.ideas)
     def equip(self):
-        """Plans confirmed for one matchup (`given` in tactics.json, as the user decided on 30 December 2026) are standard for whoever plays that Leader, whether the bot is here already or comes later."""
+        """Plans confirmed for one matchup (`given` in tactics.json, as the user decided on 30 December 2026) are standard for whoever plays that Leader, whether the bot is here already or comes later; with `bots`, only for those."""
         for b in self.bots:
             for p, t in BOOK.items():
-                if t.get("given") and (t.get("when") or {}).get("leader") == b["leader"] and p not in b["plans"]:
+                if t.get("given") and (t.get("when") or {}).get("leader") == b["leader"] and b["id"] in t.get("bots", [b["id"]]) and p not in b["plans"]:
                     b["plans"] = b["plans"] + [p]; self.fact(self.until + MIN, "piano di serie", [b["id"]], "g:" + self.home[b["id"]]["id"] if b["id"] in self.home else "mercato", leader=b["leader"], plan=p)
         self.asks = [a for a in self.asks if not (a.get("plan") and not a.get("change") and BOOK.get(a["plan"], {}).get("given") and a["plan"] in self.by[a["who"]]["plans"])] # nothing left to try
     def side(self, b, cards=None, plans=None, trying=None):
