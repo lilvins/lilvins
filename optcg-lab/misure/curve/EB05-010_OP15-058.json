@@ -1,0 +1,534 @@
+{
+ "hero": "EB05-010",
+ "foe": "OP15-058",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "why": "Indizio: vince 91 volte su 100 da primo e 78 da secondo (800 partite della rete da sola)."
+ },
+ "role": "Controlli tu: i tuoi 6000 sono più grossi di quasi tutto quello che ha.",
+ "idea": "Ha solo 6 DON!! in tutta la partita e corpi da 2000. L'unica carta che ti batte è OP15-118: con 6 DON!! o meno non si può togliere con gli effetti e vale 10000. Non cercare di eliminarlo, giragli intorno: elimina i piccoli e rimetti Vite.",
+ "keep": {
+  "first": "Una cerca, EB04-018 oppure EB05-052.",
+  "second": "EB05-052, una cerca oppure OP09-106."
+ },
+ "first": {
+  "say": "1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016 o EB05-055; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022.",
+  "curves": [
+   {
+    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016 o EB05-055; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Megalo toglie il corpo girato. EB04-018 elimina chi ha appena attaccato, fino a 8000. 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 9 DON!!: EB05-016 o OP17-114",
+    "plan": [
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 6,
+       "theirs": {
+        "power": 6000
+       }
+      },
+      "lean": {
+       "put:EB04-018": 10,
+       "use:EB04-018": 10
+      }
+     }
+    ]
+   },
+   {
+    "say": "Law riprende Nami. OP13-031 riporta in mano EB05-055 e la rigioca: un'altra Vita e un altro corpo. 1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055; 7 DON!!: OP13-031 o EB05-016; 9 DON!!: OP17-114 o OP13-031; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP13-031": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP13-031": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-055": 4,
+       "own:EB05-055": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: EB05-050 o OP13-113; 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022.",
+  "curves": [
+   {
+    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 2 DON!!: EB05-050 o OP13-113; 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Megalo toglie il corpo girato. EB04-018 elimina chi ha appena attaccato, fino a 8000. 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-055 o EB05-016; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "theirs": {
+        "power": 6000
+       }
+      },
+      "lean": {
+       "put:EB04-018": 10,
+       "use:EB04-018": 10
+      }
+     }
+    ]
+   },
+   {
+    "say": "Law riprende Nami. OP13-031 riporta in mano EB05-055 e la rigioca: un'altra Vita e un altro corpo. 2 DON!!: EB05-050 o OP13-113; 4 DON!!: OP17-109 o EB05-052; 6 DON!!: EB05-055; 8 DON!!: OP13-031 o EB05-016; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 12
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP13-031": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-055": 4,
+       "own:EB05-055": 4
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con due o tre corpi da 6000 dopo i 7 DON!!: gli mancano i corpi per parare.",
+ "avoid": "OP17-022 appena ci sono 10 DON!! senza chiudere (−6,5) e OP17-109 poi EB05-016 a tutti i costi (−5).",
+ "from": "chi comincia: misure/turno; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 86%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+}

@@ -1,0 +1,514 @@
+{
+ "hero": "OP05-098",
+ "foe": "OP15-058",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Quasi uguale: vince 75 volte su 100 da primo e 77 da secondo (800 partite della rete da sola)."
+ },
+ "role": "Controlli tu: ha 6 DON!! e corpi piccoli.",
+ "idea": "EB04-058 e OP15-113 da 6000 fermano quasi tutto quello che ha. OP15-118 non si può togliere con gli effetti finché ha 6 DON!! o meno, quindi OP11-106 ed EB01-059 lì sono sprecate: superalo con OP16-119 o OP14-104 da 10000.",
+ "keep": {
+  "first": "OP15-113 oppure EB04-058.",
+  "second": "OP15-113 oppure OP17-109."
+ },
+ "first": {
+  "say": "1 DON!!: OP17-113 o OP13-113; 3 DON!!: OP17-109 o OP17-107; 5 DON!!: OP15-113 o OP17-102; 7 DON!!: EB04-058 o OP12-119; 9 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-112 o EB02-052.",
+  "curves": [
+   {
+    "say": "Una Vita per turno. Ogni corpo rimette una Vita, poi arrivano i grossi. 1 DON!!: OP17-113 o OP13-113; 3 DON!!: OP17-109 o OP17-107; 5 DON!!: OP15-113 o OP17-102; 7 DON!!: EB04-058 o OP12-119; 9 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-112 o EB02-052",
+    "plan": [
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP17-113": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:OP17-107": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-113": 12,
+       "put:OP17-102": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-058": 12,
+       "put:OP12-119": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:EB02-052": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Moria riprende dal cimitero. OP14-104 porta con sé un corpo che blocca un attacco. 3 DON!!: OP17-109 o OP17-107; 5 DON!!: OP14-111 o OP15-113; 7 DON!!: EB04-058; 9 DON!!: OP14-104 o OP16-119; 10 DON!!: OP17-112 o OP14-104",
+    "plan": [
+     {
+      "say": "Moria riprende dal cimitero",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:OP17-107": 9
+      }
+     },
+     {
+      "say": "Moria riprende dal cimitero",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP14-111": 12,
+       "put:OP15-113": 9
+      }
+     },
+     {
+      "say": "Moria riprende dal cimitero",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-058": 12
+      }
+     },
+     {
+      "say": "Moria riprende dal cimitero",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-104": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Moria riprende dal cimitero",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP14-104": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Enel attacca subito. Curva di Vite, poi EB02-052 da 11000 che attacca nel turno in cui entra. 3 DON!!: OP17-109; 5 DON!!: OP15-113 o EB04-058; 7 DON!!: EB04-058; 9 DON!!: OP16-119 o OP17-114",
+    "plan": [
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-113": 12,
+       "put:EB04-058": 9
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-058": 12
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 10
+      },
+      "lean": {
+       "put:EB02-052": 12,
+       "put:OP17-112": 7
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 10,
+       "lifeMax": 1
+      },
+      "lean": {
+       "use:EB02-052": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP17-113 o OP13-113; 4 DON!!: OP15-113 o OP17-109; 6 DON!!: EB04-058 o OP12-119; 8 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-112 o EB02-052.",
+  "curves": [
+   {
+    "say": "Una Vita per turno. Ogni corpo rimette una Vita, poi arrivano i grossi. 2 DON!!: OP17-113 o OP13-113; 4 DON!!: OP15-113 o OP17-109; 6 DON!!: EB04-058 o OP12-119; 8 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-112 o EB02-052",
+    "plan": [
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-113": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-113": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-058": 12,
+       "put:OP12-119": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:EB02-052": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Moria riprende dal cimitero. OP14-104 porta con sé un corpo che blocca un attacco. 4 DON!!: OP14-111 o OP15-113; 6 DON!!: EB04-058; 8 DON!!: OP14-104 o OP16-119; 10 DON!!: OP17-112 o EB02-052",
+    "plan": [
+     {
+      "say": "Moria riprende dal cimitero",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-111": 12,
+       "put:OP15-113": 9
+      }
+     },
+     {
+      "say": "Moria riprende dal cimitero",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-058": 12
+      }
+     },
+     {
+      "say": "Moria riprende dal cimitero",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP14-104": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Moria riprende dal cimitero",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:EB02-052": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Enel attacca subito. Curva di Vite, poi EB02-052 da 11000 che attacca nel turno in cui entra. 4 DON!!: OP15-113 o OP17-109; 6 DON!!: EB04-058; 8 DON!!: OP16-119 o OP17-114",
+    "plan": [
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-113": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-058": 12
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10
+      },
+      "lean": {
+       "put:EB02-052": 12,
+       "put:OP17-112": 7
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "lifeMax": 1
+      },
+      "lean": {
+       "use:EB02-052": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Dagli 8 DON!! in poi, un 10000 per turno: lui non ne ha altri.",
+ "avoid": "Spendere EB01-059 su OP15-118: non succede niente.",
+ "from": "chi comincia: misure/turno; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+}

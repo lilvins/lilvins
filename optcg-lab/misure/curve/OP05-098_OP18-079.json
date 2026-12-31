@@ -1,0 +1,537 @@
+{
+ "hero": "OP05-098",
+ "foe": "OP18-079",
+ "sure": "idea",
+ "start": {
+  "go": "second",
+  "why": "Provato: vince 23 volte su 100 da primo e 38 da secondo (1600 partite della rete da sola); confermato su mescolate nuove e, tutte e 18 le coppie insieme, col bot più forte."
+ },
+ "role": "Corri tu nei primi turni, perché dopo i suoi corpi sono più grossi.",
+ "idea": "Fino a 6 DON!! lui ha poco: attacca il Leader con tutto. OP18-113 ti toglie Vite senza darti le carte, quindi le Vite in più servono meno del solito e i corpi valgono di più. EB01-059 serve per OP17-112 o OP16-119.",
+ "keep": {
+  "first": "OP17-109 con OP17-107.",
+  "second": "OP15-113 con OP17-109."
+ },
+ "first": {
+  "say": "1 DON!!: OP17-113 o OP13-113; 3 DON!!: OP17-109 o OP17-107; 5 DON!!: OP15-113 o OP17-102; 7 DON!!: EB04-058 o OP12-119; 9 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-112 o EB02-052.",
+  "curves": [
+   {
+    "say": "Una Vita per turno. Ogni corpo rimette una Vita, poi arrivano i grossi. 1 DON!!: OP17-113 o OP13-113; 3 DON!!: OP17-109 o OP17-107; 5 DON!!: OP15-113 o OP17-102; 7 DON!!: EB04-058 o OP12-119; 9 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-112 o EB02-052",
+    "plan": [
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP17-113": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:OP17-107": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-113": 12,
+       "put:OP17-102": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-058": 12,
+       "put:OP12-119": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:EB02-052": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Enel attacca subito. Curva di Vite, poi EB02-052 da 11000 che attacca nel turno in cui entra. 3 DON!!: OP17-109; 5 DON!!: OP15-113 o EB04-058; 7 DON!!: EB04-058; 9 DON!!: OP16-119 o OP17-114",
+    "plan": [
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-113": 12,
+       "put:EB04-058": 9
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-058": 12
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 10
+      },
+      "lean": {
+       "put:EB02-052": 12,
+       "put:OP17-112": 7
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 10,
+       "lifeMax": 1
+      },
+      "lean": {
+       "use:EB02-052": 8
+      }
+     }
+    ]
+   },
+   {
+    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 3 DON!!: OP17-109 o OP17-107; 9 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:OP17-107": 9
+      }
+     },
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "foeBoard": {
+        "min": 1
+       },
+       "turnMin": 4
+      },
+      "lean": {
+       "put:OP11-106": 9,
+       "use:OP11-106": 9
+      }
+     },
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 6,
+       "theirs": {
+        "cost": 6
+       },
+       "lifeMax": 2
+      },
+      "lean": {
+       "put:EB01-059": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP17-113 o OP13-113; 4 DON!!: OP15-113 o OP17-109; 6 DON!!: EB04-058 o OP12-119; 8 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-112 o EB02-052.",
+  "curves": [
+   {
+    "say": "Una Vita per turno. Ogni corpo rimette una Vita, poi arrivano i grossi. 2 DON!!: OP17-113 o OP13-113; 4 DON!!: OP15-113 o OP17-109; 6 DON!!: EB04-058 o OP12-119; 8 DON!!: OP17-114 o OP16-119; 10 DON!!: OP17-112 o EB02-052",
+    "plan": [
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-113": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-113": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-058": 12,
+       "put:OP12-119": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Una Vita per turno",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:EB02-052": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Enel attacca subito. Curva di Vite, poi EB02-052 da 11000 che attacca nel turno in cui entra. 4 DON!!: OP15-113 o OP17-109; 6 DON!!: EB04-058; 8 DON!!: OP16-119 o OP17-114",
+    "plan": [
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-113": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-058": 12
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10
+      },
+      "lean": {
+       "put:EB02-052": 12,
+       "put:OP17-112": 7
+      }
+     },
+     {
+      "say": "Enel attacca subito",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "lifeMax": 1
+      },
+      "lean": {
+       "use:EB02-052": 8
+      }
+     }
+    ]
+   },
+   {
+    "say": "Pulisci e riparti. OP11-106 presto ed EB01-059 tardi tolgono il corpo che conta. 4 DON!!: OP17-109 o OP15-113; 8 DON!!: OP16-119 o OP17-114; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:OP15-113": 9
+      }
+     },
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "foeBoard": {
+        "min": 1
+       },
+       "turnMin": 4
+      },
+      "lean": {
+       "put:OP11-106": 9,
+       "use:OP11-106": 9
+      }
+     },
+     {
+      "say": "Pulisci e riparti",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP05-098",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "theirs": {
+        "cost": 6
+       },
+       "lifeMax": 2
+      },
+      "lean": {
+       "put:EB01-059": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con EB02-052 a 10 DON!!, che attacca subito: aspettare un turno gli regala un altro corpo da 10000.",
+ "avoid": "Tenere gli attacchi per dopo: contro questo mazzo aspettare è costato caro a tutti quelli provati.",
+ "from": "chi comincia: misure/turno; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+}

@@ -1,0 +1,472 @@
+{
+ "hero": "OP18-079",
+ "foe": "OP09-042",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Indizio: vince 30 volte su 100 da primo e 40 da secondo (1600 partite della rete da sola)."
+ },
+ "role": "Difendi tu finché lui non ha i DON!! per la carta grossa, poi scambi alla pari.",
+ "idea": "Ogni Vita che gli togli presto diventa una carta per riempire il tavolo a 9 DON!!. Fino ad allora sistema i corpi, prepara OP18-099 e OP18-100 con una carta che elimina fra le Vite, e tieni OP18-117 per quando ha cinque corpi.",
+ "keep": {
+  "first": "OP17-109, oppure OP18-110.",
+  "second": "OP17-109 con OP18-100."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-109; 5 DON!!: OP17-109 o EB05-051; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112.",
+  "curves": [
+   {
+    "say": "Aspetta i suoi DON. Non regala Vite finché l'altro non può giocare la carta più cara. 3 DON!!: OP17-109; 5 DON!!: OP17-109 o EB05-051; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
+      }
+     },
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "foeShort": true,
+       "noKill": true
+      },
+      "lean": {
+       "face": -14
+      }
+     }
+    ]
+   },
+   {
+    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 3 DON!!: OP17-109; 5 DON!!: OP17-109; 9 DON!!: OP18-113 o OP16-119; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 6,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-100": 10,
+       "put:OP18-113": 5,
+       "use:OP18-099": 8,
+       "use:OP18-100": 8
+      }
+     }
+    ]
+   },
+   {
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 3 DON!!: OP17-109; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119",
+    "plan": [
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 10,
+       "edge": {
+        "max": -1.5
+       }
+      },
+      "lean": {
+       "put:OP18-117": 12,
+       "use:OP18-117": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112.",
+  "curves": [
+   {
+    "say": "Aspetta i suoi DON. Non regala Vite finché l'altro non può giocare la carta più cara. 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-103": 9
+      }
+     },
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Aspetta i suoi DON",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "foeShort": true,
+       "noKill": true
+      },
+      "lean": {
+       "face": -14
+      }
+     }
+    ]
+   },
+   {
+    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 4 DON!!: OP17-109; 8 DON!!: OP18-113 o OP18-099; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-100": 10,
+       "put:OP18-113": 5,
+       "use:OP18-099": 8,
+       "use:OP18-100": 8
+      }
+     }
+    ]
+   },
+   {
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 4 DON!!: OP17-109; 6 DON!!: OP18-100; 8 DON!!: OP16-119",
+    "plan": [
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 10,
+       "edge": {
+        "max": -1.5
+       }
+      },
+      "lean": {
+       "put:OP18-117": 12,
+       "use:OP18-117": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Dopo il suo turno grande, con OP18-113 e OP17-112 che tolgono due Vite senza attaccare.",
+ "avoid": "Attaccare il Leader nei primi turni. Aspettare valeva +10 con la rete sola e +9,5 con un pianificatore vecchio, ma solo +0,5 col bot al massimo: è un indizio, non una prova.",
+ "from": "chi comincia: misure/turno; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 32%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+}

@@ -1,0 +1,547 @@
+{
+ "hero": "EB05-010",
+ "foe": "OP17-039",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Quasi uguale: vince 50 volte su 100 da primo e 55 da secondo (800 partite della rete da sola)."
+ },
+ "role": "Difendi tu: lui scarta la mano per picchiare e a lungo andare la finisce.",
+ "idea": "Ogni suo attacco grosso gli costa una carta. Rimetti Vite con EB05-055, poi con OP17-114 ed EB04-058, e fallo arrivare a 10 DON!! con la mano corta, così OP17-118 porta meno corpi. Vince chi ha ancora carte dopo quel turno.",
+ "keep": {
+  "first": "OP17-109, EB05-050 oppure EB05-016.",
+  "second": "OP17-114, EB05-016 oppure OP18-031."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-055 o EB04-058; 9 DON!!: OP17-114 o EB04-058; 10 DON!!: OP17-114 o OP17-112.",
+  "curves": [
+   {
+    "say": "Muro di Vite. OP17-114 ed EB04-058 rimettono Vite finché l'altro finisce la spinta. 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-055 o EB04-058; 9 DON!!: OP17-114 o EB04-058; 10 DON!!: OP17-114 o OP17-112",
+    "plan": [
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB04-058": 9
+      }
+     },
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB04-058": 9
+      }
+     },
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP17-112": 9
+      }
+     },
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "lifeMax": 2
+      },
+      "lean": {
+       "put:EB04-058": 6,
+       "put:OP17-114": 6,
+       "use:OP17-114": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016 o EB05-055; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016; 9 DON!!: EB05-055 o OP17-114",
+    "plan": [
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 10,
+       "foeLifeMax": 2
+      },
+      "lean": {
+       "put:OP17-022": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": false,
+       "turnMin": 10,
+       "foeLife": 4
+      },
+      "lean": {
+       "put:OP17-022": -8,
+       "put:OP17-112": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-055 o EB04-058; 8 DON!!: OP17-114 o EB04-058; 10 DON!!: OP17-114 o OP17-112.",
+  "curves": [
+   {
+    "say": "Muro di Vite. OP17-114 ed EB04-058 rimettono Vite finché l'altro finisce la spinta. 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-055 o EB04-058; 8 DON!!: OP17-114 o EB04-058; 10 DON!!: OP17-114 o OP17-112",
+    "plan": [
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB04-058": 9
+      }
+     },
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB04-058": 9
+      }
+     },
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP17-112": 9
+      }
+     },
+     {
+      "say": "Muro di Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "lifeMax": 2
+      },
+      "lean": {
+       "put:EB04-058": 6,
+       "put:OP17-114": 6,
+       "use:OP17-114": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 2 DON!!: EB05-050 o OP13-113; 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: EB05-055 o OP17-114",
+    "plan": [
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "foeLifeMax": 2
+      },
+      "lean": {
+       "put:OP17-022": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP17-039",
+       "second": true,
+       "turnMin": 10,
+       "foeLife": 4
+      },
+      "lean": {
+       "put:OP17-022": -8,
+       "put:OP17-112": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Quando non ha più carte per aumentare la forza: allora OP17-022 e tutti gli attacchi al Leader.",
+ "avoid": "Correre sul Leader (−7 punti nella prova) e giocare OP17-022 appena arrivano 10 DON!! (−10 da secondo).",
+ "from": "chi comincia: misure/turno; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 53%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+}

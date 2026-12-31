@@ -1,0 +1,485 @@
+{
+ "hero": "OP18-079",
+ "foe": "OP15-058",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Quasi uguale: vince 67 volte su 100 da primo e 72 da secondo (800 partite della rete da sola)."
+ },
+ "role": "Controlli tu: ha 6 DON!! e un corpo grosso solo.",
+ "idea": "OP15-118 non si può togliere con gli effetti finché ha 6 DON!! o meno, quindi le Trigger che mandano in fondo al mazzo lì non funzionano: si batte solo in attacco, con OP16-119 e OP18-113 da 10000. I suoi corpi da 2000 lasciali a OP18-100 e ai blocchi.",
+ "keep": {
+  "first": "OP17-109, anche due.",
+  "second": "OP17-109 con OP18-100."
+ },
+ "first": {
+  "say": "1 DON!!: OP18-110; 3 DON!!: OP17-109; 5 DON!!: OP17-109 o EB05-051; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
+  "curves": [
+   {
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 1 DON!!: OP18-110; 3 DON!!: OP17-109; 5 DON!!: OP17-109 o EB05-051; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "plan": [
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-110": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Lucci strappa le Vite. OP18-113 due volte: ogni volta l'altro perde una Vita senza prendere la carta. 3 DON!!: OP17-109; 5 DON!!: OP17-109; 7 DON!!: OP18-099 o OP18-103; 9 DON!!: OP18-113; 10 DON!!: OP18-113 o OP17-112",
+    "plan": [
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-103": 9
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-113": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP17-112": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 3 DON!!: OP17-109; 5 DON!!: OP17-109; 9 DON!!: OP18-113 o OP16-119; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP16-119": 9
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 6,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-100": 10,
+       "put:OP18-113": 5,
+       "use:OP18-099": 8,
+       "use:OP18-100": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
+  "curves": [
+   {
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP18-103; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "plan": [
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-110": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-103": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Lucci strappa le Vite. OP18-113 due volte: ogni volta l'altro perde una Vita senza prendere la carta. 4 DON!!: OP17-109; 6 DON!!: OP18-103 o OP18-100; 8 DON!!: OP18-113; 10 DON!!: OP18-113 o OP17-112",
+    "plan": [
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-103": 12,
+       "put:OP18-100": 9
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP17-112": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Trigger preparata nelle Vite. OP18-099 e OP18-100 mettono fra le Vite una carta che elimina il primo grosso. 4 DON!!: OP17-109; 8 DON!!: OP18-113 o OP18-099; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Trigger preparata nelle Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-100": 10,
+       "put:OP18-113": 5,
+       "use:OP18-099": 8,
+       "use:OP18-100": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con OP18-113: una Vita in meno appena entra, un'altra se lo elimina.",
+ "avoid": "Attaccare solo il Leader (−8) o solo i Personaggi (−7,5).",
+ "from": "chi comincia: misure/turno; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 71%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+}
