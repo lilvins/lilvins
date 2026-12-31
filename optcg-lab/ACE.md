@@ -52,3 +52,13 @@ Se il setaccio non passa: al massimo altre due varianti, poi ci si ferma.
 **La lista C da sola** (`solitario.ts`, 2.000 partite, seme `lista-31`, errore circa ±2 punti): da primo entro 5 DON!! 86%, da secondo a 4 DON!! 48% e entro 6 90%, almeno due combo 51%. Con lo stesso seme la B fa 85, 46, 91 e 55; la A 81, 47, 85 e 37. La C vale la B; contro la A il guadagno è sulla seconda combo.
 
 La C è anche quasi la stessa lista arrivata 5ª al Regional di Utrecht del 6 dicembre (47 carte su 50 uguali). Nella stessa prova da sola la lista di Utrecht fa 84, 47, 91 e 50; quella 2ª alla Treasure Cup di Peoria 85, 51, 92 e 45; quella nei primi 16 al Regional di Parigi, con due OP15-032, 81, 45, 86 e 34.
+
+**Scelta** (31 dicembre, 20:37 UTC; 1.200 coppie ciascuna, sola rete, seme `ace-sviluppo`, lista C, avversario sempre G; con G al suo posto ST30-001 vince il 42,2%).
+
+| giro | vinte | differenza da G | combo a partita (G 0,71) |
+|---|---|---|---|
+| 40 | 50,2% | +8,1 [+5,1, +11,1] | 0,72 |
+| 80 | 53,3% | +11,2 [+8,2, +14,2] | 0,76 |
+| **120** | **58,6%** | **+16,4 [+13,4, +19,5]** | 0,79 |
+
+Va avanti il giro 120. Il guadagno non viene dalla seconda combo: due o più combo restano 47 partite su 1.200 (G 32) e i searchini dal 3° turno proprio non sono aumentati. Che cosa fa di meglio è ancora da capire.
