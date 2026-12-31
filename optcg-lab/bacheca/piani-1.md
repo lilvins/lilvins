@@ -1,5 +1,6 @@
 # Piani per incrocio, gruppo 1
 
+- **Merry Christmas, parte 1: finito** alle 20:10 UTC, 167 righe su 167 in `misure/natale/natale-1.jsonl.gz`, 0 errori, risultato non guardato.
 - **Merry Christmas, parte 1: consegna parziale** alle 18:35 UTC, 129 coppie su 167, 0 errori; continua, fine prevista verso le 19:45 UTC.
 
 - **Merry Christmas, parte 1: consegna parziale** alle 16:39 UTC, 67 coppie su 167, 0 errori; continua, fine prevista verso le 19:45 UTC.
