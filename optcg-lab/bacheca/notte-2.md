@@ -13,3 +13,4 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## insieme-a (seme insieme-a-6e8db52c), fermata alle 240 con i<240 su richiesta: 318 partite in misure/notte/insieme-a.jsonl.gz, 0 errori: 240 con i<240 (complete) e 78 con i>=240 (le gioca anche notte-1: unire per i). Durata 1h24m (05:30:37-06:54:54 UTC). Percentuali non calcolate.
 ## esame 4/12 e 5/12: 96+96 partite, 0 errori, scored [1478093, 612587] e [1392933, 584174]; misure/notte/esame-{4,5}.jsonl.gz | esame-mondo 1/7: 112 partite (tutte quelle assegnate), 0 errori, scored [1680582, 441492]; misure/notte/esame-mondo-1.jsonl.gz
 ## piani-max 1/7: 144 righe (tutte quelle assegnate), 0 errori; misure/notte/piani-max-1.jsonl.gz
+## giro 1 parte 1/9 (seme giro1-80a2325d, rete G): 133 partite, 0 errori, 133 minuti (02:47-05:00 UTC); misure/notte2/giro1-80a2325d-1.jsonl.gz. Un processo ucciso per memoria alle prime 8 partite, ripreso.
