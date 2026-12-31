@@ -26,3 +26,9 @@ Una partita vera finora: Franky (Claude) contro Buggy, vinta da Claude al turno 
 - Indizi, non prove: P06, al turno 9 prendere EB04-007 (9 su 16) invece del counter ST18-001 (5 su 16); P23, turno 1, la linea 2 su 16 contro 6 su 16.
 - Limite dell'estrazione: almeno otto posizioni erano già decise e cinque chiedevano solo se dare un DON riposato.
 - Se si rifà: solo posizioni ancora aperte (bot fra 30% e 70% in una prova corta su mescolate separate) e con scelte davvero diverse.
+
+## I dubbi dell'utente, uno alla volta
+
+Metodo: l'utente indica un momento di una partita vera, Claude lo scrive come due strade, `dubbio.ts` le gioca fino in fondo dallo stesso punto, bot che pianifica con la rete G da tutte e due le parti, carte nascoste ridistribuite uguali per le due strade. Criterio scritto prima di giocare.
+
+1. **Partita 1, turno 10, mossa 136: counter da 1000 su Luffy (PRB02-005) riposato oppure passare.** 120 mescolate, differenza in vittorie di Franky, intervallo al 95%. Tutto sopra zero per il passare: aveva ragione l'utente; tutto sotto: aveva ragione Claude; altrimenti indeciso. Limite: la partita era già favorevole a Franky, quindi il margine per vedere una differenza può essere piccolo.
