@@ -17,13 +17,15 @@ Attenzione: nelle stesse partite, fino al turno 8, dei 35 corpi piegati ne spari
 
 `arc/buggy-enel.json`, stessa lista di b03 tre volte:
 - `oggi`: nessun piano;
-- `dritti-4`: i corpi di costo 5 o più restano dritti finché non sono in quattro, poi attaccano (è il gioco dell'utente);
-- `dritti-10`: restano dritti finché OP09-051 non è in campo.
+- `dritti-4`: i corpi di costo 5 o più restano dritti finché non ce ne sono quattro che possono attaccare nello stesso turno, poi vanno (è il gioco dell'utente);
+- `dritti-3`: lo stesso, con tre.
 
-**NON FARE PARTIRE ANCORA (31 dicembre, 17:00 UTC).** La prima versione dei piani (spinta 8) non cambiava niente: in una partita di controllo i pezzi si piegavano lo stesso. Corretta (spinta 1000, `few` in `tactics.ts`), in controllo adesso. Il via lo do sulla bacheca.
+Prima di giocare, tre versioni scartate con una partita di controllo ciascuna, punteggi mai usati: con spinta 8 il bot piegava lo stesso; contando anche i pezzi appena scesi attaccava già al turno 7; "dritti finché non scende OP09-051" non attaccava mai, perché quella carta non arriva quasi mai.
+
+**VIA, 31 dicembre 2026, 17:12 UTC.** Controllo passato su una partita: con tutti e due i piani i pezzi grossi restano dritti al turno 7 (due pronti) e attaccano al turno 9 (quattro pronti). Le gioca la chat da cui è partito l'arco di Spritz.
 
 Avversario: Spritz con la sua rete S2 (`arc/buggy-enel-avversario.json`). Bot di `forte.json` da tutte e due le parti, mai la sola rete. 400 partite per versione, stesse mescolate, metà da primo, seme `dritti-7c41e09ab2`, contate una volta sola:
 
-`NETS=... NET=$NETS/G python3 drink.py play arc/buggy-enel-avversario.json arc/buggy-enel.json USCITA.jsonl --seed dritti-7c41e09ab2 --games 400 --from 0 --plan`, poi `python3 drink.py show USCITA.jsonl --base oggi --k 2`.
+`export NETS=... NET=$NETS/G MODEL=$NETS/G NODE_OPTIONS="--use-openssl-ca --max-old-space-size=2800"; unset PILOT; python3 drink.py play arc/buggy-enel-avversario.json arc/buggy-enel.json USCITA.jsonl --seed dritti-7c41e09ab2 --games 400 --from 0 --plan`, poi `python3 drink.py show USCITA.jsonl --base oggi --k 2`.
 
 Un piano passa se l'intervallo della differenza, corretto per due confronti, sta tutto sopra lo zero. Il migliore si riconferma con un seme nuovo prima di darlo ai Buggy del mondo. Si divide in blocchi con `--from`.

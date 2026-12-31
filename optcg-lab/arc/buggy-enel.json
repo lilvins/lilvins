@@ -41,7 +41,7 @@
   },
   "tactics": [
    {
-    "say": "Against yellow Enel big Characters stay active until four of them are in play, then they all go",
+    "say": "Against yellow Enel big Characters stay active until four of them could attack in the same turn, then they go",
     "source": "user, 31 December 2026, match won against Spritz at the top level",
     "when": {
      "leader": "OP09-042",
@@ -60,7 +60,7 @@
    }
   ]
  },
- "dritti-10": {
+ "dritti-3": {
   "leader": "OP09-042",
   "cards": {
    "EB05-021": 4,
@@ -81,17 +81,20 @@
   },
   "tactics": [
    {
-    "say": "Against yellow Enel big Characters stay active until the 10-cost Buggy is down: Sweet 3 Generals takes 3000 from two of them and only rested ones can be attacked",
+    "say": "Against yellow Enel big Characters stay active until three of them could attack in the same turn, then they go",
     "source": "user, 31 December 2026, match won against Spritz at the top level",
     "when": {
      "leader": "OP09-042",
-     "foe": "OP05-098"
+     "foe": "OP05-098",
+     "few": {
+      "cost": 5,
+      "max": 2
+     }
     },
     "spare": {
      "cost": 5,
      "don": 6,
-     "by": 1000,
-     "until": "OP09-051"
+     "by": 1000
     },
     "lean": {}
    }
