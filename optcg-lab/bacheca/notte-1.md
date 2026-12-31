@@ -24,3 +24,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 18:52 UTC lista di Spritz blocco 300-399 consegnata: 200 partite (100 oggi, 100 s1), nessuna doppia, nessuna rotta, 445 minuti
 - 18:52 UTC prendo la rete D parte 0 (reteD-e7b159a0 0 9)
 - 20:02 UTC rete D parte 0, parziale: 40 partite (circa 192 attese), errori 0; non finisce entro le 20:00, continua e consegno il file finale
+- 23:55 UTC rete D parte 0, parziale: 174 partite su 176, errori 0; il comando sta ancora girando (terzo giro, partito 22:43 UTC)
