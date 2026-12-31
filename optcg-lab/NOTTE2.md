@@ -187,7 +187,7 @@ Leader per Leader, da una parte o dall'altra (indizi, poche partite l'uno): OP05
 
 ### Dove gioca adesso
 
-- **Sparring e pagina Piani**: online dalle 09:43 UTC (versione `1798710232-4826`, commit `5c0d19b`). Provato nella pagina: una partita intera senza errori; su questa macchina di solito muove in 1,5 secondi, una mossa su dieci sopra i 18, la più lenta 27.
+- **Sparring e pagina Piani**: online dalle 09:43 UTC (versione `1798710232-4826`, commit `5c0d19b`). Provato nella pagina: una partita intera senza errori. Tempi su questa macchina, una partita per uno: di solito muove in 1,5 secondi come prima, ma una mossa su dieci ne chiede più di 17 (prima 2,6) e la più lenta 27 (prima 6). Si rimisura su più partite.
 - **Mondo dei bot**: dal primo giro dopo l'unione di questo ramo in `claude/optcg-mondo` (`tick.py` legge `forte.json`). Spritz tiene la rete S2: con S2 il pilota nuovo non è stato provato a parte.
 - La chat del mondo può di nuovo aggiornare i file del sito: `site.json` dice `5c0d19b`.
 
