@@ -21,7 +21,7 @@
    "low": 54.0,
    "high": 65.2,
    "passed": true,
-   "what": "La stessa W, che in più prova più modi di giocare il turno prima di scegliere. Percentuale contro W da sola: è la più forte che abbiamo. È il bot dello sparring e, in versione più leggera, quello di tutti i bot della ladder dalla sera del 29 dicembre"
+   "what": "La stessa W, che in più prova più modi di giocare il turno prima di scegliere. Percentuale contro W da sola. Dalla sera del 29 dicembre, in versione più leggera, ha giocato nella ladder"
   },
   {
    "id": "Controllo del letale",
@@ -44,6 +44,17 @@
    "high": 54.3,
    "passed": true,
    "what": "La rete G al posto di W. Ha vinto la sfida dei 100 contro i bot di prima, dove però pensava anche più a lungo e usava i piani per gli incroci: quanto venga dalla sola rete non è misurato. Qui pensa come lo sparring al massimo"
+  },
+  {
+   "id": "G, due turni avanti, 31 dicembre",
+   "at": 1798709100000,
+   "from": "il bot del 30 dicembre",
+   "games": 1600,
+   "share": 55.0,
+   "low": 53.0,
+   "high": 57.0,
+   "passed": true,
+   "what": "Stessa rete G, ma prova più strade, guarda due turni avanti e sceglie di andare secondo in 18 incroci. Una buona parte del guadagno viene proprio dal dado. Dal 31 dicembre è il bot dello sparring e di tutta la ladder"
   }
  ],
  "plans": [

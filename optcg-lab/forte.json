@@ -1,6 +1,6 @@
 {
-  "name": "G, due turni avanti, 31 dicembre",
-  "pilot": "ways=16,second=6,third=12,worlds=4,turns=2,recall=2,gworlds=16,beta=80,gbeta=40",
+  "name": "G, due turni avanti, Merry Christmas a Buggy, 31 dicembre",
+  "pilot": "ways=16,second=6,third=12,worlds=4,turns=2,recall=2,gworlds=16,beta=80,gbeta=40,hints=1",
   "net": "G",
   "weights": "dd45d5e90defcce2",
   "die": {
@@ -41,5 +41,5 @@
     "ST10-002 OP05-098": -1,
     "OP05-098 ST10-002": -1
   },
-  "ideas": ""
+  "ideas": "idee-forti.json"
 }
