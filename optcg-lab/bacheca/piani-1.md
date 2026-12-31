@@ -1,5 +1,6 @@
 # Piani per incrocio, gruppo 1
 
+- **Giro 2 (`giro2-3bf8bd02`), parte 3: finito** alle 06:30 UTC, 91 partite, 0 errori, risultato non guardato. Computer libero per l'esame.
 - **Giro 1, parte 3: finito** alle 05:00 UTC, 129 partite in `misure/notte2/giro1-80a2325d-3.jsonl.gz`, 0 errori, risultato non contato. Computer libero.
 - **Curve, consegna finale** (ore 04:15 UTC): 46 schede. Guardate le mosse di 401 partite del giro 1 (parti 0, 1, 2, 3, 4 e 6): da 3 a 18 per incrocio, poche per dire quale carta fa vincere, ma il bot più forte da solo gioca quasi le stesse curve; scritto in `from`. Unico ritocco: ST10-002 al turno 3 può anche cercare. Nessuna curva è stata ancora provata in questa forma: vanno misurate su partite nuove prima di darle al bot.
 - **Giro 1, parte 3**: consegnate 77 partite alle 04:10 UTC, 0 errori; continua fino alle 05:00.
