@@ -35,3 +35,5 @@ Se il giro si rompe a metà non è successo nulla: lo stato vero è quello nell'
 **`record` nei fatti è [vinte, giocate]**, non vinte e perse: [1, 6] si scrive "una vinta su sei".
 
 Ritmo col bot nuovo (dal 31 dicembre 2026): circa 50–58 ranked all'ora su quattro processi. Con `SHARE=0.4` la ladder ne chiede circa 70 per ogni ora del mondo e il giro resta indietro rispetto all'orologio; con `SHARE=0.27` sta al passo. Nei messaggi: il `record` di un fatto è contro tutti i bot con quel Leader, non contro l'ultimo avversario; il nome del Leader si legge dal codice, mai a memoria.
+
+Azzerare la ladder tenendo le partite da un certo momento in poi: `python3 world/tick.py since CARTELLA OUT --from MS --name NOME` (CARTELLA ha tutti i documenti, MS è l'ora vera). La stagione di prima resta in `w_seasons`. Fatto il 31 dicembre 2026 su richiesta dell'utente, con le sole ranked di quel giorno.
