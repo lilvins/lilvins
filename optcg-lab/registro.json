@@ -27,8 +27,8 @@
   },
   {
    "nome": "ace-1",
-   "stato": "in prova, solo Luffy & Ace (ST30-001)",
-   "nota": "G allenata 120 giri su un mazzo solo: da sola 56,8% contro 42,7% di G, +14,0 (12,2-15,9) su 3.000 coppie; esame col bot al massimo in corso (`ACE.md`)"
+   "stato": "in uso, solo Luffy & Ace (ST30-001)",
+   "nota": "G allenata 120 giri su un mazzo solo: 55,5% contro 47,2%, +8,25 (3,35-13,15) su 400 coppie col bot al massimo (`ACE.md`)"
   }
  ],
  "piloti": [
