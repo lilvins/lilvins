@@ -58,7 +58,7 @@ Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 
 
 Alle **04:10** ognuno consegna quello che c'è già, senza fermare le partite: `cat .work/notte2/giro1-80a2325d-P/?.jsonl | gzip -9 > misure/notte2/giro1-80a2325d-P.jsonl.gz`, commit e push. Alle 05:00 il comando finisce da solo e riscrive lo stesso file: commit e push.
 
-### Esito del giro 1 (contato una volta, 05:03 UTC)
+### Esito del giro 1 (contato una volta, 05:02 UTC)
 
 920 partite in otto parti, 0 errori; 864 in gruppi interi. La parte 8 non è stata giocata: la macchina dell'arco di Spritz non si è liberata. Percentuale di vittorie del bot con la correzione contro lo stesso bot senza:
 
@@ -123,7 +123,7 @@ Base: il bot nuovo uscito dal giro 1. Seme `giro2-3bf8bd02`, dalle 05:20 alle 06
 
 Se `idee` non è entrata nel giro 1, `curve` porta con sé `hints=3`.
 
-**Aggiunte dopo aver contato il giro 1, alle 05:06 UTC, prima di ogni partita del giro 2:**
+**Aggiunte dopo aver contato il giro 1, alle 05:02 UTC, prima di ogni partita del giro 2:**
 
 - `difesa` si riprova. Nel giro 1 ha fatto 50,96%: sotto il 51 scritto prima, quindi per la regola è fuori. Qui entra solo se la media dei due giri insieme, pesata per la loro precisione, arriva al 51%.
 - `coraggio` (`beta=80,gbeta=40`): il contrario di `fiducia`, che nel giro 1 ha perso. Quello che il bot misura pesa il doppio rispetto alla prima scelta della rete.
