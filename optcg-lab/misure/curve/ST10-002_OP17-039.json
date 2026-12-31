@@ -14,7 +14,7 @@
   "second": "EB04-007 ed EB01-061."
  },
  "first": {
-  "say": "1 DON!!: ST31-005 o OP01-016. 3 DON!!: OP17-074. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!, col DON!! del Leader 10: OP05-119.",
+  "say": "1 DON!!: ST31-005 o OP01-016. 3 DON!!: OP17-074, o altre carte che cercano. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!, col DON!! del Leader 10: OP05-119.",
   "curves": [
    {
     "say": "DON!! in più e turno doppio",
@@ -60,7 +60,8 @@
       },
       "lean": {
        "put:OP17-074": 12,
-       "put:OP05-067": 9
+       "put:OP05-067": 9,
+       "put:ST31-005": 6
       }
      },
      {
@@ -307,5 +308,5 @@
  },
  "close": "A 10 DON!!: prima attacca con tutti, poi OP05-119, che manda gli altri tuoi Personaggi in fondo al mazzo e ti dà un altro turno. Fallo solo con EB05-033 in mano: ti ridà 4 DON!! e, se lui ne ha almeno 6 più di te, ti fa pescare 3 carte. Con il turno doppio al turno 9 o 10 vinci circa due volte su tre.",
  "avoid": "Chiuderti in difesa (−6) e giocare OP05-119 da solo.",
- "from": "1000 partite della rete da sola in misure/piani (vince 33,0%: 33,4 da primo, 32,6 da secondo); un piano rigiocato su 1000 partite nuove: +3,5 punti [+0,3, +6,7]; prova del dado turno-1, 400 mescolate: cominciare vale -1,5 [-7,9, +4,9], vince 34% da primo e 36% da secondo; la curva scritta qui non è stata provata in questa forma."
+ "from": "1000 partite della rete da sola in misure/piani (vince 33,0%: 33,4 da primo, 32,6 da secondo); un piano rigiocato su 1000 partite nuove: +3,5 punti [+0,3, +6,7]; prova del dado turno-1, 400 mescolate: cominciare vale -1,5 [-7,9, +4,9], vince 34% da primo e 36% da secondo; che cosa mette da solo il bot più forte con questo mazzo nel giro 1, contro tutti gli avversari insieme: da primo (37 partite) ST31-005 al turno 3 (14), EB01-061 al turno 5 (18), EB04-007 al turno 7 (30), EB04-007 al turno 9 (23); da secondo (36 partite) ST31-005 al turno 2 (21), EB04-002 al turno 4 (13), EB04-007 al turno 6 (19), EB04-007 al turno 8 (25), OP05-119 al turno 10 (15) (poche partite per incrocio, quindi qui non si guarda chi vince); la curva scritta qui non è stata provata in questa forma."
 }
