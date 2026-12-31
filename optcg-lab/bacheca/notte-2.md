@@ -15,3 +15,4 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## piani-max 1/7: 144 righe (tutte quelle assegnate), 0 errori; misure/notte/piani-max-1.jsonl.gz
 ## giro 1 parte 1/9 (seme giro1-80a2325d, rete G): 133 partite, 0 errori, 133 minuti (02:47-05:00 UTC); misure/notte2/giro1-80a2325d-1.jsonl.gz. Un processo ucciso per memoria alle prime 8 partite, ripreso.
 ## giro 2 parte 1/9 (seme giro2-3bf8bd02, rete G): 90 partite, 0 errori, 87 minuti (05:03-06:30 UTC); misure/notte2/giro2-3bf8bd02-1.jsonl.gz. Un processo ucciso per memoria alle 05:22, ripreso.
+## esame parte 1/10 (seme esame2-21e5a671, rete G): 160 partite (tutte), 0 errori, circa 2 ore (06:33-08:34 UTC, rilanciato alle 06:39 con notte2.sh corretto), PAR=2; misure/notte2/esame2-21e5a671-1.jsonl.gz.
