@@ -19,3 +19,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 ## lontano parte 3/7 (e602e6e, rete G, PAR=8): N=3, 2, 5 consegnate, 64 righe l'una, errori 0; modi128 3/7 consegnata, 64 righe, errori 0 (2 processi chiusi per memoria con PAR=4, finita con PAR=2)
 ## giant parti 1 e 4 (9a7e3ed, rete G): consegnate, 143 righe l'una, errori 0
 ## notte2 giro 1 parte 6 (1575b19, rete G): finale alle 05:00, 93 partite, errori 0, 99 minuti
+## notte2 giro 2 parte 6 (c5f99d0, rete G): finale alle 06:30, 85 partite, errori 0, 87 minuti
