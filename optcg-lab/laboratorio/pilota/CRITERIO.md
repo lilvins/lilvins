@@ -10,3 +10,5 @@
 - Prima si cronometra una posizione; se il totale supera di molto le 3 ore ci si ferma e si riduce, scrivendolo.
 
 Aggiunta, scritta dopo l'estrazione e prima di qualunque risultato: le strade `bot` e `tanto` non dipendono da Claude e si giocano mentre scrive; i risultati non si guardano e non si comunicano finché `risposte.json` non è su un commit. Prima si cronometra P01.
+
+Linee ricevute (24, scritte senza consiglio del bot, commit fc09a9e del ramo claude/optcg-contro-claude) prima di guardare qualunque risultato. Controllate su 2 mescolate senza guardare chi vince: vengono giocate; le sole mosse saltate sono carte cercate e non trovate (lì sceglie il bot). Dichiarato da chi le ha scritte: conosceva la lista esatta di OP18-021; P02 e P10 non sono del tutto alla cieca, perché P05 e P22 ne mostrano il seguito. Accanto alla misura principale se ne dà una senza P02 e P10; il giudizio resta sulla principale.

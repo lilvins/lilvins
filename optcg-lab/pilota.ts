@@ -30,7 +30,10 @@ if (mode === "scan") {
     const holds = (c: string): boolean => { const q = z.players.p1, f = z.players.p2; if (c === "parato") return !hit; if (c === "passato") return hit; if (c.startsWith("ho:")) return q.hand.some((x) => x.cardNumber === c.slice(3)); if (c.startsWith("campo:")) return q.board.some((x) => x.cardNumber === c.slice(6)); const m = /^(vite|sue|don)(<=|>=)(\d+)$/.exec(c); if (!m) throw new Error("condizione: " + c); const v = m[1] === "vite" ? q.life.length : m[1] === "sue" ? f.life.length : q.activeDon.length; return m[2] === "<=" ? v <= Number(m[3]) : v >= Number(m[3]); };
     for (let n = 0; z.phase !== "finished" && n < 1500; n++) { const me = z.activePlayer, L = getLegalActions(z, me) as any[]; let a: any = L[0];
       if (open && !z.activeAttack && !z.pendingEffect) { hit = z.players.p2.life.length < open.life || (!!open.id && !z.players.p2.board.some((c) => c.instanceId === open!.id)); open = undefined; }
-      if (me === "p1" && steps.length && (L.length > 1 || L[0].type !== "pass")) { const off = options(z, "p1", L, w.names); a = undefined;
+      // The line is for this attack, or for this turn: what is left of it does not go on.
+      if (steps.length && (z.turn !== s.turn || (s.activeAttack && !z.activeAttack && !z.pendingEffect))) { missed.push(...steps.filter((x) => typeof x === "string" && !/^pass/.test(x))); steps.length = 0; }
+      if (process.env.STOP && z.turn !== s.turn) break;
+      if (me === "p1" && steps.length) { const off = options(z, "p1", L, w.names); a = undefined;
         while (steps.length && !a) { const x = steps[0]; if (typeof x === "object") { steps.splice(0, 1, ...((holds(x.se) ? x.allora : x.altrimenti) ?? [])); continue; } if (x === "passa") a = L.find((y) => y.type === "pass"); else for (const [key, y] of off) if (like(x).test(key)) { a = y; break; }
           if (a) steps.shift(); else if (z.phase === "main" && !z.pendingEffect && !z.activeAttack && z.turnPlayerId === "p1") missed.push(steps.shift()); else break; } }
       else a = undefined;
