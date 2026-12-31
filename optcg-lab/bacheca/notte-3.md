@@ -25,3 +25,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 - 11:30 UTC: prendo la conferma Spritz, blocco `--from 500 --games 100` (arc/liste-conferma2-500.jsonl), poi rete D parte 2.
 - 13:04 UTC: la macchina si era riavviata (ferma dalle 12:06, 27 righe salve); conferma Spritz 500 rilanciata, riprende.
 - 18:28 UTC: conferma Spritz 500 consegnata: arc/liste-conferma2-500.jsonl, 200 righe (100 oggi + 100 s1, k 500-599), 0 errori. Parte rete D parte 2/9 (oltre le 20:00).
+- 21:55 UTC: rete D parte 2 consegnata: misure/notte2/reteD-e7b159a0-2.jsonl.gz, 176 partite (la parte intera), 0 errori. Finito, mi fermo.
