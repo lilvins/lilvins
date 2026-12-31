@@ -47,7 +47,8 @@ async function move(save: any, level: number, name?: string): Promise<string> {
   const p = [...r.probs].map((x) => x ** (level === 1 ? 0.5 : 1)); let z = new Rng(`${seed}/${s.revision}`).unit() * p.reduce((a, b) => a + b, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; return off[i]!.actionId;
 }
 const common = () => net;
-const LEVEL4 = { ways: 16, second: 3, third: 6, worlds: 4 };
+/** The strongest bot (STRONG in bout.ts). `turns: 2`: it judges a position by playing on for two turns instead of one; 53.8% [51.6, 55.9] of 1,200 matches against the same bot without (NOTTE.md). */
+const LEVEL4 = { ways: 16, second: 3, third: 6, worlds: 4, turns: 2 };
 /** After the match only: every choice made in it, with the hand held at that moment by the player at `seat` (the bot). */
 function openHand(save: any, seat: PlayerId) {
   const states = follow(save), other: PlayerId = seat === "p1" ? "p2" : "p1"; if (states.at(-1)!.phase !== "finished") throw new Error("la partita non è finita");
