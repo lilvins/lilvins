@@ -24,6 +24,11 @@
    "nome": "H",
    "stato": "scartata",
    "nota": "media di quattro corse: 50,9% (49,7-52,0), meno di G"
+  },
+  {
+   "nome": "ace-1",
+   "stato": "in prova, solo Luffy & Ace (ST30-001)",
+   "nota": "G allenata 120 giri su un mazzo solo: da sola 56,8% contro 42,7% di G, +14,0 (12,2-15,9) su 3.000 coppie; esame col bot al massimo in corso (`ACE.md`)"
   }
  ],
  "piloti": [
@@ -127,7 +132,7 @@
    "contro": "ST10-002",
    "nome": "giant-a",
    "stato": "scartato",
-   "nota": "chiudere a 6 DON!!, o a 8 con Gum-Gum Giant in mano: −2,2 (−4,9/+0,5) su 1.000 coppie col bot del 30 dicembre (`NOTTE.md`)"
+   "nota": "chiudere a 6 DON!!, o a 8 con Gum-Gum Giant in mano: −2,2 (−4,9/+0,5) su 1.000 coppie col bot del 30 dicembre (`NOTTE.md`), che dimenticava le carte cercate e mostrate; l'incrocio lo segue il laboratorio dei piani"
   },
   {
    "chi": "ST10-002",
@@ -149,6 +154,13 @@
    "nome": "robin-seven",
    "stato": "nei bot",
    "nota": "+0,42 (0,26-0,57) su nove incroci, +1,8 contro Franky OP18-021; 7.200 partite per parte, rete sola"
+  },
+  {
+   "chi": "OP09-042",
+   "contro": "OP18-021",
+   "nome": "Merry Christmas (OP18-051), suggerimento",
+   "stato": "nei bot",
+   "nota": "+7,5 (4,8-10,1) su 482 coppie al livello massimo, +3,6 su tutte le 1.000; il bot è libero di non seguirlo (`idee-forti.json`)"
   }
  ],
  "online": {
