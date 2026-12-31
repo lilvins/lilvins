@@ -82,3 +82,7 @@
 Bot di Buggy che hanno la carta in lista: b02 (2), b03 (3), b04 (2), b05 (2), b129 (2), b137 (1). Senza: b01, b127, b130, b141, b144, b166. Nessuna lista cambiata.
 
 **Ritmo misurato col bot nuovo** (primo giro, 31 dicembre 2026, finito alle 10:48 UTC): 47 ranked in 58 minuti, cioè circa 49 all'ora; il giro prima, con le stesse impostazioni, 75 in 36 minuti, circa 124 all'ora. **2,5 volte più lento**, un giro per parte. Più del 2,07 dell'esame, che contava le posizioni valutate e non il tempo. La memoria regge: 1–1,8 GB per processo, 4 insieme. Zero errori nei controlli. Il pilota resta intero; ogni giro ha meno partite.
+
+**Giro a quote, accoppiamenti pronti** (31 dicembre 2026, 22:25 UTC): `world/evento/quote-1/`, 740 partite in 12 parti, 50 turni, 10 mirror, nessuno dei tre bot nuovi; punti di distanza: mediana 4, al massimo 90. b167, b168, b169 sono sul sito. La ladder è ferma: nessun `next` finché il `join` non è caricato. Il motore di partenza è quello del sito alle 22:21 UTC (`w_engine` 82 e 78).
+- Non si gioca nessuna parte prima del via della chat principale. Da qui non riesco a scriverle: valgono questa bacheca e il ramo.
+- **La rete di un bot è scritta dentro le parti** (`net` nei lati, messa da `jobs`). Ora ce l'ha solo b164 (S2). Se passa la rete di Luffy & Ace, `nets.json` da solo non basta: in tutte le parti va aggiunto `"net"` ai lati di b167 e b61, prima che qualcuno cominci. Gli accoppiamenti restano questi.
