@@ -182,7 +182,7 @@ Leader per Leader, da una parte o dall'altra (indizi, poche partite l'uno): OP05
 - **Quanto costa**: 2,07 volte il calcolo di prima (posizioni valutate dalla rete, parte 5).
 - **Regola 1**: 287 scelte su 287 uguali con le carte coperte rimescolate, 0 fughe.
 - **Codice**: controllato che le macchine avessero gli stessi file delle partite; l'arco di Spritz ha giocato da una copia di `355c1e3`.
-- **Le partite non si ripetono identiche da una macchina all'altra.** 16 partite della parte 0 le hanno giocate due macchine: mosse diverse in tutte, vincitore diverso in 6. Il codice è lo stesso, e qui la stessa partita rigiocata tre volte, da sola e insieme ad altre, esce identica: cambia il modo di calcolare la rete, che dipende dal processore (`fastnet`: AMX, numeri a 8 bit o ONNX). Le due squadre di una partita usano sempre lo stesso, quindi il confronto resta alla pari.
+- **Le partite non si ripetono identiche da una macchina all'altra.** 16 partite della parte 0 le hanno giocate due macchine: mosse diverse in tutte, vincitore diverso in 6. Il codice è lo stesso, e qui la stessa partita rigiocata tre volte, da sola e insieme ad altre, esce identica: cambia il modo di calcolare la rete, che dipende dal processore (`fastnet`: AMX, numeri a 8 bit o ONNX). Provato: col calcolo a 8 bit la partita 1449 esce qui identica, mossa per mossa, a quella dell'altra macchina. Le due squadre di una partita usano sempre lo stesso, quindi il confronto resta alla pari.
   Nel conto vale la copia della macchina a cui la parte era assegnata, come deciso prima di guardare; con le altre 16 verrebbe 54,9% (52,8 – 56,9).
 
 ## Le altre chat
