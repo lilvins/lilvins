@@ -12,20 +12,23 @@ import { FIELD, Rng, imagine, knowledge, listWeights } from "./imagine.js";
 import { follow } from "./search.js";
 import { ALL } from "./leaders.js";
 import { pickLeader, pickList as worldList } from "./drawing.js";
+import { CATENA, chained } from "./catena-idea.js";
 type List = Record<string, number>;
-const cfg = { par: 32, gamma: 0.995, lam: 0.5, turnlam: 0.95, vlam: 0.95, field: 0.5, twist: 0, leaders: LEADERS as string[], greedy: 0.5, ways: 1, side: 0.3, world: 0, habit: 0, ponder: 0, tries: 4, soft: 0.03, trust: 0.6, ...JSON.parse(process.argv[2] ?? "{}") };
+const cfg = { par: 32, gamma: 0.995, lam: 0.5, turnlam: 0.95, vlam: 0.95, field: 0.5, twist: 0, leaders: LEADERS as string[], greedy: 0.5, ways: 1, side: 0.3, world: 0, habit: 0, ponder: 0, tries: 4, soft: 0.03, trust: 0.6, hero: "", foes: {} as Record<string, number>, combo: 0, ...JSON.parse(process.argv[2] ?? "{}") };
 /** A decision in flat arrays: as nested lists, tens of thousands of them would fill the memory. */
 interface Flat { global: Float32Array; cards: Float32Array; options: Float32Array; nc: number; no: number }
 const flat = (d: CompactDecision): Flat => { const f = (x: readonly (readonly number[])[]) => { const w = x[0]?.length ?? 0, a = new Float32Array(x.length * w); x.forEach((r, i) => a.set(r, i * w)); return a; }; return { global: Float32Array.from(d.global), cards: f(d.cards), options: f(d.options), nc: d.cards.length, no: d.options.length }; };
 interface Row { d: Flat; pick: number; logp: number; value: number; adv: number; ret: number; seat: number; lead: number; foe: number; own: number; use: number; vw: number; teach?: Float32Array }
 let learner: Net, order: any, league: { net: Net; share: number; name: string }[] = [], rows: Row[] = [], waiting: (() => void) | undefined, open = false, id = 0;
-const busy = new Map<Net, number>(), kept = new Map<string, Net>(), tally = { games: 0, turns: 0, unfinished: 0, lessons: 0, changed: 0 }; let results: Record<string, [number, number]> = {}, pairs: Record<string, [number, number]> = {};
+const busy = new Map<Net, number>(), kept = new Map<string, Net>(), tally = { games: 0, turns: 0, unfinished: 0, lessons: 0, changed: 0, plain: 0, chains: 0, chainedGames: 0, chainedWon: 0, plainWon: 0, idea: 0, ideaChains: 0, ideaWon: 0 }; let results: Record<string, [number, number]> = {}, pairs: Record<string, [number, number]> = {};
 /** Decisions of the learner wait here while nobody has given an order. */
 const held: { d: CompactDecision; ok: (s: any) => void }[] = [];
 const ask = (d: CompactDecision): Promise<{ probs: Float32Array; value: number }> => (open ? learner.score(d) : new Promise((ok) => held.push({ d, ok })));
 const deck = (l: string, x: List) => ({ leader: l, cards: Object.entries(x).flatMap(([c, k]) => Array(k).fill(c)) });
 /** `world` > 0: that share of the seats go to the ten common Leaders and the rest to the other 98 (drawing.ts). */
 const pickTwo = (r: Rng) => (cfg.world ? [pickLeader(r, cfg.world), pickLeader(r, cfg.world)] : [cfg.leaders[r.int(cfg.leaders.length)]!, cfg.leaders[r.int(cfg.leaders.length)]!]);
+/** `hero`: that Leader sits on the learner's side of every game, against `foes` (Leader: weight), so that the network is trained on one deck. */
+const drawFoe = (r: Rng): string => { const e = Object.entries(cfg.foes) as [string, number][]; if (!e.length) return pickTwo(r)[0]!; let u = r.unit() * e.reduce((a, [, n]) => a + n, 0); return (e.find(([, n]) => (u -= n) < 0) ?? e[0]!)[0]; };
 /** With chance `twist` a list has one to four cards changed for others of its leader's pool, so that the network also learns to play unusual lists. */
 function pickList(l: string, r: Rng): List {
   if (cfg.world) return worldList(l, r, cfg.twist);
@@ -35,7 +38,7 @@ function pickList(l: string, r: Rng): List {
 }
 /** A way of playing kept up for some turns: a liking or dislike, drawn at random, for certain cards and kinds of move (say, never giving DON!! back). It takes games to positions the network would not reach by itself.
  * Moves made out of habit are learnt from as well, each counting as much as the network itself would have made it: rare moves are seen often enough to be judged. */
-interface Habit { until: number; like: (s: GameState, a: LegalAction) => number }
+interface Habit { /** the combo of catena-idea.ts */ idea?: true; until: number; like: (s: GameState, a: LegalAction) => number }
 function pickHabit(r: Rng, list: List): Habit {
   const gauss = () => Math.sqrt(-2 * Math.log(1 - r.unit())) * Math.cos(6.283185 * r.unit()), some = (p: number, k: number) => (r.unit() < p ? gauss() * k : 0), card = new Map(Object.keys(list).map((c) => [c, some(0.35, 3)])), kind = new Map<string, number>(), of = (k: string) => { if (!kind.has(k)) kind.set(k, some(0.4, 2)); return kind.get(k)!; };
   const giveDon = some(0.6, 4), until = 2 + r.int(11);
@@ -56,10 +59,10 @@ async function ponder(s: GameState, legal: LegalAction[], off: LegalAction[], pr
   const t = Float32Array.from(probs); tried.forEach((i, j) => (t[i] = (mass * w[j]!) / sum)); tally.lessons++; if (tried[w.indexOf(Math.max(...w))] !== order[0]) tally.changed++; return t;
 }
 async function game() {
-  const me = `${order.seed}/${id++}`, r = new Rng(me), two = pickTwo(r), lists = two.map((l) => pickList(l, r));
+  const me = `${order.seed}/${id++}`, r = new Rng(me), side = r.int(2), two = cfg.hero ? (side ? [cfg.hero, drawFoe(r)] : [drawFoe(r), cfg.hero]) : pickTwo(r), lists = two.map((l) => pickList(l, r));
   let u = r.unit(), foe: (typeof league)[number] | undefined; for (const m of league) { if ((u -= m.share) < 0) { foe = m; break; } }
-  const rulesSeat = !foe && u < (order.rules ?? 0), seat = r.int(2), greedy = r.unit() < cfg.greedy, bot = rulesSeat ? new RegistryRulesAgent(two[seat]!) : undefined; // `seat` is the opponent's, when there is one
-  const habits = [0, 1].map((p) => (r.unit() < cfg.habit ? pickHabit(r, lists[p]!) : undefined));
+  const rulesSeat = !foe && u < (order.rules ?? 0), seat = cfg.hero ? side : r.int(2), greedy = r.unit() < cfg.greedy, bot = rulesSeat ? new RegistryRulesAgent(two[seat]!) : undefined; // `seat` is the opponent's, when there is one
+  const habits: (Habit | undefined)[] = [0, 1].map((p) => (cfg.hero && p !== seat && r.unit() < cfg.combo ? CATENA(r) : r.unit() < cfg.habit ? pickHabit(r, lists[p]!) : undefined)); let chains = 0; const idea = !!cfg.hero && !!cfg.combo && habits[1 - seat]?.idea === true;
   if (foe) busy.set(foe.net, (busy.get(foe.net) ?? 0) + 1); // in use until this game ends
   let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]!), p2: deck(two[1]!, lists[1]!), seed: me, startingPlayer: r.int(2) ? "p2" : "p1" } as any); const mine: Row[] = [];
   for (let k = 0; s.phase !== "finished" && k < 2500; k++) {
@@ -78,9 +81,11 @@ async function game() {
         if (!other) mine.push({ vw: 1, own: Math.min(1, ratio), use: ratio > 1.25 ? 0 : ratio, ...(teach ? { teach } : {}), d: flat(d), pick, logp: Math.log(odds), value: q.value, adv: 0, ret: 0, seat: p, lead: ALL.indexOf(two[p]!), foe: ALL.indexOf(two[1 - p]!) });
       }
     }
-    s = applyOfferedAction(s, toGameAction(a, s.revision), a).state;
+    const was = s; s = applyOfferedAction(s, toGameAction(a, s.revision), a).state; if (cfg.hero && p !== seat && chained(was, a, s)) chains++;
   }
   if (foe) busy.set(foe.net, busy.get(foe.net)! - 1); tally.games++; tally.turns += s.turn; if (s.phase !== "finished") { tally.unfinished++; return; }
+  if (idea) { tally.idea++; tally.ideaChains += chains; if (s.winner === (seat ? "p1" : "p2")) tally.ideaWon++; }
+  if (cfg.hero && !habits[1 - seat]) { const w = s.winner === (seat ? "p1" : "p2") ? 1 : 0; tally.plain++; tally.plainWon += w; tally.chains += chains; if (chains) { tally.chainedGames++; tally.chainedWon += w; } } // the games the learner played by itself
   for (const p of [0, 1]) { // generalised advantage, seat by seat; the only reward is the result. Moves are credited with what follows in the same turn (turnlam) and, less, later (lam), the value learns from further ahead (vlam); past a move that the network would hardly have made, what follows counts less (own)
     const t = mine.filter((x) => x.seat === p), win = s.winner === (p ? "p2" : "p1") ? 1 : -1; let next = win, g = 0, h = 0;
     for (let i = t.length - 1; i >= 0; i--) { const x = t[i]!, last = i === t.length - 1, near = !last && t[i + 1]!.d.global[0] === x.d.global[0] ? cfg.turnlam : cfg.lam, delta = (last ? win : cfg.gamma * next) - x.value; g = delta + (last ? 0 : cfg.gamma * near * t[i + 1]!.own * g); h = x.own * (delta + (last ? 0 : cfg.gamma * cfg.vlam * h)); x.adv = g; x.ret = Math.max(-1, Math.min(1, h + x.value)); next = x.value; }
@@ -145,7 +150,7 @@ for await (const line of createInterface({ input: process.stdin })) {
   order = JSON.parse(line); const t = performance.now(), old = learner!; learner = await Net.load(order.net, 1, 32); if (old && ![...kept.values()].includes(old)) old.drop();
   for (const [d] of order.league ?? []) if (!kept.has(d)) kept.set(d, await Net.load(d, 1, 32));
   for (const [d, n] of kept) if (!busy.get(n) && !(order.league ?? []).some(([x]: [string, number]) => x === d)) { kept.delete(d); busy.delete(n); n.drop(); } // left the league
-  league = (order.league ?? []).map(([d, share]: [string, number]) => ({ net: kept.get(d)!, share, name: d })); results = {}; pairs = {}; Object.assign(tally, { games: 0, turns: 0, unfinished: 0, lessons: 0, changed: 0 });
+  league = (order.league ?? []).map(([d, share]: [string, number]) => ({ net: kept.get(d)!, share, name: d })); results = {}; pairs = {}; for (const k of Object.keys(tally)) (tally as any)[k] = 0;
   open = true; const done = new Promise<void>((ok) => (waiting = ok)); for (const h of held.splice(0)) void learner.score(h.d).then(h.ok); for (const w of idle.splice(0)) w();
   if (!started) { started = true; for (let i = 0; i < cfg.par; i++) void slot().catch((e) => { console.error(e); process.exit(1); }); }
   await done; await learner.quiet(); const out = rows; rows = [];
