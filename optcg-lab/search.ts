@@ -20,6 +20,7 @@ export interface Mind {
   /** the odds of my moves, after the plans for this match */ odds?(probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId): number[];
   /** how much I like a move, whatever it is worth */ like?(s: GameState, me: PlayerId, off: readonly LegalAction[]): ((a: LegalAction) => number) | undefined;
   /** what my plans take away from a position in which my turn has just ended, on the scale of the network's value */ toll?(s: GameState, me: PlayerId): number;
+  /** the odds as the n-th plan known for this match would have them, only to draw one more way to play the turn (`hints` of plan.ts): the bot judges it like the others and is free to leave it. Nothing when there is no such plan */ hint?(n: number): ((probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId) => number[]) | undefined;
   /** moves this close to the best after looking ahead, on the scale `worth` gives, are as good */ near: number; /** the same where only the network's odds are read, in natural-log units */ nearNet: number;
 }
 /** The place of the best score, or of the best liked among those within `near` of it. */
@@ -55,7 +56,7 @@ export async function follow(net: Player, s: GameState, a: LegalAction, viewer: 
     s = step(s, off[b]!);
   }
 }
-export interface Thought { action: LegalAction; offered: LegalAction[]; root?: Score; q?: Map<number, number>; }
+export interface Thought { action: LegalAction; offered: LegalAction[]; root?: Score; q?: Map<number, number>; /** the same, position by position */ got?: Map<number, number[]> }
 export async function think(net: Player, s: GameState, own: List, seed: string, opt: SearchOptions, guess?: HandGuess, legal: LegalAction[] = getLegalActions(s, s.activePlayer), mind?: Mind): Promise<Thought> {
   const viewer = s.activePlayer, { d, off } = offers(s, net, own); if (!d) return { action: off[0]!, offered: off };
   const raw = await net.score(d), root = mind?.odds ? { ...raw, probs: mind.odds(raw.probs, off, s, viewer) as any as typeof raw.probs } : raw, like = mind?.like?.(s, viewer, off), order = off.map((_, i) => i).sort((a, b) => root.probs[b]! - root.probs[a]!);
@@ -91,5 +92,5 @@ export async function think(net: Player, s: GameState, own: List, seed: string, 
   // A move that won at once in every position imagined is played even if the network does not think much of it.
   const won = [...q].filter(([i, v]) => v === 1 && got.get(i)!.length >= opt.worlds).map(([i]) => i); if (won.length) { counts.wins++; best = won.reduce((a, b) => (root.probs[b]! > root.probs[a]! ? b : a)); }
   if (best !== best0) counts.changed++;
-  return { action: off[best]!, offered: off, root, q };
+  return { action: off[best]!, offered: off, root, q, got };
 }
