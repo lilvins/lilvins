@@ -1,6 +1,6 @@
 # Piani per incrocio, gruppo 1
 
-- **Esame di ST30-001, parte 1 di 6: finito** alle 22:17 UTC, 68 righe su 68 in `misure/ace/ace-7baac23c754a-1.jsonl.gz`, 0 errori, risultato non guardato.
+- **Esame di ST30-001, parte 1 di 6: finito** (68 coppie, 0 errori, 84 minuti; macchina libera) alle 22:17 UTC, 68 righe su 68 in `misure/ace/ace-7baac23c754a-1.jsonl.gz`, 0 errori, risultato non guardato.
 - **Esame di ST30-001 (`ace-7baac23c754a`), parte 1 di 6**: partito alle 20:52 UTC, pesi controllati (`87c4412da6e746bd`), 68 coppie. Risultati non guardati.
 
 - **Macchina libera** dalle 20:10 UTC. Pronta per la rete di ST30-001 o per la prova contro il bot del 29 (parte 4), al via della principale. Reti G, D e W già qui.
