@@ -1,5 +1,5 @@
 // ripresa.ts FILE.json MOVE N [OUT.jsonl]: a saved sparring match taken up again from one of the person's moves, N times with what they could not see dealt again, then played to the end by the strongest bot on both sides (never the fast one: rule of the user).
-// Two arms on the same positions: "tu" goes on with the person's own moves of that turn as long as the cards and the answers are those of the match, then the bot; "bot" chooses by itself at once. NET is ours, FOENET the opponent's. SHARD=i/n, SEED=word.
+// Two arms on the same positions: "tu" goes on with the person's own moves of that turn as long as the cards and the answers are those of the match, then the bot; "bot" chooses by itself at once. NET is ours, FOENET the opponent's. SHARD=i/n, SEED=word, ARMS=bot only that arm: from the opening hand it says how good the pairing is for the person's list.
 // The difference between the arms is what the person's turn cost, or gained, against the bot's.
 import { appendFileSync, readFileSync } from "node:fs"; import { applyOfferedAction, createGame, findOfferedAction, getLegalActions, toGameAction } from "@one-piece-sim/engine-core"; import { resolveMatchDecks } from "@one-piece-sim/decks";
 import { Net } from "./net.js"; import { imagine, knowledge, listWeights } from "./imagine.js"; import { offers } from "./search.js"; import { advance } from "./memory.js"; import { Planner } from "./plan.js"; import { pilotFor } from "./bout.js";
@@ -18,5 +18,5 @@ async function play(arm: string, i: number) {
   }
   return { at, arm, i, won: z.winner === me ? 1 : 0, turns: z.turn, did };
 }
-for (let i = 0; i < Number(n); i++) if (i % of === sh) for (const arm of ["tu", "bot"]) { const t0 = Date.now(), r = await play(arm, i), line = JSON.stringify({ ...r, s: Math.round((Date.now() - t0) / 1000) }); if (out) appendFileSync(out, line + "\n"); console.log(line.slice(0, 400)); }
+for (let i = 0; i < Number(n); i++) if (i % of === sh) for (const arm of process.env.ARMS?.split(",") ?? ["tu", "bot"]) { const t0 = Date.now(), r = await play(arm, i), line = JSON.stringify({ ...r, s: Math.round((Date.now() - t0) / 1000) }); if (out) appendFileSync(out, line + "\n"); console.log(line.slice(0, 400)); }
 process.exit(0);
