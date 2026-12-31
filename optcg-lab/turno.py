@@ -3,7 +3,7 @@
   turno.py jobs SEED GAMES PART/OF [DONE.jsonl]        matches for bench.ts: every shuffle twice, once with each side going first
   turno.py count FILE...                               what going first is worth, and where the die's winner should go second
 
-ONLY=FILE plays only the pairings of the file; PILOT=... makes both sides plan whole turns with those options.
+ONLY=FILE plays only the pairings of the file. Both sides are the strongest bot, unless PILOT=net.
 
   python3 turno.py jobs turno-1 400 0/16 out.jsonl | NET=... ./run.sh bench.ts >> out.jsonl
 """
