@@ -6,7 +6,7 @@ What a studied choice teaches: the odds G gave, moved towards the options the pl
 Rows that hold: the choices the planner did not work out, with G's odds as they are; half of each batch (`teach_share`). The value learns the result of the match for who moves; value_mix<1 mixes in the starting network's own forecast (0: the forecasts are only held where they were).
 Held out: 15 blocks of shuffles in 100 (`game` is the block, i >> 2), never trained on. Every `every` steps the running average of the weights is marked on them: `worth` is what the network's favourite is worth there against G's,
 in points of winning chance a studied choice, by the shrunk measures (an option never tried counts zero, `third` says how often); `miss` the distance from the target; `moved` and `kept` how far it went from G where nothing was to learn.
-OUT_DIR/best keeps the best `worth` (stop=miss: the smallest `miss`) among the marks where the value's error is not above the starting network's by more than `value_slack`, OUT_DIR/at/STEP every mark. lead=CODE: only the rows of one Leader teach and mark (a network for that Leader)."""
+OUT_DIR/best keeps the best `worth` (stop=miss: the smallest `miss`) among the marks where the value's error is not above the starting network's by more than `value_slack`, OUT_DIR/at/STEP every mark. lead=CODE: only the rows of one Leader teach and mark (a network for that Leader). only=head: only the head that chooses among the options learns, so the forecasts are exactly the starting network's."""
 import glob, json, os, sys, time
 import numpy as np
 import fast
@@ -58,7 +58,7 @@ def tell(D, C, log):
         for _ in range(200): pickg = rs.choice(u, len(u)); cnt = np.bincount(np.searchsorted(u, pickg), minlength=len(u))[np.searchsorted(u, ids)]; bs.append(float((cnt * xs * y).sum() / max((cnt * xs * xs).sum(), 1e-12)))
         log(f"  result on the {name} promise, through zero: {slope:.2f} (95% over matches {np.percentile(bs, 2.5):.2f} to {np.percentile(bs, 97.5):.2f}); 1 = the promise is kept in full")
 if __name__ == "__main__":
-    out = os.path.abspath(sys.argv[1]); C = dict(init=os.environ.get("NET", ""), rows="", tau=0.03, trust=1.0, curse=1.0, floor=0.003, teach_share=0.5, hold=15, thin=0.35, lead="", defence=1.0, stop="worth", tell=0, minibatch=512, micro=64, lr=3e-5, max_grad=0.5, slow=0.01, value=0.25, value_on=1.0, value_mix=1.0, value_slack=0.001, steps=1000, every=50, patience=4, threads=2, seed=1, files=0, keep=1, note="")
+    out = os.path.abspath(sys.argv[1]); C = dict(init=os.environ.get("NET", ""), rows="", tau=0.03, trust=1.0, curse=1.0, floor=0.003, teach_share=0.5, only="", hold=15, thin=0.35, lead="", defence=1.0, stop="worth", tell=0, minibatch=512, micro=64, lr=3e-5, max_grad=0.5, slow=0.01, value=0.25, value_on=1.0, value_mix=1.0, value_slack=0.001, steps=1000, every=50, patience=4, threads=2, seed=1, files=0, keep=1, note="")
     for a in sys.argv[2:]: k, v = a.split("=", 1); assert k in C, k; C[k] = type(C[k])(v)
     os.makedirs(out, exist_ok=True); log = lambda x: (print(x, flush=True), open(out + "/log.txt", "a").write(x + "\n")); rng = np.random.default_rng(C["seed"]); t0 = time.time(); thin = np.random.default_rng(11)
     files = sorted(glob.glob(C["rows"] + "/rows-*.json")); files = files[:C["files"]] if C["files"] else files; Ds = []
@@ -71,7 +71,11 @@ if __name__ == "__main__":
     tr_T, tr_H = np.flatnonzero(T & ~held & one), np.flatnonzero(~T & ~held & one); V = subset(D, held & one); aim(V, C, noise); D["z"] = (C["value_mix"] * D["z"] + (1 - C["value_mix"]) * D["root"]).astype(np.float32)  # the marks keep the real result
     cnt = np.bincount(D["lead"][tr_T], minlength=400).astype(float); med = np.median(cnt[cnt > 0]); p = 1 / np.clip(cnt[D["lead"][tr_T]], med / 3, med * 3); p = p * np.where(D["own"][tr_T] == 0, C["defence"], 1.0); p /= p.sum()
     log(f"{len(tr_T)} rows teach and {len(tr_H)} hold; held out {int(V['taught'].sum())} and {int((~V['taught']).sum())} in {len(np.unique(V['game']))} blocks | turned by the target {100 * float((tops(D, D['tgt']) != tops(D, D['prior']))[T].mean()):.1f}% of the lessons")
-    pack = fast.Pack(C["init"] + "/scorer-model.json"); base = pack.w.copy(); m, v, mean, steps = np.zeros_like(pack.w), np.zeros_like(pack.w), pack.w.copy(), 0; tr = fast.Trainer(pack, C["threads"])
+    pack = fast.Pack(C["init"] + "/scorer-model.json"); base = pack.w.copy(); m, v, mean, steps = np.zeros_like(pack.w), np.zeros_like(pack.w), pack.w.copy(), 0; tr = fast.Trainer(pack, C["threads"]); free = np.ones(len(pack.w), np.float32)
+    if C["only"] == "head":  # only the part that chooses among the options learns: everything the forecast is made of stays the starting network's, weight for weight
+        free[:] = 0
+        for name in pack.t:
+            if name.startswith("policy"): free[pack.at(name)] = 1
     def spread(r):  # 95% of `worth` over the blocks held out
         pi, _ = odds(tr, V, C); a = V["adv"][tops(V, pi)] * V["taught"]; g = np.unique(V["game"], return_inverse=True)[1]; sa, sn = np.bincount(g, a), np.bincount(g, V["taught"]); rs = np.random.default_rng(3); b = [50 * sa[i].sum() / max(sn[i].sum(), 1) for i in (rs.integers(0, len(sa), len(sa)) for _ in range(400))]; return [round(float(np.percentile(b, 2.5)), 4), round(float(np.percentile(b, 97.5)), 4)]
     def mark(tag): r = marks(tr, V, C); r["worth95"] = spread(r) if tag == "mark" and "worth" in r else None; log(f"step {steps} {tag} {json.dumps(r)} | {np.linalg.norm(mean - base):.2f} from the start | {time.time()-t0:.0f}s"); return r
@@ -79,7 +83,7 @@ if __name__ == "__main__":
     key = (lambda r: r.get("miss", 9e9) if fair(r) else 9e9) if C["stop"] == "miss" else (lambda r: -r.get("worth", -9e9) if fair(r) else 9e9); best, bad, half = (key(r0), 0), 0, int(C["minibatch"] * C["teach_share"]); S6 = np.zeros(6); norms = []
     for i in range(C["steps"]):
         it = rng.choice(tr_T, half, p=p); ih = rng.choice(tr_H, C["minibatch"] - half, replace=False); ix = np.concatenate([it, ih]); B = batches(D, ix, C, D["tgt"], np.ones(len(ix), np.float32), C["micro"])[0]; g, st = tr.grad(B, [0.2, C["value"], 0.0, 1 / C["minibatch"]]); steps += 1
-        norm = float(np.linalg.norm(g)); norms.append(norm); g *= min(1, C["max_grad"] / (norm + 1e-9)); m += 0.1 * (g - m); v += 0.001 * (g * g - v); pack.w -= C["lr"] * min(1, steps / 20) * (m / (1 - 0.9 ** steps)) / (np.sqrt(v / (1 - 0.999 ** steps)) + 1e-8); tr.refresh(); mean += max(C["slow"], 1 / (steps + 1)) * (pack.w - mean); S6 += st
+        g *= free; norm = float(np.linalg.norm(g)); norms.append(norm); g *= min(1, C["max_grad"] / (norm + 1e-9)); m += 0.1 * (g - m); v += 0.001 * (g * g - v); pack.w -= C["lr"] * min(1, steps / 20) * (m / (1 - 0.9 ** steps)) / (np.sqrt(v / (1 - 0.999 ** steps)) + 1e-8); tr.refresh(); mean += max(C["slow"], 1 / (steps + 1)) * (pack.w - mean); S6 += st
         if steps % C["every"] == 0:
             log(f"step {steps} | teacher {S6[5]/C['every']/C['minibatch']:.4f} value {S6[1]/C['every']/C['minibatch']:.4f} grad {np.mean(norms[-C['every']:]):.2f}"); S6[:] = 0; now = pack.w.copy(); pack.w[:] = mean; tr.refresh(); r = mark("mark")
             if C["keep"]: pack.save(f"{out}/at/{steps:05d}/scorer-model.json"); json.dump(dict(step=steps, **r), open(f"{out}/at/{steps:05d}/mark.json", "w"))

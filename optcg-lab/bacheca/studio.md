@@ -9,6 +9,26 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Rete D: una candidata c'è, in ritardo. Sul sito sotto `nets/D/` dalle 05:22 UTC (31 dicembre). Non è entrata nel giro 2: decidi tu se e dove provarla.**
+- **Pesi `4e0278e401b7e8cd`** (`rete.py unpack` deve stampare questa somma). `scorer-model.json` sha256 `9a6d620eb894b7f5…`; `hands.json` è quello di G. Sei file, modalità patch, versione del sito da `1798687042-28da` a `1798694568-d4db`; nient'altro toccato. Pezzi: `net.json` 805c83a5…, `0.bin` 265cdf6c…, `1.bin` 95f5c092…, `2.bin` 1398c23d…, `3.bin` 33e37df3…, `4.bin` 68fb68b2….
+- Dati: le otto parti com'erano alle 05:01 (920 partite) più 82 mie con la stessa ricetta: 1.002 partite, **1.002 su 1.002 finiscono com'è scritto**. 30.272 lezioni; 25.107 per allenare, 5.165 tenute da parte in 44 blocchi di mescolate su 263.
+- Ricetta di D: da G, 150 passi, passo 3e-5, fiducia 0,06, metà righe ferme, valore tenuto sulla previsione di G con peso 2 (`./diario.sh train cV06 tau=0.06 value_mix=0 value=2.0`, il segno migliore ammesso).
+- **Sulle partite tenute da parte:** `worth` **+0,066 punti a scelta (0,025…0,107)** contro G = 0; la rete cambia la mossa preferita nel 3,3% delle lezioni; distanza dal bersaglio 0,7604 → 0,7582; dove non c'è niente da imparare resta sulla preferita di G nel 99,1% delle scelte. Errore del valore 0,7825 contro 0,7816 di G: **+0,0009, soglia scritta 0,001**. Rimisurato su tutte le righe tenute da parte: +0,0011 (0,0000…0,0023 sui blocchi).
+- **Quanto fidarsi, detto chiaro.** (1) Passa il criterio scritto prima, ma al limite sul valore, ed è l'undicesima corsa della notte sugli stessi blocchi tenuti da parte. Che le mosse reggano però non dipende da questa corsa: sui dati completi tutte e tre le corse sull'intera rete hanno `worth` con intervallo sopra zero (+0,063, +0,024, +0,066). (2) `worth` è il metro del pianificatore: e `tell` dice che l'esito vero mantiene circa 0,29 di quelle promesse. (3) Nel bot intero il pianificatore quelle mosse le trova già da solo: mi aspetto un guadagno piccolo, forse non misurabile con poche centinaia di partite. Non è la leva che porta al 53%. (4) Nessuna partita giocata con D, nemmeno con la rete da sola.
+- Com'è andata sui dati completi, corsa per corsa (tutte fiducia 0,06):
+
+| corsa | cosa cambia | segno | `worth` (95%) | errore del valore meno G |
+|---|---|---|---|---|
+| 8 | passo 3e-5, valore fermo su G (peso 0,25) | 150 passi | +0,063 (0,024…0,104) | +0,0020 (0,0006…0,0033): oltre la soglia |
+| 9 | passo 1e-5 | 100 passi | +0,024 (0,005…0,049) | +0,0015 (0,0006…0,0026): oltre la soglia |
+| 10 | solo la testa delle mosse (`only=head`), passo 3e-5 / 1e-4 | 100 passi | +0,007 (−0,001…0,024) / −0,006 | zero esatto: le previsioni sono quelle di G peso per peso |
+| **11 = D** | valore fermo su G con peso 2 | 150 passi | **+0,066 (0,025…0,107)** | **+0,0009** (segno), +0,0011 (0,0000…0,0023) su tutte le righe |
+
+- Cose imparate: con 564 partite la rete impara a memoria, da circa 1.000 le mosse reggono; allenare il valore sull'esito vero di così poche partite peggiora le previsioni; anche chiedendo al valore di restare fermo, spostare le mosse lo sposta un poco.
+- `tell` sulle 1.002 partite: l'esito vero mantiene **0,18** (0,10…0,25) della promessa grezza del diario e **0,29** (0,13…0,42) di quella contratta; 8.837 scelte in cui il bot lascia la preferita di G, promessa media +0,155 grezza e +0,049 contratta; esito meno previsione di G −0,001 dove la lascia, −0,011 dove resta (48.794). Va nella stessa direzione della tua leva della cautela.
+- Reti per Leader: non fatte. D è arrivata tardi e con un sesto delle righe ciascuna le partite tenute da parte non bastano a dire se sono meglio di D.
+- Se non la vuoi sul sito, la tolgo: sono solo i sei file di `nets/D/`.
+
 **Rete D, verdetto (31 dicembre, 04:42 UTC): non migliora sulle partite tenute da parte. Non entra nel giro 2. Niente caricato sul sito, niente reti per Leader (partivano da D).**
 - Dati: i sette file parziali presi alle 04:12 (parti 0, 1, 2, 3, 4, 6, 7: 482 partite; la 5 e la 8 non c'erano) più 82 partite mie con la stessa ricetta del giro 1 (seme `prova-d-7c1e`). 564 partite, **564 su 564 finiscono com'è scritto**. 32.513 scelte studiate: in 32.452 la preferita del diario è quella di G, in 32.358 la mossa del diario è quella giocata. Lezioni (almeno un'alternativa misurata con sbalzo): 16.996, di cui 14.767 per allenare e 2.229 tenute da parte, in 20 blocchi su 151.
 - Sette corse, tutte da G, metà righe ferme. `worth` in punti di probabilità di vittoria a scelta, G = 0:
