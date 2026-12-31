@@ -111,4 +111,19 @@ Base: il bot nuovo uscito dal giro 1. Correzioni: `D` (la rete nuova), `leader` 
 
 ## Le altre chat
 
-La tabella con la sorte di ogni chat è in fondo, scritta quando è fatta.
+Decise alle 02:47 UTC, dopo aver controllato che il lavoro di quelle chiuse fosse tutto su GitHub. Una chat chiusa si può sempre riaprire.
+
+| Chat | Che cosa ne è stato |
+|---|---|
+| calcolo notte 1, 2, 3, 4 | lavorano: giro 1, giro 2, esame |
+| piani per incrocio, gruppi 1, 2, 3 | lavorano: le curve dei 144 incroci, più le partite |
+| studio e allenamento | lavora: la rete D |
+| arco di Spritz | finisce la prova in corso, poi presta la macchina |
+| mondo dei bot, ladder | tiene vivo il sito e prepara la pagina delle curve |
+| Laboratorio dei piani, Io contro Claude, test e chiacchiere, Training arc Spritz | aperte e ferme: sono dell'utente |
+| carte nuove | aperta e ferma: serve quando escono carte, e le sue 153 correzioni vanno ancora unite |
+| i bot dei drink, Cambio carta, Sparring game strategy analysis | aperte e ferme: aspettano una risposta dell'utente |
+| analisi che guarda avanti, memoria del fondo del mazzo, Alvida al terzo turno, replay chiari, deck builder, Indagine, Statistiche dal vivo (sul PC, con Chrome) | **chiuse**: lavoro finito e salvato |
+| Guide Metafy (cloud), Statistiche dal vivo: OP Bounty e TCG Match Making | finite anche loro, ma si chiudono solo da un dispositivo dell'utente |
+
+Restano da unire dai rami delle chat chiuse: le quattro liste migliorate del deck builder (`claude/sparring-deck-builder`), le misure di `claude/optcg-alvida` e `claude/optcg-indagine`, le correzioni di `claude/optcg-fondo-mazzo`. Dopo l'esame: stanotte il codice delle partite non si tocca.
