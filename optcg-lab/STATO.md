@@ -256,7 +256,8 @@ Non più stagioni fatte in anticipo: `world/tick.py` fa andare avanti una ladder
 - **Due liste di Buggy a confronto:** quella dell'utente vince il 54,0%, quella da torneo il 57,2%: −3,1 ±3,8 su 768 coppie. Nessuna differenza dimostrata, con il bot ai comandi.
 - **Stagione 2 del vecchio mondo:** 40 coppe, 2.680 partite. Il primo ha vinto il 68,2% delle partite e 9 coppe.
 - **Velocità:** circa 20.000 partite all'ora con la rete sola su 4 processori liberi.
-- **Coppe online contro ladder umana** (`cups.json`, `ladder.json`): sui 25 matchup con almeno 30 partite distano in media 7,4 punti, e il solo caso ne spiega circa 5,3. Anche due fonti umane non arrivano al nostro obiettivo di 5: serve a leggere il criterio della fase 3, che resta com'è e non superato.
+- **Luffy & Ace (ST30-001) non è ancora insegnato al bot** (31 dicembre): la prova del 30 dicembre sulla sua catena (OP12-015, poi ST31-001, poi ST21-014 o ST30-012; `MATCHUP.md` del ramo `claude/optcg-livelli`) non è passata, +0,2 punti [−0,4, +0,8] su 3.210 partite della sola rete, e le catene sono salite solo da 0,51 a 0,57 a partita. `ace.ts` conta le catene nelle partite di `sfida.ts` giocate con `DIARY=1`. Dal 31 dicembre si allena una rete solo per questo mazzo: `ACE.md`, `ace.sh`, `catena-idea.ts`.
+- **Coppe online contro ladder umana** (`cups.json`, `ladder.json`): (corretto il 31 dicembre: `cups.json` somma anche i formati prima di OP18, quindi questa distanza va rifatta con `cups-op18.json`) sui 25 matchup con almeno 30 partite distano in media 7,4 punti, e il solo caso ne spiega circa 5,3. Anche due fonti umane non arrivano al nostro obiettivo di 5: serve a leggere il criterio della fase 3, che resta com'è e non superato.
 
 ## Analisi dopo la partita: si giudica il turno, non la mossa (29 dicembre 2026)
 
