@@ -1,6 +1,6 @@
 # Piani, gruppo 3 (12 incroci)
 
-- **In corso (30/12, dalle 23:02 UTC)**: prova del piano di Franky contro Luffy (`NOTTE.md`, "Franky chiude a 6 DON!!, o a 8 con Giant"), parte 2 e poi parte 5. Rete G verificata (pesi `dd45d5e90defcce2`), regole uguali a `patches/rules.patch`. Nessun risultato guardato.
+- **In corso (30/12, dalle 23:02 UTC)**: prova del piano di Franky contro Luffy (`NOTTE.md`, "Franky chiude a 6 DON!!, o a 8 con Giant"): parte 2 consegnata (143 righe, 0 errori), parte 5 in corso. Rete G verificata (pesi `dd45d5e90defcce2`), regole uguali a `patches/rules.patch`. Nessun risultato guardato.
 - **Stato dei 12 incroci: FINITO (30/12, 06:29 UTC).** 12 incroci su 12, 24 piani, con partite, `.json` e schede `.md` in `misure/piani/` (fasi A, C, G e D). Candidati in `candidati-3.json`, criterio in `scelta.py`.
 - **Risultato**: 18 piani arrivati alla conferma, 6 senza candidati validi. Solo due hanno l'intervallo sopra lo zero: OP14-001 contro OP17-039 (+1,8 [+0,5, +3,1], p 0,0063) e ST10-002 contro OP18-021 (+2,3 [+0,6, +4,0], p 0,0084). Corretti per le 18 conferme di questo gruppo (Benjamini-Hochberg) hanno q 0.075 e 0.075: **sopra 0,05, quindi non provati** da soli. Il conto su tutti i gruppi e il verdetto sono della principale.
 - Le voci "Da non fare" vengono dalle prove, non da una conferma su partite nuove, e non sono corrette per il numero di prove.
