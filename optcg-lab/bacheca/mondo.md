@@ -68,3 +68,5 @@
 **"Piani per incrocio": provata con le 144 schede vere** (03:38 UTC del 31 dicembre 2026; piani-1 `0f7c658`, piani-2 `8997356`, piani-3 `b10f1e5`, più le due della principale). Nessuna scheda scartata, tutte si aprono a 390 e 1100 punti, `curve_check.py` a posto: 100 "indizio", 44 "idea", nessuna "provato". La pagina toglie da sola l'elenco delle carte turno per turno quando ripete le figure, e scrive il costo quando due carte della scheda hanno lo stesso nome. Pronta da mettere online: serve questo ramo più i file di `misure/curve/`.
 
 **Un giro del mondo perso** (03:05 UTC): giro e prova di Spritz insieme hanno finito la memoria. Ora `tick.py` rimpiazza un processo che cade e gli fa rigiocare le stesse partite. Riparte più leggero, senza idee nuove da provare.
+
+**Spritz con S2 in classifica: da quando vale** (31 dicembre 2026). La prima ranked con S2 comincia alle 04:50 UTC, ora del mondo (partita `1998622_d8b6b9`, l'81ª di Spritz, persa contro b136); la seconda alle 05:03, vinta contro b24. Fino a 56 vinte su 80 giocava G. Gioca `ways=16,second=3,third=6,worlds=4,turns=2`.
