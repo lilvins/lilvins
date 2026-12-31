@@ -1,0 +1,203 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP15-058",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "sure": "indizio",
+  "why": "Lui ha 6 DON!! dal suo secondo turno: cominciando vinci circa la metà, da secondo un terzo."
+ },
+ "role": "Lui è veloce ma a corto di carte; tu devi arrivare vivo a EB04-007.",
+ "idea": "Qui il turno doppio è debole: lui ha al massimo 6 DON!!, quindi dopo OP05-119 EB05-033 ti ridà i DON!! ma non ti fa pescare. Vinci con i corpi: EB04-007 può attaccare OP15-118 appena entra, ma gli serve un DON!! in più perché quello arriva a 10000.",
+ "keep": {
+  "first": "OP15-078 con chi cerca.",
+  "second": "EB04-007 ed EB01-061; P-107 e OP09-078 in mano pesano."
+ },
+ "first": {
+  "say": "1 DON!!: ST31-005. 3 DON!!: OP17-074. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!: EB04-007 o P-107.",
+  "curves": [
+   {
+    "say": "EB04-007 in fila",
+    "plan": [
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: ST31-005 e OP01-016. 4 DON!!: EB01-061. 6 DON!! più uno: EB04-007. 8 DON!!: ancora EB04-007.",
+  "curves": [
+   {
+    "say": "EB04-007 in fila",
+    "plan": [
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "EB04-007 in fila",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Dal turno 9, quando ha finito gli Eventi: P-107 e EB04-007 attaccano insieme sotto un Leader difeso.",
+ "avoid": "Giocare OP05-119 appena puoi (−9): restituisci 10 DON!! e resti scoperto. Anche cambiare mano per cercare DON!! costa (−5).",
+ "from": "1000 partite della rete da sola in misure/piani (vince 42,1%: 49,2 da primo, 35,0 da secondo); un piano rigiocato su 1000 partite nuove: +0,3 punti [-1,8, +2,4]; prova del dado turno-1, 400 mescolate: cominciare vale +16,8 [+10,7, +22,8], vince 48% da primo e 32% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

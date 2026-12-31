@@ -1,0 +1,199 @@
+{
+ "hero": "OP18-021",
+ "foe": "ST38-001",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "sure": "indizio",
+  "why": "Due prove vanno dalla stessa parte (−7,0 e −5,5 per chi comincia), la seconda di poco non basta a dimostrarlo."
+ },
+ "role": "Tu fai pressione; lui scambia corpi che ne richiamano altri.",
+ "idea": "Quando i suoi Personaggi vanno KO ne arrivano altri: attaccarli conviene solo se ti danno fastidio. ST38-008 manda KO fino a costo 5, quindi OP18-034 è il corpo sicuro. Meglio il Leader, con due 7000 per turno.",
+ "keep": {
+  "first": "OP18-061 con EB02-035.",
+  "second": "OP18-061 con OP18-034."
+ },
+ "first": {
+  "say": "1 DON!!: EB02-017. 3 DON!!: OP18-061. 5 DON!!: EB02-035. 7 DON!!: OP18-034 con OP18-027.",
+  "curves": [
+   {
+    "say": "7000 e Leader",
+    "plan": [
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7
+      },
+      "lean": {
+       "face": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP18-061. 4 DON!!: PRB02-005. 6 DON!!: OP18-034 con EB02-035. 8 DON!!: OP18-034 con OP18-027.",
+  "curves": [
+   {
+    "say": "7000 e Leader",
+    "plan": [
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "7000 e Leader",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 6
+      },
+      "lean": {
+       "face": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Prima di OP14-120 e OP18-046 a 8 e 9 DON!!. OP18-050 ferma un attaccante fino a costo 7: averne tre ti salva il turno.",
+ "avoid": "Battere OP14-091 e ST38-010 per abitudine: gli regali un altro corpo.",
+ "from": "prova del dado turno-1, 400 mescolate: cominciare vale -7,0 [-12,8, -1,2], vince 54% da primo e 61% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

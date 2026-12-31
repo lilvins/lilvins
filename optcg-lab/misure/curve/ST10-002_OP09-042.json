@@ -1,0 +1,236 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP09-042",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "sure": "indizio",
+  "why": "Nella prova con la rete di oggi chi comincia guadagna 8,5 punti; con i piani vecchi era pari. Lui esplode a 5 DON!!: meglio non farglielo fare un turno prima."
+ },
+ "role": "Lui riempie il campo, tu difendi fino a EB04-007 e poi al turno doppio.",
+ "idea": "Dal terzo turno mette due corpi da 7000 alla volta. I tuoi piccoli non reggono: servono i DON!! in più per arrivare a EB04-007 un turno prima e avere un 9000 che batte i suoi 7000. Da secondo EB01-061 al turno 4 è la chiave.",
+ "keep": {
+  "first": "EB04-007 con una carta che cerca.",
+  "second": "EB01-061 ed EB04-007; OP15-078 qui vale poco."
+ },
+ "first": {
+  "say": "1 DON!!: ST31-005. 3 DON!!: OP17-074 o OP05-067. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!: EB04-007 o P-107.",
+  "curves": [
+   {
+    "say": "EB04-007 e tieni",
+    "plan": [
+     {
+      "say": "EB04-007 e tieni",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "EB04-007 e tieni",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "EB04-007 e tieni",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12
+      }
+     },
+     {
+      "say": "EB04-007 e tieni",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "EB04-007 e tieni",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: ST31-005 e OP01-016. 4 DON!!: EB01-061. 6 DON!! più uno: EB04-007. 8 DON!!: P-107. 10 DON!!: turno doppio se hai i due pezzi.",
+  "curves": [
+   {
+    "say": "EB01-061 poi EB04-007",
+    "plan": [
+     {
+      "say": "EB01-061 poi EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "EB01-061 poi EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "EB01-061 poi EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "EB01-061 poi EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "EB01-061 poi EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "EB01-061 poi EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "hand": [
+        "OP05-119"
+       ],
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -6
+      }
+     },
+     {
+      "say": "EB01-061 poi EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true,
+       "hand": [
+        "OP05-119",
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": 6
+      }
+     },
+     {
+      "say": "EB01-061 poi EB04-007",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "lean": {
+       "take:EB05-033": 4,
+       "spend:EB05-033": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "A 10 DON!!: prima attacca con tutti, poi OP05-119, che manda gli altri tuoi Personaggi in fondo al mazzo e ti dà un altro turno. Fallo solo con EB05-033 in mano: ti ridà 4 DON!! e, se lui ne ha almeno 6 più di te, ti fa pescare 3 carte. Quando riesce, da secondo, vinci quasi 4 volte su 5.",
+ "avoid": "Forzare OP05-119 senza EB05-033, o correre sul Leader (−4): lui ha counter da 2000 in quantità.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 43,6%: 46,4 da primo, 40,8 da secondo); un piano rigiocato su 1000 partite nuove: -0,4 punti [-2,4, +1,6]; prova del dado turno-1, 400 mescolate: cominciare vale +8,5 [+2,0, +15,0], vince 51% da primo e 43% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

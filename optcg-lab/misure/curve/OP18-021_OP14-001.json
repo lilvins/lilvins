@@ -1,0 +1,214 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP14-001",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "sure": "indizio",
+  "why": "Da secondo PRB02-005 cade al turno 4, subito prima dei suoi 5 DON!!. L'ultima prova però è vicina alla parità."
+ },
+ "role": "Lui corre con tanti corpi piccoli; tu li togli e poi vinci col peso.",
+ "idea": "Il suo turno è EB05-001 a 5 DON!!. Da secondo, PRB02-005 al turno 4 gli lascia 4 DON!! e glielo fa saltare: con lui vinci circa tre volte su quattro, senza circa 4 su 10. Poi batti i corpi piccoli girati: senza di loro lo scambio di potenza non serve.",
+ "keep": {
+  "first": "EB02-017, OP18-061 e OP15-078; PRB02-005 qui da primo serve poco.",
+  "second": "PRB02-005 sempre, se c'è; poi OP18-034."
+ },
+ "first": {
+  "say": "1 DON!!: EB02-017. 3 DON!!: OP18-061. 5 DON!!: EB02-035. 7 DON!!: OP18-034 con EB02-035 o OP18-027.",
+  "curves": [
+   {
+    "say": "due 7000",
+    "plan": [
+     {
+      "say": "due 7000",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "due 7000",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "due 7000",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "due 7000",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "due 7000",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "due 7000",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 8
+      },
+      "lean": {
+       "board": 2
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP18-061. 4 DON!!: PRB02-005. 6 DON!!: OP18-034 con EB02-035. 8 DON!!: OP18-034.",
+  "curves": [
+   {
+    "say": "PRB02-005 al turno 4",
+    "plan": [
+     {
+      "say": "PRB02-005 al turno 4",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "PRB02-005 al turno 4",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:OP18-061": 9
+      }
+     },
+     {
+      "say": "PRB02-005 al turno 4",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "PRB02-005 al turno 4",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "PRB02-005 al turno 4",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-027": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "PRB02-005 al turno 4",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP14-001",
+       "second": true
+      },
+      "lean": {
+       "take:PRB02-005": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Dopo il turno 8, quando ha finito le mani piene di EB05-001. Ha 5 Vite: servono due turni.",
+ "avoid": "Buttare una mano buona per cercare PRB02-005: arriva di più, ma le altre mani peggiorano e il totale resta uguale. E non usare OP18-027 per bloccare EB05-001 (−3).",
+ "from": "1000 partite della rete da sola in misure/piani (vince 51,1%: 47,0 da primo, 55,2 da secondo); un piano rigiocato su 1000 partite nuove: -2,5 punti [-5,6, +0,6]; prova del dado turno-1, 400 mescolate: cominciare vale -3,5 [-10,0, +3,0], vince 46% da primo e 50% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

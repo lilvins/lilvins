@@ -1,0 +1,304 @@
+{
+ "hero": "OP09-042",
+ "foe": "OP13-001",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "sure": "indizio",
+  "why": "È la scelta che decide: da primo sei circa pari, da secondo perdi due volte su tre."
+ },
+ "role": "Tu devi essere avanti subito; lui recupera coi DON!! attivi e con EB04-007.",
+ "idea": "Il Leader gira 5 DON!!, scarta una carta e mette EB05-021 dalla mano, che pesca 2 e porta un altro pezzo. Il suo Leader si difende girando DON!!: attacca con tanti 7000 invece che con uno solo. Quando mette OP14-031 e gira due dei tuoi, conta su EB05-021: costa 9 e quell'effetto si ferma a 8.",
+ "keep": {
+  "first": "OP09-056 o OP09-057 con EB05-021; ST25-004 pesa.",
+  "second": "OP09-048 con EB05-021; ST25-004 pesa."
+ },
+ "first": {
+  "say": "1 e 3 DON!!: OP09-056. 5 DON!!: EB05-021 con OP09-048 o ST25-003. 7 DON!!: di nuovo. 9 DON!!: OP16-056 e poi il Leader.",
+  "curves": [
+   {
+    "say": "EB05-021 con ST25-003",
+    "plan": [
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP09-056": 12
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:ST25-003": 9,
+       "put:OP09-048": 6
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "lean": {
+       "put:ST25-003": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   },
+   {
+    "say": "EB05-021 con OP09-048",
+    "plan": [
+     {
+      "say": "EB05-021 con OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP09-056": 12
+      }
+     },
+     {
+      "say": "EB05-021 con OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "EB05-021 con OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "EB05-021 con OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "EB05-021 con OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "EB05-021 con OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": false
+      },
+      "lean": {
+       "put:OP09-048": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP09-056. 4 DON!!: OP16-056 per fermare il suo attaccante. 6 DON!!: EB05-021 con OP09-048. 8 DON!!: di nuovo.",
+  "curves": [
+   {
+    "say": "OP16-056 e poi EB05-021",
+    "plan": [
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:ST25-001": 9
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP13-001",
+       "second": true
+      },
+      "lean": {
+       "put:OP09-048": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Entro il turno 9, prima di OP18-118: tutti gli attacchi nello stesso turno, quando ha i DON!! girati.",
+ "avoid": "Seguire una curva rigida (−10 in prova): se EB05-021 non c'è, sviluppa normale e difenditi.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 38,9%: 49,6 da primo, 28,2 da secondo); nessun piano provato è arrivato alla conferma; prova del dado turno-1, 400 mescolate: cominciare vale +18,5 [+12,4, +24,6], vince 48% da primo e 29% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

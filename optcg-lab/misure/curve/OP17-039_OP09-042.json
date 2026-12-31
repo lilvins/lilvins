@@ -1,0 +1,344 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP09-042",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "sure": "indizio",
+  "why": "L'altro esplode appena ha 5 DON!!: cominciando arrivi a 5 DON!! prima di lui, e OP17-049 entra quando lui ha ancora bisogno di ogni carta."
+ },
+ "role": "Lui corre: riempie il campo due pezzi alla volta. Tu difendi fino a OP17-048, poi comandi tu.",
+ "idea": "Dal terzo turno lui spende 5 DON!! e una carta e mette EB05-021 insieme a un altro pezzo da 7000. Le tue rimozioni da 4 DON!! non arrivano a quei costi, quindi la risposta è avere corpi più grossi: OP17-049 ti fa pescare 2 carte o ne fa scartare 2 a lui (sceglie lui), poi OP17-048 batte un 7000 girato a ogni turno.",
+ "keep": {
+  "first": "OP17-049 (la carta che pesa di più qui), OP17-048, più OP17-045 o OP17-054 per il turno 3.",
+  "second": "OP17-045 e un corpo da 4; OP17-050 da solo non basta."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-045 o OP17-054. 5 DON!!: OP17-049. 7 DON!!: OP17-048 prima di OP17-040. 9 DON!!: l'altro dei due. 11: OP17-118.",
+  "curves": [
+   {
+    "say": "OP17-049 e poi il 9000",
+    "plan": [
+     {
+      "say": "OP17-049 e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "keep": [
+       "OP17-049",
+       "OP17-048"
+      ],
+      "lean": {
+       "take:OP17-049": 9,
+       "take:OP17-048": 6
+      }
+     },
+     {
+      "say": "OP17-049 e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-054": 9
+      }
+     },
+     {
+      "say": "OP17-049 e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-044": 9
+      }
+     },
+     {
+      "say": "OP17-049 e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "OP17-049 e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "OP17-049 e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-054 ferma OP09-048",
+    "plan": [
+     {
+      "say": "OP17-054 ferma OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-054": 12
+      }
+     },
+     {
+      "say": "OP17-054 ferma OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12
+      }
+     },
+     {
+      "say": "OP17-054 ferma OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "OP17-054 ferma OP09-048",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP17-045. 4 DON!!: OP17-044, che obbliga ad attaccare lui. 6 DON!!: OP17-049 o OP17-040. 8 DON!!: OP17-048. 10 DON!!: OP17-118 con OP17-048 e OP17-045.",
+  "curves": [
+   {
+    "say": "scudo e poi il 9000",
+    "plan": [
+     {
+      "say": "scudo e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "scudo e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "scudo e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "scudo e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "scudo e poi il 9000",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-049 a 6 DON!!",
+    "plan": [
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12
+      }
+     },
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12
+      }
+     },
+     {
+      "say": "OP17-049 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Dal turno 10 o 11 con OP17-118: due o tre corpi grossi girano sul Leader. OP17-055 rende il Leader imbloccabile per l'ultimo colpo, perché lui ha OP09-048 e i bloccanti da 4.",
+ "avoid": "Correre sul Leader nei primi turni (−7 punti in prova) e spendere OP17-046 su un pezzo piccolo: tienila per ST25-002 o ST25-005 quando diventano bloccanti.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 41,6%: 44,0 da primo, 39,2 da secondo); nessun piano provato è arrivato alla conferma; prova del dado turno-1, 400 mescolate: cominciare vale +9,8 [+3,7, +15,8], vince 42% da primo e 32% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

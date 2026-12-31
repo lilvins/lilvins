@@ -1,0 +1,572 @@
+{
+ "hero": "EB05-010",
+ "foe": "ST10-002",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Provato: vince 29 volte su 100 da primo e 37 da secondo (1600 partite della rete da sola); confermato su mescolate nuove e, tutte e 18 le coppie insieme, col bot più forte. Attenzione: in questa coppia le poche partite del bot più forte (34) andavano al contrario."
+ },
+ "role": "Corri tu: a 10 DON!! lui gioca due turni di fila.",
+ "idea": "Tutto gira intorno al turno in cui cala OP05-119. Parte da tre Vite sole e fino ad allora fa poco, quindi ogni tuo turno deve togliergliene almeno una. Arriva al suo turno da 10 DON!! con tre Vite o più e un corpo che para: nel turno extra attacca poco, perché ha rimesso via i DON!! e i corpi.",
+ "keep": {
+  "first": "OP17-109 oppure una cerca con EB05-055.",
+  "second": "Una cerca con EB05-052 o OP17-109."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016; 9 DON!!: EB05-055 o OP17-114; OP17-022 a 10 DON!! solo quando chiude; se ha ancora 4 Vite, OP17-112.",
+  "curves": [
+   {
+    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016; 9 DON!!: EB05-055 o OP17-114; OP17-022 a 10 DON!! solo quando chiude; se ha ancora 4 Vite, OP17-112",
+    "plan": [
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 10,
+       "foeLifeMax": 2
+      },
+      "lean": {
+       "put:OP17-022": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 10,
+       "foeLife": 4
+      },
+      "lean": {
+       "put:OP17-022": -8,
+       "put:OP17-112": 8
+      }
+     }
+    ]
+   },
+   {
+    "say": "Law riprende Nami. OP13-031 riporta in mano EB05-055 e la rigioca: un'altra Vita e un altro corpo. 1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055; 7 DON!!: OP13-031 o EB05-016; 9 DON!!: OP17-114 o OP13-031; 10 DON!!: OP17-112",
+    "plan": [
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP13-031": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:OP13-031": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-055": 4,
+       "own:EB05-055": 4
+      }
+     }
+    ]
+   },
+   {
+    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016 o EB05-055; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: EB05-055 o OP17-114; OP17-022 a 10 DON!! solo quando chiude; se ha ancora 4 Vite, OP17-112.",
+  "curves": [
+   {
+    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: EB05-055 o OP17-114; OP17-022 a 10 DON!! solo quando chiude; se ha ancora 4 Vite, OP17-112",
+    "plan": [
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 10,
+       "foeLifeMax": 2
+      },
+      "lean": {
+       "put:OP17-022": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 10,
+       "foeLife": 4
+      },
+      "lean": {
+       "put:OP17-022": -8,
+       "put:OP17-112": 8
+      }
+     }
+    ]
+   },
+   {
+    "say": "Law riprende Nami. OP13-031 riporta in mano EB05-055 e la rigioca: un'altra Vita e un altro corpo. 2 DON!!: EB05-050 o OP13-113; 4 DON!!: OP17-109 o EB05-052; 6 DON!!: EB05-055; 8 DON!!: OP13-031 o EB05-016; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 12
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP13-031": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     },
+     {
+      "say": "Law riprende Nami",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-055": 4,
+       "own:EB05-055": 4
+      }
+     }
+    ]
+   },
+   {
+    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 2 DON!!: EB05-050 o OP13-113; 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "ST10-002",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Prima che abbia 10 DON!!; se non riesci, tieni OP17-112 per il turno dopo il doppio turno.",
+ "avoid": "Spendere tutti i counter prima del doppio turno: è lì che servono.",
+ "from": "chi comincia: misure/turno; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 31%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+}

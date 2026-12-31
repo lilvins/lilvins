@@ -1,0 +1,212 @@
+{
+ "hero": "OP09-042",
+ "foe": "EB05-010",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "sure": "indizio",
+  "why": "Le due prove senza piani danno da 7 a 10 punti a chi comincia; con i piani è quasi pari."
+ },
+ "role": "Tu hai i corpi più grossi, lei rimette Vite.",
+ "idea": "Il Leader gira 5 DON!!, scarta una carta e mette EB05-021 dalla mano, che pesca 2 e porta un altro pezzo. I suoi corpi si fermano a 6000 fino a OP17-022: i tuoi 7000 li battono. Però quando vanno KO lei guadagna una Vita, quindi mescola: batti quelli che attaccano ogni turno e colpisci il Leader col resto.",
+ "keep": {
+  "first": "EB05-021 con OP09-048; ST25-002 pesa.",
+  "second": "OP16-056 ed EB05-021; OP09-051 e ST25-003 pesano."
+ },
+ "first": {
+  "say": "1 e 3 DON!!: OP09-056. 5 DON!!: EB05-021 con ST25-003 o OP09-048. 7 DON!!: EB05-021 con OP09-048. 9 DON!!: OP16-056 e poi il Leader.",
+  "curves": [
+   {
+    "say": "EB05-021 due turni di fila",
+    "plan": [
+     {
+      "say": "EB05-021 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP09-056": 12
+      }
+     },
+     {
+      "say": "EB05-021 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "EB05-021 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "EB05-021 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "EB05-021 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "EB05-021 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": false
+      },
+      "lean": {
+       "put:ST25-003": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP09-056. 4 DON!!: OP16-056. 6 DON!!: EB05-021 con OP09-048. 8 DON!!: di nuovo. 10 DON!!: OP16-056 e poi il Leader.",
+  "curves": [
+   {
+    "say": "OP16-056 e poi EB05-021",
+    "plan": [
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:ST25-001": 9
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "OP16-056 e poi EB05-021",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "EB05-010",
+       "second": true
+      },
+      "lean": {
+       "put:OP09-048": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Prima dei suoi 10 DON!!: OP17-022 gira tutto il tuo campo, bloccanti compresi.",
+ "avoid": "La curva rigida (−9) e cercare OP09-051 (−4,5).",
+ "from": "1000 partite della rete da sola in misure/piani (vince 63,8%: 67,4 da primo, 60,2 da secondo); nessun piano provato è arrivato alla conferma; prova del dado turno-1, 400 mescolate: cominciare vale +10,5 [+4,3, +16,7], vince 65% da primo e 55% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

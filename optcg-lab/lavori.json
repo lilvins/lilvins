@@ -17,6 +17,10 @@
           "text": "Mondo dei bot, sparring e questa lista stanno nello stesso posto. Ogni chat del progetto può scaricare il bot da qui, provarlo e aggiornare il sito."
         },
         {
+          "title": "Letale, i puzzle",
+          "text": "70 puzzle da risolvere: una regola, la prima mossa giusta, il turno che chiude la partita. In 14 riprendi una partita a metà contro il bot, con la sua mano coperta. Si aprono da «Puzzle» nel menu."
+        },
+        {
           "title": "Sparring",
           "text": "Quattro livelli, analisi degli errori, mani e ricerche del bot a fine partita, deck builder con liste salvate."
         },
@@ -38,7 +42,7 @@
         },
         {
           "title": "Ladder dei bot",
-          "text": "162 bot con mazzo, gruppo e orari propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. Le partite sono giocate poco prima e mostrate a orario."
+          "text": "166 bot con mazzo e gruppo propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. Il 30 dicembre i primi 50 hanno giocato 1.500 ranked in più, viste in diretta."
         },
         {
           "title": "Mondo dei bot",
