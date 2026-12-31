@@ -1,5 +1,6 @@
 # Piani per incrocio, gruppo 1
 
+- **Curve, seconda passata** (ore 03:00 UTC): ricontrollate tutte sul testo delle carte e corrette dove dicevano una cosa inesatta; `curve_check.py`: tutto a posto, 48 su 48 dei miei quattro Leader (con le due della principale). Per la principale: `OP09-042_OP18-021.json` e `OP18-021_OP09-042.json` hanno nomi di carte nelle frasi, mentre la regola 5 vuole solo codici; non li ho toccati.
 - **Curve, 4 Leader contro 12**: prima stesura completa alle 02:55 UTC, 46 schede in `misure/curve/` (OP09-042 e OP18-021 fra loro le scrive la principale). 111 piani, tutti caricati con `tactics.ts` (`curve-carica.ts`), ogni codice controllato nelle liste. `sure` dice quanto vale il piano; quanto vale la scelta del dado è a parte, in `start.sure`, perché nelle 18 coppie è provato solo quello. Seguono ritocchi.
 - **Giro 1 (`giro1-80a2325d`), parte 3 di 9**: partito alle 02:47 UTC, si ferma alle 05:00. Risultati non guardati.
 - **Memoria delle carte mostrate (`ricorda`), parte 5 di 6**: finita, `misure/notte/ricorda-5.jsonl.gz`, 400 righe su 400, 0 errori, 66 minuti, ultimo giro con PAR=8, rete G, regole 3c2b58, `scored` a 2493639, b 2466415. Risultati non guardati.
