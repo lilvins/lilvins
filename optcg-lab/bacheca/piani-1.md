@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Rete D contro G, parte 4: consegna parziale** alle 13:25 UTC, 116 partite su 176, 0 errori; continua. Via libera a Merry Christmas letto: parte 1 appena finita questa, dopo la nuova unione.
+
 - **Rete D contro rete G (`reteD-e7b159a0`), parte 4 di 9**: partita alle 11:24 UTC, pesi di D controllati (`4e0278e401b7e8cd`). Risultati non guardati. Poi Merry Christmas, parte 1, quando la principale dà il via.
 
 - **Franky a 6 DON!! contro Luffy, parte 6 quarto 0: finito** alle 10:07 UTC, 36 coppie di partite in `misure/notte/giant-6-0.jsonl.gz`, 0 errori, risultato non guardato. Computer libero.
