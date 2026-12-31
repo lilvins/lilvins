@@ -50,6 +50,7 @@ export function calm(s: GameState): GameState {
 /** A position reached while playing ahead, kept for as long as the decision lasts: many ways to play a turn start with the same moves, and there the moves on offer, the network's answer and the next position are worked out once. Changes nothing in what is chosen. */
 interface Spot { s: GameState; of?: ReturnType<typeof offers>; says?: Promise<Score>; ends?: Promise<Score>; rests?: Promise<Score>; seen?: string; next: Map<string, Spot> }
 export class Planner {
+  /** ways to play that only a suggestion brought: as long as there are none, this bot plays as it would without suggestions */ fresh = 0; /** those it chose */ took = 0;
   private spots = new WeakMap<GameState, Spot>();
   private spot(s: GameState): Spot { let x = this.spots.get(s); if (!x) this.spots.set(s, (x = { s, next: new Map() })); return x; }
   private go(x: Spot, a: LegalAction): Spot { let y = x.next.get(a.actionId); if (!y) x.next.set(a.actionId, (y = { s: step(x.s, a), next: new Map() })); else planned.again++; return y; }
@@ -186,7 +187,7 @@ export class Planner {
     while (!ways.length && m < 6) { // all the ways, in the same imagined position
       const x = world(m++); if (!x) continue; const firsts = order.filter((i, j) => j < 1 || (j < o.moves && root.probs[i]! >= o.floor));
       const hinted = new Set<Point[]>(), got = await Promise.all([...firsts.map((i) => this.run(x.z, viewer, x.list, undefined, off[i])), ...((o.carry || opens) && this.left?.turn === s.turn ? [this.run(x.z, viewer, x.list, this.left.points, undefined).then((g) => { planned.carried++; return g; })] : []), ...Array.from({ length: o.ways }, (_, j) => this.run(x.z, viewer, x.list, undefined, undefined, new Rng(`${seed}/${s.revision}/way/${j}`))), ...Array.from({ length: o.hints }, (_, j) => this.mind?.hint?.(j)).filter((h) => h !== undefined).map((h) => this.run(x.z, viewer, x.list, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, h).then((g) => { planned.hinted++; hinted.add(g.points); return g; }))].map((q) => q.catch(() => undefined)));
-      const had = new Set<string>(); for (const g of got) if (g?.points.length) { const id = g.points.map((p) => p.key).join(">"), first = names.indexOf(g.points[0]!.key); if (first >= 0 && !had.has(id)) { had.add(id); ways.push({ points: g.points, v: [g.v], first, ...(hinted.has(g.points) ? { hint: true } : {}) }); } }
+      const had = new Set<string>(); for (const g of got) if (g?.points.length) { const id = g.points.map((p) => p.key).join(">"), first = names.indexOf(g.points[0]!.key); if (first >= 0 && !had.has(id)) { had.add(id); if (hinted.has(g.points)) this.fresh++; ways.push({ points: g.points, v: [g.v], first, ...(hinted.has(g.points) ? { hint: true } : {}) }); } }
     }
     if (!ways.length) return off[order[0]!]!;
     // A win worked out on the powers joins the other ways, and is judged as they are: played on the engine, in positions of its own.
@@ -225,6 +226,6 @@ export class Planner {
     }
     if (this.diary) { const by = new Map<number, Way>(); for (const y of all) if (y !== base && !y.kill && y.first !== base.first && y.v.length > 1) { const z = by.get(y.first); if (!z || y.v.length > z.v.length || (y.v.length === z.v.length && mean(y) > mean(z))) by.set(y.first, y); } if (!best.kill) this.note(order[0]!, best.first, base.v.slice(1), [...by].map(([i, y]) => [i, y.v.slice(1)] as const)); }
     if (o.look && !best.kill && best.first !== order[0] && !(await this.holds(best.points, viewer, o.look, () => world(m++)))) { this.plan = []; return off[order[0]!]!; }
-    if (grown.includes(best)) planned.bred++; if (best.hint) planned.took++; if (best.first !== order[0]) planned.changed++; if (best.kill) planned.strikes++; this.plan = best.kill ? [] : best.points.slice(1); /* the winning line is worked out again after every answer */ return off[best.first]!;
+    if (grown.includes(best)) planned.bred++; if (best.hint) { planned.took++; this.took++; } if (best.first !== order[0]) planned.changed++; if (best.kill) planned.strikes++; this.plan = best.kill ? [] : best.points.slice(1); /* the winning line is worked out again after every answer */ return off[best.first]!;
   }
 }
