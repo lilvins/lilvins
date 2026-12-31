@@ -1,5 +1,6 @@
 # Piani per incrocio, gruppo 1
 
+- **Rete D contro G, parte 4: finito** alle 14:43 UTC, 176 righe su 176 in `misure/notte2/reteD-e7b159a0-4.jsonl.gz`, 0 errori, risultato non guardato.
 - **Rete D contro G, parte 4: consegna parziale** alle 13:25 UTC, 116 partite su 176, 0 errori; continua. Via libera a Merry Christmas letto: parte 1 appena finita questa, dopo la nuova unione.
 
 - **Rete D contro rete G (`reteD-e7b159a0`), parte 4 di 9**: partita alle 11:24 UTC, pesi di D controllati (`4e0278e401b7e8cd`). Risultati non guardati. Poi Merry Christmas, parte 1, quando la principale dà il via.
