@@ -14,4 +14,4 @@
 - Esame della notte, parte 2/10 (finale): `misure/notte2/esame2-21e5a671-2.jsonl.gz`, 160 partite su 160, 0 errori, 151 min. Non contate.
 - Franky 6 DON!!, parte 3 quarto 3: `misure/notte/giant-3-3.jsonl.gz`, 35 coppie, 0 errori (.err vuoti), 36 min. Non contate. Questa sessione ha finito.
 - Rete D, parte 3 (finita 15:06 UTC): `misure/notte2/reteD-e7b159a0-3.jsonl.gz`, 176 partite, 0 errori, 222 min. Non contate.
-- Merry Christmas, parte 0 (parziale, in corso alle 17:10 UTC): `misure/natale/natale-0.jsonl.gz`, 61 coppie su 167, 0 errori; fine stimata 21:00. La rete W (`a04d4e66e6663801`) c'è. Non contate.
+- Merry Christmas, parte 0 (parziale, in corso alle 19:10 UTC): `misure/natale/natale-0.jsonl.gz`, 121 coppie su 167, 0 errori; fine stimata 20:40. La rete W (`a04d4e66e6663801`) c'è. Non contate.
