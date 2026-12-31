@@ -21,3 +21,5 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 09:42 UTC ATTENZIONE esame parte 0: 6 partite su 160 (i 1294 1295 1452 1453 1454 1455) sono diverse tra la mia macchina e la versione sul ramo comune (mosse; la 1454 anche nel campo w). Tenuta quella contata; la mia è nel commit 9cb5ca9
 - 10:20 UTC Franky 6 DON!! parte 3 quarto 0 consegnata: 36 coppie, errori 0, 41 minuti
 - 11:24 UTC prendo la lista di Spritz, blocco --from 300 --games 100
+- 18:52 UTC lista di Spritz blocco 300-399 consegnata: 200 partite (100 oggi, 100 s1), nessuna doppia, nessuna rotta, 445 minuti
+- 18:52 UTC prendo la rete D parte 0 (reteD-e7b159a0 0 9)
