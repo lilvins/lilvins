@@ -17,3 +17,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 05:00 UTC giro 1 parte 0 finale: 88 partite, errori 0, 133 minuti (02:47-05:00)
 - 06:30 UTC giro 2 parte 0: 65 partite, errori 0, 87 minuti (05:03-06:30)
 - 08:30 UTC esame parte 0, parziale: 103 partite su 160, errori 0
+- 09:39 UTC esame parte 0 finale: 160 partite su 160, errori 0
