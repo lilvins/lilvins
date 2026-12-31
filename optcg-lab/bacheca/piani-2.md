@@ -68,3 +68,4 @@ Completa: `misure/notte/lontano-esame-4.jsonl.gz`, 192 righe (48 per file), ognu
 
 **Memoria delle carte mostrate (`RICORDA.md`), parti 0 e 4 di 6** (seme `ricorda-57ab2c822b11`): partite alle 21:49 UTC, una dopo l’altra, 400 partite attese per parte, rete G (`dd45d5e90defcce2`), codice uguale al ramo comune.
 - **Parte 0: completa, 400 righe** ([100, 100, 100, 100]), ognuna una volta sola, 0 errori, 63 minuti, 1 lanci. `scored [2484852, 2516648]`, 4 chiusure. `misure/notte/ricorda-0.jsonl.gz`.
+- **Parte 4: completa, 400 righe** ([100, 100, 100, 100]), ognuna una volta sola, 0 errori, 70 minuti, 1 lanci. `scored [2516211, 2555388]`, 4 chiusure. `misure/notte/ricorda-4.jsonl.gz`.
