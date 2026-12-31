@@ -53,7 +53,7 @@ class Bench:
         self.w = [self.worker() for _ in range(n)]; self.fell = 0
         for w in self.w: assert w.stdout.readline().strip() == "ready"
         self.played = 0
-    def worker(self): return subprocess.Popen([LAB + "/run.sh", "bench.ts"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+    def worker(self): return subprocess.Popen([LAB + "/run.sh", "bench.ts"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1, env={**os.environ, "NODE_OPTIONS": os.environ.get("NODE_OPTIONS", "") + " --max-old-space-size=" + os.environ.get("HEAP", "2800")}) # the last limit counts: with many workers the machine has no room for the 8 GB each may take otherwise
     def play(self, jobs):
         """Plays them all and gives the results in the same order."""
         import threading
@@ -107,7 +107,7 @@ def rome(ms):
 
 class World:
     def __init__(self, s): global AHEAD; AHEAD = s.get("ahead", 0); self.own, self.minds, self.event, self.hold, self.fresh = {}, {}, None, [], {}; self.__dict__.update(s); self.by = {b["id"]: b for b in self.bots}; self.home = {m: g for g in self.groups for m in g["members"]}
-    rules = RULES; ver = os.environ.get("BOT", "G con i piani di turno")
+    rules = RULES; ver = os.environ.get("BOT", load(LAB + "/forte.json")["name"])
     def state(self): return {k: v for k, v in self.__dict__.items() if k not in ("by", "home", "r", "bench", "facts")}
 
     def seed(self, t):
@@ -764,6 +764,9 @@ def main():
         W.until = max(W.until, now + int(float(opt("--lead", "0")) * MIN)) # to be watched: the first match starts when its documents are on the site
     W.r, W.bench, W.facts, W.t0 = random.Random(secrets.token_hex(8)), bench, [], W.until; n0 = W.count; k0 = len(W.tests)
     W.equip(); W.recheck(); W.run(now + int(float(opt("--hours", "3")) * HOUR)); bench.close()
+    if W.__dict__.get("pilot") != PILOT: # the whole world has changed bot: said once, at the start of the first match played with it
+        new = sorted((g["start"], g["a"], g["b"]) for q in W.plays.values() for g in q if g["start"] >= W.t0)
+        if new: W.fact(new[0][0], "bot nuovo", list(new[0][1:]), pilot=PILOT); W.pilot = PILOT
     ev = sorted([(g["start"], 1) for q in W.plays.values() for g in q if g["start"] >= W.t0] + [(g["end"], -1) for q in W.plays.values() for g in q if g["start"] >= W.t0]); live, best, low = 0, 0, 99
     for x, d in ev:
         live += d; best = max(best, live)
