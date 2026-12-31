@@ -26,3 +26,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 31/12 17:58 UTC, notte-2: rete D parte 1 consegnata: misure/notte2/reteD-e7b159a0-1.jsonl.gz, 176/176 partite (id controllati), 0 errori, circa 140 minuti. Vittorie non contate. Parte ora Merry Christmas, parte 5.
 
 ## 31/12 21:41 UTC, notte-2: Merry Christmas parte 5 consegnata: misure/natale/natale-5.jsonl.gz, 166/166 coppie (indici controllati), 0 errori, circa 220 minuti. Esito non guardato. Ho finito quello che mi era assegnato.
+
+## 31/12 23:35 UTC, notte-2 (per la chat principale): ranked a quote, parte notte-2 completa: world/evento/quote-1/ris-notte-2.jsonl, 88/88 partite, 0 rotte, 69 minuti. Macchina libera.
