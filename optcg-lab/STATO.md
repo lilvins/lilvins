@@ -661,3 +661,11 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - Bocciate: cautela, fiducia, mano, effetti, i piani dello studio come suggerimenti.
 - La rete D dello studio è arrivata dopo il termine: da provare a parte.
 - Una partita si ripete identica sulla stessa macchina, ma non su processori diversi.
+
+## Dopo la seconda notte (31 dicembre 2026)
+
+- **Il piano dei sei DON!! di Franky contro Luffy ST10-002 non passa**: 53,8% senza, 51,6% con, −2,2 punti (−4,9 / +0,5) su 1.000 coppie col bot del 30 dicembre. Resta fuori dai bot e dallo sparring. Il Luffy della prova cala Robin quando funziona, ma non prepara la partita per arrivarci come farebbe una persona.
+- Il bot nuovo gioca nel mondo dalle 09:49 UTC: circa 49 partite di ladder all'ora contro 124 di prima (un giro per parte).
+- `bout.ts`: una parte può ricevere piani solo come suggerimento (`hints`), e dice se hanno mai avuto voce (`heard`). `pilot.ts` con `HINT=1` li prova senza rigiocare le partite in cui non cambiano niente.
+- Unito il ramo `optcg-spritz`: `lethal.ts` più veloce, opzioni `branch` e `last` spente.
+- In corso: `PROVE-31-DICEMBRE.md`.

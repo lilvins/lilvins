@@ -94,12 +94,13 @@ export function survives(line: readonly Swing[], f: Front, h: Hold): boolean {
       const n = Math.min(life, a.double ? 2 : 1), up = a.banish ? [] : h.life.slice(taken, taken + n), p = [...plain], e = [...events]; for (const g of up) { if (g.event) e.push(g); else if (g.plain) p[g.plain] = (p[g.plain] ?? 0) + 1; }
       if (go(i + 1, taken + n, blockers, don, p, e)) return true;
     }
-    // Stop it with cards: every smallest set that is enough.
-    const pay = (left: number, from: number, p: number[], ev: Guard[], d: number): boolean => {
+    // Stop it with cards: every smallest set that is enough. The same cards spent in another order leave the same position: `dead` keeps the ones that already failed, or a hand full of Events takes hours.
+    const dead = new Set<string>(), pay = (left: number, from: number, p: number[], ev: Guard[], d: number): boolean => {
       if (left <= 0) return go(i + 1, taken, blockers, d, p, ev);
+      const was = ev.length < 3 ? "" : `${left},${from},${d},${p.join()}|${ev.map((e) => `${e.event}.${e.cost}.${e.plain}`).join()}`; if (was && dead.has(was)) return false;
       for (let j = 0; j < ev.length; j++) { const g = ev[j]!, rest = ev.filter((_, k) => k !== j); if (g.cost <= d && pay(left - g.event, from, p, rest, d - g.cost)) return true; if (g.plain && pay(left - g.plain, from, p, rest, d)) return true; }
       for (let v = from; v > 0; v--) if (p[v]) { const q = [...p]; q[v]!--; if (pay(left - v, v, q, ev, d)) return true; }
-      return false;
+      if (was) dead.add(was); return false;
     };
     if (plain.reduce((x, n, v) => x + n * v, 0) + events.reduce((x, g) => x + Math.max(g.event, g.plain), 0) >= need && pay(need, plain.length - 1, plain, events, don)) return true;
     memo.add(key); return false;
@@ -140,7 +141,7 @@ export function solve(f: Front, holds: readonly Hold[], every = true): Line | un
       const best = lines.slice(0, 12), now = new Set(lines.map((l) => l.order.map((x) => `${x.id}${x.again ?? ""}${x.over}`).join())); for (const b of best) for (const o of orders(b.order.map((x, i) => ({ x, g: b.give[i]! })), 240)) { const k = o.map((y) => `${y.x.id}${y.x.again ?? ""}${y.x.over}`).join(); if (now.has(k)) continue; now.add(k); const l = { order: o.map((y) => y.x), give: o.map((y) => y.g), won: 0 }; for (let j = 0; j < from; j++) if (!survives(l.order, f, holds[j]!)) l.won++; lines.push(l); }
     }
   }
-  const b = lines[0], more = next.filter((l) => l !== b).slice(0, 5).map((l) => ({ order: l.order, give: l.give, p: l.won / Math.min(16, holds.length), asks: ask(l) })); return b && { order: b.order, give: b.give, p: b.won / holds.length, asks: ask(b), more };
+  const b = lines[0], more = next.filter((l) => l !== b).slice(0, 5).map((l) => ({ order: l.order, give: l.give, p: l.won / holds.length, asks: ask(l) })); return b && { order: b.order, give: b.give, p: b.won / holds.length, asks: ask(b), more };
 }
 /** The next move of a line: the DON!! its first attacker still needs, or the attack. */
 export function firstMove(l: Line, legal: readonly LegalAction[], me: PlayerId): LegalAction | undefined {
@@ -162,7 +163,7 @@ export class March {
 /** The hands the player thinks possible, as card numbers; later in the turn the same ones, cut or filled to the size the hand has now. */
 export class Belief {
   constructor(readonly deals: { hand: string[]; life: string[]; deck: string[] }[], readonly probe?: Probe) {}
-  static from(worlds: readonly GameState[], me: PlayerId): Belief { return new Belief(worlds.map((z) => { const f = z.players[other(me)], n = (cs: readonly { cardNumber: string }[]) => cs.map((c) => c.cardNumber); return { hand: n(f.hand), life: n(f.life), deck: n(f.deck) }; }), worlds[0] && new Probe(worlds[0], me)); }
+  static from(worlds: readonly GameState[], me: PlayerId, table = worlds[0]): Belief { return new Belief(worlds.map((z) => { const f = z.players[other(me)], n = (cs: readonly { cardNumber: string }[]) => cs.map((c) => c.cardNumber); return { hand: n(f.hand), life: n(f.life), deck: n(f.deck) }; }), table && new Probe(table, me)); }
   holds(s: GameState, me: PlayerId, most = 64, answers: readonly Guard[] = []): Hold[] {
     const f = s.players[other(me)], g = guards(s, me, this.probe); return this.deals.slice(0, most).map((d, i) => { const h = d.hand.length === f.hand.length ? d.hand : new Rng(`belief/${i}/${f.hand.length}/${f.life.length}`).shuffle([...d.hand, ...d.deck.slice(0, Math.max(0, f.hand.length - d.hand.length))]).slice(0, f.hand.length); return { hand: [...h.map(g), ...answers], life: d.life.slice(-f.life.length || d.life.length).map(g) }; });
   }
