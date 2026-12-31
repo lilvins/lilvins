@@ -18,6 +18,8 @@ Scritto alle 16:30 UTC, prima di allenare e di giocare le prove.
 
 **Dal giro 60 (18:31 UTC)** la spinta a giocare searchini passa da 1 a 2 e vale anche dopo la prima combo, finché manca un pezzo; quando un searchino guarda le carte vale ogni pezzo che manca, non solo il primo. Motivo: confrontato con partite di giocatori forti che l'utente ci ha dato (restano private), il bot fa la prima combo in tempo come loro ma poi smette di cercare e la seconda non arriva quasi mai; la rete in allenamento, guardata al giro 58, faceva lo stesso. Quella guardata ha usato partite sue (seme `ace-turni`, rete da sola) e non serve a scegliere niente: il criterio qui sotto non cambia.
 
+**Dal giro 79 (19:11 UTC) la lista principale è la C**, chiesta dall'utente al posto della A: 4ª alla ChinoizeCup #155 del 29 dicembre (81 giocatori, 6-1), ultima versione di una lista arrivata 2ª anche alla #149 e alla #151 (la B). OP01-016 4, EB02-017 4, EB04-002 3, OP15-009 2, OP12-015 4, ST30-012 3, ST21-014 4, ST31-001 4, ST31-005 4, OP04-016 4, OP17-017 4, OP18-038 4, OP12-037 3, OP13-040 2, OP06-017 1. In allenamento esce 14 volte su 31, la B 4, altre tredici liste una volta ciascuna; la A è tolta. **Scelta, setaccio ed esame si giocano solo con la C.** Nessuna di quelle prove era cominciata; i numeri del criterio non cambiano.
+
 ## Criterio
 Sempre coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una volta ST30-001 ha la rete nuova, una volta G; l'avversario ha sempre G (`pair.ts`).
 1. **Scelta** fra le reti dei giri 40, 80 e 120: 1.200 coppie ciascuna, sola rete, seme `ace-sviluppo`. Va avanti la migliore.
@@ -46,3 +48,5 @@ Se il setaccio non passa: al massimo altre due varianti, poi ci si ferma.
 - Da primo la combo arriva in tempo molto più spesso che da secondo. Se convenga anche andare primi lo diranno le partite, non questo conto.
 - Mano iniziale: tenere solo con almeno tre fra searchini, Luffy rosso e Sanji (o con Luffy e Sanji insieme) dà 0-2 punti in più che tenere con due, ma cambia la mano nel 41-50% delle partite: differenza dentro l'errore.
 - **A 4 DON!! senza combo**: con il Luffy verde al posto delle cercate la combo entro 6 DON!! scende da 91% a 86% (lista B) e da 84% a 80% (lista A). Fra le sole partite in cui a 4 DON!! la combo non c'era: da 83% a 74% e da 70% a 61%. È il prezzo di un corpo da 6000 un turno prima; se valga la pena lo diranno le partite.
+
+**La lista C da sola** (`solitario.ts`, 2.000 partite, seme `lista-31`, errore circa ±2 punti): da primo entro 5 DON!! 86%, da secondo a 4 DON!! 48% e entro 6 90%, almeno due combo 51%. Con lo stesso seme la B fa 85, 46, 91 e 55; la A 81, 47, 85 e 37. La C vale la B; contro la A il guadagno è sulla seconda combo.
