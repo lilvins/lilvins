@@ -14,3 +14,4 @@
 - 19:58 turno-1 parti 4-7/16 finite (rete G): 3300 partite l'una, 0 errori, 26 minuti; misure/turno/turno-1-{4..7}.jsonl.gz.
 - 21:44 lontano-esame 1/6: 208 partite (tutte quelle assegnate), 0 errori, 56 minuti, rete G; misure/notte/lontano-esame-1.jsonl.gz.
 - 23:29 turno-piano: 612 partite (tutte), 0 errori, rete G; misure/turno/turno-piano.jsonl.gz.
+- 00:25 ricorda 1/6: 400 partite (tutte), 0 errori, rete G, PAR=6; misure/notte/ricorda-1.jsonl.gz.
