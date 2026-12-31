@@ -136,9 +136,32 @@ Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 
 
 **Correzione a una riga della tabella del giro 1:** `fiducia` (`beta=20,gbeta=40`) vuol dire dare più peso alla prima scelta della rete nel proprio turno, non meno.
 
+### Esito del giro 2 (contato una volta, 06:32 UTC)
+
+762 partite in nove parti, 0 errori; 716 in gruppi interi.
+
+| Correzione | Vince | Al 95% | |
+|---|---|---|---|
+| `coraggio` | 51,6% | 49,1 – 54,0 | **entra** |
+| `difesa` | 51,5% | 49,1 – 54,0 | **entra**: coi due giri insieme 51,3% (49,5 – 53,1) |
+| `curve` | 50,9% | 48,4 – 53,3 | fuori: 50,89, sotto il 51 scritto prima |
+| `cautela` | 49,4% | 46,9 – 51,8 | fuori |
+
+Anche qui nessuna è dimostrata. Le 144 curve restano sul sito per chi gioca, ma il bot per ora non le usa. `fiducia` che perde e `coraggio` che vince dicono la stessa cosa in due giri diversi: conviene dare più peso a quello che il bot misura, non meno. La cautela, che andava nella direzione opposta, non è servita: il conto della chat dello studio (le promesse mantenute in piccola parte) resta vero, ma scartare le mosse incerte non è il rimedio.
+
+La rete D è arrivata alle 05:22, dopo il termine delle 05:20: fuori da stanotte. Si prova a parte.
+
 ## Esame
 
 **Il bot nuovo** (base del giro 1, correzioni entrate, rete e curve entrate dal giro 2) **contro il bot di adesso** (rete G, `ways=16,second=3,third=6,worlds=4,turns=2`, chi vince il dado comincia). I dodici Leader, liste vere, tutti e due i mazzi, metà partite col dado all'uno e metà all'altro. Seme `esame2-21e5a671`, **1.600 partite**, contate una volta sola quando ci sono tutte.
+
+**Il bot nuovo, deciso alle 06:32 UTC:** rete G, `ways=16,second=6,third=12,worlds=4,turns=2,recall=2,gworlds=16,beta=80,gbeta=40`, e va secondo nelle 18 coppie di `dado.json`. File `misure/notte2/esame.json`, scritto da `monta.py`. Dieci parti da 160 partite:
+
+```bash
+for t in 1 2 3; do NET=<cartella di G> ./notte2.sh misure/notte2/esame.json 1600 esame2-21e5a671 P 10; done
+```
+
+Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 6 notte-3, 7 piani-3, 8 studio, 9 arco di Spritz. Ogni partita va giocata fino in fondo: qui non c'è un'ora di chiusura. Chi finisce consegna e, se serve, prende quello che manca a un'altra macchina.
 
 - **Riuscito**: 53% o più. **Dimostrato più forte**: intervallo al 95% tutto sopra il 50%. **Entra** al posto di quello di adesso: 51% o più.
 - Si riportano: percentuale e intervallo, da primo e da secondo, Leader per Leader (indizi: poche partite l'uno), quanto calcola in più, errori.
