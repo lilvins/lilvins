@@ -32,6 +32,12 @@ Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;
 6. `python3 site.py changes SITE.json OUT` dà gli argomenti `files` e `remove` per `publish_files`, con `base_version` preso da `get_artifact`.
 
+## Piani per incrocio
+
+La pagina **Piani** (`#piani`) è una sola: mazzo, avversario, scheda corta (`page/curve.ts`). I dati sono i file `misure/curve/EROE_NEMICO.json` (formato in `NOTTE2.md`); `site.py build` li mette in `curve.json` con `curve_pagina.py`, che stampa quante schede ci sono e quali ha scartato e perché. Una scheda che manca si apre lo stesso e lo dice. Lo studio con le partite da guardare (`piani.json`) si apre dalla scheda del suo incrocio.
+
+Prove: `node page/curve-test.mjs OUT PORTA [FOTO]` e `node page/piani-test.mjs OUT PORTA`. Con `CURVES=CARTELLA` la pagina si costruisce con altre schede.
+
 ## Cambiare una carta in mano (sparring)
 
 Nella partita, accanto alla mano, c'è **Cambia carta**: si sceglie cosa togliere e cosa mettere, fra le carte della lista ancora nel mazzo o nelle Vite. Codice in `page/swap.ts`: la posizione non si ritocca mai, si rigioca la partita dall'inizio con due carte del mazzo scambiate di posto, quindi bot, replay e analisi funzionano come sempre. L'ordine del mazzo finisce in `config.recordedShuffles`.
