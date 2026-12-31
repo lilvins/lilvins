@@ -1,5 +1,8 @@
 # Piani per incrocio, gruppo 1
 
+- **Merry Christmas, parte 1**: partita alle 14:44 UTC con il codice riunito, 167 coppie, circa 7 ore, quindi fine verso le 22:00 UTC. Risultati non guardati.
+- **Rete W** (`a04d4e66e6663801`): presente su questa macchina. La prova contro il bot del 29 parte dopo il via e dopo Merry Christmas.
+
 - **Rete D contro G, parte 4: finito** alle 14:43 UTC, 176 righe su 176 in `misure/notte2/reteD-e7b159a0-4.jsonl.gz`, 0 errori, risultato non guardato.
 - **Rete D contro G, parte 4: consegna parziale** alle 13:25 UTC, 116 partite su 176, 0 errori; continua. Via libera a Merry Christmas letto: parte 1 appena finita questa, dopo la nuova unione.
 
