@@ -232,6 +232,13 @@ Una parte sono circa 143 coppie di partite. Finita, i quattro file si uniscono i
 - Sotto +1 resta fuori. Con 1.000 partite l'intervallo è largo circa 4 punti per parte.
 - Se entra, vale per tutti i bot con Franky OP18-021 e per lo sparring.
 
+**Esito (31 dicembre 2026, 11:05 UTC, contato una volta a sette parti complete): non passa.** 1.000 coppie, 0 errori: Franky vince il 53,8% senza il piano e il 51,6% con il piano, **−2,2 punti (da −4,9 a +0,5)**. Peggio della soglia di +1 e peggio del previsto; nemmeno il danno è dimostrato, perché l'intervallo tocca lo zero. Da primo 49,0% → 46,6%, da secondo 58,6% → 56,6%.
+
+- Il piano resta fuori: né ai bot con Franky né allo sparring.
+- Sono sei prove su sei senza un guadagno (cinque forze con la rete sola, una col bot che pianifica): l'idea scritta come regola fissa si chiude qui.
+- Limite: Luffy è il bot con `robin-seven`, che cala Robin quando funziona ma non costruisce la partita per arrivarci. Contro una persona che la prepara il conto può cambiare, e queste partite non lo dicono.
+- In 547 partite su 1.000 le due versioni giocano una partita diversa.
+
 ## Il pianificatore guarda troppo vicino (30 dicembre 2026, 15:30 UTC, scritto prima di giocare)
 
 **Il caso.** Franky, turno 2: la rete da sola mette Shark Submerge OP18-076 (89%), il pianificatore la cambia in Mini-Merry OP18-078, con la rete W come con la G. `why-plan.ts`, 48 posizioni immaginate, Merry meno Shark in punti di vittoria previsti:
