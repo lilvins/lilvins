@@ -18,3 +18,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## esame parte 1/10 (seme esame2-21e5a671, rete G): 160 partite (tutte), 0 errori, circa 2 ore (06:33-08:34 UTC, rilanciato alle 06:39 con notte2.sh corretto), PAR=2; misure/notte2/esame2-21e5a671-1.jsonl.gz.
 ## Franky 6 DON!! (giant) parte 3 quarto 1: 36 coppie (tutte), 0 errori, 31 minuti (09:36-10:07 UTC), rete G; misure/notte/giant-3-1.jsonl.gz.
 ## 31/12 11:26 UTC, notte-2 prende il blocco Spritz --from 400 --games 100 (arc/liste-conferma2-400.jsonl), poi rete D parte 1.
+
+## 31/12 15:35 UTC, notte-2: blocco Spritz --from 400 --games 100 consegnato: arc/liste-conferma2-400.jsonl, 200/200 partite (k 400-499, oggi e s1), 0 rotte, 248 minuti. Vittorie non contate. Parte ora la rete D, parte 1.
