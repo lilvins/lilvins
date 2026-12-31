@@ -1,0 +1,2503 @@
+[
+{
+"id": "r1",
+"kind": "regola",
+"title": "Un colpo in più",
+"intro": "Ha una Vita: ti servono due colpi a segno, e hai due attaccanti.",
+"lesson": "Con N Vite servono N+1 colpi. A pari potenza vince chi attacca, quindi contro un Leader da 5000 basta arrivare a 5000.",
+"why": [],
+"level": 1,
+"tags": [
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-107"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST16-004"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "r2",
+"kind": "regola",
+"title": "Conta gli attacchi",
+"intro": "Ha 0 Vite, un Blocker e un counter da 2000.",
+"lesson": "Un Blocker ferma un attacco solo, un counter anche. Contro due difese servono tre attacchi che arrivano a segno, non uno enorme.",
+"why": [],
+"level": 1,
+"tags": [
+"blocker",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-107",
+"OP18-102"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [],
+"board": [
+"OP18-112"
+],
+"hand": [
+"ST29-006"
+]
+}
+}
+},
+{
+"id": "r3",
+"kind": "regola",
+"title": "Il numero magico",
+"intro": "Ha 0 Vite e due counter da 2000 in mano.",
+"lesson": "Un counter da 2000 ferma un attacco fino a 6000. A 7000 gliene servono due: per questo due DON!! su un attacco solo valgono più di uno per parte.",
+"why": [],
+"level": 1,
+"tags": [
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 2,
+"life": 3,
+"board": [
+"ST29-005"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [],
+"board": [],
+"hand": [
+"OP18-104",
+"ST29-005"
+]
+}
+}
+},
+{
+"id": "r4",
+"kind": "regola",
+"title": "Le Vite diventano counter",
+"intro": "La sua Vita è una carta con counter 2000: quando la perde, gli va in mano.",
+"lesson": "Prima il colpo debole, quando non ha niente in mano. Poi quello forte, che regge anche il counter arrivato dalla Vita.",
+"why": [],
+"level": 1,
+"tags": [
+"ordine",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-102"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST29-006"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "r5",
+"kind": "regola",
+"title": "Due danni in un colpo",
+"intro": "Doberman ha Double Attack. Lui ha due Vite.",
+"lesson": "Double Attack toglie due Vite solo se ce ne sono due: a 1 Vita ne toglie una e non vince. Va usato per primo, e il DON!! serve al colpo finale.",
+"why": [],
+"level": 2,
+"tags": [
+"ordine",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-106"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST16-004",
+"OP18-102"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "r6",
+"kind": "regola",
+"title": "Quella carta non la vede",
+"intro": "Strawberry ha Banish: la Vita colpita va negli scarti, non in mano.",
+"lesson": "Banish conviene sulla Vita che gli darebbe un counter o un Trigger. Colpita da chiunque altro, quella carta sarebbe finita in mano sua.",
+"why": [],
+"level": 2,
+"tags": [
+"ordine",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-104"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST29-006"
+],
+"board": [],
+"hand": [
+"OP18-102"
+]
+}
+}
+},
+{
+"id": "r7",
+"kind": "regola",
+"title": "Attento al Trigger",
+"intro": "La sua Vita è Fukurou: se la colpisci, può metterti K.O. Sanji con il Trigger, oppure tenerla in mano come counter da 2000.",
+"lesson": "Se un Trigger può toglierti un attaccante, fallo attaccare prima: quando il Trigger arriva, lui ha già colpito.",
+"why": [],
+"level": 2,
+"tags": [
+"ordine",
+"trigger",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 4,
+"life": 3,
+"board": [
+"ST21-003"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP18-079",
+"don": 0,
+"life": [
+"OP18-109"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "r8",
+"kind": "regola",
+"title": "Prima dei Blocker",
+"intro": "Vista, con un DON!!, quando attacca mette K.O. fino a due Personaggi con 2000 di potenza base o meno.",
+"lesson": "Gli effetti «quando attacca» si risolvono prima che lui possa bloccare. Chi toglie i Blocker attacca per primo.",
+"why": [],
+"level": 2,
+"tags": [
+"ordine",
+"quando-attacca",
+"blocker",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP16-011"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST16-004"
+],
+"board": [
+"ST29-009",
+"ST29-009"
+],
+"hand": []
+}
+}
+},
+{
+"id": "r9",
+"kind": "regola",
+"title": "Appena arrivato",
+"intro": "Di norma un Personaggio non attacca nel turno in cui lo giochi. Momonga ha Rush.",
+"lesson": "Rush trasforma i DON!! in un attacco in più. Prima di pagare il costo, controlla quanti DON!! ti restano per gli altri colpi.",
+"why": [],
+"level": 2,
+"tags": [
+"gioca",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 8,
+"life": 3,
+"board": [],
+"hand": [
+"OP18-111",
+"OP16-011"
+]
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST16-004"
+],
+"board": [],
+"hand": [
+"OP18-102"
+]
+}
+}
+},
+{
+"id": "r10",
+"kind": "regola",
+"title": "I DON!! spesi tornano utili",
+"intro": "Sanji impedisce il Blocker contro un tuo Cappello di Paglia da 6000 o più. Luffy, quando attacca, prende un DON!! riposato.",
+"lesson": "I DON!! usati per giocare una carta restano riposati, e alcune carte sanno riprenderli. Il costo di Sanji diventa potenza per Luffy.",
+"why": [],
+"level": 3,
+"tags": [
+"gioca",
+"blocker",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "ST21-001",
+"don": 2,
+"life": 2,
+"board": [
+"ST21-014"
+],
+"hand": [
+"ST21-003"
+]
+},
+"foe": {
+"leader": "OP17-020",
+"don": 0,
+"life": [],
+"board": [
+"OP18-112"
+],
+"hand": [
+"ST29-006"
+]
+}
+}
+},
+{
+"id": "m1",
+"kind": "prima",
+"title": "In crescendo",
+"lesson": "A mano vuota ogni Vita presa diventa un counter. Prima 5000, poi 7000, poi 8000: ogni attacco arriva appena sopra i counter che lui ha in quel momento.",
+"level": 1,
+"tags": [
+"quando-attacca",
+"don"
+],
+"options": [
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"ok": 1,
+"why": "La mano è vuota: 5000 bastano. Poi Sanji & Pudding a 7000, e i due DON!! portano Zoro & Sogeking a 8000."
+},
+{
+"say": "Sanji & Pudding, 7000",
+"moves": [
+"attack:p1-card-2:p2-leader"
+],
+"why": "Passa, ma poi servono 7000 e 8000, e con Leader, Zoro & Sogeking e due DON!! arrivi a 13000 in tutto."
+},
+{
+"say": "Zoro & Sogeking, 6000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Passa, ma al Leader restano da fare 8000 per ultimo: con due DON!! arriva a 7000."
+},
+{
+"say": "Leader con 1 DON!!, 6000",
+"moves": [
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Quel DON!! qui non serve, e manca alla fine: Zoro & Sogeking si ferma a 7000 contro 3000 di counter."
+}
+],
+"k": {
+"me": {
+"leader": "OP18-021",
+"don": 2,
+"life": 1,
+"board": [
+"EB02-035",
+"OP18-027"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-001",
+"don": 3,
+"life": [
+"OP15-009",
+"OP14-013"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "m2",
+"kind": "prima",
+"title": "Il colpo grosso per ultimo",
+"lesson": "Ogni Vita che gli togli può diventare un counter. I colpi deboli vanno prima, quando ha meno carte; quello più forte chiude.",
+"level": 1,
+"tags": [
+"don",
+"quando-attacca",
+"trigger"
+],
+"options": [
+{
+"say": "Jaguar.D.Saul, 6000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"ok": 1,
+"why": "Robin vale 1000: contro 6000 non basta. Poi il DON!! va al Leader, che a 6000 regge lo stesso counter, e Loki chiude a 8000."
+},
+{
+"say": "Loki, 8000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"why": "Passa, ma le Vite gli portano un altro counter: all'ultimo attacco ne ha due da 1000 e i tuoi 6000 non arrivano."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Robin lo ferma con 1000 di counter. Ti restano due attacchi e servono tre colpi."
+},
+{
+"say": "Saul con 1 DON!!, 7000",
+"moves": [
+"attach:p1-card-3",
+"attack:p1-card-3:p2-leader"
+],
+"why": "Il DON!! serviva al Leader: a 5000 lo ferma il counter di Robin."
+}
+],
+"k": {
+"me": {
+"leader": "OP17-079",
+"don": 1,
+"life": 2,
+"board": [
+"OP17-089",
+"OP17-119"
+],
+"hand": []
+},
+"foe": {
+"leader": "EB02-010",
+"don": 1,
+"life": [
+"OP18-034",
+"PRB02-012"
+],
+"board": [],
+"hand": [
+"EB02-036"
+]
+}
+}
+},
+{
+"id": "m3",
+"kind": "prima",
+"title": "Nessuno si mette in mezzo",
+"lesson": "Shanks, quando attacca, spegne i Blocker per tutto il turno: i tre Borsalino diventano spettatori. Per questo attacca per primo.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"don"
+],
+"options": [
+{
+"say": "Shanks, 12000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"ok": 1,
+"why": "Da qui nessuno può bloccare. I due DON!! vanno al Leader, che a 8000 passa oltre 3000 di counter, e Newgate chiude."
+},
+{
+"say": "Edward.Newgate, 12000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"why": "Lo blocca un Borsalino. Restano due attacchi e servono tre colpi."
+},
+{
+"say": "Leader con 2 DON!!, 8000",
+"moves": [
+"attach:p1-leader",
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Lo blocca un Borsalino, insieme ai tuoi due DON!!."
+},
+{
+"say": "Shanks con 1 DON!!, 13000",
+"moves": [
+"attach:p1-card-5",
+"attack:p1-card-5:p2-leader"
+],
+"why": "Shanks passava già. Il Leader resta a 7000 e i suoi 3000 di counter lo fermano."
+}
+],
+"k": {
+"me": {
+"leader": "OP13-002",
+"don": 2,
+"life": 3,
+"board": [
+"OP13-042",
+"P-097"
+],
+"hand": []
+},
+"foe": {
+"leader": "EB05-010",
+"don": 0,
+"life": [
+"EB05-016",
+"EB04-018"
+],
+"board": [
+"EB04-058",
+"EB04-058",
+"EB04-058"
+],
+"hand": [
+"EB05-050",
+"OP13-113"
+]
+}
+}
+},
+{
+"id": "m4",
+"kind": "prima",
+"title": "Prima usalo, poi buttalo",
+"lesson": "Un Personaggio che ha già attaccato si può mandare K.O. senza perdere niente: prima attacca, poi paga il +1000 per gli altri. E conta i counter: 5000 in mano non fermano due attacchi da 7000.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"don",
+"abilita",
+"effetto"
+],
+"options": [
+{
+"say": "Gecko Moria, 7000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"ok": 1,
+"why": "Fermarlo costa 3000. Poi il Leader lo manda K.O. e tutti gli altri salgono di 1000: Sabo a 7000, il Leader a 7000 con il DON!!."
+},
+{
+"say": "L'effetto del Leader: K.O. Moria, +1000",
+"moves": [
+"activate:mechanic-main:p1-leader"
+],
+"why": "Butti via Moria prima che abbia attaccato. Restano due attacchi e lui ha 5000 di counter."
+},
+{
+"say": "Sabo, 6000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Koby da solo lo ferma, e con i 3000 di counter che restano ferma anche Moria."
+},
+{
+"say": "Moria con 1 DON!!, 8000",
+"moves": [
+"attach:p1-card-4",
+"attack:p1-card-4:p2-leader"
+],
+"why": "Lui prende il colpo e tiene i counter: 3000 per Sabo, 2000 per il Leader. Sono proprio i 5000 che ha."
+}
+],
+"k": {
+"me": {
+"leader": "OP14-080",
+"don": 1,
+"life": 2,
+"board": [
+"PRB02-014",
+"PRB02-013"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-001",
+"don": 0,
+"life": [
+"EB05-001"
+],
+"board": [],
+"hand": [
+"PRB02-003",
+"OP14-002",
+"OP15-009",
+"OP18-011"
+]
+}
+}
+},
+{
+"id": "m5",
+"kind": "prima",
+"title": "Sabo o Leader?",
+"lesson": "Electrical Luna, come Trigger, riposa un tuo Personaggio: fai attaccare prima lui, così il Trigger arriva tardi. E a pari potenza passa chi attacca: 9000 contro 9000 basta.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"trigger",
+"don",
+"effetto"
+],
+"options": [
+{
+"say": "Sabo, 9000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"ok": 1,
+"why": "Con 4000 di counter arriva a 9000, e il pari è tuo. Poi tre DON!! e l'evento scartato portano anche il Leader a 9000."
+},
+{
+"say": "Leader con 3 DON!!, 8000",
+"moves": [
+"attach:p1-leader",
+"attach:p1-leader",
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Toglie la Vita, ma il Trigger di Electrical Luna riposa Sabo: non hai più nessuno che attacca."
+},
+{
+"say": "Sabo con 1 DON!!, 10000",
+"moves": [
+"attach:p1-card-5",
+"attack:p1-card-5:p2-leader"
+],
+"why": "Mille di troppo su Sabo, mille in meno sul Leader: 8000 contro 4000 di counter non passano."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Un counter da 2000 lo ferma. Resta solo Sabo, e servono due colpi."
+}
+],
+"k": {
+"me": {
+"leader": "OP15-002",
+"don": 3,
+"life": 3,
+"board": [
+"OP15-046"
+],
+"hand": [
+"OP15-055"
+]
+},
+"foe": {
+"leader": "EB02-010",
+"don": 0,
+"life": [
+"OP08-036"
+],
+"board": [],
+"hand": [
+"OP07-064",
+"ST18-001"
+]
+}
+}
+},
+{
+"id": "m6",
+"kind": "prima",
+"title": "Fagli usare l'effetto",
+"lesson": "Newgate può darsi +4000 una volta sola per turno. Offrigli per primo l'attacco che non ti costa DON!!, e mettili in campo quando quella difesa non c'è più.",
+"level": 3,
+"tags": [
+"quando-attacca",
+"don"
+],
+"options": [
+{
+"say": "Leader, 6000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"ok": 1,
+"why": "Per fermarlo spende l'effetto e una carta. Adesso i sei DON!! su Otama e i 7000 di Beckman bastano, nell'ordine giusto."
+},
+{
+"say": "Benn.Beckman, 7000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"why": "Usa l'effetto qui. Servono ancora un attacco da 6000 e uno da 7000, ma Leader, Otama e sei DON!! fanno 12000."
+},
+{
+"say": "Leader con 1 DON!!, 7000",
+"moves": [
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "L'effetto lo ferma comunque. Otama ora arriva solo a 5000, e un counter da 1000 basta."
+},
+{
+"say": "Otama con 6 DON!!, 6000",
+"moves": [
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attack:p1-card-4:p2-leader"
+],
+"why": "Passa, ma l'effetto è ancora lì: lo usa su Beckman, e con due counter da 1000 ferma il Leader."
+}
+],
+"k": {
+"me": {
+"leader": "OP13-002",
+"don": 6,
+"life": 3,
+"board": [
+"OP13-043",
+"OP09-009"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP17-001",
+"don": 0,
+"life": [
+"PRB02-003"
+],
+"board": [],
+"hand": [
+"OP16-118",
+"OP17-008"
+]
+}
+}
+},
+{
+"id": "m7",
+"kind": "prima",
+"title": "Alvida spegne Sabo",
+"lesson": "Alvida, quando attacca, annulla l'effetto di un Personaggio: Sabo perde Blocker per tutto il turno. Prima togli la difesa gratis, poi fai i conti con i counter.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"effetto",
+"don"
+],
+"options": [
+{
+"say": "Alvida, 7000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"ok": 1,
+"why": "Sabo non blocca più nessuno. Se spende tre counter qui, poi è a mano vuota; se incassa, il DON!! porta Buggy a 8000."
+},
+{
+"say": "Alvida con 1 DON!!, 8000",
+"moves": [
+"attach:p1-card-4",
+"attack:p1-card-4:p2-leader"
+],
+"why": "Incassa e tiene 4000 di counter: 1000 per il Leader, 3000 per Buggy. Con il DON!! ancora da usare gliene servivano 5000."
+},
+{
+"say": "Buggy, 7000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Sabo blocca, e i due attacchi che restano devono passare tutti e due."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Sabo blocca, e i counter bastano per uno degli altri due attacchi."
+}
+],
+"k": {
+"me": {
+"leader": "OP09-042",
+"don": 1,
+"life": 2,
+"board": [
+"OP12-049",
+"EB05-021"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP12-081",
+"don": 0,
+"life": [
+"OP12-119"
+],
+"board": [
+"OP12-100"
+],
+"hand": [
+"OP12-085",
+"OP12-089",
+"OP12-089"
+]
+}
+}
+},
+{
+"id": "m8",
+"kind": "prima",
+"title": "Offri il più piccolo",
+"lesson": "Robin può fermare un attacco solo: offrile il Leader, che con questi DON!! vale 5000. Quando lei non c'è più, i tre DON!! fanno di Shanks un attacco vero.",
+"level": 3,
+"tags": [
+"don"
+],
+"options": [
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"ok": 1,
+"why": "Se Robin lo ferma, Shanks con tre DON!! passa a mano vuota, poi Oden a 6000 e Zoro a 9000."
+},
+{
+"say": "Roronoa Zoro, 9000",
+"moves": [
+"attack:p1-card-6:p2-leader"
+],
+"why": "Passa, ma spreca il tuo attacco più grosso: con 3000 di counter ferma due dei tre che restano."
+},
+{
+"say": "Kouzuki Oden, 6000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"why": "Lo ferma Robin. Il Leader passa, ma poi Shanks a 5000 trova il counter arrivato dalla Vita."
+},
+{
+"say": "Leader con 1 DON!!, 6000",
+"moves": [
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Robin lo ferma lo stesso, e senza quel DON!! Shanks resta a 4000."
+}
+],
+"k": {
+"me": {
+"leader": "OP13-003",
+"don": 3,
+"life": 3,
+"board": [
+"OP13-065",
+"OP13-063",
+"EB04-007"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP15-098",
+"don": 0,
+"life": [
+"OP05-106",
+"OP15-114"
+],
+"board": [
+"OP15-119",
+"OP15-119",
+"OP15-119"
+],
+"hand": [
+"ST29-009"
+]
+}
+}
+},
+{
+"id": "m9",
+"kind": "prima",
+"title": "Bonney si indurisce",
+"lesson": "Con 1 Vita o meno il Leader Bonney prende +2000 nel tuo turno. Il primo colpo costa poco, gli altri no: usa lì l'attacco più piccolo che passa.",
+"level": 3,
+"tags": [
+"don",
+"quando-attacca",
+"trigger"
+],
+"options": [
+{
+"say": "Baby 5, 6000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"ok": 1,
+"why": "1000 di counter non bastano. Poi il Leader con cinque DON!! arriva a 10000 e Roger chiude a 13000."
+},
+{
+"say": "Gol.D.Roger, 13000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"why": "Il colpo più grosso sulla Vita che costa meno. Ora Bonney vale 7000, e Leader, Baby 5 e cinque DON!! non passano tutti e due."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Un counter da 1000 lo ferma. Restano due attacchi e servono tre colpi."
+},
+{
+"say": "Baby 5 con 1 DON!!, 7000",
+"moves": [
+"attach:p1-card-4",
+"attack:p1-card-4:p2-leader"
+],
+"why": "Non serviva: il Leader si ferma a 9000, e tra effetto e counter lui arriva a 10000."
+}
+],
+"k": {
+"me": {
+"leader": "OP17-001",
+"don": 5,
+"life": 3,
+"board": [
+"EB05-004",
+"OP09-118"
+],
+"hand": []
+},
+"foe": {
+"leader": "EB04-001",
+"don": 0,
+"life": [
+"EB05-057",
+"OP17-114"
+],
+"board": [],
+"hand": [
+"EB04-002"
+]
+}
+}
+},
+{
+"id": "m10",
+"kind": "prima",
+"title": "Due DON!! da uno",
+"lesson": "Luffy paga un DON!! e ne aggiunge uno attivo: in campo diventano due, quelli che Mamaragan deve restituire per riposare Sanji. Poi hai due attacchi contro una mano vuota.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto"
+],
+"options": [
+{
+"say": "L'effetto di Monkey.D.Luffy",
+"moves": [
+"activate:mechanic-main:p1-card-3"
+],
+"ok": 1,
+"why": "Da un DON!! ne fai due. Con Mamaragan riposi Sanji, che era l'unica difesa."
+},
+{
+"say": "Mamaragan",
+"moves": [
+"activate:mechanic-event:p1-card-1"
+],
+"why": "Deve restituire due DON!! e tu ne hai uno: l'effetto non parte e Sanji resta attivo."
+},
+{
+"say": "Monkey.D.Luffy, 12000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Sanji blocca. Resta il Leader, e servono due colpi."
+},
+{
+"say": "Leader, 6000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Sanji blocca. Resta Luffy, e servono due colpi."
+}
+],
+"k": {
+"me": {
+"leader": "ST10-002",
+"don": 1,
+"life": 1,
+"board": [
+"OP05-119"
+],
+"hand": [
+"OP15-078"
+]
+},
+"foe": {
+"leader": "OP11-041",
+"don": 0,
+"life": [
+"EB03-053"
+],
+"board": [
+"OP15-047"
+],
+"hand": []
+}
+}
+},
+{
+"id": "m11",
+"kind": "prima",
+"title": "Una difesa per volta",
+"lesson": "Il primo attacco serve a fargli spendere qualcosa. Se blocca, il Leader con tre DON!! arriva a 8000 e 3000 di counter non bastano. Se usa i counter, un Blocker non ferma due attacchi.",
+"level": 4,
+"tags": [
+"quando-attacca",
+"effetto",
+"blocker",
+"don"
+],
+"options": [
+{
+"say": "Vergo, 7000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"ok": 1,
+"why": "Fermarlo gli costa il Blocker oppure tutti e due i counter. Solo dopo decidi dove mettere i tre DON!!."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Lo ferma con il counter da 1000. Blocker e counter da 2000 restano per gli altri due."
+},
+{
+"say": "Leader con 3 DON!!, 8000",
+"moves": [
+"attach:p1-leader",
+"attach:p1-leader",
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Fukurou blocca. Vergo a 7000 trova 3000 di counter, e Dellinger resta a 2000."
+},
+{
+"say": "Vergo con 1 DON!!, 8000",
+"moves": [
+"attach:p1-card-3",
+"attack:p1-card-3:p2-leader"
+],
+"why": "Fukurou blocca comunque, e ora il Leader arriva solo a 7000: i 3000 di counter lo fermano."
+}
+],
+"k": {
+"me": {
+"leader": "OP14-060",
+"don": 3,
+"life": 1,
+"board": [
+"OP14-067",
+"OP14-061"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP18-079",
+"don": 3,
+"life": [],
+"board": [
+"OP18-109"
+],
+"hand": [
+"OP18-110",
+"OP18-105"
+]
+}
+}
+},
+{
+"id": "m12",
+"kind": "prima",
+"title": "Un danno sprecato",
+"lesson": "Double Attack contro una Vita sola toglie quella e basta. Chaka & Pell va per ultimo: prima il Leader e Koza, che con tre DON!! costringono lui a usare Blocker e counter.",
+"level": 4,
+"tags": [
+"quando-attacca",
+"don",
+"blocker",
+"evento"
+],
+"options": [
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"ok": 1,
+"why": "Se passa, Koza con tre DON!! arriva a 8000: può solo bloccarlo, e Chaka & Pell a 9000 supera il counter da 3000."
+},
+{
+"say": "Chaka & Pell, 9000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Toglie solo l'ultima Vita. Restano due attacchi contro due difese: il counter da 3000 per uno, il Blocker per l'altro."
+},
+{
+"say": "Koza con 3 DON!!, 8000",
+"moves": [
+"attach:p1-card-2",
+"attach:p1-card-2",
+"attach:p1-card-2",
+"attack:p1-card-2:p2-leader"
+],
+"why": "Nami lo blocca. Il Leader lo ferma il counter, e Chaka & Pell toglie solo la Vita."
+},
+{
+"say": "L'effetto del Leader",
+"moves": [
+"activate:mechanic-main:p1-leader"
+],
+"why": "Il Leader si riposa per pagarlo: perdi un attacco, e Nami può ancora bloccare."
+}
+],
+"k": {
+"me": {
+"leader": "EB03-001",
+"don": 3,
+"life": 1,
+"board": [
+"OP18-006",
+"EB04-023"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-001",
+"don": 0,
+"life": [
+"OP12-037"
+],
+"board": [
+"OP14-031",
+"ST21-003"
+],
+"hand": [
+"OP04-016"
+]
+}
+}
+},
+{
+"id": "l1",
+"kind": "linea",
+"title": "Tre Blocker, zero counter",
+"lesson": "Contro una mano vuota basta un attacco che nessuno può bloccare. L'evento lo dà al Leader, che da solo sarebbe finito contro un muro.",
+"level": 1,
+"tags": [
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP14-041",
+"don": 2,
+"life": 3,
+"board": [
+"EB05-057"
+],
+"hand": [
+"OP07-057"
+]
+},
+"foe": {
+"leader": "OP14-079",
+"don": 0,
+"life": [],
+"board": [
+"OP14-094",
+"OP14-094",
+"OP14-094"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l2",
+"kind": "linea",
+"title": "Tutti a settemila",
+"lesson": "Due counter da 1000 fermano un attacco fino a 6000. A 7000 ogni attacco passa: due DON!! al Leader, uno a Zoro & Sogeking, due a Robin, e il Blocker ne prende uno solo.",
+"level": 1,
+"tags": [
+"don",
+"quando-attacca",
+"blocker"
+],
+"k": {
+"me": {
+"leader": "OP13-001",
+"don": 5,
+"life": 3,
+"board": [
+"OP18-027",
+"OP18-031"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP16-060",
+"don": 0,
+"life": [
+"OP16-073"
+],
+"board": [
+"OP16-070"
+],
+"hand": [
+"OP16-075",
+"OP16-075"
+]
+}
+}
+},
+{
+"id": "l3",
+"kind": "linea",
+"title": "Una carta sola",
+"lesson": "Ha un Blocker e una carta in mano. Riposato il Blocker con l'evento, quella carta ferma un attacco e tu ne hai due.",
+"level": 1,
+"tags": [
+"abilita",
+"effetto",
+"quando-attacca",
+"evento"
+],
+"k": {
+"me": {
+"leader": "OP18-021",
+"don": 2,
+"life": 1,
+"board": [
+"PRB02-005"
+],
+"hand": [
+"OP15-078"
+]
+},
+"foe": {
+"leader": "OP17-039",
+"don": 3,
+"life": [],
+"board": [
+"OP17-046",
+"OP17-048z"
+],
+"hand": [
+"OP17-055"
+]
+}
+}
+},
+{
+"id": "l4",
+"kind": "linea",
+"title": "Dal più basso al più alto",
+"lesson": "Dopo ogni Vita i suoi counter crescono, quindi crescono anche i tuoi attacchi: 7000, 9000, 10000. I due DON!! servono al Leader per aprire.",
+"level": 1,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca",
+"trigger"
+],
+"k": {
+"me": {
+"leader": "EB04-001",
+"don": 2,
+"life": 3,
+"board": [
+"EB04-007",
+"OP13-108"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-079",
+"don": 1,
+"life": [
+"OP13-084",
+"OP13-096"
+],
+"board": [],
+"hand": [
+"PRB02-014"
+]
+}
+}
+},
+{
+"id": "l5",
+"kind": "linea",
+"title": "Luffy corre",
+"lesson": "Con 6 o più DON!! in campo questo Luffy ha Rush: tre attacchi da almeno 7000. Il counter da 2000 non ne ferma nessuno, il Blocker ne ferma uno.",
+"level": 2,
+"tags": [
+"gioca",
+"don",
+"blocker",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-098",
+"don": 7,
+"life": 2,
+"board": [
+"EB03-055"
+],
+"hand": [
+"OP15-119"
+]
+},
+"foe": {
+"leader": "OP16-079",
+"don": 0,
+"life": [
+"OP16-097"
+],
+"board": [
+"OP16-088"
+],
+"hand": [
+"OP16-084"
+]
+}
+}
+},
+{
+"id": "l6",
+"kind": "linea",
+"title": "Kuina apre la porta",
+"lesson": "Kuina si riposa e riposa Yamato, l'unico Blocker. Poi due colpi su tre: i DON!! vanno per ultimi, su Kawamatsu, quando sai quanti counter ha speso.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP12-020",
+"don": 2,
+"life": 1,
+"board": [
+"OP17-022",
+"OP12-023",
+"OP12-026"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP08-058",
+"don": 0,
+"life": [
+"OP17-112"
+],
+"board": [
+"OP17-074"
+],
+"hand": [
+"OP17-109",
+"OP17-114",
+"OP17-103",
+"OP17-103"
+]
+}
+}
+},
+{
+"id": "l7",
+"kind": "linea",
+"title": "Una Vita senza attaccare",
+"lesson": "Due attaccanti e due Vite: da soli non bastano. L'evento toglie la prima Vita senza attaccare, e i DON!! rimasti portano il Leader a 7000, oltre il counter da 2000.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca",
+"trigger"
+],
+"k": {
+"me": {
+"leader": "OP16-080",
+"don": 10,
+"life": 3,
+"board": [
+"OP16-108"
+],
+"hand": [
+"OP16-116"
+]
+},
+"foe": {
+"leader": "OP09-042",
+"don": 2,
+"life": [
+"OP17-054",
+"OP09-057"
+],
+"board": [],
+"hand": [
+"ST25-005"
+]
+}
+}
+},
+{
+"id": "l8",
+"kind": "linea",
+"title": "Fai la somma",
+"lesson": "Ha 3000 di counter in mano, 4000 dopo la Vita: servono 8000 e poi 9000. Koala si sacrifica per dare +2000 al Leader, e i tre DON!! coprono esattamente il resto.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP14-040",
+"don": 3,
+"life": 3,
+"board": [
+"OP08-047",
+"OP14-046"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-041",
+"don": 0,
+"life": [
+"EB04-058"
+],
+"board": [],
+"hand": [
+"OP16-113",
+"OP17-109",
+"OP14-103"
+]
+}
+}
+},
+{
+"id": "l9",
+"kind": "linea",
+"title": "L'evento vale mille",
+"lesson": "Giocato, qui l'evento non serve. Scartato con l'effetto di Lucy vale +1000: con due DON!! il Leader arriva a 8000, oltre i suoi 3000 di counter, e Sabo chiude a 10000.",
+"level": 2,
+"tags": [
+"don",
+"quando-attacca",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-002",
+"don": 3,
+"life": 3,
+"board": [
+"OP15-046"
+],
+"hand": [
+"OP15-021"
+]
+},
+"foe": {
+"leader": "OP09-042",
+"don": 3,
+"life": [
+"OP12-049"
+],
+"board": [
+"ST25-002",
+"ST25-002"
+],
+"hand": [
+"OP12-049",
+"ST25-004"
+]
+}
+}
+},
+{
+"id": "l10",
+"kind": "linea",
+"title": "Grazie, Jabra",
+"lesson": "Un suo Personaggio da 7000 o più accende la seconda parte dell'evento. Leader e Sanji arrivano tutti e due a 8000: Fukurou ne blocca uno, 3000 di counter non fermano l'altro.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"blocker"
+],
+"k": {
+"me": {
+"leader": "OP12-001",
+"don": 3,
+"life": 2,
+"board": [
+"OP10-005"
+],
+"hand": [
+"OP06-018"
+]
+},
+"foe": {
+"leader": "OP18-079",
+"don": 3,
+"life": [],
+"board": [
+"OP18-109",
+"OP18-103z"
+],
+"hand": [
+"OP13-113",
+"OP18-100",
+"OP17-109"
+]
+}
+}
+},
+{
+"id": "l11",
+"kind": "linea",
+"title": "Mr.3 non costa niente",
+"lesson": "Mr.3 riposa il Blocker e, con solo Impel Down in campo, il Leader ti ridà i due DON!! appena spesi. Un attacco lo ferma, due no.",
+"level": 2,
+"tags": [
+"gioca",
+"effetto",
+"abilita",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP16-022",
+"don": 2,
+"life": 3,
+"board": [
+"OP16-042",
+"OP16-032"
+],
+"hand": [
+"OP16-037"
+]
+},
+"foe": {
+"leader": "OP14-080",
+"don": 0,
+"life": [
+"OP06-091"
+],
+"board": [
+"EB04-058"
+],
+"hand": [
+"EB04-058",
+"OP14-111",
+"OP15-084"
+]
+}
+}
+},
+{
+"id": "l12",
+"kind": "linea",
+"title": "Nove, nove, dieci",
+"lesson": "Ha 4000 di counter in mano, e la seconda Vita gliene porta altri 1000: servono 9000, 9000 e 10000. Zoro c'è già, quattro DON!! portano lì il Leader, Luffy chiude.",
+"level": 2,
+"tags": [
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP13-001",
+"don": 4,
+"life": 3,
+"board": [
+"OP18-118",
+"EB04-007"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP17-079",
+"don": 0,
+"life": [
+"OP17-097",
+"OP05-091"
+],
+"board": [],
+"hand": [
+"OP17-082",
+"OP17-095",
+"OP17-091"
+]
+}
+}
+},
+{
+"id": "l13",
+"kind": "linea",
+"title": "Tre volte cinquemila",
+"lesson": "Nojiko ferma un attacco e Gloriosa può assorbire un danno: il terzo colpo vince. I DON!! bastano giusti: uno a Pudding, due a Katakuri, nessuno al Leader.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP08-058",
+"don": 3,
+"life": 2,
+"board": [
+"OP17-109",
+"OP08-062"
+],
+"hand": []
+},
+"foe": {
+"leader": "EB05-010",
+"don": 0,
+"life": [],
+"board": [
+"EB05-052z"
+],
+"hand": [
+"EB05-057"
+]
+}
+}
+},
+{
+"id": "l14",
+"kind": "linea",
+"title": "L'evento per la fine",
+"lesson": "La seconda Vita è un counter da 1000. Il Leader arriva a 6000 scartando l'evento, quindi attacca per ultimo; i due DON!! portano Koala a 5000.",
+"level": 2,
+"tags": [
+"don",
+"trigger",
+"quando-attacca",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-002",
+"don": 2,
+"life": 1,
+"board": [
+"OP05-006",
+"OP10-049"
+],
+"hand": [
+"OP10-059"
+]
+},
+"foe": {
+"leader": "OP13-079",
+"don": 0,
+"life": [
+"OP13-096",
+"OP13-080"
+],
+"board": [
+"OP13-091",
+"OP13-091",
+"OP13-091",
+"OP13-089"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l15",
+"kind": "linea",
+"title": "Via i due Law",
+"lesson": "Con 1 Vita o meno i due Trafalgar Law diventano Blocker. L'evento li riposa tutti e due insieme, e restano due attacchi contro una mano vuota.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP13-001",
+"don": 5,
+"life": 2,
+"board": [
+"OP18-118"
+],
+"hand": [
+"OP12-037"
+]
+},
+"foe": {
+"leader": "OP17-020",
+"don": 0,
+"life": [
+"OP07-022"
+],
+"board": [
+"OP13-031",
+"OP13-031"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l16",
+"kind": "linea",
+"title": "Può deviarne uno",
+"lesson": "Il suo Leader devia un attacco solo, e in mano ha un counter da 2000. Con due DON!! al tuo Leader ogni attacco vale almeno 7000: uno lo devia, gli altri due passano.",
+"level": 2,
+"tags": [
+"don",
+"quando-attacca",
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP14-060",
+"don": 2,
+"life": 1,
+"board": [
+"OP17-063",
+"OP14-061"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-060",
+"don": 2,
+"life": [
+"OP10-071"
+],
+"board": [
+"OP14-069"
+],
+"hand": [
+"OP10-076"
+]
+}
+}
+},
+{
+"id": "l17",
+"kind": "linea",
+"title": "Il Blocker deve scegliere",
+"lesson": "Ha un Blocker, un counter da 1000 e una Vita. Se Leader e Fukurou arrivano a 6000, il counter non serve più a niente, e il Blocker ferma un attacco su tre.",
+"level": 2,
+"tags": [
+"don",
+"quando-attacca",
+"blocker",
+"trigger"
+],
+"k": {
+"me": {
+"leader": "OP18-079",
+"don": 3,
+"life": 2,
+"board": [
+"OP18-103",
+"OP18-109"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-080",
+"don": 0,
+"life": [
+"OP07-096"
+],
+"board": [
+"OP14-109"
+],
+"hand": [
+"OP14-110"
+]
+}
+}
+},
+{
+"id": "l18",
+"kind": "linea",
+"title": "Sabo lavora tre volte",
+"lesson": "Sabo attacca, torna in mano e finisce negli scarti per dare Rush a Kyros. Kyros entra con l'effetto del Leader, gratis: i quattro DON!! lo portano a 9000.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP15-039",
+"don": 4,
+"life": 3,
+"board": [
+"OP15-046"
+],
+"hand": [
+"OP15-042"
+]
+},
+"foe": {
+"leader": "ST10-002",
+"don": 0,
+"life": [
+"ST21-003"
+],
+"board": [],
+"hand": [
+"EB04-002"
+]
+}
+}
+},
+{
+"id": "l19",
+"kind": "linea",
+"title": "DON!! riciclati",
+"lesson": "I DON!! spesi per l'evento restano riposati, e Yamato li passa a Smoothie, che sale a 6000. Tolto il Blocker sono tre attacchi contro un counter solo.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP06-022",
+"don": 5,
+"life": 3,
+"board": [
+"EB04-058",
+"OP17-106"
+],
+"hand": [
+"OP13-117"
+]
+},
+"foe": {
+"leader": "OP14-001",
+"don": 0,
+"life": [
+"EB05-001"
+],
+"board": [
+"PRB02-003"
+],
+"hand": [
+"OP17-016"
+]
+}
+}
+},
+{
+"id": "l20",
+"kind": "linea",
+"title": "Due volte ottomila",
+"lesson": "Ha un Blocker e un evento che vale +3000. Servono due attacchi da 8000: il Blocker ne ferma uno, l'evento non basta per l'altro. Il +3000 va a Sanji, che parte più in basso.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"blocker",
+"evento"
+],
+"k": {
+"me": {
+"leader": "ST30-001",
+"don": 6,
+"life": 1,
+"board": [
+"ST31-001"
+],
+"hand": [
+"OP06-018"
+]
+},
+"foe": {
+"leader": "OP13-001",
+"don": 3,
+"life": [],
+"board": [
+"OP14-031"
+],
+"hand": [
+"OP01-016",
+"OP04-016"
+]
+}
+}
+},
+{
+"id": "l21",
+"kind": "linea",
+"title": "Da zero a due DON!!",
+"lesson": "Con 0 DON!! in campo il Leader ne aggiunge uno attivo. Dallo a Zoro-Juurou: arriva a 5000 e, attaccando, te ne porta un altro, giusto quello che manda il Leader a 7000.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "ST10-002",
+"don": 0,
+"life": 1,
+"board": [
+"OP05-067",
+"EB04-007"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP15-001",
+"don": 2,
+"life": [
+"OP15-028",
+"OP15-023"
+],
+"board": [
+"OP15-008"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l22",
+"kind": "linea",
+"title": "Devon copia Marco",
+"lesson": "Catarina Devon, quando attacca, prende la potenza base di un suo Personaggio: con Marco passa da 3000 a 8000. Quattro attacchi, servono tre colpi: prima i più piccoli.",
+"level": 3,
+"tags": [
+"quando-attacca",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP16-080",
+"don": 0,
+"life": 2,
+"board": [
+"EB05-052",
+"OP16-104",
+"OP14-112"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP16-001",
+"don": 2,
+"life": [
+"OP16-118",
+"OP17-005"
+],
+"board": [
+"OP16-014z"
+],
+"hand": [
+"OP13-016",
+"OP16-118"
+]
+}
+}
+},
+{
+"id": "l23",
+"kind": "linea",
+"title": "Zeus toglie Buggy",
+"lesson": "Quando attacchi, Buggy può dare Blocker a un Prigioniero. Zeus lo manda K.O. in cambio di una tua Vita; poi due colpi su tre, e 3000 di counter non bastano a fermarne due.",
+"level": 3,
+"tags": [
+"gioca",
+"effetto",
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP14-080",
+"don": 4,
+"life": 2,
+"board": [
+"OP14-112",
+"EB04-058"
+],
+"hand": [
+"OP11-106"
+]
+},
+"foe": {
+"leader": "OP16-022",
+"don": 2,
+"life": [
+"OP16-032"
+],
+"board": [
+"OP16-048",
+"ST30-012",
+"OP16-042"
+],
+"hand": [
+"OP16-054",
+"OP16-027"
+]
+}
+}
+},
+{
+"id": "l24",
+"kind": "linea",
+"title": "Gli Stage sono counter",
+"lesson": "Con il Leader Franky ogni Stage in mano vale 3000 di counter. Linlin a 8000 gli costa due carte; con 1000 rimasti, due attacchi da 6000 passano tutti e due.",
+"level": 3,
+"tags": [
+"don",
+"quando-attacca",
+"evento"
+],
+"k": {
+"me": {
+"leader": "OP17-039",
+"don": 6,
+"life": 3,
+"board": [
+"OP17-050",
+"OP17-049"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP18-021",
+"don": 1,
+"life": [
+"OP09-078"
+],
+"board": [],
+"hand": [
+"OP18-061",
+"OP18-076",
+"EB02-017"
+]
+}
+}
+},
+{
+"id": "l25",
+"kind": "linea",
+"title": "Yamato ne toglie due",
+"lesson": "Otama paga una Vita per dare +3000: sul Leader, che ha Double Attack, vale due danni in un colpo. A 8000 il counter da 2000 non basta, e i due DON!! portano Borsalino a 8000.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP06-022",
+"don": 2,
+"life": 1,
+"board": [
+"EB04-058",
+"PRB02-016"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-079",
+"don": 0,
+"life": [
+"OP18-084",
+"OP13-087"
+],
+"board": [
+"OP13-089",
+"OP13-091",
+"OP13-089"
+],
+"hand": [
+"OP18-093"
+]
+}
+}
+},
+{
+"id": "l26",
+"kind": "linea",
+"title": "Quattro su quattro",
+"lesson": "È a mano vuota e la prima Vita non ha counter: i primi due attacchi possono essere piccoli. Dalla seconda arriva un counter da 2000, quindi gli ultimi due valgono almeno 7000.",
+"level": 3,
+"tags": [
+"don",
+"quando-attacca",
+"trigger"
+],
+"k": {
+"me": {
+"leader": "OP13-002",
+"don": 4,
+"life": 1,
+"board": [
+"EB04-007",
+"OP17-016",
+"PRB02-008"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP09-042",
+"don": 0,
+"life": [
+"OP09-051",
+"ST25-005",
+"OP09-057"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "l27",
+"kind": "linea",
+"title": "Un DON!! che vale doppio",
+"lesson": "L'evento mette un DON!! sul Leader e in più dà +1000 a Karoo: tutti e due arrivano dove serve. Gli altri due vanno a Brook, e i tuoi attacchi buoni diventano tre.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP12-001",
+"don": 3,
+"life": 2,
+"board": [
+"OP18-004",
+"ST01-011"
+],
+"hand": [
+"OP12-019"
+]
+},
+"foe": {
+"leader": "OP15-039",
+"don": 0,
+"life": [
+"OP15-053"
+],
+"board": [],
+"hand": [
+"OP15-040"
+]
+}
+}
+},
+{
+"id": "l28",
+"kind": "linea",
+"title": "Chi rischia attacca prima",
+"lesson": "Il Trigger della sua Vita manda K.O. un Personaggio di costo 5 o meno. Bartolomeo attacca per primo: quando il Trigger arriva, ha già fatto il suo.",
+"level": 3,
+"tags": [
+"don",
+"quando-attacca",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-002",
+"don": 2,
+"life": 3,
+"board": [
+"OP15-014",
+"OP15-046"
+],
+"hand": [
+"OP10-059"
+]
+},
+"foe": {
+"leader": "OP16-080",
+"don": 3,
+"life": [
+"OP16-119"
+],
+"board": [
+"OP16-104"
+],
+"hand": [
+"OP16-110",
+"OP16-110"
+]
+}
+}
+},
+{
+"id": "l29",
+"kind": "linea",
+"title": "Orlumbus, andata e ritorno",
+"lesson": "Orlumbus attacca, torna in mano con l'effetto del Leader e rientra attivo. Mettendo Rebecca in fondo al mazzo prende Rush e attacca di nuovo.",
+"level": 3,
+"tags": [
+"don",
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-039",
+"don": 3,
+"life": 2,
+"board": [
+"OP15-053",
+"OP15-041"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP09-042",
+"don": 0,
+"life": [
+"EB05-021"
+],
+"board": [
+"EB05-021z",
+"OP09-048z",
+"EB05-021z"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l30",
+"kind": "linea",
+"title": "King porta un DON!!",
+"lesson": "Devono passare tutti e tre gli attacchi, e ti manca un DON!!: lo aggiunge King. Queen, che ha Banish, va sulla seconda Vita: è un counter da 2000 che lui non vedrà mai.",
+"level": 4,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca",
+"evento"
+],
+"k": {
+"me": {
+"leader": "OP17-058",
+"don": 2,
+"life": 3,
+"board": [
+"EB04-031",
+"OP17-065"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-079",
+"don": 2,
+"life": [
+"OP13-089",
+"OP13-084"
+],
+"board": [
+"OP13-091"
+],
+"hand": [
+"OP11-097",
+"OP13-080"
+]
+}
+}
+},
+{
+"id": "l31",
+"kind": "linea",
+"title": "Chopper va due volte",
+"lesson": "La prima volta che attacca, Chopper torna attivo: gli attacchi sono quattro, non tre. Il Leader apre senza DON!!, e solo dopo la risposta decidi a chi vanno i tre DON!!.",
+"level": 4,
+"tags": [
+"evento",
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP12-020",
+"don": 3,
+"life": 2,
+"board": [
+"OP12-034",
+"OP18-029"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP15-098",
+"don": 3,
+"life": [
+"OP12-099"
+],
+"board": [
+"OP15-119",
+"OP15-119"
+],
+"hand": [
+"OP15-116",
+"OP15-116"
+]
+}
+}
+},
+{
+"id": "l32",
+"kind": "linea",
+"title": "Otto DON!!, tre attacchi",
+"lesson": "Il Leader a 8000 lo mette davanti a una scelta: tutta la mano, o la Vita. Gli altri cinque DON!! si dividono solo dopo aver visto che cosa ha scelto.",
+"level": 4,
+"tags": [
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP12-020",
+"don": 8,
+"life": 1,
+"board": [
+"OP12-026",
+"EB01-012"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-079",
+"don": 1,
+"life": [
+"OP18-088"
+],
+"board": [
+"OP13-091",
+"OP13-091"
+],
+"hand": [
+"OP13-091",
+"OP18-083",
+"OP18-093"
+]
+}
+}
+},
+{
+"id": "l33",
+"kind": "linea",
+"title": "Gli stessi due DON!!",
+"lesson": "Boa Hancock attacca con due DON!!, poi si sacrifica e li passa a Kid & Killer: gli stessi DON!! contano in due attacchi.",
+"level": 4,
+"tags": [
+"gioca",
+"don",
+"quando-attacca",
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP12-001",
+"don": 6,
+"life": 2,
+"board": [
+"OP12-014"
+],
+"hand": [
+"EB01-003"
+]
+},
+"foe": {
+"leader": "OP17-001",
+"don": 0,
+"life": [
+"OP17-009"
+],
+"board": [],
+"hand": [
+"OP17-015"
+]
+}
+}
+},
+{
+"id": "l34",
+"kind": "linea",
+"title": "Kyros, secondo giro",
+"lesson": "Kyros attacca, torna in mano e rientra con l'effetto di Rebecca. Per avere Rush deve scartare una carta: la pesca Mr.3, sacrificandosi.",
+"level": 4,
+"tags": [
+"don",
+"quando-attacca",
+"blocker",
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-039",
+"don": 3,
+"life": 3,
+"board": [
+"OP15-042",
+"OP16-056"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-002",
+"don": 3,
+"life": [],
+"board": [
+"OP13-042"
+],
+"hand": [
+"OP13-016"
+]
+}
+}
+}
+]
