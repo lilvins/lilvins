@@ -12,7 +12,7 @@ Scritto alle 16:30 UTC, prima di allenare e di giocare le prove.
 - **La catena entra come cosa da provare, non come regola** (`catena-idea.ts`): in circa un terzo delle partite la rete è spinta a tenere le mani che la preparano, a cercarne i pezzi, a non spendere gli ultimi due Eventi, ad aspettare Sanji. Se così si vince di più lo impara, se no lo scarta.
 - Avversari: Buggy, Rocks e Franky pesano 3, Luffy rosso/viola 2, altri nove Leader 1. Liste del mazzo: le due di oggi (metà delle partite) e 14 liste vere con la catena.
 
-**Dal giro 9 (16:45 UTC) la cosa da provare è il piano intero**, come lo ha spiegato l'utente mentre l'allenamento girava: mano iniziale per la combo e i searchini; searchini nei primi turni, prendendo il pezzo che manca; combo a 4 o 5 DON!! e poi ancora; mai il Luffy rosso senza Sanji; dopo la combo qualche DON!! attivo per gli Eventi in difesa e attacchi al Leader. Nei giri 1-8 mancavano i searchini, i DON!! attivi e gli attacchi. Nessuna prova era stata ancora giocata: il criterio non cambia.
+**Dal giro 9 (16:45 UTC) la cosa da provare è il piano intero**, come lo ha spiegato l'utente mentre l'allenamento girava: mano iniziale per la combo e i searchini; searchini nei primi turni, prendendo il pezzo che manca; combo a 4 o 5 DON!! e poi ancora; il Luffy rosso non senza Sanji (questa è una nostra lettura, da confermare con l'utente); dopo la combo qualche DON!! attivo per gli Eventi in difesa e attacchi al Leader. Nei giri 1-8 mancavano i searchini, i DON!! attivi e gli attacchi. Nessuna prova era stata ancora giocata: il criterio non cambia.
 
 ## Criterio
 Sempre coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una volta ST30-001 ha la rete nuova, una volta G; l'avversario ha sempre G (`pair.ts`).
@@ -28,7 +28,7 @@ Se il setaccio non passa: al massimo altre due varianti, poi ci si ferma.
 
 **Il piano dell'utente contro quello che fa il bot** (stesse 40 partite, `ace.ts`; 20 da primo e 20 da secondo, quindi numeri grezzi).
 - I primi turni li gioca già così: a 1, 2 e 3 DON!! spende quasi tutto in searchini (nel conto ci sono anche ST31-005 e OP18-038).
-- **Cala il Luffy rosso senza Sanji in mano 10 volte su 42**, e in quelle partite ne vince 1. Il piano dell'utente non lo fa mai.
+- **Cala il Luffy rosso senza Sanji in mano 10 volte su 42**, e in quelle partite ne vince 1. Può essere un errore o solo il segno che la mano era brutta: lo dirà l'allenamento.
 - La seconda combo non arriva quasi mai: dopo la prima ha un altro Luffy rosso a inizio turno in 13 turni su 54.
 
 **Quanto spesso la combo può arrivare in tempo** (`solitario.ts`: il mazzo da solo, l'avversario passa sempre, il piano dell'utente alla lettera; 2.000 partite a lista, errore circa ±3 punti). È un tetto per una partita vera, con quel modo di giocare.
