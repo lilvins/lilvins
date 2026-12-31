@@ -107,7 +107,7 @@ export function survives(line: readonly Swing[], f: Front, h: Hold): boolean {
   const plain: number[] = [0, 0, 0, 0, 0], events: Guard[] = []; for (const g of h.hand) { if (g.event) events.push(g); else if (g.plain) plain[g.plain] = (plain[g.plain] ?? 0) + 1; }
   return go(0, 0, f.blockers, f.theirDon, plain, events);
 }
-export interface Line { order: Swing[]; give: number[]; p: number; /** thousands of counter it takes to live through it */ asks: number; /** after its attacks the turn is ended, so that the DON!! not given stay active */ stop?: boolean; /** the next best lines */ more?: Line[] }
+export interface Line { order: Swing[]; give: number[]; p: number; /** thousands of counter it takes to live through it */ asks: number; /** after its attacks the turn is ended, so that the DON!! not given stay active */ stop?: boolean; /** after its attacks this card of the hand is played */ then?: string; /** the next best lines */ more?: Line[] }
 /** The least counter, in thousands, that lives through these attacks: Life and blockers go where they save the most. 99 = none is enough. */
 export function asks(line: readonly Swing[], f: Front): number {
   const memo = new Map<string, number>(), go = (i: number, taken: number, bl: number): number => {
