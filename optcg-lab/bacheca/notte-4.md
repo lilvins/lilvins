@@ -9,4 +9,4 @@
 - Primo o secondo, parti 8-11 di 16: `misure/turno/turno-1-{8..11}.jsonl.gz`, 4 × 3300 partite, errori 0, 30 min (rete G). Non contate.
 - Esame guarda lontano (`turns=2`), parte 2/6: `misure/notte/lontano-esame-2.jsonl.gz`, 208 righe su 208, errori 0, 83 min (PAR=10). Non contata.
 - Misura memoria (`recall=2`), parte 3/6: `misure/notte/ricorda-3.jsonl.gz`, 400 righe su 400, errori 0, 79 min (PAR=10). Non contata.
-- Giro 1, parte 2/9 (meta giro): `misure/notte2/giro1-80a2325d-2.jsonl.gz`, 74 partite, 0 errori, 82 min. Non contate.
+- Giro 1, parte 2/9 (finale): `misure/notte2/giro1-80a2325d-2.jsonl.gz`, 118 partite, 0 errori, 132 min. Non contate.
