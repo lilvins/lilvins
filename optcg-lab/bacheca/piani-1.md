@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Macchina libera** dalle 20:10 UTC. Pronta per la rete di ST30-001 o per la prova contro il bot del 29 (parte 4), al via della principale. Reti G, D e W già qui.
+
 - **Merry Christmas, parte 1: finito** alle 20:10 UTC, 167 righe su 167 in `misure/natale/natale-1.jsonl.gz`, 0 errori, risultato non guardato.
 - **Merry Christmas, parte 1: consegna parziale** alle 18:35 UTC, 129 coppie su 167, 0 errori; continua, fine prevista verso le 19:45 UTC.
 
