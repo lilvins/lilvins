@@ -1,0 +1,208 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP13-001",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "sure": "indizio",
+  "why": "È pari in tutte le prove: resta la scelta di oggi."
+ },
+ "role": "Lui si difende coi DON!!, tu lo superi al turno doppio.",
+ "idea": "Tutti e due avete EB04-007. Lui però deve lasciare DON!! attivi per difendersi: ogni tuo attacco medio glieli fa spendere e gli rallenta la curva. Il turno doppio funziona bene, perché al secondo turno i suoi DON!! sono già girati.",
+ "keep": {
+  "first": "OP13-016 o un'altra carta che cerca, con EB04-007.",
+  "second": "Quello che tieni di solito: chi cerca ed EB04-007."
+ },
+ "first": {
+  "say": "1 DON!!: ST31-005. 3 DON!!: OP17-074 o carte che cercano. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!: EB04-007 o P-107.",
+  "curves": [
+   {
+    "say": "curva semplice",
+    "plan": [
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9,
+       "put:ST31-005": 6
+      }
+     },
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP01-016": 9
+      }
+     },
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: ST31-005 e OP01-016. 4 DON!!: EB01-061. 6 DON!! più uno: EB04-007. 8 DON!!: EB04-007 o P-107.",
+  "curves": [
+   {
+    "say": "curva semplice",
+    "plan": [
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:P-107": 9
+      }
+     },
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:EB04-007": 12,
+       "put:OP05-119": 9
+      }
+     },
+     {
+      "say": "curva semplice",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP13-001",
+       "second": true,
+       "hand": [
+        "OP05-119"
+       ],
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Quando ha pochi DON!! attivi: il turno doppio gli fa affrontare due turni con gli stessi DON!!.",
+ "avoid": "Seguire la curva a tutti i costi (−6,5) e inseguire OP05-119 con EB05-033 (−4,5).",
+ "from": "1000 partite della rete da sola in misure/piani (vince 51,0%: 51,4 da primo, 50,6 da secondo); un piano rigiocato su 1000 partite nuove: -0,2 punti [-1,9, +1,5]; prova del dado turno-1, 400 mescolate: cominciare vale -0,8 [-7,3, +5,8], vince 49% da primo e 50% da secondo; che cosa mette da solo il bot più forte con questo mazzo nel giro 1, contro tutti gli avversari insieme: da primo (37 partite) ST31-005 al turno 3 (14), EB01-061 al turno 5 (18), EB04-007 al turno 7 (30), EB04-007 al turno 9 (23); da secondo (36 partite) ST31-005 al turno 2 (21), EB04-002 al turno 4 (13), EB04-007 al turno 6 (19), EB04-007 al turno 8 (25), OP05-119 al turno 10 (15) (poche partite per incrocio, quindi qui non si guarda chi vince); la curva scritta qui non è stata provata in questa forma."
+}
