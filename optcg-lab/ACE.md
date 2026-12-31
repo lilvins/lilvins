@@ -12,7 +12,9 @@ Scritto alle 16:30 UTC, prima di allenare e di giocare le prove.
 - **La catena entra come cosa da provare, non come regola** (`catena-idea.ts`): in circa un terzo delle partite la rete è spinta a tenere le mani che la preparano, a cercarne i pezzi, a non spendere gli ultimi due Eventi, ad aspettare Sanji. Se così si vince di più lo impara, se no lo scarta.
 - Avversari: Buggy, Rocks e Franky pesano 3, Luffy rosso/viola 2, altri nove Leader 1. Liste del mazzo: le due di oggi (metà delle partite) e 14 liste vere con la catena.
 
-**Dal giro 9 (16:45 UTC) la cosa da provare è il piano intero**, come lo ha spiegato l'utente mentre l'allenamento girava: mano iniziale per la combo e i searchini; searchini nei primi turni, prendendo il pezzo che manca; combo a 4 o 5 DON!! e poi ancora; il Luffy rosso non senza Sanji (questa è una nostra lettura, da confermare con l'utente); dopo la combo qualche DON!! attivo per gli Eventi in difesa e attacchi al Leader. Nei giri 1-8 mancavano i searchini, i DON!! attivi e gli attacchi. Nessuna prova era stata ancora giocata: il criterio non cambia.
+**Dal giro 9 (16:45 UTC) la cosa da provare è il piano intero**, come lo ha spiegato l'utente mentre l'allenamento girava: mano iniziale per la combo e i searchini; searchini nei primi turni, prendendo il pezzo che manca; combo a 4 o 5 DON!! e poi ancora; il Luffy rosso non senza Sanji; dopo la combo qualche DON!! attivo per gli Eventi in difesa e attacchi al Leader. Nei giri 1-8 mancavano i searchini, i DON!! attivi e gli attacchi. Nessuna prova era stata ancora giocata: il criterio non cambia.
+
+**Dal giro 29 (17:25 UTC)** c'è anche che cosa fare a 4 DON!! senza combo, chiesto all'utente: calare il Luffy verde da 6000 (ST30-012) e passare, poi al turno dopo due searchini e la combo; se manca anche quello, continuare a cercare. Il Luffy rosso senza Sanji non si cala: lo ha confermato l'utente. Anche questo è da provare, non una regola.
 
 ## Criterio
 Sempre coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una volta ST30-001 ha la rete nuova, una volta G; l'avversario ha sempre G (`pair.ts`).
@@ -41,3 +43,4 @@ Se il setaccio non passa: al massimo altre due varianti, poi ci si ferma.
 
 - Da primo la combo arriva in tempo molto più spesso che da secondo. Se convenga anche andare primi lo diranno le partite, non questo conto.
 - Mano iniziale: tenere solo con almeno tre fra searchini, Luffy rosso e Sanji (o con Luffy e Sanji insieme) dà 0-2 punti in più che tenere con due, ma cambia la mano nel 41-50% delle partite: differenza dentro l'errore.
+- **A 4 DON!! senza combo**: con il Luffy verde al posto delle cercate la combo entro 6 DON!! scende da 91% a 86% (lista B) e da 84% a 80% (lista A). Fra le sole partite in cui a 4 DON!! la combo non c'era: da 83% a 74% e da 70% a 61%. È il prezzo di un corpo da 6000 un turno prima; se valga la pena lo diranno le partite.
