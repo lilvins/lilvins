@@ -26,6 +26,6 @@ Prima di giocare, tre versioni scartate con una partita di controllo ciascuna, p
 
 Avversario: Spritz con la sua rete S2 (`arc/buggy-enel-avversario.json`). Bot di `forte.json` da tutte e due le parti, mai la sola rete. 400 partite per versione, stesse mescolate, metà da primo, seme `dritti-7c41e09ab2`, contate una volta sola:
 
-`export NETS=... NET=$NETS/G MODEL=$NETS/G NODE_OPTIONS="--use-openssl-ca --max-old-space-size=2800"; unset PILOT; python3 drink.py play arc/buggy-enel-avversario.json arc/buggy-enel.json USCITA.jsonl --seed dritti-7c41e09ab2 --games 400 --from 0 --plan`, poi `python3 drink.py show USCITA.jsonl --base oggi --k 2`.
+`export NETS=CARTELLA_RETI; export NET=$NETS/G MODEL=$NETS/G NODE_OPTIONS="--use-openssl-ca --max-old-space-size=2800"; unset PILOT; python3 drink.py play arc/buggy-enel-avversario.json arc/buggy-enel.json USCITA.jsonl --seed dritti-7c41e09ab2 --games 400 --from 0 --plan`, poi `python3 drink.py show USCITA.jsonl --base oggi --k 2`.
 
 Un piano passa se l'intervallo della differenza, corretto per due confronti, sta tutto sopra lo zero. Il migliore si riconferma con un seme nuovo prima di darlo ai Buggy del mondo. Si divide in blocchi con `--from`.
