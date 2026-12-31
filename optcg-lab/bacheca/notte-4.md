@@ -10,3 +10,4 @@
 - Esame guarda lontano (`turns=2`), parte 2/6: `misure/notte/lontano-esame-2.jsonl.gz`, 208 righe su 208, errori 0, 83 min (PAR=10). Non contata.
 - Misura memoria (`recall=2`), parte 3/6: `misure/notte/ricorda-3.jsonl.gz`, 400 righe su 400, errori 0, 79 min (PAR=10). Non contata.
 - Giro 1, parte 2/9 (finale): `misure/notte2/giro1-80a2325d-2.jsonl.gz`, 118 partite, 0 errori, 132 min. Non contate.
+- Giro 2, parte 2/9: `misure/notte2/giro2-3bf8bd02-2.jsonl.gz`, 87 partite, 0 errori, 86 min. Non contate.
