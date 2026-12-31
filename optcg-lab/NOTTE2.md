@@ -25,8 +25,8 @@ Coordina tutte le chat per arrivare a un modello più forte di quello di adesso,
 | 04:10 | consegna di metà giro, serve alla rete e alle curve | tutte |
 | subito – 05:10 | **Rete D**, dalle partite forti | studio |
 | subito – 05:10 | **Curve**: un piano per ognuno dei 144 incroci | piani-1, piani-2, piani-3 |
-| 05:20 – 06:20 | **Giro 2**: rete D, reti per Leader, curve nuove | tutte |
-| dalle 06:30 | **Esame** contro il bot di adesso | tutte |
+| 05:20 – 06:30 | **Giro 2**: curve nuove, cautela | tutte |
+| dalle 06:40 | **Esame** contro il bot di adesso | tutte |
 | dopo | il nuovo va allo sparring e ai bot del mondo, le curve sul sito | principale e mondo |
 
 I dodici Leader: OP09-042, OP17-039, OP18-021, ST10-002, OP15-058, OP18-060, OP13-001, OP14-001, EB05-010, OP18-079, OP05-098, ST38-001.
@@ -57,6 +57,21 @@ NET=<cartella di G> ./notte2.sh misure/notte2/giro1.json 3600 giro1-80a2325d P 9
 Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 6 notte-3 (dopo la sua parte di Giant), 7 piani-3 (dopo la sua parte di Giant), 8 arco di Spritz (dopo la sua prova).
 
 Alle **04:10** ognuno consegna quello che c'è già, senza fermare le partite: `cat .work/notte2/giro1-80a2325d-P/?.jsonl | gzip -9 > misure/notte2/giro1-80a2325d-P.jsonl.gz`, commit e push. Alle 05:00 il comando finisce da solo e riscrive lo stesso file: commit e push.
+
+### Esito del giro 1 (contato una volta, 05:02 UTC)
+
+920 partite in otto parti, 0 errori; 864 in gruppi interi. La parte 8 non è stata giocata: la macchina dell'arco di Spritz non si è liberata. Percentuale di vittorie del bot con la correzione contro lo stesso bot senza:
+
+| Correzione | Vince | Al 95% | |
+|---|---|---|---|
+| `mondi` | 52,6% | 49,9 – 55,2 | **entra** |
+| `difesa` | 50,96% | 48,2 – 53,7 | fuori per un soffio, si riprova nel giro 2 |
+| `idee` | 50,5% | 47,8 – 53,3 | fuori |
+| `mano` | 48,6% | 46,0 – 51,3 | fuori |
+| `effetti` | 48,0% | 45,4 – 50,7 | fuori |
+| `fiducia` | 47,9% | 45,2 – 50,6 | fuori |
+
+Nessuna è dimostrata: tutti gli intervalli toccano il 50. `leve.py` stampa 51,0 per `difesa`, ma il numero vero è 50,964 e la regola diceva 51: resta fuori.
 
 ## Rete D (chat dello studio)
 
@@ -99,7 +114,27 @@ Come si ragiona, in ordine: leggere davvero le carte del mazzo (motore e liste d
 
 ## Giro 2
 
-Base: il bot nuovo uscito dal giro 1. Correzioni: `D` (la rete nuova), `leader` (le reti per Leader che la chat dello studio ha promosso), `curve` (i suggerimenti dalle 144 schede, al posto dei vecchi). Seme `giro2-3bf8bd02`, dalle 05:20 alle 06:20, stessa regola: entra dal 51% in su. Se una non è pronta alle 05:20, resta fuori. Il file lo scrive la principale.
+Base: il bot nuovo uscito dal giro 1. Seme `giro2-3bf8bd02`, dalle 05:20 alle 06:30, stessa regola: entra dal 51% in su. Il file lo scrive `monta.py`.
+
+**Che cosa c'è dentro, riscritto alle 04:50 UTC prima di contare il giro 1.** La rete `D` e le reti per Leader non ci sono: la chat dello studio ha fatto sette allenamenti su 564 partite e nessuno batte G sulle partite tenute da parte (il migliore +0,037 punti a scelta, da −0,008 a +0,096; il suo criterio voleva l'intervallo sopra zero). Restano:
+
+- `curve`: i suggerimenti dalle 144 schede, al posto di quelli vecchi.
+- `cautela` (`doubt=1`, nuova): una mossa diversa da quella preferita dalla rete si gioca solo se è migliore di più di un errore standard, misurato sulle stesse posizioni immaginate. Viene da un conto della chat dello studio sul giro 1, fatto senza guardare le correzioni: quando il bot lascia la preferita, di quello che prometteva ne arriva davvero circa un decimo (0,09, da −0,01 a 0,19). Fra tante opzioni misurate poche volte la migliore è in parte la più fortunata. Non costa calcolo in più.
+
+Se `idee` non è entrata nel giro 1, `curve` porta con sé `hints=3`.
+
+**Aggiunte dopo aver contato il giro 1, alle 05:02 UTC, prima di ogni partita del giro 2:**
+
+- `difesa` si riprova. Nel giro 1 ha fatto 50,96%: sotto il 51 scritto prima, quindi per la regola è fuori. Qui entra solo se la media dei due giri insieme, pesata per la loro precisione, arriva al 51%.
+- `coraggio` (`beta=80,gbeta=40`): il contrario di `fiducia`, che nel giro 1 ha perso. Quello che il bot misura pesa il doppio rispetto alla prima scelta della rete.
+
+```bash
+NET=<cartella di G> ./notte2.sh misure/notte2/giro2.json 3600 giro2-3bf8bd02 P 9 06:30
+```
+
+Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 6 notte-3, 7 piani-3, 8 studio (quando ha finito il suo conto).
+
+**Correzione a una riga della tabella del giro 1:** `fiducia` (`beta=20,gbeta=40`) vuol dire dare più peso alla prima scelta della rete nel proprio turno, non meno.
 
 ## Esame
 
@@ -111,4 +146,19 @@ Base: il bot nuovo uscito dal giro 1. Correzioni: `D` (la rete nuova), `leader` 
 
 ## Le altre chat
 
-La tabella con la sorte di ogni chat è in fondo, scritta quando è fatta.
+Decise alle 02:47 UTC, dopo aver controllato che il lavoro di quelle chiuse fosse tutto su GitHub. Una chat chiusa si può sempre riaprire.
+
+| Chat | Che cosa ne è stato |
+|---|---|
+| calcolo notte 1, 2, 3, 4 | lavorano: giro 1, giro 2, esame |
+| piani per incrocio, gruppi 1, 2, 3 | lavorano: le curve dei 144 incroci, più le partite |
+| studio e allenamento | lavora: la rete D |
+| arco di Spritz | finisce la prova in corso, poi presta la macchina |
+| mondo dei bot, ladder | tiene vivo il sito e prepara la pagina delle curve |
+| Laboratorio dei piani, Io contro Claude, test e chiacchiere, Training arc Spritz | aperte e ferme: sono dell'utente |
+| carte nuove | aperta e ferma: serve quando escono carte, e le sue 153 correzioni vanno ancora unite |
+| i bot dei drink, Cambio carta, Sparring game strategy analysis | aperte e ferme: aspettano una risposta dell'utente |
+| analisi che guarda avanti, memoria del fondo del mazzo, Alvida al terzo turno, replay chiari, deck builder, Indagine, Statistiche dal vivo (sul PC, con Chrome) | **chiuse**: lavoro finito e salvato |
+| Guide Metafy (cloud), Statistiche dal vivo: OP Bounty e TCG Match Making | finite anche loro, ma si chiudono solo da un dispositivo dell'utente |
+
+Restano da unire dai rami delle chat chiuse: le quattro liste migliorate del deck builder (`claude/sparring-deck-builder`), le misure di `claude/optcg-alvida` e `claude/optcg-indagine`, le correzioni di `claude/optcg-fondo-mazzo`. Dopo l'esame: stanotte il codice delle partite non si tocca.

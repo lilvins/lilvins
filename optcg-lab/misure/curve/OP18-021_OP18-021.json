@@ -1,0 +1,265 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP18-021",
+ "sure": "idea",
+ "start": {
+  "go": "second",
+  "sure": "idea",
+  "why": "Nessuna prova: è lo specchio. Da secondo hai 6 DON!!, cioè OP18-034 con un secondo corpo, un turno prima di lui."
+ },
+ "role": "Chi mette prima OP18-034 comanda; l'altro deve pulire.",
+ "idea": "Il turno che conta è quello con 6 DON!!. PRB02-005 giocato appena prima toglie un DON!! all'altro proprio lì. Poi batti i Personaggi girati: senza corpi, gli Stage non fanno niente.",
+ "keep": {
+  "first": "OP18-061 o EB02-017, con EB02-035 o PRB02-005.",
+  "second": "OP18-061 con PRB02-005 e OP18-034."
+ },
+ "first": {
+  "say": "1 DON!!: EB02-017. 3 DON!!: OP18-061. 5 DON!!: PRB02-005, così lui a 6 DON!! ne ha uno in meno. 7 DON!!: OP18-034 con EB02-035.",
+  "curves": [
+   {
+    "say": "PRB02-005 prima del suo 6",
+    "plan": [
+     {
+      "say": "PRB02-005 prima del suo 6",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "PRB02-005 prima del suo 6",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "PRB02-005 prima del suo 6",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "PRB02-005 prima del suo 6",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12
+      }
+     },
+     {
+      "say": "PRB02-005 prima del suo 6",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "un 7000 al 5",
+    "plan": [
+     {
+      "say": "un 7000 al 5",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "un 7000 al 5",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "un 7000 al 5",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "un 7000 al 5",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "un 7000 al 5",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP18-061. 4 DON!!: PRB02-005, che gli toglie il costo 5. 6 DON!!: OP18-034 con EB02-035. 8 DON!!: OP18-034 con OP18-027.",
+  "curves": [
+   {
+    "say": "PRB02-005 poi OP18-034",
+    "plan": [
+     {
+      "say": "PRB02-005 poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "PRB02-005 poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "PRB02-005 poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "PRB02-005 poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "PRB02-005 poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Quando ha usato gli Stage come counter: ogni Stage in mano vale 3000. OP18-075 rialza un 7000 per l'attacco in più.",
+ "avoid": "Girare tutti i 7000 sul Leader lasciandoli battere da OP18-034, che gira anche un tuo Personaggio quando entra.",
+ "from": "specchio: nessuna partita di prova, solo ragionamento sulle carte; che cosa mette da solo il bot più forte con questo mazzo nel giro 1, contro tutti gli avversari insieme: da primo (33 partite) OP18-061 al turno 3 (17), EB02-035 al turno 5 (16), OP18-034 al turno 7 (27), OP18-034 al turno 9 (20); da secondo (36 partite) OP18-061 al turno 2 (17), PRB02-005 al turno 4 (21), OP18-034 al turno 6 (31), OP18-027 al turno 8 (21), OP18-027 al turno 10 (15) (poche partite per incrocio, quindi qui non si guarda chi vince); la curva scritta qui non è stata provata in questa forma."
+}

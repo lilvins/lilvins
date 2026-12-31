@@ -9,7 +9,7 @@ import { assetUrl, loadBuiltInPrintedText } from "../../../packages/web/src/asse
 import { leaderColors } from "../../../packages/web/src/deck-labels.js";
 import { downloadText } from "../../../packages/web/src/dom.js";
 import * as skin from "../../../packages/web/src/board-skin.js";
-import { LEADERS } from "../meta.js"; import { ALL, BUILT } from "../leaders.js"; import { pictures } from "./pictures.js";
+import { LEADERS } from "../meta.js"; import { starts as opens } from "../forte.js"; import { ALL, BUILT } from "../leaders.js"; import { pictures } from "./pictures.js";
 import { FIELD } from "../imagine.js";
 import { FIXED } from "./lists.js";
 import { Cloud, type State } from "./cloud.js";
@@ -175,7 +175,7 @@ const label = (l: string) => `${cardName(l)} · ${l}`;
 function start() {
   const own = shelf.get(choice.mine), leader = own?.leader ?? choice.mine, mine: DeckManifest = { id: "CUSTOM-ME", leader, cards: { ...(own?.cards ?? base(leader)) } }, bad = problems(mine); note = bad.join(" "); if (bad.length) return showHome();
   const it = choice.theirs === "rival" ? rival() : null; if (choice.theirs === "rival" && !it) choice.theirs = "meta"; const l = it ? it.leader : choice.theirs === "meta" ? pickBy(LEADERS.map((x) => [x, __SHARE__[x] ?? 0.02])) : choice.theirs, f = it ? [] : FIELD[l]!, at = it ? 0 : Number(pickBy(f.map(([n], i) => [String(i), n])));
-  const seed = [...crypto.getRandomValues(new Uint32Array(2))].map((x) => x.toString(16)).join(""), config: MatchConfig = { p1Deck: "CUSTOM-ME", p2Deck: "CUSTOM-BOT", p1CustomDeck: mine, p2CustomDeck: { id: "CUSTOM-BOT", leader: l, cards: it ? it.cards : FIXED[l] ?? f[at]![1] }, p1Controller: "human", p2Controller: "scorer", seed, startingPlayer: choice.first === "me" ? "p1" : choice.first === "bot" ? "p2" : Math.random() < 0.5 ? "p1" : "p2" };
+  const seed = [...crypto.getRandomValues(new Uint32Array(2))].map((x) => x.toString(16)).join(""), config: MatchConfig = { p1Deck: "CUSTOM-ME", p2Deck: "CUSTOM-BOT", p1CustomDeck: mine, p2CustomDeck: { id: "CUSTOM-BOT", leader: l, cards: it ? it.cards : FIXED[l] ?? f[at]![1] }, p1Controller: "human", p2Controller: "scorer", seed, startingPlayer: choice.first === "me" ? "p1" : choice.first === "bot" ? "p2" : Math.random() < 0.5 ? "p1" : choice.level < 4 || opens(l, leader) ? "p2" : "p1" }; // the bot that wins the die may choose to go second
   keep.set("choice", choice); sit({ id: seed, at: new Date().toISOString(), save: { version: 1, config, actions: [] }, me: "p1", level: choice.level, bot: __BOT__.name, result: null, ...(own ? { deck: own.name } : {}), ...(it ? { rival: it.name } : {}), ...(netOf(l, it?.id) ? { net: netOf(l, it?.id)! } : {}) });
 }
 /** Share of wins with its 95% interval (Wilson). */

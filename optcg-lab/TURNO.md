@@ -41,3 +41,11 @@ Non confermati, si lascia com'è oggi: Buggy, OP18-060, OP14-001 e Luffy ST10-00
 Ultima verifica, in corso: il bot che pianifica (`ways=16,second=3,third=6,worlds=4`) sui 18 confermati, seme `turno-piano-9c9086c2a909`.
 
 **Criterio reso più severo il 30 dicembre 2026 alle 22:07 UTC, prima di vedere qualsiasi risultato di questa verifica.** Le prove di sopra le ha giocate la rete da sola, e l'utente vuole che a decidere siano solo partite del bot più forte. Quindi 612 partite invece di 200 (17 mescolate per incrocio, giocate da primo e da secondo) e la regola entra solo se l'intervallo di tutti gli incroci insieme sta tutto **sotto** lo zero; prima bastava che non stesse tutto sopra.
+
+## Esito col bot che pianifica (contato una volta sola il 31 dicembre 2026, 02:20 UTC)
+
+18 incroci, 306 mescolate giocate da primo e da secondo (612 partite), 0 errori: tutti insieme, andare primi vale **−15,7 punti [−22,3, −9,1]**. L'intervallo sta tutto sotto lo zero, quindi per il criterio più severo **la regola entra**: in questi 18 incroci chi vince il dado sceglie di andare secondo, da tutti e due i lati. `misure/turno/piano-esito.txt`.
+
+Presi uno per uno, con 17 mescolate, i numeri ballano troppo per dire qualcosa. Uno solo va dall'altra parte in modo netto: ST10-002 contro EB05-010, +23,5 [+2,7, +44,3]. Il criterio parlava dei 18 insieme, quindi entra anche lui; è il primo da rimisurare, con più partite.
+
+La tabella che usa il bot è `misure/notte2/dado.json` (`{"IO ALTRO": -1}`: vado secondo). Quanto vale su tutto il campo dei dodici Leader lo dirà l'esame della notte ([NOTTE2.md](NOTTE2.md)).
