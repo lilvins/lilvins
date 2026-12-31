@@ -24,3 +24,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 ## giant parte 3 quarto 2 (a7bb1ed, rete G): finale, 36 coppie, errori 0, 29 minuti
 - 11:30 UTC: prendo la conferma Spritz, blocco `--from 500 --games 100` (arc/liste-conferma2-500.jsonl), poi rete D parte 2.
 - 13:04 UTC: la macchina si era riavviata (ferma dalle 12:06, 27 righe salve); conferma Spritz 500 rilanciata, riprende.
+- 18:28 UTC: conferma Spritz 500 consegnata: arc/liste-conferma2-500.jsonl, 200 righe (100 oggi + 100 s1, k 500-599), 0 errori. Parte rete D parte 2/9 (oltre le 20:00).
