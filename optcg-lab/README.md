@@ -12,7 +12,7 @@ Progetto amatoriale, non affiliato a Bandai. Lo stato dei lavori è in [STATO.md
 
 ## Prove
 
-**Regola: ogni partita la gioca il bot più forte che abbiamo**, anche nelle prove da migliaia di partite. Oggi è `ways=16,second=3,third=6,worlds=4,turns=2` (`STRONG` in `bout.ts`), ed è quello che usano `bench.ts`, `prova.ts`, `piano.ts`, `pair.ts`, `pilot.ts` e `turno.py` se non si scrive altro. Una partita costa circa 40 secondi di processore, quindi se ne giocano meno e si sceglie meglio che cosa provare. `PILOT=net` chiede apposta la rete da sola: serve solo per i controlli tecnici, mai per decidere. I risultati ottenuti con la rete da sola sono indizi: prima di entrare in un bot si rigiocano col bot forte.
+**Regola: ogni partita la gioca il bot più forte che abbiamo**, anche nelle prove da migliaia di partite. Sta scritto in un file solo, `forte.json` (pilota, rete, chi comincia; `STRONG` in `bout.ts` lo legge da lì), si cambia con `monta.py forte` solo dopo un esame vinto, ed è quello che usano `bench.ts`, `prova.ts`, `piano.ts`, `pair.ts`, `pilot.ts` e `turno.py` se non si scrive altro. Una partita fra due di questi bot costa circa quattro minuti di processore, quindi se ne giocano meno e si sceglie meglio che cosa provare. `PILOT=net` chiede apposta la rete da sola: serve solo per i controlli tecnici, mai per decidere. I risultati ottenuti con la rete da sola sono indizi: prima di entrare in un bot si rigiocano col bot forte.
 
 ```sh
 python3 twin.py 1000 seme random       # stesse partite su open-optcg e sul controllo, i 10 leader del meta, stato confrontato dopo ogni mossa ("rules" = partite più sensate)
