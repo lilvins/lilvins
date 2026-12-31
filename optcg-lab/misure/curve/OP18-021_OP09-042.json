@@ -1,0 +1,369 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP09-042",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Coi piani in gioco da secondo vince 64,8 e da primo 60,1 su 2.000 partite; senza piani non cambia. È un indizio, non una regola: il bot oggi sceglie ancora di cominciare."
+ },
+ "role": "Franky è favorito, circa 62 su 100, e può giocare la sua partita: corpi grossi dal terzo turno, poi si chiude.",
+ "idea": "I primi due turni servono a cercare. Da secondo la carta che sposta di più è il Luffy da 4 al secondo turno: quando arriva lì vince 89 volte su 100, contro circa 55 senza. Dal terzo turno un corpo da 7000 per turno, Franky appena si può.",
+ "keep": {
+  "first": "Un cercatore, Iceburg o Nami, oppure Sanji e Pudding",
+  "second": "Il Luffy da 4 prima di tutto; se no Iceburg"
+ },
+ "first": {
+  "say": "1 DON!!: Nami. 3: Iceburg. 5: Sanji e Pudding. 7: Franky, con Zoro e Sogeking. 9: di nuovo Franky.",
+  "curves": [
+   {
+    "say": "cercatori e Franky",
+    "plan": [
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "OP18-061",
+       "EB02-035",
+       "EB02-017"
+      ]
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9,
+       "put:OP18-027": 6
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "lean": {
+       "take:PRB02-005": 9,
+       "take:EB02-035": 8
+      }
+     }
+    ]
+   },
+   {
+    "say": "due corpi grossi",
+    "plan": [
+     {
+      "say": "due corpi grossi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12
+      }
+     },
+     {
+      "say": "due corpi grossi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "due corpi grossi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "due corpi grossi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": false
+      },
+      "lean": {
+       "take:EB02-035": 9,
+       "take:OP18-034": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: Iceburg. 4: Luffy da 4, se no un altro cercatore. 6: Franky. 8: Franky e Zoro e Sogeking. 10: quello che manca.",
+  "curves": [
+   {
+    "say": "cercatori e Franky",
+    "plan": [
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "PRB02-005",
+       "OP18-061",
+       "EB02-035"
+      ]
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:OP18-061": 9
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-027": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "cercatori e Franky",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "lean": {
+       "take:PRB02-005": 9,
+       "take:EB02-035": 8
+      }
+     }
+    ]
+   },
+   {
+    "say": "due corpi grossi",
+    "plan": [
+     {
+      "say": "due corpi grossi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "due corpi grossi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:OP18-034": 9
+      }
+     },
+     {
+      "say": "due corpi grossi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "due corpi grossi",
+      "source": "piani",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP09-042",
+       "second": true
+      },
+      "lean": {
+       "take:EB02-035": 9,
+       "take:OP18-034": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Quando il suo campo è vuoto o quasi. Correre sul Leader senza guardare il campo ha perso 10 punti in prova.",
+ "avoid": "Correre dal primo turno (−10,0) e togliere tutto a ogni costo (−6,2): in prova perdono tutti e due.",
+ "from": "1.000 partite di base e 2.000 coi piani, rete da sola (misure/piani/OP18-021_OP09-042.md). Le partite del bot forte non sono ancora contate."
+}
