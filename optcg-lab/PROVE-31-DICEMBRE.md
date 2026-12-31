@@ -29,6 +29,23 @@ Mr.4 & Miss.MerryChristmas OP18-051 era confermata con la rete sola: +3,0 ±2,3 
 
 Criterio in `LISTE-SPRITZ.md`, ultima parte. Le partite `k` 0-299 le gioca l'arco di Spritz, le altre 300 le altre macchine.
 
+## 4. Il bot più forte di oggi contro quello del 29 dicembre
+
+Chiesta dall'utente il 31 dicembre: "fai una prova della rete nostra attuale più forte contro quella del 29". Scritta alle 14:10 UTC, prima di giocarla. Parte quando le prime tre sono finite.
+
+- **Oggi**: il bot di `forte.json` com'è dopo il conto della prova 1, quindi con la rete D se entra, con G se no. Con la sua tabella di chi comincia.
+- **29 dicembre**: lo sparring al massimo di quella sera (`page/bot-worker.ts` a `fdccc7d`): rete W (`a04d4e66e6663801`), `ways=16,second=3,third=6,worlds=4`, chi vince il dado comincia sempre, nessun piano.
+- **Prova**: `misure/notte2/ventinove.json`, 1.600 partite, seme nuovo `ventinove-6f55763cc922`, 12 Leader, tutti e due i mazzi a tutte e due le parti, metà del dado per uno. Se entra la rete D, prima di partire si aggiunge `"net": "$NETD"` ad `a`.
+- È una misura, non un esame: nessuna soglia, si scrive la percentuale con l'intervallo al 95%, per Leader e per chi comincia. "Più forte" si dice solo se tutto l'intervallo sta sopra 50.
+- Che cosa ci si aspetta: intorno al 60%. I passi misurati finora (rete G da sola 51,2, due turni avanti 53,8, bot del 31 dicembre 55,0) sono contro avversari diversi e non si sommano.
+- Limite: il bot del 29 gioca col codice e le regole di oggi (`3c2b58`), a opzioni nuove spente. Non è il file di allora.
+
+```
+NET=RETE_G NETW=RETE_W ./notte2.sh misure/notte2/ventinove.json 1600 ventinove-6f55763cc922 P 9
+```
+
+Le parti sono quelle della prova 1: 0 notte-1, 1 notte-2, 2 notte-3, 3 notte-4, 4 piani-1, 5 piani-2, 6 piani-3, 7 studio, 8 principale.
+
 ## Chi gioca che cosa
 
 | Macchina | Prima | Poi |
