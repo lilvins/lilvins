@@ -8,3 +8,5 @@
 - È un pilota: con 18 posizioni si vedono solo differenze grandi (circa 10 punti o più). I gruppi e le singole posizioni sono indizi.
 - Una linea vale solo se è stata giocata davvero: si contano le mosse saltate. Niente entra nei bot.
 - Prima si cronometra una posizione; se il totale supera di molto le 3 ore ci si ferma e si riduce, scrivendolo.
+
+Aggiunta, scritta dopo l'estrazione e prima di qualunque risultato: le strade `bot` e `tanto` non dipendono da Claude e si giocano mentre scrive; i risultati non si guardano e non si comunicano finché `risposte.json` non è su un commit. Prima si cronometra P01.
