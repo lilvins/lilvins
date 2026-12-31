@@ -72,3 +72,11 @@
 **Spritz con S2 in classifica: da quando vale** (31 dicembre 2026). La prima ranked con S2 comincia alle 04:50 UTC, ora del mondo (partita `1998622_d8b6b9`, l'81ª di Spritz, persa contro b136); la seconda alle 05:03, vinta contro b24. Fino a 56 vinte su 80 giocava G. Gioca `ways=16,second=3,third=6,worlds=4,turns=2`.
 
 **Spritz va secondo: provato** (08:24 UTC del 31 dicembre 2026, `SECONDO.md`). 160 mescolate giocate da tutte e due le parti contro otto dei primi dieci, S2 e `turns=2`: 110 vinte da secondo, 94 da primo, **+10,0 punti (95%: +0,4 / +19,6)**. Criterio passato di poco. Dal prossimo giro b164 sceglie di andare secondo contro tutti (`spritz-second` in `tactics.json`, con `bots`: vale solo per lui). Sparring non toccato. Se l'arco di Spritz usa ancora le sue partite, da ora la sua scelta al dado è questa.
+
+**Bot nuovo nel mondo** (31 dicembre 2026, 09:49 UTC). Unito il ramo comune; dal giro partito a quest'ora tutti i bot giocano col pilota di `forte.json` e la sua tabella di chi comincia; Spritz tiene S2 e va secondo contro tutti. Limite di memoria per processo: 2,8 GB. Il fatto "bot nuovo" ha l'ora della prima partita giocata così. Di quanto cala il ritmo lo scrivo qui a giro finito, misurato.
+
+**Merry Christmas contro Franky: non ancora data ai bot.** Due motivi:
+- La consegna dell'utente per questa chat dice di non suggerire ai bot le sue idee contro Franky, e il suo sì al cambio da qui non lo posso leggere. Lo chiedo a lui.
+- La conferma (+3,0 ±2,3, 56 posizioni) è con la rete sola e scegliendo quando giocarla. Il registro chiede ancora la prova col bot forte. Se arriva il sì, la metto come suggerimento che il bot può scartare (`hint`), non come mossa forzata.
+
+Bot di Buggy che hanno la carta in lista: b02 (2), b03 (3), b04 (2), b05 (2), b129 (2), b137 (1). Senza: b01, b127, b130, b141, b144, b166. Nessuna lista cambiata.
