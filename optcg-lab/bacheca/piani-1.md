@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Franky a 6 DON!! contro Luffy, parte 6 quarto 0**: partito alle 09:36 UTC, circa 36 coppie, una o due ore. Risultati non guardati.
+
 - **Esame (`esame2-21e5a671`), parte 3 di 10: finito** alle 08:38 UTC, 160 partite su 160, 0 errori, risultato non guardato.
 - **Esame (`esame2-21e5a671`), parte 3 di 10: consegna parziale** alle 08:30 UTC, 151 partite su 160, 0 errori, risultato non guardato.
 - **Correzione sul giro 2, parte 3**: avevo scritto "0 errori", ma alle 05:56 UTC uno dei quattro processi è stato ucciso per memoria piena e non è ripartito. Le 91 partite consegnate sono tutte intere; mancano quelle in corso e quelle che quel processo avrebbe giocato fino alle 06:30. Nel giro 1 nessun processo ucciso.
