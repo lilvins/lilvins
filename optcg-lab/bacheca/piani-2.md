@@ -69,3 +69,7 @@ Completa: `misure/notte/lontano-esame-4.jsonl.gz`, 192 righe (48 per file), ognu
 **Memoria delle carte mostrate (`RICORDA.md`), parti 0 e 4 di 6** (seme `ricorda-57ab2c822b11`): partite alle 21:49 UTC, una dopo l’altra, 400 partite attese per parte, rete G (`dd45d5e90defcce2`), codice uguale al ramo comune.
 - **Parte 0: completa, 400 righe** ([100, 100, 100, 100]), ognuna una volta sola, 0 errori, 63 minuti, 1 lanci. `scored [2484852, 2516648]`, 4 chiusure. `misure/notte/ricorda-0.jsonl.gz`.
 - **Parte 4: completa, 400 righe** ([100, 100, 100, 100]), ognuna una volta sola, 0 errori, 70 minuti, 1 lanci. `scored [2516211, 2555388]`, 4 chiusure. `misure/notte/ricorda-4.jsonl.gz`.
+
+**Seconda notte (`NOTTE2.md`).**
+- **Curve: 48 schede su 48** in `misure/curve/` (OP15-058, OP18-060, OP13-001, OP14-001 contro tutti e dodici, specchi compresi), da due a tre curve per lato, con i nomi uguali da primo e da secondo come li legge `idee.py`. Le controlla `./run.sh curve-test.ts misure/curve/*.json`: carte nelle liste di quel Leader, ogni piano ascoltato da `tactics.ts` nel suo turno e nel suo posto. 48 incroci, 288 curve, 0 errori. Nessuna è «provato»: il dado ha le sue prove (scritte nella scheda), le curve sono indizi o idee.
+- **Giro 1, parte 4 di 9**: partita alle 02:47 UTC con `notte2.sh`, rete G.
