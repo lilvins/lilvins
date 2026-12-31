@@ -224,11 +224,20 @@ Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!"
 
 `for k in 0 1 2 3; do SHARD=$((P+7*k))/28 AT_ONCE=3 FOEPLAN=robin-seven NET=RETE_G PILOT=ways=16,second=3,third=6,worlds=4,turns=2 ./run.sh pilot.ts $PWD/misure/notte/giant-$P-$k.jsonl 1000 giant-003a0b971123 $PWD/misure/notte/giant.json & done; wait`
 
+**31 dicembre, 09:36 UTC**: consegnate le parti 1, 2, 4 e 5. Le parti 3 e 6 si dividono in quarti, uno per macchina: `NET=RETE_G ./giant.sh P K`, con K da 0 a 3. Il pilota resta quello scritto qui, anche se da oggi il bot più forte è un altro: cambiarlo a metà renderebbe le parti non sommabili.
+
 Una parte sono circa 143 coppie di partite. Finita, i quattro file si uniscono in `misure/notte/giant-P.jsonl.gz`.
 
 - Entra se la media è almeno +1 punto, la soglia chiesta dall'utente ("1% in più è comunque meglio di niente"). È "dimostrato" solo se tutto l'intervallo al 95% è sopra zero; se no si scrive che non lo è.
 - Sotto +1 resta fuori. Con 1.000 partite l'intervallo è largo circa 4 punti per parte.
 - Se entra, vale per tutti i bot con Franky OP18-021 e per lo sparring.
+
+**Esito (31 dicembre 2026, 11:05 UTC, contato una volta a sette parti complete): non passa.** 1.000 coppie, 0 errori: Franky vince il 53,8% senza il piano e il 51,6% con il piano, **−2,2 punti (da −4,9 a +0,5)**. Peggio della soglia di +1 e peggio del previsto; nemmeno il danno è dimostrato, perché l'intervallo tocca lo zero. Da primo 49,0% → 46,6%, da secondo 58,6% → 56,6%.
+
+- Il piano resta fuori: né ai bot con Franky né allo sparring.
+- Sono sei prove su sei senza un guadagno (cinque forze con la rete sola, una col bot che pianifica): l'idea scritta come regola fissa si chiude qui.
+- Limite: Luffy è il bot con `robin-seven`, che cala Robin quando funziona ma non costruisce la partita per arrivarci. Contro una persona che la prepara il conto può cambiare, e queste partite non lo dicono.
+- In 547 partite su 1.000 le due versioni giocano una partita diversa.
 
 ## Il pianificatore guarda troppo vicino (30 dicembre 2026, 15:30 UTC, scritto prima di giocare)
 
