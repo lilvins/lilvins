@@ -1,0 +1,89 @@
+# Chiusure nascoste negli effetti
+
+Richiesta dell'utente, 30 dicembre 2026: nella partita `241df2f163771f8f` Spritz, al turno 11, con Charlotte Linlin si è preso una Vita invece di toglierne una all'avversario e attaccare il Leader. Va studiato e il bot va migliorato subito.
+
+## Cause trovate nel codice
+
+1. Il cercatore di chiusure (`lethal.ts`) è spento al livello del mondo (`kill=0`): acceso da solo valeva +2,0 ±4,7.
+2. Quando prova una carta prima degli attacchi, agli effetti risponde la rete: di Linlin vedeva solo "aggiungi una Vita".
+3. Mentre un effetto aspetta una risposta non cerca chiusure, e se segue un piano non ricontrolla.
+4. Il giudice si fida della previsione della rete a fine turno. In quella posizione "Vita per sé" vince 0 volte su 128 giocando fino in fondo, ma la previsione la preferisce.
+5. Le linee di riserva avevano probabilità gonfiate (divise per 16 mani invece che per tutte) e passavano davanti alle altre.
+
+Non basta una regola su Linlin: sulle prime 28 scelte con l'avversario a 1 o 2 Vite, togliere sempre la Vita era peggio in media (−9,4 punti a 1 Vita, −18,7 a 2).
+
+## Correzione
+
+`kill=48,branch=12,last=48`: le risposte ai propri effetti si provano tutte (fino a 12 strade per carta); la linea che prova a chiudere e la migliore delle altre si giocano fino a fine partita in 48 posizioni rimescolate, e si sceglie quella che vince di più. Con le opzioni spente il bot è identico (partita 001 dell'arco rigiocata: 316 mosse su 316).
+
+## Prova, scritta prima di giocare
+
+- `chiusure.ts`, 400 posizioni, seme `chiusure-30735e2e8194`: primo turno con una linea che batte almeno il 10% delle mani possibili. Metà con Spritz contro gli avversari dell'arco, metà con due Leader qualsiasi dei dieci principali.
+- Stesso turno, stesse mescolate, bot del mondo contro bot corretto; poi la rete gioca fino in fondo.
+- **Entra se** la differenza di partite vinte su tutte e 400 ha l'intervallo al 95% tutto sopra lo zero. Si guarda una volta sola, a 400. Le due metà si riportano a parte, senza decidere su quelle.
+- Se passa: controllo su partite intere nuove prima di proporla per il mondo, dove il pianificatore è comune a tutti.
+
+## Esito (30 dicembre 2026, 20:32 UTC): non passa, resta spenta
+
+400 partite, contate una volta sola, 0 errori. In 41 non c'era nessun turno con una chiusura possibile, quindi i turni confrontati sono 359 (`arc/contro/chiusure.jsonl`). Le ultime 21 posizioni le hanno giocate quattro processi invece di uno: stessi semi, stesso risultato dove si sovrappongono.
+
+| | turni | bot del mondo | bot corretto | differenza |
+|---|---|---|---|---|
+| **partite vinte, tutte** (decide questa) | 359 | 76,6% | 76,6% | **0,0** (−1,3 / +1,3), 3 meglio e 3 peggio |
+| partite vinte, Spritz | 162 | 76,5% | 76,5% | 0,0 (−2,4 / +2,4) |
+| partite vinte, altri Leader | 197 | 76,6% | 76,6% | 0,0 (−1,4 / +1,4) |
+| chiuse nel turno stesso, tutte | 359 | 25,1% | 30,6% | +5,6 (+3,2 / +7,9), 20 meglio e 0 peggio |
+
+- La correzione trova le chiusure, ma quasi sempre in partite che si vincevano lo stesso un turno dopo. Un guadagno sopra 1,3 punti a turno di questi è escluso.
+- Costa circa nove volte il tempo in quei turni (55 secondi contro 6).
+- Limite: dopo il turno provato gioca la rete da sola, dalle due parti.
+- Le partite intere previste in caso di successo non si giocano.
+
+**Il caso di Linlin con le altre correzioni che esistono già** (mossa 201, solo per capire, non è una prova): `effect=4` e `effect=4,late=6` si prendono la Vita per sé 4 volte su 4; `turns=2`, `3` e `5` (la prova "guarda troppo vicino" della chat principale) 12 su 12. `turns=2,kill=48,branch=12` toglie la Vita all'avversario e attacca il Leader 2 volte su 4. Guardare più avanti quindi non basta: serve anche provare le risposte agli effetti.
+
+# La combinazione: chiusure più due turni avanti (scritto il 30 dicembre 2026, 22:35 UTC, prima di giocare)
+
+Chiesta dall'utente ("Prova la combinazione"), prima della lista di Spritz. Da qui in poi valgono la rete di adesso (G; Spritz con la sua, S2) e la regola "ogni partita col bot più forte": gioca sempre il bot che pianifica, dalle due parti.
+
+**Passo 1, verifica corta.** La mossa 201 di `241df2f163771f8f`, 32 semi, quattro bot: quello del mondo, `turns=2`, `turns=2,kill=48,branch=12`, e lo stesso con `last=48`. Si conta quante volte toglie la Vita all'avversario e attacca il Leader con almeno 3 dei 5 attacchi. La combinazione migliore va al passo 2 se lo fa almeno 16 volte su 32; con 8 o meno ci si ferma e si cerca perché; in mezzo si va avanti dicendolo.
+
+**Esito del passo 1 (22:46 UTC): si va avanti.** Il tempo è scaduto prima degli ultimi semi (14 giocate su 128 mancano); non cambierebbero l'esito.
+
+| bot | giocate | toglie la Vita e attacca il Leader |
+|---|---|---|
+| del mondo | 30 | 0 |
+| `turns=2` | 29 | 0 |
+| `turns=2,kill=48,branch=12` | 28 | 7 |
+| `turns=2,kill=48,branch=12,last=48` | 27 | **22** |
+
+**Passo 2, criterio scritto prima di giocare (22:58 UTC).** `combo.ts`, semi 0-399 di `combo-aa8b4488e482`, bot `-`, `turns=2` e `turns=2,kill=48,branch=12,last=48`.
+- Il bot del mondo gioca una partita intera da tutte e due le parti, fino al primo turno con una linea che batte almeno il 5% delle mani possibili (nel caso di Linlin era fra il 3 e il 16%). Da lì la stessa posizione si gioca fino in fondo tre volte, una per bot, stesse mescolate, contro il bot del mondo. La combinazione resta accesa per tutto il resto della partita, non per un turno solo.
+- Metà con Spritz (rete S2) contro Rocks e Franky dell'arco, metà due Leader qualsiasi dei dieci principali (rete G). Le partite senza una linea così non contano.
+- **Quanto aggiunge la correzione**: combinazione meno `turns=2`. **Quanto vale in tutto**: combinazione meno bot del mondo.
+- **Entra se** la prima differenza ha l'intervallo al 95% tutto sopra lo zero e la seconda è sopra zero. Si conta una volta sola, con tutti e 400 i semi. Le due metà si riportano a parte, senza decidere su quelle.
+- Se la prima non passa, la correzione resta spenta; di `turns=2` da solo decide l'esame della chat principale, non questa prova.
+- Prova dello strumento: 6 semi di `collaudo-1`, buttati. Costo: circa 4 minuti di calcolo a seme, 7 ore su 4 processori.
+
+**Correzione di velocità a prova in corso (31 dicembre, 02:40 UTC).** Il processo 2 era fermo da quasi due ore sulla posizione 170: `survives` in `lethal.ts` provava ogni ordine in cui giocare gli stessi Eventi. Ora ricorda gli stati già falliti. Su 80.000 difese e 300 ricerche a caso la risposta è sempre la stessa. Due posizioni già finite col codice vecchio (209 e 337), rigiocate per intero, sono identiche. Quelle due riprove hanno però esaurito la memoria e il sistema ha chiuso il processo 3. Dalle 02:46 tutti e quattro i processi girano col codice nuovo e riprendono dalle posizioni mancanti; le righe già scritte restano. La posizione 170 è stata finita in circa 4 minuti. Criterio e semi non cambiano, e i punteggi non sono stati guardati. Nel bot acceso oggi questo calcolo non viene usato.
+
+### Esito (31 dicembre 2026, 05:07 UTC): non passa, resta spenta
+
+400 semi, 0 errori. In 45 partite non c'è mai stata una chiusura possibile: contano le altre 355 posizioni. Righe in `arc/combo/esito.jsonl`, contate una volta sola.
+
+| Bot | Vince | Chiude in quel turno | Secondi di calcolo a posizione |
+|---|---|---|---|
+| del mondo | 75,2% | 26,5% | 11 |
+| `turns=2` | 76,6% | 28,2% | 26 |
+| combinazione | 77,2% | 29,9% | 110 |
+
+| Differenza (punti) | Vittorie | Meglio / peggio |
+|---|---|---|
+| combinazione meno `turns=2` (decide) | **+0,6** (da −2,3 a +3,4) | 13 / 11 |
+| combinazione meno bot del mondo | +2,0 (da −1,7 a +5,6) | 26 / 19 |
+| `turns=2` meno bot del mondo | +1,4 (da −2,0 a +4,8) | 21 / 16 |
+
+La prima differenza doveva stare tutta sopra lo zero e non ci sta: la correzione non aggiunge niente di dimostrato a `turns=2`, e costa circa quattro volte tanto.
+
+Le due metà, solo da riportare: con Spritz (156) combinazione meno `turns=2` +1,9 (da −1,3 a +5,1), meno bot del mondo +5,8 (da +0,6 a +10,9), e chiude nel turno +3,8 su `turns=2` (6 meglio, 0 peggio); con gli altri Leader (199) −0,5 (da −4,5 a +3,5) e −1,0 (da −6,0 a +4,0). È un indizio che serva a Spritz e non agli altri, trovato guardando una fetta: vale solo se regge su semi nuovi con un criterio scritto prima.
+
+Il caso di Linlin resta risolto 22 volte su 27, ma posizioni così sono troppo rare, o contano troppo poco sul risultato, per spostare le vittorie.
