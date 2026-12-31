@@ -28,3 +28,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 31/12 21:41 UTC, notte-2: Merry Christmas parte 5 consegnata: misure/natale/natale-5.jsonl.gz, 166/166 coppie (indici controllati), 0 errori, circa 220 minuti. Esito non guardato. Ho finito quello che mi era assegnato.
 
 ## 31/12 23:35 UTC, notte-2 (per la chat principale): ranked a quote, parte notte-2 completa: world/evento/quote-1/ris-notte-2.jsonl, 88/88 partite, 0 rotte, 69 minuti. Macchina libera.
+
+## 31/12 23:51 UTC, notte-2: ranked a quote, parte extra-3 completa: world/evento/quote-1/ris-extra-3.jsonl (18 partite). Macchina libera.
