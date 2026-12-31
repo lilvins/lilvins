@@ -1,0 +1,25 @@
+# Insegnare Luffy & Ace (ST30-001) al bot
+
+Chiesto dall'utente il 31 dicembre: allenare il bot su questo mazzo usando la sua catena, Luffy rosso (OP12-015) che porta Sanji (ST31-001) che porta il pezzo grosso (ST21-014 o ST30-012).
+Scritto alle 16:30 UTC, prima di allenare e di giocare le prove.
+
+## Da dove si parte
+- Il bot più forte, 40 partite contro Buggy, Rocks, Franky e Luffy rosso/viola con due liste arrivate seconde nelle coppe del 21-23 dicembre: i numeri sono sotto, in Esiti. Se ha i pezzi in mano la catena la fa quasi sempre; il difetto è che ci arriva poco.
+- La sola rete, su 77 partite di prova contro il campo, vince circa il 35%.
+
+## Come si allena
+- `ace.sh`: una copia di G gioca sempre ST30-001. In 7 partite su 10 l'avversario è una rete ferma (G o D); nelle altre 3 la copia gioca anche il mazzo avversario, perché quando pianifica deve saper immaginare anche le sue risposte. Impara solo da chi vince la partita.
+- **La catena entra come cosa da provare, non come regola** (`catena-idea.ts`): in circa un terzo delle partite la rete è spinta a tenere le mani che la preparano, a cercarne i pezzi, a non spendere gli ultimi due Eventi, ad aspettare Sanji. Se così si vince di più lo impara, se no lo scarta.
+- Avversari: Buggy, Rocks e Franky pesano 3, Luffy rosso/viola 2, altri nove Leader 1. Liste del mazzo: le due di oggi (metà delle partite) e 14 liste vere con la catena.
+
+## Criterio
+Sempre coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una volta ST30-001 ha la rete nuova, una volta G; l'avversario ha sempre G (`pair.ts`).
+1. **Scelta** fra le reti dei giri 40, 80 e 120: 1.200 coppie ciascuna, sola rete, seme `ace-sviluppo`. Va avanti la migliore.
+2. **Setaccio**: 3.000 coppie nuove, sola rete, seme `ace-setaccio`. Passa solo se tutto l'intervallo sta sopra zero.
+3. **Esame con il bot più forte** dai due lati: 400 coppie nuove, seme tirato al momento. Entra per ST30-001 da +1 punto in su (la regola del 51% dell'utente); è dimostrata solo se tutto l'intervallo sta sopra zero.
+4. La rete nuova si dà solo a chi gioca ST30-001: gli altri tengono la loro, quindi non può peggiorarli.
+Si scrivono anche le catene a partita, con e senza la rete nuova: dicono se ha imparato la catena, ma non decidono.
+Se il setaccio non passa: al massimo altre due varianti, poi ci si ferma.
+
+## Esiti
+**La partenza, bot più forte con la rete G (16:27 UTC).** 40 partite, misura fermata a 40 su 96 per lasciare la macchina all'allenamento, quindi numeri grezzi: 17 vinte. Contro Buggy 7 su 10, Rocks 6 su 10, Franky 2 su 6, Luffy rosso/viola 2 su 14. Con i pezzi in mano la catena la fa 32 volte su 34; ne fa 0,60 a partita. Vince 14 delle 22 partite con almeno una catena e 3 delle 18 senza: non è una prova che la catena faccia vincere, perché chi la fa ha anche pescato meglio.

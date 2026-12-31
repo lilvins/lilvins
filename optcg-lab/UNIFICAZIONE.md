@@ -20,9 +20,8 @@ Richiesta dell'utente (30 dicembre 2026): un conto sempre ordinato di bot e pian
 
 Fatta il 31 dicembre: bot nuovo in `forte.json`, 55,0% (53,0 – 57,0) contro quello del 30 (`NOTTE2.md`). Per la prossima:
 
-- Rete D (`nets/D` nel sito) nel bot nuovo, contro lo stesso bot con G. Criterio da scrivere prima.
-- Piano dei sei DON!! di Franky contro Luffy ST10-002: mancano tre parti su sette (`NOTTE.md`).
-- Merry Christmas OP18-051 ai bot di Buggy contro Franky: confermato, da dare.
-- Unire i rami `optcg-carte` (regole nuove: rifare i controlli), `optcg-spritz`, `optcg-alvida`, `optcg-indagine`, `optcg-fondo-mazzo`, `sparring-deck-builder`.
+- In corso, criteri e turni in `PROVE-31-DICEMBRE.md`: la rete D contro la G, Merry Christmas OP18-051 come suggerimento a Buggy contro Franky, la lista di Spritz.
+- Piano dei sei DON!! di Franky contro Luffy ST10-002: finito, non passa (−2,2 punti, da −4,9 a +0,5; `NOTTE.md`).
+- Unire i rami `optcg-carte` (regole nuove: rifare i controlli), `optcg-alvida`, `optcg-indagine`, `optcg-fondo-mazzo`, `sparring-deck-builder`.
 - Chi comincia: misurarlo anche negli incroci dove ci sono poche partite, perché è la leva che ha reso di più.
 - Tabellone dei matchup con il bot nuovo.
