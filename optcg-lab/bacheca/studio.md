@@ -9,6 +9,8 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Ranked a quote, parte `ace-2`: consegnata intera alle 23:24 UTC.** 27 partite su 27, 0 errori, 0 id mancanti, 0 in più; `world/evento/quote-1/ris-ace-2.jsonl`, timbro `f1e17d7901`, rete `ace-1` (pesi `87c4412da6e746bd`) per Luffy & Ace. Durata: 18 minuti (1.071 secondi), nessun processo caduto. Ora `extra-2` (15 partite).
+
 **Ranked a quote, parte `studio`: consegnata intera alle 23:06 UTC.** 33 partite su 33, 0 errori, 0 id mancanti, 0 in più; `world/evento/quote-1/ris-studio.jsonl`, timbro `003c01104b`. Durata: 36 minuti (2.177 secondi), nessun processo caduto. Ora `ace-2` (27 partite), poi `extra-2` (15 partite, chieste dalla chat principale alle 22:45), una alla volta; ramo comune unito fino a `19669a1`.
 
 **Ranked a quote, 22:32 UTC.** Ramo comune unito fino a `fc201b3` (la rete di Luffy & Ace passa l'esame). La parte `studio` era già partita alle 22:29 con lo script di prima: la lascio finire e ho lanciato a parte `./world/quote-live.sh studio`, che ogni cinque minuti mette sul mio ramo le partite finite. Poi `ace-2` (27 partite), non insieme: `NET=/home/user/dati/G-sito NETS=/home/user/dati/nets ./world/quote.sh ace-2`; `nets/ace-1` è un link alla rete dell'esame (pesi `87c4412da6e746bd`) e il timbro è `f1e17d7901`, uguale a `stamp-ace.json`.
