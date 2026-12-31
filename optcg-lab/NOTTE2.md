@@ -136,7 +136,7 @@ Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 
 
 **Correzione a una riga della tabella del giro 1:** `fiducia` (`beta=20,gbeta=40`) vuol dire dare più peso alla prima scelta della rete nel proprio turno, non meno.
 
-### Esito del giro 2 (contato una volta, 06:33 UTC)
+### Esito del giro 2 (contato una volta, 06:32 UTC)
 
 762 partite in nove parti, 0 errori; 716 in gruppi interi.
 
@@ -155,7 +155,7 @@ La rete D è arrivata alle 05:22, dopo il termine delle 05:20: fuori da stanotte
 
 **Il bot nuovo** (base del giro 1, correzioni entrate, rete e curve entrate dal giro 2) **contro il bot di adesso** (rete G, `ways=16,second=3,third=6,worlds=4,turns=2`, chi vince il dado comincia). I dodici Leader, liste vere, tutti e due i mazzi, metà partite col dado all'uno e metà all'altro. Seme `esame2-21e5a671`, **1.600 partite**, contate una volta sola quando ci sono tutte.
 
-**Il bot nuovo, deciso alle 06:34 UTC:** rete G, `ways=16,second=6,third=12,worlds=4,turns=2,recall=2,gworlds=16,beta=80,gbeta=40`, e va secondo nelle 18 coppie di `dado.json`. File `misure/notte2/esame.json`, scritto da `monta.py`. Dieci parti da 160 partite:
+**Il bot nuovo, deciso alle 06:32 UTC:** rete G, `ways=16,second=6,third=12,worlds=4,turns=2,recall=2,gworlds=16,beta=80,gbeta=40`, e va secondo nelle 18 coppie di `dado.json`. File `misure/notte2/esame.json`, scritto da `monta.py`. Dieci parti da 160 partite:
 
 ```bash
 for t in 1 2 3; do NET=<cartella di G> ./notte2.sh misure/notte2/esame.json 1600 esame2-21e5a671 P 10; done
