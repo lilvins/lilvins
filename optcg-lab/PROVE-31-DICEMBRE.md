@@ -18,10 +18,11 @@ La rete D (`4e0278e401b7e8cd`, `nets/D/` del sito) impara dalle mosse che il bot
 Mr.4 & Miss.MerryChristmas OP18-051 era confermata con la rete sola: +3,0 ±2,3 punti a turno in cui si può usare, su 56 posizioni. Qui si prova col bot forte e in partite intere.
 
 - **Piano** (`misure/natale/piano.json`): con 7 DON!! attivi, prima gli attacchi e poi la carta, col suo effetto. È un suggerimento: un modo in più di giocare il turno, che il bot misura come gli altri e può scartare (`hints=1`).
-- **Prova**: Buggy OP09-042 contro Franky OP18-021, solo liste di Buggy che hanno la carta, 1.000 coppie di partite con le stesse mescolate, metà da primo, seme `natale-85865b3afc9f`. Se in una partita il suggerimento non ha mai niente da dire, quella senza è la stessa e non si rigioca.
+- **Prova**: Buggy OP09-042 contro Franky OP18-021, solo liste di Buggy che hanno la carta, 1.000 coppie di partite con le stesse mescolate, metà da primo, seme `natale-85865b3afc9f`. Il suggerimento "ha qualcosa da dire" quando porta un modo di giocare il turno che il bot non aveva già (`said`, primo numero da 0 in su). Se non succede mai, la partita senza è la stessa e non si rigioca; se succede, quella senza riprende da lì.
 - **Entra** se, nelle coppie in cui il suggerimento ha avuto qualcosa da dire, Buggy vince almeno 1 punto in più. È "dimostrato" solo se tutto l'intervallo al 95% sta sopra zero.
 - Si scrive anche il guadagno su tutte le 1.000, che sarà più piccolo: la carta è usabile circa una volta ogni quattro partite.
 - Se entra, va ai bot di Buggy che hanno la carta, solo contro Franky OP18-021, e allo sparring. Contro gli altri mazzi no: contro Enel non era confermata, contro Luffy non serve.
+- **Collaudo (12:17 UTC, seme `collaudo-natale-1`, non conta)**: 9 coppie giocate per intero e poi nel modo veloce, stessi esiti in tutte e 9. Il suggerimento ha qualcosa da dire in 6, il bot lo sceglie in 2.
 - Limite noto: se la rete è già sicura della sua mossa oltre il 97% il bot non cerca, e il suggerimento non viene chiesto.
 
 ## 3. La lista di Spritz
