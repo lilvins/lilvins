@@ -1,0 +1,212 @@
+{
+ "hero": "OP09-042",
+ "foe": "OP05-098",
+ "sure": "idea",
+ "start": {
+  "go": "first",
+  "sure": "idea",
+  "why": "È pari (66 da primo, 69 da secondo): resta la scelta di oggi."
+ },
+ "role": "Sei favorito: hai più corpi e le sue rimozioni non li raggiungono.",
+ "idea": "Il Leader gira 5 DON!!, scarta una carta e mette EB05-021 dalla mano, che pesca 2 e porta un altro pezzo. OP11-106 toglie solo fino a costo 5: EB05-021, ST25-003 e OP09-048 si salvano. Attento solo a EB01-059 e ai Trigger, contro cui ST25-003 scarta una carta. EB05-021 quando attacca annulla l'effetto di EB04-058, che così non blocca.",
+ "keep": {
+  "first": "EB05-021 con chi la cerca.",
+  "second": "EB05-021 con OP16-056."
+ },
+ "first": {
+  "say": "1 e 3 DON!!: OP09-056. 5 DON!!: EB05-021 con ST25-003. 7 DON!!: EB05-021 con OP09-048. 9 DON!!: OP16-056 e poi il Leader.",
+  "curves": [
+   {
+    "say": "EB05-021 con ST25-003",
+    "plan": [
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP09-056": 12
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": false
+      },
+      "lean": {
+       "put:ST25-003": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP09-056. 4 DON!!: OP16-056. 6 DON!!: EB05-021 con ST25-003. 8 DON!!: EB05-021 con OP09-048. 10 DON!!: OP16-056 e il Leader.",
+  "curves": [
+   {
+    "say": "EB05-021 con ST25-003",
+    "plan": [
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP09-056": 12,
+       "put:OP18-047": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:ST25-001": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 12
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "EB05-021 con ST25-003",
+      "source": "curve",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP05-098",
+       "second": true
+      },
+      "lean": {
+       "put:ST25-003": 5,
+       "take:EB05-021": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Due attacchi in più delle sue Vite nello stesso turno: uno per la Vita che rimette, uno per chiudere. Con quattro corpi grossi ci arrivi al turno 9 o 10.",
+ "avoid": "Portarlo a zero Vite con l'ultimo attacco del turno.",
+ "from": "prova del dado turno-1, 400 mescolate: cominciare vale -2,8 [-8,1, +2,6], vince 66% da primo e 69% da secondo; che cosa mette da solo il bot più forte con questo mazzo nel giro 1, contro tutti gli avversari insieme: da primo (48 partite) OP09-056 al turno 3 (17), EB05-021 al turno 5 (35), EB05-021 al turno 7 (39), OP16-056 al turno 9 (37); da secondo (45 partite) OP09-056 al turno 2 (28), ST25-001 al turno 4 (14), EB05-021 al turno 6 (41), EB05-021 al turno 8 (39), OP16-056 al turno 10 (38) (poche partite per incrocio, quindi qui non si guarda chi vince); la curva scritta qui non è stata provata in questa forma."
+}

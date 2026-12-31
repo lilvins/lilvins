@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """sfida.py FILES...: the result of sfida.ts, system a against b: win rate with a 95% interval over blocks of 4 games (same lists, same shuffles), first and second, by Leader. sfida.py run SPEC.json GAMES SEED OUTDIR [P/N] plays it with 4 processes and can be stopped and taken up again; P/N (from 0) plays only that part of the same games, for N computers: then `sfida.py` on all their files together."""
-import collections, json, math, os, subprocess, sys
+import collections, gzip, json, math, os, subprocess, sys
 def tell(files):
     R = {}; bad = 0
     for f in files:
-        for l in open(f):
+        for l in (gzip.open(f, "rt") if f.endswith(".gz") else open(f)):
             try: r = json.loads(l)
             except ValueError: continue
             if "error" in r: bad += 1

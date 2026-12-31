@@ -1,0 +1,443 @@
+{
+ "hero": "OP15-058",
+ "foe": "ST38-001",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "why": "In 800 partite della rete da primo ne vinci 38 su 100, da secondo 21."
+ },
+ "role": "Corri tu: i suoi corpi tornano quando li elimini.",
+ "idea": "Crocodile vuole che i suoi Personaggi vengano eliminati, perché ne chiamano altri. Quindi quasi sempre conviene attaccare il Leader. OP14-120 e OP16-056 impediscono a un tuo Personaggio di attaccare per un turno: con due giganti ne ferma uno solo.",
+ "keep": {
+  "first": "Tieni la mano con OP15-118. Senza, va bene OP12-071 con un piccolo che pesca (OP15-061, OP15-066 o OP15-067); una mano di soli Eventi si cambia.",
+  "second": "Tieni OP15-118 oppure due corpi piccoli da mettere giù ai turni 2 e 4. Troppi Eventi e nessun corpo: si cambia."
+ },
+ "first": {
+  "say": "Turno 1: OP12-071, se no OP15-061 o OP15-066; turno 3: OP15-067, se no OP15-061; turno 5: OP15-118, se no OP15-061; turno 7: OP15-118, se no OP15-067; turno 9: OP15-118, se no OP12-063. In alternativa, «doppio danno»: turno 1: OP15-061, se no OP12-071; turno 3: OP15-071, se no OP15-061; turno 5: OP15-118, se no OP15-071; turno 7: OP15-118, se no OP15-061.",
+  "curves": [
+   {
+    "say": "due giganti",
+    "plan": [
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9,
+       "put:OP15-066": 6
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-067": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-063": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP15-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "doppio danno",
+    "plan": [
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP15-061": 12,
+       "put:OP12-071": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "tenerlo fermo",
+    "plan": [
+     {
+      "say": "tenerlo fermo",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "tenerlo fermo",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-077": 12,
+       "put:OP15-118": 9
+      }
+     },
+     {
+      "say": "tenerlo fermo",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP15-077": 12,
+       "put:OP15-118": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "Turno 2: OP12-071, se no OP15-061; turno 4: OP15-067, se no OP15-061; turno 6: OP15-118, se no OP15-061; turno 8: OP15-118, se no OP15-067; turno 10: OP15-118, se no OP12-063. In alternativa, «doppio danno»: turno 2: OP15-061, se no OP12-071; turno 4: OP15-071, se no OP15-061; turno 6: OP15-118, se no OP15-071; turno 8: OP15-118, se no OP15-061.",
+  "curves": [
+   {
+    "say": "due giganti",
+    "plan": [
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-067": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-063": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP15-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "doppio danno",
+    "plan": [
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP15-061": 12,
+       "put:OP12-071": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "tenerlo fermo",
+    "plan": [
+     {
+      "say": "tenerlo fermo",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12
+      }
+     },
+     {
+      "say": "tenerlo fermo",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-077": 12,
+       "put:OP15-118": 9
+      }
+     },
+     {
+      "say": "tenerlo fermo",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP15-077": 12,
+       "put:OP15-118": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Tra il turno 7 e il 9, prima di OP18-046 a 9 DON!!. Attacca prima con i piccoli e tieni il gigante per dopo i suoi counter da 3000.",
+ "avoid": "Eliminare OP14-091 e ST38-008 con i tuoi attacchi: gli regali un altro corpo.",
+ "from": "800 partite della rete da sola per il dado (38 da primo, 21 da secondo). Le curve sono un ragionamento sulle carte: nessuna ha ancora battuto il gioco del bot in una prova scritta prima."
+}
