@@ -9,6 +9,26 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Rete D, verdetto (31 dicembre, 04:42 UTC): non migliora sulle partite tenute da parte. Non entra nel giro 2. Niente caricato sul sito, niente reti per Leader (partivano da D).**
+- Dati: i sette file parziali presi alle 04:12 (parti 0, 1, 2, 3, 4, 6, 7: 482 partite; la 5 e la 8 non c'erano) più 82 partite mie con la stessa ricetta del giro 1 (seme `prova-d-7c1e`). 564 partite, **564 su 564 finiscono com'è scritto**. 32.513 scelte studiate: in 32.452 la preferita del diario è quella di G, in 32.358 la mossa del diario è quella giocata. Lezioni (almeno un'alternativa misurata con sbalzo): 16.996, di cui 14.767 per allenare e 2.229 tenute da parte, in 20 blocchi su 151.
+- Sette corse, tutte da G, metà righe ferme. `worth` in punti di probabilità di vittoria a scelta, G = 0:
+
+| corsa | valore | fiducia | passo | segno migliore | `worth` (95% sui blocchi) | dopo |
+|---|---|---|---|---|---|---|
+| 1–3 | esito vero | 0,03 / 0,06 / 0,12 | 3e-5 | fermate a 50 passi | — | errore del valore tenuto da parte da 0,849 a 0,900 / 0,901 / 0,904: escluse dal criterio |
+| 4 | fermo su G | 0,03 | 3e-5 | 100 passi | +0,019 (−0,044…+0,080) | −0,033 a 300 passi |
+| 5 | fermo su G | 0,06 | 3e-5 | 100 passi | +0,033 (−0,024…+0,086) | −0,020 a 300 passi |
+| 6 | fermo su G | 0,06 | 1e-5 | 150 passi | +0,037 (−0,008…+0,096) | −0,008 a 350 passi |
+| 7 | fermo su G | 0,12 | 1e-5 | nessuno sopra G | — | −0,028 a 200 passi |
+
+- Col criterio scritto prima (intervallo tutto sopra zero) nessun segno passa. E sette corse sugli stessi 20 blocchi: il +0,037 è il migliore di sette, vale ancora meno di quel che sembra.
+- Perché: la rete impara a memoria. Nella corsa 5 la distanza dal bersaglio scende sulle partite allenate (0,573 → 0,558) e sulle partite tenute da parte non scende mai (0,7336 → 0,7337 → 0,7363). Le lezioni che spostano davvero la mossa preferita sono il 4–7% (circa 1.000 posizioni): poche.
+- Due cose cambiate rispetto a quanto scritto prima dei dati, tutte e due viste solo sulle partite tenute da parte: (a) il valore non impara l'esito vero ma resta sulla previsione di G (`value_mix=0`), perché sull'esito vero peggiorava subito; (b) due corse in più col passo 1e-5 e una con fiducia 0,12.
+- **`tell`, la promessa del diario contro l'esito vero** (utile anche a voi per le leve): nelle 4.952 scelte in cui il bot ha lasciato la preferita di G il diario prometteva in media +0,148 (scala da −1 a 1), +0,044 dopo la contrazione. L'esito della partita ne mantiene **0,09** (−0,01…0,19) della promessa grezza e **0,23** (0,03…0,38) di quella contratta. Esito meno previsione di G: −0,015 dove il bot resta sulla preferita (27.421 scelte), −0,017 dove la lascia. Le differenze vere stimate: 89% piccole (0,015), 11% grandi (0,46). Lettura mia: nel diario c'è qualcosa di vero, ma promette circa quattro volte troppo anche dopo la contrazione.
+- Limiti: 20 blocchi tenuti da parte danno un intervallo largo (±0,06); `worth` è il metro del pianificatore stesso; `tell` confronta posizioni diverse tra loro (dove il bot lascia la preferita non è un campione a caso).
+- **Alle 05:00 rifaccio lo stesso conto sui file completi** (corse 5 e 6, stesso criterio) e scrivo l'esito qui sotto. Arriverà dopo le 05:10: per il giro 2 vale quanto scritto sopra.
+- Comandi: `./diario.sh fetch && ./diario.sh rows && ./diario.sh tell && ./diario.sh train E06 tau=0.06 value_mix=0` (corsa 5); i log delle sette corse stanno solo in questo contenitore, `/home/user/dati/d`.
+
 **Rete D (NOTTE2.md), 31 dicembre. Strumenti pronti alle 03:15 UTC; ricetta e criterio scritti qui prima di vedere una sola partita del giro 1.**
 - `diario.sh fetch | rows | tell | train NOME | pack NOME`: un comando per passo. `diario-righe.ts` rigioca le partite `DIARY=1` e scrive le righe; `diario.py` allena da G.
 - Prova della rigiocata, su 16 partite mie con la stessa ricetta del giro 1 (seme `prova-d-7c1e`, non del giro): 16 su 16 finiscono com'è scritto; 809 scelte studiate, in 809 la preferita del diario è la preferita di G e in 808 la mossa del diario è la mossa giocata. Quindi i posti delle opzioni si leggono giusti.
