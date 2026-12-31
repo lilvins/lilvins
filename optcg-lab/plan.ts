@@ -189,8 +189,8 @@ export class Planner {
       if (a && o.look) { const r = await this.odds(s, viewer, d, off); let f = 0; r.probs.forEach((x, j) => { if (x > r.probs[f]!) f = j; }); if (off[f] !== a && !(await this.holds([next, ...this.plan], viewer, o.look, this.deals(s, viewer, legal, seed, guess ?? (o.hand && r.feat ? this.net.hands?.guess(r.feat) : undefined))))) { this.plan = []; return off[f]!; } }
       if (a) { planned.followed++; return a; } } this.left = { points: [next, ...this.plan], turn: s.turn }; this.plan = []; }
     const root = await this.odds(s, viewer, d, off), order = off.map((_, i) => i).sort((a, b) => root.probs[b]! - root.probs[a]!); const near = o.kill > 0 && s.phase === "main" && (s.pendingEffect ? opens : enough(front(s, viewer, off), o.branch ? 2 : 1));
-    const last = o.end > 0 && (s.phase === "main" || !!s.pendingEffect) && s.turnPlayerId === viewer && Math.min(s.players.p1.life.length, s.players.p2.life.length) <= END; this.grim = last ? {} : undefined; const second = o.second * (last ? o.end : 1), third = o.third * (last ? o.end : 1);
-    if (!near && root.probs[order[0]!]! >= (last ? 0.999 : o.sure)) return off[order[0]!]!;
+    const close = o.end > 0 && (s.phase === "main" || !!s.pendingEffect) && s.turnPlayerId === viewer && Math.min(s.players.p1.life.length, s.players.p2.life.length) <= END; this.grim = close ? {} : undefined; const second = o.second * (close ? o.end : 1), third = o.third * (close ? o.end : 1);
+    if (!near && root.probs[order[0]!]! >= (close ? 0.999 : o.sure)) return off[order[0]!]!;
     planned.searches++; if (o.hand && root.feat) guess ??= this.net.hands?.guess(root.feat); const foe = s.players[viewer === "p1" ? "p2" : "p1"], k = knowledge(s, viewer, legal, recallOf(o.recall)), w = listWeights(foe.leaderCardNumber, k.seen);
     const dealt = new Map<number, { z: GameState; list: List } | undefined>(), world = (m: number) => { if (!dealt.has(m)) dealt.set(m, deal(m)); return dealt.get(m); }, deal = (m: number) => { try { const z = imagine(s, viewer, legal, `${seed}/${s.revision}/${m}`, k, w, guess), f = z.players[viewer === "p1" ? "p2" : "p1"], list: List = {}; for (const c of [...f.board, ...(f.stage ? [f.stage] : []), ...f.trash, ...f.hand, ...f.deck, ...f.life]) list[c.cardNumber] = (list[c.cardNumber] ?? 0) + 1; return { z, list }; } catch { return; } };
     let ways: Way[] = [], m = 0; const names = off.map((a) => keyOf(s, a));
@@ -210,7 +210,7 @@ export class Planner {
       if (!ways.some((y) => y.kill) && root.probs[order[0]!]! >= o.sure) return off[order[0]!]!;
     }
     // Near the end: the same attacks with 0, 1, 2... DON!! kept for the opponent's turn stand beside the other ways (the network's odds hardly ever stop giving DON!! in time).
-    const keeps: Way[] = []; if (last && s.phase === "main" && !s.pendingEffect) {
+    const keeps: Way[] = []; if (close && s.phase === "main" && !s.pendingEffect) {
       const zs = Array.from({ length: 64 }, (_, i) => { try { return imagine(s, viewer, legal, `${seed}/${s.revision}/keep/${i}`, k, w, guess); } catch { return; } }).filter((z) => z !== undefined), b = Belief.from(zs, viewer), f = front(s, viewer, off, b.probe), x = world(0);
       // And: attack with what is there, then play one of the dearest cards of the hand (the 10-cost Luffy OP05-119 without its partner was hardly ever tried).
       if (x) for (const n of [...new Set(s.players[viewer].hand.map((c) => c.cardNumber))].map((n) => [n, (cardRegistry.get(n) as any)] as const).filter(([, c]) => c?.category === "character" && c.cost >= 5 && c.cost <= s.players[viewer].activeDon.length).sort((a, b) => b[1].cost - a[1].cost).slice(0, 3).map(([n]) => n)) {
