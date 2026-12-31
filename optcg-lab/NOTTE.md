@@ -224,6 +224,8 @@ Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!"
 
 `for k in 0 1 2 3; do SHARD=$((P+7*k))/28 AT_ONCE=3 FOEPLAN=robin-seven NET=RETE_G PILOT=ways=16,second=3,third=6,worlds=4,turns=2 ./run.sh pilot.ts $PWD/misure/notte/giant-$P-$k.jsonl 1000 giant-003a0b971123 $PWD/misure/notte/giant.json & done; wait`
 
+**31 dicembre, 09:50 UTC**: consegnate le parti 1, 2, 4 e 5. Le parti 3 e 6 si dividono in quarti, uno per macchina: `NET=RETE_G ./giant.sh P K`, con K da 0 a 3. Il pilota resta quello scritto qui, anche se da oggi il bot più forte è un altro: cambiarlo a metà renderebbe le parti non sommabili.
+
 Una parte sono circa 143 coppie di partite. Finita, i quattro file si uniscono in `misure/notte/giant-P.jsonl.gz`.
 
 - Entra se la media è almeno +1 punto, la soglia chiesta dall'utente ("1% in più è comunque meglio di niente"). È "dimostrato" solo se tutto l'intervallo al 95% è sopra zero; se no si scrive che non lo è.
