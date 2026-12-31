@@ -19,8 +19,8 @@ def play():
         q = k // 2; foe = random.Random(f"{seed}/{q // len(F)}").sample(F, len(F))[q % len(F)]
         for name, x in lists.items():
             if (name, k) in have: continue
-            taste = [p for p in x.get("plans", [])]; me = dict(id="me", leader=x["leader"], cards=dict(sorted(x["cards"].items())), tactics=[], taste=taste, level="forte", faults=[], **({"net": os.path.expandvars(x["net"])} if x.get("net") else {}), **({"pilot": x["pilot"]} if x.get("pilot") else {}))
-            todo.put((name, k, foe, dict(id=f"{name}/{k}", seed=f"{seed}/{q}", a=me, b=dict(foe if sides else W.side(foe), id="foe"), first=k % 2, lean=True, **({"pilot": ""} if plan else {})))); left += 1
+            taste = [p for p in x.get("plans", [])]; me = dict(id="me", leader=x["leader"], cards=dict(sorted(x["cards"].items())), tactics=x.get("tactics", []), taste=taste, level="forte", faults=[], **({"net": os.path.expandvars(x["net"])} if x.get("net") else {}), **({"pilot": x["pilot"]} if x.get("pilot") else {}))
+            todo.put((name, k, foe, dict(id=f"{name}/{k}", seed=f"{seed}/{q}", a=me, b=dict({**foe, **({"net": os.path.expandvars(foe["net"])} if foe.get("net") else {})} if sides else W.side(foe), id="foe"), first=k % 2, lean=True, **({"pilot": ""} if plan else {})))); left += 1
     B = tick.Bench(); lock = threading.Lock(); done = [0, 0]; t0 = time.time(); f = open(out, "a"); W_ = int(os.environ.get("AHEAD", "3" if plan else "12"))
     def go(w):
         on = {}

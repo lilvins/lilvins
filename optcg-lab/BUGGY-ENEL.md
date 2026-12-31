@@ -1,0 +1,27 @@
+# Buggy (OP09-042) contro Enel giallo (OP05-098): non piegare i pezzi grossi
+
+Dall'utente, 31 dicembre 2026, dopo aver battuto Spritz (livello massimo) con Buggy: "se giochi attorno a generali e non pieghi quei pezzi non batte buggy"; vuole che i bot di Buggy imparino a giocare contro Enel giallo.
+
+**Perché.** OP17-114 toglie 3000 a due Personaggi per il turno, e si può attaccare solo chi è piegato. Un corpo da 7000 rimasto dritto non lo tocca nessuno, e intanto può parare.
+
+**La partita dell'utente** (13 turni, vinta):
+- turni 5 e 7: attacca solo col Leader e con un Mr.3 da 1. EB05-021 e ST25-003 restano dritti;
+- turno 9, quattro corpi grossi in campo: ne attaccano tre, OP09-048 resta dritto e para; nello stesso turno scende OP09-051 e toglie OP16-119;
+- da lì attacca con tutto ogni turno. Nessun corpo grosso perso in battaglia in tutta la partita.
+
+**I bot non lo fanno** (`piegati.ts`, le 20 partite di `arc/contro`, pilota del 30 dicembre): Buggy ne vince 2. In 67 turni su 69 piega almeno un corpo di costo 5 o più; con meno di quattro in campo, 36 su 38.
+
+Attenzione: nelle stesse partite, fino al turno 8, dei 35 corpi piegati ne sparisce 2 prima del turno dopo. Quindi il danno dei Generals sui pezzi piegati qui si vede poco: se il piano vale, può valere anche per altro (vite date presto a Enel, chi resta dritto para). È un'ipotesi da una partita sola: decide la prova.
+
+## Prova pronta, scritta prima di giocare
+
+`arc/buggy-enel.json`, stessa lista di b03 tre volte:
+- `oggi`: nessun piano;
+- `dritti-10`: i corpi di costo 5 o più non attaccano se nel turno dopo potrebbero essere battuti con al massimo 6 DON!!, finché OP09-051 non è in campo;
+- `dritti-8`: lo stesso, solo fino al turno 8.
+
+Avversario: Spritz con la sua rete S2 (`arc/buggy-enel-avversario.json`). Bot di `forte.json` da tutte e due le parti, mai la sola rete. 400 partite per versione, stesse mescolate, metà da primo, seme `dritti-7c41e09ab2`, contate una volta sola:
+
+`NETS=... NET=$NETS/G python3 drink.py play arc/buggy-enel-avversario.json arc/buggy-enel.json USCITA.jsonl --seed dritti-7c41e09ab2 --games 400 --from 0 --plan`, poi `python3 drink.py show USCITA.jsonl --base oggi --k 2`.
+
+Un piano passa se l'intervallo della differenza, corretto per due confronti, sta tutto sopra lo zero. Il migliore si riconferma con un seme nuovo prima di darlo ai Buggy del mondo. Si divide in blocchi con `--from`.

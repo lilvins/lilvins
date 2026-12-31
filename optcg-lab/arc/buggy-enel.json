@@ -1,0 +1,97 @@
+{
+ "oggi": {
+  "leader": "OP09-042",
+  "cards": {
+   "EB05-021": 4,
+   "OP09-048": 4,
+   "OP09-051": 4,
+   "OP09-056": 4,
+   "OP09-057": 4,
+   "OP09-060": 2,
+   "OP16-056": 4,
+   "OP18-047": 3,
+   "OP18-051": 3,
+   "OP18-059": 2,
+   "P-084": 1,
+   "ST25-001": 3,
+   "ST25-002": 4,
+   "ST25-003": 4,
+   "ST25-005": 4
+  },
+  "tactics": []
+ },
+ "dritti-10": {
+  "leader": "OP09-042",
+  "cards": {
+   "EB05-021": 4,
+   "OP09-048": 4,
+   "OP09-051": 4,
+   "OP09-056": 4,
+   "OP09-057": 4,
+   "OP09-060": 2,
+   "OP16-056": 4,
+   "OP18-047": 3,
+   "OP18-051": 3,
+   "OP18-059": 2,
+   "P-084": 1,
+   "ST25-001": 3,
+   "ST25-002": 4,
+   "ST25-003": 4,
+   "ST25-005": 4
+  },
+  "tactics": [
+   {
+    "say": "Against yellow Enel big Characters stay active until the 10-cost Buggy is down: Sweet 3 Generals takes 3000 from two of them and only rested ones can be attacked",
+    "source": "user, 31 December 2026, match won against Spritz at the top level",
+    "when": {
+     "leader": "OP09-042",
+     "foe": "OP05-098"
+    },
+    "spare": {
+     "cost": 5,
+     "don": 6,
+     "by": 8,
+     "until": "OP09-051"
+    },
+    "lean": {}
+   }
+  ]
+ },
+ "dritti-8": {
+  "leader": "OP09-042",
+  "cards": {
+   "EB05-021": 4,
+   "OP09-048": 4,
+   "OP09-051": 4,
+   "OP09-056": 4,
+   "OP09-057": 4,
+   "OP09-060": 2,
+   "OP16-056": 4,
+   "OP18-047": 3,
+   "OP18-051": 3,
+   "OP18-059": 2,
+   "P-084": 1,
+   "ST25-001": 3,
+   "ST25-002": 4,
+   "ST25-003": 4,
+   "ST25-005": 4
+  },
+  "tactics": [
+   {
+    "say": "As A, but only up to turn 8, whatever is on the table",
+    "source": "user, 31 December 2026, match won against Spritz at the top level",
+    "when": {
+     "leader": "OP09-042",
+     "foe": "OP05-098",
+     "turnMax": 8
+    },
+    "spare": {
+     "cost": 5,
+     "don": 6,
+     "by": 8
+    },
+    "lean": {}
+   }
+  ]
+ }
+}
