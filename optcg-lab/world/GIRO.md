@@ -31,3 +31,5 @@ Serve il kit del bot (vedi [SITO.md](../SITO.md)): `NET=KIT/net MODEL=KIT/net NE
    Se una chiamata è rifiutata per la versione, qualcun altro ha scritto: fermati e rileggi `w_engine`, non forzare. Se le versioni nel motore non sono quelle del sito (succede quando si uniscono più passi e si carica solo l'ultimo), `tick.py sync CARTELLA OUT` le riallinea dai `db_list` di tutte le raccolte.
 
 Se il giro si rompe a metà non è successo nulla: lo stato vero è quello nell'archivio. Si riparte dal punto 1.
+
+**`record` nei fatti è [vinte, giocate]**, non vinte e perse: [1, 6] si scrive "una vinta su sei".
