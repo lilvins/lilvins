@@ -31,7 +31,7 @@ Criterio in `LISTE-SPRITZ.md`, ultima parte. Le partite `k` 0-299 le gioca l'arc
 
 ## 4. Il bot più forte di oggi contro quello del 29 dicembre
 
-Chiesta dall'utente il 31 dicembre: "fai una prova della rete nostra attuale più forte contro quella del 29". Scritta alle 14:10 UTC, prima di giocarla. Parte quando le prime tre sono finite.
+Chiesta dall'utente il 31 dicembre: "fai una prova della rete nostra attuale più forte contro quella del 29". Scritta alle 14:10 UTC, prima di giocarla. Parte appena la prova 1 è contata; ogni macchina la comincia quando ha finito le sue parti di prima.
 
 - **Oggi**: il bot di `forte.json` com'è dopo il conto della prova 1, quindi con la rete D se entra, con G se no. Con la sua tabella di chi comincia.
 - **29 dicembre**: lo sparring al massimo di quella sera (`page/bot-worker.ts` a `fdccc7d`): rete W (`a04d4e66e6663801`), `ways=16,second=3,third=6,worlds=4`, chi vince il dado comincia sempre, nessun piano.
@@ -69,4 +69,4 @@ NET=RETE_G ./natale.sh P
 
 La lista di Spritz: comando in cima a `arc/AIUTO.md`.
 
-Si consegna `misure/notte2/reteD-e7b159a0-P.jsonl.gz`, `misure/natale/natale-P.jsonl.gz` o `arc/liste-conferma2-300.jsonl` (col proprio `--from` nel nome) sul proprio ramo, con una riga in bacheca. Obiettivo: tutto entro le 20:00 UTC, in tempo per l'unificazione della sera.
+Si consegna `misure/notte2/reteD-e7b159a0-P.jsonl.gz`, `misure/natale/natale-P.jsonl.gz` o `arc/liste-conferma2-300.jsonl` (col proprio `--from` nel nome) sul proprio ramo, con una riga in bacheca. Obiettivo: tutto entro le 20:00 UTC, in tempo per l'unificazione della sera. **Rifatto il conto alle 14:20 UTC**: la rete D finisce verso le 21:00 UTC, perché notte-1, 2 e 3 la cominciano dopo la lista di Spritz; una parte di Merry Christmas sono circa 7 ore di macchina, quindi finisce nella notte, e così la prova 4.
