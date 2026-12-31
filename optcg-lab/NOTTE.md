@@ -220,6 +220,12 @@ Nel codice: `purse.rescue` in `tactics.ts`. Sostituisce la prova dei "sei DON!!"
 
 **Prova**: una forza sola, il pilota dello sparring al massimo su tutti e due i lati, rete G, Luffy con `robin-seven` (cala Robin solo quando funziona, come fa una persona). 1.000 partite senza il piano e le stesse 1.000 con il piano, in sette parti, seme `giant-003a0b971123`. Si conta una volta, a sette parti complete.
 
+**Partita il 30 dicembre 2026 alle 23:05 UTC**, dopo l'esame dello sguardo lontano come previsto: il bot al massimo è quindi quello con `turns=2`, su tutti e due i lati. Parte `P` di 7, in quattro processi (`k` = 0, 1, 2, 3), lo stesso comando riprende da dov'era:
+
+`for k in 0 1 2 3; do SHARD=$((P+7*k))/28 AT_ONCE=3 FOEPLAN=robin-seven NET=RETE_G PILOT=ways=16,second=3,third=6,worlds=4,turns=2 ./run.sh pilot.ts $PWD/misure/notte/giant-$P-$k.jsonl 1000 giant-003a0b971123 $PWD/misure/notte/giant.json & done; wait`
+
+Una parte sono circa 143 coppie di partite. Finita, i quattro file si uniscono in `misure/notte/giant-P.jsonl.gz`.
+
 - Entra se la media è almeno +1 punto, la soglia chiesta dall'utente ("1% in più è comunque meglio di niente"). È "dimostrato" solo se tutto l'intervallo al 95% è sopra zero; se no si scrive che non lo è.
 - Sotto +1 resta fuori. Con 1.000 partite l'intervallo è largo circa 4 punti per parte.
 - Se entra, vale per tutti i bot con Franky OP18-021 e per lo sparring.
@@ -268,3 +274,5 @@ Trovato dall'utente in una partita vinta contro un bot del mondo con `OP17-039`:
 Quindi nessuna regola sul 10. L'errore della partita stava nell'usarlo come counter in quella posizione, e un errore così si corregge con gli esempi (`SPRITZ.md`), non con una regola.
 
 **Sguardo lontano, esito dello sviluppo (20:48 UTC)**: `turns=2` **54,8%** (51,0–58,5), `turns=3` 50,7% (47,2–54,3), `turns=5` 48,0% (44,4–51,6). Peggio del previsto: guardare più lontano non aiuta di più, oltre i due turni il bot immagina male quello che succederà. All'esame va `turns=2`, 1.200 partite nuove, seme `lontano-esame` di `semi.json`, in sei parti. Costa: il bot interroga la rete circa tre volte di più.
+
+**Sguardo lontano, esito dell'esame (22:53 UTC): adottato.** `turns=2` contro lo stesso bot senza: **53,8%** (51,6–55,9), 1.200 partite nuove, 0 errori, contate una volta sola (`misure/notte/lontano-esame-{0..5}.jsonl.gz`). Il criterio era 51%, e l'intervallo è tutto sopra il 50%. Un punto meno dello sviluppo (54,8%), com'era da aspettarsi dal migliore di tre. Da primo 55,0%, da secondo 52,5%. Per Leader, contando le partite in cui era da una parte o dall'altra, solo OP15-058 è sotto il 50% (48%, 232 partite: troppo poche per dire che lì non aiuta). Da adesso il bot più forte è `ways=16,second=3,third=6,worlds=4,turns=2`: `STRONG` in `bout.ts`, `LEVEL4` nello sparring, `PILOT` in `world/tick.py`. Le prove già cominciate col bot di prima (`turno-piano`, `ricorda`) finiscono con quello. Regola 1 col bot nuovo: `mind-test.ts`, 9 partite intere, 2.158 scelte rifatte con le carte nascoste ridistribuite, 0 diverse. Costo, contato nella parte 5 dell'esame: 3,2 volte le domande alla rete. Online nello sparring dalle 23:09 UTC.

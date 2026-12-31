@@ -38,4 +38,6 @@ I 25 scelti con mescolate nuove (seme `turno-esame`, 400 l'uno, 20.000 partite, 
 
 Non confermati, si lascia com'è oggi: Buggy, OP18-060, OP14-001 e Luffy ST10-002 contro Spandam, Franky contro ST10-002, ST38-001 e Buggy. Buggy contro Franky (+1,0 [−5,0, +7,0]) smentisce il +11 per andare secondi trovato con la rete di prima (riga 23 di [STRATEGIE.md](STRATEGIE.md)): con la rete di oggi il turno lì non conta.
 
-Ultima verifica, in corso: 200 partite con il bot che pianifica (`ways=16,second=3,third=6,worlds=4`) sui 18 confermati, seme `turno-piano-9c9086c2a909`. Se l'intervallo di tutti insieme sta tutto sopra lo zero, la regola non entra.
+Ultima verifica, in corso: il bot che pianifica (`ways=16,second=3,third=6,worlds=4`) sui 18 confermati, seme `turno-piano-9c9086c2a909`.
+
+**Criterio reso più severo il 30 dicembre 2026 alle 22:07 UTC, prima di vedere qualsiasi risultato di questa verifica.** Le prove di sopra le ha giocate la rete da sola, e l'utente vuole che a decidere siano solo partite del bot più forte. Quindi 612 partite invece di 200 (17 mescolate per incrocio, giocate da primo e da secondo) e la regola entra solo se l'intervallo di tutti gli incroci insieme sta tutto **sotto** lo zero; prima bastava che non stesse tutto sopra.

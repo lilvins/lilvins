@@ -10,7 +10,7 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Leader diversi giocati | 108 |
 | Liste diverse | 166 |
 | Bot diversi per Leader, lista e modo di giocare | 166 |
-| Cervelli: reti / piloti | 4 / 4 |
+| Cervelli: reti / piloti | 4 / 5 |
 | Piani di incrocio dimostrati, dati ai bot | 6 |
 | Di questi, già arrivati online | 1 |
 | Piani in prova | 2 |
@@ -33,7 +33,8 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Nome | Stato | Nota |
 |---|---|---|
 | vecchio bot del sito | termine di paragone | 8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida |
-| sparring al massimo | in uso | sparring e bot del mondo: 16 modi, 4 mondi, due riprove |
+| sparring al massimo, senza sguardo lontano | sostituito | 16 modi, 4 mondi, due riprove: in uso fino al 30 dicembre 2026 |
+| sparring al massimo | in uso | come sopra, e giudica una posizione giocando avanti due turni invece di uno (`turns=2`): 53,8% (51,6–55,9) contro quello di prima, 1.200 partite. Sparring, bot del mondo e tutte le prove |
 | pilota della sfida | vince, non ancora nel mondo | 53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora |
 | 128 modi | in prova | 400 partite contro lo sparring al massimo; va avanti da 52% |
 
