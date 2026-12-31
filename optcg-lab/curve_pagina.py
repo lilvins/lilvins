@@ -1,7 +1,14 @@
 """curve_pagina.py OUT.json [FOLDER]: the sheets of the page "Piani per incrocio" in one file, from misure/curve/HERO_FOE.json (format in NOTTE2.md). What the bot reads (`plan`) becomes the cards of each turn; a broken sheet is left out and named. page/world-build.ts calls it."""
-import glob, json, os, sys
+import glob, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__)); SURE = ("provato", "indizio", "idea")
 LEADERS = {"OP09-042": "Buggy", "OP17-039": "Rocks", "OP18-021": "Franky", "ST10-002": "Luffy ST10", "OP15-058": "Enel viola", "OP18-060": "Gunko", "OP13-001": "Luffy OP13", "OP14-001": "Law", "EB05-010": "Robin", "OP18-079": "Spandam", "OP05-098": "Enel giallo", "ST38-001": "Crocodile"}
+STEP = re.compile(r"(?:\ba )?(?:\d+ DON!!|\bturno \d+|\bT\d+)\s*:", re.I)
+def short(x):
+    """What a sentence says before it lists the cards turn by turn: the page shows those as pictures."""
+    m = list(STEP.finditer(x)); return x if len(m) < 2 else x[:m[0].start()].rstrip(" .:;,(→-")
+def told(x):
+    """The line of a seat, unless it only repeats the pictures: cards and turns, joined by "o", "se no"..."""
+    rest = re.sub(r"«[^»]*»|\b(?:(?:OP|EB|ST|PRB)\d\d|P)-\d{3}\b|\b(?:turno|don|o|e|a|se|no|poi|dal|in|alternativa|altrimenti|oppure)\b|[\W\d_]", "", x, flags=re.I); return x if len(STEP.findall(x)) < 2 or len(rest) > 5 else ""
 def turns(plan):
     """[[turn, last turn, [cards, the preferred first]], ...]: only cards to play, only entries tied to a turn."""
     out = {}
@@ -18,7 +25,7 @@ def sheet(d):
     if d["hero"] not in LEADERS or d["foe"] not in LEADERS: fail("a Leader that is not one of the twelve")
     if d["sure"] not in SURE: fail(f"sure: {d['sure']}")
     if d["start"]["go"] not in ("first", "second"): fail(f"start: {d['start']['go']}")
-    side = lambda s: {"keep": text(d["keep"][s], "keep"), "say": text(d[s]["say"], s + ".say"), "curves": [{"say": text(c["say"], "curve"), "turns": turns(c.get("plan", []))} for c in d[s]["curves"]]}
+    side = lambda s: {"keep": text(d["keep"][s], "keep"), **(lambda say, curves: {"say": told(say) if curves and curves[0]["turns"] else say, "curves": [{**c, "say": short(c["say"]) if c["turns"] else c["say"]} for c in curves]})(text(d[s]["say"], s + ".say"), [{"say": text(c["say"], "curve"), "turns": turns(c.get("plan", []))} for c in d[s]["curves"]])}
     return {"sure": d["sure"], "go": d["start"]["go"], "why": text(d["start"].get("why", ""), "why", False), **{k: text(d[k], k) for k in ("role", "idea", "close", "avoid")}, "from": text(d.get("from", ""), "from", False), "first": side("first"), "second": side("second")}
 def pack(folder):
     out, bad = {}, []
