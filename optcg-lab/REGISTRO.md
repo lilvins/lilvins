@@ -28,7 +28,7 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | S2 | in uso, solo Spritz (b164) | G più 100 partite sue rigiudicate: +1,17 (-0,44/+2,77) su 2.400, +3,0 (-2,0/+8,0) su 200 col pianificatore; gli altri gialli +0,71 e restano con G |
 | D | in prova | G allenata sulle mosse che il bot forte ha misurato nella notte: 1.600 partite nel bot nuovo contro lo stesso bot con G (`PROVE-31-DICEMBRE.md`) |
 | H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
-| ace-1 | in prova, solo Luffy & Ace (ST30-001) | G allenata 120 giri su un mazzo solo: da sola 56,8% contro 42,7% di G, +14,0 (12,2-15,9) su 3.000 coppie; esame col bot al massimo in corso (`ACE.md`) |
+| ace-1 | in uso, solo Luffy & Ace (ST30-001) | G allenata 120 giri su un mazzo solo: 55,5% contro 47,2%, +8,25 (3,35-13,15) su 400 coppie col bot al massimo (`ACE.md`) |
 
 ## Piloti, cioè come il bot usa la rete per pensare
 
