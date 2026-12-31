@@ -25,3 +25,5 @@
 - Nika senza Robin non è una regola: aiuta quando altrimenti si muore al turno dopo, fa perdere con vite e campo.
 - 31 dicembre: pilota con "Io contro Claude" finito (24 momenti nuovi, ST10-002 contro OP18-021, 1.152 partite, bot che pianifica dai due lati). Le linee di Claude non battono il bot: -2,1 ±5,0 sui 18 disaccordi. Nemmeno una ricerca molto più grande nello stesso turno: -1,0 ±3,9, quasi sempre le stesse mosse. Criterio, limiti e tabella in `laboratorio/pilota/`. Niente da portare nei bot.
 - 31 dicembre: **`recall` senza memoria non fa niente e non avvisa.** `piano.ts` e `bivio.ts` leggevano il pilota di `forte.json` ma applicavano le mosse senza `advance` (`memory.ts`): i bot dimenticavano le carte mostrate. Corretti. Chi usa quel pilota in un altro strumento controlli che ci sia `advance`. Corretto anche `ONLY` in `piano.ts`, che con un processo solo rigiocava tutto.
+
+- **Combo subito a 3 vite** (partita 1 di `lab-studio-8`, turno 9, 40 mescolate, bot di `forte.json`): 33 su 40 contro 32 attaccando prima (+2,5 ±14,9), pari. Indizio: conviene subito se OP18-021 ha OP09-078, attaccare prima se non ce l'ha. Nessuna regola nel piano.
