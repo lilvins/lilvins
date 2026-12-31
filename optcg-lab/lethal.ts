@@ -94,12 +94,13 @@ export function survives(line: readonly Swing[], f: Front, h: Hold): boolean {
       const n = Math.min(life, a.double ? 2 : 1), up = a.banish ? [] : h.life.slice(taken, taken + n), p = [...plain], e = [...events]; for (const g of up) { if (g.event) e.push(g); else if (g.plain) p[g.plain] = (p[g.plain] ?? 0) + 1; }
       if (go(i + 1, taken + n, blockers, don, p, e, drew)) return true;
     }
-    // Stop it with cards: every smallest set that is enough.
-    const pay = (left: number, from: number, p: number[], ev: Guard[], d: number, w = drew): boolean => {
+    // Stop it with cards: every smallest set that is enough. The same cards spent in another order leave the same position: `dead` keeps the ones that already failed, or a hand full of Events takes hours.
+    const dead = new Set<string>(), pay = (left: number, from: number, p: number[], ev: Guard[], d: number, w = drew): boolean => {
       if (left <= 0) return go(i + 1, taken, blockers, d, p, ev, w);
+      const was = ev.length < 3 ? "" : `${left},${from},${d},${w},${p.join()}|${ev.map((e) => `${e.event}.${e.cost}.${e.plain}.${e.draw ?? 0}`).join()}`; if (was && dead.has(was)) return false;
       for (let j = 0; j < ev.length; j++) { const g = ev[j]!, rest = ev.filter((_, k) => k !== j); if (g.cost <= d) { const up = g.draw && h.deck ? h.deck.slice(w, w + g.draw) : []; if (!up.length) { if (pay(left - g.event, from, p, rest, d - g.cost, w)) return true; } else { const q = [...p]; for (const c of up) if (c.plain && !c.event) q[c.plain] = (q[c.plain] ?? 0) + 1; if (pay(left - g.event, q.length - 1, q, [...rest, ...up.filter((c) => c.event)], d - g.cost, w + up.length)) return true; } } if (g.plain && pay(left - g.plain, from, p, rest, d, w)) return true; }
       for (let v = from; v > 0; v--) if (p[v]) { const q = [...p]; q[v]!--; if (pay(left - v, v, q, ev, d, w)) return true; }
-      return false;
+      if (was) dead.add(was); return false;
     };
     if (plain.reduce((x, n, v) => x + n * v, 0) + events.reduce((x, g) => x + Math.max(g.event, g.plain), 0) + (h.deck ? events.reduce((x, g) => x + 5 * (g.draw ?? 0), 0) : 0) >= need && pay(need, plain.length - 1, plain, events, don)) return true;
     memo.add(key); return false;
@@ -173,7 +174,7 @@ export class March {
 /** The hands the player thinks possible, as card numbers; later in the turn the same ones, cut or filled to the size the hand has now. */
 export class Belief {
   constructor(readonly deals: { hand: string[]; life: string[]; deck: string[] }[], readonly probe?: Probe) {}
-  static from(worlds: readonly GameState[], me: PlayerId): Belief { return new Belief(worlds.map((z) => { const f = z.players[other(me)], n = (cs: readonly { cardNumber: string }[]) => cs.map((c) => c.cardNumber); return { hand: n(f.hand), life: n(f.life), deck: n(f.deck) }; }), worlds[0] && new Probe(worlds[0], me)); }
+  static from(worlds: readonly GameState[], me: PlayerId, table = worlds[0]): Belief { return new Belief(worlds.map((z) => { const f = z.players[other(me)], n = (cs: readonly { cardNumber: string }[]) => cs.map((c) => c.cardNumber); return { hand: n(f.hand), life: n(f.life), deck: n(f.deck) }; }), table && new Probe(table, me)); }
   holds(s: GameState, me: PlayerId, most = 64, answers: readonly Guard[] = []): Hold[] {
     const f = s.players[other(me)], g = guards(s, me, this.probe); return this.deals.slice(0, most).map((d, i) => { const h = d.hand.length === f.hand.length ? d.hand : new Rng(`belief/${i}/${f.hand.length}/${f.life.length}`).shuffle([...d.hand, ...d.deck.slice(0, Math.max(0, f.hand.length - d.hand.length))]).slice(0, f.hand.length); return { hand: [...h.map(g), ...answers], life: d.life.slice(-f.life.length || d.life.length).map(g), deck: d.deck.slice(-8).map(g) }; });
   }

@@ -1,0 +1,479 @@
+{
+ "hero": "OP15-058",
+ "foe": "OP05-098",
+ "sure": "idea",
+ "start": {
+  "go": "first",
+  "why": "In 800 partite della rete è pari (23 da primo, 25 da secondo): da primo hai almeno il gigante un turno prima."
+ },
+ "role": "Corri tu, contando una Vita in più.",
+ "idea": "Quando arriva a zero Vite ne riprende una, una volta per turno. Quindi l'ultimo giro vuole due colpi buoni nello stesso turno dopo aver tolto l'ultima. Le sue risposte grosse sono EB01-059 e OP11-106: sono effetti, e non toccano OP15-118. Metti due giganti e costruisci un turno con almeno tre attacchi.",
+ "keep": {
+  "first": "Tieni la mano con OP15-118. Senza, va bene OP12-071 con un piccolo che pesca (OP15-061, OP15-066 o OP15-067); una mano di soli Eventi si cambia.",
+  "second": "Tieni OP15-118 oppure due corpi piccoli da mettere giù ai turni 2 e 4. Troppi Eventi e nessun corpo: si cambia."
+ },
+ "first": {
+  "say": "Turno 1: OP12-071, se no OP15-061 o OP15-066; turno 3: OP15-067, se no OP15-061; turno 5: OP15-118, se no OP15-061; turno 7: OP15-118, se no OP15-067; turno 9: OP15-118, se no OP12-063. In alternativa, «doppio danno»: turno 1: OP15-061, se no OP12-071; turno 3: OP15-071, se no OP15-061; turno 5: OP15-118, se no OP15-071; turno 7: OP15-118, se no OP15-061.",
+  "curves": [
+   {
+    "say": "due giganti",
+    "plan": [
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9,
+       "put:OP15-066": 6
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-067": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-063": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP15-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "doppio danno",
+    "plan": [
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP15-061": 12,
+       "put:OP12-071": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "bloccanti dietro al gigante",
+    "plan": [
+     {
+      "say": "bloccanti dietro al gigante",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP15-061": 12,
+       "put:OP15-066": 9
+      }
+     },
+     {
+      "say": "bloccanti dietro al gigante",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-063": 9
+      }
+     },
+     {
+      "say": "bloccanti dietro al gigante",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP12-063": 12,
+       "put:ST10-010": 9,
+       "put:OP15-118": 6
+      }
+     },
+     {
+      "say": "bloccanti dietro al gigante",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:ST10-010": 12,
+       "put:OP12-063": 9,
+       "put:OP15-118": 6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "Turno 2: OP12-071, se no OP15-061; turno 4: OP15-067, se no OP15-061; turno 6: OP15-118, se no OP15-061; turno 8: OP15-118, se no OP15-067; turno 10: OP15-118, se no OP12-063. In alternativa, «doppio danno»: turno 2: OP15-061, se no OP12-071; turno 4: OP15-071, se no OP15-061; turno 6: OP15-118, se no OP15-071; turno 8: OP15-118, se no OP15-061.",
+  "curves": [
+   {
+    "say": "due giganti",
+    "plan": [
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP12-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-067": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-067": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-063": 9
+      }
+     },
+     {
+      "say": "due giganti",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:OP15-118": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "doppio danno",
+    "plan": [
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP15-061": 12,
+       "put:OP12-071": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP15-071": 12,
+       "put:OP15-061": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-071": 9
+      }
+     },
+     {
+      "say": "doppio danno",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP15-061": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "bloccanti dietro al gigante",
+    "plan": [
+     {
+      "say": "bloccanti dietro al gigante",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP12-063": 12,
+       "put:ST10-010": 9,
+       "put:OP15-061": 6
+      }
+     },
+     {
+      "say": "bloccanti dietro al gigante",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-063": 9
+      }
+     },
+     {
+      "say": "bloccanti dietro al gigante",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP15-118": 12,
+       "put:OP12-063": 9,
+       "put:ST10-010": 6
+      }
+     },
+     {
+      "say": "bloccanti dietro al gigante",
+      "source": "curve",
+      "when": {
+       "leader": "OP15-058",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP12-063": 12,
+       "put:ST10-010": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Il turno in cui ha una Vita e tu hai tre attaccanti: uno toglie la Vita, lui ne riprende una, il secondo toglie quella, il terzo chiude. OP15-071 e OP15-061 con doppio danno accorciano il conto.",
+ "avoid": "Fermarti quando è a una o due Vite: è il punto in cui EB04-058 e OP17-114 gliene ridanno.",
+ "from": "800 partite della rete da sola per il dado (23 da primo, 25 da secondo). Le curve sono un ragionamento sulle carte: nessuna ha ancora battuto il gioco del bot in una prova scritta prima."
+}

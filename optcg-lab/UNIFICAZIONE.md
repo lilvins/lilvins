@@ -18,9 +18,10 @@ Richiesta dell'utente (30 dicembre 2026): un conto sempre ordinato di bot e pian
 
 ## Prossima unificazione
 
-- Controllare che i quattro piani dimostrati siano tutti online: il 30 dicembre alle 13:52 UTC c'era solo `big-080-041`; mancavano a b32 e b90, li deve dare `tick.py next` dal giro orario.
-- Chiudere la sfida 100 contro 100: dice se rete G e pilota dell'esame entrano.
-- Contare 128 modi, sei DON!!, Robin e Merry Christmas, nell'ordine in cui finiscono.
-- Unire i rami `optcg-alvida`, `vigilant-fermat`, `optcg-mondo`, `sparring-deck-builder`, `optcg-spritz`, `optcg-carte`, `optcg-drink`, dopo la prova di Robin.
-- Comporre il primo candidato con ciò che è passato e scriverne il criterio.
-- Poi il tabellone dei matchup con quel bot e l'allenamento lungo della notte, già descritto in `NOTTE.md`.
+Fatta il 31 dicembre: bot nuovo in `forte.json`, 55,0% (53,0 – 57,0) contro quello del 30 (`NOTTE2.md`). Per la prossima:
+
+- In corso, criteri e turni in `PROVE-31-DICEMBRE.md`: la rete D contro la G, Merry Christmas OP18-051 come suggerimento a Buggy contro Franky, la lista di Spritz.
+- Piano dei sei DON!! di Franky contro Luffy ST10-002: finito, non passa (−2,2 punti, da −4,9 a +0,5; `NOTTE.md`).
+- Unire i rami `optcg-carte` (regole nuove: rifare i controlli), `optcg-alvida`, `optcg-indagine`, `optcg-fondo-mazzo`, `sparring-deck-builder`.
+- Chi comincia: misurarlo anche negli incroci dove ci sono poche partite, perché è la leva che ha reso di più.
+- Tabellone dei matchup con il bot nuovo.

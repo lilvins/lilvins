@@ -10,14 +10,14 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Leader diversi giocati | 108 |
 | Liste diverse | 166 |
 | Bot diversi per Leader, lista e modo di giocare | 166 |
-| Cervelli: reti / piloti | 3 / 4 |
+| Cervelli: reti / piloti | 4 / 6 |
 | Piani di incrocio dimostrati, dati ai bot | 6 |
 | Di questi, già arrivati online | 1 |
 | Piani in prova | 2 |
 | Piani buoni con la rete sola, da provare col bot forte | 1 |
 | Piani scartati dopo una prima conferma | 4 |
 | Dieci mazzi principali: lati studiati / idee provate / arrivate alla conferma / buone | 90 / 859 / 71 / 0 |
-| Modi di giocare scritti: per i bot / da studio | 20 / 23 |
+| Modi di giocare scritti: per i bot / da studio | 21 / 23 |
 
 ## Reti
 
@@ -25,6 +25,7 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 |---|---|---|
 | W | di riserva | la rete di prima |
 | G | in uso | vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4) |
+| S2 | in uso, solo Spritz (b164) | G più 100 partite sue rigiudicate: +1,17 (-0,44/+2,77) su 2.400, +3,0 (-2,0/+8,0) su 200 col pianificatore; gli altri gialli +0,71 e restano con G |
 | H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
 
 ## Piloti, cioè come il bot usa la rete per pensare
@@ -32,7 +33,9 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Nome | Stato | Nota |
 |---|---|---|
 | vecchio bot del sito | termine di paragone | 8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida |
-| sparring al massimo | in uso | sparring e bot del mondo: 16 modi, 4 mondi, due riprove |
+| sparring al massimo, senza sguardo lontano | sostituito | 16 modi, 4 mondi, due riprove: in uso fino al 30 dicembre 2026 |
+| sparring al massimo, 30 dicembre | sostituito | 16 modi, 4 mondi, giudica una posizione giocando avanti due turni (`turns=2`): 53,8% (51,6–55,9) contro quello di prima, 1.200 partite. In uso fino al 31 dicembre 2026 |
+| sparring al massimo | in uso | `forte.json`: come sopra, più prove per ogni modo di giocare il turno, ricorda le carte cercate, 16 mani possibili quando difende, dà più peso a quello che misura, va secondo in 18 incroci: **55,0% (53,0–57,0)** contro quello del 30 dicembre, 1.600 partite (`NOTTE2.md`); 2,07 volte il calcolo |
 | pilota della sfida | vince, non ancora nel mondo | 53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora |
 | 128 modi | in prova | 400 partite contro lo sparring al massimo; va avanti da 52% |
 

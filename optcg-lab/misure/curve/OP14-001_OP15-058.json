@@ -1,0 +1,414 @@
+{
+ "hero": "OP14-001",
+ "foe": "OP15-058",
+ "sure": "indizio",
+ "start": {
+  "go": "first",
+  "why": "Vale circa 21 punti: da primo ne vinci 8 su 10."
+ },
+ "role": "Difendi fino a OP17-005, poi comandi.",
+ "idea": "I suoi piccoli da 2000 sono il cibo di OP14-002 e OP17-016. La sua carta grossa OP15-118 da 10000 non la togli con gli effetti, ma rende la tua OP17-005 da 12000 una carta da 6 DON!!: la giochi il turno dopo e il gigante non può più attaccare tranquillo. Inoltre il Leader diventa da 8000 per il suo turno.",
+ "keep": {
+  "first": "PRB02-003 e OP14-013 qui sono le migliori; OP17-005 si può tenere. OP14-015 si cambia.",
+  "second": "EB05-006 e OP14-013; OP17-005 si tiene. OP14-009 è lenta."
+ },
+ "first": {
+  "say": "Turno 1: OP14-013; turno 3: OP14-002, se no OP14-013 o OP18-011; turno 5: EB05-001, se no PRB02-003; turno 7: EB05-001, se no OP14-007 o OP14-015; turno 9: OP14-009, se no EB05-001; turno 11: OP17-005, se no OP14-009. In alternativa, «OP17-005 a 6 DON!!»: turno 5: EB05-001; appena l'altro ha un Personaggio da 10000: OP17-005 per 6 DON!!.",
+  "curves": [
+   {
+    "say": "EB05-001 due turni di fila",
+    "plan": [
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-013": 12
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:OP14-013": 9,
+       "put:OP18-011": 6
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-007": 9,
+       "put:OP14-015": 6
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:EB05-001": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:OP14-009": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-001": 5
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-005 a 6 DON!!",
+    "plan": [
+     {
+      "say": "OP17-005 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12
+      }
+     },
+     {
+      "say": "OP17-005 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "theirs": {
+        "power": 10000
+       }
+      },
+      "lean": {
+       "put:OP17-005": 12
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-016 e OP14-002 contro i piccoli",
+    "plan": [
+     {
+      "say": "OP17-016 e OP14-002 contro i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-016": 12,
+       "put:OP14-002": 9
+      }
+     },
+     {
+      "say": "OP17-016 e OP14-002 contro i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP17-016": 9
+      }
+     },
+     {
+      "say": "OP17-016 e OP14-002 contro i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-015": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "Turno 2: OP14-013, se no OP14-010; turno 4: OP14-002, se no PRB02-003; turno 6: EB05-001, se no OP14-007; turno 8: EB05-001, se no OP14-015; turno 10: OP14-009, se no OP17-005; turno 12: OP17-005, se no OP14-009. In alternativa, «OP17-005 a 6 DON!!»: turno 4: OP14-002, se no PRB02-003; appena l'altro ha un Personaggio da 10000: OP17-005 per 6 DON!!.",
+  "curves": [
+   {
+    "say": "EB05-001 due turni di fila",
+    "plan": [
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-013": 12,
+       "put:OP14-010": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-007": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-015": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP14-009": 12,
+       "put:OP17-005": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-005": 12,
+       "put:OP14-009": 9
+      }
+     },
+     {
+      "say": "EB05-001 due turni di fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMax": 8
+      },
+      "lean": {
+       "take:EB05-001": 5
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-005 a 6 DON!!",
+    "plan": [
+     {
+      "say": "OP17-005 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-002": 12,
+       "put:PRB02-003": 9
+      }
+     },
+     {
+      "say": "OP17-005 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "theirs": {
+        "power": 10000
+       }
+      },
+      "lean": {
+       "put:OP17-005": 12
+      }
+     }
+    ]
+   },
+   {
+    "say": "OP17-016 e OP14-002 contro i piccoli",
+    "plan": [
+     {
+      "say": "OP17-016 e OP14-002 contro i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-016": 12,
+       "put:OP14-002": 9
+      }
+     },
+     {
+      "say": "OP17-016 e OP14-002 contro i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP17-016": 9
+      }
+     },
+     {
+      "say": "OP17-016 e OP14-002 contro i piccoli",
+      "source": "curve",
+      "when": {
+       "leader": "OP14-001",
+       "foe": "OP15-058",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-001": 12,
+       "put:OP14-015": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con OP17-005 in campo: lui ha 6 DON!! in tutto, non riesce ad attaccare e a difendersi.",
+ "avoid": "Inseguire i Personaggi girati a ogni turno (7 punti in meno) e correre (5 in meno).",
+ "from": "1000 partite della rete da sola (81 vinte su 100 da primo, 51 da secondo), 183 partite del bot che pianifica i turni (80 da primo, 51 da secondo). Le curve sono ragionate sulle carte e sulle partite di oggi: nessuna ha ancora battuto il gioco del bot in una prova scritta prima."
+}

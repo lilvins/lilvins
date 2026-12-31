@@ -1,0 +1,39 @@
+17608 matches in 2330 s, 0 broken
+OP17-109  4 today  a copy more +3.80 ± 1.66
+OP17-113  4 today  a copy more +1.97 ± 1.51
+OP17-114  4 today  a copy more +1.89 ± 1.72
+OP17-107  4 today  a copy more +1.38 ± 1.55
+OP06-115  4 today  a copy more +0.87 ± 1.62
+OP15-117  0 today  a copy more +0.87 ± 1.69
+OP17-112  4 today  a copy more +0.86 ± 1.76
+OP17-102  4 today  a copy more +0.58 ± 1.54
+OP11-106  4 today  a copy more +0.56 ± 1.62
+OP17-106  0 today  a copy more +0.22 ± 1.63
+EB01-056  0 today  a copy more +0.20 ± 1.69
+OP07-107  4 today  a copy more +0.11 ± 1.65
+EB05-059  3 today  a copy more -0.08 ± 1.30
+EB04-059  0 today  a copy more -0.15 ± 1.71
+OP15-103  4 today  a copy more -0.17 ± 1.55
+EB01-059  0 today  a copy more -0.17 ± 1.60
+OP17-110  0 today  a copy more -0.27 ± 1.53
+EB04-058  3 today  a copy more -0.42 ± 1.21
+EB02-052  0 today  a copy more -1.02 ± 1.70
+OP13-113  0 today  a copy more -1.05 ± 1.70
+OP15-113  0 today  a copy more -1.19 ± 1.76
+EB04-053  0 today  a copy more -1.28 ± 1.65
+OP12-119  0 today  a copy more -1.34 ± 1.70
+OP16-119  4 today  a copy more -1.34 ± 1.77
+OP06-104  0 today  a copy more -1.42 ± 1.77
+OP14-118  0 today  a copy more -1.45 ± 1.92
+OP07-119  0 today  a copy more -1.97 ± 1.78
+shift common to all variants +2.5
+s1 +10.1 {'OP16-119': -4, 'OP15-117': 4, 'EB04-058': -2, 'OP17-106': 2}
+s2 +10.1 {'OP16-119': -4, 'OP15-117': 4, 'EB04-058': -2, 'EB01-056': 2}
+s3 +9.6 {'OP16-119': -4, 'OP15-117': 4, 'OP15-103': -2, 'OP17-106': 2}
+s4 +9.6 {'OP16-119': -4, 'OP15-117': 4, 'OP15-103': -2, 'EB01-056': 2}
+s5 +9.5 {'OP16-119': -4, 'OP15-117': 4, 'EB04-058': -2, 'EB05-059': 1, 'EB04-059': 1}
+s6 +9.4 {'OP16-119': -4, 'OP15-117': 4, 'EB05-059': -2, 'OP17-106': 2}
+s7 +9.4 {'OP16-119': -4, 'OP15-117': 4, 'EB05-059': -2, 'EB01-056': 2}
+s8 +9.3 {'OP16-119': -4, 'OP15-117': 4, 'EB04-058': -2, 'EB01-059': 2}
+Wed Dec 30 21:13:55 UTC 2026
+WIDE OVER

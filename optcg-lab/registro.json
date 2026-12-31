@@ -11,6 +11,16 @@
    "nota": "vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4)"
   },
   {
+   "nome": "S2",
+   "stato": "in uso, solo Spritz (b164)",
+   "nota": "G più 100 partite sue rigiudicate: +1,17 (-0,44/+2,77) su 2.400, +3,0 (-2,0/+8,0) su 200 col pianificatore; gli altri gialli +0,71 e restano con G"
+  },
+  {
+   "nome": "D",
+   "stato": "in prova",
+   "nota": "G allenata sulle mosse che il bot forte ha misurato nella notte: 1.600 partite nel bot nuovo contro lo stesso bot con G (`PROVE-31-DICEMBRE.md`)"
+  },
+  {
    "nome": "H",
    "stato": "scartata",
    "nota": "media di quattro corse: 50,9% (49,7-52,0), meno di G"
@@ -23,9 +33,19 @@
    "nota": "8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida"
   },
   {
+   "nome": "sparring al massimo, senza sguardo lontano",
+   "stato": "sostituito",
+   "nota": "16 modi, 4 mondi, due riprove: in uso fino al 30 dicembre 2026"
+  },
+  {
+   "nome": "sparring al massimo, 30 dicembre",
+   "stato": "sostituito",
+   "nota": "16 modi, 4 mondi, giudica una posizione giocando avanti due turni (`turns=2`): 53,8% (51,6–55,9) contro quello di prima, 1.200 partite. In uso fino al 31 dicembre 2026"
+  },
+  {
    "nome": "sparring al massimo",
    "stato": "in uso",
-   "nota": "sparring e bot del mondo: 16 modi, 4 mondi, due riprove"
+   "nota": "`forte.json`: come sopra, più prove per ogni modo di giocare il turno, ricorda le carte cercate, 16 mani possibili quando difende, dà più peso a quello che misura, va secondo in 18 incroci: **55,0% (53,0–57,0)** contro quello del 30 dicembre, 1.600 partite (`NOTTE2.md`); 2,07 volte il calcolo"
   },
   {
    "nome": "pilota della sfida",
@@ -100,14 +120,14 @@
    "contro": "OP18-021",
    "nome": "merry",
    "stato": "in prova",
-   "nota": "+5,0 (1,8-8,2) con la rete sola e una lista; servono la prova F e 800 coppie col bot forte"
+   "nota": "+3,0 (±2,3) con la rete sola nelle liste da torneo, +5,0 con la lista di quattro copie; col bot forte, come suggerimento, 1.000 coppie in corso (`PROVE-31-DICEMBRE.md`)"
   },
   {
    "chi": "OP18-021",
    "contro": "ST10-002",
-   "nome": "purse-a",
-   "stato": "in prova",
-   "nota": "restare a 6 DON!!: 800 coppie"
+   "nome": "giant-a",
+   "stato": "scartato",
+   "nota": "chiudere a 6 DON!!, o a 8 con Gum-Gum Giant in mano: −2,2 (−4,9/+0,5) su 1.000 coppie col bot del 30 dicembre (`NOTTE.md`)"
   },
   {
    "chi": "ST10-002",
