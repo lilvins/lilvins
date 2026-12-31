@@ -1,0 +1,129 @@
+# Seconda notte: un bot più preparato in ogni incrocio
+
+## La richiesta dell'utente (31 dicembre 2026), riordinata
+
+Coordina tutte le chat per arrivare a un modello più forte di quello di adesso, con un'idea di curva sensata in ogni incrocio: non ogni incrocio risolto alla perfezione, ma un piano che regge. Il nuovo deve battere quello di adesso in **almeno il 53% delle partite**, e più è meglio. Decidi tu quali chat servono, quali si chiudono e quali restano aperte ma ferme.
+
+**Il bot di adesso**: rete G, pianificatore `ways=16,second=3,third=6,worlds=4,turns=2`, chi vince il dado comincia sempre.
+
+## Il prompt per tutte le chat (ognuna legge questo, poi la sua parte)
+
+> Stanotte costruiamo un bot che batta quello di adesso almeno 53 a 47 e che abbia un'idea di curva in ogni incrocio. L'utente dorme: nessuna domanda, decidi e scrivi perché. Ogni partita la gioca il bot più forte che abbiamo, mai la rete da sola. Ogni partita fa tre lavori: misura tutte le correzioni insieme, insegna alla rete, dice che cosa funziona in quell'incrocio. Quindi ogni partita si consegna intera.
+>
+> 1. **Prima il criterio, poi le partite.** I criteri sono scritti qui sotto e non si cambiano dopo aver visto un numero. I risultati li conta solo la chat principale, una volta: chi gioca non guarda come sta andando.
+> 2. **Il bot vede solo quello che vedrebbe un giocatore.**
+> 3. **Un'idea è un'ipotesi**: entra nel bot solo se le partite la confermano. Un piano si dà al bot come suggerimento, non come ordine: lui lo prova insieme agli altri modi di giocare il turno e lo sceglie solo se gli viene meglio.
+> 4. **Repo pubblico**: codici di carta, mai testi o immagini, mai nomi di persone, mai niente preso dalle guide a pagamento o dalle statistiche a pagamento. Pesi delle reti mai nel repo.
+> 5. Al massimo 4 processi alla volta. Comando lungo in background, al massimo due ore; lo stesso comando riprende da dov'era.
+> 6. **Si consegna sul proprio ramo**: i file, più una riga in `bacheca/<chat>.md`. Poi ci si ferma.
+
+## Gli orari (UTC)
+
+| Quando | Che cosa | Chi |
+|---|---|---|
+| subito – 05:00 | **Giro 1**: sei correzioni misurate insieme | tutte le macchine libere |
+| 04:10 | consegna di metà giro, serve alla rete e alle curve | tutte |
+| subito – 05:10 | **Rete D**, dalle partite forti | studio |
+| subito – 05:10 | **Curve**: un piano per ognuno dei 144 incroci | piani-1, piani-2, piani-3 |
+| 05:20 – 06:20 | **Giro 2**: rete D, reti per Leader, curve nuove | tutte |
+| dalle 06:30 | **Esame** contro il bot di adesso | tutte |
+| dopo | il nuovo va allo sparring e ai bot del mondo, le curve sul sito | principale e mondo |
+
+I dodici Leader: OP09-042, OP17-039, OP18-021, ST10-002, OP15-058, OP18-060, OP13-001, OP14-001, EB05-010, OP18-079, OP05-098, ST38-001.
+
+## Giro 1: sei correzioni, ogni partita le misura tutte
+
+Finora ogni prova misurava una cosa sola. Qui (`sfida.ts` con `levers`) in ogni gruppo di 4 partite un lato riceve alcune correzioni, tirate a sorte, e l'altro tutte le altre: il risultato è la somma di quello che portano, e `leve.py` lo divide. Con le stesse partite ognuna è misurata come se la prova fosse stata tutta per lei.
+
+Base, uguale per i due lati: il bot di adesso **più** la memoria delle carte cercate e mostrate (`recall=2`, 51,4% [49,9–52,8] su 2.400 partite) **più** andare secondo nelle 18 coppie confermate (`misure/turno/piano-esito.txt`).
+
+| Correzione | Che cosa fa | Che cosa si sa |
+|---|---|---|
+| `difesa` | in difesa guarda 16 mani possibili invece di 4 | gli errori più cari sono nei counter; 52,5% [49,1–55,9] col pianificatore vecchio |
+| `mondi` | riprova 6 turni in altre posizioni, 12 volte, invece di 3 e 6 | 53,8% su 400 col pianificatore vecchio |
+| `effetti` | prova le scelte dentro gli effetti (ricerche, bersagli) | 52,7% insieme a un'altra, col vecchio |
+| `fiducia` | si fida meno della prima scelta della rete | 51,2% col vecchio |
+| `idee` | i 209 piani già scritti per i 90 incroci dei dieci mazzi, come suggerimenti | come ordini erano bocciati (−0,14 in media) |
+| `mano` | prova la mano iniziale giocando qualche turno, tenendola e cambiandola | mai provata col pianificatore |
+
+Fuori dal giro perché già bocciate o quasi pari a gran costo: guardare più di due turni (50,7 e 48,0), secondo sguardo (50,9), fermare i turni già persi, attacchi allargati.
+
+**Criterio, scritto alle 02:46 UTC prima di giocare.** `misure/notte2/giro1.json`, seme `giro1-80a2325d`. Si gioca fino alle 05:00, si contano una volta tutti i gruppi interi delle parti consegnate, con `leve.py`. **Entra nel bot nuovo ogni correzione dal 51% in su**, anche se lo rende più lento: quanto costa si scrive soltanto. "Dimostrata" solo se l'intervallo sta tutto sopra 50. Il bot finito lo giudica l'esame, non questo giro.
+
+```bash
+NET=<cartella di G> ./notte2.sh misure/notte2/giro1.json 3600 giro1-80a2325d P 9 05:00
+```
+
+Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 6 notte-3 (dopo la sua parte di Giant), 7 piani-3 (dopo la sua parte di Giant), 8 arco di Spritz (dopo la sua prova).
+
+Alle **04:10** ognuno consegna quello che c'è già, senza fermare le partite: `cat .work/notte2/giro1-80a2325d-P/?.jsonl | gzip -9 > misure/notte2/giro1-80a2325d-P.jsonl.gz`, commit e push. Alle 05:00 il comando finisce da solo e riscrive lo stesso file: commit e push.
+
+## Rete D (chat dello studio)
+
+Da ogni partita del giro 1 (`DIARY=1`) resta, per ogni scelta che il bot ha studiato, la prima scelta della rete, la mossa giocata, e per le altre quante posizioni ha guardato, la differenza media e quanto ballava, in millesimi: `[mossa, favorita, giocata, valore, [[opzione, posizioni, differenza, sbalzo], …]]`. Sono lezioni già pagate.
+
+1. Subito: il programma che rigioca le partite e scrive le righe nel formato di `learn.py`, con la prova che ogni partita finisce come è scritto. Si prova sui file di `misure/notte2/` man mano che arrivano (i primi alle 04:10).
+2. Si parte da **G**. Bersaglio: le probabilità della rete spostate verso le mosse valutate meglio, tanto quanto la misura è sicura (la contrazione di `study` in `learn.py`), e il valore sull'esito vero della partita. Metà di ogni gruppo di righe è fatta di posizioni senza correzione, come per S2: la rete non deve dimenticare quello che sa.
+3. Le partite di prova si tengono da parte per gruppo di mescolate, 15 su 100. Si ferma dove le partite tenute da parte smettono di migliorare.
+4. **Reti per Leader** (`nets`): stessa ricetta sulle righe di un Leader solo, partendo da D, solo dove le partite tenute da parte dicono che è meglio di D. S2 per OP05-098 resta candidata.
+5. Consegna entro le **05:10**: le reti sul sito come sempre (`rete.py pack`, sotto `nets/D/` e `nets/<LEADER>/`), somma dei pesi e numeri delle partite tenute da parte in `bacheca/studio.md`. Se D non migliora sulle partite tenute da parte, si scrive e non entra nel giro 2.
+
+## Curve: un piano per ogni incrocio (piani-1, piani-2, piani-3)
+
+144 schede: i dodici Leader contro tutti e dodici, specchio compreso. Le 90 dei dieci mazzi ci sono già in `misure/piani/`, fatte con la rete da sola: si parte da lì e si rifanno più corte e più chiare; 54 sono nuove.
+
+- **piani-1**: OP09-042, OP17-039, OP18-021, ST10-002, contro tutti e dodici.
+- **piani-2**: OP15-058, OP18-060, OP13-001, OP14-001, contro tutti e dodici.
+- **piani-3**: EB05-010, OP18-079, OP05-098, ST38-001, contro tutti e dodici.
+
+OP18-021 contro OP09-042, da tutti e due i lati, la scrive la chat principale: saltatela.
+
+`misure/curve/EROE_NEMICO.json`:
+
+```json
+{ "hero": "OP18-021", "foe": "OP15-058", "sure": "provato | indizio | idea",
+  "start": { "go": "first | second", "why": "…" },
+  "role": "chi corre e chi difende, una frase",
+  "idea": "il piano della partita in due o tre frasi, come lo spiegheresti a un amico",
+  "keep": { "first": "che cosa tenere", "second": "…" },
+  "first": { "say": "la curva in una riga, coi DON!!", "curves": [ { "say": "nome della curva", "plan": [ … ] } ] },
+  "second": { "say": "…", "curves": [ … ] },
+  "close": "quando e come si chiude", "avoid": "l'errore da non fare", "from": "da dove viene: quante partite, quale prova" }
+```
+
+`plan` è la lista di voci di `tactics.ts`, come in `misure/piani/` (`put:CARTA` con le scelte in ordine 12, 9, 6; `keep`; `take:`; `face`, `board`): è il pezzo che il bot prova come suggerimento, da una a tre curve per lato. Tutte le frasi in italiano semplice, senza sigle.
+
+Come si ragiona, in ordine: leggere davvero le carte del mazzo (motore e liste di `field.json`); che cosa può fare l'altro a ogni quantità di DON!!; quale turno decide l'incrocio e quale carta lo gira; la curva migliore, poi la seconda se la prima non arriva. Poi i numeri: `./run.sh curva-forte.ts FILE… > righe.jsonl` e `python3 curve.py righe.jsonl --of EROE --vs NEMICO` sulle partite forti del giro 1 (poche per incrocio: dicono che cosa gioca il bot forte, non chi ha ragione). Un consiglio che contraddice i numeri si scrive lo stesso, con "idea".
+
+`sure`: **provato** solo se una prova con criterio scritto prima lo conferma (per esempio chi comincia, nelle 18 coppie); **indizio** se i numeri vanno in quella direzione; **idea** se è un ragionamento. Consegna entro le **05:10**, anche incompleta: meglio 48 schede brevi che 20 perfette. Intanto la macchina gioca la sua parte del giro 1.
+
+## Giro 2
+
+Base: il bot nuovo uscito dal giro 1. Correzioni: `D` (la rete nuova), `leader` (le reti per Leader che la chat dello studio ha promosso), `curve` (i suggerimenti dalle 144 schede, al posto dei vecchi). Seme `giro2-3bf8bd02`, dalle 05:20 alle 06:20, stessa regola: entra dal 51% in su. Se una non è pronta alle 05:20, resta fuori. Il file lo scrive la principale.
+
+## Esame
+
+**Il bot nuovo** (base del giro 1, correzioni entrate, rete e curve entrate dal giro 2) **contro il bot di adesso** (rete G, `ways=16,second=3,third=6,worlds=4,turns=2`, chi vince il dado comincia). I dodici Leader, liste vere, tutti e due i mazzi, metà partite col dado all'uno e metà all'altro. Seme `esame2-21e5a671`, **1.600 partite**, contate una volta sola quando ci sono tutte.
+
+- **Riuscito**: 53% o più. **Dimostrato più forte**: intervallo al 95% tutto sopra il 50%. **Entra** al posto di quello di adesso: 51% o più.
+- Si riportano: percentuale e intervallo, da primo e da secondo, Leader per Leader (indizi: poche partite l'uno), quanto calcola in più, errori.
+- Se viene sotto il 53% si scrive com'è. Nessun secondo tentativo con lo stesso seme, nessuna partita aggiunta dopo aver guardato.
+
+## Le altre chat
+
+Decise alle 02:47 UTC, dopo aver controllato che il lavoro di quelle chiuse fosse tutto su GitHub. Una chat chiusa si può sempre riaprire.
+
+| Chat | Che cosa ne è stato |
+|---|---|
+| calcolo notte 1, 2, 3, 4 | lavorano: giro 1, giro 2, esame |
+| piani per incrocio, gruppi 1, 2, 3 | lavorano: le curve dei 144 incroci, più le partite |
+| studio e allenamento | lavora: la rete D |
+| arco di Spritz | finisce la prova in corso, poi presta la macchina |
+| mondo dei bot, ladder | tiene vivo il sito e prepara la pagina delle curve |
+| Laboratorio dei piani, Io contro Claude, test e chiacchiere, Training arc Spritz | aperte e ferme: sono dell'utente |
+| carte nuove | aperta e ferma: serve quando escono carte, e le sue 153 correzioni vanno ancora unite |
+| i bot dei drink, Cambio carta, Sparring game strategy analysis | aperte e ferme: aspettano una risposta dell'utente |
+| analisi che guarda avanti, memoria del fondo del mazzo, Alvida al terzo turno, replay chiari, deck builder, Indagine, Statistiche dal vivo (sul PC, con Chrome) | **chiuse**: lavoro finito e salvato |
+| Guide Metafy (cloud), Statistiche dal vivo: OP Bounty e TCG Match Making | finite anche loro, ma si chiudono solo da un dispositivo dell'utente |
+
+Restano da unire dai rami delle chat chiuse: le quattro liste migliorate del deck builder (`claude/sparring-deck-builder`), le misure di `claude/optcg-alvida` e `claude/optcg-indagine`, le correzioni di `claude/optcg-fondo-mazzo`. Dopo l'esame: stanotte il codice delle partite non si tocca.

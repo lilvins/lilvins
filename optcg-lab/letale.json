@@ -1,0 +1,4718 @@
+[
+{
+"id": "r1",
+"kind": "regola",
+"title": "Un colpo in più",
+"intro": "Ha una Vita: ti servono due colpi a segno, e hai due attaccanti.",
+"lesson": "Con N Vite servono N+1 colpi. A pari potenza vince chi attacca, quindi contro un Leader da 5000 basta arrivare a 5000.",
+"why": [],
+"level": 1,
+"tags": [
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-107"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST16-004"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "r2",
+"kind": "regola",
+"title": "Conta gli attacchi",
+"intro": "Ha 0 Vite, un Blocker e un counter da 2000.",
+"lesson": "Un Blocker ferma un attacco solo, un counter anche. Contro due difese servono tre attacchi che arrivano a segno, non uno enorme.",
+"why": [],
+"level": 1,
+"tags": [
+"blocker",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-107",
+"OP18-102"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [],
+"board": [
+"OP18-112"
+],
+"hand": [
+"ST29-006"
+]
+}
+}
+},
+{
+"id": "r3",
+"kind": "regola",
+"title": "Il numero magico",
+"intro": "Ha 0 Vite e due counter da 2000 in mano.",
+"lesson": "Un counter da 2000 ferma un attacco fino a 6000. A 7000 gliene servono due: per questo due DON!! su un attacco solo valgono più di uno per parte.",
+"why": [],
+"level": 1,
+"tags": [
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 2,
+"life": 3,
+"board": [
+"ST29-005"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [],
+"board": [],
+"hand": [
+"OP18-104",
+"ST29-005"
+]
+}
+}
+},
+{
+"id": "r4",
+"kind": "regola",
+"title": "Le Vite diventano counter",
+"intro": "La sua Vita è una carta con counter 2000: quando la perde, gli va in mano.",
+"lesson": "Prima il colpo debole, quando non ha niente in mano. Poi quello forte, che regge anche il counter arrivato dalla Vita.",
+"why": [],
+"level": 1,
+"tags": [
+"ordine",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-102"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST29-006"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "r5",
+"kind": "regola",
+"title": "Due danni in un colpo",
+"intro": "Doberman ha Double Attack. Lui ha due Vite.",
+"lesson": "Double Attack toglie due Vite solo se ce ne sono due: a 1 Vita ne toglie una e non vince. Va usato per primo, e il DON!! serve al colpo finale.",
+"why": [],
+"level": 2,
+"tags": [
+"ordine",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-106"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST16-004",
+"OP18-102"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "r6",
+"kind": "regola",
+"title": "Quella carta non la vede",
+"intro": "Strawberry ha Banish: la Vita colpita va negli scarti, non in mano.",
+"lesson": "Banish conviene sulla Vita che gli darebbe un counter o un Trigger. Colpita da chiunque altro, quella carta sarebbe finita in mano sua.",
+"why": [],
+"level": 2,
+"tags": [
+"ordine",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP18-104"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST29-006"
+],
+"board": [],
+"hand": [
+"OP18-102"
+]
+}
+}
+},
+{
+"id": "r7",
+"kind": "regola",
+"title": "Attento al Trigger",
+"intro": "La sua Vita è Fukurou: se la colpisci, può metterti K.O. Sanji con il Trigger, oppure tenerla in mano come counter da 2000.",
+"lesson": "Se un Trigger può toglierti un attaccante, fallo attaccare prima: quando il Trigger arriva, lui ha già colpito.",
+"why": [],
+"level": 2,
+"tags": [
+"ordine",
+"trigger",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 4,
+"life": 3,
+"board": [
+"ST21-003"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP18-079",
+"don": 0,
+"life": [
+"OP18-109"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "r8",
+"kind": "regola",
+"title": "Prima dei Blocker",
+"intro": "Vista, con un DON!!, quando attacca mette K.O. fino a due Personaggi con 2000 di potenza base o meno.",
+"lesson": "Gli effetti «quando attacca» si risolvono prima che lui possa bloccare. Chi toglie i Blocker attacca per primo.",
+"why": [],
+"level": 2,
+"tags": [
+"ordine",
+"quando-attacca",
+"blocker",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 1,
+"life": 3,
+"board": [
+"OP16-011"
+],
+"hand": []
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST16-004"
+],
+"board": [
+"ST29-009",
+"ST29-009"
+],
+"hand": []
+}
+}
+},
+{
+"id": "r9",
+"kind": "regola",
+"title": "Appena arrivato",
+"intro": "Di norma un Personaggio non attacca nel turno in cui lo giochi. Momonga ha Rush.",
+"lesson": "Rush trasforma i DON!! in un attacco in più. Prima di pagare il costo, controlla quanti DON!! ti restano per gli altri colpi.",
+"why": [],
+"level": 2,
+"tags": [
+"gioca",
+"don"
+],
+"k": {
+"me": {
+"leader": "ST29-001",
+"don": 8,
+"life": 3,
+"board": [],
+"hand": [
+"OP18-111",
+"OP16-011"
+]
+},
+"foe": {
+"leader": "ST21-001",
+"don": 0,
+"life": [
+"ST16-004"
+],
+"board": [],
+"hand": [
+"OP18-102"
+]
+}
+}
+},
+{
+"id": "r10",
+"kind": "regola",
+"title": "I DON!! spesi tornano utili",
+"intro": "Sanji impedisce il Blocker contro un tuo Cappello di Paglia da 6000 o più. Luffy, quando attacca, prende un DON!! riposato.",
+"lesson": "I DON!! usati per giocare una carta restano riposati, e alcune carte sanno riprenderli. Il costo di Sanji diventa potenza per Luffy.",
+"why": [],
+"level": 3,
+"tags": [
+"gioca",
+"blocker",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "ST21-001",
+"don": 2,
+"life": 2,
+"board": [
+"ST21-014"
+],
+"hand": [
+"ST21-003"
+]
+},
+"foe": {
+"leader": "OP17-020",
+"don": 0,
+"life": [],
+"board": [
+"OP18-112"
+],
+"hand": [
+"ST29-006"
+]
+}
+}
+},
+{
+"id": "m1",
+"kind": "prima",
+"title": "In crescendo",
+"lesson": "A mano vuota ogni Vita presa diventa un counter. Prima 5000, poi 7000, poi 8000: ogni attacco arriva appena sopra i counter che lui ha in quel momento.",
+"level": 1,
+"tags": [
+"quando-attacca",
+"don"
+],
+"options": [
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"ok": 1,
+"why": "La mano è vuota: 5000 bastano. Poi Sanji & Pudding a 7000, e i due DON!! portano Zoro & Sogeking a 8000."
+},
+{
+"say": "Sanji & Pudding, 7000",
+"moves": [
+"attack:p1-card-2:p2-leader"
+],
+"why": "Passa, ma poi servono 7000 e 8000, e con Leader, Zoro & Sogeking e due DON!! arrivi a 13000 in tutto."
+},
+{
+"say": "Zoro & Sogeking, 6000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Passa, ma al Leader restano da fare 8000 per ultimo: con due DON!! arriva a 7000."
+},
+{
+"say": "Leader con 1 DON!!, 6000",
+"moves": [
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Quel DON!! qui non serve, e manca alla fine: Zoro & Sogeking si ferma a 7000 contro 3000 di counter."
+}
+],
+"k": {
+"me": {
+"leader": "OP18-021",
+"don": 2,
+"life": 1,
+"board": [
+"EB02-035",
+"OP18-027"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-001",
+"don": 3,
+"life": [
+"OP15-009",
+"OP14-013"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "m2",
+"kind": "prima",
+"title": "Il colpo grosso per ultimo",
+"lesson": "Ogni Vita che gli togli può diventare un counter. I colpi deboli vanno prima, quando ha meno carte; quello più forte chiude.",
+"level": 1,
+"tags": [
+"don",
+"quando-attacca",
+"trigger"
+],
+"options": [
+{
+"say": "Jaguar.D.Saul, 6000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"ok": 1,
+"why": "Robin vale 1000: contro 6000 non basta. Poi il DON!! va al Leader, che a 6000 regge lo stesso counter, e Loki chiude a 8000."
+},
+{
+"say": "Loki, 8000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"why": "Passa, ma le Vite gli portano un altro counter: all'ultimo attacco ne ha due da 1000 e i tuoi 6000 non arrivano."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Robin lo ferma con 1000 di counter. Ti restano due attacchi e servono tre colpi."
+},
+{
+"say": "Saul con 1 DON!!, 7000",
+"moves": [
+"attach:p1-card-3",
+"attack:p1-card-3:p2-leader"
+],
+"why": "Il DON!! serviva al Leader: a 5000 lo ferma il counter di Robin."
+}
+],
+"k": {
+"me": {
+"leader": "OP17-079",
+"don": 1,
+"life": 2,
+"board": [
+"OP17-089",
+"OP17-119"
+],
+"hand": []
+},
+"foe": {
+"leader": "EB02-010",
+"don": 1,
+"life": [
+"OP18-034",
+"PRB02-012"
+],
+"board": [],
+"hand": [
+"EB02-036"
+]
+}
+}
+},
+{
+"id": "m3",
+"kind": "prima",
+"title": "Nessuno si mette in mezzo",
+"lesson": "Shanks, quando attacca, spegne i Blocker per tutto il turno: i tre Borsalino diventano spettatori. Per questo attacca per primo.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"don"
+],
+"options": [
+{
+"say": "Shanks, 12000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"ok": 1,
+"why": "Da qui nessuno può bloccare. I due DON!! vanno al Leader, che a 8000 passa oltre 3000 di counter, e Newgate chiude."
+},
+{
+"say": "Edward.Newgate, 12000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"why": "Lo blocca un Borsalino. Restano due attacchi e servono tre colpi."
+},
+{
+"say": "Leader con 2 DON!!, 8000",
+"moves": [
+"attach:p1-leader",
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Lo blocca un Borsalino, insieme ai tuoi due DON!!."
+},
+{
+"say": "Shanks con 1 DON!!, 13000",
+"moves": [
+"attach:p1-card-5",
+"attack:p1-card-5:p2-leader"
+],
+"why": "Shanks passava già. Il Leader resta a 7000 e i suoi 3000 di counter lo fermano."
+}
+],
+"k": {
+"me": {
+"leader": "OP13-002",
+"don": 2,
+"life": 3,
+"board": [
+"OP13-042",
+"P-097"
+],
+"hand": []
+},
+"foe": {
+"leader": "EB05-010",
+"don": 0,
+"life": [
+"EB05-016",
+"EB04-018"
+],
+"board": [
+"EB04-058",
+"EB04-058",
+"EB04-058"
+],
+"hand": [
+"EB05-050",
+"OP13-113"
+]
+}
+}
+},
+{
+"id": "m4",
+"kind": "prima",
+"title": "Prima usalo, poi buttalo",
+"lesson": "Un Personaggio che ha già attaccato si può mandare K.O. senza perdere niente: prima attacca, poi paga il +1000 per gli altri. E conta i counter: 5000 in mano non fermano due attacchi da 7000.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"don",
+"abilita",
+"effetto"
+],
+"options": [
+{
+"say": "Gecko Moria, 7000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"ok": 1,
+"why": "Fermarlo costa 3000. Poi il Leader lo manda K.O. e tutti gli altri salgono di 1000: Sabo a 7000, il Leader a 7000 con il DON!!."
+},
+{
+"say": "L'effetto del Leader: K.O. Moria, +1000",
+"moves": [
+"activate:mechanic-main:p1-leader"
+],
+"why": "Butti via Moria prima che abbia attaccato. Restano due attacchi e lui ha 5000 di counter."
+},
+{
+"say": "Sabo, 6000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Koby da solo lo ferma, e con i 3000 di counter che restano ferma anche Moria."
+},
+{
+"say": "Moria con 1 DON!!, 8000",
+"moves": [
+"attach:p1-card-4",
+"attack:p1-card-4:p2-leader"
+],
+"why": "Lui prende il colpo e tiene i counter: 3000 per Sabo, 2000 per il Leader. Sono proprio i 5000 che ha."
+}
+],
+"k": {
+"me": {
+"leader": "OP14-080",
+"don": 1,
+"life": 2,
+"board": [
+"PRB02-014",
+"PRB02-013"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-001",
+"don": 0,
+"life": [
+"EB05-001"
+],
+"board": [],
+"hand": [
+"PRB02-003",
+"OP14-002",
+"OP15-009",
+"OP18-011"
+]
+}
+}
+},
+{
+"id": "m5",
+"kind": "prima",
+"title": "Sabo o Leader?",
+"lesson": "Electrical Luna, come Trigger, riposa un tuo Personaggio: fai attaccare prima lui, così il Trigger arriva tardi. E a pari potenza passa chi attacca: 9000 contro 9000 basta.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"trigger",
+"don",
+"effetto"
+],
+"options": [
+{
+"say": "Sabo, 9000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"ok": 1,
+"why": "Con 4000 di counter arriva a 9000, e il pari è tuo. Poi tre DON!! e l'evento scartato portano anche il Leader a 9000."
+},
+{
+"say": "Leader con 3 DON!!, 8000",
+"moves": [
+"attach:p1-leader",
+"attach:p1-leader",
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Toglie la Vita, ma il Trigger di Electrical Luna riposa Sabo: non hai più nessuno che attacca."
+},
+{
+"say": "Sabo con 1 DON!!, 10000",
+"moves": [
+"attach:p1-card-5",
+"attack:p1-card-5:p2-leader"
+],
+"why": "Mille di troppo su Sabo, mille in meno sul Leader: 8000 contro 4000 di counter non passano."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Un counter da 2000 lo ferma. Resta solo Sabo, e servono due colpi."
+}
+],
+"k": {
+"me": {
+"leader": "OP15-002",
+"don": 3,
+"life": 3,
+"board": [
+"OP15-046"
+],
+"hand": [
+"OP15-055"
+]
+},
+"foe": {
+"leader": "EB02-010",
+"don": 0,
+"life": [
+"OP08-036"
+],
+"board": [],
+"hand": [
+"OP07-064",
+"ST18-001"
+]
+}
+}
+},
+{
+"id": "m6",
+"kind": "prima",
+"title": "Fagli usare l'effetto",
+"lesson": "Newgate può darsi +4000 una volta sola per turno. Offrigli per primo l'attacco che non ti costa DON!!, e mettili in campo quando quella difesa non c'è più.",
+"level": 3,
+"tags": [
+"quando-attacca",
+"don"
+],
+"options": [
+{
+"say": "Leader, 6000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"ok": 1,
+"why": "Per fermarlo spende l'effetto e una carta. Adesso i sei DON!! su Otama e i 7000 di Beckman bastano, nell'ordine giusto."
+},
+{
+"say": "Benn.Beckman, 7000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"why": "Usa l'effetto qui. Servono ancora un attacco da 6000 e uno da 7000, ma Leader, Otama e sei DON!! fanno 12000."
+},
+{
+"say": "Leader con 1 DON!!, 7000",
+"moves": [
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "L'effetto lo ferma comunque. Otama ora arriva solo a 5000, e un counter da 1000 basta."
+},
+{
+"say": "Otama con 6 DON!!, 6000",
+"moves": [
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attach:p1-card-4",
+"attack:p1-card-4:p2-leader"
+],
+"why": "Passa, ma l'effetto è ancora lì: lo usa su Beckman, e con due counter da 1000 ferma il Leader."
+}
+],
+"k": {
+"me": {
+"leader": "OP13-002",
+"don": 6,
+"life": 3,
+"board": [
+"OP13-043",
+"OP09-009"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP17-001",
+"don": 0,
+"life": [
+"PRB02-003"
+],
+"board": [],
+"hand": [
+"OP16-118",
+"OP17-008"
+]
+}
+}
+},
+{
+"id": "m7",
+"kind": "prima",
+"title": "Alvida spegne Sabo",
+"lesson": "Alvida, quando attacca, annulla l'effetto di un Personaggio: Sabo perde Blocker per tutto il turno. Prima togli la difesa gratis, poi fai i conti con i counter.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"effetto",
+"don"
+],
+"options": [
+{
+"say": "Alvida, 7000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"ok": 1,
+"why": "Sabo non blocca più nessuno. Se spende tre counter qui, poi è a mano vuota; se incassa, il DON!! porta Buggy a 8000."
+},
+{
+"say": "Alvida con 1 DON!!, 8000",
+"moves": [
+"attach:p1-card-4",
+"attack:p1-card-4:p2-leader"
+],
+"why": "Incassa e tiene 4000 di counter: 1000 per il Leader, 3000 per Buggy. Con il DON!! ancora da usare gliene servivano 5000."
+},
+{
+"say": "Buggy, 7000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Sabo blocca, e i due attacchi che restano devono passare tutti e due."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Sabo blocca, e i counter bastano per uno degli altri due attacchi."
+}
+],
+"k": {
+"me": {
+"leader": "OP09-042",
+"don": 1,
+"life": 2,
+"board": [
+"OP12-049",
+"EB05-021"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP12-081",
+"don": 0,
+"life": [
+"OP12-119"
+],
+"board": [
+"OP12-100"
+],
+"hand": [
+"OP12-085",
+"OP12-089",
+"OP12-089"
+]
+}
+}
+},
+{
+"id": "m8",
+"kind": "prima",
+"title": "Offri il più piccolo",
+"lesson": "Robin può fermare un attacco solo: offrile il Leader, che con questi DON!! vale 5000. Quando lei non c'è più, i tre DON!! fanno di Shanks un attacco vero.",
+"level": 3,
+"tags": [
+"don"
+],
+"options": [
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"ok": 1,
+"why": "Se Robin lo ferma, Shanks con tre DON!! passa a mano vuota, poi Oden a 6000 e Zoro a 9000."
+},
+{
+"say": "Roronoa Zoro, 9000",
+"moves": [
+"attack:p1-card-6:p2-leader"
+],
+"why": "Passa, ma spreca il tuo attacco più grosso: con 3000 di counter ferma due dei tre che restano."
+},
+{
+"say": "Kouzuki Oden, 6000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"why": "Lo ferma Robin. Il Leader passa, ma poi Shanks a 5000 trova il counter arrivato dalla Vita."
+},
+{
+"say": "Leader con 1 DON!!, 6000",
+"moves": [
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Robin lo ferma lo stesso, e senza quel DON!! Shanks resta a 4000."
+}
+],
+"k": {
+"me": {
+"leader": "OP13-003",
+"don": 3,
+"life": 3,
+"board": [
+"OP13-065",
+"OP13-063",
+"EB04-007"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP15-098",
+"don": 0,
+"life": [
+"OP05-106",
+"OP15-114"
+],
+"board": [
+"OP15-119",
+"OP15-119",
+"OP15-119"
+],
+"hand": [
+"ST29-009"
+]
+}
+}
+},
+{
+"id": "m9",
+"kind": "prima",
+"title": "Bonney si indurisce",
+"lesson": "Con 1 Vita o meno il Leader Bonney prende +2000 nel tuo turno. Il primo colpo costa poco, gli altri no: usa lì l'attacco più piccolo che passa.",
+"level": 3,
+"tags": [
+"don",
+"quando-attacca",
+"trigger"
+],
+"options": [
+{
+"say": "Baby 5, 6000",
+"moves": [
+"attack:p1-card-4:p2-leader"
+],
+"ok": 1,
+"why": "1000 di counter non bastano. Poi il Leader con cinque DON!! arriva a 10000 e Roger chiude a 13000."
+},
+{
+"say": "Gol.D.Roger, 13000",
+"moves": [
+"attack:p1-card-5:p2-leader"
+],
+"why": "Il colpo più grosso sulla Vita che costa meno. Ora Bonney vale 7000, e Leader, Baby 5 e cinque DON!! non passano tutti e due."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Un counter da 1000 lo ferma. Restano due attacchi e servono tre colpi."
+},
+{
+"say": "Baby 5 con 1 DON!!, 7000",
+"moves": [
+"attach:p1-card-4",
+"attack:p1-card-4:p2-leader"
+],
+"why": "Non serviva: il Leader si ferma a 9000, e tra effetto e counter lui arriva a 10000."
+}
+],
+"k": {
+"me": {
+"leader": "OP17-001",
+"don": 5,
+"life": 3,
+"board": [
+"EB05-004",
+"OP09-118"
+],
+"hand": []
+},
+"foe": {
+"leader": "EB04-001",
+"don": 0,
+"life": [
+"EB05-057",
+"OP17-114"
+],
+"board": [],
+"hand": [
+"EB04-002"
+]
+}
+}
+},
+{
+"id": "m10",
+"kind": "prima",
+"title": "Due DON!! da uno",
+"lesson": "Luffy paga un DON!! e ne aggiunge uno attivo: in campo diventano due, quelli che Mamaragan deve restituire per riposare Sanji. Poi hai due attacchi contro una mano vuota.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto"
+],
+"options": [
+{
+"say": "L'effetto di Monkey.D.Luffy",
+"moves": [
+"activate:mechanic-main:p1-card-3"
+],
+"ok": 1,
+"why": "Da un DON!! ne fai due. Con Mamaragan riposi Sanji, che era l'unica difesa."
+},
+{
+"say": "Mamaragan",
+"moves": [
+"activate:mechanic-event:p1-card-1"
+],
+"why": "Deve restituire due DON!! e tu ne hai uno: l'effetto non parte e Sanji resta attivo."
+},
+{
+"say": "Monkey.D.Luffy, 12000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Sanji blocca. Resta il Leader, e servono due colpi."
+},
+{
+"say": "Leader, 6000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Sanji blocca. Resta Luffy, e servono due colpi."
+}
+],
+"k": {
+"me": {
+"leader": "ST10-002",
+"don": 1,
+"life": 1,
+"board": [
+"OP05-119"
+],
+"hand": [
+"OP15-078"
+]
+},
+"foe": {
+"leader": "OP11-041",
+"don": 0,
+"life": [
+"EB03-053"
+],
+"board": [
+"OP15-047"
+],
+"hand": []
+}
+}
+},
+{
+"id": "m11",
+"kind": "prima",
+"title": "Una difesa per volta",
+"lesson": "Il primo attacco serve a fargli spendere qualcosa. Se blocca, il Leader con tre DON!! arriva a 8000 e 3000 di counter non bastano. Se usa i counter, un Blocker non ferma due attacchi.",
+"level": 4,
+"tags": [
+"quando-attacca",
+"effetto",
+"blocker",
+"don"
+],
+"options": [
+{
+"say": "Vergo, 7000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"ok": 1,
+"why": "Fermarlo gli costa il Blocker oppure tutti e due i counter. Solo dopo decidi dove mettere i tre DON!!."
+},
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"why": "Lo ferma con il counter da 1000. Blocker e counter da 2000 restano per gli altri due."
+},
+{
+"say": "Leader con 3 DON!!, 8000",
+"moves": [
+"attach:p1-leader",
+"attach:p1-leader",
+"attach:p1-leader",
+"attack:p1-leader:p2-leader"
+],
+"why": "Fukurou blocca. Vergo a 7000 trova 3000 di counter, e Dellinger resta a 2000."
+},
+{
+"say": "Vergo con 1 DON!!, 8000",
+"moves": [
+"attach:p1-card-3",
+"attack:p1-card-3:p2-leader"
+],
+"why": "Fukurou blocca comunque, e ora il Leader arriva solo a 7000: i 3000 di counter lo fermano."
+}
+],
+"k": {
+"me": {
+"leader": "OP14-060",
+"don": 3,
+"life": 1,
+"board": [
+"OP14-067",
+"OP14-061"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP18-079",
+"don": 3,
+"life": [],
+"board": [
+"OP18-109"
+],
+"hand": [
+"OP18-110",
+"OP18-105"
+]
+}
+}
+},
+{
+"id": "m12",
+"kind": "prima",
+"title": "Un danno sprecato",
+"lesson": "Double Attack contro una Vita sola toglie quella e basta. Chaka & Pell va per ultimo: prima il Leader e Koza, che con tre DON!! costringono lui a usare Blocker e counter.",
+"level": 4,
+"tags": [
+"quando-attacca",
+"don",
+"blocker",
+"evento"
+],
+"options": [
+{
+"say": "Leader, 5000",
+"moves": [
+"attack:p1-leader:p2-leader"
+],
+"ok": 1,
+"why": "Se passa, Koza con tre DON!! arriva a 8000: può solo bloccarlo, e Chaka & Pell a 9000 supera il counter da 3000."
+},
+{
+"say": "Chaka & Pell, 9000",
+"moves": [
+"attack:p1-card-3:p2-leader"
+],
+"why": "Toglie solo l'ultima Vita. Restano due attacchi contro due difese: il counter da 3000 per uno, il Blocker per l'altro."
+},
+{
+"say": "Koza con 3 DON!!, 8000",
+"moves": [
+"attach:p1-card-2",
+"attach:p1-card-2",
+"attach:p1-card-2",
+"attack:p1-card-2:p2-leader"
+],
+"why": "Nami lo blocca. Il Leader lo ferma il counter, e Chaka & Pell toglie solo la Vita."
+},
+{
+"say": "L'effetto del Leader",
+"moves": [
+"activate:mechanic-main:p1-leader"
+],
+"why": "Il Leader si riposa per pagarlo: perdi un attacco, e Nami può ancora bloccare."
+}
+],
+"k": {
+"me": {
+"leader": "EB03-001",
+"don": 3,
+"life": 1,
+"board": [
+"OP18-006",
+"EB04-023"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-001",
+"don": 0,
+"life": [
+"OP12-037"
+],
+"board": [
+"OP14-031",
+"ST21-003"
+],
+"hand": [
+"OP04-016"
+]
+}
+}
+},
+{
+"id": "l1",
+"kind": "linea",
+"title": "Tre Blocker, zero counter",
+"lesson": "Contro una mano vuota basta un attacco che nessuno può bloccare. L'evento lo dà al Leader, che da solo sarebbe finito contro un muro.",
+"level": 1,
+"tags": [
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP14-041",
+"don": 2,
+"life": 3,
+"board": [
+"EB05-057"
+],
+"hand": [
+"OP07-057"
+]
+},
+"foe": {
+"leader": "OP14-079",
+"don": 0,
+"life": [],
+"board": [
+"OP14-094",
+"OP14-094",
+"OP14-094"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l2",
+"kind": "linea",
+"title": "Tutti a settemila",
+"lesson": "Due counter da 1000 fermano un attacco fino a 6000. A 7000 ogni attacco passa: due DON!! al Leader, uno a Zoro & Sogeking, due a Robin, e il Blocker ne prende uno solo.",
+"level": 1,
+"tags": [
+"don",
+"quando-attacca",
+"blocker"
+],
+"k": {
+"me": {
+"leader": "OP13-001",
+"don": 5,
+"life": 3,
+"board": [
+"OP18-027",
+"OP18-031"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP16-060",
+"don": 0,
+"life": [
+"OP16-073"
+],
+"board": [
+"OP16-070"
+],
+"hand": [
+"OP16-075",
+"OP16-075"
+]
+}
+}
+},
+{
+"id": "l3",
+"kind": "linea",
+"title": "Una carta sola",
+"lesson": "Ha un Blocker e una carta in mano. Riposato il Blocker con l'evento, quella carta ferma un attacco e tu ne hai due.",
+"level": 1,
+"tags": [
+"abilita",
+"effetto",
+"quando-attacca",
+"evento"
+],
+"k": {
+"me": {
+"leader": "OP18-021",
+"don": 2,
+"life": 1,
+"board": [
+"PRB02-005"
+],
+"hand": [
+"OP15-078"
+]
+},
+"foe": {
+"leader": "OP17-039",
+"don": 3,
+"life": [],
+"board": [
+"OP17-046",
+"OP17-048z"
+],
+"hand": [
+"OP17-055"
+]
+}
+}
+},
+{
+"id": "l4",
+"kind": "linea",
+"title": "Dal più basso al più alto",
+"lesson": "Dopo ogni Vita i suoi counter crescono, quindi crescono anche i tuoi attacchi: 7000, 9000, 10000. I due DON!! servono al Leader per aprire.",
+"level": 1,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca",
+"trigger"
+],
+"k": {
+"me": {
+"leader": "EB04-001",
+"don": 2,
+"life": 3,
+"board": [
+"EB04-007",
+"OP13-108"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-079",
+"don": 1,
+"life": [
+"OP13-084",
+"OP13-096"
+],
+"board": [],
+"hand": [
+"PRB02-014"
+]
+}
+}
+},
+{
+"id": "l5",
+"kind": "linea",
+"title": "Luffy corre",
+"lesson": "Con 6 o più DON!! in campo questo Luffy ha Rush: tre attacchi da almeno 7000. Il counter da 2000 non ne ferma nessuno, il Blocker ne ferma uno.",
+"level": 2,
+"tags": [
+"gioca",
+"don",
+"blocker",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-098",
+"don": 7,
+"life": 2,
+"board": [
+"EB03-055"
+],
+"hand": [
+"OP15-119"
+]
+},
+"foe": {
+"leader": "OP16-079",
+"don": 0,
+"life": [
+"OP16-097"
+],
+"board": [
+"OP16-088"
+],
+"hand": [
+"OP16-084"
+]
+}
+}
+},
+{
+"id": "l6",
+"kind": "linea",
+"title": "Kuina apre la porta",
+"lesson": "Kuina si riposa e riposa Yamato, l'unico Blocker. Poi due colpi su tre: i DON!! vanno per ultimi, su Kawamatsu, quando sai quanti counter ha speso.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP12-020",
+"don": 2,
+"life": 1,
+"board": [
+"OP17-022",
+"OP12-023",
+"OP12-026"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP08-058",
+"don": 0,
+"life": [
+"OP17-112"
+],
+"board": [
+"OP17-074"
+],
+"hand": [
+"OP17-109",
+"OP17-114",
+"OP17-103",
+"OP17-103"
+]
+}
+}
+},
+{
+"id": "l7",
+"kind": "linea",
+"title": "Una Vita senza attaccare",
+"lesson": "Due attaccanti e due Vite: da soli non bastano. L'evento toglie la prima Vita senza attaccare, e i DON!! rimasti portano il Leader a 7000, oltre il counter da 2000.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca",
+"trigger"
+],
+"k": {
+"me": {
+"leader": "OP16-080",
+"don": 10,
+"life": 3,
+"board": [
+"OP16-108"
+],
+"hand": [
+"OP16-116"
+]
+},
+"foe": {
+"leader": "OP09-042",
+"don": 2,
+"life": [
+"OP17-054",
+"OP09-057"
+],
+"board": [],
+"hand": [
+"ST25-005"
+]
+}
+}
+},
+{
+"id": "l8",
+"kind": "linea",
+"title": "Fai la somma",
+"lesson": "Ha 3000 di counter in mano, 4000 dopo la Vita: servono 8000 e poi 9000. Koala si sacrifica per dare +2000 al Leader, e i tre DON!! coprono esattamente il resto.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP14-040",
+"don": 3,
+"life": 3,
+"board": [
+"OP08-047",
+"OP14-046"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-041",
+"don": 0,
+"life": [
+"EB04-058"
+],
+"board": [],
+"hand": [
+"OP16-113",
+"OP17-109",
+"OP14-103"
+]
+}
+}
+},
+{
+"id": "l9",
+"kind": "linea",
+"title": "L'evento vale mille",
+"lesson": "Giocato, qui l'evento non serve. Scartato con l'effetto di Lucy vale +1000: con due DON!! il Leader arriva a 8000, oltre i suoi 3000 di counter, e Sabo chiude a 10000.",
+"level": 2,
+"tags": [
+"don",
+"quando-attacca",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-002",
+"don": 3,
+"life": 3,
+"board": [
+"OP15-046"
+],
+"hand": [
+"OP15-021"
+]
+},
+"foe": {
+"leader": "OP09-042",
+"don": 3,
+"life": [
+"OP12-049"
+],
+"board": [
+"ST25-002",
+"ST25-002"
+],
+"hand": [
+"OP12-049",
+"ST25-004"
+]
+}
+}
+},
+{
+"id": "l10",
+"kind": "linea",
+"title": "Grazie, Jabra",
+"lesson": "Un suo Personaggio da 7000 o più accende la seconda parte dell'evento. Leader e Sanji arrivano tutti e due a 8000: Fukurou ne blocca uno, 3000 di counter non fermano l'altro.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"blocker"
+],
+"k": {
+"me": {
+"leader": "OP12-001",
+"don": 3,
+"life": 2,
+"board": [
+"OP10-005"
+],
+"hand": [
+"OP06-018"
+]
+},
+"foe": {
+"leader": "OP18-079",
+"don": 3,
+"life": [],
+"board": [
+"OP18-109",
+"OP18-103z"
+],
+"hand": [
+"OP13-113",
+"OP18-100",
+"OP17-109"
+]
+}
+}
+},
+{
+"id": "l11",
+"kind": "linea",
+"title": "Mr.3 non costa niente",
+"lesson": "Mr.3 riposa il Blocker e, con solo Impel Down in campo, il Leader ti ridà i due DON!! appena spesi. Un attacco lo ferma, due no.",
+"level": 2,
+"tags": [
+"gioca",
+"effetto",
+"abilita",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP16-022",
+"don": 2,
+"life": 3,
+"board": [
+"OP16-042",
+"OP16-032"
+],
+"hand": [
+"OP16-037"
+]
+},
+"foe": {
+"leader": "OP14-080",
+"don": 0,
+"life": [
+"OP06-091"
+],
+"board": [
+"EB04-058"
+],
+"hand": [
+"EB04-058",
+"OP14-111",
+"OP15-084"
+]
+}
+}
+},
+{
+"id": "l12",
+"kind": "linea",
+"title": "Nove, nove, dieci",
+"lesson": "Ha 4000 di counter in mano, e la seconda Vita gliene porta altri 1000: servono 9000, 9000 e 10000. Zoro c'è già, quattro DON!! portano lì il Leader, Luffy chiude.",
+"level": 2,
+"tags": [
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP13-001",
+"don": 4,
+"life": 3,
+"board": [
+"OP18-118",
+"EB04-007"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP17-079",
+"don": 0,
+"life": [
+"OP17-097",
+"OP05-091"
+],
+"board": [],
+"hand": [
+"OP17-082",
+"OP17-095",
+"OP17-091"
+]
+}
+}
+},
+{
+"id": "l13",
+"kind": "linea",
+"title": "Tre volte cinquemila",
+"lesson": "Nojiko ferma un attacco e Gloriosa può assorbire un danno: il terzo colpo vince. I DON!! bastano giusti: uno a Pudding, due a Katakuri, nessuno al Leader.",
+"level": 2,
+"tags": [
+"quando-attacca",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP08-058",
+"don": 3,
+"life": 2,
+"board": [
+"OP17-109",
+"OP08-062"
+],
+"hand": []
+},
+"foe": {
+"leader": "EB05-010",
+"don": 0,
+"life": [],
+"board": [
+"EB05-052z"
+],
+"hand": [
+"EB05-057"
+]
+}
+}
+},
+{
+"id": "l14",
+"kind": "linea",
+"title": "L'evento per la fine",
+"lesson": "La seconda Vita è un counter da 1000. Il Leader arriva a 6000 scartando l'evento, quindi attacca per ultimo; i due DON!! portano Koala a 5000.",
+"level": 2,
+"tags": [
+"don",
+"trigger",
+"quando-attacca",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-002",
+"don": 2,
+"life": 1,
+"board": [
+"OP05-006",
+"OP10-049"
+],
+"hand": [
+"OP10-059"
+]
+},
+"foe": {
+"leader": "OP13-079",
+"don": 0,
+"life": [
+"OP13-096",
+"OP13-080"
+],
+"board": [
+"OP13-091",
+"OP13-091",
+"OP13-091",
+"OP13-089"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l15",
+"kind": "linea",
+"title": "Via i due Law",
+"lesson": "Con 1 Vita o meno i due Trafalgar Law diventano Blocker. L'evento li riposa tutti e due insieme, e restano due attacchi contro una mano vuota.",
+"level": 2,
+"tags": [
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP13-001",
+"don": 5,
+"life": 2,
+"board": [
+"OP18-118"
+],
+"hand": [
+"OP12-037"
+]
+},
+"foe": {
+"leader": "OP17-020",
+"don": 0,
+"life": [
+"OP07-022"
+],
+"board": [
+"OP13-031",
+"OP13-031"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l16",
+"kind": "linea",
+"title": "Può deviarne uno",
+"lesson": "Il suo Leader devia un attacco solo, e in mano ha un counter da 2000. Con due DON!! al tuo Leader ogni attacco vale almeno 7000: uno lo devia, gli altri due passano.",
+"level": 2,
+"tags": [
+"don",
+"quando-attacca",
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP14-060",
+"don": 2,
+"life": 1,
+"board": [
+"OP17-063",
+"OP14-061"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-060",
+"don": 2,
+"life": [
+"OP10-071"
+],
+"board": [
+"OP14-069"
+],
+"hand": [
+"OP10-076"
+]
+}
+}
+},
+{
+"id": "l17",
+"kind": "linea",
+"title": "Il Blocker deve scegliere",
+"lesson": "Ha un Blocker, un counter da 1000 e una Vita. Se Leader e Fukurou arrivano a 6000, il counter non serve più a niente, e il Blocker ferma un attacco su tre.",
+"level": 2,
+"tags": [
+"don",
+"quando-attacca",
+"blocker",
+"trigger"
+],
+"k": {
+"me": {
+"leader": "OP18-079",
+"don": 3,
+"life": 2,
+"board": [
+"OP18-103",
+"OP18-109"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP14-080",
+"don": 0,
+"life": [
+"OP07-096"
+],
+"board": [
+"OP14-109"
+],
+"hand": [
+"OP14-110"
+]
+}
+}
+},
+{
+"id": "l18",
+"kind": "linea",
+"title": "Sabo lavora tre volte",
+"lesson": "Sabo attacca, torna in mano e finisce negli scarti per dare Rush a Kyros. Kyros entra con l'effetto del Leader, gratis: i quattro DON!! lo portano a 9000.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP15-039",
+"don": 4,
+"life": 3,
+"board": [
+"OP15-046"
+],
+"hand": [
+"OP15-042"
+]
+},
+"foe": {
+"leader": "ST10-002",
+"don": 0,
+"life": [
+"ST21-003"
+],
+"board": [],
+"hand": [
+"EB04-002"
+]
+}
+}
+},
+{
+"id": "l19",
+"kind": "linea",
+"title": "DON!! riciclati",
+"lesson": "I DON!! spesi per l'evento restano riposati, e Yamato li passa a Smoothie, che sale a 6000. Tolto il Blocker sono tre attacchi contro un counter solo.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP06-022",
+"don": 5,
+"life": 3,
+"board": [
+"EB04-058",
+"OP17-106"
+],
+"hand": [
+"OP13-117"
+]
+},
+"foe": {
+"leader": "OP14-001",
+"don": 0,
+"life": [
+"EB05-001"
+],
+"board": [
+"PRB02-003"
+],
+"hand": [
+"OP17-016"
+]
+}
+}
+},
+{
+"id": "l20",
+"kind": "linea",
+"title": "Due volte ottomila",
+"lesson": "Ha un Blocker e un evento che vale +3000. Servono due attacchi da 8000: il Blocker ne ferma uno, l'evento non basta per l'altro. Il +3000 va a Sanji, che parte più in basso.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"blocker",
+"evento"
+],
+"k": {
+"me": {
+"leader": "ST30-001",
+"don": 6,
+"life": 1,
+"board": [
+"ST31-001"
+],
+"hand": [
+"OP06-018"
+]
+},
+"foe": {
+"leader": "OP13-001",
+"don": 3,
+"life": [],
+"board": [
+"OP14-031"
+],
+"hand": [
+"OP01-016",
+"OP04-016"
+]
+}
+}
+},
+{
+"id": "l21",
+"kind": "linea",
+"title": "Da zero a due DON!!",
+"lesson": "Con 0 DON!! in campo il Leader ne aggiunge uno attivo. Dallo a Zoro-Juurou: arriva a 5000 e, attaccando, te ne porta un altro, giusto quello che manda il Leader a 7000.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "ST10-002",
+"don": 0,
+"life": 1,
+"board": [
+"OP05-067",
+"EB04-007"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP15-001",
+"don": 2,
+"life": [
+"OP15-028",
+"OP15-023"
+],
+"board": [
+"OP15-008"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l22",
+"kind": "linea",
+"title": "Devon copia Marco",
+"lesson": "Catarina Devon, quando attacca, prende la potenza base di un suo Personaggio: con Marco passa da 3000 a 8000. Quattro attacchi, servono tre colpi: prima i più piccoli.",
+"level": 3,
+"tags": [
+"quando-attacca",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP16-080",
+"don": 0,
+"life": 2,
+"board": [
+"EB05-052",
+"OP16-104",
+"OP14-112"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP16-001",
+"don": 2,
+"life": [
+"OP16-118",
+"OP17-005"
+],
+"board": [
+"OP16-014z"
+],
+"hand": [
+"OP13-016",
+"OP16-118"
+]
+}
+}
+},
+{
+"id": "l23",
+"kind": "linea",
+"title": "Zeus toglie Buggy",
+"lesson": "Quando attacchi, Buggy può dare Blocker a un Prigioniero. Zeus lo manda K.O. in cambio di una tua Vita; poi due colpi su tre, e 3000 di counter non bastano a fermarne due.",
+"level": 3,
+"tags": [
+"gioca",
+"effetto",
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP14-080",
+"don": 4,
+"life": 2,
+"board": [
+"OP14-112",
+"EB04-058"
+],
+"hand": [
+"OP11-106"
+]
+},
+"foe": {
+"leader": "OP16-022",
+"don": 2,
+"life": [
+"OP16-032"
+],
+"board": [
+"OP16-048",
+"ST30-012",
+"OP16-042"
+],
+"hand": [
+"OP16-054",
+"OP16-027"
+]
+}
+}
+},
+{
+"id": "l24",
+"kind": "linea",
+"title": "Gli Stage sono counter",
+"lesson": "Con il Leader Franky ogni Stage in mano vale 3000 di counter. Linlin a 8000 gli costa due carte; con 1000 rimasti, due attacchi da 6000 passano tutti e due.",
+"level": 3,
+"tags": [
+"don",
+"quando-attacca",
+"evento"
+],
+"k": {
+"me": {
+"leader": "OP17-039",
+"don": 6,
+"life": 3,
+"board": [
+"OP17-050",
+"OP17-049"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP18-021",
+"don": 1,
+"life": [
+"OP09-078"
+],
+"board": [],
+"hand": [
+"OP18-061",
+"OP18-076",
+"EB02-017"
+]
+}
+}
+},
+{
+"id": "l25",
+"kind": "linea",
+"title": "Yamato ne toglie due",
+"lesson": "Otama paga una Vita per dare +3000: sul Leader, che ha Double Attack, vale due danni in un colpo. A 8000 il counter da 2000 non basta, e i due DON!! portano Borsalino a 8000.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP06-022",
+"don": 2,
+"life": 1,
+"board": [
+"EB04-058",
+"PRB02-016"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-079",
+"don": 0,
+"life": [
+"OP18-084",
+"OP13-087"
+],
+"board": [
+"OP13-089",
+"OP13-091",
+"OP13-089"
+],
+"hand": [
+"OP18-093"
+]
+}
+}
+},
+{
+"id": "l26",
+"kind": "linea",
+"title": "Quattro su quattro",
+"lesson": "È a mano vuota e la prima Vita non ha counter: i primi due attacchi possono essere piccoli. Dalla seconda arriva un counter da 2000, quindi gli ultimi due valgono almeno 7000.",
+"level": 3,
+"tags": [
+"don",
+"quando-attacca",
+"trigger"
+],
+"k": {
+"me": {
+"leader": "OP13-002",
+"don": 4,
+"life": 1,
+"board": [
+"EB04-007",
+"OP17-016",
+"PRB02-008"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP09-042",
+"don": 0,
+"life": [
+"OP09-051",
+"ST25-005",
+"OP09-057"
+],
+"board": [],
+"hand": []
+}
+}
+},
+{
+"id": "l27",
+"kind": "linea",
+"title": "Un DON!! che vale doppio",
+"lesson": "L'evento mette un DON!! sul Leader e in più dà +1000 a Karoo: tutti e due arrivano dove serve. Gli altri due vanno a Brook, e i tuoi attacchi buoni diventano tre.",
+"level": 3,
+"tags": [
+"abilita",
+"effetto",
+"don"
+],
+"k": {
+"me": {
+"leader": "OP12-001",
+"don": 3,
+"life": 2,
+"board": [
+"OP18-004",
+"ST01-011"
+],
+"hand": [
+"OP12-019"
+]
+},
+"foe": {
+"leader": "OP15-039",
+"don": 0,
+"life": [
+"OP15-053"
+],
+"board": [],
+"hand": [
+"OP15-040"
+]
+}
+}
+},
+{
+"id": "l28",
+"kind": "linea",
+"title": "Chi rischia attacca prima",
+"lesson": "Il Trigger della sua Vita manda K.O. un Personaggio di costo 5 o meno. Bartolomeo attacca per primo: quando il Trigger arriva, ha già fatto il suo.",
+"level": 3,
+"tags": [
+"don",
+"quando-attacca",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-002",
+"don": 2,
+"life": 3,
+"board": [
+"OP15-014",
+"OP15-046"
+],
+"hand": [
+"OP10-059"
+]
+},
+"foe": {
+"leader": "OP16-080",
+"don": 3,
+"life": [
+"OP16-119"
+],
+"board": [
+"OP16-104"
+],
+"hand": [
+"OP16-110",
+"OP16-110"
+]
+}
+}
+},
+{
+"id": "l29",
+"kind": "linea",
+"title": "Orlumbus, andata e ritorno",
+"lesson": "Orlumbus attacca, torna in mano con l'effetto del Leader e rientra attivo. Mettendo Rebecca in fondo al mazzo prende Rush e attacca di nuovo.",
+"level": 3,
+"tags": [
+"don",
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-039",
+"don": 3,
+"life": 2,
+"board": [
+"OP15-053",
+"OP15-041"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP09-042",
+"don": 0,
+"life": [
+"EB05-021"
+],
+"board": [
+"EB05-021z",
+"OP09-048z",
+"EB05-021z"
+],
+"hand": []
+}
+}
+},
+{
+"id": "l30",
+"kind": "linea",
+"title": "King porta un DON!!",
+"lesson": "Devono passare tutti e tre gli attacchi, e ti manca un DON!!: lo aggiunge King. Queen, che ha Banish, va sulla seconda Vita: è un counter da 2000 che lui non vedrà mai.",
+"level": 4,
+"tags": [
+"abilita",
+"effetto",
+"don",
+"quando-attacca",
+"evento"
+],
+"k": {
+"me": {
+"leader": "OP17-058",
+"don": 2,
+"life": 3,
+"board": [
+"EB04-031",
+"OP17-065"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-079",
+"don": 2,
+"life": [
+"OP13-089",
+"OP13-084"
+],
+"board": [
+"OP13-091"
+],
+"hand": [
+"OP11-097",
+"OP13-080"
+]
+}
+}
+},
+{
+"id": "l31",
+"kind": "linea",
+"title": "Chopper va due volte",
+"lesson": "La prima volta che attacca, Chopper torna attivo: gli attacchi sono quattro, non tre. Il Leader apre senza DON!!, e solo dopo la risposta decidi a chi vanno i tre DON!!.",
+"level": 4,
+"tags": [
+"evento",
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP12-020",
+"don": 3,
+"life": 2,
+"board": [
+"OP12-034",
+"OP18-029"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP15-098",
+"don": 3,
+"life": [
+"OP12-099"
+],
+"board": [
+"OP15-119",
+"OP15-119"
+],
+"hand": [
+"OP15-116",
+"OP15-116"
+]
+}
+}
+},
+{
+"id": "l32",
+"kind": "linea",
+"title": "Otto DON!!, tre attacchi",
+"lesson": "Il Leader a 8000 lo mette davanti a una scelta: tutta la mano, o la Vita. Gli altri cinque DON!! si dividono solo dopo aver visto che cosa ha scelto.",
+"level": 4,
+"tags": [
+"don",
+"quando-attacca"
+],
+"k": {
+"me": {
+"leader": "OP12-020",
+"don": 8,
+"life": 1,
+"board": [
+"OP12-026",
+"EB01-012"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-079",
+"don": 1,
+"life": [
+"OP18-088"
+],
+"board": [
+"OP13-091",
+"OP13-091"
+],
+"hand": [
+"OP13-091",
+"OP18-083",
+"OP18-093"
+]
+}
+}
+},
+{
+"id": "l33",
+"kind": "linea",
+"title": "Gli stessi due DON!!",
+"lesson": "Boa Hancock attacca con due DON!!, poi si sacrifica e li passa a Kid & Killer: gli stessi DON!! contano in due attacchi.",
+"level": 4,
+"tags": [
+"gioca",
+"don",
+"quando-attacca",
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP12-001",
+"don": 6,
+"life": 2,
+"board": [
+"OP12-014"
+],
+"hand": [
+"EB01-003"
+]
+},
+"foe": {
+"leader": "OP17-001",
+"don": 0,
+"life": [
+"OP17-009"
+],
+"board": [],
+"hand": [
+"OP17-015"
+]
+}
+}
+},
+{
+"id": "l34",
+"kind": "linea",
+"title": "Kyros, secondo giro",
+"lesson": "Kyros attacca, torna in mano e rientra con l'effetto di Rebecca. Per avere Rush deve scartare una carta: la pesca Mr.3, sacrificandosi.",
+"level": 4,
+"tags": [
+"don",
+"quando-attacca",
+"blocker",
+"abilita",
+"effetto"
+],
+"k": {
+"me": {
+"leader": "OP15-039",
+"don": 3,
+"life": 3,
+"board": [
+"OP15-042",
+"OP16-056"
+],
+"hand": []
+},
+"foe": {
+"leader": "OP13-002",
+"don": 3,
+"life": [],
+"board": [
+"OP13-042"
+],
+"hand": [
+"OP13-016"
+]
+}
+}
+},
+{
+"id": "b1",
+"kind": "bot",
+"title": "Nakama contro Kaido",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 4 volte su 4.",
+"lesson": "Il bot l'ha vinta 4 volte su 4 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 1,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP13-004",
+"cards": {
+"OP17-084": 2,
+"OP17-086": 3,
+"OP17-080": 4,
+"OP17-082": 4,
+"OP17-083": 2,
+"OP17-087": 4,
+"OP17-095": 4,
+"EB05-047": 3,
+"OP17-089": 4,
+"OP15-088": 3,
+"OP17-119": 3,
+"OP17-093": 3,
+"OP01-016": 1,
+"OP13-007": 2,
+"ST01-011": 2,
+"EB04-007": 1,
+"OP17-096": 1,
+"OP17-098": 1,
+"OP04-016": 2,
+"ST21-017": 1
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP17-058",
+"cards": {
+"EB04-030": 1,
+"EB04-031": 4,
+"EB04-032": 4,
+"OP07-076": 4,
+"OP07-077": 3,
+"OP08-074": 3,
+"OP13-076": 2,
+"OP15-078": 4,
+"OP17-061": 4,
+"OP17-062": 4,
+"OP17-063": 2,
+"OP17-065": 2,
+"OP17-073": 4,
+"OP17-074": 4,
+"OP17-077": 2,
+"ST34-004": 3
+}
+},
+"seed": "bot-qua-0-1-1",
+"startingPlayer": "p2"
+},
+"actions": [
+"r0:mulligan:mulligan",
+"r1:mulligan:keep",
+"r2:attach:p2-leader",
+"r3:pass",
+"r4:play:2:p1-card-9",
+"r5:effect:p1-card-17",
+"r6:pass",
+"r7:attack:p2-leader:p1-leader",
+"r8:effect:skip",
+"r9:pass-block",
+"r10:pass-counter",
+"r11:pass",
+"r12:play:2:p1-card-28",
+"r13:effect:p1-card-10",
+"r14:pass",
+"r15:attach:p2-leader",
+"r16:attach:p2-leader",
+"r17:attack:p2-leader:p1-leader",
+"r18:effect:skip",
+"r19:pass-block",
+"r20:pass-counter",
+"r21:pass",
+"r22:attach:p1-leader",
+"r23:attack:p1-card-28:p2-leader",
+"r24:effect:skip",
+"r25:pass-block",
+"r26:pass-counter",
+"r27:attack:p1-leader:p2-leader",
+"r28:effect:skip",
+"r29:pass-block",
+"r30:pass-counter",
+"r31:play:6:p1-card-7",
+"r32:effect:p1-card-16",
+"r33:play:3:p1-card-21",
+"r34:attach:p1-card-9",
+"r35:attack:p1-card-9:p2-leader",
+"r36:effect:skip",
+"r37:pass-block",
+"r38:counter-event:p2-card-25",
+"r39:effect:p2-leader",
+"r40:counter:p2-card-18",
+"r41:pass-counter",
+"r42:pass",
+"r43:play:8:p2-card-2",
+"r44:activate:mechanic-main:p2-card-2",
+"r45:effect:don-1",
+"r46:effect:don-1",
+"r47:attach:p2-leader",
+"r48:attack:p2-leader:p1-card-9",
+"r49:effect:apply",
+"r50:effect:return-don:rested",
+"r51:effect:p1-card-9",
+"r52:pass-block",
+"r53:pass-counter",
+"r54:pass"
+],
+"won": 4,
+"of": 4
+},
+{
+"id": "b4",
+"kind": "bot",
+"title": "Evasione da Impel Down",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 4 volte su 4.",
+"lesson": "Il bot l'ha vinta 4 volte su 4 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 1,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP16-022",
+"cards": {
+"OP16-034": 4,
+"OP16-054": 4,
+"OP16-055": 4,
+"ST30-014": 2,
+"OP16-027": 1,
+"OP16-045": 4,
+"OP16-056": 4,
+"OP16-026": 3,
+"OP16-048": 4,
+"OP16-042": 8,
+"OP15-032": 1,
+"OP16-032": 3,
+"OP12-057": 1,
+"OP16-038": 2,
+"OP12-037": 1,
+"OP13-040": 1,
+"OP11-061": 1,
+"OP06-058": 2
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP06-022",
+"cards": {
+"EB04-058": 2,
+"EB05-019": 2,
+"OP06-035": 2,
+"OP06-101": 2,
+"OP06-104": 3,
+"OP06-106": 3,
+"OP06-107": 2,
+"OP06-115": 2,
+"OP06-118": 1,
+"OP12-037": 2,
+"OP12-119": 2,
+"OP13-104": 2,
+"OP14-024": 2,
+"OP14-026": 2,
+"OP14-108": 2,
+"OP15-113": 2,
+"OP16-119": 2,
+"OP17-022": 1,
+"ST12-003": 3,
+"ST28-002": 2,
+"ST28-003": 3,
+"ST28-005": 4,
+"ST32-002": 2
+}
+},
+"seed": "bot-qua-3-0-0",
+"startingPlayer": "p1"
+},
+"actions": [
+"r0:mulligan:mulligan",
+"r1:mulligan:keep",
+"r2:pass",
+"r3:play:3:p2-card-45",
+"r4:effect:p2-card-25",
+"r5:effect:order:0,1,2,3",
+"r6:attach:p2-leader",
+"r7:pass",
+"r8:play:0:p1-card-5",
+"r9:activate:mechanic-main:p1-leader",
+"r10:effect:don-2",
+"r11:attach:p1-leader",
+"r12:attack:p1-leader:p2-leader",
+"r13:pass-block",
+"r14:counter:p2-card-44",
+"r15:pass-counter",
+"r16:pass",
+"r17:attach:p2-leader",
+"r18:attach:p2-leader",
+"r19:attach:p2-leader",
+"r20:attach:p2-card-45",
+"r21:attack:p2-leader:p1-leader",
+"r22:pass-block",
+"r23:pass-counter",
+"r24:pass",
+"r25:play:1:p1-card-26",
+"r26:effect:search-select:p1-card-17",
+"r27:effect:order:0,1",
+"r28:effect:p1-card-9",
+"r29:activate:mechanic-main:p1-leader",
+"r30:effect:don-2",
+"r31:attach:p1-card-5",
+"r32:attack:p1-leader:p2-leader",
+"r33:pass-block",
+"r34:counter:p2-card-8",
+"r35:pass-counter",
+"r36:attack:p1-card-5:p2-leader",
+"r37:pass-block",
+"r38:pass-counter",
+"r39:play:6:p1-card-2",
+"r40:effect:search-select:p1-card-30",
+"r41:effect:order:0,1",
+"r42:pass",
+"r43:play:4:p2-card-22",
+"r44:effect:apply",
+"r45:effect:p2-card-5",
+"r46:effect:apply",
+"r47:activate:mechanic-main:p2-leader",
+"r48:effect:p2-card-45",
+"r49:effect:don-2",
+"r50:attack:p2-leader:p1-card-5",
+"r51:pass-block",
+"r52:pass-counter",
+"r53:attack:p2-card-45:p1-leader",
+"r54:pass-block",
+"r55:counter:p1-card-24",
+"r56:pass-counter",
+"r57:pass"
+],
+"won": 4,
+"of": 4
+},
+{
+"id": "b5",
+"kind": "bot",
+"title": "La ciurma di Rocks",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 4 volte su 4.",
+"lesson": "Il bot l'ha vinta 4 volte su 4 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 1,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP17-039",
+"cards": {
+"EB05-028": 1,
+"OP08-051": 3,
+"OP17-040": 4,
+"OP17-042": 2,
+"OP17-044": 2,
+"OP17-045": 4,
+"OP17-046": 4,
+"OP17-048": 4,
+"OP17-049": 4,
+"OP17-050": 2,
+"OP17-052": 4,
+"OP17-054": 4,
+"OP17-055": 4,
+"OP17-056": 4,
+"OP17-118": 4
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP06-022",
+"cards": {
+"EB03-053": 3,
+"EB03-057": 4,
+"EB04-058": 4,
+"EB05-019": 4,
+"OP06-035": 1,
+"OP06-041": 2,
+"OP06-101": 4,
+"OP06-106": 4,
+"OP13-031": 4,
+"OP14-024": 3,
+"OP14-108": 2,
+"OP16-119": 2,
+"OP17-022": 1,
+"PRB02-016": 4,
+"ST28-003": 4,
+"ST28-005": 4
+}
+},
+"seed": "bot-qua-2-0-1",
+"startingPlayer": "p1"
+},
+"actions": [
+"r0:mulligan:mulligan",
+"r1:mulligan:mulligan",
+"r2:pass",
+"r3:attach:p2-leader",
+"r4:attach:p2-leader",
+"r5:pass",
+"r6:play:1:p1-card-14",
+"r7:attack:p1-leader:p2-leader",
+"r8:effect:apply",
+"r9:effect:p1-card-31",
+"r10:pass-block",
+"r11:pass-counter",
+"r12:trigger:skip",
+"r13:pass",
+"r14:attach:p2-leader",
+"r15:attach:p2-leader",
+"r16:attach:p2-leader",
+"r17:attach:p2-leader",
+"r18:attack:p2-leader:p1-leader",
+"r19:pass-block",
+"r20:pass-counter",
+"r21:pass",
+"r22:attack:p1-leader:p2-leader",
+"r23:effect:apply",
+"r24:effect:p1-card-37",
+"r25:pass-block",
+"r26:counter:p2-card-21",
+"r27:pass-counter",
+"r28:play:9:p1-card-11",
+"r29:attach:p1-card-14",
+"r30:attack:p1-card-14:p2-leader",
+"r31:pass-block",
+"r32:pass-counter",
+"r33:trigger:activate",
+"r34:activate:mechanic-main:p1-card-11",
+"r35:effect:p1-card-15",
+"r36:pass",
+"r37:play:1:p2-card-3",
+"r38:effect:don-1",
+"r39:effect:apply",
+"r40:activate:mechanic-main:p2-leader",
+"r41:effect:p2-card-46",
+"r42:effect:don-2",
+"r43:attach:p2-card-46",
+"r44:attack:p2-card-46:p1-card-11",
+"r45:pass-block",
+"r46:counter-event:p1-card-46",
+"r47:effect:p1-card-11",
+"r48:counter-event:p1-card-45",
+"r49:effect:p1-card-11",
+"r50:pass-counter",
+"r51:attack:p2-leader:p1-card-11",
+"r52:pass-block",
+"r53:counter-event:p1-card-42",
+"r54:effect:p1-card-11",
+"r55:pass-counter",
+"r56:pass"
+],
+"won": 4,
+"of": 4
+},
+{
+"id": "b6",
+"kind": "bot",
+"title": "Due Vite a testa",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 5 volte su 6.",
+"lesson": "Il bot l'ha vinta 5 volte su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 1,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP06-022",
+"cards": {
+"EB04-058": 2,
+"EB05-019": 2,
+"OP06-035": 2,
+"OP06-101": 2,
+"OP06-104": 3,
+"OP06-106": 3,
+"OP06-107": 2,
+"OP06-115": 2,
+"OP06-118": 1,
+"OP12-037": 2,
+"OP12-119": 2,
+"OP13-104": 2,
+"OP14-024": 2,
+"OP14-026": 2,
+"OP14-108": 2,
+"OP15-113": 2,
+"OP16-119": 2,
+"OP17-022": 1,
+"ST12-003": 3,
+"ST28-002": 2,
+"ST28-003": 3,
+"ST28-005": 4,
+"ST32-002": 2
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP15-002",
+"cards": {
+"OP05-019": 2,
+"OP06-058": 2,
+"OP08-047": 2,
+"OP09-118": 1,
+"OP10-045": 4,
+"OP10-059": 4,
+"OP10-060": 4,
+"OP15-020": 4,
+"OP15-021": 2,
+"OP15-040": 4,
+"OP15-046": 4,
+"OP15-052": 4,
+"OP15-053": 4,
+"OP15-054": 4,
+"OP15-056": 2,
+"OP15-057": 1,
+"ST10-015": 2
+}
+},
+"seed": "bot-qua-1-0-1",
+"startingPlayer": "p2"
+},
+"actions": [
+"r0:mulligan:keep",
+"r1:mulligan:mulligan",
+"r2:play:2:p2-card-38",
+"r3:effect:p2-card-9",
+"r4:effect:order:0,1",
+"r5:pass",
+"r6:attach:p1-leader",
+"r7:attach:p1-leader",
+"r8:pass",
+"r9:play:0:p2-card-28",
+"r10:effect:p2-card-26",
+"r11:effect:order:0,1",
+"r12:play:5:p2-card-26",
+"r13:effect:p2-card-13",
+"r14:effect:order:0,1",
+"r15:activate:mechanic-event:p2-card-13",
+"r16:effect:p2-card-37",
+"r17:effect:order:0,1,2,3",
+"r18:attack:p2-leader:p1-leader",
+"r19:effect:done",
+"r20:pass-block",
+"r21:pass-counter",
+"r22:trigger:activate",
+"r23:effect:p2-card-38",
+"r24:effect:p2-card-38",
+"r25:pass",
+"r26:attach:p1-leader",
+"r27:attach:p1-leader",
+"r28:attach:p1-leader",
+"r29:attach:p1-leader",
+"r30:attack:p1-leader:p2-leader",
+"r31:effect:done",
+"r32:pass-block",
+"r33:pass-counter",
+"r34:pass",
+"r35:activate:mechanic-event:p2-card-42",
+"r36:effect:draw-and-play",
+"r37:effect:p2-card-16",
+"r38:effect:p2-card-9",
+"r39:play:4:p2-card-48",
+"r40:activate:mechanic-main:p2-leader",
+"r41:attack:p2-leader:p1-leader",
+"r42:effect:done",
+"r43:pass-block",
+"r44:counter:p1-card-29",
+"r45:pass-counter",
+"r46:pass",
+"r47:attach:p1-leader",
+"r48:attach:p1-leader",
+"r49:attach:p1-leader",
+"r50:attach:p1-leader",
+"r51:attach:p1-leader",
+"r52:attack:p1-leader:p2-leader",
+"r53:effect:done",
+"r54:effect:skip",
+"r55:pass-block",
+"r56:counter:p2-card-35",
+"r57:counter:p2-card-37",
+"r58:counter:p2-card-5",
+"r59:counter:p2-card-41",
+"r60:pass-counter",
+"r61:pass",
+"r62:activate:mechanic-event:p2-card-43",
+"r63:effect:draw-and-play",
+"r64:effect:p2-card-18",
+"r65:effect:p2-card-10",
+"r66:activate:mechanic-main:p2-leader",
+"r67:attack:p2-card-9:p1-leader",
+"r68:effect:p2-card-25",
+"r69:pass-block",
+"r70:pass-counter",
+"r71:trigger:activate",
+"r72:attach:p2-leader",
+"r73:attach:p2-leader",
+"r74:attack:p2-leader:p1-leader",
+"r75:effect:done",
+"r76:pass-block",
+"r77:counter-event:p1-card-21",
+"r78:pass-counter",
+"r79:pass"
+],
+"won": 5,
+"of": 6
+},
+{
+"id": "b7",
+"kind": "bot",
+"title": "Gli resta una carta",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 4 volte su 6.",
+"lesson": "Il bot l'ha vinta 4 volte su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 2,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP15-002",
+"cards": {
+"OP05-015": 2,
+"OP05-019": 2,
+"OP08-047": 2,
+"OP10-045": 3,
+"OP10-058": 1,
+"OP10-060": 3,
+"OP13-042": 1,
+"OP15-014": 3,
+"OP15-020": 3,
+"OP15-021": 3,
+"OP15-040": 4,
+"OP15-046": 4,
+"OP15-048": 1,
+"OP15-052": 4,
+"OP15-053": 4,
+"OP15-054": 4,
+"OP15-055": 4,
+"OP15-057": 1,
+"OP16-056": 1
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP15-001",
+"cards": {
+"EB04-004": 2,
+"OP12-037": 1,
+"OP13-040": 2,
+"OP15-003": 2,
+"OP15-007": 4,
+"OP15-008": 4,
+"OP15-009": 4,
+"OP15-017": 4,
+"OP15-023": 4,
+"OP15-025": 3,
+"OP15-026": 4,
+"OP15-028": 2,
+"OP15-037": 2,
+"OP15-038": 2,
+"OP17-022": 1,
+"OP17-023": 2,
+"OP17-028": 2,
+"OP18-023": 3,
+"OP18-032": 2
+}
+},
+"seed": "bot-qua-1-0-0",
+"startingPlayer": "p2"
+},
+"actions": [
+"r0:mulligan:mulligan",
+"r1:mulligan:mulligan",
+"r2:activate:mechanic-event:p2-card-37",
+"r3:effect:p2-card-9",
+"r4:effect:order:0,1,2,3",
+"r5:pass",
+"r6:play:4:p1-card-39",
+"r7:effect:p1-card-28",
+"r8:effect:order:0,1",
+"r9:play:1:p1-card-2",
+"r10:effect:order:0,1,2,3,4",
+"r11:pass",
+"r12:attach:p2-leader",
+"r13:attach:p2-leader",
+"r14:attach:p2-leader",
+"r15:attack:p2-leader:p1-leader",
+"r16:effect:done",
+"r17:pass-block",
+"r18:pass-counter",
+"r19:pass",
+"r20:activate:mechanic-event:p1-card-48",
+"r21:effect:draw",
+"r22:activate:mechanic-main:p1-leader",
+"r23:attack:p1-leader:p2-leader",
+"r24:effect:done",
+"r25:pass-block",
+"r26:pass-counter",
+"r27:attach:p1-card-39",
+"r28:pass",
+"r29:play:2:p2-card-24",
+"r30:activate:mechanic-main:p2-card-24",
+"r31:effect:p1-card-39",
+"r32:effect:p2-leader",
+"r33:effect:don-1:1-rested",
+"r34:activate:mechanic-main:p2-leader",
+"r35:effect:p1-card-39",
+"r36:attach:p2-leader",
+"r37:attack:p2-leader:p1-leader",
+"r38:effect:done",
+"r39:pass-block",
+"r40:pass-counter",
+"r41:pass",
+"r42:play:2:p1-card-5",
+"r43:effect:apply",
+"r44:effect:p1-card-2",
+"r45:effect:p2-card-24",
+"r46:attack:p1-leader:p2-leader",
+"r47:effect:done",
+"r48:pass-block",
+"r49:counter:p2-card-50",
+"r50:pass-counter",
+"r51:pass",
+"r52:play:2:p2-card-9",
+"r53:effect:p2-card-24",
+"r54:activate:mechanic-main:p2-card-24",
+"r55:effect:p1-card-5",
+"r56:effect:p2-leader",
+"r57:effect:don-1:1-rested",
+"r58:play:5:p2-card-33",
+"r59:effect:p2-card-30",
+"r60:effect:order:0,1",
+"r61:attack:p2-leader:p1-leader",
+"r62:effect:done",
+"r63:pass-block",
+"r64:counter:p1-card-35",
+"r65:pass-counter",
+"r66:pass",
+"r67:play:2:p1-card-28",
+"r68:effect:p1-card-13",
+"r69:effect:p2-card-24",
+"r70:activate:mechanic-main:p1-leader",
+"r71:attack:p1-card-5:p2-leader",
+"r72:pass-block",
+"r73:counter:p2-card-8",
+"r74:pass-counter",
+"r75:attack:p1-leader:p2-leader",
+"r76:effect:done",
+"r77:pass-block",
+"r78:counter:p2-card-44",
+"r79:pass-counter",
+"r80:attach:p1-card-39",
+"r81:pass",
+"r82:play:4:p2-card-32",
+"r83:effect:p2-card-38",
+"r84:effect:order:0,1",
+"r85:play:1:p2-card-29",
+"r86:effect:p1-card-28",
+"r87:effect:don-2",
+"r88:activate:mechanic-event:p2-card-38",
+"r89:effect:p2-card-34",
+"r90:effect:order:0,1,2,3",
+"r91:activate:mechanic-main:p2-leader",
+"r92:effect:p1-card-28",
+"r93:attack:p2-card-9:p1-leader",
+"r94:effect:done",
+"r95:block:p1-card-39",
+"r96:pass-counter",
+"r97:activate:mechanic-main:p2-card-32",
+"r98:effect:p1-card-28",
+"r99:attack:p2-leader:p1-leader",
+"r100:effect:done",
+"r101:pass-block",
+"r102:counter:p1-card-2",
+"r103:pass-counter",
+"r104:pass",
+"r105:effect:p1-card-28",
+"r106:play:9:p1-card-38",
+"r107:effect:p1-card-20",
+"r108:effect:order:0,1",
+"r109:attack:p1-card-5:p2-card-9",
+"r110:block:p2-card-29",
+"r111:counter:p2-card-34",
+"r112:pass-counter",
+"r113:play:2:p1-card-29",
+"r114:effect:p1-card-20",
+"r115:effect:p2-card-29",
+"r116:effect:skip",
+"r117:activate:mechanic-main:p1-leader",
+"r118:attach:p1-leader",
+"r119:attack:p1-leader:p2-card-9",
+"r120:effect:done",
+"r121:pass-block",
+"r122:counter:p2-card-47",
+"r123:counter:p2-card-17",
+"r124:pass-counter",
+"r125:attach:p1-card-38",
+"r126:pass",
+"r127:play:0:p2-card-30",
+"r128:effect:p1-card-29",
+"r129:effect:don-2",
+"r130:attach:p2-leader",
+"r131:activate:mechanic-main:p2-leader",
+"r132:effect:p1-card-29",
+"r133:attack:p2-card-9:p1-leader",
+"r134:effect:done",
+"r135:block:p1-card-38",
+"r136:pass-counter",
+"r137:attach:p2-leader",
+"r138:attach:p2-leader",
+"r139:attack:p2-leader:p1-leader",
+"r140:effect:done",
+"r141:pass-block",
+"r142:counter:p1-card-33",
+"r143:counter:p1-card-6",
+"r144:counter:p1-card-10",
+"r145:pass-counter",
+"r146:activate:mechanic-main:p2-card-33",
+"r147:effect:p1-card-29",
+"r148:pass",
+"r149:effect:p1-card-29"
+],
+"won": 4,
+"of": 6
+},
+{
+"id": "b8",
+"kind": "bot",
+"title": "Una Vita di vantaggio",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 4 volte su 6.",
+"lesson": "Il bot l'ha vinta 4 volte su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 2,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP16-080",
+"cards": {
+"OP09-093": 4,
+"OP09-095": 4,
+"OP09-099": 4,
+"OP15-114": 3,
+"OP16-102": 2,
+"OP16-103": 4,
+"OP16-104": 4,
+"OP16-106": 4,
+"OP16-107": 3,
+"OP16-108": 4,
+"OP16-109": 4,
+"OP16-110": 3,
+"OP16-116": 3,
+"OP16-119": 4
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP06-022",
+"cards": {
+"EB05-019": 4,
+"OP06-104": 4,
+"OP06-107": 2,
+"OP06-109": 4,
+"OP06-110": 4,
+"OP06-118": 2,
+"OP08-023": 4,
+"OP10-109": 2,
+"PRB02-016": 4,
+"ST28-001": 4,
+"ST28-002": 4,
+"ST28-003": 4,
+"ST28-004": 4,
+"ST28-005": 4
+}
+},
+"seed": "bot-qua-2-0-0",
+"startingPlayer": "p1"
+},
+"actions": [
+"r0:mulligan:mulligan",
+"r1:mulligan:mulligan",
+"r2:play:0:p1-card-9",
+"r3:activate:mechanic-main:p1-card-9",
+"r4:effect:p1-card-47",
+"r5:effect:p1-card-37",
+"r6:effect:order:0,1",
+"r7:pass",
+"r8:attach:p2-leader",
+"r9:attach:p2-leader",
+"r10:pass",
+"r11:activate:mechanic-main:p1-card-9",
+"r12:effect:p1-card-46",
+"r13:effect:p1-card-17",
+"r14:effect:order:0,1",
+"r15:play:0:p1-card-7",
+"r16:activate:mechanic-main:p1-card-7",
+"r17:effect:p1-card-18",
+"r18:effect:order:0,1,2,3",
+"r19:play:4:p1-card-18",
+"r20:attack:p1-leader:p2-leader",
+"r21:pass-block",
+"r22:pass-counter",
+"r23:trigger:activate",
+"r24:effect:p1-card-18",
+"r25:pass",
+"r26:attach:p2-leader",
+"r27:attach:p2-leader",
+"r28:attach:p2-leader",
+"r29:attack:p2-leader:p1-leader",
+"r30:effect:skip",
+"r31:pass-block",
+"r32:pass-counter",
+"r33:pass",
+"r34:activate:mechanic-main:p1-card-7",
+"r35:effect:p1-card-41",
+"r36:effect:order:0,1,2,3",
+"r37:activate:mechanic-main:p1-card-9",
+"r38:effect:p1-card-11",
+"r39:effect:p1-card-19",
+"r40:effect:order:0,1",
+"r41:play:6:p1-card-41",
+"r42:attach:p1-card-18",
+"r43:attach:p1-card-18",
+"r44:attach:p1-card-18",
+"r45:attack:p1-card-18:p2-leader",
+"r46:pass-block",
+"r47:pass-counter",
+"r48:trigger:activate",
+"r49:attack:p1-leader:p2-leader",
+"r50:pass-block",
+"r51:pass-counter",
+"r52:trigger:activate",
+"r53:pass",
+"r54:attack:p2-card-17:p1-leader",
+"r55:effect:skip",
+"r56:pass-block",
+"r57:counter:p1-card-37",
+"r58:pass-counter",
+"r59:play:1:p2-card-43",
+"r60:activate:mechanic-main:p2-leader",
+"r61:effect:p2-card-42",
+"r62:effect:don-2",
+"r63:attack:p2-card-42:p1-leader",
+"r64:effect:apply",
+"r65:effect:p1-card-49",
+"r66:effect:p1-card-41",
+"r67:pass-block",
+"r68:pass-counter",
+"r69:effect:p2-card-43",
+"r70:attack:p2-leader:p1-leader",
+"r71:pass-block",
+"r72:counter:p1-card-17",
+"r73:pass-counter",
+"r74:pass"
+],
+"won": 4,
+"of": 6
+},
+{
+"id": "b9",
+"kind": "bot",
+"title": "Uno contro cinque",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 4 volte su 6.",
+"lesson": "Il bot l'ha vinta 4 volte su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 2,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP13-079",
+"cards": {
+"OP05-097": 1,
+"OP13-080": 3,
+"OP13-082": 4,
+"OP13-083": 3,
+"OP13-084": 3,
+"OP13-089": 3,
+"OP13-091": 3,
+"OP13-098": 4,
+"OP13-099": 1,
+"OP18-083": 4,
+"OP18-084": 4,
+"OP18-088": 4,
+"OP18-093": 5,
+"OP18-095": 4,
+"OP18-096": 4
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP17-020",
+"cards": {
+"EB05-018": 4,
+"OP13-031": 2,
+"OP17-021": 4,
+"OP17-022": 4,
+"OP17-027": 4,
+"OP17-031": 4,
+"OP17-032": 4,
+"OP17-033": 4,
+"OP17-036": 3,
+"OP17-037": 4,
+"OP17-038": 1,
+"OP18-118": 4,
+"ST16-004": 1,
+"ST32-001": 3,
+"ST32-002": 4
+}
+},
+"seed": "bot-cin-1-0-1",
+"startingPlayer": "p2"
+},
+"actions": [
+"r0:effect:p1-card-25",
+"r1:mulligan:keep",
+"r2:mulligan:mulligan",
+"r3:play:1:p2-card-26",
+"r4:effect:p2-card-24",
+"r5:effect:order:0,1",
+"r6:pass",
+"r7:play:2:p1-card-32",
+"r8:effect:p1-card-43",
+"r9:activate:mechanic-main:p1-leader",
+"r10:effect:p1-card-28",
+"r11:attach:p1-leader",
+"r12:pass",
+"r13:play:4:p2-card-24",
+"r14:effect:p2-card-25",
+"r15:effect:order:0,1",
+"r16:play:5:p2-card-25",
+"r17:effect:p2-card-21",
+"r18:effect:order:0,1",
+"r19:attach:p2-leader",
+"r20:attack:p2-leader:p1-leader",
+"r21:pass-block",
+"r22:counter:p1-card-39",
+"r23:pass-counter",
+"r24:pass",
+"r25:activate:mechanic-main:p1-card-32",
+"r26:effect:p1-card-28",
+"r27:effect:p1-card-39",
+"r28:attack:p1-leader:p2-leader",
+"r29:pass-block",
+"r30:pass-counter",
+"r31:activate:mechanic-main:p1-leader",
+"r32:effect:p1-card-1",
+"r33:pass",
+"r34:play:5:p2-card-21",
+"r35:effect:p1-card-28",
+"r36:attack:p2-leader:p1-leader",
+"r37:pass-block",
+"r38:counter:p1-card-27",
+"r39:pass-counter",
+"r40:activate:mechanic-main:p2-leader",
+"r41:effect:hand",
+"r42:effect:p2-card-5",
+"r43:effect:p1-card-28",
+"r44:pass",
+"r45:activate:mechanic-main:p1-card-25",
+"r46:effect:p1-card-9",
+"r47:effect:p1-card-8",
+"r48:effect:order:0,1,2,3",
+"r49:activate:mechanic-main:p1-leader",
+"r50:effect:p1-card-32",
+"r51:attach:p1-card-39",
+"r52:attach:p1-card-39",
+"r53:attack:p1-card-39:p2-leader",
+"r54:pass-block",
+"r55:counter:p2-card-47",
+"r56:pass-counter",
+"r57:attach:p1-leader",
+"r58:attack:p1-leader:p2-leader",
+"r59:pass-block",
+"r60:counter:p2-card-3",
+"r61:pass-counter",
+"r62:pass",
+"r63:attack:p2-card-21:p1-card-39",
+"r64:pass-block",
+"r65:pass-counter",
+"r66:play:0:p2-card-18",
+"r67:effect:p1-card-9",
+"r68:effect:p1-card-28",
+"r69:attack:p2-card-18:p1-card-9",
+"r70:pass-block",
+"r71:pass-counter",
+"r72:attack:p2-leader:p1-leader",
+"r73:pass-block",
+"r74:counter:p1-card-4",
+"r75:pass-counter",
+"r76:activate:mechanic-main:p2-leader",
+"r77:effect:hand",
+"r78:effect:p2-card-28",
+"r79:effect:p1-card-28",
+"r80:pass",
+"r81:effect:p2-card-21",
+"r82:activate:mechanic-main:p1-leader",
+"r83:effect:p1-card-43",
+"r84:activate:mechanic-main:p1-card-25",
+"r85:effect:p1-card-3",
+"r86:attack:p1-card-3:p2-leader",
+"r87:effect:p2-card-18",
+"r88:pass-block",
+"r89:pass-counter",
+"r90:play:0:p1-card-17",
+"r91:attach:p1-leader",
+"r92:attack:p1-leader:p2-leader",
+"r93:pass-block",
+"r94:counter:p2-card-1",
+"r95:pass-counter",
+"r96:pass",
+"r97:attack:p2-card-21:p1-card-3",
+"r98:pass-block",
+"r99:pass-counter",
+"r100:play:4:p2-card-15",
+"r101:effect:p2-card-26",
+"r102:effect:p1-card-17",
+"r103:effect:p1-card-28",
+"r104:attack:p2-leader:p1-leader",
+"r105:pass-block",
+"r106:counter:p1-card-15",
+"r107:pass-counter",
+"r108:attack:p2-card-18:p1-card-28",
+"r109:pass-block",
+"r110:pass-counter",
+"r111:effect:apply",
+"r112:effect:p1-card-37",
+"r113:effect:p1-card-44",
+"r114:activate:mechanic-main:p2-leader",
+"r115:effect:don",
+"r116:effect:p1-card-17",
+"r117:attack:p2-card-15:p1-card-17",
+"r118:pass-block",
+"r119:pass-counter",
+"r120:pass",
+"r121:effect:p2-card-21"
+],
+"won": 4,
+"of": 6
+},
+{
+"id": "b10",
+"kind": "bot",
+"title": "L'ultima Vita di Franky",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 3 volte su 6.",
+"lesson": "Il bot l'ha vinta 3 volte su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 2,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP11-041",
+"cards": {
+"EB03-024": 3,
+"EB03-053": 4,
+"EB03-055": 4,
+"EB04-058": 4,
+"OP06-058": 2,
+"OP10-049": 4,
+"OP11-106": 4,
+"OP12-112": 2,
+"OP13-042": 3,
+"OP15-109": 4,
+"OP15-114": 4,
+"OP15-119": 4,
+"OP16-056": 4,
+"P-096": 4
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP18-021",
+"cards": {
+"EB02-017": 4,
+"EB02-061": 1,
+"OP08-067": 4,
+"OP09-078": 4,
+"OP17-022": 2,
+"OP18-027": 2,
+"OP18-034": 4,
+"OP18-061": 4,
+"OP18-066": 2,
+"OP18-072": 4,
+"OP18-075": 4,
+"OP18-076": 4,
+"OP18-077": 4,
+"OP18-078": 4,
+"OP18-118": 3
+}
+},
+"seed": "bot-qua-1-1-1",
+"startingPlayer": "p2"
+},
+"actions": [
+"r0:mulligan:mulligan",
+"r1:mulligan:keep",
+"r2:play:0:p2-card-3",
+"r3:effect:p2-card-49",
+"r4:effect:order:0,1,2,3",
+"r5:activate:mechanic-main:p2-leader",
+"r6:effect:p2-card-34",
+"r7:effect:don-1",
+"r8:pass",
+"r9:attach:p1-leader",
+"r10:attach:p1-leader",
+"r11:pass",
+"r12:play:2:p2-card-9",
+"r13:activate:mechanic-main:p2-leader",
+"r14:effect:p2-card-47",
+"r15:effect:reaction:p2-card-47",
+"r16:effect:don-1",
+"r17:effect:don-1",
+"r18:activate:mechanic-main:p2-card-47",
+"r19:effect:p2-leader",
+"r20:effect:done",
+"r21:attack:p2-leader:p1-leader",
+"r22:effect:p1-card-16",
+"r23:pass-block",
+"r24:pass-counter",
+"r25:pass",
+"r26:attach:p1-leader",
+"r27:attach:p1-leader",
+"r28:attach:p1-leader",
+"r29:attach:p1-leader",
+"r30:attack:p1-leader:p2-leader",
+"r31:pass-block",
+"r32:pass-counter",
+"r33:effect:apply",
+"r34:pass",
+"r35:play:0:p2-card-20",
+"r36:effect:p2-card-16",
+"r37:effect:don-2",
+"r38:activate:mechanic-main:p2-card-47",
+"r39:effect:p2-card-9",
+"r40:effect:p2-card-3",
+"r41:effect:p2-leader",
+"r42:effect:p2-card-16",
+"r43:play:0:p2-card-25",
+"r44:effect:p2-card-18",
+"r45:effect:p2-card-19",
+"r46:effect:order:0,1,2",
+"r47:attack:p2-card-9:p1-leader",
+"r48:effect:p1-card-28",
+"r49:pass-block",
+"r50:pass-counter",
+"r51:activate:mechanic-main:p2-leader",
+"r52:effect:return-don:p2-card-16",
+"r53:effect:p2-card-33",
+"r54:effect:reaction:p2-card-33",
+"r55:effect:don-1",
+"r56:effect:don-1",
+"r57:pass",
+"r58:play:2:p1-card-39",
+"r59:attach:p1-leader",
+"r60:attack:p1-leader:p2-leader",
+"r61:pass-block",
+"r62:pass-counter",
+"r63:effect:apply",
+"r64:attack:p1-card-39:p2-leader",
+"r65:pass-block",
+"r66:pass-counter",
+"r67:pass",
+"r68:play:0:p2-card-49",
+"r69:effect:p2-card-3",
+"r70:effect:don-3",
+"r71:effect:p1-card-39",
+"r72:attack:p2-card-20:p1-leader",
+"r73:effect:skip",
+"r74:pass-block",
+"r75:pass-counter",
+"r76:attach:p2-card-16",
+"r77:attack:p2-card-16:p1-leader",
+"r78:effect:p1-card-8",
+"r79:pass-block",
+"r80:counter:p1-card-32",
+"r81:pass-counter",
+"r82:activate:mechanic-main:p2-card-33",
+"r83:effect:return-don:rested",
+"r84:effect:return-don:rested",
+"r85:effect:p2-card-20",
+"r86:effect:don-1",
+"r87:attack:p2-card-20:p1-card-39",
+"r88:pass-block",
+"r89:counter:p1-card-36",
+"r90:pass-counter",
+"r91:attach:p2-leader",
+"r92:attach:p2-leader",
+"r93:attack:p2-leader:p1-card-39",
+"r94:pass-block",
+"r95:counter:p1-card-35",
+"r96:pass-counter",
+"r97:pass",
+"r98:effect:p2-card-16"
+],
+"won": 3,
+"of": 6
+},
+{
+"id": "b11",
+"kind": "bot",
+"title": "Zero Vite, dieci DON!!",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 3 volte su 6.",
+"lesson": "Il bot l'ha vinta 3 volte su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 2,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP17-058",
+"cards": {
+"EB04-030": 2,
+"EB04-031": 4,
+"EB04-032": 4,
+"EB04-040": 1,
+"OP07-076": 2,
+"OP07-077": 4,
+"OP08-074": 2,
+"OP09-077": 2,
+"OP15-078": 4,
+"OP17-061": 3,
+"OP17-062": 4,
+"OP17-063": 2,
+"OP17-064": 2,
+"OP17-073": 4,
+"OP17-074": 4,
+"OP17-075": 2,
+"OP17-076": 1,
+"ST34-004": 3
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP17-039",
+"cards": {
+"OP08-051": 3,
+"OP17-040": 4,
+"OP17-042": 2,
+"OP17-044": 3,
+"OP17-045": 4,
+"OP17-046": 4,
+"OP17-048": 4,
+"OP17-049": 4,
+"OP17-050": 2,
+"OP17-052": 4,
+"OP17-054": 4,
+"OP17-055": 4,
+"OP17-056": 4,
+"OP17-118": 4
+}
+},
+"seed": "bot-cin-0-0-1",
+"startingPlayer": "p2"
+},
+"actions": [
+"r0:mulligan:keep",
+"r1:mulligan:keep",
+"r2:pass",
+"r3:play:2:p1-card-8",
+"r4:effect:apply",
+"r5:effect:p1-card-46",
+"r6:play:2:p1-card-7",
+"r7:effect:apply",
+"r8:effect:p1-card-31",
+"r9:pass",
+"r10:play:2:p2-card-15",
+"r11:attach:p2-leader",
+"r12:attack:p2-leader:p1-leader",
+"r13:effect:apply",
+"r14:effect:p2-card-37",
+"r15:effect:skip",
+"r16:pass-block",
+"r17:pass-counter",
+"r18:pass",
+"r19:activate:mechanic-main:p1-card-8",
+"r20:effect:don-1",
+"r21:activate:mechanic-main:p1-card-7",
+"r22:effect:don-1",
+"r23:attack:p1-leader:p2-leader",
+"r24:effect:skip",
+"r25:pass-block",
+"r26:pass-counter",
+"r27:pass",
+"r28:play:1:p2-card-27",
+"r29:effect:draw",
+"r30:attack:p2-leader:p1-leader",
+"r31:effect:apply",
+"r32:effect:p2-card-38",
+"r33:effect:skip",
+"r34:pass-block",
+"r35:counter-event:p1-card-23",
+"r36:effect:p1-leader",
+"r37:pass-counter",
+"r38:pass",
+"r39:activate:mechanic-event:p1-card-14",
+"r40:effect:p1-card-5",
+"r41:effect:order:0,1,2,3",
+"r42:play:8:p1-card-5",
+"r43:activate:mechanic-main:p1-card-5",
+"r44:effect:don-1",
+"r45:effect:don-1",
+"r46:attach:p1-leader",
+"r47:attach:p1-leader",
+"r48:attack:p1-leader:p2-leader",
+"r49:effect:skip",
+"r50:effect:skip",
+"r51:pass-block",
+"r52:pass-counter",
+"r53:pass",
+"r54:play:9:p2-card-4",
+"r55:attack:p2-card-27:p1-leader",
+"r56:effect:skip",
+"r57:pass-block",
+"r58:pass-counter",
+"r59:attach:p2-card-15",
+"r60:attack:p2-card-15:p1-leader",
+"r61:effect:apply",
+"r62:effect:return-don:rested",
+"r63:effect:p2-card-15",
+"r64:pass-block",
+"r65:pass-counter",
+"r66:attack:p2-leader:p1-leader",
+"r67:effect:apply",
+"r68:effect:p2-card-26",
+"r69:effect:apply",
+"r70:effect:p2-card-16",
+"r71:pass-block",
+"r72:pass-counter",
+"r73:pass",
+"r74:play:1:p1-card-33",
+"r75:activate:mechanic-main:p1-card-33",
+"r76:effect:p2-card-4",
+"r77:effect:replace:p2-card-15",
+"r78:effect:p2-card-12",
+"r79:effect:p2-card-36",
+"r80:activate:mechanic-main:p1-card-5",
+"r81:effect:don-1",
+"r82:attack:p1-leader:p2-card-15",
+"r83:effect:apply",
+"r84:effect:return-don:rested",
+"r85:effect:p2-card-15",
+"r86:effect:skip",
+"r87:pass-block",
+"r88:pass-counter",
+"r89:attack:p1-card-5:p2-leader",
+"r90:effect:skip",
+"r91:pass-block",
+"r92:pass-counter",
+"r93:pass",
+"r94:play:10:p2-card-5",
+"r95:attach:p2-card-27",
+"r96:attach:p2-card-27",
+"r97:attack:p2-card-27:p1-leader",
+"r98:effect:skip",
+"r99:pass-block",
+"r100:pass-counter",
+"r101:attack:p2-card-4:p1-leader",
+"r102:effect:apply",
+"r103:effect:return-don:rested",
+"r104:effect:p2-card-4",
+"r105:pass-block",
+"r106:counter:p1-card-38",
+"r107:pass-counter",
+"r108:play:12:p2-card-30",
+"r109:effect:top",
+"r110:effect:order:0,1",
+"r111:attack:p2-leader:p1-leader",
+"r112:effect:apply",
+"r113:effect:p2-card-33",
+"r114:effect:apply",
+"r115:effect:p2-card-14",
+"r116:effect:apply",
+"r117:effect:p2-card-34",
+"r118:pass-block",
+"r119:pass-counter",
+"r120:pass"
+],
+"won": 3,
+"of": 6
+},
+{
+"id": "b2",
+"kind": "bot",
+"title": "Tre Iceburg in cantiere",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 3 volte su 8.",
+"lesson": "Il bot l'ha vinta 3 volte su 8 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 3,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "x",
+"name": "x",
+"leader": "OP17-020",
+"cards": {
+"EB05-018": 2,
+"OP13-031": 1,
+"OP17-021": 4,
+"OP17-022": 4,
+"OP17-027": 4,
+"OP17-029": 4,
+"OP17-031": 4,
+"OP17-032": 4,
+"OP17-033": 4,
+"OP17-036": 4,
+"OP17-037": 4,
+"OP18-118": 3,
+"ST32-001": 4,
+"ST32-002": 4
+}
+},
+"p2CustomDeck": {
+"id": "x",
+"name": "x",
+"leader": "OP18-021",
+"cards": {
+"EB02-017": 4,
+"EB02-035": 3,
+"OP09-078": 3,
+"OP15-078": 4,
+"OP18-027": 4,
+"OP18-031": 2,
+"OP18-034": 4,
+"OP18-038": 2,
+"OP18-061": 4,
+"OP18-072": 2,
+"OP18-075": 4,
+"OP18-076": 4,
+"OP18-077": 3,
+"OP18-078": 3,
+"PRB02-005": 4
+}
+},
+"seed": "prova-pagina",
+"startingPlayer": "p1"
+},
+"actions": [
+"r0:mulligan:keep",
+"r1:mulligan:keep",
+"r2:pass",
+"r3:play:1:p2-card-4",
+"r4:effect:p2-card-24",
+"r5:effect:order:0,1,2,3",
+"r6:pass",
+"r7:play:5:p1-card-2",
+"r8:attack:p1-leader:p2-leader",
+"r9:pass-block",
+"r10:pass-counter",
+"r11:pass",
+"r12:play:1:p2-card-29",
+"r13:effect:p2-card-26",
+"r14:effect:p2-card-36",
+"r15:effect:order:0,1,2",
+"r16:play:2:p2-card-28",
+"r17:effect:p2-card-17",
+"r18:effect:p2-card-37",
+"r19:effect:order:0,1,2",
+"r20:pass",
+"r21:play:2:p1-card-21",
+"r22:effect:p2-card-4",
+"r23:pass",
+"r24:play:7:p2-card-36",
+"r25:effect:don-1",
+"r26:attack:p2-leader:p1-leader",
+"r27:pass-block",
+"r28:pass-counter",
+"r29:pass",
+"r30:play:0:p1-card-20",
+"r31:effect:p2-card-4",
+"r32:play:3:p1-card-43",
+"r33:effect:skip",
+"r34:play:3:p1-card-4",
+"r35:pass",
+"r36:play:0:p2-card-18",
+"r37:effect:skip",
+"r38:effect:p1-card-4",
+"r39:play:3:p2-card-30",
+"r40:effect:p2-card-35",
+"r41:effect:p2-card-25",
+"r42:effect:order:0,1,2",
+"r43:pass"
+],
+"won": 3,
+"of": 8
+},
+{
+"id": "b3",
+"kind": "bot",
+"title": "Dodici carte in mano",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 2 volte su 6.",
+"lesson": "Il bot l'ha vinta 2 volte su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 3,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "EB04-001",
+"cards": {
+"EB01-059": 2,
+"EB04-007": 3,
+"EB04-058": 4,
+"EB04-061": 4,
+"EB05-004": 4,
+"OP06-115": 3,
+"OP07-099": 2,
+"OP07-104": 4,
+"OP11-106": 2,
+"OP12-018": 3,
+"OP12-112": 4,
+"OP13-108": 3,
+"OP16-108": 4,
+"OP17-109": 4,
+"ST29-015": 4
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP17-020",
+"cards": {
+"EB05-018": 2,
+"OP06-033": 4,
+"OP12-037": 1,
+"OP13-031": 3,
+"OP14-037": 1,
+"OP17-021": 4,
+"OP17-022": 3,
+"OP17-026": 3,
+"OP17-027": 4,
+"OP17-029": 2,
+"OP17-031": 4,
+"OP17-032": 3,
+"OP17-033": 3,
+"OP17-036": 4,
+"OP17-037": 3,
+"OP18-118": 3,
+"ST32-002": 3
+}
+},
+"seed": "bot-qua-0-0-1",
+"startingPlayer": "p1"
+},
+"actions": [
+"r0:mulligan:mulligan",
+"r1:mulligan:mulligan",
+"r2:activate:mechanic-main:p1-leader",
+"r3:effect:skip",
+"r4:pass",
+"r5:activate:mechanic-main:p2-leader",
+"r6:effect:don",
+"r7:attach:p2-leader",
+"r8:pass",
+"r9:attach:p1-leader",
+"r10:activate:mechanic-main:p1-leader",
+"r11:effect:apply",
+"r12:attach:p1-leader",
+"r13:attack:p1-leader:p2-leader",
+"r14:pass-block",
+"r15:pass-counter",
+"r16:pass",
+"r17:activate:mechanic-main:p2-leader",
+"r18:effect:don",
+"r19:play:0:p2-card-21",
+"r20:attack:p2-leader:p1-leader",
+"r21:pass-block",
+"r22:pass-counter",
+"r23:pass",
+"r24:play:0:p1-card-16",
+"r25:effect:apply",
+"r26:effect:p1-card-18",
+"r27:effect:p1-card-50",
+"r28:attach:p1-leader",
+"r29:activate:mechanic-main:p1-leader",
+"r30:effect:p2-card-21",
+"r31:effect:skip",
+"r32:attack:p1-leader:p2-leader",
+"r33:pass-block",
+"r34:pass-counter",
+"r35:pass",
+"r36:play:2:p2-card-9",
+"r37:effect:apply",
+"r38:effect:p2-card-21",
+"r39:effect:p2-card-50",
+"r40:effect:p1-card-16",
+"r41:attack:p2-leader:p1-leader",
+"r42:pass-block",
+"r43:pass-counter",
+"r44:trigger:activate",
+"r45:pass",
+"r46:play:5:p1-card-4",
+"r47:activate:mechanic-main:p1-leader",
+"r48:effect:p2-card-9",
+"r49:attack:p1-leader:p2-leader",
+"r50:pass-block",
+"r51:counter:p2-card-33",
+"r52:counter:p2-card-5",
+"r53:pass-counter",
+"r54:pass",
+"r55:play:2:p2-card-25",
+"r56:effect:p1-card-4",
+"r57:effect:p1-card-16",
+"r58:attack:p2-card-50:p1-card-16",
+"r59:pass-block",
+"r60:pass-counter",
+"r61:effect:p1-card-17",
+"r62:effect:apply",
+"r63:effect:p1-card-50",
+"r64:effect:p1-card-18",
+"r65:attack:p2-card-9:p1-card-17",
+"r66:pass-block",
+"r67:pass-counter",
+"r68:effect:p1-card-8",
+"r69:effect:p1-card-41",
+"r70:attack:p2-card-25:p1-card-8",
+"r71:pass-block",
+"r72:pass-counter",
+"r73:activate:mechanic-main:p2-leader",
+"r74:effect:don",
+"r75:effect:p1-card-4",
+"r76:attack:p2-leader:p1-card-4",
+"r77:pass-block",
+"r78:pass-counter",
+"r79:pass"
+],
+"won": 2,
+"of": 6
+},
+{
+"id": "b12",
+"kind": "bot",
+"title": "La flotta di Krieg",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto 2 volte su 6.",
+"lesson": "Il bot l'ha vinta 2 volte su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 3,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP18-021",
+"cards": {
+"EB02-017": 4,
+"EB02-035": 3,
+"OP09-078": 3,
+"OP15-078": 4,
+"OP18-027": 3,
+"OP18-031": 2,
+"OP18-034": 4,
+"OP18-038": 3,
+"OP18-061": 4,
+"OP18-072": 3,
+"OP18-075": 4,
+"OP18-076": 4,
+"OP18-077": 3,
+"OP18-078": 3,
+"PRB02-005": 3
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP15-001",
+"cards": {
+"OP06-035": 1,
+"OP08-036": 1,
+"OP11-028": 3,
+"OP13-040": 2,
+"OP15-003": 2,
+"OP15-007": 4,
+"OP15-008": 4,
+"OP15-009": 4,
+"OP15-012": 3,
+"OP15-015": 3,
+"OP15-017": 4,
+"OP15-023": 4,
+"OP15-025": 4,
+"OP15-026": 4,
+"OP15-028": 3,
+"OP15-037": 2,
+"OP15-038": 2
+}
+},
+"seed": "bot-cin-0-0-0",
+"startingPlayer": "p2"
+},
+"actions": [
+"r0:mulligan:mulligan",
+"r1:mulligan:mulligan",
+"r2:attach:p2-leader",
+"r3:pass",
+"r4:activate:mechanic-main:p1-leader",
+"r5:effect:p1-card-40",
+"r6:effect:don-1",
+"r7:attach:p1-leader",
+"r8:pass",
+"r9:play:1:p2-card-23",
+"r10:attack:p2-leader:p1-leader",
+"r11:effect:apply",
+"r12:pass-block",
+"r13:pass-counter",
+"r14:pass",
+"r15:play:0:p1-card-48",
+"r16:attack:p1-leader:p2-leader",
+"r17:pass-block",
+"r18:pass-counter",
+"r19:pass",
+"r20:play:0:p2-card-33",
+"r21:activate:mechanic-main:p2-card-33",
+"r22:effect:p1-card-48",
+"r23:effect:p2-leader",
+"r24:attack:p2-card-23:p1-leader",
+"r25:effect:p2-leader",
+"r26:effect:skip",
+"r27:pass-block",
+"r28:pass-counter",
+"r29:attack:p2-leader:p1-leader",
+"r30:effect:skip",
+"r31:pass-block",
+"r32:pass-counter",
+"r33:pass",
+"r34:play:4:p1-card-29",
+"r35:effect:p1-card-36",
+"r36:effect:p1-card-35",
+"r37:effect:order:0,1,2",
+"r38:play:6:p1-card-49",
+"r39:attack:p1-leader:p2-leader",
+"r40:pass-block",
+"r41:counter:p2-card-22",
+"r42:pass-counter",
+"r43:pass",
+"r44:attach:p2-leader",
+"r45:activate:mechanic-main:p2-card-33",
+"r46:effect:p1-card-48",
+"r47:effect:p2-leader",
+"r48:effect:don-1:1-rested",
+"r49:attach:p2-card-23",
+"r50:attach:p2-card-23",
+"r51:attach:p2-card-33",
+"r52:attach:p2-card-23",
+"r53:attack:p2-card-23:p1-leader",
+"r54:effect:p1-leader",
+"r55:effect:apply",
+"r56:effect:p1-card-49",
+"r57:effect:p1-card-48",
+"r58:pass-block",
+"r59:counter:p1-card-46",
+"r60:pass-counter",
+"r61:attach:p2-card-33",
+"r62:attack:p2-card-33:p1-leader",
+"r63:pass-block",
+"r64:counter:p1-card-43",
+"r65:pass-counter",
+"r66:attack:p2-leader:p1-leader",
+"r67:pass-block",
+"r68:counter-event:p1-card-13",
+"r69:effect:p1-leader",
+"r70:counter:p1-card-18",
+"r71:pass-counter",
+"r72:pass"
+],
+"won": 2,
+"of": 6
+},
+{
+"id": "b13",
+"kind": "bot",
+"title": "Ultima Vita contro Enel",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto una volta su 6.",
+"lesson": "Il bot l'ha vinta una volta su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 4,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP13-079",
+"cards": {
+"OP13-086": 4,
+"OP13-087": 3,
+"OP13-095": 2,
+"OP13-083": 4,
+"OP13-089": 4,
+"OP13-080": 4,
+"OP13-091": 4,
+"PRB02-014": 4,
+"OP13-084": 4,
+"OP13-082": 4,
+"OP13-096": 4,
+"OP13-097": 4,
+"OP13-098": 4,
+"OP13-099": 1
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP15-058",
+"cards": {
+"OP05-077": 3,
+"OP09-072": 2,
+"OP09-077": 1,
+"OP10-067": 1,
+"OP12-071": 4,
+"OP13-076": 1,
+"OP15-060": 1,
+"OP15-061": 4,
+"OP15-066": 4,
+"OP15-067": 4,
+"OP15-074": 4,
+"OP15-075": 4,
+"OP15-076": 4,
+"OP15-077": 4,
+"OP15-078": 4,
+"OP15-118": 4,
+"ST10-010": 1
+}
+},
+"seed": "bot-cin-1-0-0",
+"startingPlayer": "p2"
+},
+"actions": [
+"r0:effect:p1-card-50",
+"r1:mulligan:mulligan",
+"r2:mulligan:mulligan",
+"r3:play:2:p2-card-20",
+"r4:effect:apply",
+"r5:pass",
+"r6:play:3:p1-card-2",
+"r7:effect:p1-card-23",
+"r8:effect:p1-card-44",
+"r9:activate:mechanic-main:p1-leader",
+"r10:effect:p1-card-2",
+"r11:pass",
+"r12:play:4:p2-card-9",
+"r13:effect:search-select:p2-card-44",
+"r14:effect:order:0,1,2",
+"r15:play:3:p2-card-21",
+"r16:effect:apply",
+"r17:activate:mechanic-main:p2-leader",
+"r18:effect:don-1",
+"r19:effect:don-4",
+"r20:effect:p2-card-20",
+"r21:effect:give-4",
+"r22:attach:p2-leader",
+"r23:attack:p2-card-20:p1-leader",
+"r24:effect:order:0,1|0",
+"r25:pass-block",
+"r26:pass-counter",
+"r27:attack:p2-leader:p1-leader",
+"r28:pass-block",
+"r29:counter-event:p1-card-49",
+"r30:effect:p1-leader",
+"r31:pass-counter",
+"r32:pass",
+"r33:activate:mechanic-main:p1-leader",
+"r34:effect:p1-card-23",
+"r35:attach:p1-leader",
+"r36:attack:p1-leader:p2-leader",
+"r37:pass-block",
+"r38:counter-event:p2-card-28",
+"r39:effect:p2-leader",
+"r40:pass-counter",
+"r41:play:0:p1-card-6",
+"r42:pass",
+"r43:play:0:p2-card-46",
+"r44:effect:apply",
+"r45:effect:p2-card-48",
+"r46:effect:order:0,1,2,3",
+"r47:effect:p2-card-40",
+"r48:activate:mechanic-event:p2-card-32",
+"r49:effect:apply",
+"r50:effect:p2-leader",
+"r51:effect:p1-card-6",
+"r52:activate:mechanic-main:p2-leader",
+"r53:effect:don-1",
+"r54:effect:don-1",
+"r55:effect:p2-card-20",
+"r56:effect:give-4",
+"r57:attach:p2-leader",
+"r58:attack:p2-card-20:p1-leader",
+"r59:effect:order:0,1|2",
+"r60:pass-block",
+"r61:counter:p1-card-30",
+"r62:pass-counter",
+"r63:attack:p2-leader:p1-leader",
+"r64:pass-block",
+"r65:pass-counter",
+"r66:pass",
+"r67:activate:mechanic-main:p1-leader",
+"r68:effect:p1-card-5",
+"r69:attach:p1-leader",
+"r70:play:5:p1-card-15",
+"r71:attack:p1-leader:p2-leader",
+"r72:pass-block",
+"r73:pass-counter",
+"r74:trigger:skip",
+"r75:pass",
+"r76:play:3:p2-card-48",
+"r77:effect:apply",
+"r78:effect:p2-card-45",
+"r79:effect:order:0,1,2,3",
+"r80:effect:p2-card-1",
+"r81:activate:mechanic-event:p2-card-44",
+"r82:effect:apply",
+"r83:effect:p1-card-15",
+"r84:activate:mechanic-main:p2-leader",
+"r85:effect:don-1",
+"r86:effect:don-2",
+"r87:effect:p2-card-9",
+"r88:effect:give-4",
+"r89:attach:p2-card-9",
+"r90:attack:p2-card-9:p1-leader",
+"r91:pass-block",
+"r92:counter-event:p1-card-46",
+"r93:effect:p1-leader",
+"r94:pass-counter",
+"r95:attack:p2-leader:p1-leader",
+"r96:pass-block",
+"r97:counter:p1-card-24",
+"r98:pass-counter",
+"r99:attack:p2-card-46:p1-leader",
+"r100:pass-block",
+"r101:pass-counter",
+"r102:pass"
+],
+"won": 1,
+"of": 6
+},
+{
+"id": "b14",
+"kind": "bot",
+"title": "Quattro Vite da togliere",
+"intro": "Tocca a te. Da qui il bot, giocando al posto tuo, ha vinto una volta su 6.",
+"lesson": "Il bot l'ha vinta una volta su 6 dal tuo stesso posto. Rivedi le sue carte: ora sono scoperte.",
+"level": 4,
+"tags": [],
+"config": {
+"p1Deck": "custom",
+"p2Deck": "custom",
+"p1CustomDeck": {
+"id": "a",
+"name": "a",
+"leader": "OP15-002",
+"cards": {
+"OP05-019": 3,
+"OP06-017": 1,
+"OP09-118": 1,
+"OP10-060": 4,
+"OP13-057": 2,
+"OP15-014": 4,
+"OP15-019": 3,
+"OP15-020": 4,
+"OP15-040": 4,
+"OP15-046": 4,
+"OP15-052": 4,
+"OP15-053": 4,
+"OP15-054": 2,
+"OP15-055": 4,
+"OP15-056": 4,
+"ST10-015": 2
+}
+},
+"p2CustomDeck": {
+"id": "b",
+"name": "b",
+"leader": "OP18-060",
+"cards": {
+"EB05-034": 2,
+"OP05-077": 2,
+"OP13-089": 1,
+"OP13-091": 1,
+"OP18-064": 4,
+"OP18-065": 2,
+"OP18-083": 4,
+"OP18-084": 4,
+"OP18-085": 4,
+"OP18-088": 4,
+"OP18-093": 6,
+"OP18-095": 4,
+"OP18-096": 4,
+"OP18-097": 4,
+"OP18-119": 4
+}
+},
+"seed": "bot-qua-0-1-0",
+"startingPlayer": "p2"
+},
+"actions": [
+"r0:mulligan:mulligan",
+"r1:mulligan:keep",
+"r2:play:3:p2-card-43",
+"r3:pass",
+"r4:attach:p1-leader",
+"r5:pass",
+"r6:activate:mechanic-event:p2-card-37",
+"r7:effect:p2-card-27",
+"r8:effect:order:0,1,2,3",
+"r9:play:3:p2-card-45",
+"r10:attach:p2-leader",
+"r11:attack:p2-leader:p1-leader",
+"r12:effect:done",
+"r13:pass-block",
+"r14:counter-event:p1-card-10",
+"r15:pass-counter",
+"r16:pass",
+"r17:play:0:p1-card-12",
+"r18:effect:p1-card-41",
+"r19:effect:draw",
+"r20:activate:mechanic-main:p1-leader",
+"r21:attack:p1-leader:p2-leader",
+"r22:effect:done",
+"r23:pass-block",
+"r24:counter:p2-card-30",
+"r25:pass-counter",
+"r26:pass",
+"r27:play:5:p2-card-16",
+"r28:effect:p2-card-30",
+"r29:effect:p2-card-6",
+"r30:attach:p2-leader",
+"r31:attack:p2-leader:p1-leader",
+"r32:effect:done",
+"r33:pass-block",
+"r34:pass-counter",
+"r35:trigger:skip",
+"r36:pass",
+"r37:activate:mechanic-event:p1-card-40",
+"r38:effect:draw-and-play",
+"r39:effect:p1-card-9",
+"r40:effect:p1-card-13",
+"r41:effect:p1-card-42",
+"r42:effect:draw",
+"r43:activate:mechanic-main:p1-leader",
+"r44:play:3:p1-card-35",
+"r45:effect:p1-card-33",
+"r46:effect:order:0,1",
+"r47:attach:p1-card-35",
+"r48:attack:p1-card-12:p2-leader",
+"r49:pass-block",
+"r50:counter:p2-card-27",
+"r51:pass-counter",
+"r52:attack:p1-leader:p2-leader",
+"r53:effect:done",
+"r54:pass-block",
+"r55:counter:p2-card-29",
+"r56:pass-counter",
+"r57:pass",
+"r58:attack:p2-card-16:p1-leader",
+"r59:effect:done",
+"r60:pass-block",
+"r61:counter:p1-card-33",
+"r62:pass-counter",
+"r63:play:1:p2-card-48",
+"r64:activate:mechanic-main:p2-card-48",
+"r65:effect:p2-card-27",
+"r66:effect:reaction:p2-leader",
+"r67:effect:p2-card-33",
+"r68:effect:p1-card-12",
+"r69:effect:replace:p1-card-12",
+"r70:effect:p1-card-22",
+"r71:attack:p2-leader:p1-leader",
+"r72:effect:done",
+"r73:block:p1-card-35",
+"r74:pass-counter",
+"r75:pass",
+"r76:attack:p1-card-12:p2-leader",
+"r77:pass-block",
+"r78:counter:p2-card-28",
+"r79:pass-counter",
+"r80:play:1:p1-card-28",
+"r81:effect:p1-card-20",
+"r82:effect:p2-card-48",
+"r83:effect:skip",
+"r84:play:2:p1-card-23",
+"r85:effect:p1-card-31",
+"r86:activate:mechanic-main:p1-leader",
+"r87:attack:p1-card-13:p2-leader",
+"r88:pass-block",
+"r89:counter:p2-card-26",
+"r90:pass-counter",
+"r91:attack:p1-leader:p2-leader",
+"r92:effect:done",
+"r93:block:p2-card-30",
+"r94:pass-counter",
+"r95:pass",
+"r96:attack:p2-card-27:p1-leader",
+"r97:effect:done",
+"r98:pass-block",
+"r99:counter:p1-card-31",
+"r100:pass-counter",
+"r101:attack:p2-card-16:p1-leader",
+"r102:effect:done",
+"r103:block:p1-card-28",
+"r104:pass-counter",
+"r105:play:0:p2-card-11",
+"r106:effect:apply",
+"r107:effect:p2-card-8",
+"r108:effect:reaction:p2-leader",
+"r109:effect:p2-card-7",
+"r110:effect:apply",
+"r111:effect:p1-card-12",
+"r112:effect:p1-card-23",
+"r113:attack:p2-leader:p1-leader",
+"r114:effect:done",
+"r115:pass-block",
+"r116:counter:p1-card-34",
+"r117:pass-counter",
+"r118:pass",
+"r119:attack:p1-card-13:p2-leader",
+"r120:block:p2-card-11",
+"r121:pass-counter",
+"r122:play:4:p1-card-14",
+"r123:effect:p1-card-16",
+"r124:activate:mechanic-main:p1-leader",
+"r125:play:6:p1-card-37",
+"r126:effect:p1-card-23",
+"r127:effect:p1-card-30",
+"r128:effect:order:0,1",
+"r129:attach:p1-card-37",
+"r130:activate:mechanic-event:p1-card-17",
+"r131:attack:p1-leader:p2-leader",
+"r132:effect:done",
+"r133:pass-block",
+"r134:counter:p2-card-31",
+"r135:counter:p2-card-13",
+"r136:pass-counter",
+"r137:pass",
+"r138:attack:p2-card-8:p1-card-13",
+"r139:effect:done",
+"r140:pass-block",
+"r141:pass-counter",
+"r142:effect:mechanic:p1-card-13:p1-card-13",
+"r143:effect:p1-card-19",
+"r144:attack:p2-card-27:p1-card-13",
+"r145:effect:done",
+"r146:pass-block",
+"r147:pass-counter",
+"r148:effect:mechanic:p1-card-13:p1-card-13",
+"r149:effect:p1-card-8",
+"r150:attack:p2-card-16:p1-card-13",
+"r151:effect:done",
+"r152:pass-block",
+"r153:pass-counter",
+"r154:effect:mechanic:p1-card-13:p1-card-13",
+"r155:effect:p1-card-6",
+"r156:play:0:p2-card-12",
+"r157:effect:p2-card-8",
+"r158:effect:apply",
+"r159:effect:p2-card-6",
+"r160:effect:p2-card-27",
+"r161:effect:reaction:p2-leader",
+"r162:effect:p2-card-3",
+"r163:effect:apply",
+"r164:effect:p2-card-32",
+"r165:effect:p1-card-37",
+"r166:attack:p2-card-48:p1-leader",
+"r167:effect:done",
+"r168:pass-block",
+"r169:counter-event:p1-card-11",
+"r170:pass-counter",
+"r171:attack:p2-card-11:p1-leader",
+"r172:effect:done",
+"r173:pass-block",
+"r174:pass-counter",
+"r175:pass"
+],
+"won": 1,
+"of": 6
+}
+]

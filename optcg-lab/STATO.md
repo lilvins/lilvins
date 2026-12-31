@@ -642,3 +642,10 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - Contro il bot del mondo, che pensa di meno: **54,4%** (51,8–57,0) su 800 partite, con 3,84 volte il calcolo. Batte, non nettamente.
 - Regola 1 rispettata: 80 scelte su 80 uguali con le carte coperte rimescolate.
 - Ai bot e allo sparring resta quello di stamattina.
+
+## Letale, i puzzle (31 dicembre 2026)
+
+- Pagina a parte, privata, con la voce «Puzzle» nel menu di Mondo dei bot. 70 puzzle in `letale.json`: 10 insegnano una regola, 12 chiedono la prima mossa, 34 il turno che chiude, 14 sono partite contro il bot a mano coperta.
+- I primi 56 hanno una soluzione che regge a ogni risposta dell'avversario, trovata provandole tutte (`puzzle-test.ts`: a posto). «Batti il bot» no: ogni partita dice quante volte il bot al massimo l'ha vinta dallo stesso posto, con 4, 6 o 8 prove. Sono poche: il livello è un'indicazione, non una misura.
+- Il tavolo è provato nella pagina a 1280x860 e 390x664: attacchi, DON!!, counter, blocco, scarti, una partita intera. La versione online non è stata provata col bot acceso.
+- Le posizioni usano le regole con le correzioni di `claude/optcg-carte`, non ancora unite al ramo comune.
