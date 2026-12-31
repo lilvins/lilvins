@@ -9,6 +9,13 @@ Un solo sito privato per tutto il progetto One Piece: https://claude.ai/artifact
 
 Non si creano altri siti: ogni novità entra qui.
 
+Una sola eccezione: **Letale**, i puzzle, è una pagina a parte (https://claude.ai/artifact/KiwvtYo9sKRGJdB7s139j7, slug `979fd77b-0138-4ab4-bb52-efe0a171e8ba`), così si può condividere senza aprire il sito. Nel menu ha la voce «Puzzle».
+
+- I puzzle stanno in `letale.json`; gli `id` non cambiano mai, perché le stelle di chi gioca sono legate a quelli.
+- Si costruisce con `./run.sh page/letale-build.ts OUT --puzzles=… --art=KIT/art --text=KIT/printed.json --net=KIT/net --wasm=KIT/net.wasm` e si aggiorna con `publish_files`, mandando solo i file cambiati.
+- Prima si lancia `./run.sh puzzle-test.ts`: controlla che ogni puzzle abbia la soluzione. Dopo una correzione alle regole va rilanciato.
+- «Batti il bot» non funziona da un link pubblico: i file in `bot/` non vengono dati ai visitatori.
+
 ## Per una chat che deve lavorarci
 
 **1. Il codice.** Parti dal branch `claude/nice-goodall-fnxilz`, che è quello comune, e unisci `git fetch origin` prima di cominciare. Lavora sul branch assegnato alla tua sessione. Poi `./setup.sh`.
