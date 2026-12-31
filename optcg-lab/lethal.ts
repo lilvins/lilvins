@@ -94,12 +94,13 @@ export function survives(line: readonly Swing[], f: Front, h: Hold): boolean {
       const n = Math.min(life, a.double ? 2 : 1), up = a.banish ? [] : h.life.slice(taken, taken + n), p = [...plain], e = [...events]; for (const g of up) { if (g.event) e.push(g); else if (g.plain) p[g.plain] = (p[g.plain] ?? 0) + 1; }
       if (go(i + 1, taken + n, blockers, don, p, e)) return true;
     }
-    // Stop it with cards: every smallest set that is enough.
-    const pay = (left: number, from: number, p: number[], ev: Guard[], d: number): boolean => {
+    // Stop it with cards: every smallest set that is enough. The same cards spent in another order leave the same position: `dead` keeps the ones that already failed, or a hand full of Events takes hours.
+    const dead = new Set<string>(), pay = (left: number, from: number, p: number[], ev: Guard[], d: number): boolean => {
       if (left <= 0) return go(i + 1, taken, blockers, d, p, ev);
+      const was = ev.length < 3 ? "" : `${left},${from},${d},${p.join()}|${ev.map((e) => `${e.event}.${e.cost}.${e.plain}`).join()}`; if (was && dead.has(was)) return false;
       for (let j = 0; j < ev.length; j++) { const g = ev[j]!, rest = ev.filter((_, k) => k !== j); if (g.cost <= d && pay(left - g.event, from, p, rest, d - g.cost)) return true; if (g.plain && pay(left - g.plain, from, p, rest, d)) return true; }
       for (let v = from; v > 0; v--) if (p[v]) { const q = [...p]; q[v]!--; if (pay(left - v, v, q, ev, d)) return true; }
-      return false;
+      if (was) dead.add(was); return false;
     };
     if (plain.reduce((x, n, v) => x + n * v, 0) + events.reduce((x, g) => x + Math.max(g.event, g.plain), 0) >= need && pay(need, plain.length - 1, plain, events, don)) return true;
     memo.add(key); return false;
