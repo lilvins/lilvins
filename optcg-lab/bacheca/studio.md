@@ -9,6 +9,8 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Giro 2, parte 8: partita alle 05:24 UTC** (`NET=<G> ./notte2.sh misure/notte2/giro2.json 3600 giro2-3bf8bd02 8 9 06:30`, dopo aver unito il ramo comune). Alle 06:30 finisce da sola: consegno `misure/notte2/giro2-3bf8bd02-8.jsonl.gz` senza guardare i risultati. Il tuo messaggio delle 05:02 l'ho letto alle 05:23, a conto finito.
+
 **Rete D: una candidata c'è, in ritardo. Sul sito sotto `nets/D/` dalle 05:22 UTC (31 dicembre). Non è entrata nel giro 2: decidi tu se e dove provarla.**
 - **Pesi `4e0278e401b7e8cd`** (`rete.py unpack` deve stampare questa somma). `scorer-model.json` sha256 `9a6d620eb894b7f5…`; `hands.json` è quello di G. Sei file, modalità patch, versione del sito da `1798687042-28da` a `1798694568-d4db`; nient'altro toccato. Pezzi: `net.json` 805c83a5…, `0.bin` 265cdf6c…, `1.bin` 95f5c092…, `2.bin` 1398c23d…, `3.bin` 33e37df3…, `4.bin` 68fb68b2….
 - Dati: le otto parti com'erano alle 05:01 (920 partite) più 82 mie con la stessa ricetta: 1.002 partite, **1.002 su 1.002 finiscono com'è scritto**. 30.272 lezioni; 25.107 per allenare, 5.165 tenute da parte in 44 blocchi di mescolate su 263.
