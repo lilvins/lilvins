@@ -31,3 +31,14 @@ La prova stretta si salta. Le 8 liste differiscono fra loro di 2 copie e 0,8 pun
 **Regola dell'utente, avuta dalla chat principale (22:06 UTC):** "Voglio che ogni partita che viene giocata sia giocata col bot più forte possibile." La conferma in corso è già col bot che pianifica e continua. Se serve un giro 2 niente sola rete, neanche per scremare. A prova finita si unisce il commit 387da4e di `claude/nice-goodall-fnxilz`, non prima.
 
 **In pausa (22:16 UTC)**: l'utente ha scelto di provare prima la combinazione di `CHIUSURE.md`. Fatte 445 partite su 1.200, punteggio mai guardato, in `arc/liste-conferma-parziale.jsonl`. Codice di quelle partite: dcce6cb, rete W.
+
+## La conferma ricomincia col bot nuovo, scritto prima di giocare (31 dicembre, 10:15 UTC)
+
+La combinazione non è passata (`CHIUSURE.md`) e il bot è cambiato (`forte.json`, esame vinto col 55,0%). Le 445 partite di ieri erano con un altro bot e un'altra rete: si buttano, senza guardarne il punteggio.
+- **Liste**: `arc/liste-conferma2.json`, la stessa scelta di ieri: `oggi` contro `s1` (−4 OP16-119, +4 OP15-117, −2 EB04-058, +2 OP17-106).
+- **Chi gioca**: il bot di `forte.json` da tutte e due le parti, rete G; Spritz con la sua S2, con tutte e due le liste.
+- **Contro chi**: gli stessi 32 avversari di ieri, con le liste di ieri (la fotografia della ladder non cambia). Stesse mescolate per le due liste, metà da primo e metà da secondo.
+- **Quante**: 600 partite a lista, seme nuovo `conferma2-f9d9da414bf5`, contate una volta sola quando ci sono tutte.
+- **Si propone il cambio** se l'intervallo al 95% della differenza a coppie sta tutto sopra lo zero. Conta ancora come giro 1: ne restano al massimo due, con l'intervallo corretto.
+- Se `s1` non passa si scrive com'è, e Spritz tiene la lista di oggi.
+- **Si può dividere**: le partite `k` 0-299 le gioco io; 300-599 le può prendere un'altra macchina, altrimenti le gioco io dopo.

@@ -1,0 +1,25 @@
+{
+  "base": {
+    "pilot": "ways=16,second=6,third=12,worlds=4,turns=2,recall=2",
+    "die": "dado.json"
+  },
+  "levers": [
+    {
+      "name": "curve",
+      "pilot": "hints=3",
+      "hints": "curve.json"
+    },
+    {
+      "name": "cautela",
+      "pilot": "doubt=1"
+    },
+    {
+      "name": "coraggio",
+      "pilot": "beta=80,gbeta=40"
+    },
+    {
+      "name": "difesa",
+      "pilot": "gworlds=16"
+    }
+  ]
+}

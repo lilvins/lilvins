@@ -9,6 +9,13 @@ Un solo sito privato per tutto il progetto One Piece: https://claude.ai/artifact
 
 Non si creano altri siti: ogni novità entra qui.
 
+Una sola eccezione: **Letale**, i puzzle, è una pagina a parte (https://claude.ai/artifact/KiwvtYo9sKRGJdB7s139j7, slug `979fd77b-0138-4ab4-bb52-efe0a171e8ba`), così si può condividere senza aprire il sito. Nel menu ha la voce «Puzzle».
+
+- I puzzle stanno in `letale.json`; gli `id` non cambiano mai, perché le stelle di chi gioca sono legate a quelli.
+- Si costruisce con `./run.sh page/letale-build.ts OUT --puzzles=… --art=KIT/art --text=KIT/printed.json --net=KIT/net --wasm=KIT/net.wasm` e si aggiorna con `publish_files`, mandando solo i file cambiati.
+- Prima si lancia `./run.sh puzzle-test.ts`: controlla che ogni puzzle abbia la soluzione. Dopo una correzione alle regole va rilanciato.
+- «Batti il bot» non funziona da un link pubblico: i file in `bot/` non vengono dati ai visitatori.
+
 ## Per una chat che deve lavorarci
 
 **1. Il codice.** Parti dal branch `claude/nice-goodall-fnxilz`, che è quello comune, e unisci `git fetch origin` prima di cominciare. Lavora sul branch assegnato alla tua sessione. Poi `./setup.sh`.
@@ -31,6 +38,12 @@ Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 4. guarda in `games` (`db_list`) se c'è una partita con mosse negli ultimi minuti: aggiornando, la pagina si ricarica. Le partite sono salvate, ma meglio aspettare che finisca;
 5. **push del commit prima di aggiornare il sito**, così le altre chat lo trovano;
 6. `python3 site.py changes SITE.json OUT` dà gli argomenti `files` e `remove` per `publish_files`, con `base_version` preso da `get_artifact`.
+
+## Piani per incrocio
+
+La pagina **Piani** (`#piani`) è una sola: mazzo, avversario, scheda corta (`page/curve.ts`). I dati sono i file `misure/curve/EROE_NEMICO.json` (formato in `NOTTE2.md`); `site.py build` li mette in `curve.json` con `curve_pagina.py`, che stampa quante schede ci sono e quali ha scartato e perché. Una scheda che manca si apre lo stesso e lo dice. Lo studio con le partite da guardare (`piani.json`) si apre dalla scheda del suo incrocio.
+
+Prove: `node page/curve-test.mjs OUT PORTA [FOTO]` e `node page/piani-test.mjs OUT PORTA`. Con `CURVES=CARTELLA` la pagina si costruisce con altre schede.
 
 ## Cambiare una carta in mano (sparring)
 

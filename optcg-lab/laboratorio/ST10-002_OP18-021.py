@@ -102,6 +102,7 @@ def weighed():
 if __name__ == "__main__": json.dump({"piano-pesato": {"plan": weighed()}}, open(os.path.splitext(os.path.abspath(__file__))[0] + ".pesato.json", "w"), indent=1, ensure_ascii=False)
 # from the user: the combo is the base of the deck. The first thing to ask in every turn, and from the turn before, is when it can come down; the curve is for the turns in which it cannot. Whether everybody attacks before it stays a risk to weigh
 GIANT = "OP09-078"
+CLOSE = {"hand": [NIKA], "foeLifeMax": 1, "don": {"min": 10}, "active": {"min": 10}}
 def combo_first():
     both, ready = {"hand": [NIKA, ROBIN]}, {"hand": [NIKA, ROBIN], "foeDon": 7, "don": {"min": 10}, "active": {"min": 10}}
     return weighed() + [t("half of the combo in hand: a searcher takes the other half, Robin", {"hand": [NIKA], "lacks": [ROBIN]}, {"take:" + ROBIN: 22}), t("half of the combo in hand: a searcher takes the other half, the 10-cost Luffy", {"hand": [ROBIN], "lacks": [NIKA]}, {"take:" + NIKA: 22}),
@@ -110,5 +111,7 @@ def combo_first():
         t("the DON!! of the Leader waits for the combo", dict(both, foeDon=7, don={"min": 10}), {"act:" + LEAD: -60}), t("after the 10-cost Luffy, the DON!! of the Leader", {"hand": [ROBIN], "don": {"max": 0}}, {"act:" + LEAD: 30}), t("then Robin at once, before an attack lets Franky give DON!! back", {"hand": [ROBIN], "don": {"min": 1, "max": 4, "behind": 6}}, {"put:" + ROBIN: 34}),
         # on 9 DON!! the ramp of the Leader is what would pay for Robin afterwards: spent before, the 10-cost Luffy comes down alone (seen in two matches of lab-studio-4)
         t("on 9 DON!! the combo is for the next turn: the DON!! of the Leader does not pay the 10-cost Luffy", dict(both, foeDon=7, foeDonMax=8, don={"min": 9, "max": 9}), {"act:" + LEAD: -60}),
+        # from the user, match 2 of lab-studio-5: with Franky on 1 Life everybody attacks the Leader, then the 10-cost Luffy for one more turn, Robin or not (4 of 40 against 0 of 40 with P-107)
+        t("to close: nothing else is paid for before the 10-cost Luffy", CLOSE, {"board": -6}, save=dict(card=NIKA, don=10, by=40)), t("to close: the 10-cost Luffy when nobody can attack any more", dict(CLOSE, canAttack=False), {"put:" + NIKA: 60}), t("to close: the DON!! of the Leader waits", CLOSE, {"act:" + LEAD: -60}),
         t("no 10-cost Luffy while Franky is on 6 DON!! or fewer, unless it is to close: Robin would do nothing", {"foeLife": 2, "foeDonMax": 6}, {"put:" + NIKA: -30})]
 if __name__ == "__main__": json.dump({"combo-prima": {"plan": combo_first()}}, open(os.path.splitext(os.path.abspath(__file__))[0] + ".combo-prima.json", "w"), indent=1, ensure_ascii=False)

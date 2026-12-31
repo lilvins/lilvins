@@ -7,7 +7,7 @@ import type { CompactDecision } from "../../../packages/agents/src/scorer/compac
 import { WasmNet, flatten, rowsOf, scores, widths, type Pack, type Player, type Score } from "../net-core.js";
 import { HandModel, Rng } from "../imagine.js";
 import { offers } from "../search.js";
-import { PLAN, Planner } from "../plan.js";
+import { PLAN, Planner } from "../plan.js"; import { FORTE, ideas, optionsOf } from "../forte.js";
 import { REVIEW, review, type Stage, type Verdict } from "../review.js";
 import { say, why, type Told } from "./say.js";
 import { lookAt, publicly } from "./seen.js";
@@ -36,18 +36,20 @@ function follow(save: { config: any; actions: readonly string[] }): GameState[] 
   return told.states;
 }
 const list = (config: any, p: PlayerId): Record<string, number> => config[p === "p1" ? "p1CustomDeck" : "p2CustomDeck"].cards;
+const leaderOf = (config: any, p: PlayerId): string => config[p === "p1" ? "p1CustomDeck" : "p2CustomDeck"].leader;
 /** Level 1 and 2 play by chance, following the network's odds; 3 plays its favourite move; 4 tries whole turns before it plays one. */
 let mind: { key: string; /** the moves it had seen: if they are not the beginning of the new ones, the person went back, and its plan is of no use */ seen: readonly string[]; planner: Planner } | undefined;
 async function move(save: any, level: number, name?: string): Promise<string> {
   const net = name ? nets.get(name) : common(); if (!net) throw new Error(`rete ${name} non caricata`);
   const s = follow(save).at(-1)!, own = list(save.config, s.activePlayer), seed = `${save.config.seed}/bot`;
-  if (level >= 4) { const key = `${name ?? ""}/${seed}/${s.activePlayer}/${JSON.stringify(save.config.recordedShuffles ?? "")}`; const same = mind?.key === key && mind.seen.length <= save.actions.length && mind.seen.every((x, i) => x === save.actions[i]); if (!same) mind = { key, seen: [], planner: new Planner(net, own, { ...PLAN, ...LEVEL4 }) }; mind!.seen = [...save.actions]; return (await mind!.planner.choose(s, seed)).actionId; }
+  if (level >= 4) { const key = `${name ?? ""}/${seed}/${s.activePlayer}/${JSON.stringify(save.config.recordedShuffles ?? "")}`; const same = mind?.key === key && mind.seen.length <= save.actions.length && mind.seen.every((x, i) => x === save.actions[i]); const known = ideas(leaderOf(save.config, s.activePlayer), leaderOf(save.config, s.activePlayer === "p1" ? "p2" : "p1")); if (!same) mind = { key, seen: [], planner: new Planner(net, own, { ...PLAN, ...LEVEL4 }, known && { near: 0, nearNet: 0, ...known }) }; mind!.seen = [...save.actions]; return (await mind!.planner.choose(s, seed)).actionId; }
   const { d, off } = offers(s, net, own); if (!d) return off[0]!.actionId;
   const r = await net.score(d); if (level === 3) return off[r.probs.indexOf(Math.max(...r.probs))]!.actionId;
   const p = [...r.probs].map((x) => x ** (level === 1 ? 0.5 : 1)); let z = new Rng(`${seed}/${s.revision}`).unit() * p.reduce((a, b) => a + b, 0), i = 0; while (i < p.length - 1 && (z -= p[i]!) > 0) i++; return off[i]!.actionId;
 }
 const common = () => net;
-const LEVEL4 = { ways: 16, second: 3, third: 6, worlds: 4 };
+/** The strongest bot (forte.json). */
+const LEVEL4 = optionsOf(FORTE.pilot);
 /** After the match only: every choice made in it, with the hand held at that moment by the player at `seat` (the bot). */
 function openHand(save: any, seat: PlayerId) {
   const states = follow(save), other: PlayerId = seat === "p1" ? "p2" : "p1"; if (states.at(-1)!.phase !== "finished") throw new Error("la partita non è finita");

@@ -1,7 +1,7 @@
 """drink.py: tries lists against the top of the ladder, for the bots of the "drink" stable (bacheca/drink.md).
 
   drink.py play ENGINE LISTS.json RESULTS.jsonl --seed S --games N [--from K] [--plan] [--field ID,ID,...]
-      LISTS: {name: {leader, cards, plans?}}. Every list meets the same opponents with the same shuffles: pair k is one bot of the field, once going first and once second.
+      LISTS: {name: {leader, cards, plans?, net?}} (net: a network of its own, its folder, "$NETS/S2"). Every list meets the same opponents with the same shuffles: pair k is one bot of the field, once going first and once second.
       The field is the bots named, or the first 32 of the last marathon, each as often as the others, with the list and the taste they have in ENGINE (the w_engine documents). --plan: both sides plan whole turns, as in the world; without, the network alone.
       Run again with the same words it goes on from where it was.
   drink.py show RESULTS.jsonl... [--base NAME] [--foes] [--k K]     share of wins with a 95% interval on the pairs (K lists tried: Bonferroni), and the difference from NAME on the same shuffles"""
@@ -18,7 +18,7 @@ def play():
         q = k // 2; foe = random.Random(f"{seed}/{q // len(F)}").sample(F, len(F))[q % len(F)]
         for name, x in lists.items():
             if (name, k) in have: continue
-            taste = [p for p in x.get("plans", [])]; me = dict(id="me", leader=x["leader"], cards=dict(sorted(x["cards"].items())), tactics=[], taste=taste, level="forte", faults=[])
+            taste = [p for p in x.get("plans", [])]; me = dict(id="me", leader=x["leader"], cards=dict(sorted(x["cards"].items())), tactics=[], taste=taste, level="forte", faults=[], **({"net": os.path.expandvars(x["net"])} if x.get("net") else {}))
             todo.put((name, k, foe, dict(id=f"{name}/{k}", seed=f"{seed}/{q}", a=me, b=dict(W.side(foe), id="foe"), first=k % 2, lean=True, **({"pilot": ""} if plan else {})))); left += 1
     B = tick.Bench(); lock = threading.Lock(); done = [0, 0]; t0 = time.time(); f = open(out, "a"); W_ = int(os.environ.get("AHEAD", "3" if plan else "12"))
     def go(w):

@@ -1,0 +1,468 @@
+{
+ "hero": "OP18-079",
+ "foe": "OP05-098",
+ "sure": "idea",
+ "start": {
+  "go": "second",
+  "why": "Provato: vince 62 volte su 100 da primo e 77 da secondo (1600 partite della rete da sola); confermato su mescolate nuove e, tutte e 18 le coppie insieme, col bot più forte."
+ },
+ "role": "Controlli tu: i suoi corpi sono piccoli fino a 8 DON!!.",
+ "idea": "Lui guadagna Vite, ma OP18-113 gliele toglie senza dargli la carta. Metti prima OP18-100 e OP16-119, conserva un modo di togliere OP17-112 a 10 DON!! e conta un attacco in più, perché a zero Vite ne rimette una.",
+ "keep": {
+  "first": "OP17-109, oppure OP18-110.",
+  "second": "OP17-109 con OP18-100."
+ },
+ "first": {
+  "say": "1 DON!!: OP18-110; 3 DON!!: OP17-109; 5 DON!!: OP17-109 o EB05-051; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
+  "curves": [
+   {
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 1 DON!!: OP18-110; 3 DON!!: OP17-109; 5 DON!!: OP17-109 o EB05-051; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "plan": [
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP18-110": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12,
+       "put:EB05-051": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Lucci strappa le Vite. OP18-113 due volte: ogni volta l'altro perde una Vita senza prendere la carta. 3 DON!!: OP17-109; 5 DON!!: OP17-109; 7 DON!!: OP18-099 o OP18-103; 9 DON!!: OP18-113; 10 DON!!: OP18-113 o OP17-112",
+    "plan": [
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-099": 12,
+       "put:OP18-103": 9
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-113": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP17-112": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 3 DON!!: OP17-109; 7 DON!!: OP18-100 o OP18-099; 9 DON!!: OP16-119; OP18-117 a 10 DON!! solo se il tavolo è perso",
+    "plan": [
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP18-099": 9
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP16-119": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 10,
+       "edge": {
+        "max": -1.5
+       }
+      },
+      "lean": {
+       "put:OP18-117": 12,
+       "use:OP18-117": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113.",
+  "curves": [
+   {
+    "say": "Pesca e colpi grossi. OP17-109, poi un corpo grosso per turno. 2 DON!!: OP18-110; 4 DON!!: OP17-109; 6 DON!!: OP18-100 o OP17-109; 8 DON!!: OP16-119 o OP18-113; 10 DON!!: OP17-112 o OP18-113",
+    "plan": [
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-110": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12,
+       "put:OP18-113": 9
+      }
+     },
+     {
+      "say": "Pesca e colpi grossi",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP18-113": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Lucci strappa le Vite. OP18-113 due volte: ogni volta l'altro perde una Vita senza prendere la carta. 4 DON!!: OP17-109; 6 DON!!: OP18-103 o OP18-100; 8 DON!!: OP18-113; 10 DON!!: OP18-113 o OP17-112",
+    "plan": [
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-103": 12,
+       "put:OP18-100": 9
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-113": 12
+      }
+     },
+     {
+      "say": "Lucci strappa le Vite",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-113": 12,
+       "put:OP17-112": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Buster Call da dietro. Se il tavolo è perso, OP18-117 lo azzera e lascia cinque corpi. 4 DON!!: OP17-109; 6 DON!!: OP18-100; 8 DON!!: OP16-119; OP18-117 a 10 DON!! solo se il tavolo è perso",
+    "plan": [
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-100": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP16-119": 12
+      }
+     },
+     {
+      "say": "Buster Call da dietro",
+      "source": "piani-3",
+      "when": {
+       "leader": "OP18-079",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "edge": {
+        "max": -1.5
+       }
+      },
+      "lean": {
+       "put:OP18-117": 12,
+       "use:OP18-117": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con OP17-112 o OP18-113 nello stesso turno di due attacchi: la prima volta che va a zero non basta.",
+ "avoid": "Lasciargli quattro corpi da 4000 prima dei 10 DON!!: OP17-112 li porta tutti a 8000.",
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+}

@@ -10,7 +10,7 @@ export interface SearchOptions {
   /** turns played out before asking the network who is winning: 0 = right after the move, 1 = until this turn ends, 2 = until the next one ends */ turns: number;
   /** further imagined positions, shared out to the best half of the moves, then to the best quarter ... */ more: number;
   /** weight of the look-ahead against the network's own opinion, for each square root of a position imagined */ beta: number;
-  /** no search when the network is this sure */ sure: number; /** moves the network finds less likely than this are not tried */ floor: number;
+  /** another option takes the place of the network's favourite only if it is better by this many standard errors, measured on the same imagined positions: among many options the best one is partly the luckiest. 0 = its bare mean */ doubt: number; /** no search when the network is this sure */ sure: number; /** moves the network finds less likely than this are not tried */ floor: number;
   /** 1 = when the opponent could be beaten this turn, try every move that may do it */ lethal: number;
   /** 1 = deal the opponent the hands they are likelier to hold, not any hand */ hand: number;
   /** 1 = keep in mind the cards put under the deck, or seen and left there (memory.ts). Off: with it the bot won 46.4% ±2.7 against itself without, 720 matches. 2 = only the opponent's cards everybody saw go to their hand, searches above all */ recall: number;
@@ -20,6 +20,7 @@ export interface Mind {
   /** the odds of my moves, after the plans for this match */ odds?(probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId): number[];
   /** how much I like a move, whatever it is worth */ like?(s: GameState, me: PlayerId, off: readonly LegalAction[]): ((a: LegalAction) => number) | undefined;
   /** what my plans take away from a position in which my turn has just ended, on the scale of the network's value */ toll?(s: GameState, me: PlayerId): number;
+  /** the odds as the n-th plan known for this match would have them, only to draw one more way to play the turn (`hints` of plan.ts): the bot judges it like the others and is free to leave it. Nothing when there is no such plan */ hint?(n: number): ((probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId) => number[]) | undefined;
   /** moves this close to the best after looking ahead, on the scale `worth` gives, are as good */ near: number; /** the same where only the network's odds are read, in natural-log units */ nearNet: number;
 }
 /** The place of the best score, or of the best liked among those within `near` of it. */
@@ -27,7 +28,7 @@ export function pick(score: readonly number[], like: readonly number[] | undefin
   let b = 0; score.forEach((x, i) => { if (x > score[b]!) b = i; }); if (!like) return b; const top = score[b]!;
   score.forEach((x, i) => { if (x >= top - near && (like[i]! > like[b]! || (like[i] === like[b] && x > score[b]!))) b = i; }); return b;
 }
-export const DEFAULTS: SearchOptions = { worlds: 3, moves: 4, turns: 1, more: 0, beta: 40, sure: 0.9, floor: 0.03, lethal: 0, hand: 1, recall: 0 };
+export const DEFAULTS: SearchOptions = { worlds: 3, moves: 4, turns: 1, more: 0, beta: 40, sure: 0.9, floor: 0.03, lethal: 0, hand: 1, recall: 0, doubt: 0 };
 type List = Record<string, number>;
 export const offers = (s: GameState, net: Player, own: List) => table(observe(s, s.activePlayer), net.rows, own);
 const step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
@@ -55,7 +56,11 @@ export async function follow(net: Player, s: GameState, a: LegalAction, viewer: 
     s = step(s, off[b]!);
   }
 }
-export interface Thought { action: LegalAction; offered: LegalAction[]; root?: Score; q?: Map<number, number>; }
+export interface Thought { action: LegalAction; offered: LegalAction[]; root?: Score; q?: Map<number, number>; /** the same, position by position */ got?: Map<number, number[]> }
+/** What `doubt` takes off an option: how much its difference from the favourite swings from one imagined position to the next, on the positions both were judged in. */
+export function swing(v: readonly number[], base: readonly number[]): number {
+  const n = Math.min(v.length, base.length); if (n < 2) return 0; let m = 0, q = 0; for (let i = 0; i < n; i++) m += (v[i]! - base[i]!) / n; for (let i = 0; i < n; i++) q += (v[i]! - base[i]! - m) ** 2; return Math.sqrt(q / (n - 1));
+}
 export async function think(net: Player, s: GameState, own: List, seed: string, opt: SearchOptions, guess?: HandGuess, legal: LegalAction[] = getLegalActions(s, s.activePlayer), mind?: Mind): Promise<Thought> {
   const viewer = s.activePlayer, { d, off } = offers(s, net, own); if (!d) return { action: off[0]!, offered: off };
   const raw = await net.score(d), root = mind?.odds ? { ...raw, probs: mind.odds(raw.probs, off, s, viewer) as any as typeof raw.probs } : raw, like = mind?.like?.(s, viewer, off), order = off.map((_, i) => i).sort((a, b) => root.probs[b]! - root.probs[a]!);
@@ -87,9 +92,9 @@ export async function think(net: Player, s: GameState, own: List, seed: string, 
     alive.sort((a, b) => worth(b) - worth(a)); alive = alive.slice(0, Math.max(2, Math.ceil(alive.length / 2)));
     const n = Math.max(1, alive.length === 2 ? left : Math.ceil(left / 2)); await look1(alive, n); left -= n;
   }
-  const q = new Map(tried.filter((i) => got.get(i)!.length).map((i) => [i, mean(i)])); let best = alive[pick(alive.map(worth), like && alive.map((i) => like(off[i]!)), mind?.near ?? 0)]!;
+  const q = new Map(tried.filter((i) => got.get(i)!.length).map((i) => [i, mean(i)])); const last = (i: number) => worth(i) - (opt.doubt && i !== best0 ? opt.beta * opt.doubt * swing(got.get(i)!, got.get(best0)!) : 0); let best = alive[pick(alive.map(last), like && alive.map((i) => like(off[i]!)), mind?.near ?? 0)]!;
   // A move that won at once in every position imagined is played even if the network does not think much of it.
   const won = [...q].filter(([i, v]) => v === 1 && got.get(i)!.length >= opt.worlds).map(([i]) => i); if (won.length) { counts.wins++; best = won.reduce((a, b) => (root.probs[b]! > root.probs[a]! ? b : a)); }
   if (best !== best0) counts.changed++;
-  return { action: off[best]!, offered: off, root, q };
+  return { action: off[best]!, offered: off, root, q, got };
 }

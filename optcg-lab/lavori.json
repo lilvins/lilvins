@@ -1,5 +1,5 @@
 {
-  "updated": "30 dicembre 2026",
+  "updated": "31 dicembre 2026",
   "groups": [
     {
       "name": "Funziona già",
@@ -17,8 +17,20 @@
           "text": "Mondo dei bot, sparring e questa lista stanno nello stesso posto. Ogni chat del progetto può scaricare il bot da qui, provarlo e aggiornare il sito."
         },
         {
+          "title": "Letale, i puzzle",
+          "text": "70 puzzle da risolvere: una regola, la prima mossa giusta, il turno che chiude la partita. In 14 riprendi una partita a metà contro il bot, con la sua mano coperta. Si aprono da «Puzzle» nel menu."
+        },
+        {
+          "title": "Il bot nuovo",
+          "text": "Batte quello del 30 dicembre il 55,0% delle volte (fra 53,0 e 57,0) su 1.600 partite mai viste. Prova di più ogni turno, ricorda le carte cercate, para pensando a più mani possibili e sceglie di andare secondo in 18 incroci. Pensa circa il doppio."
+        },
+        {
           "title": "Sparring",
           "text": "Quattro livelli, analisi degli errori, mani e ricerche del bot a fine partita, deck builder con liste salvate."
+        },
+        {
+          "title": "Piani per incrocio",
+          "text": "Per ognuno dei 144 incroci fra i 12 mazzi principali una scheda corta: primo o secondo, che mano tenere, che cosa giocare turno per turno. Sono indizi misurati o idee, scritto su ognuna. Al bot, date come suggerimenti, non hanno fatto vincere abbastanza per tenerle."
         },
         {
           "title": "Cambiare una carta in mano",
@@ -108,7 +120,7 @@
         },
         {
           "title": "Piani e curva",
-          "text": "Il bot decide turno per turno e non ha un piano per i primi turni. È il suo limite principale."
+          "text": "Il bot guarda due turni avanti ma i piani lunghi non li trova ancora da solo. È il suo limite principale."
         },
         {
           "title": "Strategie da provare",

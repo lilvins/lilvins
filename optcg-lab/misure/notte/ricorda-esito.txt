@@ -1,0 +1,3 @@
+2400 games in full blocks: 51.4% [49.9, 52.8]; errors 0; games not in a full block 0
+  a first 51.6% of 1200 | a second 51.2% of 1200
+  with the Leader on either side: EB05-010 52 (488), OP09-042 53 (500), OP13-001 52 (428), OP14-001 52 (488), OP15-058 48 (436), OP17-039 51 (484), OP18-021 52 (444), OP18-060 52 (560), OP18-079 52 (468), ST10-002 49 (504)

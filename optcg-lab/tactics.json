@@ -183,6 +183,20 @@
       "start": "second",
       "lean": {}
     },
+    "spritz-second": {
+      "off": true,
+      "sure": true,
+      "given": true,
+      "bots": ["b164"],
+      "it": "Sceglie di andare secondo contro tutti",
+      "say": "Spritz (OP05-098, network S2): choose to go second, so the turn of its 8 DON!! plays OP17-114 or OP16-119",
+      "source": "SECONDO.md: +10.0 points, 95% from +0.4 to +19.6, 160 shuffles from both seats against eight of the top ten",
+      "when": {
+        "leader": "OP05-098"
+      },
+      "start": "second",
+      "lean": {}
+    },
     "big-080-041": {
       "sure": true,
       "given": true,

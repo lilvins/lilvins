@@ -1,0 +1,327 @@
+{
+ "hero": "OP09-042",
+ "foe": "OP18-021",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Coi piani in gioco da secondo vince 39,9 e da primo 35,2 su 2.000 partite; senza piani non cambia. È un indizio, non una regola: il bot oggi sceglie ancora di cominciare."
+ },
+ "role": "Buggy parte dietro, circa 37 su 100: deve reggere finché le sue carte grosse pesano di più.",
+ "idea": "Tutto gira su Alvida da 9, che il Leader mette in campo presto. Con lei in mano all'inizio vince fino a 17 punti in più. Nei primi turni si pesca e si prepara, dal terzo ogni turno un corpo grosso, senza buttare i counter prima.",
+ "keep": {
+  "first": "Alvida da 9, oppure Cross Guild o Mr.3 da 1 per trovarla",
+  "second": "Alvida da 9, oppure Cross Guild o Mr.3 da 1 per trovarla"
+ },
+ "first": {
+  "say": "1 DON!!: Mr.3 da 1 o niente. 3: Cross Guild. 5: Alvida da 9 con quello che porta. 7 e 9: di nuovo Alvida, o Mihawk, e Mr.3 da 4.",
+  "curves": [
+   {
+    "say": "Alvida ogni turno",
+    "plan": [
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "lean": {},
+      "keep": [
+       "EB05-021",
+       "OP09-057",
+       "OP09-056"
+      ]
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP09-056": 12
+      }
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:ST25-003": 9
+      }
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9,
+       "put:OP16-056": 6
+      }
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false
+      },
+      "lean": {
+       "take:EB05-021": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Mr.4 e Miss Merry Christmas",
+    "plan": [
+     {
+      "say": "Mr.4 e Miss Merry Christmas",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-051": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "Mr.4 e Miss Merry Christmas",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-051": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "Mr.4 e Miss Merry Christmas",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP18-051": 12,
+       "put:OP09-048": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: Mr.3 da 1. 4: Mr.3 da 4 o Alvida da 4. 6: Alvida da 9. 8: Alvida o Mihawk. 10: Mihawk e Mr.3 da 4.",
+  "curves": [
+   {
+    "say": "Alvida ogni turno",
+    "plan": [
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "lean": {},
+      "keep": [
+       "EB05-021",
+       "OP09-057",
+       "OP09-056"
+      ]
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP09-056": 12
+      }
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:ST25-001": 9
+      }
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:ST25-003": 9
+      }
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-021": 12,
+       "put:OP09-048": 9
+      }
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP09-048": 12,
+       "put:OP16-056": 9,
+       "put:EB05-021": 6
+      }
+     },
+     {
+      "say": "Alvida ogni turno",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true
+      },
+      "lean": {
+       "take:EB05-021": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Mr.4 e Miss Merry Christmas",
+    "plan": [
+     {
+      "say": "Mr.4 e Miss Merry Christmas",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-051": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "Mr.4 e Miss Merry Christmas",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP18-051": 12,
+       "put:EB05-021": 9
+      }
+     },
+     {
+      "say": "Mr.4 e Miss Merry Christmas",
+      "source": "piani",
+      "when": {
+       "leader": "OP09-042",
+       "foe": "OP18-021",
+       "second": true,
+       "turnMin": 12,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-051": 12,
+       "put:OP09-048": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Tardi, quando il campo di Franky è stato pulito almeno una volta.",
+ "avoid": "Correre sul Leader (−9,2) e forzare il Buggy da 10 (−6,8): in prova perdono tutti e due.",
+ "from": "1.000 partite di base e 2.000 coi piani, rete da sola (misure/piani/OP09-042_OP18-021.md). Mr.4 e Miss Merry Christmas: +3,0 ±2,3 su 56 posizioni nuove, solo nei turni in cui conviene (ramo claude/vigilant-fermat-bzr44n)."
+}

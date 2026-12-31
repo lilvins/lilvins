@@ -1,0 +1,506 @@
+{
+ "hero": "EB05-010",
+ "foe": "OP18-079",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "why": "Provato: vince 43 volte su 100 da primo e 61 da secondo (1600 partite della rete da sola); confermato su mescolate nuove e, tutte e 18 le coppie insieme, col bot più forte."
+ },
+ "role": "Corri tu dal primo turno: lui è lento fino a 6 DON!!.",
+ "idea": "Fino ai 6 DON!! non ha quasi niente sul tavolo: ogni attacco al Leader che salti è regalato. Da lì in poi i suoi corpi sono più grossi dei tuoi e le sue Vite nascondono carte che eliminano. Quando mette una carta scoperta fra le Vite, guarda qual è e scegli chi la fa girare.",
+ "keep": {
+  "first": "OP17-109 con una cerca.",
+  "second": "EB05-050 con EB05-052."
+ },
+ "first": {
+  "say": "1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-055 o EB05-016; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022.",
+  "curves": [
+   {
+    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 1 DON!!: EB05-050 o OP13-113; 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-055 o EB05-016; 9 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Megalo toglie il corpo girato. EB04-018 elimina chi ha appena attaccato, fino a 8000. 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 9 DON!!: EB05-016 o OP17-114; EB04-018 appena c'è un corpo girato fino a 8000 che conta",
+    "plan": [
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 6,
+       "theirs": {
+        "power": 6000
+       }
+      },
+      "lean": {
+       "put:EB04-018": 10,
+       "use:EB04-018": 10
+      }
+     }
+    ]
+   },
+   {
+    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 3 DON!!: OP17-109; 5 DON!!: EB05-055 o EB05-052; 7 DON!!: EB05-016; 9 DON!!: EB05-055 o OP17-114; OP17-022 a 10 DON!! solo quando chiude; se ha ancora 4 Vite, OP17-112",
+    "plan": [
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-109": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-052": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB05-016": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 10,
+       "foeLifeMax": 2
+      },
+      "lean": {
+       "put:OP17-022": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": false,
+       "turnMin": 10,
+       "foeLife": 4
+      },
+      "lean": {
+       "put:OP17-022": -8,
+       "put:OP17-112": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: EB05-050 o OP13-113; 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022.",
+  "curves": [
+   {
+    "say": "Nami e Robin. Pesca, Nami rimette una Vita, Robin la porta gratis. 2 DON!!: EB05-050 o OP13-113; 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: OP17-114 o EB05-055; 10 DON!!: OP17-112 o OP17-022",
+    "plan": [
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:EB05-050": 12,
+       "put:OP13-113": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-114": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Nami e Robin",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Megalo toglie il corpo girato. EB04-018 elimina chi ha appena attaccato, fino a 8000. 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-055 o EB05-016; 10 DON!!: OP17-112 o OP17-022; EB04-018 appena c'è un corpo girato fino a 8000 che conta",
+    "plan": [
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:EB05-016": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP17-112": 12,
+       "put:OP17-022": 9
+      }
+     },
+     {
+      "say": "Megalo toglie il corpo girato",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "theirs": {
+        "power": 6000
+       }
+      },
+      "lean": {
+       "put:EB04-018": 10,
+       "use:EB04-018": 10
+      }
+     }
+    ]
+   },
+   {
+    "say": "Shanks chiude. Curva normale, ma OP17-022 resta in mano finché può chiudere. 4 DON!!: EB05-052 o OP17-109; 6 DON!!: EB05-016 o EB05-055; 8 DON!!: EB05-055 o OP17-114; OP17-022 a 10 DON!! solo quando chiude; se ha ancora 4 Vite, OP17-112",
+    "plan": [
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB05-052": 12,
+       "put:OP17-109": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB05-016": 12,
+       "put:EB05-055": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:EB05-055": 12,
+       "put:OP17-114": 9
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "foeLifeMax": 2
+      },
+      "lean": {
+       "put:OP17-022": 12
+      }
+     },
+     {
+      "say": "Shanks chiude",
+      "source": "piani-3",
+      "when": {
+       "leader": "EB05-010",
+       "foe": "OP18-079",
+       "second": true,
+       "turnMin": 10,
+       "foeLife": 4
+      },
+      "lean": {
+       "put:OP17-022": -8,
+       "put:OP17-112": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Fra i 9 e i 10 DON!!, con OP17-022: i suoi grossi si girano e non parano.",
+ "avoid": "Aspettare ad attaccare il Leader fino al turno 8: è l'errore più caro misurato, −27,5 punti. Anche rinunciare a OP17-114 costa 5.",
+ "from": "chi comincia: misure/turno; ordine delle carte nella curva: confrontato con che cosa gioca il bot forte nel giro 1 a metà (misure/notte2) e in altre sue partite (misure/notte), tutti gli avversari insieme, senza guardare chi vince; errori misurati e curva di partenza: misure/piani, 1000 partite di base della rete da sola, vince il 55%; nessun piano provato lì ha battuto con sicurezza il gioco di oggi; le curve qui sotto sono suggerimenti ancora da provare."
+}
