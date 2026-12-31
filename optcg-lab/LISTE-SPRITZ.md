@@ -32,7 +32,7 @@ La prova stretta si salta. Le 8 liste differiscono fra loro di 2 copie e 0,8 pun
 
 **In pausa (22:16 UTC)**: l'utente ha scelto di provare prima la combinazione di `CHIUSURE.md`. Fatte 445 partite su 1.200, punteggio mai guardato, in `arc/liste-conferma-parziale.jsonl`. Codice di quelle partite: dcce6cb, rete W.
 
-## La conferma ricomincia col bot nuovo, scritto prima di giocare (31 dicembre, 10:15 UTC)
+## La conferma ricomincia col bot nuovo, scritto prima di giocare (31 dicembre, 10:12 UTC)
 
 La combinazione non è passata (`CHIUSURE.md`) e il bot è cambiato (`forte.json`, esame vinto col 55,0%). Le 445 partite di ieri erano con un altro bot e un'altra rete: si buttano, senza guardarne il punteggio.
 - **Liste**: `arc/liste-conferma2.json`, la stessa scelta di ieri: `oggi` contro `s1` (−4 OP16-119, +4 OP15-117, −2 EB04-058, +2 OP17-106).

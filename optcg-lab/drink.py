@@ -2,7 +2,8 @@
 
   drink.py play ENGINE LISTS.json RESULTS.jsonl --seed S --games N [--from K] [--plan] [--field ID,ID,...]
       LISTS: {name: {leader, cards, plans?, net?}} (net: a network of its own, its folder, "$NETS/S2"). Every list meets the same opponents with the same shuffles: pair k is one bot of the field, once going first and once second.
-      The field is the bots named, or the first 32 of the last marathon, each as often as the others, with the list and the taste they have in ENGINE (the w_engine documents). --plan: both sides plan whole turns, as in the world; without, the network alone.
+      The field is the bots named, or the first 32 of the last marathon, each as often as the others, with the list and the taste they have in ENGINE (the w_engine documents). --plan: both sides plan whole turns, as in the world; without, the strongest bot too (bout.ts).
+      ENGINE may also be a .json list of those sides, ready made (arc/liste-avversari.json): then no snapshot of the world is needed.
       Run again with the same words it goes on from where it was.
   drink.py show RESULTS.jsonl... [--base NAME] [--foes] [--k K]     share of wins with a 95% interval on the pairs (K lists tried: Bonferroni), and the difference from NAME on the same shuffles"""
 import collections, json, math, os, queue, statistics, sys, threading, time
@@ -11,7 +12,7 @@ opt = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 
 def field(W, ids=None): return [W.by[i] for i in (ids.split(",") if ids else [x[0] for x in W.event["final"][:32]])]
 def play():
-    W = tick.World(tick.engine(sys.argv[2])); lists = json.load(open(sys.argv[3])); out = sys.argv[4]; seed, n, k0 = opt("--seed"), int(opt("--games")), int(opt("--from", "0")); F = field(W, opt("--field")); plan = "--plan" in sys.argv; assert n % 2 == 0
+    sides = json.load(open(sys.argv[2])) if sys.argv[2].endswith(".json") else None; W = None if sides else tick.World(tick.engine(sys.argv[2])); lists = json.load(open(sys.argv[3])); out = sys.argv[4]; seed, n, k0 = opt("--seed"), int(opt("--games")), int(opt("--from", "0")); F = sides or field(W, opt("--field")); plan = "--plan" in sys.argv; assert n % 2 == 0
     have = {(x["l"], x["k"]) for x in map(json.loads, open(out)) if x["seed"] == seed and x["plan"] == plan} if os.path.exists(out) else set(); todo = queue.SimpleQueue(); left = 0
     import random
     for k in range(k0, k0 + n):
@@ -19,7 +20,7 @@ def play():
         for name, x in lists.items():
             if (name, k) in have: continue
             taste = [p for p in x.get("plans", [])]; me = dict(id="me", leader=x["leader"], cards=dict(sorted(x["cards"].items())), tactics=[], taste=taste, level="forte", faults=[], **({"net": os.path.expandvars(x["net"])} if x.get("net") else {}))
-            todo.put((name, k, foe, dict(id=f"{name}/{k}", seed=f"{seed}/{q}", a=me, b=dict(W.side(foe), id="foe"), first=k % 2, lean=True, **({"pilot": ""} if plan else {})))); left += 1
+            todo.put((name, k, foe, dict(id=f"{name}/{k}", seed=f"{seed}/{q}", a=me, b=dict(foe if sides else W.side(foe), id="foe"), first=k % 2, lean=True, **({"pilot": ""} if plan else {})))); left += 1
     B = tick.Bench(); lock = threading.Lock(); done = [0, 0]; t0 = time.time(); f = open(out, "a"); W_ = int(os.environ.get("AHEAD", "3" if plan else "12"))
     def go(w):
         on = {}
