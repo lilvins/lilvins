@@ -1,5 +1,6 @@
 # Piani per incrocio, gruppo 1
 
+- **Ranked a quote, parte `piani-1`: finita** alle 23:47 UTC, 89 partite su 89, 0 errori, 82 min, in `world/evento/quote-1/ris-piani-1.jsonl`. Punti non contati. Macchina libera.
 - **Ranked a quote, parte `piani-1`**: partita alle 22:25 UTC, 89 partite, controllo di rete e codice passato.
 
 - **Esame di ST30-001, parte 1 di 6: finito** (68 coppie, 0 errori, 84 minuti; macchina libera) alle 22:17 UTC, 68 righe su 68 in `misure/ace/ace-7baac23c754a-1.jsonl.gz`, 0 errori, risultato non guardato.
