@@ -50,3 +50,5 @@ Se il setaccio non passa: al massimo altre due varianti, poi ci si ferma.
 - **A 4 DON!! senza combo**: con il Luffy verde al posto delle cercate la combo entro 6 DON!! scende da 91% a 86% (lista B) e da 84% a 80% (lista A). Fra le sole partite in cui a 4 DON!! la combo non c'era: da 83% a 74% e da 70% a 61%. È il prezzo di un corpo da 6000 un turno prima; se valga la pena lo diranno le partite.
 
 **La lista C da sola** (`solitario.ts`, 2.000 partite, seme `lista-31`, errore circa ±2 punti): da primo entro 5 DON!! 86%, da secondo a 4 DON!! 48% e entro 6 90%, almeno due combo 51%. Con lo stesso seme la B fa 85, 46, 91 e 55; la A 81, 47, 85 e 37. La C vale la B; contro la A il guadagno è sulla seconda combo.
+
+La C è anche quasi la stessa lista arrivata 5ª al Regional di Utrecht del 6 dicembre (47 carte su 50 uguali). Nella stessa prova da sola la lista di Utrecht fa 84, 47, 91 e 50; quella 2ª alla Treasure Cup di Peoria 85, 51, 92 e 45; quella nei primi 16 al Regional di Parigi, con due OP15-032, 81, 45, 86 e 34.
