@@ -15,3 +15,4 @@
 - Franky 6 DON!!, parte 3 quarto 3: `misure/notte/giant-3-3.jsonl.gz`, 35 coppie, 0 errori (.err vuoti), 36 min. Non contate. Questa sessione ha finito.
 - Rete D, parte 3 (finita 15:06 UTC): `misure/notte2/reteD-e7b159a0-3.jsonl.gz`, 176 partite, 0 errori, 222 min. Non contate.
 - Merry Christmas, parte 0 (finita 20:24 UTC): `misure/natale/natale-0.jsonl.gz`, 167 coppie su 167, 0 errori, 5 h 17 min. Non contate.
+- Esame di Luffy & Ace, parte 0/6 (finita 22:20 UTC): `misure/ace/ace-7baac23c754a-0.jsonl.gz`, 68 coppie su 68, 0 errori, 1 h 28 min. Non contate.
