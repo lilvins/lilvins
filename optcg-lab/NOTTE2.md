@@ -167,14 +167,32 @@ Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 
 - Si riportano: percentuale e intervallo, da primo e da secondo, Leader per Leader (indizi: poche partite l'uno), quanto calcola in più, errori.
 - Se viene sotto il 53% si scrive com'è. Nessun secondo tentativo con lo stesso seme, nessuna partita aggiunta dopo aver guardato.
 
+### Esito dell'esame (contato una volta, 09:25 UTC)
+
+**Il bot nuovo vince il 55,0% (53,0 – 57,0) su 1.600 partite**, 0 errori, tutte in gruppi interi. Traguardo del 53% raggiunto, intervallo tutto sopra il 50%: **dimostrato più forte, entra** al posto di quello di prima (`forte.json`).
+
+| | Vince | Partite |
+|---|---|---|
+| Da primo | 53,5% | 572 |
+| Da secondo | 55,8% | 1.028 |
+
+Leader per Leader, da una parte o dall'altra (indizi, poche partite l'uno): OP05-098 60, OP18-021 58, EB05-010 57, OP18-079 56, OP14-001 55, OP17-039 55, OP13-001 54, ST10-002 54, ST38-001 53, OP15-058 52, OP18-060 52, OP09-042 51. Nessuno sotto il 50.
+
+- **Da dove viene**, guardato dopo e quindi solo indicativo: nelle coppie di `dado.json`, dove il bot nuovo sceglie di andare secondo, vince il 61,6% (57,3 – 65,9, 456 partite); in tutte le altre il 52,4% (50,2 – 54,5, 1.144). Una buona parte del guadagno è la scelta di chi comincia; il resto è il pensare di più.
+- **Quanto costa**: 2,07 volte il calcolo di prima (posizioni valutate dalla rete, parte 5).
+- **Regola 1**: 287 scelte su 287 uguali con le carte coperte rimescolate, 0 fughe.
+- **Codice**: controllato che le macchine avessero gli stessi file delle partite; l'arco di Spritz ha giocato da una copia di `355c1e3`.
+- **Le partite non si ripetono identiche da una macchina all'altra.** 16 partite della parte 0 le hanno giocate due macchine: mosse diverse in tutte, vincitore diverso in 6. Il codice è lo stesso, e qui la stessa partita rigiocata tre volte, da sola e insieme ad altre, esce identica: cambia il modo di calcolare la rete, che dipende dal processore (`fastnet`: AMX, numeri a 8 bit o ONNX). Le due squadre di una partita usano sempre lo stesso, quindi il confronto resta alla pari.
+  Nel conto vale la copia della macchina a cui la parte era assegnata, come deciso prima di guardare; con le altre 16 verrebbe 54,9% (52,8 – 56,9).
+
 ## Le altre chat
 
 Decise alle 02:47 UTC, dopo aver controllato che il lavoro di quelle chiuse fosse tutto su GitHub. Una chat chiusa si può sempre riaprire.
 
 | Chat | Che cosa ne è stato |
 |---|---|
-| calcolo notte 1, 2, 3, 4 | lavorano: giro 1, giro 2, esame |
-| piani per incrocio, gruppi 1, 2, 3 | lavorano: le curve dei 144 incroci, più le partite |
+| calcolo notte 1, 2, 3, 4 | finito: giro 1, giro 2, esame |
+| piani per incrocio, gruppi 1, 2, 3 | finito: le curve dei 144 incroci, più le partite |
 | studio e allenamento | lavora: la rete D |
 | arco di Spritz | finisce la prova in corso, poi presta la macchina |
 | mondo dei bot, ladder | tiene vivo il sito e prepara la pagina delle curve |
