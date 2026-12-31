@@ -104,7 +104,8 @@
       "lean": {
         "take:PRB02-005": 9,
         "play:PRB02-005": 9
-      }
+      },
+      "shown": false
     },
     "hunt-luffy-hard": {
       "it": "Contro Buggy, da secondo, tiene solo mani con il Luffy da 4 e lo gioca a 4 DON!!",
@@ -122,7 +123,8 @@
       "lean": {
         "take:PRB02-005": 9,
         "play:PRB02-005": 9
-      }
+      },
+      "shown": false
     },
     "play-luffy": {
       "it": "Contro Buggy, da secondo, cerca e gioca il Luffy da 4",
@@ -137,7 +139,8 @@
       "lean": {
         "take:PRB02-005": 9,
         "play:PRB02-005": 9
-      }
+      },
+      "shown": false
     },
     "hunt-alvida": {
       "it": "Tiene solo mani con l'Alvida da 9 o con chi la cerca",
@@ -154,7 +157,8 @@
       ],
       "lean": {
         "take:EB05-021": 9
-      }
+      },
+      "shown": false
     },
     "buggy-second": {
       "sure": true,
@@ -219,6 +223,22 @@
       "source": "MATCHUP-RISULTATI.md: +7.8 and +13.0 (400 and 200 games)",
       "when": {
         "leader": "OP09-081",
+        "foe": "OP11-022",
+        "foeShort": true,
+        "noKill": true
+      },
+      "lean": {
+        "face": -14
+      }
+    },
+    "big-001-022": {
+      "sure": true,
+      "given": true,
+      "it": "Contro OP11-022 non attacca il Leader finché l'altro non ha i DON!! per la sua carta più cara",
+      "say": "No attack on the Leader in the turns before the opponent has the DON!! for its dearest Character",
+      "source": "MATCHUP.md on claude/optcg-livelli: +11.0 [+2.6, +19.4] at the highest level with network G (200 pairs); MATCHUP-RISULTATI.md on claude/optcg-alvida: +20.8 [+14.6, +26.9] with network W",
+      "when": {
+        "leader": "OP09-001",
         "foe": "OP11-022",
         "foeShort": true,
         "noKill": true

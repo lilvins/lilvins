@@ -242,6 +242,78 @@
      "by": 8
     }
    }
+  },
+  "giant-r": {
+   "say": "Only the second half of giant-a: above 6 DON!!, Gum-Gum Giant OP09-078 is used on the opponent's first attack; nothing is given back on purpose",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 7
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 0,
+    "worth": 0,
+    "rescue": {
+     "card": "OP09-078",
+     "max": 8,
+     "by": 8
+    }
+   }
+  },
+  "giant-e": {
+   "say": "giant-a, only from 8 DON!! on the other side (10 next turn) and milder: a DON!! is given back where it costs little",
+   "source": "user",
+   "when": {
+    "foe": "ST10-002",
+    "foeDon": 8
+   },
+   "lean": {},
+   "purse": {
+    "max": 6,
+    "by": 1,
+    "worth": 0.05,
+    "rescue": {
+     "card": "OP09-078",
+     "max": 8,
+     "by": 8
+    }
+   }
+  },
+  "ten-play": {
+   "say": "Rocks.D.Xebec OP17-118 is played as soon as it can be",
+   "source": "user, from a match against this deck; NOTTE.md",
+   "when": {
+    "leader": "OP17-039"
+   },
+   "lean": {
+    "put:OP17-118": 9
+   }
+  },
+  "ten-keep": {
+   "say": "ten-play, and it is not spent as a counter or a discard while there is another way",
+   "source": "user, from a match against this deck; NOTTE.md",
+   "when": {
+    "leader": "OP17-039"
+   },
+   "lean": {
+    "put:OP17-118": 9,
+    "spend:OP17-118": -3,
+    "drop:OP17-118": -3
+   }
+  },
+  "ten-hold": {
+   "say": "ten-play, and it is almost never spent as a counter or a discard",
+   "source": "user, from a match against this deck; NOTTE.md",
+   "when": {
+    "leader": "OP17-039"
+   },
+   "lean": {
+    "put:OP17-118": 9,
+    "spend:OP17-118": -8,
+    "drop:OP17-118": -8
+   }
   }
  }
 }

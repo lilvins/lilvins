@@ -11,6 +11,11 @@
    "nota": "vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4)"
   },
   {
+   "nome": "S2",
+   "stato": "in uso, solo Spritz (b164)",
+   "nota": "G più 100 partite sue rigiudicate: +1,17 (-0,44/+2,77) su 2.400, +3,0 (-2,0/+8,0) su 200 col pianificatore; gli altri gialli +0,71 e restano con G"
+  },
+  {
    "nome": "H",
    "stato": "scartata",
    "nota": "media di quattro corse: 50,9% (49,7-52,0), meno di G"
@@ -23,9 +28,14 @@
    "nota": "8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida"
   },
   {
+   "nome": "sparring al massimo, senza sguardo lontano",
+   "stato": "sostituito",
+   "nota": "16 modi, 4 mondi, due riprove: in uso fino al 30 dicembre 2026"
+  },
+  {
    "nome": "sparring al massimo",
    "stato": "in uso",
-   "nota": "sparring e bot del mondo: 16 modi, 4 mondi, due riprove"
+   "nota": "come sopra, e giudica una posizione giocando avanti due turni invece di uno (`turns=2`): 53,8% (51,6–55,9) contro quello di prima, 1.200 partite. Sparring, bot del mondo e tutte le prove"
   },
   {
    "nome": "pilota della sfida",
@@ -70,23 +80,23 @@
   {
    "chi": "OP09-001",
    "contro": "OP11-022",
-   "nome": "starve-big",
-   "stato": "da provare col bot forte",
-   "nota": "+14,0 con la rete sola"
+   "nome": "big-001-022",
+   "stato": "nei bot",
+   "nota": "+11,0 (2,6-19,4) al livello massimo"
   },
   {
    "chi": "OP09-081",
    "contro": "ST21-001",
    "nome": "starve-big",
-   "stato": "da provare col bot forte",
-   "nota": "+7,5 con la rete sola"
+   "stato": "scartato",
+   "nota": "-1,0 (-7,8/+5,8) al livello massimo"
   },
   {
    "chi": "OP11-022",
    "contro": "OP11-022",
    "nome": "starve-6",
-   "stato": "da provare col bot forte",
-   "nota": "+7,0 con la rete sola"
+   "stato": "scartato",
+   "nota": "+3,5 (-1,7/+8,7) al livello massimo: non dimostrato"
   },
   {
    "chi": "OP11-022",
