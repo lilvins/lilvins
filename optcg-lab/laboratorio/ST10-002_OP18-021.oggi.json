@@ -535,7 +535,7 @@
     }
    },
    {
-    "say": "the combo can come down: nothing else is paid for",
+    "say": "the combo can come down and Franky has already used a Giant: the attacks first, nothing else is paid for",
     "source": "user",
     "when": {
      "leader": "ST10-002",
@@ -550,7 +550,13 @@
      },
      "active": {
       "min": 10
-     }
+     },
+     "gone": {
+      "OP09-078": 1
+     },
+     "doubts": [
+      "OP09-078"
+     ]
     },
     "lean": {
      "put:OP05-119": 6
@@ -559,6 +565,129 @@
      "card": "OP05-119",
      "don": 10,
      "by": 40
+    }
+   },
+   {
+    "say": "the combo can come down: nothing else is paid for, and whether to attack before it is for the planner to weigh",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "fresh": {
+      "OP09-078": 1
+     },
+     "doubts": [
+      "OP09-078"
+     ]
+    },
+    "lean": {
+     "put:OP05-119": 6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40,
+     "free": true
+    }
+   },
+   {
+    "say": "the combo can come down: nothing else is paid for, and whether to attack before it is for the planner to weigh",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ]
+    },
+    "lean": {
+     "put:OP05-119": 6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40,
+     "free": true
+    }
+   },
+   {
+    "say": "Franky showed a Giant and is on 7 or 8 DON!!: the 10-cost Luffy before any attack, or the Giant takes the DON!! down to 6",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ],
+     "foeDonMax": 8,
+     "foeLife": 1
+    },
+    "lean": {
+     "put:OP05-119": 60
+    }
+   },
+   {
+    "say": "Franky stays on 7 or 8 DON!! and has not used a Giant yet: with 3 Life the 10-cost Luffy before any attack",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "foeDonMax": 8,
+     "foeLife": 1,
+     "doubts": [
+      "OP09-078"
+     ],
+     "fresh": {
+      "OP09-078": 1
+     },
+     "life": 3
+    },
+    "lean": {
+     "put:OP05-119": 60
     }
    },
    {
@@ -675,7 +804,8 @@
      },
      "active": {
       "min": 10
-     }
+     },
+     "foeDonMax": 6
     },
     "lean": {
      "board": -6
@@ -684,6 +814,59 @@
      "card": "OP05-119",
      "don": 10,
      "by": 40
+    }
+   },
+   {
+    "say": "to close: nothing else is paid for before the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119"
+     ],
+     "foeLifeMax": 1,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "foeDon": 7,
+     "lacks": [
+      "EB05-033"
+     ]
+    },
+    "lean": {
+     "board": -6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40
+    }
+   },
+   {
+    "say": "to close, with the combo in hand: the Leader is the target",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeLifeMax": 1,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "foeDon": 7
+    },
+    "lean": {
+     "board": -6
     }
    },
    {
