@@ -58,6 +58,21 @@ Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 
 
 Alle **04:10** ognuno consegna quello che c'è già, senza fermare le partite: `cat .work/notte2/giro1-80a2325d-P/?.jsonl | gzip -9 > misure/notte2/giro1-80a2325d-P.jsonl.gz`, commit e push. Alle 05:00 il comando finisce da solo e riscrive lo stesso file: commit e push.
 
+### Esito del giro 1 (contato una volta, 05:03 UTC)
+
+920 partite in otto parti, 0 errori; 864 in gruppi interi. La parte 8 non è stata giocata: la macchina dell'arco di Spritz non si è liberata. Percentuale di vittorie del bot con la correzione contro lo stesso bot senza:
+
+| Correzione | Vince | Al 95% | |
+|---|---|---|---|
+| `mondi` | 52,6% | 49,9 – 55,2 | **entra** |
+| `difesa` | 50,96% | 48,2 – 53,7 | fuori per un soffio, si riprova nel giro 2 |
+| `idee` | 50,5% | 47,8 – 53,3 | fuori |
+| `mano` | 48,6% | 46,0 – 51,3 | fuori |
+| `effetti` | 48,0% | 45,4 – 50,7 | fuori |
+| `fiducia` | 47,9% | 45,2 – 50,6 | fuori |
+
+Nessuna è dimostrata: tutti gli intervalli toccano il 50. `leve.py` stampa 51,0 per `difesa`, ma il numero vero è 50,964 e la regola diceva 51: resta fuori.
+
 ## Rete D (chat dello studio)
 
 Da ogni partita del giro 1 (`DIARY=1`) resta, per ogni scelta che il bot ha studiato, la prima scelta della rete, la mossa giocata, e per le altre quante posizioni ha guardato, la differenza media e quanto ballava, in millesimi: `[mossa, favorita, giocata, valore, [[opzione, posizioni, differenza, sbalzo], …]]`. Sono lezioni già pagate.
@@ -107,6 +122,17 @@ Base: il bot nuovo uscito dal giro 1. Seme `giro2-3bf8bd02`, dalle 05:20 alle 06
 - `cautela` (`doubt=1`, nuova): una mossa diversa da quella preferita dalla rete si gioca solo se è migliore di più di un errore standard, misurato sulle stesse posizioni immaginate. Viene da un conto della chat dello studio sul giro 1, fatto senza guardare le correzioni: quando il bot lascia la preferita, di quello che prometteva ne arriva davvero circa un decimo (0,09, da −0,01 a 0,19). Fra tante opzioni misurate poche volte la migliore è in parte la più fortunata. Non costa calcolo in più.
 
 Se `idee` non è entrata nel giro 1, `curve` porta con sé `hints=3`.
+
+**Aggiunte dopo aver contato il giro 1, alle 05:06 UTC, prima di ogni partita del giro 2:**
+
+- `difesa` si riprova. Nel giro 1 ha fatto 50,96%: sotto il 51 scritto prima, quindi per la regola è fuori. Qui entra solo se la media dei due giri insieme, pesata per la loro precisione, arriva al 51%.
+- `coraggio` (`beta=80,gbeta=40`): il contrario di `fiducia`, che nel giro 1 ha perso. Quello che il bot misura pesa il doppio rispetto alla prima scelta della rete.
+
+```bash
+NET=<cartella di G> ./notte2.sh misure/notte2/giro2.json 3600 giro2-3bf8bd02 P 9 06:30
+```
+
+Parti `P`: 0 notte-1, 1 notte-2, 2 notte-4, 3 piani-1, 4 piani-2, 5 principale, 6 notte-3, 7 piani-3, 8 studio (quando ha finito il suo conto).
 
 **Correzione a una riga della tabella del giro 1:** `fiducia` (`beta=20,gbeta=40`) vuol dire dare più peso alla prima scelta della rete nel proprio turno, non meno.
 
