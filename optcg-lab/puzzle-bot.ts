@@ -1,4 +1,4 @@
-// puzzle-bot.ts : positions for "Batti il bot". The strongest bot plays whole matches against itself; a turn of p1 near the end is kept if, from there, the bot in our seat beats the bot in theirs neither always nor hardly ever.
+// puzzle-bot.ts : positions for "Batti il bot". The strongest bot plays whole matches against itself; a turn of p1 near the end is kept if, from there, the bot in our seat beats the bot in theirs at least once: `won` of `of` says how hard it is.
 // One line per position: { config, actions (the match so far), turn, won, of }. env NET, SHARD, SALT, FOR=seconds, ROLLS (10). The person's seat is always p1.
 import { readFileSync } from "node:fs"; import { createGame, findOfferedAction, getLegalActions, type GameState } from "@one-piece-sim/engine-core"; import { resolveMatchDecks } from "@one-piece-sim/decks"; import type { PlayerId } from "@one-piece-sim/protocol";
 import { Net } from "./net.js"; import { Rng } from "./imagine.js"; import { pilotOf, STRONG, type List } from "./bout.js"; import { Planner } from "./plan.js"; import { advance } from "./memory.js";
@@ -17,7 +17,7 @@ let next = 0; const work = async () => { for (let g = next++; Date.now() < end; 
   for (const i of opens.slice(-2)) { // its last two turns but one
     const s = log.states[i]!; const roll = async (from: number, n: number) => (await Promise.all(Array.from({ length: n }, (_, k) => on(config, s, `${name}-${g}/${i}/r${from + k}`)))).filter((e) => e.winner === "p1").length; // side by side: the network works in bigger batches
     let won = await roll(0, 4), of = 4; if (won > 0 && won < 4) { won += await roll(4, ROLLS - 4); of = ROLLS; }
-    console.error(`${name}-${g} ${a.leader} v ${b.leader} turn ${s.turn}/${last.turn}: ${won}/${of}`); if (won / of >= 0.15 && won / of <= 0.7) console.log(JSON.stringify({ config, actions: log.actions.slice(0, i), turn: s.turn, won, of, life: [s.players.p1.life.length, s.players.p2.life.length] }));
+    console.error(`${name}-${g} ${a.leader} v ${b.leader} turn ${s.turn}/${last.turn}: ${won}/${of}`); if (won) console.log(JSON.stringify({ config, actions: log.actions.slice(0, i), turn: s.turn, won, of, life: [s.players.p1.life.length, s.players.p2.life.length] }));
   }
 } };
-await Promise.all([work(), work(), work()]); process.exit(0);
+await Promise.all(Array.from({ length: Number(process.env.SIDE ?? 2) }, work)); process.exit(0);
