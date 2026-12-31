@@ -80,3 +80,5 @@
 - La conferma (+3,0 ±2,3, 56 posizioni) è con la rete sola e scegliendo quando giocarla. Il registro chiede ancora la prova col bot forte. Se arriva il sì, la metto come suggerimento che il bot può scartare (`hint`), non come mossa forzata.
 
 Bot di Buggy che hanno la carta in lista: b02 (2), b03 (3), b04 (2), b05 (2), b129 (2), b137 (1). Senza: b01, b127, b130, b141, b144, b166. Nessuna lista cambiata.
+
+**Ritmo misurato col bot nuovo** (primo giro, 31 dicembre 2026, finito alle 10:48 UTC): 47 ranked in 58 minuti, cioè circa 49 all'ora; il giro prima, con le stesse impostazioni, 75 in 36 minuti, circa 124 all'ora. **2,5 volte più lento**, un giro per parte. Più del 2,07 dell'esame, che contava le posizioni valutate e non il tempo. La memoria regge: 1–1,8 GB per processo, 4 insieme. Zero errori nei controlli. Il pilota resta intero; ogni giro ha meno partite.
