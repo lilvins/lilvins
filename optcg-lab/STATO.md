@@ -649,3 +649,13 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - I primi 56 hanno una soluzione che regge a ogni risposta dell'avversario, trovata provandole tutte (`puzzle-test.ts`: a posto). «Batti il bot» no: ogni partita dice quante volte il bot al massimo l'ha vinta dallo stesso posto, con 4, 6 o 8 prove. Sono poche: il livello è un'indicazione, non una misura.
 - Il tavolo è provato nella pagina a 1280x860 e 390x664: attacchi, DON!!, counter, blocco, scarti, una partita intera. La versione online non è stata provata col bot acceso.
 - Le posizioni usano le regole con le correzioni di `claude/optcg-carte`, non ancora unite al ramo comune.
+
+## Seconda notte: il bot nuovo batte quello di prima (31 dicembre 2026)
+
+- **55,0% (53,0 – 57,0) su 1.600 partite** contro il bot del 30 dicembre, 0 errori, criterio e seme scritti prima, un conto solo. Traguardo chiesto: 53%. Tutto in `NOTTE2.md`.
+- Dentro ci sono, sulla stessa rete G: più prove per ogni modo di giocare il turno, il ricordo delle carte cercate, 16 mani possibili invece di 4 quando difende, più peso a quello che il bot misura rispetto al gusto della rete, e la scelta di andare secondo in 18 incroci. Costa 2,07 volte il calcolo.
+- Da sola nessuna di queste correzioni al pensiero era dimostrata nei due giri di prova. Guardando dopo, nei 18 incroci dove va secondo vince il 61,6% (57,3 – 65,9), negli altri il 52,4% (50,2 – 54,5).
+- Le 144 schede dei piani (uno per ogni incrocio dei 12 mazzi principali, 100 "indizio" e 44 "idea") sono sul sito. Date al bot come suggerimenti: 50,9% (48,4 – 53,3), sotto la soglia, quindi non le usa.
+- Bocciate: cautela, fiducia, mano, effetti, i piani dello studio come suggerimenti.
+- La rete D dello studio è arrivata dopo il termine: da provare a parte.
+- Una partita si ripete identica sulla stessa macchina, ma non su processori diversi.
