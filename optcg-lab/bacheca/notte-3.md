@@ -23,3 +23,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 ## notte2 esame parte 6 (2cc3300, rete G): finale, 160 partite di 160, errori 0, circa 145 minuti
 ## giant parte 3 quarto 2 (a7bb1ed, rete G): finale, 36 coppie, errori 0, 29 minuti
 - 11:30 UTC: prendo la conferma Spritz, blocco `--from 500 --games 100` (arc/liste-conferma2-500.jsonl), poi rete D parte 2.
+- 13:04 UTC: la macchina si era riavviata (ferma dalle 12:06, 27 righe salve); conferma Spritz 500 rilanciata, riprende.
