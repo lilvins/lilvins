@@ -1,5 +1,6 @@
 # Piani per incrocio, gruppo 1
 
+- **Franky a 6 DON!! contro Luffy, parte 6 quarto 0: finito** alle 10:07 UTC, 36 coppie di partite in `misure/notte/giant-6-0.jsonl.gz`, 0 errori, risultato non guardato. Computer libero.
 - **Franky a 6 DON!! contro Luffy, parte 6 quarto 0**: partito alle 09:36 UTC, circa 36 coppie, una o due ore. Risultati non guardati.
 
 - **Esame (`esame2-21e5a671`), parte 3 di 10: finito** alle 08:38 UTC, 160 partite su 160, 0 errori, risultato non guardato.
