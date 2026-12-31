@@ -1,0 +1,236 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP05-098",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "sure": "provato",
+  "why": "Da secondo vinci 70 volte su 100, da primo 50."
+ },
+ "role": "Tu metti pressione, lui aspetta con Vite e bloccanti.",
+ "idea": "Con OP11-106 toglie un costo fino a 5 pagando una sua Vita: OP18-034 a costo 6 si salva, quindi è il corpo su cui contare. OP18-031 si gira per salvare un pezzo più piccolo. Quando arriva a zero Vite ne rimette una, una volta per turno.",
+ "keep": {
+  "first": "OP18-061 o EB02-017 con OP18-034.",
+  "second": "OP18-061, OP18-034 e PRB02-005."
+ },
+ "first": {
+  "say": "1 DON!!: EB02-017. 3 DON!!: OP18-061. 5 DON!!: EB02-035. 7 DON!!: OP18-034 con OP18-027.",
+  "curves": [
+   {
+    "say": "due corpi al 7",
+    "plan": [
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "due corpi al 7",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP18-061. 4 DON!!: PRB02-005, che gli toglie EB04-058 a 5 DON!!. 6 DON!!: OP18-034 con EB02-035. 8 DON!!: OP18-034 con OP18-027.",
+  "curves": [
+   {
+    "say": "PRB02-005 prima di EB04-058",
+    "plan": [
+     {
+      "say": "PRB02-005 prima di EB04-058",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "PRB02-005 prima di EB04-058",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "PRB02-005 prima di EB04-058",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "PRB02-005 prima di EB04-058",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "scudo di OP18-031",
+    "plan": [
+     {
+      "say": "scudo di OP18-031",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "scudo di OP18-031",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP18-031": 12,
+       "put:PRB02-005": 9
+      }
+     },
+     {
+      "say": "scudo di OP18-031",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     },
+     {
+      "say": "scudo di OP18-031",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Servono due attacchi in più delle sue Vite nello stesso turno: OP18-075 rialza un 7000 e EB02-061 attacca due volte.",
+ "avoid": "Portarlo a zero Vite con l'ultimo attacco del turno: ne rimette una.",
+ "from": "prova del dado turno-1, 400 mescolate: cominciare vale -17,5 [-23,3, -11,7], vince 51% da primo e 68% da secondo; andare secondi è confermato dall'esame turno-esame (TURNO.md); la curva scritta qui non è stata provata in questa forma."
+}

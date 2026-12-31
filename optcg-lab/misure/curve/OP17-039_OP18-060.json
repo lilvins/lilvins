@@ -1,0 +1,279 @@
+{
+ "hero": "OP17-039",
+ "foe": "OP18-060",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "sure": "provato",
+  "why": "Da secondo OP17-040 arriva a 6 DON!!, prima di OP18-119."
+ },
+ "role": "Lui riempie il cimitero e rimette in campo; tu tieni il campo più grosso.",
+ "idea": "Quasi tutti i suoi Personaggi tornano quando vanno KO, ma tornare gli costa carte dalla mano. OP17-046 e OP17-056 li tolgono senza KO, quindi non tornano. OP17-040 difende il Leader e regge tutto fino a OP18-119.",
+ "keep": {
+  "first": "OP17-049 con OP17-045 o OP17-052; OP17-118 qui pesa più che altrove.",
+  "second": "OP17-045 con OP17-040 o OP17-044."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-045 o OP17-052. 5 DON!!: OP17-049. 7 DON!!: OP17-040. 9 DON!!: OP17-048 o un altro OP17-040. 11: OP17-118.",
+  "curves": [
+   {
+    "say": "OP17-049 poi OP17-040",
+    "plan": [
+     {
+      "say": "OP17-049 poi OP17-040",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": false
+      },
+      "keep": [
+       "OP17-049"
+      ],
+      "lean": {
+       "take:OP17-049": 9
+      }
+     },
+     {
+      "say": "OP17-049 poi OP17-040",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-052": 9
+      }
+     },
+     {
+      "say": "OP17-049 poi OP17-040",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-044": 9
+      }
+     },
+     {
+      "say": "OP17-049 poi OP17-040",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "OP17-049 poi OP17-040",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "OP17-049 poi OP17-040",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP17-045. 4 DON!!: OP17-044 o OP17-042. 6 DON!!: OP17-040. 8 DON!!: OP17-048. 10 DON!!: OP17-118.",
+  "curves": [
+   {
+    "say": "OP17-040 a 6 DON!!",
+    "plan": [
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "OP17-040 a 6 DON!!",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "rimozioni senza KO",
+    "plan": [
+     {
+      "say": "rimozioni senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "rimozioni senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12
+      }
+     },
+     {
+      "say": "rimozioni senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12
+      }
+     },
+     {
+      "say": "rimozioni senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "rimozioni senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Il turno in cui salta il muro dei bloccanti OP18-093: tieni OP17-055 per quel colpo.",
+ "avoid": "Rendere il Leader imbloccabile troppo presto (−5,5) e non voler mai scartare i pezzi grossi (−5): qui pescare vale di più.",
+ "from": "1000 partite della rete da sola in misure/piani (vince 56,6%: 54,0 da primo, 59,2 da secondo); un piano rigiocato su 1000 partite nuove: -0,5 punti [-3,3, +2,3]; prova del dado turno-1, 400 mescolate: cominciare vale -19,0 [-25,4, -12,6], vince 45% da primo e 64% da secondo; andare secondi è confermato dall'esame turno-esame (TURNO.md); la curva scritta qui non è stata provata in questa forma."
+}

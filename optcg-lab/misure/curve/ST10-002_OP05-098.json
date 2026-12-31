@@ -1,0 +1,268 @@
+{
+ "hero": "ST10-002",
+ "foe": "OP05-098",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "sure": "provato",
+  "why": "Da secondo vinci 19 volte su 100, da primo 13: poco, ma confermato."
+ },
+ "role": "Lui aspetta con Vite e bloccanti; tu prepari un turno doppio che lo svuota.",
+ "idea": "Incrocio molto difficile. Una volta per turno, quando arriva a zero Vite, ne rimette una: anche nel tuo turno in più. ST21-003 impedisce i bloccanti per un attacco, e i corpi a costo 7 e 8 si salvano da OP11-106.",
+ "keep": {
+  "first": "Chi cerca con OP17-074.",
+  "second": "EB01-061 con EB04-007."
+ },
+ "first": {
+  "say": "1 DON!!: ST31-005. 3 DON!!: OP17-074. 5 DON!!: EB01-061. 7 DON!!: EB04-007. 9 DON!!: P-107.",
+  "curves": [
+   {
+    "say": "corpi che restano",
+    "plan": [
+     {
+      "say": "corpi che restano",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "corpi che restano",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-074": 12,
+       "put:OP05-067": 9
+      }
+     },
+     {
+      "say": "corpi che restano",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-061": 12
+      }
+     },
+     {
+      "say": "corpi che restano",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "corpi che restano",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "corpi che restano",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "corpi che restano",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": false,
+       "hand": [
+        "OP05-119"
+       ],
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -6
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: ST31-005 e OP01-016. 4 DON!!: EB01-061. 6 DON!! più uno: EB04-007. 8 DON!!: P-107. 10 DON!!: OP05-119.",
+  "curves": [
+   {
+    "say": "corpi e poi turno doppio",
+    "plan": [
+     {
+      "say": "corpi e poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:ST31-005": 12,
+       "put:OP01-016": 9,
+       "put:EB04-002": 6
+      }
+     },
+     {
+      "say": "corpi e poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:EB01-061": 12,
+       "put:OP17-074": 9
+      }
+     },
+     {
+      "say": "corpi e poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB04-007": 12
+      }
+     },
+     {
+      "say": "corpi e poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:P-107": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "corpi e poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP05-119": 12,
+       "put:EB04-007": 9
+      }
+     },
+     {
+      "say": "corpi e poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": true,
+       "hand": [
+        "OP05-119"
+       ],
+       "lacks": [
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": -6
+      }
+     },
+     {
+      "say": "corpi e poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": true,
+       "hand": [
+        "OP05-119",
+        "EB05-033"
+       ]
+      },
+      "lean": {
+       "put:OP05-119": 6
+      }
+     },
+     {
+      "say": "corpi e poi turno doppio",
+      "source": "curve",
+      "when": {
+       "leader": "ST10-002",
+       "foe": "OP05-098",
+       "second": true
+      },
+      "lean": {
+       "take:EB05-033": 4,
+       "spend:EB05-033": -3
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Nel turno di OP05-119 attacca prima con tutti e portalo a zero Vite: ne rimette una. Nel turno in più restano il Leader e OP05-119, e lui può rimetterne un'altra: servono anche corpi che lo abbiano già svuotato di carte.",
+ "avoid": "Iniziare il turno doppio con lui a 3 o 4 Vite: nel turno in più attaccano solo il Leader e OP05-119.",
+ "from": "prova del dado turno-1, 400 mescolate: cominciare vale -6,2 [-10,5, -2,0], vince 16% da primo e 22% da secondo; andare secondi è confermato dall'esame turno-esame (TURNO.md); la curva scritta qui non è stata provata in questa forma."
+}

@@ -31,7 +31,7 @@ for f in sorted(glob.glob(at + "/*_*.json")):
                 if not isinstance(t.get("lean"), dict) or "say" not in t or "source" not in t: say(f"{k}: an entry without lean, say or source")
                 for x, v in (t.get("lean") or {}).items():
                     code = x.split(":")[-1]
-                    if x not in NAMES and code not in own[h]: say(f"{k}: {x} is in no list of {h}")
+                    if x not in NAMES and code not in own[h] and not (code == h and x.startswith(("act:", "use:"))) and not (x.startswith("aim:") and code in own[o]): say(f"{k}: {x} is in no list of {h}")
                     if not isinstance(v, (int, float)) or abs(v) > 20: say(f"{k}: weight {v}")
                 for x in t.get("keep") or []:
                     if x not in own[h]: say(f"{k}: keeps {x}, in no list of {h}")

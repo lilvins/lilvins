@@ -1,0 +1,264 @@
+{
+ "hero": "OP17-039",
+ "foe": "ST38-001",
+ "sure": "idea",
+ "start": {
+  "go": "first",
+  "sure": "idea",
+  "why": "È pari (71 da primo, 70 da secondo): resta la scelta di oggi."
+ },
+ "role": "Lui scambia corpi che ne richiamano altri; tu li togli senza KO e vinci col peso.",
+ "idea": "Quasi tutti i suoi Personaggi, quando vanno KO, ne mettono in campo un altro. OP17-046 e OP17-056 li tolgono senza KO: usale su OP14-091 ed EB01-027 (ST38-008 costa 7 e non ci arrivano). I tuoi 8000 e 9000 non li batte quasi mai.",
+ "keep": {
+  "first": "OP17-045, OP17-049 e OP17-046.",
+  "second": "OP17-045, un costo 4 e OP17-040."
+ },
+ "first": {
+  "say": "3 DON!!: OP17-045 o OP17-052. 5 DON!!: OP17-049. 7 DON!!: OP17-040 o OP17-048. 9 DON!!: OP17-048, oppure OP17-046 insieme a OP17-056, che rimanda in mano un costo fino a 6 per 5 DON!!. 11: OP17-118.",
+  "curves": [
+   {
+    "say": "peso",
+    "plan": [
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12,
+       "put:OP17-052": 9
+      }
+     },
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-044": 9
+      }
+     },
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ]
+   },
+   {
+    "say": "togli senza KO",
+    "plan": [
+     {
+      "say": "togli senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "togli senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP17-049": 12,
+       "put:OP17-046": 9
+      }
+     },
+     {
+      "say": "togli senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP17-040": 12
+      }
+     },
+     {
+      "say": "togli senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP17-046": 12,
+       "put:OP17-048": 9
+      }
+     },
+     {
+      "say": "togli senza KO",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 11
+      },
+      "lean": {
+       "put:OP17-118": 12
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP17-045. 4 DON!!: OP17-044 o OP17-046. 6 DON!!: OP17-040. 8 DON!!: OP17-048. 10 DON!!: OP17-118.",
+  "curves": [
+   {
+    "say": "peso",
+    "plan": [
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP17-045": 12
+      }
+     },
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP17-044": 12,
+       "put:OP17-042": 9
+      }
+     },
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP17-040": 12,
+       "put:OP17-049": 9
+      }
+     },
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP17-048": 12,
+       "put:OP17-040": 9
+      }
+     },
+     {
+      "say": "peso",
+      "source": "curve",
+      "when": {
+       "leader": "OP17-039",
+       "foe": "ST38-001",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 10
+      },
+      "lean": {
+       "put:OP17-118": 12,
+       "put:OP17-048": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con OP17-118: OP14-120 ferma i Personaggi fino a costo 9, quello da 10 attacca lo stesso.",
+ "avoid": "Mandare KO OP14-091 o ST38-010 con un attacco se puoi colpire il Leader: gli regali un altro corpo.",
+ "from": "prova del dado turno-1, 400 mescolate: cominciare vale +0,8 [-5,0, +6,5], vince 71% da primo e 70% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

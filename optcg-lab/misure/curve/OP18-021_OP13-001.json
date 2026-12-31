@@ -1,0 +1,173 @@
+{
+ "hero": "OP18-021",
+ "foe": "OP13-001",
+ "sure": "indizio",
+ "start": {
+  "go": "second",
+  "sure": "indizio",
+  "why": "Tutte le prove vanno dalla stessa parte, di circa 5 punti."
+ },
+ "role": "Simili: lui si difende meglio coi DON!!, tu devi fare più attacchi.",
+ "idea": "Se non lascia DON!! attivi non si difende. PRB02-005 gliene gira uno proprio prima del suo turno da 5 o 6 DON!!. Poi servono molti attacchi medi, non uno solo grosso: OP18-075 rialza un 7000.",
+ "keep": {
+  "first": "EB02-035 e OP15-078.",
+  "second": "PRB02-005 e EB02-035 con OP18-061."
+ },
+ "first": {
+  "say": "1 DON!!: EB02-017. 3 DON!!: OP18-061. 5 DON!!: EB02-035. 7 DON!!: OP18-034 con OP18-027. 9 DON!!: di nuovo.",
+  "curves": [
+   {
+    "say": "corpi in fila",
+    "plan": [
+     {
+      "say": "corpi in fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:EB02-017": 12
+      }
+     },
+     {
+      "say": "corpi in fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "corpi in fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB02-035": 12,
+       "put:PRB02-005": 9
+      }
+     },
+     {
+      "say": "corpi in fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "corpi in fila",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP18-061. 4 DON!!: PRB02-005. 6 DON!!: OP18-034 con EB02-035. 8 DON!!: OP18-034 con OP18-027.",
+  "curves": [
+   {
+    "say": "PRB02-005 poi OP18-034",
+    "plan": [
+     {
+      "say": "PRB02-005 poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP18-061": 12,
+       "put:EB02-017": 9
+      }
+     },
+     {
+      "say": "PRB02-005 poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:PRB02-005": 12,
+       "put:OP18-031": 9
+      }
+     },
+     {
+      "say": "PRB02-005 poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:EB02-035": 9
+      }
+     },
+     {
+      "say": "PRB02-005 poi OP18-034",
+      "source": "curve",
+      "when": {
+       "leader": "OP18-021",
+       "foe": "OP13-001",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP18-034": 12,
+       "put:OP18-027": 9
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Prima di OP18-118 a 9 DON!!: quando ha i DON!! girati, tira tutto sul Leader nello stesso turno.",
+ "avoid": "Aspettare OP18-118 in mano: nelle partite vinte pesa meno di due corpi medi. E da primo non cambiare mano per EB02-035 (−4).",
+ "from": "1000 partite della rete da sola in misure/piani (vince 45,3%: 42,0 da primo, 48,6 da secondo); nessun piano provato è arrivato alla conferma; prova del dado turno-1, 400 mescolate: cominciare vale -6,5 [-12,8, -0,2], vince 44% da primo e 50% da secondo; la curva scritta qui non è stata provata in questa forma."
+}

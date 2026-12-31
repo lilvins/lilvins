@@ -1,0 +1,562 @@
+{
+ "hero": "ST38-001",
+ "foe": "OP18-060",
+ "sure": "idea",
+ "start": {
+  "go": "first",
+  "why": "Quasi uguale: vince 58 volte su 100 da primo e 53 da secondo (800 partite della rete da sola)."
+ },
+ "role": "Corri tu: tutti e due riprendete corpi, ma tu parti prima.",
+ "idea": "I suoi corpi arrivano in campo tardi, a 5 DON!!, i tuoi si rimpiazzano da soli già da 4. Eliminare i suoi non serve, tornano; tieni fermo OP18-119 con OP14-120 e colpisci il Leader.",
+ "keep": {
+  "first": "OP14-087 con OP14-091.",
+  "second": "OP14-087 con OP14-091."
+ },
+ "first": {
+  "say": "1 DON!!: OP14-087 o OP09-056; 3 DON!!: OP14-099 o OP18-054; 5 DON!!: EB01-027 o OP18-050; 7 DON!!: ST38-008; 9 DON!!: OP18-046 o OP14-120; 10 DON!!: OP14-120 o ST38-008.",
+  "curves": [
+   {
+    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 1 DON!!: OP14-087 o OP09-056; 3 DON!!: OP14-099 o OP18-054; 5 DON!!: EB01-027 o OP18-050; 7 DON!!: ST38-008; 9 DON!!: OP18-046 o OP14-120; 10 DON!!: OP14-120 o ST38-008",
+    "plan": [
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 3,
+       "turnMax": 3
+      },
+      "lean": {
+       "put:OP14-099": 12,
+       "put:OP18-054": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:EB01-027": 12,
+       "put:OP18-050": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST38-008": 12
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP14-120": 12,
+       "put:ST38-008": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Bentham si trasforma. Il Leader sacrifica OP14-091: pesca una carta e mette gratis un corpo da 5. 1 DON!!: OP14-087 o OP09-056; 5 DON!!: OP14-091; 7 DON!!: ST38-008 o EB01-027; 9 DON!!: OP18-046 o OP14-120; appena OP14-091 è in campo il Leader lo sacrifica e ne esce un corpo da 5",
+    "plan": [
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP14-091": 12
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "mine": {
+        "cost": 4,
+        "count": 1
+       }
+      },
+      "lean": {
+       "act:ST38-001": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Ferma il più grosso. OP18-050, OP16-056 e OP14-120 tengono fermo un attaccante per turno. 1 DON!!: OP14-087 o OP09-056; 5 DON!!: OP18-050 o OP16-056; 7 DON!!: ST38-008 o OP18-050; 9 DON!!: OP14-120; 10 DON!!: OP18-046 o OP14-120",
+    "plan": [
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 1,
+       "turnMax": 1
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 5,
+       "turnMax": 5
+      },
+      "lean": {
+       "put:OP18-050": 12,
+       "put:OP16-056": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7,
+       "turnMax": 7
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:OP18-050": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 9,
+       "turnMax": 9
+      },
+      "lean": {
+       "put:OP14-120": 12
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 11,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": false,
+       "turnMin": 7
+      },
+      "lean": {
+       "act:OP16-056": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "second": {
+  "say": "2 DON!!: OP14-087 o OP14-099; 4 DON!!: OP14-091 o OP16-056; 6 DON!!: EB01-027 o OP18-050; 8 DON!!: OP14-120 o ST38-008; 10 DON!!: OP18-046 o ST38-008.",
+  "curves": [
+   {
+    "say": "Cerca, Daz, Crocodile. Eventi nel cimitero, EB01-027 grosso, poi ST38-008 che porta un altro corpo. 2 DON!!: OP14-087 o OP14-099; 4 DON!!: OP14-091 o OP16-056; 6 DON!!: EB01-027 o OP18-050; 8 DON!!: OP14-120 o ST38-008; 10 DON!!: OP18-046 o ST38-008",
+    "plan": [
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP14-099": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-091": 12,
+       "put:OP16-056": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB01-027": 12,
+       "put:OP18-050": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP14-120": 12,
+       "put:ST38-008": 9
+      }
+     },
+     {
+      "say": "Cerca, Daz, Crocodile",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:ST38-008": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Bentham si trasforma. Il Leader sacrifica OP14-091: pesca una carta e mette gratis un corpo da 5. 2 DON!!: OP14-087 o OP09-056; 4 DON!!: OP14-091; 6 DON!!: EB01-027 o OP18-050; 8 DON!!: ST38-008 o OP14-120; 10 DON!!: OP18-046; appena OP14-091 è in campo il Leader lo sacrifica e ne esce un corpo da 5",
+    "plan": [
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP14-091": 12
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:EB01-027": 12,
+       "put:OP18-050": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:ST38-008": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12
+      }
+     },
+     {
+      "say": "Bentham si trasforma",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 5,
+       "mine": {
+        "cost": 4,
+        "count": 1
+       }
+      },
+      "lean": {
+       "act:ST38-001": 9
+      }
+     }
+    ]
+   },
+   {
+    "say": "Ferma il più grosso. OP18-050, OP16-056 e OP14-120 tengono fermo un attaccante per turno. 2 DON!!: OP14-087 o OP09-056; 4 DON!!: OP16-056 o OP14-091; 6 DON!!: OP18-050 o EB01-027; 8 DON!!: OP14-120; 10 DON!!: OP18-046 o OP14-120",
+    "plan": [
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 2,
+       "turnMax": 2
+      },
+      "lean": {
+       "put:OP14-087": 12,
+       "put:OP09-056": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 4,
+       "turnMax": 4
+      },
+      "lean": {
+       "put:OP16-056": 12,
+       "put:OP14-091": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 6,
+       "turnMax": 6
+      },
+      "lean": {
+       "put:OP18-050": 12,
+       "put:EB01-027": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 8,
+       "turnMax": 8
+      },
+      "lean": {
+       "put:OP14-120": 12
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 10,
+       "turnMax": 12
+      },
+      "lean": {
+       "put:OP18-046": 12,
+       "put:OP14-120": 9
+      }
+     },
+     {
+      "say": "Ferma il più grosso",
+      "source": "piani-3",
+      "when": {
+       "leader": "ST38-001",
+       "foe": "OP18-060",
+       "second": true,
+       "turnMin": 7
+      },
+      "lean": {
+       "act:OP16-056": 5
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "close": "Con OP18-047 che rende il Leader impossibile da bloccare: supera i bloccanti OP18-093.",
+ "avoid": "Sprecare ST38-008 per eliminare un corpo che lui riprende scartando.",
+ "from": "chi comincia: misure/turno; nessuna prova sulla curva: è un ragionamento sulle carte; le curve qui sotto sono suggerimenti ancora da provare."
+}
