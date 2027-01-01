@@ -45,4 +45,19 @@
   - **notte-2: Franky ramp**, subito dopo la parte 1: `ALSO=CARTELLA/franky-1 NET=... NETD=... ./scuola.sh OP18-021-ramp`, poi `NET=... ./scuola-curva.sh OP18-021-ramp RETE OP08-067:3-4,OP05-074:5-6,OP18-118:9-10,OP17-022:10`. L'esame lo avvio io.
   - **piani-2: Spandam**, dopo la parte 13: `NET=... NETD=... ./scuola.sh OP18-079`.
   - Se il processore non ha AMX, scriverlo qui: il lavoro passa a un'altra macchina.
+- **22:25 UTC. Coda della notte, dopo le parti dei finali.** Prima Burgess (`FERMA.md`, criterio già scritto), poi gli esami della scuola rimasti a metà. Unire questo ramo prima di partire.
+  - Burgess: `NET=cartella di G NETS=cartella delle reti proprie ./ferma.sh PARTE`, in sottofondo, circa due ore a parte; si rilancia uguale finché dice "done". Chi gioca non guarda chi vince.
+  - Esami: `PILOT="ways=16,second=6,third=12,worlds=4,turns=2,recall=2,gworlds=16,beta=80,gbeta=40,hints=1" NET=... NETA=... ./scuola-esame.sh LEADER P 4 SEME`. Il `PILOT` è quello con cui gli esami sono partiti: tutte le parti di un esame vanno giocate uguali. Una parte già cominciata riprende da dov'era.
 
+  | Macchina | Burgess | Poi |
+  |---|---|---|
+  | principale | 0 | esame Franky, parte 1 (prima di Burgess) |
+  | notte-1 | 1 | esame Luffy RP `esame-rp-b344227c`, parte 2 |
+  | notte-3 | 2 | esame Luffy RP, parte 3 |
+  | notte-4 | 3 | esame Mr. 0 `esame-mr0-858d1ae2`, parte 2 |
+  | studio | 4 | esame Mr. 0, parte 3 |
+  | mondo | 5 e 7 | niente |
+  | piani-3 | 6 | esame Teach `esame-teach-2ae9d439`, parti 2 e 3 |
+  | notte-2, piani-2 | niente | le due reti nuove |
+  | piani-1 | niente | dopo le ranked, esame Buggy, parte 1 |
+- **Esame di Rocks contato: +2,25 [−2,87, +7,37] su 400 coppie.** Entra, non dimostrata (`SCUOLA.md`, "Esiti").
