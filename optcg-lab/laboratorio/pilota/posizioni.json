@@ -1,0 +1,7727 @@
+[
+ {
+  "v": 1,
+  "partita": "P01",
+  "n": 22,
+  "turno": 6,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 8000,
+    "riposata": true
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 0,
+    "riposati": 7,
+    "nelMazzo": 3
+   },
+   "campo": [
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB01-061.1",
+     "forza": 1000,
+     "costo": 4
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1"
+   },
+   "scarti": {
+    "OP05-067": 1
+   },
+   "mazzo": 36,
+   "mano": [
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.2",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB01-061.2",
+     "costo": 4,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP05-067.2",
+     "costo": 3,
+     "counter": 1000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 2,
+    "EB04-002": 3,
+    "EB04-007": 3,
+    "EB05-033": 3,
+    "OP01-016": 2,
+    "OP05-067": 2,
+    "OP05-119": 3,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP17-074": 4,
+    "P-107": 2,
+    "ST18-001": 4,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP05-067",
+      "dallaCima": 26,
+      "dalFondo": 11
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 27,
+      "dalFondo": 10
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 28,
+      "dalFondo": 9
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 29,
+      "dalFondo": 8
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 30,
+      "dalFondo": 7
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 31,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 32,
+      "dalFondo": 5
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 33,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 34,
+      "dalFondo": 3
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 35,
+      "dalFondo": 2
+     },
+     {
+      "carta": "EB04-007",
+      "dallaCima": 36,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "riposata": true,
+    "don": 1
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 0,
+    "riposati": 3,
+    "nelMazzo": 5
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-061.1",
+     "forza": 0,
+     "costo": 2,
+     "don": 1
+    },
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-078.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP15-078": 1,
+    "OP18-031": 1
+   },
+   "mazzo": 34,
+   "mano": 8,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-035": 1,
+    "OP15-078": 1,
+    "OP18-031": 1,
+    "OP18-061": 1,
+    "OP18-078": 1
+   },
+   "liste": [
+    [
+     0,
+     0.202
+    ],
+    [
+     2,
+     0.101
+    ],
+    [
+     36,
+     0.076
+    ],
+    [
+     1,
+     0.067
+    ],
+    [
+     13,
+     0.067
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "activate:mechanic-main:mia.ST31-005.1",
+    "attivare (ST31-005/OP18-075)"
+   ],
+   [
+    "attack:mia.EB01-061.1:sua.leader",
+    "attaccare il Leader avversario con EB01-061 (1000)"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.leader",
+    "attaccare il Leader avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.OP01-016.1:sua.leader",
+    "attaccare il Leader avversario con (OP01-016/EB02-017) (2000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ]
+  ],
+  "storia": [
+   "io: mostra OP01-016 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "--- fine turno mio",
+   "lui: gioca OP18-061",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-076 [OP18-061]",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-027 [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (6000)",
+   "io: counter OP05-067 +1000",
+   "esito: 6000 contro 7000, parato",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "lui: usa OP15-078",
+   "sua.leader +1000 [OP15-078]",
+   "lui: pesca 1 [OP15-078]",
+   "lui: counter OP18-031 +1000",
+   "esito: 6000 contro 7000, parato",
+   "io: gioca EB01-061",
+   "io: 1 DON!! aggiunti attivi [EB01-061]",
+   "io: gioca ST31-005",
+   "io: guarda OP01-016 [(ST31-005/OP18-075)]",
+   "io: guarda EB05-033 [(ST31-005/OP18-075)]",
+   "io: guarda OP05-119 [(ST31-005/OP18-075)]",
+   "io: guarda ST18-001 [(ST31-005/OP18-075)]",
+   "io: guarda EB04-007 [(ST31-005/OP18-075)]",
+   "io: OP05-119 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra OP05-119 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "--- fine turno mio",
+   "lui: gioca EB02-035",
+   "lui: pesca 1 [EB02-035]",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-078",
+   "lui: pesca 1 [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! aggiunti riposati [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.OP18-061.1",
+   "lui: attacca mia.leader con sua.leader (6000)",
+   "esito: 6000 contro 6000, colpito",
+   "io: resta a 2 Vite",
+   "io: EB01-061 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: attacca sua.leader con mia.leader (8000)",
+   "esito: 8000 contro 5000, colpito",
+   "lui: resta a 3 Vite",
+   "lui: una carta da Vita a mano in cima"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P02",
+  "n": 13,
+  "turno": 4,
+  "fase": "counter",
+  "turnoDi": "suo",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000,
+    "riposata": true
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 1,
+    "riposati": 2,
+    "nelMazzo": 7
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-002.2",
+     "forza": 2000,
+     "costo": 1
+    }
+   ],
+   "scarti": {},
+   "mazzo": 38,
+   "mano": [
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    },
+    {
+     "id": "mia.OP15-078.1",
+     "costo": 0
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "costo": 7
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 2,
+    "EB04-007": 2,
+    "EB05-033": 3,
+    "OP01-016": 3,
+    "OP05-067": 4,
+    "OP05-119": 3,
+    "OP09-078": 4,
+    "OP15-078": 3,
+    "OP17-074": 4,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 4
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP09-078",
+      "dallaCima": 29,
+      "dalFondo": 10
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 30,
+      "dalFondo": 9
+     },
+     {
+      "carta": "OP05-067",
+      "dallaCima": 31,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 32,
+      "dalFondo": 7
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 33,
+      "dalFondo": 6
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 34,
+      "dalFondo": 5
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 35,
+      "dalFondo": 4
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 36,
+      "dalFondo": 3
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 37,
+      "dalFondo": 2
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 38,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 8000,
+    "riposata": true,
+    "don": 3
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 0,
+    "riposati": 1,
+    "nelMazzo": 6
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-061.1",
+     "forza": 0,
+     "costo": 2
+    },
+    {
+     "id": "sua.EB02-017.1",
+     "forza": 2000,
+     "costo": 1,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-078.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP15-078": 1,
+    "OP18-038": 1,
+    "PRB02-005": 1
+   },
+   "mazzo": 34,
+   "mano": 6,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "OP15-078": 1,
+    "OP18-038": 1,
+    "OP18-061": 1,
+    "OP18-078": 1,
+    "PRB02-005": 1
+   },
+   "liste": [
+    [
+     0,
+     0.14
+    ],
+    [
+     18,
+     0.093
+    ],
+    [
+     32,
+     0.093
+    ],
+    [
+     35,
+     0.093
+    ],
+    [
+     2,
+     0.052
+    ]
+   ]
+  },
+  "battaglia": {
+   "attacca": "sua.leader",
+   "bersaglio": "mia.leader",
+   "attacco": 8000,
+   "difesa": 6000,
+   "mancano": 2001,
+   "vitePerse": 1
+  },
+  "mosse": [
+   [
+    "counter-event:mia.OP15-078.1",
+    "giocare il counter OP15-078"
+   ],
+   [
+    "counter:mia.EB05-033.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.1:mia.EB04-002.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.1:mia.EB04-002.2",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.1:mia.OP01-016.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.EB04-002.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.EB04-002.2",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.OP01-016.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "pass-counter",
+    "non usare (altri) counter"
+   ]
+  ],
+  "storia": [
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "--- fine turno mio",
+   "lui: gioca OP18-061",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-075 [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-078",
+   "lui: pesca 1 [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! aggiunti riposati [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.OP18-061.1",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "lui: usa OP15-078",
+   "sua.leader +1000 [OP15-078]",
+   "lui: pesca 1 [OP15-078]",
+   "lui: counter PRB02-005 +1000",
+   "esito: 6000 contro 7000, parato",
+   "io: gioca OP01-016",
+   "io: mostra EB04-007 [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: gioca EB04-002",
+   "io: guarda OP17-074 [EB04-002]",
+   "io: guarda ST18-001 [EB04-002]",
+   "io: guarda P-107 [EB04-002]",
+   "io: guarda OP05-119 [EB04-002]",
+   "io: OP05-119 da mazzo a mano in fondo [EB04-002]",
+   "io: mostra OP05-119 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "--- fine turno mio",
+   "lui: usa OP18-038",
+   "lui: una carta da mazzo a mano in fondo [OP18-038]",
+   "lui: mostra OP18-076 [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "lui: gioca EB02-017",
+   "lui: una carta da mazzo a mano in fondo [(OP01-016/EB02-017)]",
+   "lui: mostra OP18-076 [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (8000)"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P03",
+  "n": 35,
+  "turno": 8,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 9000,
+    "don": 1
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 1,
+    "riposati": 7,
+    "nelMazzo": 1
+   },
+   "campo": [
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7
+    },
+    {
+     "id": "mia.OP01-016.2",
+     "forza": 2000,
+     "costo": 1,
+     "appenaGiocata": true
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "forza": 9000,
+     "costo": 7,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "EB01-061": 2,
+    "OP05-067": 2
+   },
+   "mazzo": 34,
+   "mano": [
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.OP15-078.1",
+     "costo": 0
+    },
+    {
+     "id": "mia.EB01-061.3",
+     "costo": 4,
+     "counter": 1000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 1,
+    "EB04-002": 3,
+    "EB04-007": 2,
+    "EB05-033": 3,
+    "OP01-016": 2,
+    "OP05-067": 2,
+    "OP05-119": 3,
+    "OP09-078": 3,
+    "OP15-078": 3,
+    "OP17-074": 4,
+    "P-107": 2,
+    "ST18-001": 4,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP05-067",
+      "dallaCima": 20,
+      "dalFondo": 15
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 21,
+      "dalFondo": 14
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 22,
+      "dalFondo": 13
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 23,
+      "dalFondo": 12
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 24,
+      "dalFondo": 11
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 25,
+      "dalFondo": 10
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 26,
+      "dalFondo": 9
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 27,
+      "dalFondo": 8
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 28,
+      "dalFondo": 7
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 29,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB04-007",
+      "dallaCima": 30,
+      "dalFondo": 5
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 31,
+      "dalFondo": 4
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 32,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 33,
+      "dalFondo": 2
+     },
+     {
+      "carta": "ST31-005",
+      "dallaCima": 34,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "riposata": true,
+    "don": 3
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 0,
+    "riposati": 2,
+    "nelMazzo": 3
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-061.1",
+     "forza": 0,
+     "costo": 2,
+     "riposata": true,
+     "don": 1
+    },
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5,
+     "riposata": true,
+     "don": 1
+    },
+    {
+     "id": "sua.OP18-034.1",
+     "forza": 7000,
+     "costo": 6
+    },
+    {
+     "id": "sua.EB02-035.2",
+     "forza": 7000,
+     "costo": 5
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-075.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP15-078": 1,
+    "OP18-031": 1,
+    "OP18-078": 1
+   },
+   "mazzo": 31,
+   "mano": 8,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-035": 2,
+    "OP15-078": 1,
+    "OP18-031": 1,
+    "OP18-034": 1,
+    "OP18-061": 1,
+    "OP18-075": 1,
+    "OP18-078": 1
+   },
+   "liste": [
+    [
+     0,
+     0.187
+    ],
+    [
+     2,
+     0.093
+    ],
+    [
+     13,
+     0.093
+    ],
+    [
+     28,
+     0.093
+    ],
+    [
+     36,
+     0.07
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "activate:mechanic-event:mia.OP15-078.1",
+    "attivare OP15-078"
+   ],
+   [
+    "activate:mechanic-main:mia.leader",
+    "attivare (OP05-119/PRB02-005/ST10-002)"
+   ],
+   [
+    "attach:mia.EB04-002.1",
+    "dare 1 DON!! a EB04-002"
+   ],
+   [
+    "attach:mia.EB04-007.1",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.EB04-007.2",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.OP01-016.1",
+    "dare 1 DON!! a (OP01-016/EB02-017)"
+   ],
+   [
+    "attach:mia.OP01-016.2",
+    "dare 1 DON!! a (OP01-016/EB02-017)"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.OP18-061.1",
+    "attaccare OP18-061 avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.leader",
+    "attaccare il Leader avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-007.1:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con EB04-007 (9000)"
+   ],
+   [
+    "attack:mia.EB04-007.1:sua.OP18-061.1",
+    "attaccare OP18-061 avversario con EB04-007 (9000)"
+   ],
+   [
+    "attack:mia.EB04-007.1:sua.leader",
+    "attaccare il Leader avversario con EB04-007 (9000)"
+   ],
+   [
+    "attack:mia.OP01-016.1:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con (OP01-016/EB02-017) (2000)"
+   ],
+   [
+    "attack:mia.OP01-016.1:sua.OP18-061.1",
+    "attaccare OP18-061 avversario con (OP01-016/EB02-017) (2000)"
+   ],
+   [
+    "attack:mia.OP01-016.1:sua.leader",
+    "attaccare il Leader avversario con (OP01-016/EB02-017) (2000)"
+   ],
+   [
+    "attack:mia.leader:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con il tuo Leader (9000)"
+   ],
+   [
+    "attack:mia.leader:sua.OP18-061.1",
+    "attaccare OP18-061 avversario con il tuo Leader (9000)"
+   ],
+   [
+    "attack:mia.leader:sua.leader",
+    "attaccare il Leader avversario con il tuo Leader (9000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB05-033.1",
+    "giocare (EB05-033/OP18-031)"
+   ]
+  ],
+  "storia": [
+   "lui: 1 DON!! a sua.OP18-061.1",
+   "lui: attacca mia.leader con sua.leader (6000)",
+   "esito: 6000 contro 6000, colpito",
+   "io: resta a 2 Vite",
+   "io: EB01-061 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: attacca sua.leader con mia.leader (8000)",
+   "esito: 8000 contro 5000, colpito",
+   "lui: resta a 3 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "--- fine turno mio",
+   "lui: gioca OP18-034",
+   "lui: gioca EB02-035",
+   "riposata: EB01-061 (io) [(OP18-034/OP18-021)]",
+   "lui: pesca 1 [EB02-035]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.EB02-035.1",
+   "lui: 1 DON!! a sua.OP18-061.1",
+   "lui: 1 DON!! a sua.OP18-034.1",
+   "lui: attacca mia.EB01-061.1 con sua.OP18-061.1 (1000)",
+   "esito: 1000 contro 1000, K.O.",
+   "K.O.: EB01-061 (io) [OP18-061]",
+   "lui: attacca mia.leader con sua.EB02-035.1 (8000)",
+   "io: counter OP05-067 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-075",
+   "lui: pesca 1 [(ST31-005/OP18-075)]",
+   "lui: effetto di OP18-075",
+   "lui: 1 DON!! aggiunti riposati [(ST31-005/OP18-075)]",
+   "lui: 2 DON!! restituiti [(ST31-005/OP18-075)]",
+   "lui: effetto di EB02-035",
+   "lui: 1 DON!! aggiunti attivi [EB02-035]",
+   "lui: effetto di EB02-035",
+   "lui: effetto di EB02-035",
+   "lui: 1 DON!! aggiunti attivi [EB02-035]",
+   "lui: 1 DON!! a sua.EB02-035.1",
+   "lui: attacca mia.leader con sua.EB02-035.1 (8000)",
+   "io: counter EB01-061 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (8000)",
+   "esito: 8000 contro 8000, colpito",
+   "io: resta a 1 Vite",
+   "io: OP15-078 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: gioca OP01-016",
+   "io: mostra EB04-007 [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: effetto di ST31-005",
+   "io: 1 DON!! a mia.leader"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P04",
+  "n": 58,
+  "turno": 10,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 9000,
+    "don": 1
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 3,
+    "riposati": 6,
+    "nelMazzo": 0
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7,
+     "riposata": true
+    },
+    {
+     "id": "mia.P-107.1",
+     "forza": 10000,
+     "costo": 8,
+     "riposata": true
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "forza": 9000,
+     "costo": 7,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "EB01-061": 1,
+    "EB04-002": 1,
+    "EB05-033": 1,
+    "OP01-016": 2,
+    "OP05-067": 1,
+    "OP09-078": 1,
+    "OP17-074": 1,
+    "ST31-005": 1
+   },
+   "mazzo": 32,
+   "mano": [
+    {
+     "id": "mia.EB04-007.3",
+     "costo": 7
+    },
+    {
+     "id": "mia.EB04-002.3",
+     "costo": 1,
+     "counter": 1000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 1,
+    "EB04-007": 1,
+    "EB05-033": 3,
+    "OP01-016": 2,
+    "OP05-067": 3,
+    "OP05-119": 4,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP17-074": 3,
+    "P-107": 1,
+    "ST18-001": 4,
+    "ST31-005": 2
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "P-107",
+      "dallaCima": 22,
+      "dalFondo": 11
+     },
+     {
+      "carta": "ST31-005",
+      "dallaCima": 23,
+      "dalFondo": 10
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 24,
+      "dalFondo": 9
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 25,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 26,
+      "dalFondo": 7
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 27,
+      "dalFondo": 6
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 28,
+      "dalFondo": 5
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 29,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 30,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 31,
+      "dalFondo": 2
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 32,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "riposata": true,
+    "don": 3
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 0,
+    "riposati": 3,
+    "nelMazzo": 3
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-061.1",
+     "forza": 0,
+     "costo": 2
+    },
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5,
+     "riposata": true
+    },
+    {
+     "id": "sua.OP18-034.1",
+     "forza": 7000,
+     "costo": 6,
+     "riposata": true,
+     "don": 1
+    },
+    {
+     "id": "sua.OP18-072.1",
+     "forza": 6000,
+     "costo": 5,
+     "blocker": true,
+     "parole": [
+      "Blocker"
+     ]
+    },
+    {
+     "id": "sua.OP18-061.2",
+     "forza": 0,
+     "costo": 2
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-075.2",
+    "riposata": true
+   },
+   "scarti": {
+    "OP15-078": 2,
+    "OP18-038": 2,
+    "OP18-075": 1,
+    "OP18-076": 1,
+    "OP18-077": 3,
+    "OP18-078": 3
+   },
+   "mazzo": 25,
+   "mano": 5,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-035": 1,
+    "OP15-078": 2,
+    "OP18-034": 1,
+    "OP18-038": 2,
+    "OP18-061": 2,
+    "OP18-072": 1,
+    "OP18-075": 2,
+    "OP18-076": 1,
+    "OP18-077": 3,
+    "OP18-078": 3
+   },
+   "liste": [
+    [
+     8,
+     0.194
+    ],
+    [
+     5,
+     0.145
+    ],
+    [
+     0,
+     0.129
+    ],
+    [
+     12,
+     0.086
+    ],
+    [
+     13,
+     0.086
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.EB04-002.1",
+    "dare 1 DON!! a EB04-002"
+   ],
+   [
+    "attach:mia.EB04-007.1",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.EB04-007.2",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.P-107.1",
+    "dare 1 DON!! a P-107"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.OP18-034.1",
+    "attaccare (OP18-034/OP18-021) avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.leader",
+    "attaccare il Leader avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.leader:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con il tuo Leader (9000)"
+   ],
+   [
+    "attack:mia.leader:sua.OP18-034.1",
+    "attaccare (OP18-034/OP18-021) avversario con il tuo Leader (9000)"
+   ],
+   [
+    "attack:mia.leader:sua.leader",
+    "attaccare il Leader avversario con il tuo Leader (9000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB04-002.3",
+    "giocare EB04-002"
+   ]
+  ],
+  "storia": [
+   "io: counter EB01-061 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! a sua.EB02-035.1",
+   "lui: attacca mia.leader con sua.EB02-035.1 (8000)",
+   "io: usa OP09-078",
+   "io: 2 DON!! restituiti [OP09-078]",
+   "io: ST31-005 da mano a scarti [OP09-078]",
+   "mia.leader +4000 [OP09-078]",
+   "io: pesca 2 [OP09-078]",
+   "esito: 8000 contro 12000, parato",
+   "lui: effetto di OP18-072",
+   "K.O.: OP18-075 (lui) [OP18-072]",
+   "lui: gioca OP18-061",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-077 [OP18-061]",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-072 [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: usa OP18-038",
+   "lui: una carta da mazzo a mano in fondo [OP18-038]",
+   "lui: mostra EB02-017 [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-075",
+   "lui: pesca 1 [(ST31-005/OP18-075)]",
+   "lui: effetto di OP18-075",
+   "lui: 1 DON!! aggiunti riposati [(ST31-005/OP18-075)]",
+   "lui: 2 DON!! restituiti [(ST31-005/OP18-075)]",
+   "lui: effetto di EB02-035",
+   "lui: effetto di EB02-035",
+   "lui: 1 DON!! aggiunti attivi [EB02-035]",
+   "lui: 1 DON!! a sua.OP18-034.1",
+   "lui: attacca mia.leader con sua.OP18-034.1 (8000)",
+   "io: counter EB04-002 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (8000)",
+   "io: counter EB05-033 +2000",
+   "esito: 8000 contro 10000, parato",
+   "--- fine turno suo",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: attacca sua.leader con mia.EB04-007.1 (9000)",
+   "lui: counter OP18-077 +3000",
+   "lui: counter OP18-077 +3000",
+   "esito: 9000 contro 11000, parato",
+   "io: effetto di ST31-005",
+   "io: 1 DON!! a mia.leader",
+   "io: attacca sua.EB02-035.1 con mia.P-107.1 (10000)",
+   "lui: counter OP18-078 +3000",
+   "lui: usa OP15-078",
+   "sua.EB02-035.1 +1000 [OP15-078]",
+   "esito: 10000 contro 11000, parato"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P05",
+  "n": 19,
+  "turno": 5,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000,
+    "riposata": true
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 4,
+    "riposati": 1,
+    "nelMazzo": 5
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-002.2",
+     "forza": 2000,
+     "costo": 1
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {},
+   "mazzo": 36,
+   "mano": [
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    },
+    {
+     "id": "mia.OP15-078.1",
+     "costo": 0
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "costo": 7
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.OP05-119.2",
+     "costo": 10
+    },
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 2,
+    "EB04-007": 2,
+    "EB05-033": 3,
+    "OP01-016": 3,
+    "OP05-067": 4,
+    "OP05-119": 2,
+    "OP09-078": 3,
+    "OP15-078": 3,
+    "OP17-074": 4,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP09-078",
+      "dallaCima": 23,
+      "dalFondo": 14
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 24,
+      "dalFondo": 13
+     },
+     {
+      "carta": "OP05-067",
+      "dallaCima": 25,
+      "dalFondo": 12
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 26,
+      "dalFondo": 11
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 27,
+      "dalFondo": 10
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 28,
+      "dalFondo": 9
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 29,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 30,
+      "dalFondo": 7
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 31,
+      "dalFondo": 6
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 32,
+      "dalFondo": 5
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 33,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 34,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 35,
+      "dalFondo": 2
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 36,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "riposata": true,
+    "don": 3
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 0,
+    "riposati": 1,
+    "nelMazzo": 6
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-061.1",
+     "forza": 0,
+     "costo": 2
+    },
+    {
+     "id": "sua.EB02-017.1",
+     "forza": 2000,
+     "costo": 1
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-078.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP15-078": 2,
+    "OP18-038": 1,
+    "PRB02-005": 2
+   },
+   "mazzo": 33,
+   "mano": 5,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "OP15-078": 2,
+    "OP18-038": 1,
+    "OP18-061": 1,
+    "OP18-078": 1,
+    "PRB02-005": 2
+   },
+   "liste": [
+    [
+     0,
+     0.17
+    ],
+    [
+     18,
+     0.113
+    ],
+    [
+     32,
+     0.113
+    ],
+    [
+     35,
+     0.113
+    ],
+    [
+     6,
+     0.057
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "effect:mia.leader",
+    "effetto di (ST31-005/OP18-075): scegliere il tuo Leader"
+   ],
+   [
+    "effect:skip",
+    "effetto di (ST31-005/OP18-075): non usarlo"
+   ]
+  ],
+  "storia": [
+   "lui: counter PRB02-005 +1000",
+   "esito: 6000 contro 7000, parato",
+   "io: gioca OP01-016",
+   "io: mostra EB04-007 [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: gioca EB04-002",
+   "io: guarda OP17-074 [EB04-002]",
+   "io: guarda ST18-001 [EB04-002]",
+   "io: guarda P-107 [EB04-002]",
+   "io: guarda OP05-119 [EB04-002]",
+   "io: OP05-119 da mazzo a mano in fondo [EB04-002]",
+   "io: mostra OP05-119 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "--- fine turno mio",
+   "lui: usa OP18-038",
+   "lui: una carta da mazzo a mano in fondo [OP18-038]",
+   "lui: mostra OP18-076 [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "lui: gioca EB02-017",
+   "lui: una carta da mazzo a mano in fondo [(OP01-016/EB02-017)]",
+   "lui: mostra OP18-076 [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (8000)",
+   "esito: 8000 contro 6000, colpito",
+   "io: resta a 2 Vite",
+   "io: OP05-119 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "lui: usa OP15-078",
+   "sua.leader +1000 [OP15-078]",
+   "lui: pesca 1 [OP15-078]",
+   "lui: counter PRB02-005 +1000",
+   "esito: 6000 contro 7000, parato",
+   "io: gioca ST31-005",
+   "io: guarda EB01-061 [(ST31-005/OP18-075)]",
+   "io: guarda EB01-061 [(ST31-005/OP18-075)]",
+   "io: guarda OP15-078 [(ST31-005/OP18-075)]",
+   "io: guarda P-107 [(ST31-005/OP18-075)]",
+   "io: guarda OP09-078 [(ST31-005/OP18-075)]",
+   "io: OP09-078 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra OP09-078 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P06",
+  "n": 36,
+  "turno": 9,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 8000
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 2,
+    "riposati": 8,
+    "nelMazzo": 0
+   },
+   "campo": [
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.2",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7,
+     "riposata": true
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "forza": 9000,
+     "costo": 7,
+     "appenaGiocata": true
+    },
+    {
+     "id": "mia.OP01-016.3",
+     "forza": 2000,
+     "costo": 1,
+     "appenaGiocata": true
+    }
+   ],
+   "scarti": {
+    "EB01-061": 1,
+    "OP05-067": 2
+   },
+   "mazzo": 31,
+   "mano": [
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-007.3",
+     "costo": 7
+    },
+    {
+     "id": "mia.OP09-078.2",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 4,
+    "EB04-007": 1,
+    "EB05-033": 4,
+    "OP01-016": 1,
+    "OP05-067": 2,
+    "OP05-119": 3,
+    "OP09-078": 2,
+    "OP15-078": 4,
+    "OP17-074": 4,
+    "P-107": 2,
+    "ST18-001": 4,
+    "ST31-005": 4
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP17-074",
+      "dallaCima": 24,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 25,
+      "dalFondo": 7
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 26,
+      "dalFondo": 6
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 27,
+      "dalFondo": 5
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 28,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 29,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 30,
+      "dalFondo": 2
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 31,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 6000,
+    "riposata": true
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 0,
+    "riposati": 8,
+    "nelMazzo": 2
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-027.1",
+     "forza": 7000,
+     "costo": 5,
+     "riposata": true
+    },
+    {
+     "id": "sua.OP18-061.3",
+     "forza": 0,
+     "costo": 2
+    },
+    {
+     "id": "sua.OP18-061.4",
+     "forza": 0,
+     "costo": 2
+    },
+    {
+     "id": "sua.OP18-034.1",
+     "forza": 7000,
+     "costo": 6
+    },
+    {
+     "id": "sua.OP18-072.1",
+     "forza": 7000,
+     "costo": 5,
+     "blocker": true,
+     "parole": [
+      "Blocker"
+     ]
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-076.1",
+    "riposata": true
+   },
+   "scarti": {
+    "EB02-017": 1,
+    "OP18-061": 2,
+    "OP18-077": 3
+   },
+   "mazzo": 28,
+   "mano": 8,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "OP18-027": 1,
+    "OP18-034": 1,
+    "OP18-061": 4,
+    "OP18-072": 1,
+    "OP18-076": 1,
+    "OP18-077": 3
+   },
+   "liste": [
+    [
+     3,
+     0.103
+    ],
+    [
+     14,
+     0.103
+    ],
+    [
+     27,
+     0.103
+    ],
+    [
+     4,
+     0.077
+    ],
+    [
+     11,
+     0.077
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "effect:search-select:skip",
+    "effetto di (OP01-016/EB02-017): non usarlo"
+   ],
+   [
+    "effect:search-select:vista.EB04-007.1",
+    "effetto di (OP01-016/EB02-017): scegliere EB04-007"
+   ],
+   [
+    "effect:search-select:vista.ST18-001.1",
+    "effetto di (OP01-016/EB02-017): scegliere ST18-001"
+   ],
+   [
+    "effect:search-select:vista.ST18-001.2",
+    "effetto di (OP01-016/EB02-017): scegliere ST18-001"
+   ]
+  ],
+  "storia": [
+   "lui: una carta da mazzo a mano in cima [OP18-061]",
+   "lui: mostra OP18-075 [OP18-061]",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-061 [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (6000)",
+   "io: counter OP05-067 +1000",
+   "esito: 6000 contro 7000, parato",
+   "--- fine turno suo",
+   "io: effetto di ST10-002",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: 1 DON!! a mia.OP05-067.1",
+   "io: 1 DON!! a mia.OP05-067.1",
+   "io: 1 DON!! a mia.OP05-067.1",
+   "io: attacca sua.leader con mia.OP05-067.1 (7000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.OP18-027.1 +1000 [OP18-076]",
+   "sua.OP18-061.1 +1000 [OP18-076]",
+   "lui: counter OP18-077 +3000",
+   "esito: 7000 contro 9000, parato",
+   "io: attacca sua.leader con mia.leader (8000)",
+   "esito: 8000 contro 6000, colpito",
+   "lui: resta a 3 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "--- fine turno mio",
+   "lui: gioca OP18-061",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-027 [OP18-061]",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-034 [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: scarta dal campo OP18-061",
+   "lui: gioca OP18-034",
+   "lui: scarta dal campo OP18-061",
+   "lui: gioca OP18-072",
+   "riposata: EB01-061 (io) [(OP18-034/OP18-021)]",
+   "lui: attacca mia.EB01-061.1 con sua.leader (5000)",
+   "esito: 5000 contro 1000, K.O.",
+   "K.O.: EB01-061 (io) [(OP18-034/OP18-021)]",
+   "lui: attacca mia.OP05-067.1 con sua.OP18-027.1 (6000)",
+   "esito: 6000 contro 4000, K.O.",
+   "K.O.: OP05-067 (io) [OP18-027]",
+   "--- fine turno suo",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: attacca sua.leader con mia.EB04-007.1 (9000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.OP18-072.1 +1000 [OP18-076]",
+   "sua.OP18-027.1 +1000 [OP18-076]",
+   "esito: 9000 contro 6000, colpito",
+   "lui: resta a 2 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "io: gioca OP01-016"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P07",
+  "n": 21,
+  "turno": 5,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000,
+    "riposata": true
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 1,
+    "riposati": 6,
+    "nelMazzo": 3
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1,
+     "appenaGiocata": true
+    },
+    {
+     "id": "mia.OP17-074.2",
+     "forza": 1000,
+     "costo": 3,
+     "blocker": true,
+     "appenaGiocata": true,
+     "parole": [
+      "Blocker"
+     ]
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP17-074": 1
+   },
+   "mazzo": 37,
+   "mano": [
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    },
+    {
+     "id": "mia.EB05-033.2",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP05-067.1",
+     "costo": 3,
+     "counter": 1000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 3,
+    "EB04-007": 3,
+    "EB05-033": 2,
+    "OP01-016": 3,
+    "OP05-067": 3,
+    "OP05-119": 4,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP17-074": 2,
+    "P-107": 2,
+    "ST18-001": 4,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "ST31-005",
+      "dallaCima": 27,
+      "dalFondo": 11
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 28,
+      "dalFondo": 10
+     },
+     {
+      "carta": "ST31-005",
+      "dallaCima": 29,
+      "dalFondo": 9
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 30,
+      "dalFondo": 8
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 31,
+      "dalFondo": 7
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 32,
+      "dalFondo": 6
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 33,
+      "dalFondo": 5
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 34,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 35,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 36,
+      "dalFondo": 2
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 37,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 6000,
+    "riposata": true,
+    "don": 2
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 0,
+    "riposati": 2,
+    "nelMazzo": 6
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-061.1",
+     "forza": 1000,
+     "costo": 2
+    },
+    {
+     "id": "sua.OP18-061.2",
+     "forza": 1000,
+     "costo": 2
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-076.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "mazzo": 34,
+   "mano": 7,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "OP18-061": 2,
+    "OP18-076": 1,
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "liste": [
+    [
+     0,
+     0.082
+    ],
+    [
+     3,
+     0.073
+    ],
+    [
+     2,
+     0.041
+    ],
+    [
+     4,
+     0.036
+    ],
+    [
+     7,
+     0.036
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "effect:mia.leader",
+    "effetto di (ST31-005/OP18-075): scegliere il tuo Leader"
+   ],
+   [
+    "effect:skip",
+    "effetto di (ST31-005/OP18-075): non usarlo"
+   ]
+  ],
+  "storia": [
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-077 [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-076",
+   "lui: pesca 1 [OP18-076]",
+   "lui: effetto di OP18-076",
+   "lui: 1 DON!! aggiunti riposati [OP18-076]",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.OP18-061.1 +1000 [OP18-076]",
+   "lui: counter OP18-077 +3000",
+   "esito: 6000 contro 9000, parato",
+   "io: gioca OP17-074",
+   "io: 1 DON!! aggiunti riposati [OP17-074]",
+   "--- fine turno mio",
+   "lui: gioca OP18-061",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-075 [OP18-061]",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-075 [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (7000)",
+   "io: blocca con mia.OP17-074.1",
+   "esito: 7000 contro 1000, K.O.",
+   "K.O.: OP17-074 (io) [(OP18-034/OP18-021)]",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.OP18-061.1 +1000 [OP18-076]",
+   "sua.OP18-061.2 +1000 [OP18-076]",
+   "lui: counter OP18-078 +3000",
+   "esito: 6000 contro 9000, parato",
+   "io: gioca ST31-005",
+   "io: guarda OP01-016 [(ST31-005/OP18-075)]",
+   "io: guarda OP09-078 [(ST31-005/OP18-075)]",
+   "io: guarda EB04-002 [(ST31-005/OP18-075)]",
+   "io: guarda ST18-001 [(ST31-005/OP18-075)]",
+   "io: guarda P-107 [(ST31-005/OP18-075)]",
+   "io: OP01-016 da mazzo a mano in cima [(ST31-005/OP18-075)]",
+   "io: mostra OP01-016 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: gioca OP01-016",
+   "io: mostra OP05-067 [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: gioca OP17-074",
+   "io: 1 DON!! aggiunti riposati [OP17-074]"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P08",
+  "n": 9,
+  "turno": 2,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 0,
+    "riposati": 2,
+    "nelMazzo": 8
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {},
+   "mazzo": 39,
+   "mano": [
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP05-067.1",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP09-078.2",
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    },
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 3,
+    "EB04-007": 3,
+    "EB05-033": 3,
+    "OP01-016": 4,
+    "OP05-067": 3,
+    "OP05-119": 4,
+    "OP09-078": 2,
+    "OP15-078": 4,
+    "OP17-074": 4,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP05-119",
+      "dallaCima": 33,
+      "dalFondo": 7
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 34,
+      "dalFondo": 6
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 35,
+      "dalFondo": 5
+     },
+     {
+      "carta": "OP05-067",
+      "dallaCima": 36,
+      "dalFondo": 4
+     },
+     {
+      "carta": "OP05-067",
+      "dallaCima": 37,
+      "dalFondo": 3
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 38,
+      "dalFondo": 2
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 39,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 0,
+    "riposati": 1,
+    "nelMazzo": 9
+   },
+   "campo": [],
+   "stage": {
+    "id": "sua.OP18-075.1"
+   },
+   "scarti": {},
+   "mazzo": 40,
+   "mano": 5,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "OP18-075": 1
+   },
+   "liste": [
+    [
+     0,
+     0.095
+    ],
+    [
+     1,
+     0.047
+    ],
+    [
+     2,
+     0.047
+    ],
+    [
+     3,
+     0.047
+    ],
+    [
+     5,
+     0.024
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "effect:mia.leader",
+    "effetto di (ST31-005/OP18-075): scegliere il tuo Leader"
+   ],
+   [
+    "effect:skip",
+    "effetto di (ST31-005/OP18-075): non usarlo"
+   ]
+  ],
+  "storia": [
+   "lui: tiene la mano",
+   "io: tiene la mano",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-075",
+   "lui: pesca 1 [(ST31-005/OP18-075)]",
+   "lui: effetto di OP18-075",
+   "lui: 1 DON!! aggiunti riposati [(ST31-005/OP18-075)]",
+   "--- fine turno suo",
+   "io: gioca EB04-002",
+   "io: guarda ST31-005 [EB04-002]",
+   "io: guarda OP05-119 [EB04-002]",
+   "io: guarda P-107 [EB04-002]",
+   "io: guarda OP17-074 [EB04-002]",
+   "io: ST31-005 da mazzo a mano in cima [EB04-002]",
+   "io: mostra ST31-005 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: gioca ST31-005",
+   "io: guarda OP05-067 [(ST31-005/OP18-075)]",
+   "io: guarda OP05-067 [(ST31-005/OP18-075)]",
+   "io: guarda EB01-061 [(ST31-005/OP18-075)]",
+   "io: guarda ST18-001 [(ST31-005/OP18-075)]",
+   "io: guarda EB05-033 [(ST31-005/OP18-075)]",
+   "io: EB05-033 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra EB05-033 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P09",
+  "n": 23,
+  "turno": 5,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000,
+    "riposata": true
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 2,
+    "riposati": 4,
+    "nelMazzo": 4
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-002.2",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB01-061.1",
+     "forza": 1000,
+     "costo": 4,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {},
+   "mazzo": 36,
+   "mano": [
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP05-067.1",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP05-067.2",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 2,
+    "EB04-007": 3,
+    "EB05-033": 3,
+    "OP01-016": 3,
+    "OP05-067": 2,
+    "OP05-119": 3,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP17-074": 4,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP17-074",
+      "dallaCima": 23,
+      "dalFondo": 14
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 24,
+      "dalFondo": 13
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 25,
+      "dalFondo": 12
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 26,
+      "dalFondo": 11
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 27,
+      "dalFondo": 10
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 28,
+      "dalFondo": 9
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 29,
+      "dalFondo": 8
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 30,
+      "dalFondo": 7
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 31,
+      "dalFondo": 6
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 32,
+      "dalFondo": 5
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 33,
+      "dalFondo": 4
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 34,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 35,
+      "dalFondo": 2
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 36,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 6000,
+    "riposata": true,
+    "don": 3
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 1,
+    "riposati": 0,
+    "nelMazzo": 6
+   },
+   "campo": [],
+   "stage": {
+    "id": "sua.OP18-076.1",
+    "riposata": true
+   },
+   "scarti": {},
+   "mazzo": 38,
+   "mano": 9,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "OP18-076": 1
+   },
+   "liste": [
+    [
+     0,
+     0.089
+    ],
+    [
+     1,
+     0.044
+    ],
+    [
+     2,
+     0.044
+    ],
+    [
+     3,
+     0.044
+    ],
+    [
+     4,
+     0.022
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "effect:mia.leader",
+    "effetto di (ST31-005/OP18-075): scegliere il tuo Leader"
+   ],
+   [
+    "effect:skip",
+    "effetto di (ST31-005/OP18-075): non usarlo"
+   ]
+  ],
+  "storia": [
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "--- fine turno mio",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-076",
+   "lui: pesca 1 [OP18-076]",
+   "lui: effetto di OP18-076",
+   "lui: 1 DON!! aggiunti riposati [OP18-076]",
+   "lui: 1 DON!! a sua.leader",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "sua.leader +1000 [OP18-076]",
+   "esito: 6000 contro 6000, colpito",
+   "lui: resta a 3 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "io: gioca OP01-016",
+   "io: mostra ST31-005 [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: gioca ST31-005",
+   "io: guarda EB05-033 [(ST31-005/OP18-075)]",
+   "io: guarda EB05-033 [(ST31-005/OP18-075)]",
+   "io: guarda OP05-119 [(ST31-005/OP18-075)]",
+   "io: guarda ST18-001 [(ST31-005/OP18-075)]",
+   "io: guarda OP09-078 [(ST31-005/OP18-075)]",
+   "io: OP09-078 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra OP09-078 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: gioca EB04-002",
+   "io: guarda OP15-078 [EB04-002]",
+   "io: guarda OP05-067 [EB04-002]",
+   "io: guarda OP09-078 [EB04-002]",
+   "io: guarda EB04-002 [EB04-002]",
+   "io: OP05-067 da mazzo a mano in fondo [EB04-002]",
+   "io: mostra OP05-067 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "--- fine turno mio",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (8000)",
+   "esito: 8000 contro 6000, colpito",
+   "io: resta a 2 Vite",
+   "io: OP05-067 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "sua.leader +1000 [OP18-076]",
+   "esito: 6000 contro 6000, colpito",
+   "lui: resta a 2 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "io: gioca EB01-061",
+   "io: 1 DON!! aggiunti attivi [EB01-061]"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P10",
+  "n": 71,
+  "turno": 11,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 9000,
+    "don": 1
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 2,
+    "riposati": 7,
+    "nelMazzo": 0
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.3",
+     "forza": 2000,
+     "costo": 1,
+     "nonRiposabileFino": 9
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7,
+     "riposata": true
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "forza": 9000,
+     "costo": 7,
+     "riposata": true
+    },
+    {
+     "id": "mia.EB04-007.3",
+     "forza": 9000,
+     "costo": 7,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "EB01-061": 1,
+    "EB04-002": 2,
+    "EB05-033": 1,
+    "OP09-078": 2,
+    "OP15-078": 1,
+    "OP17-074": 1,
+    "P-107": 2
+   },
+   "mazzo": 29,
+   "mano": [
+    {
+     "id": "mia.EB05-033.2",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB05-033.3",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 1,
+    "EB04-007": 1,
+    "EB05-033": 1,
+    "OP01-016": 3,
+    "OP05-067": 4,
+    "OP05-119": 3,
+    "OP09-078": 2,
+    "OP15-078": 3,
+    "OP17-074": 3,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP05-067",
+      "dallaCima": 17,
+      "dalFondo": 13
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 18,
+      "dalFondo": 12
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 19,
+      "dalFondo": 11
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 20,
+      "dalFondo": 10
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 21,
+      "dalFondo": 9
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 22,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 23,
+      "dalFondo": 7
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 24,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 25,
+      "dalFondo": 5
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 26,
+      "dalFondo": 4
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 27,
+      "dalFondo": 3
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 28,
+      "dalFondo": 2
+     },
+     {
+      "carta": "ST31-005",
+      "dallaCima": 29,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 6000,
+    "riposata": true,
+    "don": 3
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 0,
+    "riposati": 3,
+    "nelMazzo": 4
+   },
+   "campo": [
+    {
+     "id": "sua.PRB02-005.1",
+     "forza": 6000,
+     "costo": 4
+    },
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5,
+     "riposata": true
+    },
+    {
+     "id": "sua.OP18-034.1",
+     "forza": 7000,
+     "costo": 6,
+     "riposata": true
+    },
+    {
+     "id": "sua.OP18-027.1",
+     "forza": 7000,
+     "costo": 5,
+     "riposata": true
+    },
+    {
+     "id": "sua.EB02-017.2",
+     "forza": 2000,
+     "costo": 1
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-076.2",
+    "riposata": true
+   },
+   "scarti": {
+    "EB02-017": 1,
+    "OP09-078": 2,
+    "OP18-031": 2,
+    "OP18-034": 1,
+    "OP18-061": 1,
+    "OP18-076": 1,
+    "OP18-077": 1,
+    "OP18-078": 2,
+    "PRB02-005": 1
+   },
+   "mazzo": 24,
+   "mano": 7,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 2,
+    "EB02-035": 1,
+    "OP09-078": 2,
+    "OP18-027": 1,
+    "OP18-031": 2,
+    "OP18-034": 2,
+    "OP18-061": 1,
+    "OP18-076": 2,
+    "OP18-077": 1,
+    "OP18-078": 2,
+    "PRB02-005": 2
+   },
+   "liste": [
+    [
+     0,
+     0.277
+    ],
+    [
+     36,
+     0.208
+    ],
+    [
+     2,
+     0.139
+    ],
+    [
+     23,
+     0.069
+    ],
+    [
+     30,
+     0.069
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.EB04-002.3",
+    "dare 1 DON!! a EB04-002"
+   ],
+   [
+    "attach:mia.EB04-007.1",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.EB04-007.2",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.EB04-007.3",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "attack:mia.EB04-002.3:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-002.3:sua.OP18-027.1",
+    "attaccare OP18-027 avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-002.3:sua.OP18-034.1",
+    "attaccare (OP18-034/OP18-021) avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-002.3:sua.leader",
+    "attaccare il Leader avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.leader:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con il tuo Leader (9000)"
+   ],
+   [
+    "attack:mia.leader:sua.OP18-027.1",
+    "attaccare OP18-027 avversario con il tuo Leader (9000)"
+   ],
+   [
+    "attack:mia.leader:sua.OP18-034.1",
+    "attaccare (OP18-034/OP18-021) avversario con il tuo Leader (9000)"
+   ],
+   [
+    "attack:mia.leader:sua.leader",
+    "attaccare il Leader avversario con il tuo Leader (9000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB05-033.2",
+    "giocare (EB05-033/OP18-031)"
+   ],
+   [
+    "play:mia.EB05-033.3",
+    "giocare (EB05-033/OP18-031)"
+   ],
+   [
+    "play:mia.OP01-016.1",
+    "giocare (OP01-016/EB02-017)"
+   ]
+  ],
+  "storia": [
+   "lui: 1 DON!! a sua.OP18-034.1",
+   "lui: attacca mia.leader con sua.OP18-034.1 (8000)",
+   "esito: 8000 contro 8000, colpito",
+   "io: resta a 1 Vite",
+   "io: EB01-061 da Vita a mano in cima",
+   "lui: 1 DON!! a sua.EB02-035.1",
+   "lui: attacca mia.leader con sua.EB02-035.1 (8000)",
+   "io: counter EB01-061 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-076",
+   "lui: pesca 1 [OP18-076]",
+   "lui: effetto di OP18-076",
+   "lui: 1 DON!! aggiunti riposati [OP18-076]",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (8000)",
+   "io: usa OP09-078",
+   "io: 2 DON!! restituiti [OP09-078]",
+   "io: P-107 da mano a scarti [OP09-078]",
+   "mia.leader +4000 [OP09-078]",
+   "io: pesca 2 [OP09-078]",
+   "esito: 8000 contro 12000, parato",
+   "--- fine turno suo",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: effetto di ST10-002",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: gioca ST31-005",
+   "io: guarda OP05-119 [(ST31-005/OP18-075)]",
+   "io: guarda OP05-119 [(ST31-005/OP18-075)]",
+   "io: guarda EB01-061 [(ST31-005/OP18-075)]",
+   "io: guarda ST18-001 [(ST31-005/OP18-075)]",
+   "io: guarda ST31-005 [(ST31-005/OP18-075)]",
+   "io: ST18-001 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra ST18-001 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: effetto di ST31-005",
+   "io: 1 DON!! a mia.leader",
+   "io: attacca sua.leader con mia.EB04-007.1 (9000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.PRB02-005.1 +1000 [OP18-076]",
+   "sua.OP18-027.1 +1000 [OP18-076]",
+   "lui: usa OP09-078",
+   "lui: 2 DON!! restituiti [OP09-078]",
+   "lui: OP18-034 da mano a scarti [OP09-078]",
+   "sua.leader +4000 [OP09-078]",
+   "lui: pesca 2 [OP09-078]",
+   "esito: 9000 contro 10000, parato",
+   "io: attacca sua.leader con mia.EB04-007.2 (9000)",
+   "lui: usa OP09-078",
+   "lui: 2 DON!! restituiti [OP09-078]",
+   "lui: OP18-031 da mano a scarti [OP09-078]",
+   "sua.leader +4000 [OP09-078]",
+   "lui: pesca 2 [OP09-078]",
+   "esito: 9000 contro 10000, parato"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P11",
+  "n": 89,
+  "turno": 13,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 10000,
+    "don": 4
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 4,
+    "riposati": 1,
+    "nelMazzo": 0
+   },
+   "campo": [
+    {
+     "id": "mia.OP05-119.2",
+     "forza": 12000,
+     "costo": 10,
+     "riposata": true
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "forza": 10000,
+     "costo": 7,
+     "riposata": true,
+     "don": 1
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "EB01-061": 1,
+    "EB04-002": 1,
+    "EB04-007": 1,
+    "OP01-016": 2,
+    "OP05-067": 2,
+    "OP05-119": 1,
+    "OP09-078": 1,
+    "OP15-078": 1,
+    "OP17-074": 2,
+    "ST18-001": 1,
+    "ST31-005": 2
+   },
+   "mazzo": 28,
+   "mano": [
+    {
+     "id": "mia.OP09-078.2",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP17-074.3",
+     "costo": 3,
+     "counter": 1000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 3,
+    "EB04-007": 2,
+    "EB05-033": 3,
+    "OP01-016": 2,
+    "OP05-067": 2,
+    "OP05-119": 2,
+    "OP09-078": 2,
+    "OP15-078": 3,
+    "OP17-074": 1,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 1
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP01-016",
+      "dallaCima": 16,
+      "dalFondo": 13
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 17,
+      "dalFondo": 12
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 18,
+      "dalFondo": 11
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 19,
+      "dalFondo": 10
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 20,
+      "dalFondo": 9
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 21,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 22,
+      "dalFondo": 7
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 23,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 24,
+      "dalFondo": 5
+     },
+     {
+      "carta": "ST31-005",
+      "dallaCima": 25,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 26,
+      "dalFondo": 3
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 27,
+      "dalFondo": 2
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 28,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "riposata": true
+   },
+   "vite": 0,
+   "don": {
+    "attivi": 1,
+    "riposati": 3,
+    "nelMazzo": 5
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-034.1",
+     "forza": 7000,
+     "costo": 6,
+     "riposata": true
+    },
+    {
+     "id": "sua.OP18-027.1",
+     "forza": 6000,
+     "costo": 5,
+     "riposata": true,
+     "don": 1
+    },
+    {
+     "id": "sua.OP18-034.2",
+     "forza": 7000,
+     "costo": 6,
+     "riposata": true
+    },
+    {
+     "id": "sua.OP18-061.2",
+     "forza": 0,
+     "costo": 2
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-075.2",
+    "riposata": true
+   },
+   "scarti": {
+    "EB02-017": 1,
+    "EB02-035": 2,
+    "OP09-078": 1,
+    "OP15-078": 3,
+    "OP18-038": 1,
+    "OP18-061": 1,
+    "OP18-072": 1,
+    "OP18-075": 1,
+    "OP18-076": 2,
+    "OP18-077": 1,
+    "PRB02-005": 1
+   },
+   "mazzo": 21,
+   "mano": 9,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "EB02-035": 2,
+    "OP09-078": 1,
+    "OP15-078": 3,
+    "OP18-027": 1,
+    "OP18-034": 2,
+    "OP18-038": 1,
+    "OP18-061": 2,
+    "OP18-072": 1,
+    "OP18-075": 2,
+    "OP18-076": 2,
+    "OP18-077": 1,
+    "PRB02-005": 1
+   },
+   "liste": [
+    [
+     0,
+     0.148
+    ],
+    [
+     11,
+     0.111
+    ],
+    [
+     8,
+     0.083
+    ],
+    [
+     1,
+     0.074
+    ],
+    [
+     2,
+     0.074
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.EB04-007.2",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.EB05-033.1",
+    "dare 1 DON!! a (EB05-033/OP18-031)"
+   ],
+   [
+    "attach:mia.OP05-119.2",
+    "dare 1 DON!! a (OP05-119/PRB02-005/ST10-002)"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "attack:mia.EB05-033.1:sua.OP18-027.1",
+    "attaccare OP18-027 avversario con (EB05-033/OP18-031) (2000)"
+   ],
+   [
+    "attack:mia.EB05-033.1:sua.OP18-034.1",
+    "attaccare (OP18-034/OP18-021) avversario con (EB05-033/OP18-031) (2000)"
+   ],
+   [
+    "attack:mia.EB05-033.1:sua.OP18-034.2",
+    "attaccare (OP18-034/OP18-021) avversario con (EB05-033/OP18-031) (2000)"
+   ],
+   [
+    "attack:mia.EB05-033.1:sua.leader",
+    "attaccare il Leader avversario con (EB05-033/OP18-031) (2000)"
+   ],
+   [
+    "attack:mia.leader:sua.OP18-027.1",
+    "attaccare OP18-027 avversario con il tuo Leader (10000)"
+   ],
+   [
+    "attack:mia.leader:sua.OP18-034.1",
+    "attaccare (OP18-034/OP18-021) avversario con il tuo Leader (10000)"
+   ],
+   [
+    "attack:mia.leader:sua.OP18-034.2",
+    "attaccare (OP18-034/OP18-021) avversario con il tuo Leader (10000)"
+   ],
+   [
+    "attack:mia.leader:sua.leader",
+    "attaccare il Leader avversario con il tuo Leader (10000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.OP17-074.3",
+    "giocare OP17-074"
+   ]
+  ],
+  "storia": [
+   "esito: 9000 contro 5000, colpito",
+   "lui: resta a 1 Vite",
+   "lui: mostra OP18-038 [OP18-038]",
+   "lui: pesca 1 [OP18-038]",
+   "io: attacca sua.EB02-035.1 con mia.OP05-119.2 (12000)",
+   "esito: 12000 contro 7000, K.O.",
+   "K.O.: EB02-035 (lui) [(OP05-119/PRB02-005/ST10-002)]",
+   "--- fine turno mio",
+   "lui: 1 DON!! a sua.OP18-034.1",
+   "lui: attacca mia.leader con sua.OP18-034.1 (8000)",
+   "io: usa OP15-078",
+   "mia.leader +1000 [OP15-078]",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! a sua.OP18-034.2",
+   "lui: attacca mia.leader con sua.OP18-034.2 (8000)",
+   "io: counter OP05-067 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! a sua.OP18-027.1",
+   "lui: 1 DON!! a sua.OP18-027.1",
+   "lui: attacca mia.leader con sua.OP18-027.1 (8000)",
+   "io: counter OP17-074 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 2 DON!! restituiti [(ST31-005/OP18-075)]",
+   "lui: 1 DON!! a sua.OP18-034.1",
+   "lui: attacca mia.leader con sua.OP18-034.1 (8000)",
+   "io: counter OP17-074 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: gioca OP18-061",
+   "lui: una carta da mazzo a mano in cima [OP18-061]",
+   "lui: mostra OP18-078 [OP18-061]",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-076 [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: attacca mia.leader con sua.leader (5000)",
+   "esito: 5000 contro 8000, parato",
+   "--- fine turno suo",
+   "io: effetto di ST10-002",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: 1 DON!! a mia.EB04-007.2",
+   "io: attacca sua.leader con mia.EB04-007.2 (10000)",
+   "lui: usa OP09-078",
+   "lui: 2 DON!! restituiti [OP09-078]",
+   "lui: EB02-035 da mano a scarti [OP09-078]",
+   "sua.leader +4000 [OP09-078]",
+   "lui: pesca 2 [OP09-078]",
+   "lui: counter PRB02-005 +1000",
+   "lui: usa OP15-078",
+   "sua.leader +1000 [OP15-078]",
+   "lui: pesca 1 [OP15-078]",
+   "esito: 10000 contro 11000, parato",
+   "io: 1 DON!! a mia.leader",
+   "io: attacca sua.leader con mia.OP05-119.2 (12000)",
+   "esito: 12000 contro 5000, colpito",
+   "lui: resta a 0 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "io: 1 DON!! a mia.leader",
+   "io: 1 DON!! a mia.leader",
+   "io: 1 DON!! a mia.leader"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P12",
+  "n": 41,
+  "turno": 11,
+  "fase": "counter",
+  "turnoDi": "suo",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 8000,
+    "riposata": true
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 2,
+    "riposati": 8,
+    "nelMazzo": 0
+   },
+   "campo": [
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.2",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7,
+     "riposata": true
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "forza": 9000,
+     "costo": 7,
+     "riposata": true
+    },
+    {
+     "id": "mia.P-107.1",
+     "forza": 10000,
+     "costo": 8
+    }
+   ],
+   "scarti": {
+    "OP05-067": 2,
+    "OP09-078": 1,
+    "OP17-074": 1
+   },
+   "mazzo": 33,
+   "mano": [
+    {
+     "id": "mia.EB04-007.3",
+     "costo": 7
+    },
+    {
+     "id": "mia.OP09-078.2",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP09-078.3",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.3",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB04-002.1",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 3,
+    "EB04-007": 1,
+    "EB05-033": 4,
+    "OP01-016": 1,
+    "OP05-067": 2,
+    "OP05-119": 3,
+    "OP09-078": 1,
+    "OP15-078": 4,
+    "OP17-074": 3,
+    "P-107": 1,
+    "ST18-001": 3,
+    "ST31-005": 4
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP05-119",
+      "dallaCima": 26,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 27,
+      "dalFondo": 7
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 28,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 29,
+      "dalFondo": 5
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 30,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 31,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 32,
+      "dalFondo": 2
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 33,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 8,
+    "riposati": 0,
+    "nelMazzo": 1
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-027.1",
+     "forza": 6000,
+     "costo": 5
+    },
+    {
+     "id": "sua.OP18-027.2",
+     "forza": 6000,
+     "costo": 5
+    },
+    {
+     "id": "sua.OP18-061.3",
+     "forza": 0,
+     "costo": 2
+    },
+    {
+     "id": "sua.OP18-034.1",
+     "forza": 8000,
+     "costo": 6,
+     "riposata": true,
+     "don": 1
+    },
+    {
+     "id": "sua.OP18-027.3",
+     "forza": 6000,
+     "costo": 5
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-076.1"
+   },
+   "scarti": {
+    "EB02-017": 1,
+    "OP09-078": 1,
+    "OP15-078": 1,
+    "OP18-027": 1,
+    "OP18-061": 2,
+    "OP18-076": 1,
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "mazzo": 25,
+   "mano": 8,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "OP09-078": 1,
+    "OP15-078": 1,
+    "OP18-027": 4,
+    "OP18-034": 1,
+    "OP18-061": 3,
+    "OP18-076": 2,
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "liste": [
+    [
+     0,
+     0.145
+    ],
+    [
+     2,
+     0.096
+    ],
+    [
+     1,
+     0.064
+    ],
+    [
+     4,
+     0.048
+    ],
+    [
+     38,
+     0.048
+    ]
+   ]
+  },
+  "battaglia": {
+   "attacca": "sua.OP18-034.1",
+   "bersaglio": "mia.leader",
+   "attacco": 8000,
+   "difesa": 8000,
+   "mancano": 1,
+   "vitePerse": 1
+  },
+  "mosse": [
+   [
+    "counter-event:mia.OP09-078.2",
+    "giocare il counter OP09-078"
+   ],
+   [
+    "counter-event:mia.OP09-078.3",
+    "giocare il counter OP09-078"
+   ],
+   [
+    "counter:mia.EB04-002.1",
+    "usare EB04-002 come counter (+1000)"
+   ],
+   [
+    "counter:mia.EB04-002.1:mia.EB04-007.1",
+    "usare EB04-002 come counter (+1000)"
+   ],
+   [
+    "counter:mia.EB04-002.1:mia.EB04-007.2",
+    "usare EB04-002 come counter (+1000)"
+   ],
+   [
+    "counter:mia.EB04-002.1:mia.OP01-016.1",
+    "usare EB04-002 come counter (+1000)"
+   ],
+   [
+    "counter:mia.EB04-002.1:mia.OP01-016.2",
+    "usare EB04-002 come counter (+1000)"
+   ],
+   [
+    "counter:mia.EB04-002.1:mia.P-107.1",
+    "usare EB04-002 come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP01-016.3",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP01-016.3:mia.EB04-007.1",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP01-016.3:mia.EB04-007.2",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP01-016.3:mia.OP01-016.1",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP01-016.3:mia.OP01-016.2",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP01-016.3:mia.P-107.1",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.ST18-001.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.EB04-007.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.EB04-007.2",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.OP01-016.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.OP01-016.2",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.P-107.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "pass-counter",
+    "non usare (altri) counter"
+   ]
+  ],
+  "storia": [
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: attacca sua.leader con mia.leader (8000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.OP18-027.1 +1000 [OP18-076]",
+   "sua.OP18-027.2 +1000 [OP18-076]",
+   "lui: counter OP18-076 +3000",
+   "esito: 8000 contro 9000, parato",
+   "io: attacca sua.leader con mia.EB04-007.1 (9000)",
+   "esito: 9000 contro 6000, colpito",
+   "lui: resta a 3 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "--- fine turno mio",
+   "lui: scarta dal campo OP18-061",
+   "lui: gioca OP18-034",
+   "lui: scarta dal campo OP18-061",
+   "lui: gioca OP18-027",
+   "riposata: OP17-074 (io) [(OP18-034/OP18-021)]",
+   "lui: 2 DON!! riattivati [OP18-027]",
+   "mia.OP17-074.1: non può essere riposata fino al turno 10 [OP18-027]",
+   "lui: attacca mia.OP17-074.1 con sua.leader (5000)",
+   "esito: 5000 contro 1000, K.O.",
+   "K.O.: OP17-074 (io) [(OP18-034/OP18-021)]",
+   "lui: 1 DON!! a sua.OP18-027.1",
+   "lui: 1 DON!! a sua.OP18-027.1",
+   "lui: attacca mia.leader con sua.OP18-027.1 (8000)",
+   "io: usa OP09-078",
+   "io: 2 DON!! restituiti [OP09-078]",
+   "io: OP05-067 da mano a scarti [OP09-078]",
+   "mia.leader +4000 [OP09-078]",
+   "io: pesca 2 [OP09-078]",
+   "esito: 8000 contro 12000, parato",
+   "lui: 1 DON!! a sua.OP18-027.2",
+   "lui: 1 DON!! a sua.OP18-027.2",
+   "lui: attacca mia.leader con sua.OP18-027.2 (8000)",
+   "io: counter OP05-067 +1000",
+   "esito: 8000 contro 9000, parato",
+   "--- fine turno suo",
+   "io: gioca P-107",
+   "mia.leader +2000 [P-107]",
+   "io: attacca sua.leader con mia.EB04-007.1 (9000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.OP18-027.1 +1000 [OP18-076]",
+   "sua.OP18-027.2 +1000 [OP18-076]",
+   "esito: 9000 contro 6000, colpito",
+   "lui: resta a 2 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "io: attacca sua.leader con mia.EB04-007.2 (9000)",
+   "lui: usa OP09-078",
+   "lui: 2 DON!! restituiti [OP09-078]",
+   "lui: OP18-027 da mano a scarti [OP09-078]",
+   "sua.leader +4000 [OP09-078]",
+   "lui: pesca 2 [OP09-078]",
+   "esito: 9000 contro 10000, parato",
+   "io: attacca sua.leader con mia.leader (8000)",
+   "lui: counter OP18-078 +3000",
+   "esito: 8000 contro 9000, parato",
+   "--- fine turno mio",
+   "lui: 1 DON!! a sua.OP18-034.1",
+   "lui: attacca mia.leader con sua.OP18-034.1 (8000)"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P13",
+  "n": 2,
+  "turno": 2,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 2,
+    "riposati": 0,
+    "nelMazzo": 8
+   },
+   "campo": [],
+   "scarti": {},
+   "mazzo": 41,
+   "mano": [
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    },
+    {
+     "id": "mia.EB04-002.1",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB04-002.2",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.EB01-061.1",
+     "costo": 4,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "costo": 1,
+     "counter": 1000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 2,
+    "EB04-007": 3,
+    "EB05-033": 4,
+    "OP01-016": 3,
+    "OP05-067": 4,
+    "OP05-119": 3,
+    "OP09-078": 4,
+    "OP15-078": 4,
+    "OP17-074": 4,
+    "P-107": 2,
+    "ST18-001": 4,
+    "ST31-005": 4
+   },
+   "so": {
+    "mazzo": [],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 0,
+    "riposati": 1,
+    "nelMazzo": 9
+   },
+   "campo": [],
+   "stage": {
+    "id": "sua.OP18-075.1"
+   },
+   "scarti": {
+    "OP18-038": 1
+   },
+   "mazzo": 39,
+   "mano": 5,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "OP18-038": 1,
+    "OP18-075": 1
+   },
+   "liste": [
+    [
+     0,
+     0.109
+    ],
+    [
+     1,
+     0.055
+    ],
+    [
+     2,
+     0.055
+    ],
+    [
+     10,
+     0.055
+    ],
+    [
+     18,
+     0.055
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB04-002.1",
+    "giocare EB04-002"
+   ],
+   [
+    "play:mia.EB04-002.2",
+    "giocare EB04-002"
+   ],
+   [
+    "play:mia.OP01-016.1",
+    "giocare (OP01-016/EB02-017)"
+   ]
+  ],
+  "storia": [
+   "lui: tiene la mano",
+   "io: tiene la mano",
+   "lui: usa OP18-038",
+   "lui: una carta da mazzo a mano in fondo [OP18-038]",
+   "lui: mostra EB02-017 [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-075",
+   "lui: pesca 1 [(ST31-005/OP18-075)]",
+   "lui: effetto di OP18-075",
+   "lui: 1 DON!! aggiunti riposati [(ST31-005/OP18-075)]",
+   "--- fine turno suo"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P14",
+  "n": 17,
+  "turno": 5,
+  "fase": "counter",
+  "turnoDi": "suo",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000,
+    "riposata": true
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 0,
+    "riposati": 4,
+    "nelMazzo": 6
+   },
+   "campo": [
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP05-067.1",
+     "forza": 4000,
+     "costo": 3
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP15-078": 1
+   },
+   "mazzo": 37,
+   "mano": [
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    },
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP17-074.1",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "costo": 7
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 4,
+    "EB04-007": 2,
+    "EB05-033": 3,
+    "OP01-016": 3,
+    "OP05-067": 3,
+    "OP05-119": 4,
+    "OP09-078": 3,
+    "OP15-078": 3,
+    "OP17-074": 3,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "EB04-002",
+      "dallaCima": 30,
+      "dalFondo": 8
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 31,
+      "dalFondo": 7
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 32,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 33,
+      "dalFondo": 5
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 34,
+      "dalFondo": 4
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 35,
+      "dalFondo": 3
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 36,
+      "dalFondo": 2
+     },
+     {
+      "carta": "EB04-007",
+      "dallaCima": 37,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 6000,
+    "riposata": true,
+    "don": 1
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 0,
+    "riposati": 2,
+    "nelMazzo": 5
+   },
+   "campo": [
+    {
+     "id": "sua.OP18-061.1",
+     "forza": 1000,
+     "costo": 2,
+     "don": 1
+    },
+    {
+     "id": "sua.EB02-017.1",
+     "forza": 3000,
+     "costo": 1,
+     "don": 1
+    },
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-078.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP18-038": 1,
+    "OP18-078": 1
+   },
+   "mazzo": 34,
+   "mano": 6,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "EB02-035": 1,
+    "OP18-038": 1,
+    "OP18-061": 1,
+    "OP18-078": 2
+   },
+   "liste": [
+    [
+     18,
+     0.128
+    ],
+    [
+     32,
+     0.128
+    ],
+    [
+     0,
+     0.096
+    ],
+    [
+     29,
+     0.072
+    ],
+    [
+     6,
+     0.064
+    ]
+   ]
+  },
+  "battaglia": {
+   "attacca": "sua.leader",
+   "bersaglio": "mia.leader",
+   "attacco": 6000,
+   "difesa": 6000,
+   "mancano": 1,
+   "vitePerse": 1
+  },
+  "mosse": [
+   [
+    "counter:mia.EB05-033.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.1:mia.OP01-016.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.1:mia.OP05-067.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.OP17-074.1",
+    "usare OP17-074 come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP17-074.1:mia.OP01-016.1",
+    "usare OP17-074 come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP17-074.1:mia.OP05-067.1",
+    "usare OP17-074 come counter (+1000)"
+   ],
+   [
+    "counter:mia.ST18-001.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.OP01-016.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.OP05-067.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "pass-counter",
+    "non usare (altri) counter"
+   ]
+  ],
+  "storia": [
+   "lui: pesca 1 [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! aggiunti riposati [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "--- fine turno suo",
+   "io: gioca OP01-016",
+   "io: mostra OP09-078 [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "--- fine turno mio",
+   "lui: gioca OP18-061",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-031 [OP18-061]",
+   "lui: una carta da mazzo a mano in fondo [OP18-061]",
+   "lui: mostra OP18-034 [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-061]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.OP18-061.1",
+   "lui: gioca EB02-017",
+   "lui: una carta da mazzo a mano in fondo [(OP01-016/EB02-017)]",
+   "lui: mostra OP18-075 [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: attacca mia.leader con sua.leader (6000)",
+   "io: usa OP15-078",
+   "mia.leader +1000 [OP15-078]",
+   "io: pesca 1 [OP15-078]",
+   "esito: 6000 contro 7000, parato",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "lui: counter OP18-078 +3000",
+   "esito: 6000 contro 8000, parato",
+   "io: gioca OP05-067",
+   "io: gioca ST31-005",
+   "io: guarda OP17-074 [(ST31-005/OP18-075)]",
+   "io: guarda OP09-078 [(ST31-005/OP18-075)]",
+   "io: guarda EB04-002 [(ST31-005/OP18-075)]",
+   "io: guarda EB04-007 [(ST31-005/OP18-075)]",
+   "io: guarda EB04-007 [(ST31-005/OP18-075)]",
+   "io: EB04-007 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra EB04-007 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "--- fine turno mio",
+   "lui: gioca EB02-035",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.EB02-017.1",
+   "lui: 1 DON!! a sua.OP18-061.1",
+   "lui: attacca mia.leader con sua.leader (6000)"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P15",
+  "n": 69,
+  "turno": 11,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 10000,
+    "don": 4
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 1,
+    "riposati": 0,
+    "nelMazzo": 5
+   },
+   "campo": [
+    {
+     "id": "mia.OP05-119.1",
+     "forza": 12000,
+     "costo": 10
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.2",
+    "riposata": true
+   },
+   "scarti": {
+    "EB01-061": 2,
+    "OP01-016": 2,
+    "OP09-078": 1,
+    "OP17-074": 1,
+    "ST18-001": 1
+   },
+   "mazzo": 35,
+   "mano": [
+    {
+     "id": "mia.EB05-033.3",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP05-119.2",
+     "costo": 10
+    },
+    {
+     "id": "mia.OP05-119.3",
+     "costo": 10
+    },
+    {
+     "id": "mia.OP17-074.2",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.EB04-007.3",
+     "costo": 7
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 2,
+    "EB04-002": 4,
+    "EB04-007": 3,
+    "EB05-033": 3,
+    "OP01-016": 2,
+    "OP05-067": 4,
+    "OP05-119": 1,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP17-074": 2,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "EB01-061",
+      "dallaCima": 21,
+      "dalFondo": 15
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 22,
+      "dalFondo": 14
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 23,
+      "dalFondo": 13
+     },
+     {
+      "carta": "OP05-067",
+      "dallaCima": 24,
+      "dalFondo": 12
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 25,
+      "dalFondo": 11
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 26,
+      "dalFondo": 10
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 27,
+      "dalFondo": 9
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 28,
+      "dalFondo": 8
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 29,
+      "dalFondo": 7
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 30,
+      "dalFondo": 6
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 31,
+      "dalFondo": 5
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 32,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 33,
+      "dalFondo": 3
+     },
+     {
+      "carta": "EB04-007",
+      "dallaCima": 34,
+      "dalFondo": 2
+     },
+     {
+      "carta": "EB04-007",
+      "dallaCima": 35,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 0,
+    "riposati": 4,
+    "nelMazzo": 5
+   },
+   "campo": [
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5,
+     "riposata": true,
+     "don": 1
+    },
+    {
+     "id": "sua.EB02-035.2",
+     "forza": 7000,
+     "costo": 5,
+     "riposata": true
+    },
+    {
+     "id": "sua.EB02-035.3",
+     "forza": 7000,
+     "costo": 5
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-075.2",
+    "riposata": true
+   },
+   "scarti": {
+    "EB02-017": 1,
+    "OP09-078": 1,
+    "OP15-078": 1,
+    "OP18-027": 1,
+    "OP18-038": 1,
+    "OP18-075": 1,
+    "OP18-076": 1,
+    "OP18-077": 2,
+    "OP18-078": 1,
+    "PRB02-005": 2
+   },
+   "mazzo": 26,
+   "mano": 7,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "EB02-035": 3,
+    "OP09-078": 1,
+    "OP15-078": 1,
+    "OP18-027": 1,
+    "OP18-038": 1,
+    "OP18-075": 2,
+    "OP18-076": 1,
+    "OP18-077": 2,
+    "OP18-078": 1,
+    "PRB02-005": 2
+   },
+   "liste": [
+    [
+     0,
+     0.205
+    ],
+    [
+     25,
+     0.153
+    ],
+    [
+     6,
+     0.121
+    ],
+    [
+     11,
+     0.102
+    ],
+    [
+     2,
+     0.068
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.OP05-119.1",
+    "dare 1 DON!! a (OP05-119/PRB02-005/ST10-002)"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "attack:mia.OP05-119.1:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con (OP05-119/PRB02-005/ST10-002) (12000)"
+   ],
+   [
+    "attack:mia.OP05-119.1:sua.EB02-035.2",
+    "attaccare EB02-035 avversario con (OP05-119/PRB02-005/ST10-002) (12000)"
+   ],
+   [
+    "attack:mia.OP05-119.1:sua.leader",
+    "attaccare il Leader avversario con (OP05-119/PRB02-005/ST10-002) (12000)"
+   ],
+   [
+    "attack:mia.leader:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con il tuo Leader (10000)"
+   ],
+   [
+    "attack:mia.leader:sua.EB02-035.2",
+    "attaccare EB02-035 avversario con il tuo Leader (10000)"
+   ],
+   [
+    "attack:mia.leader:sua.leader",
+    "attaccare il Leader avversario con il tuo Leader (10000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB05-033.3",
+    "giocare (EB05-033/OP18-031)"
+   ]
+  ],
+  "storia": [
+   "lui: 1 DON!! aggiunti attivi [EB02-035]",
+   "lui: effetto di EB02-035",
+   "lui: effetto di EB02-035",
+   "lui: 1 DON!! aggiunti attivi [EB02-035]",
+   "lui: 1 DON!! a sua.EB02-035.1",
+   "lui: attacca mia.leader con sua.EB02-035.1 (8000)",
+   "io: counter EB01-061 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! a sua.EB02-035.2",
+   "lui: attacca mia.leader con sua.EB02-035.2 (8000)",
+   "io: counter OP01-016 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-075",
+   "lui: pesca 1 [(ST31-005/OP18-075)]",
+   "lui: effetto di OP18-075",
+   "lui: 1 DON!! aggiunti riposati [(ST31-005/OP18-075)]",
+   "lui: 2 DON!! restituiti [(ST31-005/OP18-075)]",
+   "lui: 1 DON!! a sua.EB02-035.1",
+   "lui: attacca mia.leader con sua.EB02-035.1 (8000)",
+   "esito: 8000 contro 8000, colpito",
+   "io: resta a 1 Vite",
+   "io: OP05-119 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.EB04-007.1 (9000)",
+   "esito: 9000 contro 5000, colpito",
+   "lui: resta a 2 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "io: attacca sua.leader con mia.EB04-007.2 (9000)",
+   "esito: 9000 contro 5000, colpito",
+   "lui: resta a 1 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "io: attacca sua.EB02-017.1 con mia.EB04-002.1 (2000)",
+   "esito: 2000 contro 2000, K.O.",
+   "K.O.: EB02-017 (lui) [EB04-002]",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "lui: usa OP15-078",
+   "sua.leader +1000 [OP15-078]",
+   "lui: pesca 1 [OP15-078]",
+   "lui: counter PRB02-005 +1000",
+   "esito: 6000 contro 7000, parato",
+   "io: gioca OP05-119",
+   "io: 10 DON!! restituiti [(OP05-119/PRB02-005/ST10-002)]",
+   "io: OP01-016 da campo a mazzo in fondo [(OP05-119/PRB02-005/ST10-002)]",
+   "io: EB04-002 da campo a mazzo in fondo [(OP05-119/PRB02-005/ST10-002)]",
+   "io: EB04-007 da campo a mazzo in fondo [(OP05-119/PRB02-005/ST10-002)]",
+   "io: EB04-007 da campo a mazzo in fondo [(OP05-119/PRB02-005/ST10-002)]",
+   "io: turno in più [(OP05-119/PRB02-005/ST10-002)]",
+   "io: effetto di ST10-002",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: effetto di OP05-119",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "--- fine turno mio",
+   "io: effetto di OP05-119",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: effetto di ST31-005",
+   "io: 1 DON!! a mia.leader",
+   "io: 1 DON!! a mia.leader",
+   "io: 1 DON!! a mia.leader",
+   "io: 1 DON!! a mia.leader"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P16",
+  "n": 34,
+  "turno": 7,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 9000,
+    "don": 1
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 1,
+    "riposati": 7,
+    "nelMazzo": 1
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-002.2",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB01-061.1",
+     "forza": 1000,
+     "costo": 4
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.2"
+   },
+   "scarti": {
+    "ST31-005": 1
+   },
+   "mazzo": 34,
+   "mano": [
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP05-067.1",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP05-067.2",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP17-074.1",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP09-078.2",
+     "costo": 1
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 2,
+    "EB04-007": 3,
+    "EB05-033": 3,
+    "OP01-016": 3,
+    "OP05-067": 2,
+    "OP05-119": 3,
+    "OP09-078": 2,
+    "OP15-078": 4,
+    "OP17-074": 3,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 2
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP17-074",
+      "dallaCima": 17,
+      "dalFondo": 18
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 18,
+      "dalFondo": 17
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 19,
+      "dalFondo": 16
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 20,
+      "dalFondo": 15
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 21,
+      "dalFondo": 14
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 22,
+      "dalFondo": 13
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 23,
+      "dalFondo": 12
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 24,
+      "dalFondo": 11
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 25,
+      "dalFondo": 10
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 26,
+      "dalFondo": 9
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 27,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 28,
+      "dalFondo": 7
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 29,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 30,
+      "dalFondo": 5
+     },
+     {
+      "carta": "OP05-067",
+      "dallaCima": 31,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 32,
+      "dalFondo": 3
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 33,
+      "dalFondo": 2
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 34,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "riposata": true,
+    "don": 4
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 0,
+    "riposati": 2,
+    "nelMazzo": 4
+   },
+   "campo": [],
+   "stage": {
+    "id": "sua.OP18-076.2"
+   },
+   "scarti": {
+    "OP18-038": 1,
+    "OP18-076": 1
+   },
+   "mazzo": 35,
+   "mano": 10,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "OP18-038": 1,
+    "OP18-076": 2
+   },
+   "liste": [
+    [
+     0,
+     0.102
+    ],
+    [
+     1,
+     0.051
+    ],
+    [
+     2,
+     0.051
+    ],
+    [
+     10,
+     0.051
+    ],
+    [
+     18,
+     0.051
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "activate:mechanic-main:mia.ST31-005.2",
+    "attivare (ST31-005/OP18-075)"
+   ],
+   [
+    "attach:mia.EB01-061.1",
+    "dare 1 DON!! a EB01-061"
+   ],
+   [
+    "attach:mia.EB04-002.1",
+    "dare 1 DON!! a EB04-002"
+   ],
+   [
+    "attach:mia.EB04-002.2",
+    "dare 1 DON!! a EB04-002"
+   ],
+   [
+    "attach:mia.EB04-007.1",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.OP01-016.1",
+    "dare 1 DON!! a (OP01-016/EB02-017)"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "attack:mia.EB01-061.1:sua.leader",
+    "attaccare il Leader avversario con EB01-061 (1000)"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.leader",
+    "attaccare il Leader avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-002.2:sua.leader",
+    "attaccare il Leader avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.OP01-016.1:sua.leader",
+    "attaccare il Leader avversario con (OP01-016/EB02-017) (2000)"
+   ],
+   [
+    "attack:mia.leader:sua.leader",
+    "attaccare il Leader avversario con il tuo Leader (9000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB05-033.1",
+    "giocare (EB05-033/OP18-031)"
+   ]
+  ],
+  "storia": [
+   "io: mostra OP05-067 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "--- fine turno mio",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (8000)",
+   "esito: 8000 contro 6000, colpito",
+   "io: resta a 2 Vite",
+   "io: OP05-067 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "sua.leader +1000 [OP18-076]",
+   "esito: 6000 contro 6000, colpito",
+   "lui: resta a 2 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "io: gioca EB01-061",
+   "io: 1 DON!! aggiunti attivi [EB01-061]",
+   "--- fine turno mio",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-076",
+   "lui: pesca 1 [OP18-076]",
+   "lui: effetto di OP18-076",
+   "lui: 1 DON!! aggiunti riposati [OP18-076]",
+   "lui: usa OP18-038",
+   "lui: una carta da mazzo a mano in fondo [OP18-038]",
+   "lui: mostra EB02-035 [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (9000)",
+   "esito: 9000 contro 6000, colpito",
+   "io: resta a 1 Vite",
+   "io: OP17-074 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: effetto di ST10-002",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: effetto di ST31-005",
+   "io: 1 DON!! a mia.leader",
+   "io: gioca ST31-005",
+   "io: guarda OP05-067 [(ST31-005/OP18-075)]",
+   "io: guarda OP09-078 [(ST31-005/OP18-075)]",
+   "io: guarda EB05-033 [(ST31-005/OP18-075)]",
+   "io: guarda ST18-001 [(ST31-005/OP18-075)]",
+   "io: guarda OP01-016 [(ST31-005/OP18-075)]",
+   "io: OP09-078 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra OP09-078 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P17",
+  "n": 12,
+  "turno": 5,
+  "fase": "counter",
+  "turnoDi": "suo",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000,
+    "riposata": true
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 1,
+    "riposati": 3,
+    "nelMazzo": 6
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-002.2",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP05-067.1",
+     "forza": 4000,
+     "costo": 3
+    }
+   ],
+   "scarti": {},
+   "mazzo": 38,
+   "mano": [
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP17-074.1",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.EB05-033.2",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "costo": 7
+    },
+    {
+     "id": "mia.P-107.1",
+     "costo": 8
+    },
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 2,
+    "EB04-007": 2,
+    "EB05-033": 2,
+    "OP01-016": 4,
+    "OP05-067": 3,
+    "OP05-119": 4,
+    "OP09-078": 4,
+    "OP15-078": 4,
+    "OP17-074": 3,
+    "P-107": 1,
+    "ST18-001": 3,
+    "ST31-005": 4
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "EB05-033",
+      "dallaCima": 33,
+      "dalFondo": 6
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 34,
+      "dalFondo": 5
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 35,
+      "dalFondo": 4
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 36,
+      "dalFondo": 3
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 37,
+      "dalFondo": 2
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 38,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 6000,
+    "riposata": true,
+    "don": 1
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 0,
+    "riposati": 3,
+    "nelMazzo": 5
+   },
+   "campo": [
+    {
+     "id": "sua.EB02-017.1",
+     "forza": 3000,
+     "costo": 1,
+     "don": 1
+    },
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-076.1"
+   },
+   "scarti": {
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "mazzo": 36,
+   "mano": 5,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "EB02-035": 1,
+    "OP18-076": 1,
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "liste": [
+    [
+     0,
+     0.132
+    ],
+    [
+     2,
+     0.066
+    ],
+    [
+     1,
+     0.044
+    ],
+    [
+     12,
+     0.044
+    ],
+    [
+     13,
+     0.044
+    ]
+   ]
+  },
+  "battaglia": {
+   "attacca": "sua.leader",
+   "bersaglio": "mia.leader",
+   "attacco": 6000,
+   "difesa": 6000,
+   "mancano": 1,
+   "vitePerse": 1
+  },
+  "mosse": [
+   [
+    "counter:mia.EB05-033.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.1:mia.EB04-002.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.1:mia.EB04-002.2",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.1:mia.OP05-067.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.2",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.2:mia.EB04-002.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.2:mia.EB04-002.2",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.2:mia.OP05-067.1",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.OP17-074.1",
+    "usare OP17-074 come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP17-074.1:mia.EB04-002.1",
+    "usare OP17-074 come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP17-074.1:mia.EB04-002.2",
+    "usare OP17-074 come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP17-074.1:mia.OP05-067.1",
+    "usare OP17-074 come counter (+1000)"
+   ],
+   [
+    "counter:mia.ST18-001.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.EB04-002.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.EB04-002.2",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.OP05-067.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "pass-counter",
+    "non usare (altri) counter"
+   ]
+  ],
+  "storia": [
+   "lui: gioca EB02-017",
+   "lui: una carta da mazzo a mano in fondo [(OP01-016/EB02-017)]",
+   "lui: mostra OP18-076 [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-078",
+   "lui: pesca 1 [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! aggiunti riposati [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "--- fine turno suo",
+   "io: gioca EB04-002",
+   "io: guarda EB05-033 [EB04-002]",
+   "io: guarda EB04-007 [EB04-002]",
+   "io: guarda OP05-119 [EB04-002]",
+   "io: guarda P-107 [EB04-002]",
+   "io: EB04-007 da mazzo a mano in fondo [EB04-002]",
+   "io: mostra EB04-007 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: gioca EB04-002",
+   "io: guarda EB04-002 [EB04-002]",
+   "io: guarda EB01-061 [EB04-002]",
+   "io: guarda EB04-007 [EB04-002]",
+   "io: guarda ST18-001 [EB04-002]",
+   "io: EB04-007 da mazzo a mano in fondo [EB04-002]",
+   "io: mostra EB04-007 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "--- fine turno mio",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (8000)",
+   "esito: 8000 contro 6000, colpito",
+   "io: resta a 2 Vite",
+   "io: P-107 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "lui: counter OP18-077 +3000",
+   "esito: 6000 contro 8000, parato",
+   "io: gioca OP05-067",
+   "--- fine turno mio",
+   "lui: gioca EB02-035",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.EB02-017.1",
+   "lui: 1 DON!! a sua.EB02-035.1",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-076",
+   "lui: pesca 1 [OP18-076]",
+   "lui: effetto di OP18-076",
+   "lui: 1 DON!! aggiunti riposati [OP18-076]",
+   "lui: attacca mia.leader con sua.leader (6000)"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P18",
+  "n": 15,
+  "turno": 4,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000,
+    "riposata": true
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 0,
+    "riposati": 5,
+    "nelMazzo": 5
+   },
+   "campo": [
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB01-061.1",
+     "forza": 1000,
+     "costo": 4,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.2"
+   },
+   "scarti": {},
+   "mazzo": 37,
+   "mano": [
+    {
+     "id": "mia.OP17-074.1",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "costo": 7
+    },
+    {
+     "id": "mia.EB05-033.3",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP01-016.2",
+     "costo": 1,
+     "counter": 1000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 3,
+    "EB04-007": 2,
+    "EB05-033": 3,
+    "OP01-016": 2,
+    "OP05-067": 4,
+    "OP05-119": 4,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP17-074": 3,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "EB01-061",
+      "dallaCima": 27,
+      "dalFondo": 11
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 28,
+      "dalFondo": 10
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 29,
+      "dalFondo": 9
+     },
+     {
+      "carta": "OP05-067",
+      "dallaCima": 30,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 31,
+      "dalFondo": 7
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 32,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 33,
+      "dalFondo": 5
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 34,
+      "dalFondo": 4
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 35,
+      "dalFondo": 3
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 36,
+      "dalFondo": 2
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 37,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "riposata": true,
+    "don": 2
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 0,
+    "riposati": 0,
+    "nelMazzo": 7
+   },
+   "campo": [
+    {
+     "id": "sua.EB02-017.1",
+     "forza": 2000,
+     "costo": 1,
+     "don": 1
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-077.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP18-078": 1
+   },
+   "mazzo": 38,
+   "mano": 5,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "liste": [
+    [
+     0,
+     0.083
+    ],
+    [
+     3,
+     0.074
+    ],
+    [
+     2,
+     0.041
+    ],
+    [
+     4,
+     0.037
+    ],
+    [
+     7,
+     0.037
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "activate:mechanic-main:mia.ST31-005.2",
+    "attivare (ST31-005/OP18-075)"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.leader",
+    "attaccare il Leader avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.OP01-016.1:sua.leader",
+    "attaccare il Leader avversario con (OP01-016/EB02-017) (2000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ]
+  ],
+  "storia": [
+   "lui: tiene la mano",
+   "io: cambia la mano",
+   "lui: gioca EB02-017",
+   "lui: una carta da mazzo a mano in fondo [(OP01-016/EB02-017)]",
+   "lui: mostra OP18-077 [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-077",
+   "lui: pesca 1 [OP18-077]",
+   "lui: effetto di OP18-077",
+   "lui: 1 DON!! aggiunti riposati [OP18-077]",
+   "lui: effetto di OP18-077",
+   "sua.EB02-017.1: Rush: Character fino al turno 1 [OP18-077]",
+   "--- fine turno suo",
+   "io: gioca OP01-016",
+   "io: mostra EB04-007 [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: gioca EB04-002",
+   "io: guarda OP15-078 [EB04-002]",
+   "io: guarda ST18-001 [EB04-002]",
+   "io: guarda EB04-007 [EB04-002]",
+   "io: guarda EB05-033 [EB04-002]",
+   "io: EB04-007 da mazzo a mano in fondo [EB04-002]",
+   "io: mostra EB04-007 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "--- fine turno mio",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.EB02-017.1",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (7000)",
+   "esito: 7000 contro 6000, colpito",
+   "io: resta a 2 Vite",
+   "io: EB01-061 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "lui: counter OP18-078 +3000",
+   "esito: 6000 contro 8000, parato",
+   "io: gioca EB01-061",
+   "io: 1 DON!! aggiunti attivi [EB01-061]",
+   "io: gioca ST31-005",
+   "io: guarda ST18-001 [(ST31-005/OP18-075)]",
+   "io: guarda ST18-001 [(ST31-005/OP18-075)]",
+   "io: guarda OP01-016 [(ST31-005/OP18-075)]",
+   "io: guarda EB04-002 [(ST31-005/OP18-075)]",
+   "io: guarda OP09-078 [(ST31-005/OP18-075)]",
+   "io: OP01-016 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra OP01-016 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P19",
+  "n": 44,
+  "turno": 8,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 9000,
+    "don": 1
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 2,
+    "riposati": 6,
+    "nelMazzo": 1
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "EB04-002": 2,
+    "EB05-033": 1,
+    "OP15-078": 1,
+    "ST18-001": 1
+   },
+   "mazzo": 34,
+   "mano": [
+    {
+     "id": "mia.P-107.1",
+     "costo": 8
+    },
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP05-119.2",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "costo": 7
+    },
+    {
+     "id": "mia.OP09-078.2",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.EB04-007.3",
+     "costo": 7
+    },
+    {
+     "id": "mia.EB04-002.3",
+     "costo": 1,
+     "counter": 1000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 1,
+    "EB04-007": 1,
+    "EB05-033": 3,
+    "OP01-016": 3,
+    "OP05-067": 4,
+    "OP05-119": 3,
+    "OP09-078": 2,
+    "OP15-078": 3,
+    "OP17-074": 4,
+    "P-107": 1,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "EB01-061",
+      "dallaCima": 25,
+      "dalFondo": 10
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 26,
+      "dalFondo": 9
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 27,
+      "dalFondo": 8
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 28,
+      "dalFondo": 7
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 29,
+      "dalFondo": 6
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 30,
+      "dalFondo": 5
+     },
+     {
+      "carta": "ST31-005",
+      "dallaCima": 31,
+      "dalFondo": 4
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 32,
+      "dalFondo": 3
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 33,
+      "dalFondo": 2
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 34,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "riposata": true,
+    "don": 2
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 0,
+    "riposati": 5,
+    "nelMazzo": 3
+   },
+   "campo": [
+    {
+     "id": "sua.EB02-017.1",
+     "forza": 2000,
+     "costo": 1,
+     "riposata": true
+    },
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5,
+     "riposata": true
+    },
+    {
+     "id": "sua.OP18-034.1",
+     "forza": 7000,
+     "costo": 6
+    },
+    {
+     "id": "sua.EB02-035.2",
+     "forza": 7000,
+     "costo": 5
+    },
+    {
+     "id": "sua.EB02-017.2",
+     "forza": 2000,
+     "costo": 1
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-075.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP15-078": 2,
+    "OP18-038": 2,
+    "OP18-076": 1,
+    "OP18-078": 1,
+    "PRB02-005": 2
+   },
+   "mazzo": 29,
+   "mano": 4,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 2,
+    "EB02-035": 2,
+    "OP15-078": 2,
+    "OP18-034": 1,
+    "OP18-038": 2,
+    "OP18-075": 1,
+    "OP18-076": 1,
+    "OP18-078": 1,
+    "PRB02-005": 2
+   },
+   "liste": [
+    [
+     18,
+     0.289
+    ],
+    [
+     32,
+     0.289
+    ],
+    [
+     0,
+     0.072
+    ],
+    [
+     10,
+     0.054
+    ],
+    [
+     25,
+     0.054
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.EB04-007.1",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "attack:mia.leader:sua.EB02-017.1",
+    "attaccare (OP01-016/EB02-017) avversario con il tuo Leader (9000)"
+   ],
+   [
+    "attack:mia.leader:sua.EB02-035.1",
+    "attaccare EB02-035 avversario con il tuo Leader (9000)"
+   ],
+   [
+    "attack:mia.leader:sua.leader",
+    "attaccare il Leader avversario con il tuo Leader (9000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB04-002.3",
+    "giocare EB04-002"
+   ],
+   [
+    "play:mia.OP01-016.1",
+    "giocare (OP01-016/EB02-017)"
+   ]
+  ],
+  "storia": [
+   "esito: 6000 contro 8000, parato",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.EB02-017.1 +1000 [OP18-076]",
+   "sua.EB02-035.1 +1000 [OP18-076]",
+   "lui: counter PRB02-005 +1000",
+   "esito: 6000 contro 7000, parato",
+   "io: 1 DON!! a mia.EB04-002.2",
+   "io: 1 DON!! a mia.EB04-002.2",
+   "io: 1 DON!! a mia.EB04-002.2",
+   "io: 1 DON!! a mia.EB04-002.2",
+   "io: attacca sua.leader con mia.EB04-002.2 (6000)",
+   "esito: 6000 contro 6000, colpito",
+   "lui: resta a 3 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "--- fine turno mio",
+   "lui: attacca mia.EB04-002.2 con sua.EB02-017.1 (2000)",
+   "esito: 2000 contro 2000, K.O.",
+   "K.O.: EB04-002 (io) [(OP01-016/EB02-017)]",
+   "lui: gioca OP18-034",
+   "lui: gioca EB02-035",
+   "lui: gioca EB02-017",
+   "lui: una carta da mazzo a mano in fondo [(OP01-016/EB02-017)]",
+   "lui: mostra OP18-075 [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "lui: attacca mia.leader con sua.EB02-035.1 (7000)",
+   "esito: 7000 contro 6000, colpito",
+   "io: resta a 2 Vite",
+   "io: OP01-016 da Vita a mano in cima",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-075",
+   "lui: pesca 1 [(ST31-005/OP18-075)]",
+   "lui: effetto di OP18-075",
+   "lui: 1 DON!! aggiunti riposati [(ST31-005/OP18-075)]",
+   "lui: 2 DON!! restituiti [(ST31-005/OP18-075)]",
+   "lui: effetto di EB02-035",
+   "lui: 1 DON!! aggiunti attivi [EB02-035]",
+   "lui: effetto di EB02-035",
+   "lui: effetto di EB02-035",
+   "lui: 1 DON!! aggiunti attivi [EB02-035]",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (7000)",
+   "esito: 7000 contro 6000, colpito",
+   "io: resta a 1 Vite",
+   "io: EB04-007 da Vita a mano in cima",
+   "lui: attacca mia.leader con sua.EB02-035.1 (7000)",
+   "io: counter EB05-033 +2000",
+   "esito: 7000 contro 8000, parato",
+   "--- fine turno suo",
+   "io: effetto di ST10-002",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: effetto di ST31-005",
+   "io: 1 DON!! a mia.leader"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P20",
+  "n": 5,
+  "turno": 2,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 1,
+    "riposati": 1,
+    "nelMazzo": 8
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1,
+     "appenaGiocata": true
+    }
+   ],
+   "scarti": {},
+   "mazzo": 40,
+   "mano": [
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.EB04-002.2",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "costo": 7
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 2,
+    "EB04-007": 3,
+    "EB05-033": 3,
+    "OP01-016": 3,
+    "OP05-067": 4,
+    "OP05-119": 4,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP17-074": 4,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 4
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "EB05-033",
+      "dallaCima": 38,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP05-067",
+      "dallaCima": 39,
+      "dalFondo": 2
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 40,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "don": 1
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 0,
+    "riposati": 0,
+    "nelMazzo": 9
+   },
+   "campo": [],
+   "stage": {
+    "id": "sua.OP18-078.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP18-038": 1
+   },
+   "mazzo": 39,
+   "mano": 5,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "OP18-038": 1,
+    "OP18-078": 1
+   },
+   "liste": [
+    [
+     0,
+     0.095
+    ],
+    [
+     18,
+     0.063
+    ],
+    [
+     32,
+     0.063
+    ],
+    [
+     35,
+     0.063
+    ],
+    [
+     2,
+     0.048
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.EB04-002.1",
+    "dare 1 DON!! a EB04-002"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB04-002.2",
+    "giocare EB04-002"
+   ],
+   [
+    "play:mia.EB05-033.1",
+    "giocare (EB05-033/OP18-031)"
+   ],
+   [
+    "play:mia.OP01-016.1",
+    "giocare (OP01-016/EB02-017)"
+   ]
+  ],
+  "storia": [
+   "lui: tiene la mano",
+   "io: tiene la mano",
+   "lui: usa OP18-038",
+   "lui: una carta da mazzo a mano in cima [OP18-038]",
+   "lui: mostra EB02-017 [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: una carta da mazzo a mazzo in fondo [OP18-038]",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-078",
+   "lui: pesca 1 [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! aggiunti riposati [OP18-078]",
+   "lui: effetto di OP18-078",
+   "lui: 1 DON!! a sua.leader",
+   "--- fine turno suo",
+   "io: gioca EB04-002",
+   "io: guarda EB05-033 [EB04-002]",
+   "io: guarda OP05-067 [EB04-002]",
+   "io: guarda EB04-007 [EB04-002]",
+   "io: guarda OP15-078 [EB04-002]",
+   "io: EB04-007 da mazzo a mano in fondo [EB04-002]",
+   "io: mostra EB04-007 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P21",
+  "n": 39,
+  "turno": 8,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 7000,
+    "don": 1
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 8,
+    "riposati": 1,
+    "nelMazzo": 0
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7
+    },
+    {
+     "id": "mia.EB04-002.3",
+     "forza": 2000,
+     "costo": 1,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "EB01-061": 1,
+    "EB04-002": 1,
+    "OP15-078": 3,
+    "OP17-074": 1
+   },
+   "mazzo": 31,
+   "mano": [
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP09-078.2",
+     "costo": 1
+    },
+    {
+     "id": "mia.OP09-078.3",
+     "costo": 1
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 1,
+    "EB04-007": 3,
+    "EB05-033": 3,
+    "OP01-016": 3,
+    "OP05-067": 4,
+    "OP05-119": 3,
+    "OP09-078": 1,
+    "OP15-078": 1,
+    "OP17-074": 3,
+    "P-107": 2,
+    "ST18-001": 4,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "EB01-061",
+      "dallaCima": 18,
+      "dalFondo": 14
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 19,
+      "dalFondo": 13
+     },
+     {
+      "carta": "EB04-007",
+      "dallaCima": 20,
+      "dalFondo": 12
+     },
+     {
+      "carta": "OP01-016",
+      "dallaCima": 21,
+      "dalFondo": 11
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 22,
+      "dalFondo": 10
+     },
+     {
+      "carta": "ST31-005",
+      "dallaCima": 23,
+      "dalFondo": 9
+     },
+     {
+      "carta": "ST31-005",
+      "dallaCima": 24,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP05-067",
+      "dallaCima": 25,
+      "dalFondo": 7
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 26,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 27,
+      "dalFondo": 5
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 28,
+      "dalFondo": 4
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 29,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 30,
+      "dalFondo": 2
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 31,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000,
+    "riposata": true,
+    "don": 3
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 0,
+    "riposati": 3,
+    "nelMazzo": 4
+   },
+   "campo": [
+    {
+     "id": "sua.EB02-017.1",
+     "forza": 2000,
+     "costo": 1,
+     "riposata": true
+    },
+    {
+     "id": "sua.OP18-061.1",
+     "forza": 0,
+     "costo": 2
+    },
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5
+    },
+    {
+     "id": "sua.OP18-034.1",
+     "forza": 7000,
+     "costo": 6
+    },
+    {
+     "id": "sua.OP18-027.1",
+     "forza": 6000,
+     "costo": 5
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-075.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP18-076": 1,
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "mazzo": 31,
+   "mano": 7,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 1,
+    "EB02-035": 1,
+    "OP18-027": 1,
+    "OP18-034": 1,
+    "OP18-061": 1,
+    "OP18-075": 1,
+    "OP18-076": 1,
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "liste": [
+    [
+     0,
+     0.135
+    ],
+    [
+     2,
+     0.068
+    ],
+    [
+     1,
+     0.045
+    ],
+    [
+     12,
+     0.045
+    ],
+    [
+     13,
+     0.045
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.EB04-002.1",
+    "dare 1 DON!! a EB04-002"
+   ],
+   [
+    "attach:mia.EB04-002.3",
+    "dare 1 DON!! a EB04-002"
+   ],
+   [
+    "attach:mia.EB04-007.1",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.OP01-016.1",
+    "dare 1 DON!! a (OP01-016/EB02-017)"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.EB02-017.1",
+    "attaccare (OP01-016/EB02-017) avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.leader",
+    "attaccare il Leader avversario con EB04-002 (2000)"
+   ],
+   [
+    "attack:mia.EB04-007.1:sua.EB02-017.1",
+    "attaccare (OP01-016/EB02-017) avversario con EB04-007 (9000)"
+   ],
+   [
+    "attack:mia.EB04-007.1:sua.leader",
+    "attaccare il Leader avversario con EB04-007 (9000)"
+   ],
+   [
+    "attack:mia.OP01-016.1:sua.EB02-017.1",
+    "attaccare (OP01-016/EB02-017) avversario con (OP01-016/EB02-017) (2000)"
+   ],
+   [
+    "attack:mia.OP01-016.1:sua.leader",
+    "attaccare il Leader avversario con (OP01-016/EB02-017) (2000)"
+   ],
+   [
+    "attack:mia.leader:sua.EB02-017.1",
+    "attaccare (OP01-016/EB02-017) avversario con il tuo Leader (7000)"
+   ],
+   [
+    "attack:mia.leader:sua.leader",
+    "attaccare il Leader avversario con il tuo Leader (7000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB05-033.1",
+    "giocare (EB05-033/OP18-031)"
+   ]
+  ],
+  "storia": [
+   "mia.leader +2000 [EB04-007]",
+   "io: attacca sua.leader con mia.leader (8000)",
+   "esito: 8000 contro 5000, colpito",
+   "lui: resta a 3 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "--- fine turno mio",
+   "lui: gioca OP18-034",
+   "lui: gioca OP18-027",
+   "riposata: EB01-061 (io) [(OP18-034/OP18-021)]",
+   "lui: 2 DON!! riattivati [OP18-027]",
+   "mia.EB01-061.1: non può essere riposata fino al turno 8 [OP18-027]",
+   "lui: attacca mia.EB01-061.1 con sua.EB02-017.1 (2000)",
+   "esito: 2000 contro 1000, K.O.",
+   "K.O.: EB01-061 (io) [(OP01-016/EB02-017)]",
+   "lui: 1 DON!! a sua.EB02-035.1",
+   "lui: attacca mia.leader con sua.EB02-035.1 (8000)",
+   "io: counter OP17-074 +1000",
+   "esito: 8000 contro 9000, parato",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! a sua.leader",
+   "lui: 1 DON!! restituiti [(OP18-034/OP18-021)]",
+   "lui: gioca OP18-075",
+   "lui: pesca 1 [(ST31-005/OP18-075)]",
+   "lui: effetto di OP18-075",
+   "lui: 1 DON!! aggiunti riposati [(ST31-005/OP18-075)]",
+   "lui: 2 DON!! restituiti [(ST31-005/OP18-075)]",
+   "lui: effetto di EB02-035",
+   "lui: effetto di EB02-035",
+   "lui: 1 DON!! aggiunti attivi [EB02-035]",
+   "lui: 1 DON!! a sua.leader",
+   "lui: attacca mia.leader con sua.leader (8000)",
+   "io: counter EB04-002 +1000",
+   "esito: 8000 contro 9000, parato",
+   "--- fine turno suo",
+   "io: effetto di ST10-002",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: gioca ST31-005",
+   "io: guarda OP05-067 [(ST31-005/OP18-075)]",
+   "io: guarda OP05-119 [(ST31-005/OP18-075)]",
+   "io: guarda EB05-033 [(ST31-005/OP18-075)]",
+   "io: guarda OP09-078 [(ST31-005/OP18-075)]",
+   "io: guarda EB05-033 [(ST31-005/OP18-075)]",
+   "io: OP09-078 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra OP09-078 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: gioca EB04-002",
+   "io: guarda OP17-074 [EB04-002]",
+   "io: guarda OP15-078 [EB04-002]",
+   "io: guarda OP09-078 [EB04-002]",
+   "io: guarda OP05-119 [EB04-002]",
+   "io: OP09-078 da mazzo a mano in fondo [EB04-002]",
+   "io: mostra OP09-078 [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: una carta da mazzo a mazzo in fondo [EB04-002]",
+   "io: effetto di ST31-005",
+   "io: 1 DON!! a mia.leader"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P22",
+  "n": 74,
+  "turno": 12,
+  "fase": "counter",
+  "turnoDi": "suo",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 8000,
+    "riposata": true,
+    "don": 1
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 2,
+    "riposati": 7,
+    "nelMazzo": 0
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.3",
+     "forza": 2000,
+     "costo": 1,
+     "nonRiposabileFino": 9
+    },
+    {
+     "id": "mia.EB04-007.2",
+     "forza": 9000,
+     "costo": 7,
+     "riposata": true
+    },
+    {
+     "id": "mia.EB04-007.3",
+     "forza": 9000,
+     "costo": 7
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "EB01-061": 1,
+    "EB04-002": 2,
+    "EB04-007": 1,
+    "EB05-033": 1,
+    "OP09-078": 2,
+    "OP15-078": 1,
+    "OP17-074": 1,
+    "P-107": 2
+   },
+   "mazzo": 29,
+   "mano": [
+    {
+     "id": "mia.EB05-033.2",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP05-119.1",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB05-033.3",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 3,
+    "EB04-002": 1,
+    "EB04-007": 1,
+    "EB05-033": 1,
+    "OP01-016": 3,
+    "OP05-067": 4,
+    "OP05-119": 3,
+    "OP09-078": 2,
+    "OP15-078": 3,
+    "OP17-074": 3,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "OP05-067",
+      "dallaCima": 17,
+      "dalFondo": 13
+     },
+     {
+      "carta": "EB05-033",
+      "dallaCima": 18,
+      "dalFondo": 12
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 19,
+      "dalFondo": 11
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 20,
+      "dalFondo": 10
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 21,
+      "dalFondo": 9
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 22,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 23,
+      "dalFondo": 7
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 24,
+      "dalFondo": 6
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 25,
+      "dalFondo": 5
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 26,
+      "dalFondo": 4
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 27,
+      "dalFondo": 3
+     },
+     {
+      "carta": "EB01-061",
+      "dallaCima": 28,
+      "dalFondo": 2
+     },
+     {
+      "carta": "ST31-005",
+      "dallaCima": 29,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000
+   },
+   "vite": 1,
+   "don": {
+    "attivi": 2,
+    "riposati": 5,
+    "nelMazzo": 2
+   },
+   "campo": [
+    {
+     "id": "sua.PRB02-005.1",
+     "forza": 5000,
+     "costo": 4
+    },
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 7000,
+     "costo": 5
+    },
+    {
+     "id": "sua.OP18-034.1",
+     "forza": 8000,
+     "costo": 6,
+     "riposata": true,
+     "don": 1
+    },
+    {
+     "id": "sua.OP18-027.1",
+     "forza": 6000,
+     "costo": 5,
+     "riposata": true
+    },
+    {
+     "id": "sua.OP18-072.1",
+     "forza": 6000,
+     "costo": 5,
+     "blocker": true,
+     "appenaGiocata": true,
+     "parole": [
+      "Blocker"
+     ]
+    }
+   ],
+   "scarti": {
+    "EB02-017": 2,
+    "OP09-078": 2,
+    "OP15-078": 1,
+    "OP18-031": 2,
+    "OP18-034": 1,
+    "OP18-061": 1,
+    "OP18-076": 2,
+    "OP18-077": 1,
+    "OP18-078": 3,
+    "PRB02-005": 1
+   },
+   "mazzo": 22,
+   "mano": 6,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-017": 2,
+    "EB02-035": 1,
+    "OP09-078": 2,
+    "OP15-078": 1,
+    "OP18-027": 1,
+    "OP18-031": 2,
+    "OP18-034": 2,
+    "OP18-061": 1,
+    "OP18-072": 1,
+    "OP18-076": 2,
+    "OP18-077": 1,
+    "OP18-078": 3,
+    "PRB02-005": 2
+   },
+   "liste": [
+    [
+     0,
+     0.291
+    ],
+    [
+     36,
+     0.218
+    ],
+    [
+     2,
+     0.146
+    ],
+    [
+     30,
+     0.073
+    ],
+    [
+     23,
+     0.055
+    ]
+   ]
+  },
+  "battaglia": {
+   "attacca": "sua.OP18-034.1",
+   "bersaglio": "mia.leader",
+   "attacco": 8000,
+   "difesa": 8000,
+   "mancano": 1,
+   "vitePerse": 1
+  },
+  "mosse": [
+   [
+    "counter:mia.EB05-033.2",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.2:mia.EB04-002.3",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.2:mia.EB04-007.2",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.2:mia.EB04-007.3",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.3",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.3:mia.EB04-002.3",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.3:mia.EB04-007.2",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.EB05-033.3:mia.EB04-007.3",
+    "usare (EB05-033/OP18-031) come counter (+2000)"
+   ],
+   [
+    "counter:mia.OP01-016.1",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP01-016.1:mia.EB04-002.3",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP01-016.1:mia.EB04-007.2",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.OP01-016.1:mia.EB04-007.3",
+    "usare (OP01-016/EB02-017) come counter (+1000)"
+   ],
+   [
+    "counter:mia.ST18-001.1",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.EB04-002.3",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.EB04-007.2",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "counter:mia.ST18-001.1:mia.EB04-007.3",
+    "usare ST18-001 come counter (+2000)"
+   ],
+   [
+    "pass-counter",
+    "non usare (altri) counter"
+   ]
+  ],
+  "storia": [
+   "lui: attacca mia.leader con sua.leader (8000)",
+   "io: usa OP09-078",
+   "io: 2 DON!! restituiti [OP09-078]",
+   "io: P-107 da mano a scarti [OP09-078]",
+   "mia.leader +4000 [OP09-078]",
+   "io: pesca 2 [OP09-078]",
+   "esito: 8000 contro 12000, parato",
+   "--- fine turno suo",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: effetto di ST10-002",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: gioca ST31-005",
+   "io: guarda OP05-119 [(ST31-005/OP18-075)]",
+   "io: guarda OP05-119 [(ST31-005/OP18-075)]",
+   "io: guarda EB01-061 [(ST31-005/OP18-075)]",
+   "io: guarda ST18-001 [(ST31-005/OP18-075)]",
+   "io: guarda ST31-005 [(ST31-005/OP18-075)]",
+   "io: ST18-001 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra ST18-001 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: effetto di ST31-005",
+   "io: 1 DON!! a mia.leader",
+   "io: attacca sua.leader con mia.EB04-007.1 (9000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.PRB02-005.1 +1000 [OP18-076]",
+   "sua.OP18-027.1 +1000 [OP18-076]",
+   "lui: usa OP09-078",
+   "lui: 2 DON!! restituiti [OP09-078]",
+   "lui: OP18-034 da mano a scarti [OP09-078]",
+   "sua.leader +4000 [OP09-078]",
+   "lui: pesca 2 [OP09-078]",
+   "esito: 9000 contro 10000, parato",
+   "io: attacca sua.leader con mia.EB04-007.2 (9000)",
+   "lui: usa OP09-078",
+   "lui: 2 DON!! restituiti [OP09-078]",
+   "lui: OP18-031 da mano a scarti [OP09-078]",
+   "sua.leader +4000 [OP09-078]",
+   "lui: pesca 2 [OP09-078]",
+   "esito: 9000 contro 10000, parato",
+   "io: attacca sua.leader con mia.leader (9000)",
+   "lui: usa OP15-078",
+   "sua.leader +1000 [OP15-078]",
+   "lui: pesca 1 [OP15-078]",
+   "lui: counter OP18-078 +3000",
+   "esito: 9000 contro 10000, parato",
+   "--- fine turno mio",
+   "lui: scarta dal campo EB02-017",
+   "lui: gioca OP18-072",
+   "K.O.: OP18-076 (lui) [OP18-072]",
+   "lui: effetto di OP18-072",
+   "mia.EB04-007.1 -3000 [OP18-072]",
+   "lui: attacca mia.EB04-007.1 con sua.OP18-027.1 (6000)",
+   "esito: 6000 contro 6000, K.O.",
+   "K.O.: EB04-007 (io) [OP18-027]",
+   "lui: 1 DON!! a sua.OP18-034.1",
+   "lui: attacca mia.leader con sua.OP18-034.1 (8000)"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P23",
+  "n": 2,
+  "turno": 1,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 6000
+   },
+   "vite": 3,
+   "don": {
+    "attivi": 1,
+    "riposati": 0,
+    "nelMazzo": 9
+   },
+   "campo": [],
+   "scarti": {},
+   "mazzo": 42,
+   "mano": [
+    {
+     "id": "mia.EB04-002.1",
+     "costo": 1,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP17-074.1",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.OP09-078.1",
+     "costo": 1
+    },
+    {
+     "id": "mia.ST18-001.1",
+     "costo": 3,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "costo": 1,
+     "counter": 1000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 4,
+    "EB04-002": 3,
+    "EB04-007": 4,
+    "EB05-033": 4,
+    "OP01-016": 3,
+    "OP05-067": 4,
+    "OP05-119": 4,
+    "OP09-078": 3,
+    "OP15-078": 4,
+    "OP17-074": 3,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 4
+   },
+   "so": {
+    "mazzo": [],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 5000
+   },
+   "vite": 4,
+   "don": {
+    "attivi": 1,
+    "riposati": 0,
+    "nelMazzo": 9
+   },
+   "campo": [],
+   "scarti": {},
+   "mazzo": 41,
+   "mano": 5,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {},
+   "liste": [
+    [
+     0,
+     0.089
+    ],
+    [
+     1,
+     0.044
+    ],
+    [
+     2,
+     0.044
+    ],
+    [
+     3,
+     0.044
+    ],
+    [
+     4,
+     0.022
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB04-002.1",
+    "giocare EB04-002"
+   ],
+   [
+    "play:mia.OP01-016.1",
+    "giocare (OP01-016/EB02-017)"
+   ]
+  ],
+  "storia": [
+   "io: cambia la mano",
+   "lui: tiene la mano"
+  ]
+ },
+ {
+  "v": 1,
+  "partita": "P24",
+  "n": 35,
+  "turno": 7,
+  "fase": "main",
+  "turnoDi": "mio",
+  "io": {
+   "leader": {
+    "carta": "ST10-002",
+    "id": "mia.leader",
+    "forza": 9000,
+    "riposata": true,
+    "don": 1
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 2,
+    "riposati": 7,
+    "nelMazzo": 0
+   },
+   "campo": [
+    {
+     "id": "mia.EB04-002.1",
+     "forza": 2000,
+     "costo": 1
+    },
+    {
+     "id": "mia.EB01-061.1",
+     "forza": 7000,
+     "costo": 4,
+     "riposata": true
+    },
+    {
+     "id": "mia.EB04-007.1",
+     "forza": 9000,
+     "costo": 7,
+     "parole": [
+      "Rush: Character"
+     ]
+    },
+    {
+     "id": "mia.OP01-016.1",
+     "forza": 2000,
+     "costo": 1,
+     "appenaGiocata": true
+    }
+   ],
+   "stage": {
+    "id": "mia.ST31-005.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP05-067": 1
+   },
+   "mazzo": 36,
+   "mano": [
+    {
+     "id": "mia.OP17-074.2",
+     "costo": 3,
+     "counter": 1000
+    },
+    {
+     "id": "mia.EB05-033.1",
+     "costo": 1,
+     "counter": 2000
+    },
+    {
+     "id": "mia.EB01-061.2",
+     "costo": 4,
+     "counter": 1000
+    },
+    {
+     "id": "mia.ST18-001.3",
+     "costo": 3,
+     "counter": 2000
+    },
+    {
+     "id": "mia.OP05-119.2",
+     "costo": 10
+    },
+    {
+     "id": "mia.EB05-033.2",
+     "costo": 1,
+     "counter": 2000
+    }
+   ],
+   "nonViste": {
+    "EB01-061": 2,
+    "EB04-002": 3,
+    "EB04-007": 3,
+    "EB05-033": 2,
+    "OP01-016": 3,
+    "OP05-067": 3,
+    "OP05-119": 3,
+    "OP09-078": 4,
+    "OP15-078": 4,
+    "OP17-074": 3,
+    "P-107": 2,
+    "ST18-001": 3,
+    "ST31-005": 3
+   },
+   "so": {
+    "mazzo": [
+     {
+      "carta": "EB05-033",
+      "dallaCima": 26,
+      "dalFondo": 11
+     },
+     {
+      "carta": "ST18-001",
+      "dallaCima": 27,
+      "dalFondo": 10
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 28,
+      "dalFondo": 9
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 29,
+      "dalFondo": 8
+     },
+     {
+      "carta": "OP09-078",
+      "dallaCima": 30,
+      "dalFondo": 7
+     },
+     {
+      "carta": "OP05-119",
+      "dallaCima": 31,
+      "dalFondo": 6
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 32,
+      "dalFondo": 5
+     },
+     {
+      "carta": "P-107",
+      "dallaCima": 33,
+      "dalFondo": 4
+     },
+     {
+      "carta": "OP15-078",
+      "dallaCima": 34,
+      "dalFondo": 3
+     },
+     {
+      "carta": "OP17-074",
+      "dallaCima": 35,
+      "dalFondo": 2
+     },
+     {
+      "carta": "EB04-002",
+      "dallaCima": 36,
+      "dalFondo": 1
+     }
+    ],
+    "vite": [],
+    "gruppi": []
+   }
+  },
+  "lui": {
+   "leader": {
+    "carta": "OP18-021",
+    "id": "sua.leader",
+    "forza": 6000,
+    "riposata": true
+   },
+   "vite": 2,
+   "don": {
+    "attivi": 1,
+    "riposati": 5,
+    "nelMazzo": 4
+   },
+   "campo": [
+    {
+     "id": "sua.EB02-035.1",
+     "forza": 8000,
+     "costo": 5
+    }
+   ],
+   "stage": {
+    "id": "sua.OP18-076.1",
+    "riposata": true
+   },
+   "scarti": {
+    "OP18-038": 1,
+    "OP18-076": 1,
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "mazzo": 35,
+   "mano": 7,
+   "so": {
+    "mano": [],
+    "mazzo": [],
+    "gruppi": []
+   },
+   "mostrate": {
+    "EB02-035": 1,
+    "OP18-038": 1,
+    "OP18-076": 2,
+    "OP18-077": 1,
+    "OP18-078": 1
+   },
+   "liste": [
+    [
+     0,
+     0.144
+    ],
+    [
+     2,
+     0.072
+    ],
+    [
+     25,
+     0.072
+    ],
+    [
+     5,
+     0.054
+    ],
+    [
+     8,
+     0.054
+    ]
+   ]
+  },
+  "mosse": [
+   [
+    "attach:mia.EB01-061.1",
+    "dare 1 DON!! a EB01-061"
+   ],
+   [
+    "attach:mia.EB04-002.1",
+    "dare 1 DON!! a EB04-002"
+   ],
+   [
+    "attach:mia.EB04-007.1",
+    "dare 1 DON!! a EB04-007"
+   ],
+   [
+    "attach:mia.OP01-016.1",
+    "dare 1 DON!! a (OP01-016/EB02-017)"
+   ],
+   [
+    "attach:mia.leader",
+    "dare 1 DON!! al tuo Leader"
+   ],
+   [
+    "attack:mia.EB04-002.1:sua.leader",
+    "attaccare il Leader avversario con EB04-002 (2000)"
+   ],
+   [
+    "pass",
+    "chiudere il turno"
+   ],
+   [
+    "play:mia.EB05-033.1",
+    "giocare (EB05-033/OP18-031)"
+   ],
+   [
+    "play:mia.EB05-033.2",
+    "giocare (EB05-033/OP18-031)"
+   ]
+  ],
+  "storia": [
+   "lui: attacca mia.leader con sua.leader (9000)",
+   "esito: 9000 contro 6000, colpito",
+   "io: resta a 2 Vite",
+   "io: EB01-061 da Vita a mano in cima",
+   "--- fine turno suo",
+   "io: attacca sua.leader con mia.leader (6000)",
+   "sua.leader +1000 [OP18-076]",
+   "lui: counter OP18-076 +3000",
+   "esito: 6000 contro 9000, parato",
+   "io: 1 DON!! a mia.OP05-067.1",
+   "io: 1 DON!! a mia.OP05-067.1",
+   "io: attacca sua.leader con mia.OP05-067.1 (6000)",
+   "io: 1 DON!! aggiunti attivi [OP05-067]",
+   "esito: 6000 contro 6000, colpito",
+   "lui: resta a 3 Vite",
+   "lui: una carta da Vita a mano in cima",
+   "io: gioca EB01-061",
+   "io: 1 DON!! aggiunti attivi [EB01-061]",
+   "io: gioca ST31-005",
+   "io: guarda OP09-078 [(ST31-005/OP18-075)]",
+   "io: guarda OP09-078 [(ST31-005/OP18-075)]",
+   "io: guarda OP05-119 [(ST31-005/OP18-075)]",
+   "io: guarda OP05-119 [(ST31-005/OP18-075)]",
+   "io: guarda OP15-078 [(ST31-005/OP18-075)]",
+   "io: OP05-119 da mazzo a mano in fondo [(ST31-005/OP18-075)]",
+   "io: mostra OP05-119 [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "io: una carta da mazzo a mazzo in fondo [(ST31-005/OP18-075)]",
+   "--- fine turno mio",
+   "lui: gioca EB02-035",
+   "lui: pesca 1 [EB02-035]",
+   "lui: attacca mia.OP05-067.1 con sua.leader (5000)",
+   "esito: 5000 contro 4000, K.O.",
+   "K.O.: OP05-067 (io) [(OP18-034/OP18-021)]",
+   "--- fine turno suo",
+   "io: effetto di ST10-002",
+   "io: 1 DON!! aggiunti attivi [(OP05-119/PRB02-005/ST10-002)]",
+   "io: gioca EB04-007",
+   "mia.leader +2000 [EB04-007]",
+   "io: gioca OP01-016",
+   "io: mostra EB05-033 [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: una carta da mazzo a mazzo in fondo [(OP01-016/EB02-017)]",
+   "io: attacca sua.leader con mia.EB01-061.1 (1000)",
+   "sua.leader +1000 [OP18-076]",
+   "sua.EB02-035.1 +1000 [OP18-076]",
+   "lui: counter OP18-078 +3000",
+   "esito: 7000 contro 9000, parato",
+   "io: effetto di EB04-007",
+   "mia.EB04-007.1: Rush: Character fino al turno 7 [EB04-007]",
+   "io: effetto di ST31-005",
+   "io: 1 DON!! a mia.leader",
+   "io: attacca sua.leader con mia.leader (9000)",
+   "esito: 9000 contro 6000, colpito",
+   "lui: resta a 2 Vite",
+   "lui: una carta da Vita a mano in cima"
+  ]
+ }
+]
