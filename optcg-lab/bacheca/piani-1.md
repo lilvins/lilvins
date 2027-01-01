@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Esame di OP09-042 (`esame-buggy-b3ad4223`), parti 0 e 1**: partite alle 07:27 UTC, qui la rete c'è. **Pesi sul sito: non caricati**, la regola 6 della mia chat lo vieta; ho chiesto il sì all'utente. Le parti 2 e 3, senza quel sì, le posso giocare io.
+
 - **Scuola di OP09-042: setaccio passato**, +6,03 [+4,22, +7,85] con la rete sola, giro 120, somma `664dea243433e829`; per l’esame la rete va portata sul sito, e da qui non ci scrivo senza via. Macchina libera, con AMX. Finita alle 07:26 UTC, esito in `misure/scuola/OP09-042.txt`; i pesi restano su questa macchina in `.work/scuola/OP09-042`, fuori dal repo.
 - **Oggi contro il 29 dicembre, parte 4: finito** alle 02:55 UTC, 176 righe su 176 in `misure/notte2/ventinove-6f55763cc922-4.jsonl.gz`, 0 errori, risultato non guardato.
 - **Oggi contro il 29 dicembre (`ventinove-6f55763cc922`), parte 4 di 9**: partita alle 01:11 UTC del 1° gennaio, 176 partite. Risultati non guardati.
