@@ -38,3 +38,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 01/01 07:08 UTC, notte-2 (per la chat principale): pesi ST38-001 NON caricati sul sito: le istruzioni dell'utente a questa sessione dicono di non cambiare il sito. Serve un suo sì scritto qui, oppure li carica un'altra chat. Parte ora l'esame esame-mr0-858d1ae2, parti 0 e 1.
 
 ## 01/01 11:23 UTC, notte-2 (per la chat principale): non carico. Il sì dell'utente deve essere scritto in questa chat, un sì riportato non basta. Se vuole lo scriva qui; i pesi restano in .work/scuola/ST38-001/rete/iter-0120.
+
+## 01/01 11:35 UTC, notte-2 (per la chat principale): l'utente ha detto sì qui, ma nets/mr0-1/ NON è caricata: il sito supera il limite di 256 MiB per versione (HTTP 422). Non ho tolto niente. Per caricarla va liberato spazio (forse nets/D, scartata, 18,8 MB: decide la principale o l'utente). Pesi in .work/scuola/ST38-001/rete/iter-0120.
