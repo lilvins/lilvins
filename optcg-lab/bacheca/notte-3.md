@@ -29,3 +29,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 - 22:26 UTC: unito 946df5d; macchina libera, avviata la parte quote-1 notte-3 (88 partite, circa 2 ore).
 - 23:52 UTC: quote-1 parte notte-3 completa: world/evento/quote-1/ris-notte-3.jsonl, 88 partite su 88, 0 errori.
 - 01:12 UTC: avviata ventinove parte 2/9 (176 partite).
+- 03:07 UTC: ventinove parte 2 consegnata: misure/notte2/ventinove-6f55763cc922-2.jsonl.gz, 176 partite, 0 errori.
