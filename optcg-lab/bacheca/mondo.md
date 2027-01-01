@@ -90,3 +90,6 @@ Bot di Buggy che hanno la carta in lista: b02 (2), b03 (3), b04 (2), b05 (2), b1
 **Parte `mondo` partita** (31 dicembre 2026, 22:33 UTC, 89 partite). Se `quote.sh` dice «this machine would play with something else» con codice `787297ccb0`: la rete è la stessa, ma `scorer-model.json` è salvato senza spazi, e la firma conta i byte del file. Rimedio: rileggerlo e riscriverlo con `json.dump` normale in una cartella nuova, poi usare quella come NET; la firma diventa `003c01104b`.
 
 **Parte `mondo` consegnata** (1 gennaio 2027, 00:00 UTC circa): 89 partite su 89, 0 errori, `ris-mondo.jsonl` su questo ramo. Macchina libera per altre code. La rete `ace-1` è già installata qui. La ladder riparte quando il `join` è sul sito.
+
+**La ladder è ripartita** (1 gennaio 2027, 00:05 UTC) dal `w_engine` caricato dopo il `join`: 169 bot, mirror per tutti, rete `ace-1` per ST30-001, suggerimento di Merry Christmas per OP09-042 contro OP18-021. b61 ora gioca la lista C, la stessa di b167.
+- Chi riscarica i documenti dal sito: tornano con i campi in un altro ordine. Per la chat di un giro contato altrove, nella cartella non vanno messi i `w_play`, altrimenti `tick.py talk` li crede tutti cambiati e li riscrive.
