@@ -19,7 +19,9 @@ if (ART) for (const f of readdirSync(ART)) { const e = extname(f), k = basename(
 const printed = text ? Object.fromEntries(Object.entries(JSON.parse(readFileSync(text, "utf8")).cards as Record<string, any>).map(([k, v]) => [k, { effect: v.effect ?? "", trigger: v.trigger ?? "" }])) : null;
 // Online the pictures go beside the page, about 400 KB a file. Cards played in the same lists share a file, so that a match asks for few of them.
 const MOST = 4_000_000, bags: Record<string, string>[] = [];
-if (online && ART) {
+/** --art-index=art.json: the pictures are already online, in these parts; only which card is in which part is written in the page. */
+const INDEX = flag("art-index"); if (online && INDEX) bags.push(...(JSON.parse(readFileSync(INDEX, "utf8")) as string[]).map((x) => Object.fromEntries(x.split(" ").map((k) => [k, ""]))));
+else if (online && ART) {
   const lists = Object.entries(JSON.parse(field) as Record<string, [number, Record<string, number>][]>).flatMap(([l, x]) => [l, ...x.flatMap(([, d]) => Object.keys(d))]), line = [...new Set([...used, ...lists, ...Object.keys(art).sort()])].filter((k) => art[k]); let size = Infinity;
   for (const k of line) { const v = art[k]!; if ((size += v.length) > 400_000) { bags.push({}); size = v.length; } bags.at(-1)![k] = v; delete art[k]; }
   mkdirSync(join(dirname(out), "art"), { recursive: true }); bags.forEach((b, i) => writeFileSync(join(dirname(out), `art/${i}.json`), JSON.stringify(b))); writeFileSync(join(dirname(out), "art.json"), JSON.stringify(bags.map((b) => Object.keys(b).join(" "))));
