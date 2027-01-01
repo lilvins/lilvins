@@ -33,4 +33,5 @@
 - **Dopo le ranked, prima degli esami:** la prova dei finali (`CHIUSURE.md`, "Se non chiudo, al prossimo turno muoio?"), divisa sulle dieci macchine.
 - **17:30 UTC. Prova dei finali: via, macchina per macchina, appena finisce la sua parte di ranked** (non si aspettano le altre; criterio in `CHIUSURE.md`, "Se non chiudo, al prossimo turno muoio?"). Unire `claude/nice-goodall-fnxilz`, poi in sottofondo, con gli stessi NET e NETS delle ranked: `./finali.sh PARTE PARTE`, da rilanciare uguale finché dice `done` per tutte. Consegna da solo `misure/finali/ris-PARTE.jsonl`. Nessuno guarda chi vince.
   - notte-2: 0 1 2 (è già libera). piani-3: 3 4. mondo: 5 6. notte-4: 7 8, dopo la parte `aiuto`. notte-1: 9 10. notte-3: 11 12. piani-2: 13 14. principale: 15.
-  - studio e piani-1 niente: hanno ancora ranked per un pezzo.
+  - piani-1 niente: ha ancora le ranked con Buggy.
+  - **18:55 UTC, spostate tre parti** perché lo studio è libero: studio 2 e 8; principale 15 e 14. Quindi notte-2 solo 0 e 1, notte-4 solo 7, piani-2 solo 13. Le altre come sopra.
