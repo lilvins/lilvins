@@ -14,5 +14,13 @@
     ],
     "bots": [],
     "weights": "87c4412da6e746bd"
+  },
+  "mr0-1": {
+    "it": "La rete di Mr. 0: G più 120 giri di allenamento su un mazzo solo; in uso prima dell'esame, per scelta dell'utente",
+    "leaders": [
+      "ST38-001"
+    ],
+    "bots": [],
+    "weights": "24de66d605198134"
   }
 }
