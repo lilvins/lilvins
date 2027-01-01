@@ -42,3 +42,18 @@ La combinazione non è passata (`CHIUSURE.md`) e il bot è cambiato (`forte.json
 - **Si propone il cambio** se l'intervallo al 95% della differenza a coppie sta tutto sopra lo zero. Conta ancora come giro 1: ne restano al massimo due, con l'intervallo corretto.
 - Se `s1` non passa si scrive com'è, e Spritz tiene la lista di oggi.
 - **Si può dividere**: le partite `k` 0-299 le gioco io; 300-599 le può prendere un'altra macchina, altrimenti le gioco io dopo.
+
+## Esito del giro 1 (1 gennaio 2027, 01:18 UTC): `s1` non passa
+
+1.200 partite, tutte presenti una volta sola, contate una volta sola. Righe in `arc/liste-conferma2-0.jsonl`, `-300`, `-400`, `-500`.
+
+| Lista | Vittorie | Intervallo | Da primo | Da secondo |
+|---|---|---|---|---|
+| `s1` | 71,8% | 68,3-75,4 | 65 | 79 |
+| `oggi` | 70,7% | 66,9-74,4 | 61 | 80 |
+
+Differenza sulle stesse mescolate: **+1,2 punti (da −3,0 a +5,3)**. L'intervallo comprende lo zero: Spritz tiene la lista di oggi. Non è dimostrato che le due liste siano uguali: un guadagno di qualche punto resta possibile, i +10 promessi dal modello no.
+
+Che cosa insegna: il modello della prova larga, fatto con la sola rete, prometteva circa +10. Le altre sette liste di `arc/liste-strette.json` vengono da lì e differiscono da `s1` di 2 copie: provarle adesso non ha senso. Le percentuali per avversario (`--foes`) sono su 18-186 partite e non si usano per scegliere.
+
+Restano al massimo due giri, con l'intervallo corretto e solo col bot vero. Il giro 2 si sceglie dopo la prova di `ORDINE.md`: se l'ordine del turno cambia il modo di giocare di Spritz, la lista va provata col modo nuovo. Il criterio si scrive qui prima di giocare.
