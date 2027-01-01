@@ -33,3 +33,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 04:04 UTC BLOCCATO: la scuola OP09-081 non parte qui. Il processore di notte-1 non ha AMX e ppo.py si ferma in fast.py:21 (AssertionError: no AMX here); gli 8 avvii sono caduti subito, nessun giro di allenamento fatto. Serve una macchina con AMX: prendetela altrove. Non ho cambiato il codice
 - 10:44 UTC esame Rocks parte 2 finale: 100 coppie su 100, errori 0 (esame-rocks-45088d89-2.jsonl.gz)
 - 14:10 UTC esame Rocks parte 1 finale: 100 coppie su 100, errori 0 (esame-rocks-45088d89-1.jsonl.gz)
+- 14:12 UTC prendo le ranked notte-1 (306 partite, world/round.sh notte-1), reti S2, ace-1, rocks-1, franky-1, teach-1, mr0-1, rp-1 verificate; buggy-1 non è ancora sul sito
