@@ -1,0 +1,1074 @@
+{
+ "combo-prima": {
+  "plan": [
+   {
+    "say": "searchers look for Zoro-Juurou first, if he is not here yet",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "lacks": [
+      "OP05-067"
+     ],
+     "turnMax": 5
+    },
+    "lean": {
+     "take:OP05-067": 12,
+     "take:EB04-007": 7
+    }
+   },
+   {
+    "say": "then for the 7-cost Zoro",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "lacks": [
+      "EB04-007"
+     ]
+    },
+    "lean": {
+     "take:EB04-007": 9
+    }
+   },
+   {
+    "say": "keep a hand with a searcher or with Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false
+    },
+    "lean": {},
+    "keep": [
+     "OP01-016",
+     "EB04-002",
+     "OP05-067"
+    ]
+   },
+   {
+    "say": "turn 1: a searcher",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 1,
+     "turnMax": 1
+    },
+    "lean": {
+     "put:OP01-016": 14,
+     "put:EB04-002": 13
+    }
+   },
+   {
+    "say": "keep a hand with a searcher or with Zoro-Juurou",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true
+    },
+    "lean": {},
+    "keep": [
+     "OP01-016",
+     "EB04-002",
+     "OP05-067"
+    ]
+   },
+   {
+    "say": "turn 1: a searcher",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 2,
+     "turnMax": 2
+    },
+    "lean": {
+     "put:OP01-016": 14,
+     "put:EB04-002": 13
+    }
+   },
+   {
+    "say": "in the first three turns nobody who can attack stays back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMax": 5,
+     "canAttack": true
+    },
+    "lean": {
+     "pass": -9
+    }
+   },
+   {
+    "say": "in the first three turns nobody who can attack stays back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMax": 6,
+     "canAttack": true
+    },
+    "lean": {
+     "pass": -9
+    }
+   },
+   {
+    "say": "the curve before everything: Roger with 10 DON!!, Zoro otherwise; with Franky on 0 Life the bot is free to close",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 7,
+     "foeLife": 1,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "put:P-107": 27,
+     "put:EB04-007": 26
+    }
+   },
+   {
+    "say": "the curve before everything: Roger with 10 DON!!, Zoro otherwise; with Franky on 0 Life the bot is free to close",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 8,
+     "foeLife": 1,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "put:P-107": 27,
+     "put:EB04-007": 26
+    }
+   },
+   {
+    "say": "Zoro with fewer DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 7,
+     "foeLife": 1,
+     "don": {
+      "max": 9
+     }
+    },
+    "lean": {
+     "put:EB04-007": 26,
+     "put:P-107": 12
+    }
+   },
+   {
+    "say": "Zoro with fewer DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 8,
+     "foeLife": 1,
+     "don": {
+      "max": 9
+     }
+    },
+    "lean": {
+     "put:EB04-007": 26,
+     "put:P-107": 12
+    }
+   },
+   {
+    "say": "the ramp of the Leader pays the curve, below 10 DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "don": {
+      "min": 1,
+      "max": 9
+     }
+    },
+    "lean": {
+     "act:ST10-002": 25
+    }
+   },
+   {
+    "say": "turn 2: the Leader attacks for 6000 first",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader"
+     ],
+     "power": 6000,
+     "by": 26
+    }
+   },
+   {
+    "say": "turn 2: Zoro-Juurou after the attack, never before",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3,
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-067": 20,
+     "put:OP17-074": 6
+    }
+   },
+   {
+    "say": "turn 2: Zoro-Juurou waits for the attack",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 3,
+     "turnMax": 3,
+     "canAttack": true
+    },
+    "lean": {
+     "put:OP05-067": -20
+    }
+   },
+   {
+    "say": "turn 2: the Leader attacks for 6000 first",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader"
+     ],
+     "power": 6000,
+     "by": 26
+    }
+   },
+   {
+    "say": "turn 2: Zoro-Juurou after the attack, never before",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4,
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-067": 20,
+     "put:OP17-074": 6
+    }
+   },
+   {
+    "say": "turn 2: Zoro-Juurou waits for the attack",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 4,
+     "turnMax": 4,
+     "canAttack": true
+    },
+    "lean": {
+     "put:OP05-067": -20
+    }
+   },
+   {
+    "say": "turn 3: 6000 each: the Leader, then Zoro-Juurou, then the others",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMin": 5,
+     "turnMax": 5
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader",
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 22
+    }
+   },
+   {
+    "say": "turn 3, going second: the Leader, then Zoro-Juurou without DON!!, for the seventh DON!!",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "hand": [
+      "EB04-007"
+     ],
+     "active": {
+      "min": 6
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader",
+      "OP05-067"
+     ],
+     "power": 0,
+     "by": 24
+    }
+   },
+   {
+    "say": "then the 7-cost Zoro",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6
+    },
+    "lean": {
+     "put:EB04-007": 18
+    }
+   },
+   {
+    "say": "turn 3: 6000 each: the Leader, then Zoro-Juurou, then the others",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "active": {
+      "max": 5
+     }
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader",
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 22
+    }
+   },
+   {
+    "say": "turn 3: 6000 each: the Leader, then Zoro-Juurou, then the others",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMin": 6,
+     "turnMax": 6,
+     "lacks": [
+      "EB04-007"
+     ]
+    },
+    "lean": {},
+    "arm": {
+     "cards": [
+      "leader",
+      "OP05-067",
+      "OP01-016",
+      "EB04-002",
+      "EB04-007",
+      "P-107",
+      "OP05-119",
+      "OP17-074",
+      "EB05-033"
+     ],
+     "power": 6000,
+     "least": 5000,
+     "by": 22
+    }
+   },
+   {
+    "say": "only the Leader is attacked, in the first three turns",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMax": 5
+    },
+    "lean": {
+     "board": -14
+    }
+   },
+   {
+    "say": "only the Leader is attacked, in the first three turns",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMax": 6
+    },
+    "lean": {
+     "board": -14
+    }
+   },
+   {
+    "say": "half of the combo in hand: a searcher takes the other half, Robin",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119"
+     ],
+     "lacks": [
+      "EB05-033"
+     ]
+    },
+    "lean": {
+     "take:EB05-033": 22
+    }
+   },
+   {
+    "say": "half of the combo in hand: a searcher takes the other half, the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "lacks": [
+      "OP05-119"
+     ]
+    },
+    "lean": {
+     "take:OP05-119": 22
+    }
+   },
+   {
+    "say": "with both in hand the last Robin is not a counter, unless there is no Life left; a second one is",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "life": 1,
+     "most": {
+      "EB05-033": 1
+     }
+    },
+    "lean": {
+     "burn:EB05-033": -14
+    }
+   },
+   {
+    "say": "with both in hand and fewer than 10 DON!! OP09-078 would put the combo off by a turn (its cost is DON!! -2): not while a hit can be taken",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "don": {
+      "max": 9
+     },
+     "life": 2
+    },
+    "lean": {
+     "cast:OP09-078": -18
+    }
+   },
+   {
+    "say": "the combo can come down and Franky has already used a Giant: the attacks first, nothing else is paid for",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "gone": {
+      "OP09-078": 1
+     },
+     "doubts": [
+      "OP09-078"
+     ]
+    },
+    "lean": {
+     "put:OP05-119": 6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40
+    }
+   },
+   {
+    "say": "the combo can come down: nothing else is paid for, and whether to attack before it is for the planner to weigh",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "fresh": {
+      "OP09-078": 1
+     },
+     "doubts": [
+      "OP09-078"
+     ]
+    },
+    "lean": {
+     "put:OP05-119": 6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40,
+     "free": true
+    }
+   },
+   {
+    "say": "the combo can come down: nothing else is paid for, and whether to attack before it is for the planner to weigh",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ],
+     "life": 1
+    },
+    "lean": {
+     "put:OP05-119": 6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40,
+     "free": true
+    }
+   },
+   {
+    "say": "the combo can come down: nothing else is paid for, and whether to attack before it is for the planner to weigh",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ],
+     "lifeMax": 0,
+     "foeLife": 2
+    },
+    "lean": {
+     "put:OP05-119": 6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40,
+     "free": true
+    }
+   },
+   {
+    "say": "no Life left and Franky on 1 or 0: the attacks first, even against a Giant that was shown",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ],
+     "lifeMax": 0,
+     "foeLifeMax": 1
+    },
+    "lean": {
+     "put:OP05-119": 6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40
+    }
+   },
+   {
+    "say": "Franky showed a Giant and is on 7 or 8 DON!!: the 10-cost Luffy before any attack, or the Giant takes the DON!! down to 6",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ],
+     "foeDonMax": 8,
+     "foeLife": 1,
+     "life": 1
+    },
+    "lean": {
+     "put:OP05-119": 60
+    }
+   },
+   {
+    "say": "Franky showed a Giant and is on 7 or 8 DON!!: the 10-cost Luffy before any attack, or the Giant takes the DON!! down to 6",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "knows": [
+      "OP09-078"
+     ],
+     "foeDonMax": 8,
+     "foeLife": 2,
+     "lifeMax": 0
+    },
+    "lean": {
+     "put:OP05-119": 60
+    }
+   },
+   {
+    "say": "Franky stays on 7 or 8 DON!! and has not used a Giant yet: with 3 Life the 10-cost Luffy before any attack",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "foeDonMax": 8,
+     "foeLife": 1,
+     "doubts": [
+      "OP09-078"
+     ],
+     "fresh": {
+      "OP09-078": 1
+     },
+     "life": 3
+    },
+    "lean": {
+     "put:OP05-119": 60
+    }
+   },
+   {
+    "say": "the combo, at the latest when nobody can attack any more",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-119": 60
+    }
+   },
+   {
+    "say": "the DON!! of the Leader waits for the combo",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "don": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "act:ST10-002": -60
+    }
+   },
+   {
+    "say": "after the 10-cost Luffy, the DON!! of the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "max": 0
+     }
+    },
+    "lean": {
+     "act:ST10-002": 30
+    }
+   },
+   {
+    "say": "then Robin at once, before an attack lets Franky give DON!! back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 4,
+      "behind": 6
+     }
+    },
+    "lean": {
+     "put:EB05-033": 34
+    }
+   },
+   {
+    "say": "on 9 DON!! the combo is for the next turn: the DON!! of the Leader does not pay the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "foeDonMax": 8,
+     "don": {
+      "min": 9,
+      "max": 9
+     }
+    },
+    "lean": {
+     "act:ST10-002": -60
+    }
+   },
+   {
+    "say": "to close: nothing else is paid for before the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119"
+     ],
+     "foeLifeMax": 1,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "foeDonMax": 6
+    },
+    "lean": {
+     "board": -6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40
+    }
+   },
+   {
+    "say": "to close: nothing else is paid for before the 10-cost Luffy",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119"
+     ],
+     "foeLifeMax": 1,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "foeDon": 7,
+     "lacks": [
+      "EB05-033"
+     ]
+    },
+    "lean": {
+     "board": -6
+    },
+    "save": {
+     "card": "OP05-119",
+     "don": 10,
+     "by": 40
+    }
+   },
+   {
+    "say": "to close, with the combo in hand: the Leader is the target",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeLifeMax": 1,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "foeDon": 7
+    },
+    "lean": {
+     "board": -6
+    }
+   },
+   {
+    "say": "to close: the 10-cost Luffy when nobody can attack any more",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119"
+     ],
+     "foeLifeMax": 1,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "canAttack": false
+    },
+    "lean": {
+     "put:OP05-119": 60
+    }
+   },
+   {
+    "say": "to close: the DON!! of the Leader waits",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119"
+     ],
+     "foeLifeMax": 1,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     }
+    },
+    "lean": {
+     "act:ST10-002": -60
+    }
+   },
+   {
+    "say": "no 10-cost Luffy while Franky is on 6 DON!! or fewer, unless it is to close: Robin would do nothing",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "foeLife": 2,
+     "foeDonMax": 6
+    },
+    "lean": {
+     "put:OP05-119": -30
+    }
+   },
+   {
+    "say": "Robin before any other DON!!, only when one more would switch her off: 1 DON!! against exactly 7",
+    "source": "user; NOTTE.md: +0.42 [+0.26, +0.57] over nine matchups, +1.8 v OP18-021 (7,200 games each way, network alone)",
+    "when": {
+     "leader": "ST10-002",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 1,
+      "behind": 6
+     },
+     "foeDonMax": 7
+    },
+    "lean": {
+     "put:EB05-033": 10
+    }
+   },
+   {
+    "say": "stay high on Life until the turn of the combo: the first two Life cards are defended with the counters in hand, not with OP09-078",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": false,
+     "turnMax": 8,
+     "life": 2
+    },
+    "lean": {
+     "guard": 5,
+     "cast:OP09-078": -5
+    }
+   },
+   {
+    "say": "stay high on Life until the turn of the combo: the first two Life cards are defended with the counters in hand, not with OP09-078",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "second": true,
+     "turnMax": 9,
+     "life": 2
+    },
+    "lean": {
+     "guard": 5,
+     "cast:OP09-078": -5
+    }
+   }
+  ]
+ }
+}
