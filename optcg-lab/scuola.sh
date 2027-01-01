@@ -6,8 +6,8 @@ sum() { python3 -c "import json,base64,hashlib,sys;print(hashlib.sha256(base64.b
 [ "$(sum "$NET")" = dd45d5e90defcce2 ] || { echo "NET is not network G"; exit 1; }; [ "$(sum "$NETD")" = 4e0278e401b7e8cd ] || { echo "NETD is not network D"; exit 1; }
 # The lists: of each deck in liste.json the exam list is drawn 45 times in 100, the other recent ones 35, the older tournament lists of field.json 20.
 python3 - "$L" "$out" <<'P'
-import json,sys
-L,out=sys.argv[1:]; f=json.load(open('field.json')); x=json.load(open('misure/scuola/liste.json')); train,trial=dict(f),dict(f)
+import json,os,sys
+L,out=sys.argv[1:]; f=json.load(open('field.json')); x=json.load(open('misure/scuola/liste.json')); own=f'misure/scuola/liste-{L}.json'; x.update(json.load(open(own)) if os.path.exists(own) else {}); train,trial=dict(f),dict(f)
 for l,d in x.items():
     if l=='about': continue
     e,r,o=d['exam']['cards'],[y['cards'] for y in d['recent']],[c for _,c in f.get(l,[]) if c!=d['exam']['cards']]; old=[c for c in o if c not in r]; g=[([e],45),(r,35),(old,20)]; train[l]=[[w/len(c),y] for c,w in g for y in c]
