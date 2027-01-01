@@ -43,6 +43,7 @@ Chiesta dall'utente il 31 dicembre: "fai una prova della rete nostra attuale pi�
 - È una misura, non un esame: nessuna soglia, si scrive la percentuale con l'intervallo al 95%, per Leader e per chi comincia. "Più forte" si dice solo se tutto l'intervallo sta sopra 50.
 - Che cosa ci si aspetta: intorno al 60%. I passi misurati finora (rete G da sola 51,2, due turni avanti 53,8, bot del 31 dicembre 55,0) sono contro avversari diversi e non si sommano.
 - Limite: il bot del 29 gioca col codice e le regole di oggi (`3c2b58`), a opzioni nuove spente. Non è il file di allora.
+- **Esito (contato una volta sola il 1 gennaio alle 04:01 UTC, `sfida.py`): il bot di oggi vince il 57,9% [56,0, 59,8]**, 1.600 partite, 0 errori. È più forte: tutto l'intervallo sta sopra 50. Poco meno del 60% che ci si aspettava. Da primo 57,7% (588 partite), da secondo 58,0% (1.012: quando vince il dado sceglie spesso di andare secondo). Con ognuno dei 12 Leader nell'incrocio sta fra il 53% (OP15-058) e il 63% (OP17-039, OP18-079), su 244-296 partite ciascuno, errore circa 6 punti.
 
 ```
 NET=RETE_G NETW=RETE_W ./notte2.sh misure/notte2/ventinove.json 1600 ventinove-6f55763cc922 P 9
