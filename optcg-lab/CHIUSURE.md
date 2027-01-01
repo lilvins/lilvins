@@ -87,3 +87,15 @@ La prima differenza doveva stare tutta sopra lo zero e non ci sta: la correzione
 Le due metà, solo da riportare: con Spritz (156) combinazione meno `turns=2` +1,9 (da −1,3 a +5,1), meno bot del mondo +5,8 (da +0,6 a +10,9), e chiude nel turno +3,8 su `turns=2` (6 meglio, 0 peggio); con gli altri Leader (199) −0,5 (da −4,5 a +3,5) e −1,0 (da −6,0 a +4,0). È un indizio che serva a Spritz e non agli altri, trovato guardando una fetta: vale solo se regge su semi nuovi con un criterio scritto prima.
 
 Il caso di Linlin resta risolto 22 volte su 27, ma posizioni così sono troppo rare, o contano troppo poco sul risultato, per spostare le vittorie.
+
+# La vittoria sicura (1 gennaio 2027)
+
+Segnalata dall'utente su una ranked: `1998772_e06504`, turno 14, Rocks (b55) contro Teach (b155) a 0 Vite. Il Leader aveva appena preso Unblockable; dei 9 DON!! rimasti 7 sono andati su un Personaggio da 1000, bloccato, e 2 sul Leader, parato con un counter. Con 9 sul Leader erano 14000 non bloccabili. La partita è stata persa al turno dopo.
+
+**Causa.** La rete dà l'82% al DON!! sul Personaggio. Il pianificatore non la corregge, perché nelle prove che immagina chi difende è la rete, che si difende male: le due strade gli sembrano uguali. Il conto di `lethal.ts` vede la vittoria al 100% contro ogni mano, ma è spento (`kill=0`) da quando le prove qui sopra non hanno mostrato un guadagno. Quelle prove guardavano le chiusure **possibili** (dal 5-10% delle mani in su), non quelle **sicure**.
+
+**Correzione** (`win=48` in `plan.ts`, per ora in `in-attesa/vittoria-sicura.patch`, perché il giro di ranked in corso non può cambiare codice). Prima di ogni altra cosa, nel proprio turno: c'è una linea che batte la difesa migliore di almeno il 97% di 48 mani possibili, e che vince anche giocata sul motore? Se sì si gioca. Bastano le prime 4 mani per scartare quasi tutti i turni, quindi costa poco. Il bot vede solo quello che vedrebbe un giocatore.
+
+**Prova, scritta prima di vedere i risultati.** `chiusure-mancate.ts` cerca nelle partite già giocate col bot più forte i turni in cui il conto dice vittoria sicura. Ognuno si rigioca dal primo momento in cui lo dice, stesse carte nascoste, dal bot di oggi e da quello corretto, contro il bot più forte che difende, con 3 semi diversi.
+- **Entra se** il bot corretto chiude più turni di oggi, con l'intervallo al 95% (a partite intere) tutto sopra lo zero, **e** quando la regola scatta il turno si chiude almeno 95 volte su 100.
+- Si riportano anche i turni in cui oggi chiudeva e corretto no.
