@@ -41,12 +41,14 @@ Rete sola, prime due tappe (il bot al massimo viene con l'esame). Fra parentesi 
 | Rocks OP17-039 | +5,8 / +8,2 / +11,4 | 70,1 contro 58,4: **+11,7** (9,9-13,6) | sì, giro 120 |
 | Buggy OP09-042 | +5,0 / +8,0 / +8,5 | 61,8 contro 55,8: **+6,0** (4,2-7,9) | sì, giro 120 |
 | Luffy RP ST10-002 | +7,3 / +12,8 / +15,9 | 66,0 contro 50,8: **+15,2** (13,2-17,2) | sì, giro 120 |
+| Teach OP09-081 | +33,8 / +38,5 / +41,2 | 66,5 contro 24,7: **+41,8** (39,7-43,8) | sì, giro 120 |
 
 - In tutti il giro migliore è l'ultimo e la crescita non si era ancora fermata: se gli esami danno ragione al metodo, vale la pena allenare di più. Prima si finisce questo giro, senza cambiare niente a metà.
 - Franky contro Spandam peggiora: 9,6 contro 18,3, −8,7 ± 8,5 su 104 coppie. Su tredici avversari uno così può uscire per caso; si riguarda nell'esame.
 - Buggy contro Franky resta il suo incontro peggiore: 34,0 contro 30,8 (+3,2 ± 3,9, non dimostrato).
 - Luffy RP guadagna moltissimo contro Rocks (68,1 contro 32,1), Mr. 0 (74,7 contro 46,5) e Buggy (74,1 contro 47,5); niente contro Enel viola (43,9 contro 45,5). Salti così grandi dicono che G quel mazzo lo giocava male, non che gli incontri siano davvero così: prima di dirlo serve l'esame, e avversari con la loro rete nuova.
+- **Teach: G non lo sapeva giocare** (24,7%), quindi il salto misura soprattutto quello. E il 66,5% va letto con prudenza: gli avversari hanno la rete G, che un Teach giocato bene non l'ha mai incontrato. Contro Luffy RP fa 95,0%, troppo per crederci così com'è: prima del confronto fra i mazzi si guardano delle partite, per escludere un errore nelle regole delle sue carte.
 - Mr. 0 guadagna contro ogni avversario del campo, di meno dove vinceva già più di 8 partite su 10 (Enel viola, Teach).
 
 ### Esami col bot più forte
-Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci: Mr. 0 `esame-mr0-858d1ae2`, Franky `esame-franky-da1e877d`. Si contano una volta sola, a parti tutte arrivate. Rocks `esame-rocks-45088d89`, tirato alle 07:14 UTC, sempre dopo il setaccio. Buggy `esame-buggy-b3ad4223`, tirato alle 07:28 UTC, dopo il setaccio. Luffy RP `esame-rp-b344227c`, tirato alle 07:33 UTC, dopo il setaccio.
+Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci: Mr. 0 `esame-mr0-858d1ae2`, Franky `esame-franky-da1e877d`. Si contano una volta sola, a parti tutte arrivate. Rocks `esame-rocks-45088d89`, tirato alle 07:14 UTC, sempre dopo il setaccio. Buggy `esame-buggy-b3ad4223`, tirato alle 07:28 UTC, dopo il setaccio. Luffy RP `esame-rp-b344227c`, tirato alle 07:33 UTC, dopo il setaccio. Teach `esame-teach-2ae9d439`, tirato alle 08:50 UTC, dopo il setaccio.
