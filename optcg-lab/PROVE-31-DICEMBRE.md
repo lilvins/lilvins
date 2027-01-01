@@ -12,6 +12,7 @@ La rete D (`4e0278e401b7e8cd`, `nets/D/` del sito) impara dalle mosse che il bot
 - Che cosa ci si aspetta: poco. Lo studio stesso prevede un guadagno piccolo.
 - Spritz tiene la sua rete S2 in ogni caso.
 - Le partite dell'esame e dei due giri hanno insegnato alla rete D: per questo il seme è nuovo.
+- **Esito (contato una volta sola il 1 gennaio alle 01:10 UTC, `sfida.py`): non entra.** 1.600 partite, 0 errori: la rete D vince il **49,8% [48,0, 51,6]**, da prima 49,6%, da seconda 50,0%. Sotto il 51%: resta la rete G. Nessun Leader si stacca: dal 47% (OP18-021, OP18-060) al 53% (OP17-039), con 190-350 partite ciascuno l'errore è di circa 6 punti. La rete sola non basta più a migliorare questo bot: il guadagno delle ultime settimane è venuto dal pianificatore, dai suggerimenti per incrocio e dalle reti per un mazzo solo.
 
 ## 2. Merry Christmas come suggerimento a Buggy contro Franky
 
