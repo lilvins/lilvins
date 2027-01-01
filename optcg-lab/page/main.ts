@@ -44,6 +44,8 @@ const challenged = () => { const r = rival(); if (!r?.fresh) return false; keep.
 const PART = !!document.body.dataset.part, parts = Number(document.getElementById("bot-parts")?.textContent ?? 1);
 const SAID: Record<State, string> = { none: "Le partite restano su questo dispositivo.", wait: "Salvo online…", ok: "Le partite sono salvate online: Claude può leggerle.", bad: "Non riesco a salvare online. Le partite restano su questo dispositivo e ci riprovo." };
 const cloud = new Cloud<Kept>((s) => { const e = document.querySelector("#cloud"); if (e) e.textContent = SAID[s]; });
+/** Beside the ten: Mr. 0, asked for by the user on 1 January 2027. share.json has no figure for him (it is older); 6 puts him with the Leaders the school met as often as him (SCUOLA.md). */
+const TOP = [...LEADERS, "ST38-001"], SHARE: Record<string, number> = { ...__SHARE__, "ST38-001": 6 };
 const choice = { mine: LEADERS[0]!, theirs: "meta", level: 3, first: "random", list: "", ...keep.get("choice", {}) } as { mine: string; theirs: string; level: number; first: string; list: string };
 const shelf = new Shelf(keep.get("lists", []), (all) => keep.set("lists", all));
 /** The picture of a card, fetched when first needed; drawn until then. */
@@ -174,7 +176,7 @@ const pickBy = (w: [string, number][]) => { let z = Math.random() * w.reduce((a,
 const label = (l: string) => `${cardName(l)} · ${l}`;
 function start() {
   const own = shelf.get(choice.mine), leader = own?.leader ?? choice.mine, mine: DeckManifest = { id: "CUSTOM-ME", leader, cards: { ...(own?.cards ?? base(leader)) } }, bad = problems(mine); note = bad.join(" "); if (bad.length) return showHome();
-  const it = choice.theirs === "rival" ? rival() : null; if (choice.theirs === "rival" && !it) choice.theirs = "meta"; const l = it ? it.leader : choice.theirs === "meta" ? pickBy(LEADERS.map((x) => [x, __SHARE__[x] ?? 0.02])) : choice.theirs, f = it ? [] : FIELD[l]!, at = it ? 0 : Number(pickBy(f.map(([n], i) => [String(i), n])));
+  const it = choice.theirs === "rival" ? rival() : null; if (choice.theirs === "rival" && !it) choice.theirs = "meta"; const l = it ? it.leader : choice.theirs === "meta" ? pickBy(TOP.map((x) => [x, SHARE[x] ?? 0.02])) : choice.theirs, f = it ? [] : FIELD[l]!, at = it ? 0 : Number(pickBy(f.map(([n], i) => [String(i), n])));
   const seed = [...crypto.getRandomValues(new Uint32Array(2))].map((x) => x.toString(16)).join(""), config: MatchConfig = { p1Deck: "CUSTOM-ME", p2Deck: "CUSTOM-BOT", p1CustomDeck: mine, p2CustomDeck: { id: "CUSTOM-BOT", leader: l, cards: it ? it.cards : FIXED[l] ?? f[at]![1] }, p1Controller: "human", p2Controller: "scorer", seed, startingPlayer: choice.first === "me" ? "p1" : choice.first === "bot" ? "p2" : Math.random() < 0.5 ? "p1" : choice.level < 4 || opens(l, leader) ? "p2" : "p1" }; // the bot that wins the die may choose to go second
   keep.set("choice", choice); sit({ id: seed, at: new Date().toISOString(), save: { version: 1, config, actions: [] }, me: "p1", level: choice.level, bot: __BOT__.name, result: null, ...(own ? { deck: own.name } : {}), ...(it ? { rival: it.name } : {}), ...(netOf(l, it?.id) ? { net: netOf(l, it?.id)! } : {}) });
 }
@@ -190,8 +192,8 @@ function editChosen() { note = ""; const own = shelf.get(choice.mine); edit(desk
 function showHome() {
   challenged(); const foe = rival(); if (choice.theirs === "rival" && !foe) choice.theirs = "meta"; if (!ALL.includes(choice.mine) && !shelf.get(choice.mine)) choice.mine = LEADERS[0]!; const draft = keep.get<MyDeck | null>("draft", null);
   document.querySelector("#said")?.remove(); store.game = null; now = undefined; const real = games.filter((g) => !tried(g) && g.result), open = games.filter((g) => !g.result && !g.off && g.save.actions.length);
-  const named = (ls: string[]) => ls.map((l) => [label(l), l] as const).sort((a, b) => a[0].localeCompare(b[0], "it")).map(([, l]) => l), rest = ALL.filter((l) => !LEADERS.includes(l));
-  const groups = (on: string) => ([["I più giocati nei tornei", LEADERS], ["Tutti gli altri Leader", named(rest.filter((l) => !BUILT.has(l)))], ["Senza liste da torneo: mazzo provvisorio", named(rest.filter((l) => BUILT.has(l)))]] as const).map(([t, ls]) => `<optgroup label="${t}">${ls.map((l) => `<option value="${l}" ${l === on ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</optgroup>`).join("");
+  const named = (ls: string[]) => ls.map((l) => [label(l), l] as const).sort((a, b) => a[0].localeCompare(b[0], "it")).map(([, l]) => l), rest = ALL.filter((l) => !TOP.includes(l));
+  const groups = (on: string) => ([["I più giocati nei tornei", TOP], ["Tutti gli altri Leader", named(rest.filter((l) => !BUILT.has(l)))], ["Senza liste da torneo: mazzo provvisorio", named(rest.filter((l) => BUILT.has(l)))]] as const).map(([t, ls]) => `<optgroup label="${t}">${ls.map((l) => `<option value="${l}" ${l === on ? "selected" : ""}>${esc(label(l))}</option>`).join("")}</optgroup>`).join("");
   const leaders = (id: string, on: string, extra: string) => `<select id="${id}">${extra}${groups(on)}</select>`;
   app.innerHTML = `<main class="sp">${PART ? `<p><a class="sp-home" href="#">Torna al Mondo dei bot</a></p>` : ""}<header><h1>Sparring</h1><p>Contro un bot che vede solo quello che vedresti tu al suo posto. Non conosce la tua lista: la deduce dalle carte che giochi.</p>${__ONLINE__ ? `<p id="cloud" role="status">${SAID[cloud.state]}</p>` : ""}</header>
   <form class="sp-card" id="setup">
