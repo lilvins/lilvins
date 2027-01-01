@@ -30,3 +30,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 01:13 UTC prendo la prova contro il bot del 29 dicembre, parte 0 (ventinove-6f55763cc922 0 9), rete G e rete W verificate
 - 04:00 UTC ventinove parte 0 finale: 192 partite su 192, errori 0, nessuna mancante; il comando è finito da solo alle 04:00 UTC
 - 04:04 UTC prendo la scuola OP09-081 (scuola.sh, rete G e D verificate)
+- 04:04 UTC BLOCCATO: la scuola OP09-081 non parte qui. Il processore di notte-1 non ha AMX e ppo.py si ferma in fast.py:21 (AssertionError: no AMX here); gli 8 avvii sono caduti subito, nessun giro di allenamento fatto. Serve una macchina con AMX: prendetela altrove. Non ho cambiato il codice
