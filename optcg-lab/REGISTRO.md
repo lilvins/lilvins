@@ -10,7 +10,7 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Leader diversi giocati | 108 |
 | Liste diverse | 166 |
 | Bot diversi per Leader, lista e modo di giocare | 166 |
-| Cervelli: reti / piloti | 6 / 6 |
+| Cervelli: reti / piloti | 12 / 8 |
 | Piani di incrocio dimostrati, dati ai bot | 7 |
 | Di questi, già arrivati online | 1 |
 | Piani in prova | 1 |
@@ -29,6 +29,12 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | D | scartata | G allenata sulle mosse che il bot forte ha misurato nella notte: 49,8% (48,0-51,6) su 1.600 partite nel bot nuovo contro lo stesso bot con G: non entra (`PROVE-31-DICEMBRE.md`) |
 | H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
 | ace-1 | in uso, solo Luffy & Ace (ST30-001) | G allenata 120 giri su un mazzo solo: 55,5% contro 47,2%, +8,25 (3,35-13,15) su 400 coppie col bot al massimo (`ACE.md`) |
+| rocks-1 | in uso nelle ranked, esame a metà | G allenata solo su OP17-039 (pesi `060e6377b7ead9ff`): +11,7 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| franky-1 | in uso nelle ranked, esame a metà | G allenata solo su OP18-021 (pesi `040352d876453933`): +8,3 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| teach-1 | in uso nelle ranked, esame a metà | G allenata solo su OP09-081 (pesi `3043126497a2cec8`): +41,8 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| mr0-1 | in uso nelle ranked, esame a metà | G allenata solo su ST38-001 (pesi `24de66d605198134`): +14,7 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| rp-1 | in uso nelle ranked, esame a metà | G allenata solo su ST10-002 (pesi `92c8cbc55c3e9c86`): +15,2 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| buggy-1 | in uso nelle ranked, esame a metà | G allenata solo su OP09-042 (pesi `664dea243433e829`): +6,0 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
 
 ## Piloti, cioè come il bot usa la rete per pensare
 
@@ -37,9 +43,11 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | vecchio bot del sito | termine di paragone | 8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida |
 | sparring al massimo, senza sguardo lontano | sostituito | 16 modi, 4 mondi, due riprove: in uso fino al 30 dicembre 2026 |
 | sparring al massimo, 30 dicembre | sostituito | 16 modi, 4 mondi, giudica una posizione giocando avanti due turni (`turns=2`): 53,8% (51,6–55,9) contro quello di prima, 1.200 partite. In uso fino al 31 dicembre 2026 |
-| sparring al massimo | in uso | `forte.json`: come sopra, più prove per ogni modo di giocare il turno, ricorda le carte cercate, 16 mani possibili quando difende, dà più peso a quello che misura, va secondo in 18 incroci: **55,0% (53,0–57,0)** contro quello del 30 dicembre, 1.600 partite (`NOTTE2.md`); 2,07 volte il calcolo |
+| sparring al massimo, 31 dicembre | sostituito | `forte.json`: come sopra, più prove per ogni modo di giocare il turno, ricorda le carte cercate, 16 mani possibili quando difende, dà più peso a quello che misura, va secondo in 18 incroci: **55,0% (53,0–57,0)** contro quello del 30 dicembre, 1.600 partite (`NOTTE2.md`); 2,07 volte il calcolo. In uso fino al 1 gennaio 2027 |
+| sparring al massimo | in uso | `forte.json`: come sopra, più `win=48` (se nessuna mano possibile ferma l'attacco, chiude) e `neat=1` (non butta counter che non possono bastare o non servono). Messo in uso il 1 gennaio 2027 per scelta dell'utente, prima della fine della prova (`CHIUSURE.md`) |
 | pilota della sfida | vince, non ancora nel mondo | 53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora |
 | 128 modi | in prova | 400 partite contro lo sparring al massimo; va avanti da 52% |
+| chiudo adesso o sopravvivo e chiudo dopo | in prova | `end=3`, e con `kill=48,last=48`: a 1 vita o meno conta se il turno dopo si muore. Nel laboratorio 32 finali su 80 contro 26, non provato. Criterio in `CHIUSURE.md`, si gioca con `finali.ts` |
 
 ## Piani di incrocio
 

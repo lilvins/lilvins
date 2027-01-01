@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 28 dicembre 2026.
+Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 1 gennaio 2027.
 
 Quanti bot e quanti piani ci sono: `REGISTRO.md`. Come si unisce tutto ogni giorno: `UNIFICAZIONE.md`.
 
@@ -672,3 +672,11 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - `bout.ts`: una parte può ricevere piani solo come suggerimento (`hints`), e dice da quale mossa hanno portato qualcosa di nuovo (`hinted`). `pilot.ts` con `HINT=1` li prova rigiocando solo da lì.
 - Unito il ramo `optcg-spritz`: `lethal.ts` più veloce, opzioni `branch` e `last` spente.
 - In corso: `PROVE-31-DICEMBRE.md`.
+
+## 1 gennaio 2027
+
+- **Vittoria sicura** (segnalata dall'utente guardando una ranked): un bot di Rocks aveva un attacco che nessuna mano poteva fermare, 9 DON!! sul Leader, e li ha divisi. Su 1.790 partite, in 109 chi ha perso aveva avuto un turno così: circa una sconfitta su 16. Ora prima di pensare il bot controlla se c'è, e la gioca. Lo usano tutti i bot, ranked in corso comprese, lo sparring e i puzzle, per scelta dell'utente prima della fine della prova (`CHIUSURE.md`).
+- **Counter sprecati**: in difesa il bot non spende più counter che non possono bastare o che non servono. Nei 18 casi noti quello di prima ne sprecava 16, adesso nessuno.
+- **I puzzle "Batti il bot"** erano rimasti senza le impostazioni del bot più forte: ora ci sono, e il bot pensa circa il doppio.
+- **Da provare**: "se non chiudo, al prossimo turno muoio?" (`CHIUSURE.md`, `finali.ts`), sulle dieci macchine a ranked finite.
+- Il giro di ranked è giocato metà dal bot di prima e metà da quello corretto: dice com'è andata, non misura la correzione.
