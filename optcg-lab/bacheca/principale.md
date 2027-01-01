@@ -22,4 +22,4 @@
   - Rocks, `OP17-039`, seme `esame-rocks-45088d89`, rete `nets/rocks-1` (pesi `060e6377b7ead9ff`): parte 0 principale, 1 e 2 notte-1, 3 piani-3.
   - Buggy, `OP09-042`, seme `esame-buggy-b3ad4223`, rete `nets/buggy-1` (pesi `664dea243433e829`): parti 0 e 1 piani-1; 2 e 3 da dare a chi si libera.
   - Luffy RP, `ST10-002`, seme `esame-rp-b344227c`, rete `nets/rp-1` (pesi `92c8cbc55c3e9c86`): parti 0 e 1 notte-3; 2 e 3 da dare a chi si libera.
-  - Teach, `OP09-081`, seme `esame-teach-2ae9d439`, rete `nets/teach-1` (pesi `3043126497a2cec8`): parti 0 e 1 piani-2; 2 e 3 da dare a chi si libera.
+  - Teach, `OP09-081`, seme `esame-teach-2ae9d439`, rete `nets/teach-1` (pesi `3043126497a2cec8`): parti 0 e 1 piani-2, 2 e 3 piani-3.
