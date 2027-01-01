@@ -18,5 +18,8 @@
 - **1 gennaio, 05:04 UTC. OP09-081 passa da notte-1 a piani-2**: per allenare serve un processore con AMX (`grep -c amx_tile /proc/cpuinfo` più di 0) e notte-1 non ce l'ha. notte-1, piani-3 e studio possono giocare gli esami. A che punto: OP17-039 giro 64, ST38-001 giro 69 alle 04:29, OP09-042 giro 60, OP18-021 e ST10-002 in corso, OP09-081 appena partito.
 - **1 gennaio, 07:06 UTC. Via ai primi due esami della scuola** (`SCUOLA.md`, sezione Esiti). Unire questo ramo, poi `NET=RETE_G NETA=RETE_NUOVA ./scuola-esame.sh LEADER P 4 SEME` da `optcg-lab`, rilanciando lo stesso comando finché dice tutte le coppie; consegnare `misure/scuola/SEME-P.jsonl.gz`. Nessuno guarda chi vince prima che ci siano tutte.
   - Mr. 0, `ST38-001`, seme `esame-mr0-858d1ae2`, rete `nets/mr0-1` (pesi `24de66d605198134`): parti 0 e 1 notte-2; 2 e 3 ancora da dare (pesi solo su notte-2).
-  - Franky, `OP18-021`, seme `esame-franky-da1e877d`, rete `nets/franky-1` (pesi `040352d876453933`): parti 0 e 1 notte-4, 2 e 3 studio.
-  - Rocks, `OP17-039`, seme `esame-rocks-45088d89`, rete `nets/rocks-1` (pesi `060e6377b7ead9ff`): parti 0 e 1 principale, 2 notte-1, 3 piani-3.
+  - Franky, `OP18-021`, seme `esame-franky-da1e877d`, rete `nets/franky-1` (pesi `040352d876453933`): parte 0 notte-4, 1 principale, 2 e 3 studio.
+  - Rocks, `OP17-039`, seme `esame-rocks-45088d89`, rete `nets/rocks-1` (pesi `060e6377b7ead9ff`): parte 0 principale, 1 e 2 notte-1, 3 piani-3.
+  - Buggy, `OP09-042`, seme `esame-buggy-b3ad4223`, rete `nets/buggy-1` (pesi `664dea243433e829`): parti 0 e 1 piani-1; 2 e 3 da dare a chi si libera.
+  - Luffy RP, `ST10-002`, seme `esame-rp-b344227c`, rete `nets/rp-1` (pesi `92c8cbc55c3e9c86`): parti 0 e 1 notte-3; 2 e 3 da dare a chi si libera.
+  - Teach, `OP09-081`, seme `esame-teach-2ae9d439`, rete `nets/teach-1` (pesi `3043126497a2cec8`): parti 0 e 1 piani-2, 2 e 3 piani-3.
