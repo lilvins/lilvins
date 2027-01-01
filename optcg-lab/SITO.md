@@ -30,6 +30,8 @@ Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 
 **Reti proprie.** `world/nets.json` dice quali bot (o Leader) giocano con una rete loro invece di quella comune; oggi Spritz (b164) con `S2` e chi gioca Luffy & Ace (ST30-001) con `ace-1`. I pesi sono nel sito in `nets/NOME/`: si scaricano i sei file con `read_file` e `python3 rete.py unpack SCARICATI KIT/nets/NOME`. Poi `NETS=KIT/nets` per `world/tick.py`: senza, il giro si ferma invece di usare la rete sbagliata. Prova della pagina: `node page/net-page-test.mjs OUT misure/spritz/deck.json b164`.
 
+**Reti vecchie (regola dell'utente, 1 gennaio 2027).** Tutti i bot giocano sempre con le reti e i piani aggiornati. Sul sito restano solo le reti in uso e quelle sotto esame: il limite è 256 MiB per versione e ogni rete pesa quasi 19 MB. Una rete superata si toglie dal sito (`publish_files` con `remove`); se serve ai confronti va prima nell'archivio privato "Archivio delle reti" (slug `a811450e-5ce8-4a12-be09-55a4d92d78b7`, cartelle `nets/W` e `nets/G`, da scaricare come le altre). Il 1 gennaio sono uscite D, `occhio-1` e la copia doppia di G: la G in uso è in `weights/`.
+
 **3. Aggiornare il sito.** Sempre in quest'ordine:
 
 1. rileggi `site.json` dal sito e lancia `python3 site.py check SITE.json`. Se dice STOP, qualcuno ha aggiornato il sito prima di te: unisci il suo commit, altrimenti cancelleresti il suo lavoro;
