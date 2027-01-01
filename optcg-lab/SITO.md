@@ -28,7 +28,7 @@ Una sola eccezione: **Letale**, i puzzle, è una pagina a parte (https://claude.
 
 Con `NET=KIT/net MODEL=KIT/net` il bot gioca anche fuori dalla pagina.
 
-**Reti proprie.** `world/nets.json` dice quali bot (o Leader) giocano con una rete loro invece di quella comune; oggi solo Spritz (b164) con `S2`. I pesi sono nel sito in `nets/NOME/`: si scaricano i sei file con `read_file` e `python3 rete.py unpack SCARICATI KIT/nets/NOME`. Poi `NETS=KIT/nets` per `world/tick.py`: senza, il giro si ferma invece di usare la rete sbagliata. Prova della pagina: `node page/net-page-test.mjs OUT misure/spritz/deck.json b164`.
+**Reti proprie.** `world/nets.json` dice quali bot (o Leader) giocano con una rete loro invece di quella comune; oggi Spritz (b164) con `S2` e chi gioca Luffy & Ace (ST30-001) con `ace-1`. I pesi sono nel sito in `nets/NOME/`: si scaricano i sei file con `read_file` e `python3 rete.py unpack SCARICATI KIT/nets/NOME`. Poi `NETS=KIT/nets` per `world/tick.py`: senza, il giro si ferma invece di usare la rete sbagliata. Prova della pagina: `node page/net-page-test.mjs OUT misure/spritz/deck.json b164`.
 
 **3. Aggiornare il sito.** Sempre in quest'ordine:
 

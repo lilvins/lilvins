@@ -1,5 +1,5 @@
 {
-  "updated": "31 dicembre 2026",
+  "updated": "1 gennaio 2027",
   "groups": [
     {
       "name": "Funziona già",
@@ -23,6 +23,14 @@
         {
           "title": "Il bot nuovo",
           "text": "Batte quello del 30 dicembre il 55,0% delle volte (fra 53,0 e 57,0) su 1.600 partite mai viste. Prova di più ogni turno, ricorda le carte cercate, para pensando a più mani possibili e sceglie di andare secondo in 18 incroci. Pensa circa il doppio."
+        },
+        {
+          "title": "Luffy & Ace",
+          "text": "Il bot adesso lo sa giocare: ha una rete allenata solo su quel mazzo, con la combo Luffy, Sanji, pezzo. Contro lo stesso bot con la rete di prima passa dal 47,2% al 55,5% di vittorie: 8,25 punti in più (fra 3,4 e 13,2), su 400 coppie di partite. Fa ancora fatica contro Luffy Rosso/Viola, Enel Giallo e Law."
+        },
+        {
+          "title": "Merry Christmas di Buggy",
+          "text": "Contro Franky il bot Buggy prova a tenere 7 DON!! per Mr.4 e Miss Merry Christmas e a calarla dopo gli attacchi. Nelle partite dove conta passa dal 33,4% al 40,9%: 7,5 punti in più (fra 4,8 e 10,1)."
         },
         {
           "title": "Sparring",
@@ -50,7 +58,7 @@
         },
         {
           "title": "Ladder dei bot",
-          "text": "166 bot con mazzo e gruppo propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. Il 30 dicembre i primi 50 hanno giocato 1.500 ranked in più, viste in diretta."
+          "text": "169 bot con mazzo e gruppo propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. La notte di Capodanno hanno giocato 740 ranked: 5 a testa, 15 i primi 50, 50 i tre bot nuovi."
         },
         {
           "title": "Mondo dei bot",
