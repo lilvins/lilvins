@@ -28,3 +28,16 @@ Il caso delle 2 vite non è toccato da questa modifica: è una scelta di difesa,
 - Contata una volta sola, con tutte e 600.
 - Intervallo al 95% tutto sopra lo zero: si accende per Spritz e si prova su tutti i Leader. Tutto sotto lo zero: resta spenta. In mezzo non è dimostrato niente: si riporta il numero e decide l’utente.
 - La prova dice solo quanto rende contro altri bot. Contro una persona, che ragiona su che cosa arriva, l'attacco prima può valere di più: qui non si misura.
+
+## Esito (1 gennaio 2027, 14:34 UTC): non dimostrato, resta spenta
+
+600 partite, tutte presenti, 0 rotte, stessi avversari e stesse mescolate di `oggi`; contate una volta sola. Righe in `arc/ordine-esito.jsonl`.
+
+| Spritz | Vittorie | Intervallo |
+|---|---|---|
+| `oggi` | 70,7% | 66,9-74,4 |
+| con `tidy=8` | 68,8% | 65,0-72,7 |
+
+Differenza a coppie: **−1,8 punti (da −5,2 a +1,5)**. È il caso "in mezzo" del criterio: non si sa se aiuta o no, e il numero pende dalla parte sbagliata. Un guadagno oltre un punto e mezzo è improbabile. Resta spenta finché l'utente non decide. La prova accende insieme le due parti (prima si pesca, prima si attacca): non dice quale delle due pesa.
+
+Contro una persona, che difende sapendo che cosa è già arrivato, non è misurato.
