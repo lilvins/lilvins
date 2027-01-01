@@ -31,3 +31,5 @@
 - **Prima la combo se si sa di OP09-078** (regola dell'utente, `lab-studio-9`, 20 partite l'uno): 5 vinte contro 5 (0,0 ±14,2), combo 7 contro 6 su 8 pronte. In uso, non provato che migliori. Nei turni con combo pronta OP18-021 aveva OP09-078 21 volte su 28, Luffy lo sapeva 1 volta. `combo subito` nelle otto situazioni: -11,5 ±15,8. `tactics.ts` ora legge `knows`/`doubts`/`gone`/`fresh`. In corso: la situazione a 0 vite, 40 mescolate.
 
 - **Attaccanti pronti** (0 vite contro 1, OP09-078 visto, 40 mescolate): attaccare prima 26 a 0 con due EB04-007 pronti, 3 a 0 con uno. A 0 vite contro 1 il piano ora attacca prima anche se OP09-078 è stato visto.
+
+- **1 gennaio 2027: il piano di ST10-002 non serve ai bot nuovi.** `rp-1` contro `franky-1`, 40 partite l'uno: 14 vinte col piano, 24 senza (-25,0 ±18,2). Niente da portare nel mondo. Il laboratorio da ora usa le reti allenate; `piano.ts` ha `NETHERO` e `NETFOE`. Motivo che si ripete: molte spinte scritte sul bot vecchio tolgono alla rete allenata scelte che sa già fare.
