@@ -1,6 +1,7 @@
 """quote.py: a round of the ladder in which everybody plays a number of ranked matches fixed beforehand, split among many machines. Asked for by the user on 31 December 2026: 5 each, 15 for the first 50, 50 for three new bots.
 
   quote.py jobs ENGINE OUT --new b167,b168,b169 [--each 50 --top 50 --best 15 --rest 5 --parts 12 --slot 5]   the pairs: OUT/quote.json and OUT/part-N.jsonl (Leaders, lists and numbers of bots, no names)
+  quote.py jobs ENGINE OUT --even 50 [--late OP09-042] [--slot 10]   the same number of matches for everybody, right after a reset: OUT/part-tutti.jsonl and OUT/part-dopo.jsonl in the order of the turns, to be divided with split.py
   tick.py event play PART RESULTS                                 plays a part, on any machine with the same code and networks; run again, it goes on from where it was
   quote.py join ENGINE OUT QUOTE.json RESULTS... [--late LEADER]   points, times and documents, as after any round (GIRO.md, from point 3)
 
@@ -40,6 +41,18 @@ def draw(bots, new, each, top, best, rest, r):
     [take(*p) for p in ps]; return out, want
 
 
+def even(bots, each, r):
+    """The same number of matches for everybody, as at the start of a season when nobody has points to be matched by: a round robin in an order drawn now, EACH of its turns, and with an odd number of bots one more turn for those who sat out. Nobody meets the same opponent twice, nobody plays twice in a turn, mirrors come as they come."""
+    ids = [b["id"] for b in bots]; r.shuffle(ids); odd = len(ids) % 2; ring = ids + [None] * odd; n = len(ring); assert each < n - 1 and len(ids) * each % 2 == 0, "too many matches each, or an odd number of places"; out, out_ = [], []
+    for k, s in enumerate(r.sample(range(n - 1), each)):
+        row = ring[:1] + ring[1 + s:] + ring[1:1 + s]; ps = [(row[i], row[n - 1 - i]) for i in range(n // 2)]; out += [(k, a, b) for a, b in ps if a and b]; out_ += [a or b for a, b in ps if not (a and b)]
+    had = {frozenset(x[1:]) for x in out}
+    while out_: # those who sat out a turn meet each other
+        r.shuffle(out_); ps = [(out_[i], out_[i + 1]) for i in range(0, len(out_), 2)]
+        if not any(frozenset(p) in had for p in ps): out += [(each, a, b) for a, b in ps]; break
+    return out, {i: each for i in ids}
+
+
 def check(bots, new, pairs, want):
     by = {b["id"]: b for b in bots}; n = collections.Counter(i for p in pairs for i in p); assert all(n[i] == want[i] for i in want) and sum(n.values()) == sum(want.values())
     assert len({frozenset(p) for p in pairs}) == len(pairs) and all(a != b for a, b in pairs), "a pair twice"
@@ -61,13 +74,17 @@ def main():
     assert not W.event or W.event["played"] == W.event["turns"], "a marathon is on"
     if mode == "jobs":
         assert not os.path.exists(out + "/quote.json"), "this round has its pairs already: a new draw goes in a new folder"
-        new = opt("--new", "").split(","); assert all(i in W.by and W.by[i]["games"] == 0 for i in new), "the new bots have to be in the world, with no match played"
-        pairs, want = draw(W.bots, new, *(int(opt(k, d)) for k, d in (("--each", "50"), ("--top", "50"), ("--best", "15"), ("--rest", "5"))), r); check(W.bots, new, pairs, want); at = turns(pairs, r); sides = {b["id"]: W.side(b) for b in W.bots}; [x.update(net=os.path.basename(x["net"])) for x in sides.values() if x.get("net")]; games, jobs = [], [] # the folder of a network is found again on the machine that plays
+        new = [x for x in opt("--new", "").split(",") if x]; assert all(i in W.by and W.by[i]["games"] == 0 for i in new), "the new bots have to be in the world, with no match played"
+        flat = "--even" in a; at, want = even(W.bots, int(opt("--even", "50")), r) if flat else (None, None); pairs, want = ([list(x[1:]) for x in at], want) if flat else draw(W.bots, new, *(int(opt(k, d)) for k, d in (("--each", "50"), ("--top", "50"), ("--best", "15"), ("--rest", "5"))), r); check(W.bots, new, pairs, want); at = at or turns(pairs, r); [T.SEEN.add(os.path.abspath(os.path.join(os.environ["NETS"], n))) for n, x in T.NETS.items() if set(x["leaders"]) & set(opt("--late", "").split(","))]; sides = {b["id"]: W.side(b) for b in W.bots}; [x.update(net=os.path.basename(x["net"])) for x in sides.values() if x.get("net")]; games, jobs = [], [] # the folder of a network is found again on the machine that plays
         real, slot = int(time.time() * 1000) // MIN * MIN, int(opt("--slot", "5")) * MIN; t0 = max(W.until, real + T.AHEAD) // MIN * MIN + MIN # the id of a match holds its quarter of an hour and is the seed of its shuffles: its place in time is chosen before it is played
         for k, x, y in at:
             if r.random() < 0.5: x, y = y, x
             t = t0 + k * slot + r.randint(0, 20) * 1000; games.append([W.seed(t), t, x, y]); jobs.append(dict(id=games[-1][0], a=sides[x], b=sides[y]))
-        assert len({g[0] for g in games}) == len(games); both = [(k, i) for k, x, y in at for i in (x, y)]; assert len(set(both)) == len(both), "a bot twice in a turn"; parts = int(opt("--parts", "12")); r.shuffle(jobs); json.dump(dict(count=W.count, new=new, slot=slot, end=t0 + (1 + at[-1][0]) * slot, want=want, games=games, keys={b["id"]: T.key(b["leader"], b["cards"]) for b in W.bots}), open(out + "/quote.json", "w"))
+        assert len({g[0] for g in games}) == len(games); both = [(k, i) for k, x, y in at for i in (x, y)]; assert len(set(both)) == len(both), "a bot twice in a turn"; parts = int(opt("--parts", "12")); r.shuffle(jobs) if not flat else None; json.dump(dict(count=W.count, new=new, slot=slot, end=t0 + (1 + at[-1][0]) * slot, want=want, games=games, keys={b["id"]: T.key(b["leader"], b["cards"]) for b in W.bots}), open(out + "/quote.json", "w"))
+        if flat: # in the order of the turns, so that the ladder moves as in a season; the matches of Leaders whose network comes later (--late) in parts of their own
+            slow = set(opt("--late", "").split(",")) - {""}; cut = [[j for j in jobs if bool({j["a"]["leader"], j["b"]["leader"]} & slow) == q] for q in (False, True)]
+            for name, js in zip(("tutti", "dopo"), cut): open(f"{out}/part-{name}.jsonl", "w").writelines(dump(j) + "\n" for j in js)
+            parts = 0; print(len(cut[0]), "matches now,", len(cut[1]), "with", sorted(slow))
         for k in range(parts): open(f"{out}/part-{k + 1}.jsonl", "w").writelines(dump(j) + "\n" for j in jobs[k::parts])
         gap = sorted(abs(W.by[p]["elo"] - W.by[q]["elo"]) for p, q in pairs if p not in new and q not in new); mirrors = sum(W.by[p]["leader"] == W.by[q]["leader"] for p, q in pairs)
         print(f"{len(jobs)} matches in {parts} parts, {1 + at[-1][0]} turns; {collections.Counter(want.values())} bots by number of matches; points apart: median {gap[len(gap) // 2]}, at most {gap[-1]}; {mirrors} mirrors, none of the new bots"); return
