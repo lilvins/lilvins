@@ -31,3 +31,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 - 01:12 UTC: avviata ventinove parte 2/9 (176 partite).
 - 03:07 UTC: ventinove parte 2 consegnata: misure/notte2/ventinove-6f55763cc922-2.jsonl.gz, 176 partite, 0 errori.
 - 07:28 UTC: scuola ST10-002 finita: misure/scuola/ST10-002.txt (pesi in .work, non nel repo).
+- 07:31 UTC: pesi ST10-002 NON caricati sul sito (le istruzioni dell'utente a questa chat vietano di cambiarlo); restano in .work/scuola/ST10-002/rete/iter-0120. Avvio l'esame esame-rp-b344227c.
