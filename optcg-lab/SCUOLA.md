@@ -26,6 +26,7 @@ Chi non passa il setaccio tiene G, senza altri tentativi per ora.
 - Dopo gli esami: ogni mazzo con la sua lista e la sua rete migliore, almeno 400 partite col bot più forte contro lo stesso campo, avversari con la loro rete migliore, metà da primo.
 - Accanto, sempre, i risultati veri delle coppe di OP18 (`cups-op18.json`), pesati con lo stesso campo. Dove il bot e le coppe non vanno d'accordo di oltre 5 punti si va a vedere perché, prima di fidarsi di uno dei due.
 - Con 400 partite l'errore è circa 5 punti: due mazzi più vicini di così restano pari.
+- **Aggiunto il 1 gennaio alle 08:55 UTC, prima di ogni esito d'esame: serve un secondo giro di allenamento prima del confronto.** Le reti nuove hanno imparato contro G, e G non sa giocare Teach né difendersi da lui: il Luffy di G cala le sue carte sotto l'annullamento, dieci costo compreso (lettura di piani-2, 6 partite). Un confronto fatto così premierebbe chi sfrutta quegli errori. Nel secondo giro ogni mazzo che ha passato l'esame riparte dalla sua rete e si allena contro le reti nuove degli altri; stesso criterio, pesi di partenza come rete da battere.
 
 ## Limiti detti prima
 - Gli avversari in allenamento sono G e D: la rete può imparare a battere loro. Per questo chi passa il setaccio si prova anche contro la rete W, mai incontrata (1.200 coppie, non decide).
@@ -38,10 +39,17 @@ Rete sola, prime due tappe (il bot al massimo viene con l'esame). Fra parentesi 
 |---|---|---|---|
 | Mr. 0 ST38-001 | +11,7 / +15,1 / +17,8 | 68,0 contro 53,3: **+14,7** (12,9-16,6) | sì, giro 120 |
 | Franky OP18-021 | +1,7 / +4,4 / +6,5 | 66,6 contro 58,3: **+8,3** (6,4-10,2) | sì, giro 120 |
+| Rocks OP17-039 | +5,8 / +8,2 / +11,4 | 70,1 contro 58,4: **+11,7** (9,9-13,6) | sì, giro 120 |
+| Buggy OP09-042 | +5,0 / +8,0 / +8,5 | 61,8 contro 55,8: **+6,0** (4,2-7,9) | sì, giro 120 |
+| Luffy RP ST10-002 | +7,3 / +12,8 / +15,9 | 66,0 contro 50,8: **+15,2** (13,2-17,2) | sì, giro 120 |
+| Teach OP09-081 | +33,8 / +38,5 / +41,2 | 66,5 contro 24,7: **+41,8** (39,7-43,8) | sì, giro 120 |
 
-- In tutti e due il giro migliore è l'ultimo e la crescita non si era ancora fermata: se gli esami danno ragione al metodo, vale la pena allenare di più. Prima si finisce questo giro, senza cambiare niente a metà.
+- In tutti il giro migliore è l'ultimo e la crescita non si era ancora fermata: se gli esami danno ragione al metodo, vale la pena allenare di più. Prima si finisce questo giro, senza cambiare niente a metà.
 - Franky contro Spandam peggiora: 9,6 contro 18,3, −8,7 ± 8,5 su 104 coppie. Su tredici avversari uno così può uscire per caso; si riguarda nell'esame.
+- Buggy contro Franky resta il suo incontro peggiore: 34,0 contro 30,8 (+3,2 ± 3,9, non dimostrato).
+- Luffy RP guadagna moltissimo contro Rocks (68,1 contro 32,1), Mr. 0 (74,7 contro 46,5) e Buggy (74,1 contro 47,5); niente contro Enel viola (43,9 contro 45,5). Salti così grandi dicono che G quel mazzo lo giocava male, non che gli incontri siano davvero così: prima di dirlo serve l'esame, e avversari con la loro rete nuova.
+- **Teach: G non lo sapeva giocare** (24,7%), quindi il salto misura soprattutto quello. E il 66,5% va letto con prudenza: gli avversari hanno la rete G, che un Teach giocato bene non l'ha mai incontrato. Contro Luffy RP fa 95,0%, troppo per crederci così com'è: prima del confronto fra i mazzi si guardano delle partite, per escludere un errore nelle regole delle sue carte.
 - Mr. 0 guadagna contro ogni avversario del campo, di meno dove vinceva già più di 8 partite su 10 (Enel viola, Teach).
 
 ### Esami col bot più forte
-Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci: Mr. 0 `esame-mr0-858d1ae2`, Franky `esame-franky-da1e877d`. Si contano una volta sola, a parti tutte arrivate.
+Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci: Mr. 0 `esame-mr0-858d1ae2`, Franky `esame-franky-da1e877d`. Si contano una volta sola, a parti tutte arrivate. Rocks `esame-rocks-45088d89`, tirato alle 07:14 UTC, sempre dopo il setaccio. Buggy `esame-buggy-b3ad4223`, tirato alle 07:28 UTC, dopo il setaccio. Luffy RP `esame-rp-b344227c`, tirato alle 07:33 UTC, dopo il setaccio. Teach `esame-teach-2ae9d439`, tirato alle 08:50 UTC, dopo il setaccio.
