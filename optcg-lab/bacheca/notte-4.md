@@ -17,4 +17,4 @@
 - Ranked a quote, parte notte-4 (finita 23:46 UTC): `world/evento/quote-1/ris-notte-4.jsonl`, 88 partite, 0 errori, 1 h 21 min.
 - Prova contro il bot del 29, parte 3: `misure/notte2/ventinove-6f55763cc922-3.jsonl.gz`, 176 partite, 0 errori, 109 min. Non contate.
 - Scuola di Franky (OP18-021), finita 06:46 UTC: `misure/scuola/OP18-021.txt`, 120 giri, scelta e setaccio, 3 h 46 min. Pesi in `.work/scuola/OP18-021` su notte-4.
-- Esame di Franky, parte 0/4 (parziale, 09:08 UTC): `misure/scuola/esame-franky-da1e877d-0.jsonl.gz`, 39 coppie su 100; circa 20 l'ora, parte 0 verso le 12, parte 1 verso le 17. Non contate.
+- Esame di Franky, parte 0/4 (parziale, 11:08 UTC): `misure/scuola/esame-franky-da1e877d-0.jsonl.gz`, 83 coppie su 100, fine verso le 12. La parte 1 la gioca la principale. Non contate.
