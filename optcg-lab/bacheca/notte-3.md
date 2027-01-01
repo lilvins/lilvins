@@ -33,3 +33,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 - 07:28 UTC: scuola ST10-002 finita: misure/scuola/ST10-002.txt (pesi in .work, non nel repo).
 - 07:31 UTC: pesi ST10-002 NON caricati sul sito (le istruzioni dell'utente a questa chat vietano di cambiarlo); restano in .work/scuola/ST10-002/rete/iter-0120. Avvio l'esame esame-rp-b344227c.
 - 11:22 UTC: pesi rp ancora NON caricati: il sì arriva riportato da un'altra chat; serve che l'utente lo scriva nella chat notte-3. Sono in .work/scuola/ST10-002/rete/iter-0120. L'esame continua.
+- 11:35 UTC: col sì dell'utente ho provato a caricare nets/rp-1/: rifiutato, il sito supera il limite di 256 MiB (HTTP 422). Niente caricato, niente rimosso. Pezzi pronti con rete.py pack (somma 92c8cbc55c3e9c86).
