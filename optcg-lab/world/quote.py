@@ -90,10 +90,12 @@ def main():
         print(f"{len(jobs)} matches in {parts} parts, {1 + at[-1][0]} turns; {collections.Counter(want.values())} bots by number of matches; points apart: median {gap[len(gap) // 2]}, at most {gap[-1]}; {mirrors} mirrors, none of the new bots"); return
     assert mode in ("join", "live"), "jobs, live or join"; site = load(opt("--site", "")) if os.path.exists(opt("--site", "")) else {}
     Q = load(a[2]); assert Q["count"] == W.count, "the ladder has gone on since the pairs were drawn: join on the engine they were drawn from"; assert all(T.key(b["leader"], b["cards"]) == Q["keys"][b["id"]] for b in W.bots), "a list has changed since"
-    files = [[json.loads(l) for l in open(p)] for p in a[3:] if p.endswith(".jsonl")]; marks = collections.Counter(dump(f[0]) for f in files); usual = json.loads(marks.most_common(1)[0][0]); late = opt("--late", ""); lead = {b["id"]: b["leader"] for b in W.bots}
+    files = [[json.loads(l) for l in open(p)] for p in a[3:] if p.endswith(".jsonl")]; marks = collections.Counter(dump(x) for f in files for x in f if "id" not in x); usual = json.loads(marks.most_common(1)[0][0]); late = opt("--late", ""); lead = {b["id"]: b["leader"] for b in W.bots}
+    # the bots this round may be played by, if it was corrected half way: stamp.json now, stamp-prima.json before
+    here = os.path.dirname(os.path.abspath(a[2])); known = [usual] + ([load(here + "/stamp.json")] + load(here + "/stamp-prima.json") if os.path.exists(here + "/stamp-prima.json") else []); heads = [[x for x in f if "id" not in x] for f in files]; files = [[x for x in f if "id" in x] for f in files]
     # with --late LEADER, the matches of that Leader may have been played later, when it had got a network of its own: same rules, same pilot, and nobody else's matches in those files
-    assert usual["rules"] == T.RULES and all(f[0] == usual or late and {**f[0], "code": 0} == {**usual, "code": 0} and all(late in (lead[x["a"]], lead[x["b"]]) for x in f[1:]) for f in files), f"the parts were not played by the same bot: {marks}"
-    got = {}; [got.setdefault(x["id"], x) for f in files for x in f[1:] if "error" not in x]; miss = [g[0] for g in Q["games"] if g[0] not in got]; assert mode == "live" or not miss, f"{len(miss)} matches missing, {miss[:3]}: nothing written"
+    assert usual["rules"] == T.RULES and all(h and all(x in known for x in h) or late and len(h) == 1 and {**h[0], "code": 0} == {**usual, "code": 0} and all(late in (lead[x["a"]], lead[x["b"]]) for x in f) for h, f in zip(heads, files)), f"the parts were not played by the same bot: {marks}"
+    got = {}; [got.setdefault(x["id"], x) for f in files for x in f if "error" not in x]; miss = [g[0] for g in Q["games"] if g[0] not in got]; assert mode == "live" or not miss, f"{len(miss)} matches missing, {miss[:3]}: nothing written"
     W.r, W.facts, W.t0 = r, [], min(g[1] for g in Q["games"]); n0 = {b["id"]: b["games"] for b in W.bots}
     for id_, t, p, q in sorted(Q["games"], key=lambda g: g[1]):
         if id_ not in got: continue
