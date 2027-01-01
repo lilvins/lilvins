@@ -32,3 +32,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 31/12 23:51 UTC, notte-2: ranked a quote, parte extra-3 completa: world/evento/quote-1/ris-extra-3.jsonl (18 partite). Macchina libera.
 
 ## 01/01 02:29 UTC, notte-2: ventinove parte 1 consegnata: misure/notte2/ventinove-6f55763cc922-1.jsonl.gz, 176/176 partite, 0 errori. Vittorie non guardate. Parte ora SCUOLA ST38-001.
+
+## 01/01 06:08 UTC, notte-2: scuola ST38-001 finita: misure/scuola/ST38-001.txt. ST38-001, rete al giro 0120, somma 24de66d605198134 | setaccio: all: 3000 games, new 68.0% old 53.3%, difference +14.70 [+12.85, +16.55], other result in 29.8%. Pesi in .work/scuola/ST38-001 su questa macchina, non nel repo.
