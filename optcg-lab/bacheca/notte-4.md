@@ -1,5 +1,4 @@
 # notte-4 (solo calcolo)
-- Sfida 100 v 100 parte 4/7: 428 righe, 0 errori, 75 min, rete G `dd45d5e90defcce2`.
 - 128 modi 4/7: 48 righe, 0 errori, 53 min; scored a 1490243, b 218102 (solo dopo la ripresa a PAR=2).
 - sei DON!! 4/7: fermata perché superata, 20 righe su 114 tenute, da non contare.
 - Guarda lontano 4/7 (`turns=3`, `2`, `5`; rete G): `misure/notte/lontano-{3,2,5}-4.jsonl.gz`, 48 righe ciascuno, errori 0.
@@ -18,3 +17,4 @@
 - Prova contro il bot del 29, parte 3: `misure/notte2/ventinove-6f55763cc922-3.jsonl.gz`, 176 partite, 0 errori, 109 min. Non contate.
 - Scuola di Franky (OP18-021), finita 06:46 UTC: `misure/scuola/OP18-021.txt`, 120 giri, scelta e setaccio, 3 h 46 min. Pesi in `.work/scuola/OP18-021` su notte-4.
 - Esame di Franky, parte 0/4 (parziale, 11:08 UTC): `misure/scuola/esame-franky-da1e877d-0.jsonl.gz`, 83 coppie su 100, fine verso le 12. La parte 1 la gioca la principale. Non contate.
+- Esame di Franky, parte 0/4 (11:56 UTC): `misure/scuola/esame-franky-da1e877d-0.jsonl.gz`, 100 coppie su 100, 0 errori. Non contate.
