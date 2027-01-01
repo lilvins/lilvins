@@ -650,6 +650,7 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - I primi 56 hanno una soluzione che regge a ogni risposta dell'avversario, trovata provandole tutte (`puzzle-test.ts`: a posto). «Batti il bot» no: ogni partita dice quante volte il bot al massimo l'ha vinta dallo stesso posto, con 4, 6 o 8 prove. Sono poche: il livello è un'indicazione, non una misura.
 - Il tavolo è provato nella pagina a 1280x860 e 390x664: attacchi, DON!!, counter, blocco, scarti, una partita intera. La versione online non è stata provata col bot acceso.
 - Le posizioni usano le regole con le correzioni di `claude/optcg-carte`, non ancora unite al ramo comune.
+- 1 gennaio 2027, chiesto dall'utente: in "Batti il bot" ci sono **Annulla** e **Ripeti**, gratis come negli altri puzzle; dopo una sconfitta si torna all'ultima scelta o da capo, e costa una stella perché le carte del bot si sono viste.
 
 ## Seconda notte: il bot nuovo batte quello di prima (31 dicembre 2026)
 
