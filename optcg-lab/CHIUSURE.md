@@ -112,3 +112,20 @@ Segnalata dall'utente su una ranked: `1998772_e06504`, turno 14, Rocks (b55) con
 - Sui 18 casi noti del giro del 31 dicembre il bot di prima ne rispende 16, quello corretto 0.
 - Prezzo già misurato di quei counter: 2 partite salvate tenendo la carta, 0 perse, su 18.
 - Controllo, scritto prima di giocarlo: a giro finito si raccolgono i casi con `conta-assurde.ts` nelle partite giocate dal bot di prima e ognuno si gioca fino in fondo dal momento del counter, stesse carte nascoste, coi due bot, 2 semi a testa. Si toglie se vince meno di prima, o se il limite basso dell'intervallo al 95% sta sotto -3 punti.
+
+# Se non chiudo, al prossimo turno muoio? (1 gennaio 2027)
+
+Richiesta dell'utente, 1 gennaio: oltre a prendere la vittoria sicura, il bot deve chiedersi se il turno dopo muore, o se può sopravvivere e uccidere quello dopo ancora.
+
+Il conto c'è già in `plan.ts`, spento, nato nel laboratorio per Luffy rosso/viola. Vale quando uno dei due ha 1 vita o meno, nel proprio turno:
+
+- `end=3`: ogni modo di giocare il turno si guarda in tre volte le posizioni, e prima di dargli un valore si contano gli attacchi migliori che l'avversario può fare dopo. Un turno che lascia morire vale un quarto.
+- `kill=48,last=48`: la chiusura non sicura entra fra i modi di giocare il turno, e alla fine "chiudo adesso" e il migliore degli altri modi si giocano tutti e due fino in fondo alla partita, in 48 posizioni nuove. Resta quello che vince di più.
+
+Nel laboratorio `end=3` aveva dato 32 finali vinti su 80 contro 26, +7,5 ±7,54: buono, ma su un incrocio solo e senza prova.
+
+**Prova, scritta prima di giocarla.** `finali.ts`: un finale per partita, preso a sorte dalle ranked del giro 2, dal primo turno con uno dei due a 1 vita o meno. Lo stesso finale si gioca fino in fondo in tre modi: il bot com'è (già con la vittoria sicura), con `end=3`, con `end=3,kill=48,last=48`. Stesse carte coperte, stesso ordine dei mazzi, stesso avversario, il bot più forte senza le opzioni. Almeno 800 finali, sulle dieci macchine, a ranked finite.
+
+- Entra il modo che vince di più, se è almeno un punto sopra al bot com'è.
+- "Provato" si scrive solo se l'intervallo è tutto sopra zero; i confronti sono due, quindi intervallo al 97,5%.
+- Se nessuno dei due arriva a un punto resta spento, e si scrive.
