@@ -117,7 +117,7 @@ Segnalata dall'utente su una ranked: `1998772_e06504`, turno 14, Rocks (b55) con
 
 - **+1,3 punti, intervallo da −0,7 a +3,3: il primo criterio non è passato.** Il secondo sì: quando la regola scatta il turno si chiude 255 volte su 260, il 98,1%.
 - Resta in uso per la decisione dell'utente: non c'è nessun segno che faccia danni, e nel caso segnalato chiude 3 volte su 3.
-- **Il conto iniziale era gonfiato.** `chiusure-mancate.ts` somma solo la forza. In 50 turni su 310 la regola non scatta: in 24 circa perché con le mani che il bot ritiene probabili la vittoria non è sicura, negli altri perché la linea giocata sul motore non vince. Nove di questi sono stati guardati mossa per mossa: effetti dell'altro Leader, trigger delle Vite, bloccanti che tolgono un attaccante, Eventi. La regola fa bene a tacere.
+- **Il conto iniziale era gonfiato.** `chiusure-mancate.ts` somma solo la forza. In 50 turni su 310 la regola non scatta: ne sono stati ricontrollati 46: in 29 con le mani che il bot ritiene probabili la vittoria non è sicura, in 17 la linea giocata sul motore non vince. I nove rifiutati più nettamente sono stati guardati mossa per mossa: effetti dell'altro Leader, trigger delle Vite, bloccanti che tolgono un attaccante, Eventi. La regola fa bene a tacere.
 - Quindi le vittorie sicure buttate via sono rare: in 300 partite 19 sconfitte con un turno vinto secondo la somma, ma solo 5 anche secondo il motore, e 2 recuperate dal bot corretto. Il conto di 109 partite su 1.790 (una sconfitta su 16) va letto come circa una su 60, o meno.
 - Il turno costa 32 secondi invece di 19 su una macchina carica.
 
