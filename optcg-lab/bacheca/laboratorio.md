@@ -33,3 +33,5 @@
 - **Attaccanti pronti** (0 vite contro 1, OP09-078 visto, 40 mescolate): attaccare prima 26 a 0 con due EB04-007 pronti, 3 a 0 con uno. A 0 vite contro 1 il piano ora attacca prima anche se OP09-078 è stato visto.
 
 - **1 gennaio 2027: il piano di ST10-002 non serve ai bot nuovi.** `rp-1` contro `franky-1`, 40 partite l'uno: 14 vinte col piano, 24 senza (-25,0 ±18,2). Niente da portare nel mondo. Il laboratorio da ora usa le reti allenate; `piano.ts` ha `NETHERO` e `NETFOE`. Motivo che si ripete: molte spinte scritte sul bot vecchio tolgono alla rete allenata scelte che sa già fare.
+
+**ST10-002 contro OP18-021, OP05-119 sempre prima degli attacchi quando la combo è pronta** (`rp-1` contro `franky-1`, 21 situazioni per 4 mescolate): 50/84 senza, 38/84 con la regola, −14,3 ±18,2. Non si propone. Indizio: con Luffy a 0 vite 23/40 contro 9/40, con almeno 1 vita pari. Nessuna richiesta per la chat principale.
