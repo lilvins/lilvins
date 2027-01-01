@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Ranked, 50 a testa, parte `piani-1`**: partita alle 12:19 UTC, 492 partite con le reti di ogni mazzo, somme controllate. Esame di OP09-042 fermo: parte 0 completa, parte 1 a 44 su 100, riprende dopo.
+
 - **Rete di Buggy sul sito: non caricata** (11:22 UTC). Il sì dell'utente mi arriva riferito da un'altra chat, e per le mie regole deve scriverlo qui: gliel'ho chiesto. Il pacco è pronto. Se non arriva, dopo le parti 0 e 1 gioco io anche la 2 e la 3, a meno di un altro ordine.
 
 - **Esame di OP09-042 (`esame-buggy-b3ad4223`), parte 0 di 4**: 100 coppie su 100, consegnata alle 10:55 UTC, risultato non guardato.
