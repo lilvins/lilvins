@@ -1,0 +1,8 @@
+// controlla-counter.ts FILE.json MOVE: the table in the middle of an attack of a saved match: what the attack and the defender are worth, every legal answer with the network's odds, and what absurd() says of each.
+import { readFileSync } from "node:fs"; import { applyOfferedAction, battleAttackPower, createGame, currentPower, findOfferedAction, getLegalActions, toGameAction } from "@one-piece-sim/engine-core"; import { resolveMatchDecks } from "@one-piece-sim/decks";
+import { Net } from "./net.js"; import { offers } from "./search.js"; import { absurd } from "./absurd.js"; import { say } from "./page/say.js";
+const g = JSON.parse(readFileSync(process.argv[2]!, "utf8")).games[0], c = g.save.config, net = await Net.load(process.env.NET!, 1, 32); let s: any = createGame({ gameId: "g", ...resolveMatchDecks(c), ...c } as any);
+for (const id of g.save.actions.slice(0, Number(process.argv[3]))) { const a = findOfferedAction(getLegalActions(s, s.activePlayer), id)!; s = applyOfferedAction(s, toGameAction(a, s.revision), a).state; }
+const me = s.activePlayer, L: any = getLegalActions(s, me), deck = c[`${me}CustomDeck`].cards;
+console.log("turno", s.turn, "fase", s.phase, "vite", s.players[me].life.length, "battaglia", JSON.stringify(s.battle ?? null)?.slice(0, 600)); try { console.log("attacco", battleAttackPower(s), "difesa", currentPower(s, me, `${me}-leader`)); } catch (e) { console.log("potenze:", String(e).slice(0, 120)); }
+const { d, off } = offers(s, net, deck), p = d ? (await net.score(d)).probs : []; off.forEach((x: any, i: number) => console.log((p[i] as number)?.toFixed(3), "|", say(s, x as any, "self") ?? x.summary, "|", absurd(s, me, L, x) ?? "-")); process.exit(0);
