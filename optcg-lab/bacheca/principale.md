@@ -20,3 +20,4 @@
   - Mr. 0, `ST38-001`, seme `esame-mr0-858d1ae2`, rete `nets/mr0-1` (pesi `24de66d605198134`): parti 0 e 1 notte-2; 2 e 3 ancora da dare (pesi solo su notte-2).
   - Franky, `OP18-021`, seme `esame-franky-da1e877d`, rete `nets/franky-1` (pesi `040352d876453933`): parti 0 e 1 notte-4, 2 e 3 studio.
   - Rocks, `OP17-039`, seme `esame-rocks-45088d89`, rete `nets/rocks-1` (pesi `060e6377b7ead9ff`): parti 0 e 1 principale, 2 notte-1, 3 piani-3.
+  - Buggy, `OP09-042`, seme `esame-buggy-b3ad4223`, rete `nets/buggy-1` (pesi `664dea243433e829`): parti 0 e 1 piani-1; 2 e 3 da dare a chi si libera.
