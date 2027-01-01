@@ -65,5 +65,70 @@
     }
    }
   ]
+ },
+ "nika-con-vita": {
+  "plan": [
+   {
+    "say": "the combo is ready, I have Life left and Franky has Life left: the 10-cost Luffy before any attack",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "OP05-119",
+      "EB05-033"
+     ],
+     "foeDon": 7,
+     "foeLife": 1,
+     "don": {
+      "min": 10
+     },
+     "active": {
+      "min": 10
+     },
+     "life": 1
+    },
+    "lean": {
+     "put:OP05-119": 60,
+     "act:ST10-002": -60
+    }
+   },
+   {
+    "say": "after the 10-cost Luffy, the DON!! of the Leader",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "max": 0
+     }
+    },
+    "lean": {
+     "act:ST10-002": 30
+    }
+   },
+   {
+    "say": "then Robin at once, before an attack lets Franky give DON!! back",
+    "source": "user",
+    "when": {
+     "leader": "ST10-002",
+     "foe": "OP18-021",
+     "hand": [
+      "EB05-033"
+     ],
+     "don": {
+      "min": 1,
+      "max": 4,
+      "behind": 6
+     }
+    },
+    "lean": {
+     "put:EB05-033": 34
+    }
+   }
+  ]
  }
 }
