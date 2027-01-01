@@ -35,3 +35,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 14:10 UTC esame Rocks parte 1 finale: 100 coppie su 100, errori 0 (esame-rocks-45088d89-1.jsonl.gz)
 - 14:12 UTC prendo le ranked notte-1 (306 partite, world/round.sh notte-1), reti S2, ace-1, rocks-1, franky-1, teach-1, mr0-1, rp-1 verificate; buggy-1 non è ancora sul sito
 - 18:29 UTC ranked notte-1 finite: 306 su 306, 0 rotte, consegnate; notte-1-b non la gioco (va a piani-1)
+- 20:25 UTC prova dei finali, parti 9 e 10: al primo giro due processi su quattro caduti per memoria (heap 2800 MB) nella parte 9; rilanciato lo stesso comando, riprende
