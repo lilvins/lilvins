@@ -25,3 +25,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 18:52 UTC prendo la rete D parte 0 (reteD-e7b159a0 0 9)
 - 20:02 UTC rete D parte 0, parziale: 40 partite (circa 192 attese), errori 0; non finisce entro le 20:00, continua e consegno il file finale
 - 23:55 UTC rete D parte 0, parziale: 174 partite su 176, errori 0; il comando sta ancora girando (terzo giro, partito 22:43 UTC)
+- 00:56 UTC rete D parte 0, parziale: 188 partite su 192, errori 0; mancano i 1454 1596 1597 1599; il comando sta ancora girando (quarto giro)
