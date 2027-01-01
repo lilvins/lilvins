@@ -19,6 +19,7 @@ Coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una
 2. **Setaccio**: 3.000 coppie nuove, sola rete. Passa solo se tutto l'intervallo sta sopra zero.
 3. **Esame col bot più forte** dai due lati: 400 coppie nuove, seme tirato al momento, contate una volta sola. Entra da +1 punto in su; è dimostrata solo se tutto l'intervallo sta sopra zero. Sono cinque esami: per dire che il metodo funziona in generale si guarda la media dei cinque, non il migliore.
 4. La rete nuova si dà solo a chi gioca quel Leader.
+L'esame si gioca con `scuola-esame.sh LEADER P N SEME`, stesse liste e stesso campo dell'allenamento.
 Chi non passa il setaccio tiene G, senza altri tentativi per ora.
 
 ## Confronto fra i sei mazzi
