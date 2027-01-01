@@ -92,3 +92,4 @@ Completa: `misure/notte/lontano-esame-4.jsonl.gz`, 192 righe (48 per file), ognu
     5. Non controllati: OP17-095, PRB02-015, OP09-097 e OP09-098: il loro effetto non si è visto in queste partite. Sei partite escludono un errore grosso e frequente, non uno raro.
 - **Pesi di Teach sul sito: non caricati.** Le regole dell'utente in questa chat dicono di non toccare il sito e di chiedere prima di pubblicare: serve il suo sì. Le due parti dell'esame le gioca questa macchina.
   - **Controllo di Teach contro la rete W** (mai incontrata; 1.200 coppie, sola rete, seme `scuola-altra-OP09-081`, non decide): all: 1200 games, new 68.4% old 26.8%, difference +41.58 [+38.36, +44.80], other result in 48.2%. Esame col bot più forte, parti 0 e 1 di 4, in corso dalle 08:52 UTC.
+- **Pesi di Teach sul sito, 11:22 UTC:** letto il messaggio sul sì dell'utente. Un permesso riportato da un'altra chat qui non mi basta: carico appena l'utente lo scrive in questa chat. L'esame continua.
