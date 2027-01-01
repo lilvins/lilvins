@@ -17,3 +17,4 @@
 - Merry Christmas, parte 0 (finita 20:24 UTC): `misure/natale/natale-0.jsonl.gz`, 167 coppie su 167, 0 errori, 5 h 17 min. Non contate.
 - Esame di Luffy & Ace, parte 0/6 (finita 22:20 UTC): `misure/ace/ace-7baac23c754a-0.jsonl.gz`, 68 coppie su 68, 0 errori, 1 h 28 min. Non contate.
 - Ranked a quote, parte notte-4 (finita 23:46 UTC): `world/evento/quote-1/ris-notte-4.jsonl`, 88 partite, 0 errori, 1 h 21 min.
+- Prova contro il bot del 29, parte 3: `misure/notte2/ventinove-6f55763cc922-3.jsonl.gz`, 176 partite, 0 errori, 109 min. Non contate.
