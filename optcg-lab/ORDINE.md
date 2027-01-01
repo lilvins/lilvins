@@ -41,3 +41,13 @@ Il caso delle 2 vite non è toccato da questa modifica: è una scelta di difesa,
 Differenza a coppie: **−1,8 punti (da −5,2 a +1,5)**. È il caso "in mezzo" del criterio: non si sa se aiuta o no, e il numero pende dalla parte sbagliata. Un guadagno oltre un punto e mezzo è improbabile. Resta spenta finché l'utente non decide. La prova accende insieme le due parti (prima si pesca, prima si attacca): non dice quale delle due pesa.
 
 Contro una persona, che difende sapendo che cosa è già arrivato, non è misurato.
+
+## Il counter a 2 vite: prova, scritta prima di giocare (1 gennaio, 22:45 UTC)
+
+La domanda dell'utente: a 2 vite, col Leader che ne rimette una, e al massimo un altro attaccante oltre a quello che sta colpendo, conviene prendere il colpo e tenere la carta?
+
+- **Posizioni**: nelle 100 partite dell'arco, il primo attacco al Leader di un turno così, quando una sola carta basta a fermarlo. Sono 71, prese tutte (`parare.ts`).
+- **Come**: per ognuna 6 mescolate delle carte coperte; dalla stessa posizione il bot più forte gioca per tutti e due fino alla fine, una volta dopo il counter più piccolo che basta e una dopo aver preso il colpo. 426 coppie, contate una volta sola.
+- **Conto**: vittorie prendendo meno vittorie parando, intervallo al 95% sulle posizioni (ognuna pesa uguale).
+- Tutto sopra lo zero: l'utente ha ragione in generale, e si prepara una modifica alla difesa. Tutto sotto: parare è giusto. In mezzo: la differenza è piccola e non si tocca niente.
+- Limite: si misura contro un bot, e sulle posizioni in cui Spritz arriva giocando come gioca.
