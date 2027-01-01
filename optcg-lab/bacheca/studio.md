@@ -9,6 +9,8 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Bot di oggi contro quello del 29 dicembre, parte 7 di 9: consegnata intera alle 02:53 UTC del 1 gennaio.** 176 partite su 176, 0 errori, 0 id mancanti, 0 in più (gruppi 28–31 di 36); file `misure/notte2/ventinove-6f55763cc922-7.jsonl.gz`, sha256 `e534896da3c7e8b5…`. Durata: 1 ora e 41 minuti, un tratto solo, nessun processo caduto. Le vittorie non le ho contate né guardate. Macchina libera; non inizio altro.
+
 **Bot di oggi contro quello del 29 dicembre (`PROVE-31-DICEMBRE.md`, punto 4), parte 7 di 9: partita alle 01:11 UTC del 1 gennaio**, al via della chat principale, dopo aver unito il ramo comune (`a7b5ce3`). Comando: `NET=/home/user/dati/G-sito NETW=/home/user/kit/net ./notte2.sh misure/notte2/ventinove.json 1600 ventinove-6f55763cc922 7 9`. Reti controllate prima di partire: G `dd45d5e90defcce2`, W `a04d4e66e6663801`. 176 partite, quattro processi; rilancio lo stesso comando finché ci sono tutte. Le vittorie non le guardo.
 
 **Rete D: non entra** (conto della chat principale, 01:10 UTC): 49,8% [48,0, 51,6] su 1.600 partite, resta G. Era la rete fatta qui dalle partite del giro 1; il criterio era scritto prima e non cambia. I sei file sotto `nets/D/` del sito privato restano dove sono: l'utente ha detto che non c'è motivo di toglierli.
