@@ -1,0 +1,9 @@
+#!/bin/bash
+# ace-esame.sh P N SEED: part P (0 to N-1) of the exam of the network trained on Luffy & Ace (ACE.md, point 3), on the four processors of one machine: 400 pairs, the strongest bot on both sides. NET: folder of network G. NETA: folder of the new network. The same command goes on from where it was; it stops by itself a little before two hours.
+set -e; P=$1 N=$2 SEED=$3; here=$(cd "$(dirname "$0")" && pwd); out=$here/.work/ace-$SEED-$P; mkdir -p "$out"
+sum() { python3 -c "import json,base64,hashlib,sys;print(hashlib.sha256(base64.b64decode(json.load(open(sys.argv[1]+'/scorer-model.json'))['data'])).hexdigest()[:16])" "$1"; }
+[ "$(sum "$NET")" = dd45d5e90defcce2 ] || { echo "NET is not network G"; exit 1; }; [ "$(sum "$NETA")" = "$(cat "$here/misure/ace/pesi.txt")" ] || { echo "NETA is not the network of the exam"; exit 1; }
+python3 -c "import json,sys; h=sys.argv[1]; f=json.load(open(h+'/field.json')); f['ST30-001']=[[1,json.load(open(h+'/misure/ace/lista.json'))[0]['cards']]]; json.dump(f,open(sys.argv[2],'w'))" "$here" "$out/field.json"
+export NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=${HEAP:-2800}" FIELD_FILE=$out/field.json FOES=OP09-042:3,OP17-039:3,OP18-021:3,ST10-002:2,OP15-058:1,OP18-060:1,OP13-001:1,OP14-001:1,EB05-010:1,OP18-079:1,OP05-098:1,ST38-001:1,OP09-081:1; last=$((SECONDS + 7000))
+for k in 0 1 2 3; do (for try in 1 2 3 4 5 6; do t=$((last - SECONDS)); [ $t -gt 0 ] || break; code=0; SHARD=$((P + N * k))/$((4 * N)) AT_ONCE=${AT_ONCE:-3} timeout $t "$here/run.sh" pair.ts "$NETA" "$NET" "$here/misure/ace/lista.json" ${GAMES:-400} "$SEED" "$out/$k.jsonl" 2>> "$out/$k.err" || code=$?; [ $code = 0 ] || [ $code = 124 ] && break; done) & done; wait
+cat "$out"/?.jsonl | gzip -9 > "$here/misure/ace/$SEED-$P.jsonl.gz"; echo "$SEED part $P: $(cat "$out"/?.jsonl | wc -l) of $(python3 -c "print(len([i for i in range(${GAMES:-400}) if (i >> 1) % $N == $P]))") pairs"

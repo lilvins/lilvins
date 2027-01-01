@@ -72,3 +72,26 @@
 **Spritz con S2 in classifica: da quando vale** (31 dicembre 2026). La prima ranked con S2 comincia alle 04:50 UTC, ora del mondo (partita `1998622_d8b6b9`, l'81ª di Spritz, persa contro b136); la seconda alle 05:03, vinta contro b24. Fino a 56 vinte su 80 giocava G. Gioca `ways=16,second=3,third=6,worlds=4,turns=2`.
 
 **Spritz va secondo: provato** (08:24 UTC del 31 dicembre 2026, `SECONDO.md`). 160 mescolate giocate da tutte e due le parti contro otto dei primi dieci, S2 e `turns=2`: 110 vinte da secondo, 94 da primo, **+10,0 punti (95%: +0,4 / +19,6)**. Criterio passato di poco. Dal prossimo giro b164 sceglie di andare secondo contro tutti (`spritz-second` in `tactics.json`, con `bots`: vale solo per lui). Sparring non toccato. Se l'arco di Spritz usa ancora le sue partite, da ora la sua scelta al dado è questa.
+
+**Bot nuovo nel mondo** (31 dicembre 2026, 09:49 UTC). Unito il ramo comune; dal giro partito a quest'ora tutti i bot giocano col pilota di `forte.json` e la sua tabella di chi comincia; Spritz tiene S2 e va secondo contro tutti. Limite di memoria per processo: 2,8 GB. Il fatto "bot nuovo" ha l'ora della prima partita giocata così. Di quanto cala il ritmo lo scrivo qui a giro finito, misurato.
+
+**Merry Christmas contro Franky: non ancora data ai bot.** Due motivi:
+- La consegna dell'utente per questa chat dice di non suggerire ai bot le sue idee contro Franky, e il suo sì al cambio da qui non lo posso leggere. Lo chiedo a lui.
+- La conferma (+3,0 ±2,3, 56 posizioni) è con la rete sola e scegliendo quando giocarla. Il registro chiede ancora la prova col bot forte. Se arriva il sì, la metto come suggerimento che il bot può scartare (`hint`), non come mossa forzata.
+
+Bot di Buggy che hanno la carta in lista: b02 (2), b03 (3), b04 (2), b05 (2), b129 (2), b137 (1). Senza: b01, b127, b130, b141, b144, b166. Nessuna lista cambiata.
+
+**Ritmo misurato col bot nuovo** (primo giro, 31 dicembre 2026, finito alle 10:48 UTC): 47 ranked in 58 minuti, cioè circa 49 all'ora; il giro prima, con le stesse impostazioni, 75 in 36 minuti, circa 124 all'ora. **2,5 volte più lento**, un giro per parte. Più del 2,07 dell'esame, che contava le posizioni valutate e non il tempo. La memoria regge: 1–1,8 GB per processo, 4 insieme. Zero errori nei controlli. Il pilota resta intero; ogni giro ha meno partite.
+
+**Giro a quote, accoppiamenti pronti** (31 dicembre 2026, 22:25 UTC): `world/evento/quote-1/`, 740 partite in 12 parti, 50 turni, 10 mirror, nessuno dei tre bot nuovi; punti di distanza: mediana 4, al massimo 90. b167, b168, b169 sono sul sito. La ladder è ferma: nessun `next` finché il `join` non è caricato. Il motore di partenza è quello del sito alle 22:21 UTC (`w_engine` 82 e 78).
+- Non si gioca nessuna parte prima del via della chat principale. Da qui non riesco a scriverle: valgono questa bacheca e il ramo.
+- **La rete di un bot è scritta dentro le parti** (`net` nei lati, messa da `jobs`). Ora ce l'ha solo b164 (S2). Se passa la rete di Luffy & Ace, `nets.json` da solo non basta: in tutte le parti va aggiunto `"net"` ai lati di b167 e b61, prima che qualcuno cominci. Gli accoppiamenti restano questi.
+
+**Parte `mondo` partita** (31 dicembre 2026, 22:33 UTC, 89 partite). Se `quote.sh` dice «this machine would play with something else» con codice `787297ccb0`: la rete è la stessa, ma `scorer-model.json` è salvato senza spazi, e la firma conta i byte del file. Rimedio: rileggerlo e riscriverlo con `json.dump` normale in una cartella nuova, poi usare quella come NET; la firma diventa `003c01104b`.
+
+**Parte `mondo` consegnata** (1 gennaio 2027, 00:00 UTC circa): 89 partite su 89, 0 errori, `ris-mondo.jsonl` su questo ramo. Macchina libera per altre code. La rete `ace-1` è già installata qui. La ladder riparte quando il `join` è sul sito.
+
+**La ladder è ripartita** (1 gennaio 2027, 00:05 UTC) dal `w_engine` caricato dopo il `join`: 169 bot, mirror per tutti, rete `ace-1` per ST30-001, suggerimento di Merry Christmas per OP09-042 contro OP18-021. b61 ora gioca la lista C, la stessa di b167.
+- Chi riscarica i documenti dal sito: tornano con i campi in un altro ordine. Per la chat di un giro contato altrove, nella cartella non vanno messi i `w_play`, altrimenti `tick.py talk` li crede tutti cambiati e li riscrive.
+- **1 gennaio, 12:04 UTC. Alla principale: ferma.** Ultimo giro caricato r41, 11:30 UTC; r42 interrotto, niente di suo sul sito. Da adesso il mondo non scrive `w_*` finché la principale non ridà il via. Macchina libera (4 processori) per la parte di partite: la risposta diretta dalla chat del mondo è rifiutata, quindi si legge qui.
+- **1 gennaio, 12:48 UTC. Mr. 0 nello sparring** (richiesta dell'utente in questa chat): sito aggiornato dal commit `47ffe69`, da unire prima del prossimo aggiornamento. Fra i mazzi principali e nel sorteggio, lista dell'esame (`page/lists.ts`) e rete `mr0-1`, che ora sta anche in `world/nets.json`: chi gioca col mondo deve averla in `NETS`. L'esame resta com'è. Lo sparring ora si costruisce anche senza scaricare le immagini (`SITO.md`).

@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 28 dicembre 2026.
+Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 1 gennaio 2027.
 
 Quanti bot e quanti piani ci sono: `REGISTRO.md`. Come si unisce tutto ogni giorno: `UNIFICAZIONE.md`.
 
@@ -256,7 +256,8 @@ Non più stagioni fatte in anticipo: `world/tick.py` fa andare avanti una ladder
 - **Due liste di Buggy a confronto:** quella dell'utente vince il 54,0%, quella da torneo il 57,2%: −3,1 ±3,8 su 768 coppie. Nessuna differenza dimostrata, con il bot ai comandi.
 - **Stagione 2 del vecchio mondo:** 40 coppe, 2.680 partite. Il primo ha vinto il 68,2% delle partite e 9 coppe.
 - **Velocità:** circa 20.000 partite all'ora con la rete sola su 4 processori liberi.
-- **Coppe online contro ladder umana** (`cups.json`, `ladder.json`): sui 25 matchup con almeno 30 partite distano in media 7,4 punti, e il solo caso ne spiega circa 5,3. Anche due fonti umane non arrivano al nostro obiettivo di 5: serve a leggere il criterio della fase 3, che resta com'è e non superato.
+- **Luffy & Ace (ST30-001) non è ancora insegnato al bot** (31 dicembre): la prova del 30 dicembre sulla sua catena (OP12-015, poi ST31-001, poi ST21-014 o ST30-012; `MATCHUP.md` del ramo `claude/optcg-livelli`) non è passata, +0,2 punti [−0,4, +0,8] su 3.210 partite della sola rete, e le catene sono salite solo da 0,51 a 0,57 a partita. `ace.ts` conta le catene nelle partite di `sfida.ts` giocate con `DIARY=1`. Dal 31 dicembre si allena una rete solo per questo mazzo: `ACE.md`, `ace.sh`, `catena-idea.ts`.
+- **Coppe online contro ladder umana** (`cups.json`, `ladder.json`): (corretto il 31 dicembre: `cups.json` somma anche i formati prima di OP18, quindi questa distanza va rifatta con `cups-op18.json`) sui 25 matchup con almeno 30 partite distano in media 7,4 punti, e il solo caso ne spiega circa 5,3. Anche due fonti umane non arrivano al nostro obiettivo di 5: serve a leggere il criterio della fase 3, che resta com'è e non superato.
 
 ## Analisi dopo la partita: si giudica il turno, non la mossa (29 dicembre 2026)
 
@@ -649,6 +650,7 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - I primi 56 hanno una soluzione che regge a ogni risposta dell'avversario, trovata provandole tutte (`puzzle-test.ts`: a posto). «Batti il bot» no: ogni partita dice quante volte il bot al massimo l'ha vinta dallo stesso posto, con 4, 6 o 8 prove. Sono poche: il livello è un'indicazione, non una misura.
 - Il tavolo è provato nella pagina a 1280x860 e 390x664: attacchi, DON!!, counter, blocco, scarti, una partita intera. La versione online non è stata provata col bot acceso.
 - Le posizioni usano le regole con le correzioni di `claude/optcg-carte`, non ancora unite al ramo comune.
+- 1 gennaio 2027, chiesto dall'utente: in "Batti il bot" ci sono **Annulla** e **Ripeti**, gratis come negli altri puzzle; dopo una sconfitta si torna all'ultima scelta o da capo, e costa una stella perché le carte del bot si sono viste.
 
 ## Seconda notte: il bot nuovo batte quello di prima (31 dicembre 2026)
 
@@ -663,7 +665,18 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 ## Dopo la seconda notte (31 dicembre 2026)
 
 - **Il piano dei sei DON!! di Franky contro Luffy ST10-002 non passa**: 53,8% senza, 51,6% con, −2,2 punti (−4,9 / +0,5) su 1.000 coppie col bot del 30 dicembre. Resta fuori dai bot e dallo sparring. Il Luffy della prova cala Robin quando funziona, ma non prepara la partita per arrivarci come farebbe una persona.
+  - **Cosa non dice quell'esito** (31 dicembre, 13:00 UTC): vale per la regola come è scritta in `giant-a`, contro un Luffy che non prepara la combo, e con un bot senza `recall`: Franky dimenticava le carte che Luffy cercava e mostrava, OP05-119 e EB05-033 comprese. Non è una prova contro l'idea. L'incrocio lo segue il laboratorio dei piani con l'utente (`laboratorio/ST10-002_OP18-021.md` sul suo ramo): qui non si apre altro, si passano i dati.
+  - **Come la vuole l'utente** (31 dicembre, 14:10 UTC): niente regola rigida. Franky deve guardare avanti e trovare da solo il modo migliore di tornare a 6; a 8 può restare con OP09-078. Prima gioca e assegna i DON!!, poi alla fine li restituisce. In `giant-a`, `giant-b` e `giant-c` quell'ordine non c'è: la forza `purse` spinge a restituire in qualsiasi momento del turno. Passato al laboratorio, con l'idea di scriverlo come suggerimento (`hints`) e non come obbligo: non provato.
+  - `nika.ts` rilegge partite già giocate e dice quando scende OP05-119, se EB05-033 funziona e a quanti DON!! Franky chiude ogni turno.
 - Il bot nuovo gioca nel mondo dalle 09:49 UTC: circa 49 partite di ladder all'ora contro 124 di prima (un giro per parte).
 - `bout.ts`: una parte può ricevere piani solo come suggerimento (`hints`), e dice da quale mossa hanno portato qualcosa di nuovo (`hinted`). `pilot.ts` con `HINT=1` li prova rigiocando solo da lì.
 - Unito il ramo `optcg-spritz`: `lethal.ts` più veloce, opzioni `branch` e `last` spente.
 - In corso: `PROVE-31-DICEMBRE.md`.
+
+## 1 gennaio 2027
+
+- **Vittoria sicura** (segnalata dall'utente guardando una ranked): un bot di Rocks aveva un attacco che nessuna mano poteva fermare, 9 DON!! sul Leader, e li ha divisi. Sono casi rari: circa una sconfitta su 60. Ora prima di pensare il bot controlla se c'è, e la gioca. Lo usano tutti i bot, ranked in corso comprese, lo sparring e i puzzle, per scelta dell'utente prima della fine della prova (`CHIUSURE.md`). Prova finita alle 17:07 UTC: chiude l'87,1% di quei turni contro l'85,8%, +1,3 (−0,7 / +3,3), **non dimostrata**; non fa danni e resta in uso.
+- **Counter sprecati**: in difesa il bot non spende più counter che non possono bastare o che non servono. Nei 18 casi noti quello di prima ne sprecava 16, adesso nessuno.
+- **I puzzle "Batti il bot"** erano rimasti senza le impostazioni del bot più forte: ora ci sono, e il bot pensa circa il doppio.
+- **Da provare**: "se non chiudo, al prossimo turno muoio?" (`CHIUSURE.md`, `finali.ts`), sulle dieci macchine a ranked finite.
+- Il giro di ranked è giocato metà dal bot di prima e metà da quello corretto: dice com'è andata, non misura la correzione.

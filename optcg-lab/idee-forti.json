@@ -1,0 +1,47 @@
+{
+ "OP09-042 OP18-021": [
+  [
+   {
+    "say": "Mr.4 e Miss Merry Christmas quando ci sono 7 DON!!, dopo gli attacchi",
+    "source": "utente",
+    "lean": {},
+    "save": {
+     "card": "OP18-051",
+     "don": 7,
+     "by": 20
+    },
+    "when": {
+     "leader": "OP09-042",
+     "foe": "OP18-021"
+    }
+   },
+   {
+    "say": "Mr.4 e Miss Merry Christmas quando ci sono 7 DON!!, dopo gli attacchi",
+    "source": "utente",
+    "when": {
+     "active": {
+      "min": 7
+     },
+     "canAttack": false,
+     "leader": "OP09-042",
+     "foe": "OP18-021"
+    },
+    "lean": {
+     "put:OP18-051": 20
+    }
+   },
+   {
+    "say": "Mr.4 e Miss Merry Christmas quando ci sono 7 DON!!, dopo gli attacchi",
+    "source": "utente",
+    "lean": {
+     "use:OP18-051": 20,
+     "drop:OP18-051": -6
+    },
+    "when": {
+     "leader": "OP09-042",
+     "foe": "OP18-021"
+    }
+   }
+  ]
+ ]
+}

@@ -10,12 +10,12 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | Leader diversi giocati | 108 |
 | Liste diverse | 166 |
 | Bot diversi per Leader, lista e modo di giocare | 166 |
-| Cervelli: reti / piloti | 4 / 6 |
-| Piani di incrocio dimostrati, dati ai bot | 6 |
+| Cervelli: reti / piloti | 12 / 8 |
+| Piani di incrocio dimostrati, dati ai bot | 7 |
 | Di questi, già arrivati online | 1 |
-| Piani in prova | 2 |
+| Piani in prova | 1 |
 | Piani buoni con la rete sola, da provare col bot forte | 1 |
-| Piani scartati dopo una prima conferma | 4 |
+| Piani scartati dopo una prima conferma | 5 |
 | Dieci mazzi principali: lati studiati / idee provate / arrivate alla conferma / buone | 90 / 859 / 71 / 0 |
 | Modi di giocare scritti: per i bot / da studio | 21 / 23 |
 
@@ -26,7 +26,15 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | W | di riserva | la rete di prima |
 | G | in uso | vince la sfida 100 contro 100 insieme al pilota nuovo: 53,2% (52,1-54,3); da sola 51,2% contro W (50,1-52,4) |
 | S2 | in uso, solo Spritz (b164) | G più 100 partite sue rigiudicate: +1,17 (-0,44/+2,77) su 2.400, +3,0 (-2,0/+8,0) su 200 col pianificatore; gli altri gialli +0,71 e restano con G |
+| D | scartata | G allenata sulle mosse che il bot forte ha misurato nella notte: 49,8% (48,0-51,6) su 1.600 partite nel bot nuovo contro lo stesso bot con G: non entra (`PROVE-31-DICEMBRE.md`) |
 | H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
+| ace-1 | in uso, solo Luffy & Ace (ST30-001) | G allenata 120 giri su un mazzo solo: 55,5% contro 47,2%, +8,25 (3,35-13,15) su 400 coppie col bot al massimo (`ACE.md`) |
+| rocks-1 | in uso nelle ranked, esame a metà | G allenata solo su OP17-039 (pesi `060e6377b7ead9ff`): +11,7 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| franky-1 | in uso nelle ranked, esame a metà | G allenata solo su OP18-021 (pesi `040352d876453933`): +8,3 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| teach-1 | in uso nelle ranked, esame a metà | G allenata solo su OP09-081 (pesi `3043126497a2cec8`): +41,8 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| mr0-1 | in uso nelle ranked, esame a metà | G allenata solo su ST38-001 (pesi `24de66d605198134`): +14,7 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| rp-1 | in uso nelle ranked, esame a metà | G allenata solo su ST10-002 (pesi `92c8cbc55c3e9c86`): +15,2 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| buggy-1 | in uso nelle ranked, esame a metà | G allenata solo su OP09-042 (pesi `664dea243433e829`): +6,0 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
 
 ## Piloti, cioè come il bot usa la rete per pensare
 
@@ -35,9 +43,11 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | vecchio bot del sito | termine di paragone | 8 modi di giocare il turno, 3 mondi: i bot vecchi della sfida |
 | sparring al massimo, senza sguardo lontano | sostituito | 16 modi, 4 mondi, due riprove: in uso fino al 30 dicembre 2026 |
 | sparring al massimo, 30 dicembre | sostituito | 16 modi, 4 mondi, giudica una posizione giocando avanti due turni (`turns=2`): 53,8% (51,6–55,9) contro quello di prima, 1.200 partite. In uso fino al 31 dicembre 2026 |
-| sparring al massimo | in uso | `forte.json`: come sopra, più prove per ogni modo di giocare il turno, ricorda le carte cercate, 16 mani possibili quando difende, dà più peso a quello che misura, va secondo in 18 incroci: **55,0% (53,0–57,0)** contro quello del 30 dicembre, 1.600 partite (`NOTTE2.md`); 2,07 volte il calcolo |
+| sparring al massimo, 31 dicembre | sostituito | `forte.json`: come sopra, più prove per ogni modo di giocare il turno, ricorda le carte cercate, 16 mani possibili quando difende, dà più peso a quello che misura, va secondo in 18 incroci: **55,0% (53,0–57,0)** contro quello del 30 dicembre, 1.600 partite (`NOTTE2.md`); 2,07 volte il calcolo. In uso fino al 1 gennaio 2027 |
+| sparring al massimo | in uso | `forte.json`: come sopra, più `win=48` (se nessuna mano possibile ferma l'attacco, chiude) e `neat=1` (non butta counter che non possono bastare o non servono). Messo in uso il 1 gennaio 2027 per scelta dell'utente, prima della prova. Esito: +1,3 punti di turni chiusi (−0,7 / +3,3), non dimostrato, nessun danno (`CHIUSURE.md`) |
 | pilota della sfida | vince, non ancora nel mondo | 53,2% con la rete G contro il vecchio bot del sito; 2,33 volte il calcolo dello sparring al massimo: un giro del mondo non starebbe in un'ora |
 | 128 modi | in prova | 400 partite contro lo sparring al massimo; va avanti da 52% |
+| chiudo adesso o sopravvivo e chiudo dopo | in prova | `end=3`, e con `kill=48,last=48`: a 1 vita o meno conta se il turno dopo si muore. Nel laboratorio 32 finali su 80 contro 26, non provato. Criterio in `CHIUSURE.md`, si gioca con `finali.ts` |
 
 ## Piani di incrocio
 
@@ -49,11 +59,12 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | OP17-058 | OP11-022 | big-058-022 | nei bot | +7,0 (1,3-12,7) |
 | OP09-001 | OP11-022 | big-001-022 | nei bot | +11,0 (2,6-19,4) al livello massimo |
 | ST10-002 | gli altri nove | robin-seven | nei bot | +0,42 (0,26-0,57) su nove incroci, +1,8 contro Franky OP18-021; 7.200 partite per parte, rete sola |
-| OP09-042 | OP18-021 | merry | in prova | +5,0 (1,8-8,2) con la rete sola e una lista; servono la prova F e 800 coppie col bot forte |
-| OP18-021 | ST10-002 | purse-a | in prova | restare a 6 DON!!: 800 coppie |
+| OP09-042 | OP18-021 | Merry Christmas (OP18-051), suggerimento | nei bot | +7,5 (4,8-10,1) su 482 coppie al livello massimo, +3,6 su tutte le 1.000; il bot è libero di non seguirlo (`idee-forti.json`) |
+| OP09-042 | OP18-021 | merry | in prova | +3,0 (±2,3) con la rete sola nelle liste da torneo, +5,0 con la lista di quattro copie; col bot forte, come suggerimento, 1.000 coppie in corso (`PROVE-31-DICEMBRE.md`) |
 | OP11-022 | tutti | take | da provare col bot forte | +2,8 con la rete sola; prova col bot forte non ancora prevista |
 | OP09-081 | ST21-001 | starve-big | scartato | -1,0 (-7,8/+5,8) al livello massimo |
 | OP11-022 | OP11-022 | starve-6 | scartato | +3,5 (-1,7/+8,7) al livello massimo: non dimostrato |
+| OP18-021 | ST10-002 | giant-a | scartato | chiudere a 6 DON!!, o a 8 con Gum-Gum Giant in mano: −2,2 (−4,9/+0,5) su 1.000 coppie col bot del 30 dicembre (`NOTTE.md`), che dimenticava le carte cercate e mostrate; l'incrocio lo segue il laboratorio dei piani |
 | ST10-002 | gli altri nove | robin-first | scartato | -1,8 (da -2,5 a -1,1) su 3.600 partite per parte: forzare Robin prima aiuta solo contro 7 DON!! |
 | OP18-079 | OP09-042 | big-079-042 | scartato | +0,5 (da -6,6 a +7,6); fuori per scelta dell'utente |
 

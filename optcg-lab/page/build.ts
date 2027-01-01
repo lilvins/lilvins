@@ -12,14 +12,16 @@ const { data, ...pack } = JSON.parse(readFileSync(join(dir, "scorer-model.json")
 const disk: Plugin = { name: "disk", setup(b) { b.onResolve({ filter: /^node:fs$/ }, () => ({ path: "fs", namespace: "disk" })); b.onLoad({ filter: /.*/, namespace: "disk" }, () => ({ contents: `export const readFileSync = () => ${JSON.stringify(field)};` })); } };
 const js = async (entry: string, define: Record<string, string>) => { const r = await build({ entryPoints: [join(at, entry)], bundle: true, format: "iife", platform: "browser", target: "es2022", write: false, minify: true, plugins: [disk], define: { "process.env.FIELD_FILE": "undefined", "process.env.LAB_HOME": '""', "process.env.STRICT": "undefined", ...define }, logLevel: "error" }); return r.outputFiles[0]!.text; };
 const forte = JSON.parse(readFileSync(join(here, "forte.json"), "utf8")), inside = { __FORTE__: JSON.stringify({ ...forte, ideas: forte.ideas ? JSON.parse(readFileSync(join(here, forte.ideas), "utf8")) : {} }) };
-const bot = await js("bot-worker.ts", inside), text = flag("text"), art: Record<string, string> = {}, ART = flag("art"), used = new Set(Object.entries(META).flatMap(([l, m]) => [l, ...m.pool, ...Object.keys(m.list)]).concat(Object.values(FIXED).flatMap((l) => Object.keys(l))));
+const bot = await js("bot-worker.ts", inside), text = flag("text"), art: Record<string, string> = {}, ART = flag("art"), used = new Set(Object.entries(META).flatMap(([l, m]) => [l, ...m.pool, ...Object.keys(m.list)]).concat(Object.entries(FIXED).flatMap(([l, x]) => (l in META ? Object.keys(x) : []))));
 /** The cards the referee wrote tests for: META's, and every card a group of tests is named after. */
 const tried = [...new Set([...used, ...readdirSync(join(here, "arbitro")).filter((f) => f.endsWith(".test.ts")).flatMap((f) => [...readFileSync(join(here, "arbitro", f), "utf8").matchAll(/describe\("((?:OP|EB|ST|PRB)\d\d-\d{3}|P-\d{3})\b/g)].map((m) => m[1]!))])].sort();
 if (ART) for (const f of readdirSync(ART)) { const e = extname(f), k = basename(f, e).toUpperCase(); if (online || used.has(k)) art[k] = `data:image/${e === ".jpg" ? "jpeg" : e.slice(1)};base64,${readFileSync(join(ART, f)).toString("base64")}`; }
 const printed = text ? Object.fromEntries(Object.entries(JSON.parse(readFileSync(text, "utf8")).cards as Record<string, any>).map(([k, v]) => [k, { effect: v.effect ?? "", trigger: v.trigger ?? "" }])) : null;
 // Online the pictures go beside the page, about 400 KB a file. Cards played in the same lists share a file, so that a match asks for few of them.
 const MOST = 4_000_000, bags: Record<string, string>[] = [];
-if (online && ART) {
+/** --art-index=art.json: the pictures are already online, in these parts; only which card is in which part is written in the page. */
+const INDEX = flag("art-index"); if (online && INDEX) bags.push(...(JSON.parse(readFileSync(INDEX, "utf8")) as string[]).map((x) => Object.fromEntries(x.split(" ").map((k) => [k, ""]))));
+else if (online && ART) {
   const lists = Object.entries(JSON.parse(field) as Record<string, [number, Record<string, number>][]>).flatMap(([l, x]) => [l, ...x.flatMap(([, d]) => Object.keys(d))]), line = [...new Set([...used, ...lists, ...Object.keys(art).sort()])].filter((k) => art[k]); let size = Infinity;
   for (const k of line) { const v = art[k]!; if ((size += v.length) > 400_000) { bags.push({}); size = v.length; } bags.at(-1)![k] = v; delete art[k]; }
   mkdirSync(join(dirname(out), "art"), { recursive: true }); bags.forEach((b, i) => writeFileSync(join(dirname(out), `art/${i}.json`), JSON.stringify(b))); writeFileSync(join(dirname(out), "art.json"), JSON.stringify(bags.map((b) => Object.keys(b).join(" "))));
