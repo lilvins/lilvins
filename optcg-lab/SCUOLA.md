@@ -63,3 +63,10 @@ Rete sola, prime due tappe (il bot al massimo viene con l'esame). Fra parentesi 
 
 ### Esami col bot più forte
 Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci: Mr. 0 `esame-mr0-858d1ae2`, Franky `esame-franky-da1e877d`. Si contano una volta sola, a parti tutte arrivate. Rocks `esame-rocks-45088d89`, tirato alle 07:14 UTC, sempre dopo il setaccio. Buggy `esame-buggy-b3ad4223`, tirato alle 07:28 UTC, dopo il setaccio. Luffy RP `esame-rp-b344227c`, tirato alle 07:33 UTC, dopo il setaccio. Teach `esame-teach-2ae9d439`, tirato alle 08:50 UTC, dopo il setaccio.
+
+| Mazzo | Coppie | Rete nuova contro G | Differenza (95%) | Esito |
+|---|---|---|---|---|
+| Rocks OP17-039 | 400, errori 0 | 61,2% contro 59,0% | **+2,25** [−2,87, +7,37] | entra (sopra +1), **non dimostrata** |
+
+- **Rocks**, contato il 1 gennaio alle 22:15 UTC: col pianificatore il vantaggio cala da +11,7 (rete sola) a +2. Gli incontri presi uno per uno sono troppo pochi per dire qualcosa: contro Buggy −10 ± 14, contro Luffy RP +10 ± 14. I bot di Rocks giocano già con `rocks-1`, e resta.
+
