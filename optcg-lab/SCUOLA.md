@@ -26,6 +26,7 @@ Chi non passa il setaccio tiene G, senza altri tentativi per ora.
 - Dopo gli esami: ogni mazzo con la sua lista e la sua rete migliore, almeno 400 partite col bot più forte contro lo stesso campo, avversari con la loro rete migliore, metà da primo.
 - Accanto, sempre, i risultati veri delle coppe di OP18 (`cups-op18.json`), pesati con lo stesso campo. Dove il bot e le coppe non vanno d'accordo di oltre 5 punti si va a vedere perché, prima di fidarsi di uno dei due.
 - Con 400 partite l'errore è circa 5 punti: due mazzi più vicini di così restano pari.
+- **Aggiunto il 1 gennaio alle 08:55 UTC, prima di ogni esito d'esame: serve un secondo giro di allenamento prima del confronto.** Le reti nuove hanno imparato contro G, e G non sa giocare Teach né difendersi da lui: il Luffy di G cala le sue carte sotto l'annullamento, dieci costo compreso (lettura di piani-2, 6 partite). Un confronto fatto così premierebbe chi sfrutta quegli errori. Nel secondo giro ogni mazzo che ha passato l'esame riparte dalla sua rete e si allena contro le reti nuove degli altri; stesso criterio, pesi di partenza come rete da battere.
 
 ## Limiti detti prima
 - Gli avversari in allenamento sono G e D: la rete può imparare a battere loro. Per questo chi passa il setaccio si prova anche contro la rete W, mai incontrata (1.200 coppie, non decide).
