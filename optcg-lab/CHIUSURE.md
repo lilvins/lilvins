@@ -144,3 +144,10 @@ Nel laboratorio `end=3` aveva dato 32 finali vinti su 80 contro 26, +7,5 ±7,54:
 - Entra il modo che vince di più, se è almeno un punto sopra al bot com'è.
 - "Provato" si scrive solo se l'intervallo è tutto sopra zero; i confronti sono due, quindi intervallo al 97,5%.
 - Se nessuno dei due arriva a un punto resta spento, e si scrive.
+
+Come si gioca, deciso prima di vedere un risultato (1 gennaio, 17:20 UTC):
+
+- I finali sono in `misure/finali/casi.jsonl`, seme `finali-quote-2`, presi fra le prime 2.900 partite finite. Fuori i tre usati per cercare errori nel programma.
+- Chi gioca un finale con Buggy usa la rete G: `buggy-1` non è su tutte le macchine. Vale per tutti e tre i modi.
+- 16 parti da 50, `finali.sh PARTE`. Cominciano le macchine che hanno finito le ranked, senza aspettare le altre.
+- Nessuno guarda chi vince prima che ci siano tutte le parti. Poi un conto solo: `python3 finali.py misure/finali/ris-*.jsonl`.
