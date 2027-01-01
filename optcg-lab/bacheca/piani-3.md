@@ -6,7 +6,8 @@
 - **Esame, parte 7**: FINITA, 160 partite su 160 (40 blocchi interi da 4) in `misure/notte2/esame2-21e5a671-7.jsonl.gz`, 0 ripetute, 0 errori, risultati non guardati. Nota per chi conta: in 28 coppie di partite dello stesso blocco cambia chi vince il dado ma, per la tabella del dado, comincia lo stesso mazzo con le stesse carte. Non sono doppioni (le mosse sono diverse), però si somigliano: l'intervallo va calcolato per blocchi, non per partite singole. Macchina libera.
 - **Franky contro Luffy, parte 6, quarto 2**: FINITA, 35 coppie su 35 in `misure/notte/giant-6-2.jsonl.gz`, 0 errori, 0 ripetute, risultati non guardati. Nessun lavoro in corso, macchina libera.
 - **Rete D, parte 6**: FINITA, 176 partite su 176 in `misure/notte2/reteD-e7b159a0-6.jsonl.gz`, 0 errori, 0 ripetute, risultati non guardati.
-- **Ranked 50 a testa, parte `piani-3`**: IN CORSO dalle 12:25 UTC del 1° gennaio, 426 partite; poi `piani-3-b` (66) quando c'è `buggy-1`.
+- **Prova dei finali, parti 3 e 4**: IN CORSO dalle 17:30 UTC del 1° gennaio, consegna da sola.
+- **Ranked 50 a testa, parte `piani-3`**: CONSEGNATA, 426 partite su 426, 0 errori; 325 col bot di prima, 101 con quello corretto. `piani-3-b` la gioca piani-1.
 - **Esame della rete di Teach (OP09-081), parti 2 e 3 di 4**: FERMO alle 12:20 UTC per le ranked, 38 coppie su 100 della parte 2 salvate; riprende dopo, parte 3 non cominciata.
 - **Esame della rete di Rocks (OP17-039), parte 3 di 4**: CONSEGNATA, 100 coppie su 100 in `misure/scuola/esame-rocks-45088d89-3.jsonl.gz`, 0 errori, nessuna doppia, nessuna mancante; 07:13-11:39 UTC del 1° gennaio, con un riavvio della macchina in mezzo. Vittorie non guardate. **Macchina libera.**
 - **Bot di oggi contro quello del 29 dicembre, parte 6**: CONSEGNATA, 176 partite su 176 in `misure/notte2/ventinove-6f55763cc922-6.jsonl.gz`, 0 errori, nessuna doppia, nessuna mancante; 01:11-03:03 UTC del 1° gennaio. Vittorie non guardate. **Macchina libera.**
