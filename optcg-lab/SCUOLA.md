@@ -11,6 +11,7 @@ Le sei reti servono anche a un confronto onesto fra questi sei mazzi: oggi un ma
 - Avversari pesati come il campo di oggi, arrotondato: Rocks, Buggy e Franky 4, Luffy rosso/viola 3, Gunko, Robin, Enel viola, Luffy rosso/verde, Luffy & Ace e Mr. 0 2, Spandam, Law, Enel giallo e Teach 1. Mai contro lo stesso Leader.
 - Liste in `misure/scuola/liste.json`: 45 volte su 100 la lista dell'esame, 35 le altre meglio piazzate di novembre e dicembre, 20 quelle di prima.
 - **Una lista sola per mazzo in tutte le prove**, scelta adesso: l'ultimo piazzamento importante, oppure la lista già indicata dall'utente (Franky, Buggy, Luffy & Ace).
+- **Aggiunto alle 03:05 UTC, prima di ogni risultato: anche Rocks OP17-039**, lo stesso metodo e lo stesso criterio. È il Leader più iscritto nelle coppe e nel confronto fra i mazzi deve essere giocato bene anche lui. Lista: 1ª alla coppa online #153 del 23 dicembre (`misure/scuola/liste-OP17-039.json`). Gli esami diventano sei.
 
 ## Criterio, per ogni mazzo (lo stesso di `ACE.md`)
 Coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una volta il mazzo ha la rete nuova, una volta G.
@@ -18,6 +19,7 @@ Coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una
 2. **Setaccio**: 3.000 coppie nuove, sola rete. Passa solo se tutto l'intervallo sta sopra zero.
 3. **Esame col bot più forte** dai due lati: 400 coppie nuove, seme tirato al momento, contate una volta sola. Entra da +1 punto in su; è dimostrata solo se tutto l'intervallo sta sopra zero. Sono cinque esami: per dire che il metodo funziona in generale si guarda la media dei cinque, non il migliore.
 4. La rete nuova si dà solo a chi gioca quel Leader.
+L'esame si gioca con `scuola-esame.sh LEADER P N SEME`, stesse liste e stesso campo dell'allenamento.
 Chi non passa il setaccio tiene G, senza altri tentativi per ora.
 
 ## Confronto fra i sei mazzi
