@@ -94,10 +94,21 @@ Segnalata dall'utente su una ranked: `1998772_e06504`, turno 14, Rocks (b55) con
 
 **Causa.** La rete dà l'82% al DON!! sul Personaggio. Il pianificatore non la corregge, perché nelle prove che immagina chi difende è la rete, che si difende male: le due strade gli sembrano uguali. Il conto di `lethal.ts` vede la vittoria al 100% contro ogni mano, ma è spento (`kill=0`) da quando le prove qui sopra non hanno mostrato un guadagno. Quelle prove guardavano le chiusure **possibili** (dal 5-10% delle mani in su), non quelle **sicure**.
 
-**Correzione** (`win=48` in `plan.ts`, per ora in `in-attesa/vittoria-sicura.patch`, perché il giro di ranked in corso non può cambiare codice). Prima di ogni altra cosa, nel proprio turno: c'è una linea che batte la difesa migliore di almeno il 97% di 48 mani possibili, e che vince anche giocata sul motore? Se sì si gioca. Bastano le prime 4 mani per scartare quasi tutti i turni, quindi costa poco. Il bot vede solo quello che vedrebbe un giocatore.
+**Correzione** (`win=48` in `plan.ts`). Prima di ogni altra cosa, nel proprio turno: c'è una linea che batte la difesa migliore di almeno il 97% di 48 mani possibili, e che vince anche giocata sul motore? Se sì si gioca. Bastano le prime 4 mani per scartare quasi tutti i turni, quindi costa poco. Il bot vede solo quello che vedrebbe un giocatore.
 
 **Prova, scritta prima di vedere i risultati.** `chiusure-mancate.ts` cerca nelle partite già giocate col bot più forte i turni in cui il conto dice vittoria sicura. Ognuno si rigioca dal primo momento in cui lo dice, stesse carte nascoste, dal bot di oggi e da quello corretto, contro il bot più forte che difende, con 3 semi diversi.
 - **Entra se** il bot corretto chiude più turni di oggi, con l'intervallo al 95% (a partite intere) tutto sopra lo zero, **e** quando la regola scatta il turno si chiude almeno 95 volte su 100.
 - Si riportano anche i turni in cui oggi chiudeva e corretto no.
 - Precisazione, prima di giocare (1 gennaio, 14:30 UTC): **decidono i turni di tutti**, di chi poi ha vinto e di chi ha perso, in 300 partite del giro `quote-2`, un seme a testa. Cercare solo fra chi ha perso sceglierebbe proprio i casi in cui oggi sbaglia. I turni di chi ha perso, in tutte le partite, con 3 semi, servono solo a stimare quante partite si recuperano.
 - Nota (1 gennaio, 15:00 UTC), nessun risultato ancora guardato: la rete nuova di Buggy non è su questa macchina e la prova si era fermata lì. Nei turni in cui gioca un Buggy con quella rete, al suo posto gioca G, uguale per tutti e due i bot.
+
+**In uso dal 1 gennaio 2027, 16:10 UTC, per decisione dell'utente, prima che la prova qui sopra finisse** ("è ovvio che la devi mettere, aggiorna tutto"). Vale per tutti i bot, lo sparring, i puzzle e le ranked ancora da giocare del giro `quote-2`. La prova va avanti lo stesso e il risultato si scrive qui comunque; se dicesse che fa danni si toglie.
+- Il giro `quote-2` è quindi giocato da due bot: `stamp-prima.json` quello di prima, `stamp.json` quello corretto. Nei file dei risultati una riga con la firma dice da dove comincia il secondo. Ogni partita ha lo stesso bot da tutte e due le parti.
+- `certa-test.ts`: rimescolate le carte che il bot non vede, la mossa non cambia.
+
+# I counter che non cambiano niente (1 gennaio 2027)
+
+`neat=1` in `plan.ts`: mai spendere un counter con l'attacco già fermato, o quando nemmeno tutta la mano basta (`absurd.ts`, tipi `spare` e `hopeless`). Al suo posto la risposta migliore della rete fra quelle che restano. In uso dallo stesso momento, per la stessa decisione.
+- Sui 18 casi noti del giro del 31 dicembre il bot di prima ne rispende 16, quello corretto 0.
+- Prezzo già misurato di quei counter: 2 partite salvate tenendo la carta, 0 perse, su 18.
+- Controllo, scritto prima di giocarlo: a giro finito si raccolgono i casi con `conta-assurde.ts` nelle partite giocate dal bot di prima e ognuno si gioca fino in fondo dal momento del counter, stesse carte nascoste, coi due bot, 2 semi a testa. Si toglie se vince meno di prima, o se il limite basso dell'intervallo al 95% sta sotto -3 punti.

@@ -5,12 +5,14 @@ import { Rng, imagine, knowledge, listWeights, type HandGuess, recallOf } from "
 import type { Score } from "./net-core.js"; import { DEFAULTS, follow, offers, pick, swing, think, type Mind, type SearchOptions } from "./search.js";
 import type { Player } from "./net-core.js";
 import { cardRegistry } from "@one-piece-sim/cards";
-import { Belief, enough, front, look, March, Probe, ready, resist, solve, type Line } from "./lethal.js";
+import { absurd } from "./absurd.js"; import { Belief, enough, front, look, March, Probe, ready, resist, solve, type Line } from "./lethal.js";
 
 export interface PlanOptions extends SearchOptions {
   /** ways drawn by chance from the network's odds, beyond its favourite one after each of the likeliest first moves */ ways: number;
   /** further imagined positions for the better half, then for the best quarter */ second: number; third: number;
   /** hands to work out a win this turn against (lethal.ts); 0 = never look for one */ kill: number; /** a win this likely is played without asking the network */ force: number;
+  /** before anything else in my turn, hands to check a win this turn against: if one line beats nearly all of them (`CERTAIN`) against the best defence, and wins on the engine too, it is played. The first 4 hands are enough to drop nearly every turn, so it costs little. 0 = off */ win: number;
+  /** never spend a counter that changes nothing: the attack is already stopped, or the whole hand could not stop it. The best other answer is given instead. 0 = off */ neat: number;
   /** near the end of the game, 0 = off. When one of the two is on `END` Life or fewer the plans are judged in this many times the positions, the network's favourite is never played unasked, and a plan after which the opponent's best attacks get through the hand (`resist`) is worth `GRIM` of its forecast */ end: number; /** 1: in an imagined position a plan does not end the turn if the hand is not the one it was made with; without it a search is judged as if what it finds were never used */ fresh: number; /** turns those choices are played on for; 99 = to the end of the match, no forecast */ far: number;
   /** with `kill`: the answers to my own effects are tried too, up to this many ways a card, and a win is also looked for while an effect waits for an answer. 0 = the network answers them, as it always did */ branch: number;
   /** with `kill`: the line that tries to win now and the best other way are both played to the end of the match in this many new positions, and the one that wins more is played. The forecast at the end of my turn is too hopeful for a side that is about to lose. 0 = off */ last: number;
@@ -26,8 +28,8 @@ export interface PlanOptions extends SearchOptions {
   /** how many of the plans known for this match (`hint` of the mind) add a way to play this turn, the one each of them would play: suggestions, judged like all the others. 0 = none */ hints: number;
   /** 1: the forecast is asked with the DON!! given to the cards of the player whose turn is over taken back, rested, as they will be anyway: they no longer add power, but the network likes to see them there. 0 = as the table stands */ calm: number;
 }
-export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, branch: 0, last: 0, end: 0, fresh: 0, far: 3, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0, hints: 0 };
-const END = 1, GRIM = 0.25;
+export const PLAN: PlanOptions = { ...DEFAULTS, beta: 40, floor: 0.03, sure: 0.97, moves: 4, worlds: 3, ways: 8, second: 2, third: 4, kill: 0, force: 2, win: 0, neat: 0, branch: 0, last: 0, end: 0, fresh: 0, far: 3, effect: 0, late: 0, proof: 0, carry: 0, open: 0, grow: 0, gworlds: 0, gturns: 0, gmore: 0, gbeta: 0, look: 0, calm: 0, hints: 0 };
+const END = 1, GRIM = 0.25, CERTAIN = 0.97, WASTE = new Set(["hopeless", "spare"]);
 type List = Record<string, number>;
 /** A choice of the player in a way to play the turn: what the table looked like, which option was taken, and how much the player likes it. */
 interface Point { seen: string; key: string; like: number; /** the hand it was made with */ hand?: string }
@@ -35,7 +37,7 @@ const handOf = (s: GameState, me: PlayerId): string => s.players[me].hand.map((c
 interface Way { points: Point[]; v: number[]; first: number; /** a cheap card tried first */ start?: string; /** from a suggestion no other way matched */ hint?: true; /** the line that tries to end the game now */ kill?: { first: number; line: Line; before: boolean; say?: string[]; /** its first move, when that is a card or an answer */ open?: LegalAction } }
 /** A way to win this turn: the first move, the answers to the effects it opens, then the attacks. */
 interface Try { action: LegalAction; before: boolean; line: Line; say?: string[] }
-export const planned = { searches: 0, followed: 0, changed: 0, runs: 0, kills: 0, strikes: 0, effects: 0, turned: 0, kept: 0, carried: 0, opened: 0, dealt: 0, grown: 0, bred: 0, /** ways from suggestions, and those played */ hinted: 0, took: 0, again: 0, /** lines weighed to the end of the match, and choices that changed */ judged: 0, overruled: 0, /** second looks, changes they undid, their milliseconds */ looked: 0, undone: 0, lookms: 0, /** ends of a turn in which the hand was weighed against the next attacks, and those it does not live through */ grim: 0, dead: 0, /** ends of a turn a plan no longer decided */ fresh: 0, /** choices near the end made by playing on to my next turn */ last: 0 };
+export const planned = { searches: 0, followed: 0, changed: 0, runs: 0, kills: 0, strikes: 0, /** wins that no hand could stop, played at once */ certain: 0, /** useless counters not spent */ sober: 0, effects: 0, turned: 0, kept: 0, carried: 0, opened: 0, dealt: 0, grown: 0, bred: 0, /** ways from suggestions, and those played */ hinted: 0, took: 0, again: 0, /** lines weighed to the end of the match, and choices that changed */ judged: 0, overruled: 0, /** second looks, changes they undid, their milliseconds */ looked: 0, undone: 0, lookms: 0, /** ends of a turn in which the hand was weighed against the next attacks, and those it does not live through */ grim: 0, dead: 0, /** ends of a turn a plan no longer decided */ fresh: 0, /** choices near the end made by playing on to my next turn */ last: 0 };
 const bare = (a: LegalAction) => a.actionId.slice(a.actionId.indexOf(":") + 1), step = (s: GameState, a: LegalAction) => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
 /** An option, by name: the same card in the same place. A card in a deck or in Life goes by what the option says about it, which is all the player knows. */
 function keyOf(s: GameState, a: LegalAction): string {
@@ -152,8 +154,22 @@ export class Planner {
     }
     const b = left[0]; return b && b.of ? { first: b.first, line: b.line, before: b.before, ...(b.say ? { say: b.say } : {}), p: b.won / b.of } : undefined;
   }
+  /** The network's best answer among those that do not throw a counter away. */
+  private async sober(s: GameState, legal: LegalAction[], a: LegalAction): Promise<LegalAction> {
+    const me = s.activePlayer, { d, off } = offers(s, this.net, this.own), fine = off.filter((x) => !absurd(s, me, legal, x)); if (!d || !fine.length) return a;
+    const r = await this.odds(s, me, d, off); planned.sober++; return fine.reduce((x, y) => (r.probs[off.indexOf(y)]! > r.probs[off.indexOf(x)]! ? y : x));
+  }
+  /** A win this turn whatever the opponent holds: its first move, and the DON!! it gives are then given one after the other. Looked for again after every answer. */
+  private async certain(s: GameState, seed: string, guess: HandGuess | undefined, legal: LegalAction[], viewer: PlayerId, d: any, off: LegalAction[]): Promise<LegalAction | undefined> {
+    if (!enough(front(s, viewer, off), 1)) return; if (this.opt.hand && !guess) { const r = await this.net.score(d); if (r.feat) guess = this.net.hands?.guess(r.feat); }
+    const deal = this.deals(s, viewer, legal, `${seed}/win`, guess), zs: { z: GameState; list: List }[] = [], more = (n: number) => { for (let i = 0; i < n; i++) { const x = deal(); if (x) zs.push(x); } return Belief.from(zs.map((x) => x.z), viewer); }, few = more(4); if (!zs.length) return;
+    const first = (await this.strikes(zs[0]!.z, viewer, zs[0]!.list, few, d, off)).filter((t) => t.line.p === 1); if (!first.length) return;
+    const b = more(this.opt.win - 4), tries = (await this.strikes(zs[0]!.z, viewer, zs[0]!.list, b, d, off)).filter((t) => t.line.p >= CERTAIN); if (!tries.length) return;
+    const hit = await this.prove(tries, off, viewer, () => deal(), 24); if (!hit || hit.p < CERTAIN) return; planned.certain++; this.plan = []; this.left = undefined;
+    const a = off[hit.first]!; if (!hit.before && a.type === "attach-don") { const on = new March(hit.line); on.next(off, viewer); this.march = { on, turn: s.turn }; } return a;
+  }
   async choose(s: GameState, seed: string, guess?: HandGuess, legal: LegalAction[] = getLegalActions(s, s.activePlayer)): Promise<LegalAction> {
-    const a = await this.first(s, seed, guess, legal); if (!this.opt.effect || !s.pendingEffect || s.turnPlayerId !== s.activePlayer || s.phase === "mulligan") return a;
+    let a = await this.first(s, seed, guess, legal); if (this.opt.neat && s.turnPlayerId !== s.activePlayer && WASTE.has(absurd(s, s.activePlayer, legal, a) ?? "")) a = await this.sober(s, legal, a); if (!this.opt.effect || !s.pendingEffect || s.turnPlayerId !== s.activePlayer || s.phase === "mulligan") return a;
     const b = await this.weigh(s, seed, a, guess, legal).catch(() => a); if (b !== a) { this.plan = []; planned.turned++; } return b;
   }
   /** An option of an effect against the others, three turns ahead: the best other one is chosen in some imagined positions and has to be better by 2 points of win chance in new ones. */
@@ -182,6 +198,7 @@ export class Planner {
     }
     const { d, off } = offers(s, this.net, this.own); if (!d) return off[0]!;
     if (this.march) { const m = this.march, a = m.turn === s.turn && s.phase === "main" && !s.pendingEffect ? m.on.next(off, viewer) : undefined; if (a?.type !== "attach-don") this.march = undefined; if (a) return a; }
+    if (o.win > 0 && s.phase === "main" && !s.pendingEffect && !s.activeAttack) { const a = await this.certain(s, seed, guess, legal, viewer, d, off).catch(() => undefined); if (a) return a; }
     // With `branch`, a plan is not followed blindly through an effect whose answer may open a win: it is weighed again, beside the plan.
     const opens = o.kill > 0 && o.branch > 0 && s.phase === "main" && !!s.pendingEffect && !s.activeAttack && off.length > 1 && this.leads(s, viewer, s.turn).some((x) => enough(front(x.s, viewer, getLegalActions(x.s, viewer))));
     if (opens && this.plan.length) { this.left = { points: this.plan, turn: s.turn }; this.plan = []; }
