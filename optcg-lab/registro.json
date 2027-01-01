@@ -17,8 +17,8 @@
   },
   {
    "nome": "D",
-   "stato": "in prova",
-   "nota": "G allenata sulle mosse che il bot forte ha misurato nella notte: 1.600 partite nel bot nuovo contro lo stesso bot con G (`PROVE-31-DICEMBRE.md`)"
+   "stato": "scartata",
+   "nota": "G allenata sulle mosse che il bot forte ha misurato nella notte: 49,8% (48,0-51,6) su 1.600 partite nel bot nuovo contro lo stesso bot con G: non entra (`PROVE-31-DICEMBRE.md`)"
   },
   {
    "nome": "H",
