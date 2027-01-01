@@ -686,10 +686,11 @@ def event(what, a, opt, now):
     if what == "play":
         import queue, threading
         part, out = a[0], a[1]; mark = stamp("--net" in a); jobs = [json.loads(l) for l in open(part)]; [x.update(net=own_net(x)) for j in jobs for x in (j["a"], j["b"]) if x.get("net")]; done = [json.loads(l) for l in open(out)] if os.path.exists(out) else []
-        assert not done or done[0] == mark, "these results were played with other rules, code or network: start a new file"
-        ok = [x for x in done[1:] if "error" not in x]; have = {x["id"] for x in ok}; todo = queue.SimpleQueue(); [todo.put(j) for j in jobs if j["id"] not in have]; left = todo.qsize(); print(len(have), "already played,", left, "to go", flush=True)
+        # A bot corrected while a round is played goes on with the same file: what was played before stays, under its own line, if that bot is among those of stamp-prima.json beside the part
+        old = os.path.dirname(os.path.abspath(part)) + "/stamp-prima.json"; fine = [mark] + (load(old) if os.path.exists(old) else []); heads = [x for x in done if "id" not in x]; assert not done or done[0] in heads and all(x in fine for x in heads), "these results were played with other rules, code or network: start a new file"
+        ok = [x for x in done if "error" not in x] + ([mark] if not heads or heads[-1] != mark else []); have = {x["id"] for x in ok if "id" in x}; todo = queue.SimpleQueue(); [todo.put(j) for j in jobs if j["id"] not in have]; left = todo.qsize(); print(len(have), "already played,", left, "to go", flush=True)
         with open(out, "w") as f:
-            f.write("".join(dump(x) + "\n" for x in [mark] + ok)); f.flush(); lock = threading.Lock(); t0 = time.time(); count = [0, 0]; B = Bench()
+            f.write("".join(dump(x) + "\n" for x in ok)); f.flush(); lock = threading.Lock(); t0 = time.time(); count = [0, 0]; B = Bench()
             def go(w):
                 out_ = 0
                 while True:
