@@ -1,5 +1,4 @@
 # notte-4 (solo calcolo)
-- 128 modi 4/7: 48 righe, 0 errori, 53 min; scored a 1490243, b 218102 (solo dopo la ripresa a PAR=2).
 - sei DON!! 4/7: fermata perché superata, 20 righe su 114 tenute, da non contare.
 - Guarda lontano 4/7 (`turns=3`, `2`, `5`; rete G): `misure/notte/lontano-{3,2,5}-4.jsonl.gz`, 48 righe ciascuno, errori 0.
 - Spritz, giudice 4/7 (`school.ts` di `d379fa2`, rete G): `misure/spritz/judge-4.jsonl.gz`, 569 righe, 12 partite su 12, errori 0.
@@ -18,3 +17,4 @@
 - Scuola di Franky (OP18-021), finita 06:46 UTC: `misure/scuola/OP18-021.txt`, 120 giri, scelta e setaccio, 3 h 46 min. Pesi in `.work/scuola/OP18-021` su notte-4.
 - Esame di Franky, parte 0/4 (parziale, 11:08 UTC): `misure/scuola/esame-franky-da1e877d-0.jsonl.gz`, 83 coppie su 100, fine verso le 12. La parte 1 la gioca la principale. Non contate.
 - Esame di Franky, parte 0/4 (11:56 UTC): `misure/scuola/esame-franky-da1e877d-0.jsonl.gz`, 100 coppie su 100, 0 errori. Non contate.
+- Ranked quote-2, notte-4 (finita 16:03 UTC): 255 su 255, 0 errori. notte-4-b aspetta nets/buggy-1 sul sito; macchina libera, esame Mr. 0 parte 2 sospeso.
