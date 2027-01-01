@@ -22,7 +22,7 @@
         },
         {
           "title": "Il bot nuovo",
-          "text": "Batte quello del 30 dicembre il 55,0% delle volte (fra 53,0 e 57,0) su 1.600 partite mai viste. Prova di più ogni turno, ricorda le carte cercate, para pensando a più mani possibili e sceglie di andare secondo in 18 incroci. Pensa circa il doppio."
+          "text": "Batte quello del 29 dicembre il 57,9% delle volte (fra 56,0 e 59,8) e quello del 30 il 55,0% (fra 53,0 e 57,0), ogni volta su 1.600 partite mai viste. Prova di più ogni turno, ricorda le carte cercate, para pensando a più mani possibili e sceglie di andare secondo in 18 incroci. Pensa circa il doppio."
         },
         {
           "title": "Luffy & Ace",
@@ -86,12 +86,16 @@
       "name": "In corso",
       "jobs": [
         {
+          "title": "Una rete per mazzo",
+          "text": "Lo stesso allenamento che ha fatto salire Luffy & Ace, adesso su Teach nero, Mr. 0, Luffy Rosso/Viola, Franky, Buggy e Rocks. Ogni rete entra solo se fa vincere di più il bot al massimo, e solo per chi gioca quel mazzo."
+        },
+        {
           "title": "Piani",
           "text": "Luffy contro Franky: nella pagina Piani ci sono dieci partite col piano nuovo, da guardare insieme dalla prima. Mano di partenza con Nami e Giuro, combo di Nika e Robin nell'ordine giusto."
         },
         {
           "title": "Training arc di Spritz",
-          "text": "100 partite, 50 contro Rocks e 50 contro Franky, in diretta nella pagina Training arc. Per ogni sconfitta si cerca una linea che vinceva."
+          "text": "Finite le 100 partite: 61 vinte, e le 39 sconfitte sono tutte analizzate. Provata una lista nuova su 1.200 partite: 71,8% contro 70,7%, troppo poco per cambiarla. Ora si prova l'ordine del turno: prima pesca, poi attacca, poi cala. In più, Buggy impara a tenere dritti i pezzi grossi contro Enel Giallo."
         },
         {
           "title": "Lista di Franky",
