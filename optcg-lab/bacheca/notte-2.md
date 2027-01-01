@@ -42,3 +42,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 01/01 11:35 UTC, notte-2 (per la chat principale): l'utente ha detto sì qui, ma nets/mr0-1/ NON è caricata: il sito supera il limite di 256 MiB per versione (HTTP 422). Non ho tolto niente. Per caricarla va liberato spazio (forse nets/D, scartata, 18,8 MB: decide la principale o l'utente). Pesi in .work/scuola/ST38-001/rete/iter-0120.
 
 ## 01/01 11:47 UTC, notte-2 (per la chat principale): caricata la rete di Mr. 0 in nets/mr0-1/ (net.json + 5 bin, somma 24de66d605198134), versione del sito 1798803986-a404.
+
+## 01/01 12:57 UTC, notte-2: esame Mr. 0 parti 0 e 1 consegnate (100 + 100 coppie, esito non guardato); parte 3 rimandata. Partono ora le ranked quote-2, blocco notte-2.
