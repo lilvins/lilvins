@@ -675,7 +675,7 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 
 ## 1 gennaio 2027
 
-- **Vittoria sicura** (segnalata dall'utente guardando una ranked): un bot di Rocks aveva un attacco che nessuna mano poteva fermare, 9 DON!! sul Leader, e li ha divisi. Su 1.790 partite, in 109 chi ha perso aveva avuto un turno così: circa una sconfitta su 16. Ora prima di pensare il bot controlla se c'è, e la gioca. Lo usano tutti i bot, ranked in corso comprese, lo sparring e i puzzle, per scelta dell'utente prima della fine della prova (`CHIUSURE.md`).
+- **Vittoria sicura** (segnalata dall'utente guardando una ranked): un bot di Rocks aveva un attacco che nessuna mano poteva fermare, 9 DON!! sul Leader, e li ha divisi. Sono casi rari: circa una sconfitta su 60. Ora prima di pensare il bot controlla se c'è, e la gioca. Lo usano tutti i bot, ranked in corso comprese, lo sparring e i puzzle, per scelta dell'utente prima della fine della prova (`CHIUSURE.md`). Prova finita alle 17:07 UTC: chiude l'87,1% di quei turni contro l'85,8%, +1,3 (−0,7 / +3,3), **non dimostrata**; non fa danni e resta in uso.
 - **Counter sprecati**: in difesa il bot non spende più counter che non possono bastare o che non servono. Nei 18 casi noti quello di prima ne sprecava 16, adesso nessuno.
 - **I puzzle "Batti il bot"** erano rimasti senza le impostazioni del bot più forte: ora ci sono, e il bot pensa circa il doppio.
 - **Da provare**: "se non chiudo, al prossimo turno muoio?" (`CHIUSURE.md`, `finali.ts`), sulle dieci macchine a ranked finite.
