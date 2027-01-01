@@ -33,7 +33,7 @@
   {
    "nome": "rocks-1",
    "stato": "in uso nelle ranked, esame a metà",
-   "nota": "G allenata solo su OP17-039 (pesi `060e6377b7ead9ff`): +11,7 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`)"
+   "nota": "G allenata solo su OP17-039 (pesi `060e6377b7ead9ff`): +11,7 punti con la rete sola su 3.000 coppie; esame col bot più forte +2,25 [−2,87, +7,37] su 400: entra, non dimostrata (`SCUOLA.md`)"
   },
   {
    "nome": "franky-1",
