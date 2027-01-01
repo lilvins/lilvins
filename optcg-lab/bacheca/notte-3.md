@@ -36,3 +36,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 - 11:35 UTC: col sì dell'utente ho provato a caricare nets/rp-1/: rifiutato, il sito supera il limite di 256 MiB (HTTP 422). Niente caricato, niente rimosso. Pezzi pronti con rete.py pack (somma 92c8cbc55c3e9c86).
 - 11:47 UTC: rete di Luffy RP caricata sul sito privato in nets/rp-1/ (solo net.json e 5 .bin, somma 92c8cbc55c3e9c86), versione 1798803998-4a1e.
 - 13:02 UTC: esame rp parti 0 e 1 consegnate (100+100 coppie). Esami fermi, passo alle ranked.
+- 19:03 UTC: ranked quote-2 notte-3 finita, 405 su 405, 0 errori (round.sh esce con 1 dopo il riepilogo; tutto pushato). Passo a finali.sh 11 12.
