@@ -1,0 +1,34 @@
+P01 disaccordo ricerca turno 6 n 16 {'bot': 0, 'tanto': 0, 'linea': 2} linea uguale al bot 0 mosse saltate 0
+P02 disaccordo curva turno 4 n 16 {'bot': 5, 'tanto': 7, 'linea': 7} linea uguale al bot 11 mosse saltate 0
+P03 disaccordo finale turno 8 n 16 {'bot': 1, 'tanto': 1, 'linea': 1} linea uguale al bot 0 mosse saltate 0
+P04 disaccordo ricerca turno 10 n 16 {'bot': 6, 'tanto': 3, 'linea': 3} linea uguale al bot 0 mosse saltate 16
+P05 disaccordo curva turno 5 n 16 {'bot': 4, 'tanto': 5, 'linea': 5} linea uguale al bot 0 mosse saltate 0
+P06 controllo ricerca turno 9 n 16 {'bot': 9, 'tanto': 9, 'linea': 5} linea uguale al bot 0 mosse saltate 0
+P07 disaccordo curva turno 5 n 16 {'bot': 6, 'tanto': 8, 'linea': 7} linea uguale al bot 0 mosse saltate 0
+P08 disaccordo curva turno 2 n 16 {'bot': 5, 'tanto': 5, 'linea': 5} linea uguale al bot 11 mosse saltate 0
+P09 disaccordo curva turno 5 n 16 {'bot': 11, 'tanto': 9, 'linea': 12} linea uguale al bot 6 mosse saltate 0
+P10 disaccordo finale turno 11 n 16 {'bot': 14, 'tanto': 14, 'linea': 12} linea uguale al bot 0 mosse saltate 8
+P11 disaccordo finale turno 13 n 16 {'bot': 0, 'tanto': 0, 'linea': 0} linea uguale al bot 0 mosse saltate 0
+P12 controllo finale turno 11 n 16 {'bot': 16, 'tanto': 14, 'linea': 15} linea uguale al bot 0 mosse saltate 0
+P13 controllo ricerca turno 2 n 16 {'bot': 6, 'tanto': 8, 'linea': 5} linea uguale al bot 9 mosse saltate 26
+P14 controllo curva turno 5 n 16 {'bot': 6, 'tanto': 5, 'linea': 5} linea uguale al bot 1 mosse saltate 0
+P15 disaccordo finale turno 11 n 16 {'bot': 0, 'tanto': 0, 'linea': 0} linea uguale al bot 14 mosse saltate 0
+P16 controllo finale turno 7 n 16 {'bot': 15, 'tanto': 15, 'linea': 15} linea uguale al bot 16 mosse saltate 0
+P17 disaccordo curva turno 5 n 16 {'bot': 10, 'tanto': 10, 'linea': 10} linea uguale al bot 16 mosse saltate 0
+P18 disaccordo ricerca turno 4 n 16 {'bot': 10, 'tanto': 10, 'linea': 8} linea uguale al bot 0 mosse saltate 0
+P19 disaccordo finale turno 8 n 16 {'bot': 0, 'tanto': 0, 'linea': 0} linea uguale al bot 16 mosse saltate 0
+P20 disaccordo ricerca turno 2 n 16 {'bot': 8, 'tanto': 7, 'linea': 7} linea uguale al bot 12 mosse saltate 16
+P21 disaccordo ricerca turno 8 n 16 {'bot': 7, 'tanto': 5, 'linea': 6} linea uguale al bot 0 mosse saltate 0
+P22 disaccordo finale turno 12 n 16 {'bot': 15, 'tanto': 15, 'linea': 15} linea uguale al bot 10 mosse saltate 0
+P23 disaccordo ricerca turno 1 n 16 {'bot': 6, 'tanto': 6, 'linea': 2} linea uguale al bot 4 mosse saltate 11
+P24 controllo curva turno 7 n 16 {'bot': 13, 'tanto': 13, 'linea': 13} linea uguale al bot 16 mosse saltate 0
+('disaccordo', 'linea') posizioni 18 differenza -2.1 ±5.0
+('ricerca', 'linea') posizioni 6 differenza -9.4 ±13.6
+('disaccordo', 'tanto') posizioni 18 differenza -1.0 ±3.9
+('ricerca', 'tanto') posizioni 6 differenza -6.2 ±8.3
+('curva', 'linea') posizioni 6 differenza +5.2 ±4.9
+('curva', 'tanto') posizioni 6 differenza +3.1 ±9.9
+('finale', 'linea') posizioni 6 differenza -2.1 ±5.4
+('finale', 'tanto') posizioni 6 differenza +0.0 ±0.0
+('controllo', 'linea') posizioni 6 differenza -7.3 ±9.7
+('controllo', 'tanto') posizioni 6 differenza -1.0 ±8.7

@@ -9,12 +9,12 @@ import { handCounterPower } from "../../packages/engine-core/src/static-abilitie
 import { Rng } from "./imagine.js";
 
 /** One card as a defence: thousands of counter from the hand, and an Event's thousands with its cost. */
-interface Guard { plain: number; event: number; cost: number }
+interface Guard { plain: number; event: number; cost: number; /** cards the hand gains when the Event is used, itself and what it throws away counted (OP09-078: 1). Only `resist` counts them */ draw?: number }
 /** An attacker: thousands above the Leader's power (0 = just hits), Life it takes, whether it can be blocked, whether the Life goes to the trash. */
 export interface Swing { id: string; over: number; double: boolean; sure: boolean; banish: boolean; /** what stands this attacker up again: the move to make once it has attacked */ again?: string }
 export interface Front { swings: Swing[]; don: number; life: number; blockers: number; theirDon: number }
 /** A hand and the Life cards under it, top first. */
-export interface Hold { hand: Guard[]; life: Guard[] }
+export interface Hold { hand: Guard[]; life: Guard[]; /** the top of the deck, for Events that draw. Left out: draws are not counted */ deck?: Guard[] }
 const other = (p: PlayerId): PlayerId => (p === "p1" ? "p2" : "p1");
 
 const step = (s: GameState, a: LegalAction): GameState => applyOfferedAction(s, toGameAction(a, s.revision), a).state;
@@ -52,7 +52,7 @@ export class Probe {
       let s = { ...this.battle, players: { ...this.battle.players, [foe]: { ...f, hand: [mine, ...f.hand.slice(0, 4)] } } } as GameState; if (s.pendingEffect) s = ends(s, 40).sort((a, b) => gap(b, foe) - gap(a, foe))[0] ?? s;
       for (let k = 0; k < 2 && !getLegalActions(s, foe).some((x) => x.type === "counter" || x.type === "activate-counter-event"); k++) { const p = getLegalActions(s, foe).find((x) => x.type === "pass"); if (!p) break; s = step(s, p); if (!s.activeAttack) return; }
       const from = gap(s, foe); let g: Guard = { plain: 0, event: 0, cost: getCounterEventProgram(n)?.cost ?? (cardRegistry.get(n) as any)?.cost ?? 0 }, any = false;
-      for (const a of getLegalActions(s, foe)) if (a.type === "activate-counter-event" && JSON.stringify(a).includes("probe-card")) { any = true; for (const e of ends(step(s, a), 60)) { const gain = e.activeAttack ? from - gap(e, foe) : 5; if (gain > g.event) g = { ...g, event: gain, cost: Math.max(0, s.players[foe].activeDon.length - e.players[foe].activeDon.length) }; } }
+      for (const a of getLegalActions(s, foe)) if (a.type === "activate-counter-event" && JSON.stringify(a).includes("probe-card")) { any = true; for (const e of ends(step(s, a), 60)) { const gain = e.activeAttack ? from - gap(e, foe) : 5; if (gain > g.event) g = { ...g, event: gain, cost: Math.max(0, s.players[foe].activeDon.length - e.players[foe].activeDon.length), draw: Math.max(0, e.players[foe].hand.length - s.players[foe].hand.length + 1) }; } }
       if (!any) return; this.events.set(n, g); return g;
     } catch { return; }
   }
@@ -77,44 +77,55 @@ export function guards(s: GameState, me: PlayerId, probe?: Probe): (card: string
   return (n) => {
     let g = known.get(n); if (g) return g; const c = cardRegistry.get(n) as any; let event = 0, cost = 0; const tried = c?.category === "event" ? probe?.event(n) : undefined;
     if (c?.category === "event") { try { event = Math.floor((counterEventForecastPower(z, foe, n) ?? 0) / 1000); } catch { event = 0; } cost = getCounterEventProgram(n)?.cost ?? c.cost ?? 0; if (tried) { event = tried.event; cost = tried.cost; } }
-    g = { plain: Math.floor(((c?.counter ?? 0) + handCounterPower(z, foe, n)) / 1000), event: Math.max(0, event), cost }; known.set(n, g); return g;
+    g = { plain: Math.floor(((c?.counter ?? 0) + handCounterPower(z, foe, n)) / 1000), event: Math.max(0, event), cost, ...(tried?.draw ? { draw: tried.draw } : {}) }; known.set(n, g); return g;
   };
 }
 
 /** Does this hand live through these attacks? The defender is given the best of it: they know every attack to come and their own Life cards. */
 export function survives(line: readonly Swing[], f: Front, h: Hold): boolean {
   const memo = new Set<string>(); // positions already found lost
-  const go = (i: number, taken: number, blockers: number, don: number, plain: number[], events: Guard[]): boolean => {
+  const go = (i: number, taken: number, blockers: number, don: number, plain: number[], events: Guard[], drew = 0): boolean => {
     while (i < line.length && line[i]!.over < 0) i++; const life = f.life - taken; if (i === line.length) return true;
     if (line.length - i <= life && line.slice(i).every((x) => !x.double)) return true;
-    const key = `${i},${taken},${blockers},${don},${plain.join("")}|${events.map((e) => `${e.event}.${e.cost}.${e.plain}`).join()}`; if (memo.has(key)) return false;
+    const key = `${i},${taken},${blockers},${don},${drew},${plain.join("")}|${events.map((e) => `${e.event}.${e.cost}.${e.plain}`).join()}`; if (memo.has(key)) return false;
     const a = line[i]!, need = a.over + 1;
-    if (blockers && !a.sure && go(i + 1, taken, blockers - 1, don, plain, events)) return true;
+    if (blockers && !a.sure && go(i + 1, taken, blockers - 1, don, plain, events, drew)) return true;
     if (life > 0) { // take it, and pick up the Life cards
       const n = Math.min(life, a.double ? 2 : 1), up = a.banish ? [] : h.life.slice(taken, taken + n), p = [...plain], e = [...events]; for (const g of up) { if (g.event) e.push(g); else if (g.plain) p[g.plain] = (p[g.plain] ?? 0) + 1; }
-      if (go(i + 1, taken + n, blockers, don, p, e)) return true;
+      if (go(i + 1, taken + n, blockers, don, p, e, drew)) return true;
     }
     // Stop it with cards: every smallest set that is enough. The same cards spent in another order leave the same position: `dead` keeps the ones that already failed, or a hand full of Events takes hours.
-    const dead = new Set<string>(), pay = (left: number, from: number, p: number[], ev: Guard[], d: number): boolean => {
-      if (left <= 0) return go(i + 1, taken, blockers, d, p, ev);
-      const was = ev.length < 3 ? "" : `${left},${from},${d},${p.join()}|${ev.map((e) => `${e.event}.${e.cost}.${e.plain}`).join()}`; if (was && dead.has(was)) return false;
-      for (let j = 0; j < ev.length; j++) { const g = ev[j]!, rest = ev.filter((_, k) => k !== j); if (g.cost <= d && pay(left - g.event, from, p, rest, d - g.cost)) return true; if (g.plain && pay(left - g.plain, from, p, rest, d)) return true; }
-      for (let v = from; v > 0; v--) if (p[v]) { const q = [...p]; q[v]!--; if (pay(left - v, v, q, ev, d)) return true; }
+    const dead = new Set<string>(), pay = (left: number, from: number, p: number[], ev: Guard[], d: number, w = drew): boolean => {
+      if (left <= 0) return go(i + 1, taken, blockers, d, p, ev, w);
+      const was = ev.length < 3 ? "" : `${left},${from},${d},${w},${p.join()}|${ev.map((e) => `${e.event}.${e.cost}.${e.plain}.${e.draw ?? 0}`).join()}`; if (was && dead.has(was)) return false;
+      for (let j = 0; j < ev.length; j++) { const g = ev[j]!, rest = ev.filter((_, k) => k !== j); if (g.cost <= d) { const up = g.draw && h.deck ? h.deck.slice(w, w + g.draw) : []; if (!up.length) { if (pay(left - g.event, from, p, rest, d - g.cost, w)) return true; } else { const q = [...p]; for (const c of up) if (c.plain && !c.event) q[c.plain] = (q[c.plain] ?? 0) + 1; if (pay(left - g.event, q.length - 1, q, [...rest, ...up.filter((c) => c.event)], d - g.cost, w + up.length)) return true; } } if (g.plain && pay(left - g.plain, from, p, rest, d, w)) return true; }
+      for (let v = from; v > 0; v--) if (p[v]) { const q = [...p]; q[v]!--; if (pay(left - v, v, q, ev, d, w)) return true; }
       if (was) dead.add(was); return false;
     };
-    if (plain.reduce((x, n, v) => x + n * v, 0) + events.reduce((x, g) => x + Math.max(g.event, g.plain), 0) >= need && pay(need, plain.length - 1, plain, events, don)) return true;
+    if (plain.reduce((x, n, v) => x + n * v, 0) + events.reduce((x, g) => x + Math.max(g.event, g.plain), 0) + (h.deck ? events.reduce((x, g) => x + 5 * (g.draw ?? 0), 0) : 0) >= need && pay(need, plain.length - 1, plain, events, don)) return true;
     memo.add(key); return false;
   };
   const plain: number[] = [0, 0, 0, 0, 0], events: Guard[] = []; for (const g of h.hand) { if (g.event) events.push(g); else if (g.plain) plain[g.plain] = (plain[g.plain] ?? 0) + 1; }
   return go(0, 0, f.blockers, f.theirDon, plain, events);
 }
-export interface Line { order: Swing[]; give: number[]; p: number; /** thousands of counter it takes to live through it */ asks: number; /** the next best lines */ more?: Line[] }
+export interface Line { order: Swing[]; give: number[]; p: number; /** thousands of counter it takes to live through it */ asks: number; /** after its attacks the turn is ended, so that the DON!! not given stay active */ stop?: boolean; /** after its attacks this card of the hand is played */ then?: string; /** the next best lines */ more?: Line[] }
 /** The least counter, in thousands, that lives through these attacks: Life and blockers go where they save the most. 99 = none is enough. */
 export function asks(line: readonly Swing[], f: Front): number {
   const memo = new Map<string, number>(), go = (i: number, taken: number, bl: number): number => {
     if (i === line.length) return 0; const k = `${i},${taken},${bl}`, had = memo.get(k); if (had !== undefined) return had; const a = line[i]!, life = f.life - taken; if (a.over < 0) return go(i + 1, taken, bl);
     let least = a.over + 1 + go(i + 1, taken, bl); if (bl && !a.sure) least = Math.min(least, go(i + 1, taken, bl - 1)); if (life > 0) least = Math.min(least, go(i + 1, taken + Math.min(life, a.double ? 2 : 1), bl)); memo.set(k, least); return least;
   }; return go(0, 0, f.blockers);
+}
+/** The same table with 3 DON!! of `p` active and all the others rested: an Event is worth what it does when it can be paid, and DON!! to give back are found among the rested ones. */
+export const ready = (s: GameState, p: PlayerId): GameState => { const q = s.players[p], all = [...q.activeDon, ...q.restedDon, ...q.leaderAttachedDon, ...q.board.flatMap((c) => c.attachedDon ?? [])]; return { ...s, players: { ...s.players, [p]: { ...q, activeDon: all.slice(0, 3), restedDon: all.slice(3), leaderAttachedDon: [], board: q.board.map((c) => ({ ...c, attachedDon: [] })) } } } as GameState; };
+/** The other side of the sum, asked for by the user: how much of the opponent's next turn a hand lives through. `s` is the table as that turn's attacks can begin, `me` the one who attacks.
+ *  The attacker does not know the hand: they share out their DON!! and order their attacks so that the most counter is asked for, and `ways` such lines are tried. The defender answers each as well as the hand allows, with the cards its Events draw. 1 = lives through them all. */
+export function resist(s: GameState, me: PlayerId, legal: readonly LegalAction[], probe?: Probe, ways = 6): number {
+  const f = front(s, me, legal, probe); if (!enough(f)) return 1; const foe = s.players[other(me)], g = guards(s, me, probe), hold: Hold = { hand: foe.hand.map((c) => g(c.cardNumber)), life: foe.life.map((c) => g(c.cardNumber)), deck: foe.deck.slice(0, 8).map((c) => g(c.cardNumber)) };
+  const sw = [...f.swings].sort((a, b) => b.over - a.over).slice(0, 6), seen = new Set<string>(), lines: { order: Swing[]; ask: number }[] = [];
+  const add = (give: number[]) => { const all = sw.map((x, i) => ({ ...x, over: x.over + give[i]! })).filter((x) => x.over >= 0).sort((a, b) => Number(!!a.again) - Number(!!b.again) || a.over - b.over), k = all.map((x) => `${x.over}${x.double}${x.sure}`).join(); if (all.length && !seen.has(k)) { seen.add(k); lines.push({ order: all, ask: asks(all, f) }); } };
+  const share = (i: number, left: number, give: number[]) => { if (seen.size > 1500) return; if (i === sw.length - 1) return add([...give, left]); for (let k = 0; k <= left; k++) share(i + 1, left - k, [...give, k]); }; share(0, f.don, []);
+  const top = lines.sort((a, b) => b.ask - a.ask).slice(0, ways); return top.length ? top.filter((l) => survives(l.order, f, hold)).length / top.length : 1;
 }
 /** Every order of these attacks that is really different, second attacks after the first. */
 function orders(at: { x: Swing; g: number }[], most: number): { x: Swing; g: number }[][] {
@@ -136,12 +147,12 @@ export function solve(f: Front, holds: readonly Hold[], every = true): Line | un
   let from = 0; for (const [upTo, keep] of [[Math.min(4, holds.length), 60], [Math.min(16, holds.length), wide], [holds.length, 1]] as const) {
     for (const l of lines) for (let j = from; j < upTo; j++) if (!survives(l.order, f, holds[j]!)) l.won++; from = upTo;
     // Among equals: the most counter asked, then the fewest DON!! moved, so more is left if something goes wrong.
-    lines.sort((a, b) => b.won - a.won || ask(b) - ask(a) || a.give.reduce((x, y) => x + (y ? 1 : 0), 0) - b.give.reduce((x, y) => x + (y ? 1 : 0), 0)); lines = lines.slice(0, keep); if (keep === wide) next = lines.slice(0, 6);
+    lines.sort((a, b) => b.won - a.won || ask(b) - ask(a) || a.give.reduce((x, y) => x + (y ? 1 : 0), 0) - b.give.reduce((x, y) => x + (y ? 1 : 0), 0)); lines = lines.slice(0, keep); if (keep === wide) next = lines.slice(0, 6).map((l) => ({ ...l })); // copies: the count goes on for those that stay
     if (every && from < holds.length && keep === 60) { // every order of the best dozen ways to give out the DON!!
       const best = lines.slice(0, 12), now = new Set(lines.map((l) => l.order.map((x) => `${x.id}${x.again ?? ""}${x.over}`).join())); for (const b of best) for (const o of orders(b.order.map((x, i) => ({ x, g: b.give[i]! })), 240)) { const k = o.map((y) => `${y.x.id}${y.x.again ?? ""}${y.x.over}`).join(); if (now.has(k)) continue; now.add(k); const l = { order: o.map((y) => y.x), give: o.map((y) => y.g), won: 0 }; for (let j = 0; j < from; j++) if (!survives(l.order, f, holds[j]!)) l.won++; lines.push(l); }
     }
   }
-  const b = lines[0], more = next.filter((l) => l !== b).slice(0, 5).map((l) => ({ order: l.order, give: l.give, p: l.won / holds.length, asks: ask(l) })); return b && { order: b.order, give: b.give, p: b.won / holds.length, asks: ask(b), more };
+  const b = lines[0], more = next.filter((l) => l.order !== b?.order).slice(0, 5).map((l) => ({ order: l.order, give: l.give, p: l.won / Math.min(16, holds.length), asks: ask(l) })); return b && { order: b.order, give: b.give, p: b.won / holds.length, asks: ask(b), more };
 }
 /** The next move of a line: the DON!! its first attacker still needs, or the attack. */
 export function firstMove(l: Line, legal: readonly LegalAction[], me: PlayerId): LegalAction | undefined {
@@ -165,7 +176,7 @@ export class Belief {
   constructor(readonly deals: { hand: string[]; life: string[]; deck: string[] }[], readonly probe?: Probe) {}
   static from(worlds: readonly GameState[], me: PlayerId, table = worlds[0]): Belief { return new Belief(worlds.map((z) => { const f = z.players[other(me)], n = (cs: readonly { cardNumber: string }[]) => cs.map((c) => c.cardNumber); return { hand: n(f.hand), life: n(f.life), deck: n(f.deck) }; }), table && new Probe(table, me)); }
   holds(s: GameState, me: PlayerId, most = 64, answers: readonly Guard[] = []): Hold[] {
-    const f = s.players[other(me)], g = guards(s, me, this.probe); return this.deals.slice(0, most).map((d, i) => { const h = d.hand.length === f.hand.length ? d.hand : new Rng(`belief/${i}/${f.hand.length}/${f.life.length}`).shuffle([...d.hand, ...d.deck.slice(0, Math.max(0, f.hand.length - d.hand.length))]).slice(0, f.hand.length); return { hand: [...h.map(g), ...answers], life: d.life.slice(-f.life.length || d.life.length).map(g) }; });
+    const f = s.players[other(me)], g = guards(s, me, this.probe); return this.deals.slice(0, most).map((d, i) => { const h = d.hand.length === f.hand.length ? d.hand : new Rng(`belief/${i}/${f.hand.length}/${f.life.length}`).shuffle([...d.hand, ...d.deck.slice(0, Math.max(0, f.hand.length - d.hand.length))]).slice(0, f.hand.length); return { hand: [...h.map(g), ...answers], life: d.life.slice(-f.life.length || d.life.length).map(g), deck: d.deck.slice(-8).map(g) }; });
   }
 }
 /** The best line from here and its odds. */

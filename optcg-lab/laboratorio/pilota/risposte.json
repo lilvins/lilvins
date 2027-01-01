@@ -1,0 +1,289 @@
+{
+ "P01": {
+  "linea": [
+   "attack:mia.EB01-061.1:sua.leader",
+   "effect:*EB02-035.1",
+   "passa"
+  ],
+  "perche": "EB01-061 copia i 7000 di EB02-035 e attacca un Leader da 5000 senza DON attivi: costa una Vita o un counter pieno. Al prossimo turno ho 10 DON con l'abilita del Leader e gioco OP05-119, che rimette comunque in fondo i Personaggi: usarli adesso costa poco. I corpi da 2000 non impensieriscono nessuno e restano attivi.",
+  "vale": "quando l'avversario ha un Personaggio grosso da copiare e il turno in piu e vicino",
+  "bot": false
+ },
+ "P02": {
+  "linea": [
+   "pass-counter"
+  ],
+  "perche": "A 3 Vite prendo il colpo: pararlo costa OP15-078 piu un counter da 2000, prenderlo mi da una carta. Le carte servono nei turni in cui attaccano in tanti.",
+  "vale": "presto, con 3 Vite, quando parare chiede un counter da 2000",
+  "bot": false
+ },
+ "P03": {
+  "linea": [
+   "activate:mechanic-main:mia.leader",
+   "attack:mia.EB04-007.1:sua.EB02-035.1",
+   {
+    "se": "parato",
+    "allora": [
+     "attack:mia.leader:sua.EB02-035.1"
+    ],
+    "altrimenti": [
+     "attack:mia.leader:sua.leader"
+    ]
+   },
+   "passa"
+  ],
+  "perche": "Ho 1 Vita e non posso chiudere contro 3: tolgo un attaccante a 7000 riposato, che con OP18-075 attacca anche due volte. Se cade, il Leader va in faccia. Tengo 2 DON per OP09-078. Al prossimo turno ho i 10 DON per OP05-119.",
+  "vale": "quando non si chiude, si e a 1 Vita e c'e un attaccante riposato",
+  "bot": false
+ },
+ "P04": {
+  "linea": [
+   "play:mia.EB04-002.3",
+   "effect:search-select:vista.OP09-078.*",
+   {
+    "se": "ho:OP09-078",
+    "allora": [
+     "attach:mia.leader"
+    ],
+    "altrimenti": [
+     "attach:mia.leader",
+     "attach:mia.leader"
+    ]
+   },
+   "attack:mia.leader:sua.EB02-035.1",
+   "passa"
+  ],
+  "perche": "La mano non difende: prima cerco OP09-078. Poi il Leader toglie EB02-035 riposato; se blocca OP18-072, cade lui. Se ho trovato OP09-078 tengo 1 DON per giocarlo, altrimenti li metto tutti sull'attacco.",
+  "vale": "quando la mano ha un solo counter e l'avversario ha due attaccanti riposati",
+  "bot": false
+ },
+ "P05": {
+  "linea": [
+   "effect:skip",
+   "passa"
+  ],
+  "perche": "Il Leader ha gia attaccato: il DON non serve. Con 4 DON non c'e niente che valga la carta: ST18-001 senza 8 DON e solo un corpo e perde un counter da 2000. Tengo tutto per difendermi e al prossimo turno gioco EB04-007.",
+  "vale": "quando i DON avanzano ma le giocate disponibili costano counter",
+  "bot": false
+ },
+ "P06": {
+  "linea": [
+   "effect:search-select:vista.ST18-001.1",
+   "attack:mia.leader:sua.leader",
+   "passa"
+  ],
+  "perche": "Ho gia EB04-007 e OP05-119 per i prossimi turni e nessun counter normale: prendo ST18-001 (2000). Poi il Leader in faccia: blocco, counter o Vita, mi va bene comunque prima del turno doppio. Tengo 2 DON per OP09-078.",
+  "vale": "quando la curva e gia in mano e mancano i counter",
+  "bot": false
+ },
+ "P07": {
+  "linea": [
+   "effect:skip",
+   "passa"
+  ],
+  "perche": "Il Leader ha gia attaccato, il DON non cambia niente. EB05-033 adesso non pesca, la differenza di DON non basta. Tengo 1 DON per OP09-078.",
+  "vale": "Leader gia riposato e nessuna giocata utile da 1",
+  "bot": false
+ },
+ "P08": {
+  "linea": [
+   "effect:skip",
+   "passa"
+  ],
+  "perche": "Al primo turno non si attacca, quindi il DON sul Leader non serve.",
+  "vale": "primo turno",
+  "bot": false
+ },
+ "P09": {
+  "linea": [
+   "effect:skip",
+   "passa"
+  ],
+  "perche": "Il Leader ha gia attaccato. Con 2 DON non posso giocare OP05-067 ed EB05-033 non pesca ancora: tengo i DON per OP09-078 e i counter in mano. EB01-061 e appena giocato e non puo attaccare.",
+  "vale": "Leader riposato, 2 Vite, OP09-078 in mano",
+  "bot": false
+ },
+ "P10": {
+  "linea": [
+   "play:mia.OP01-016.1",
+   "effect:search-select:vista.OP09-078.*",
+   "attack:mia.leader:sua.EB02-035.1",
+   "passa"
+  ],
+  "perche": "Mi resta un solo attacco buono e lui ha 1 Vita: non posso chiudere, conta sopravvivere. Cerco OP09-078 (due copie fra le poche carte che non conosco) e tengo l'altro DON per giocarlo; il Leader a 9000 toglie EB02-035 riposato, un attaccante in meno. Al prossimo turno ho comunque 10 DON per OP05-119.",
+  "vale": "a 1 Vita, quando il turno non puo chiudere e l'avversario ha tanti attaccanti",
+  "bot": false
+ },
+ "P11": {
+  "linea": [
+   "attach:mia.leader",
+   "attach:mia.leader",
+   "attach:mia.leader",
+   "attach:mia.leader",
+   "attack:mia.leader:sua.leader",
+   "passa"
+  ],
+  "perche": "L'avversario e a 0 Vite: basta un colpo. Al turno dopo difficilmente sopravvivo contro quattro o cinque attacchi, quindi metto tutto su un attacco solo da 14000. Dividere in due attacchi chiede meno counter in totale, perche il secondo sarebbe da appena 5000.",
+  "vale": "quando basta un colpo e il turno dopo si muore quasi sempre",
+  "bot": false
+ },
+ "P12": {
+  "linea": [
+   "counter:mia.EB04-002.1",
+   "pass-counter"
+  ],
+  "perche": "A 1 Vita paro col counter piu piccolo: ne mancano 1. Tengo ST18-001 e i due OP09-078 per gli attacchi dopo, perche ha ancora 8 DON e tre attaccanti. Un solo OP09-078 mi lascia comunque arrivare a 10 DON per OP05-119.",
+  "vale": "quando basta 1000 e arrivano altri attacchi",
+  "bot": false
+ },
+ "P13": {
+  "linea": [
+   "play:mia.OP01-016.1",
+   "effect:search-select:vista.ST31-005.*",
+   {
+    "se": "ho:ST31-005",
+    "allora": [
+     "play:mia.ST31-005.*",
+     "effect:search-select:vista.EB05-033.*"
+    ],
+    "altrimenti": [
+     "play:mia.EB04-002.1",
+     "effect:search-select:vista.ST31-005.*"
+    ]
+   },
+   "passa"
+  ],
+  "perche": "La curva e gia in mano: EB01-061 al prossimo turno, poi EB04-007, poi OP05-119. Uso i 2 DON per cercare: prima lo Stage, che cerca subito un'altra carta e resta in campo, poi EB05-033.",
+  "vale": "quando la mano ha gia la curva e il turno non puo attaccare",
+  "bot": false
+ },
+ "P14": {
+  "linea": [
+   "pass-counter"
+  ],
+  "perche": "A 3 Vite prendo il colpo: guadagno una carta e tengo OP17-074 come bloccante. Gli altri Personaggi in campo non mi minacciano in questo turno.",
+  "vale": "presto, a 3 Vite, senza altri attacchi pericolosi dopo",
+  "bot": false
+ },
+ "P15": {
+  "linea": [
+   "attack:mia.leader:sua.leader",
+   {
+    "se": "passato",
+    "allora": [
+     "attach:mia.OP05-119.1",
+     "attack:mia.OP05-119.1:sua.leader"
+    ],
+    "altrimenti": [
+     "attack:mia.OP05-119.1:sua.EB02-035.1"
+    ]
+   },
+   "passa"
+  ],
+  "perche": "Servono due colpi e ho due attacchi. Parto col Leader: se passa e a 0 Vite, OP05-119 va a 13000 per chiudere. Se lo para ha speso molto, e allora OP05-119 toglie un attaccante perche il suo prossimo turno e pericoloso.",
+  "vale": "quando il primo attacco dice se si puo ancora chiudere",
+  "bot": false
+ },
+ "P16": {
+  "linea": [
+   "activate:mechanic-main:mia.ST31-005.2",
+   "effect:mia.leader",
+   "attack:mia.leader:sua.leader",
+   "passa"
+  ],
+  "perche": "Il nuovo Stage da un altro DON riposato gratis: Leader a 10000 in faccia contro un avversario senza DON attivi e senza Personaggi. Tengo 1 DON attivo per OP09-078. Al prossimo turno OP05-119.",
+  "vale": "quando lo Stage nuovo e ancora attivo e il Leader deve attaccare",
+  "bot": false
+ },
+ "P17": {
+  "linea": [
+   "counter:mia.OP17-074.1",
+   "pass-counter"
+  ],
+  "perche": "A 2 Vite, con la mano piena e quattro counter, basta 1000: paro e resto lontano da 1 Vita prima che arrivino i turni con tanti attacchi. EB05-033 e ST18-001 restano per dopo.",
+  "vale": "a 2 Vite, quando basta il counter piu piccolo e la mano e piena",
+  "bot": false
+ },
+ "P18": {
+  "linea": [
+   "passa"
+  ],
+  "perche": "Il Leader ha gia attaccato e non ho DON attivi. Attaccare coi corpi da 2000 li espone senza minacciare niente; il DON dello Stage non servirebbe.",
+  "vale": "quando non resta nessun attacco che passi",
+  "bot": false
+ },
+ "P19": {
+  "linea": [
+   "attack:mia.leader:sua.EB02-035.1",
+   "passa"
+  ],
+  "perche": "A 1 Vita contro 3 non chiudo: il Leader a 9000 toglie EB02-035 riposato, un attaccante che puo riattivarsi. Tengo i 2 DON per i due OP09-078, senza spenderli in ricerche.",
+  "vale": "a 1 Vita, con due OP09-078 in mano e un attaccante riposato",
+  "bot": false
+ },
+ "P20": {
+  "linea": [
+   "play:mia.OP01-016.1",
+   "effect:search-select:vista.OP17-074.*",
+   "passa"
+  ],
+  "perche": "Uso l'ultimo DON per cercare. OP17-074 al prossimo turno e un bloccante e aggiunge un DON, cosi EB04-007 arriva un turno prima.",
+  "vale": "al primo turno, con EB04-007 gia in mano e senza rampa",
+  "bot": false
+ },
+ "P21": {
+  "linea": [
+   "attach:mia.EB04-002.1",
+   "attach:mia.EB04-002.1",
+   "attach:mia.EB04-002.1",
+   "attack:mia.EB04-002.1:sua.leader",
+   "attach:mia.OP01-016.1",
+   "attach:mia.OP01-016.1",
+   "attach:mia.OP01-016.1",
+   "attack:mia.OP01-016.1:sua.leader",
+   "attack:mia.leader:sua.leader",
+   {
+    "se": "sue<=0",
+    "allora": [
+     "attach:mia.EB04-007.1",
+     "attach:mia.EB04-007.1",
+     "attack:mia.EB04-007.1:sua.leader"
+    ],
+    "altrimenti": [
+     "attack:mia.EB04-007.1:sua.leader"
+    ]
+   },
+   "passa"
+  ],
+  "perche": "Ho 8 DON attivi e niente di grosso da giocare. Non ha DON attivi ne bloccanti: i due corpi da 2000 vanno a 5000 e gli attacchi diventano quattro contro 3 Vite, cosi deve spendere Vite o carte su tutti. Tengo 2 DON per OP09-078; se prima dell'ultimo e a 0 Vite, li uso per chiudere.",
+  "vale": "quando avanzano DON e l'avversario non ha DON attivi ne bloccanti",
+  "bot": false
+ },
+ "P22": {
+  "linea": [
+   "counter:mia.OP01-016.1",
+   "pass-counter"
+  ],
+  "perche": "A 1 Vita basta il counter da 1000. Tengo i tre da 2000: gli restano due DON e al massimo uno o due attacchi seri.",
+  "vale": "quando basta 1000",
+  "bot": false
+ },
+ "P23": {
+  "linea": [
+   "play:mia.OP01-016.1",
+   "effect:search-select:vista.EB04-007.*",
+   "passa"
+  ],
+  "perche": "Uso il DON del primo turno. OP01-016 guarda una carta in piu di EB04-002, che resta per dopo. Cerco EB04-007, la giocata su cui si regge la meta della partita.",
+  "vale": "primo turno, con OP17-074 gia in mano",
+  "bot": false
+ },
+ "P24": {
+  "linea": [
+   "passa"
+  ],
+  "perche": "Gli attacchi buoni sono finiti: EB04-002 con 2 DON fa 4000 contro 6000. EB05-033 adesso non pesca ed e un counter da 2000. Tengo tutta la mano per difendermi e al prossimo turno ho 10 DON per OP05-119.",
+  "vale": "quando restano DON ma nessuna giocata utile",
+  "bot": false
+ }
+}
