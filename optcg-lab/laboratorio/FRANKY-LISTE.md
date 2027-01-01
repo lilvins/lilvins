@@ -22,3 +22,9 @@ Sono due domande: "sì" solo se l'intervallo al 97,5% sta tutto sopra zero, "no"
 - 400 partite vedono solo differenze grandi, da circa 5-6 punti in su.
 - Le liste cambiano 8 carte insieme: la prima domanda giudica il pacchetto, non OP01-055 da sola.
 - Il bot può non saper usare OP01-055. Si scrive quante volte la gioca; se la usa poco, un "no" non giudica la carta.
+
+## Controllo prima di partire
+
+- Uso di OP01-055 con la rete da sola, 200 partite per lista, risultati non guardati: giocata in 145 e 133 partite su 200, sempre girando due Personaggi attivi. Il bot la sa usare.
+- Seme, tirato ora: `franky-samurai-f88b740e`. Circa 6 minuti a partita, otto insieme: 1.200 partite sono circa 15 ore.
+- Si gioca con `franky-prova.ts`, su una copia di `bout.ts` che in più conta OP01-055. Le liste restano fuori dal repo.
