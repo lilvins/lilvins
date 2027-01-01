@@ -33,4 +33,11 @@
 - **Dopo le ranked, prima degli esami:** la prova dei finali (`CHIUSURE.md`, "Se non chiudo, al prossimo turno muoio?"), divisa sulle dieci macchine.
 - **17:30 UTC. Prova dei finali: via, macchina per macchina, appena finisce la sua parte di ranked** (non si aspettano le altre; criterio in `CHIUSURE.md`, "Se non chiudo, al prossimo turno muoio?"). Unire `claude/nice-goodall-fnxilz`, poi in sottofondo, con gli stessi NET e NETS delle ranked: `./finali.sh PARTE PARTE`, da rilanciare uguale finché dice `done` per tutte. Consegna da solo `misure/finali/ris-PARTE.jsonl`. Nessuno guarda chi vince.
   - notte-2: 0 1 2 (è già libera). piani-3: 3 4. mondo: 5 6. notte-4: 7 8, dopo la parte `aiuto`. notte-1: 9 10. notte-3: 11 12. piani-2: 13 14. principale: 15.
-  - studio e piani-1 niente: hanno ancora ranked per un pezzo.
+  - piani-1 niente: ha ancora le ranked con Buggy.
+  - **18:55 UTC, spostate tre parti** perché lo studio è libero: studio 2 e 8; principale 15 e 14. Quindi notte-2 solo 0 e 1, notte-4 solo 7, piani-2 solo 13. Le altre come sopra.
+
+- **In coda: prova di "Poneglifo"**, un altro modo di giocare Robin (EB05-010), arrivato da un'altra chat: lista 9 di `field.json`, `take-life` e un piano di curva per turno. Con la rete sola non si distingue dai due Robin di oggi (±5 punti). I piani non sono ancora nel repo.
+  - Scritto prima di giocare (1 gennaio): bot più forte da tutte e due le parti, `prova.ts` con `TURN=both`, seme `robin-prova`, 208 mescolate uguali per tre versioni: Poneglifo, Cambusa (b23), DoppioColpo (b152). 624 partite. Avversari: OP17-039, OP09-042 e OP18-021 32 mescolate l'uno; ST10-002 24; OP18-060, OP15-058, OP05-098, ST38-001 e OP13-001 16; OP18-079 8.
+  - Differenza appaiata con la media dei due Robin di oggi, intervallo al 95%: tutta sopra zero è "più forte"; tutta sotto è più debole e non entra; altrimenti "non distinguibile", e può entrare come bot in più.
+  - Si gioca dopo la prova dei finali e gli esami della scuola: Robin non è fra i mazzi in esame.
+- **21:00 UTC. Finali, memoria**: qualche posizione con tante strade chiede quasi 5 GB e il programma si chiudeva a 2,8. `finali.sh` ora ne dà 6, e quello che cade lo rigioca da solo con 12. Prima del prossimo rilancio unire `claude/nice-goodall-fnxilz`. Le mosse non cambiano e le partite già giocate restano. Grazie a mondo, che ha trovato la causa. Se `end=3` entra, prima va ridotto il picco: nel browser non ci starebbe.
