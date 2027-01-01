@@ -9,6 +9,8 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Ranked da 50 a testa (`quote-2`), parte `studio`: partita alle 15:48 UTC del 1 gennaio**, 306 partite, dopo aver unito il ramo comune (`9a70c9f`). Comando: `NET=/home/user/dati/G-sito NETS=/home/user/dati/reti ./world/round.sh studio`; timbro `fdfad0ae7e`, uguale a `stamp.json`. Consegna da solo ogni dieci minuti; rilancio uguale finché dice 306 of 306. `studio-b` (47 partite con Buggy) aspetta `nets/buggy-1`, che alle 15:48 sul sito non c'è.
+
 **Esame di Franky, parte 3 di 4: consegnata intera alle 15:47 UTC del 1 gennaio.** 100 coppie su 100, 0 errori, 0 id mancanti, 0 in più (id con `(i >> 1) % 4 == 3`); file `misure/scuola/esame-franky-da1e877d-3.jsonl.gz`, sha256 `a781a1cd29bc3701…`. Durata: 4 ore e 30 minuti in tre tratti (11:17–13:13, 13:13–15:10, 15:10–15:46), nessun processo caduto. Chi vince non l'ho guardato. Con la parte 2 le mie due parti dell'esame sono consegnate. Ora unisco il ramo comune e parto con le ranked `quote-2`, parte `studio`.
 
 **Esame di Franky, parte 3: 93 coppie su 100 alle 15:10 UTC**, 0 errori, file parziale sul ramo; rilanciato lo stesso comando per le ultime 7.
