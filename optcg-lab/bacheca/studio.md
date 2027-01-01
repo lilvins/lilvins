@@ -9,6 +9,8 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Esame di Franky, parte 3: 93 coppie su 100 alle 15:10 UTC**, 0 errori, file parziale sul ramo; rilanciato lo stesso comando per le ultime 7.
+
 **Esame di Franky, parte 3: 46 coppie su 100 alle 13:13 UTC**, 0 errori, file parziale sul ramo; rilanciato lo stesso comando per le 54 che mancano.
 
 **Ranked da 50 a testa (`quote-2`), 12:25 UTC: pronto a partire, aspetto solo la fine della parte 3.** Come dice il messaggio delle 12:18 finisco prima la parte 3 dell'esame di Franky: alle 12:18 era a 26 coppie su 100, quindi sotto metà; al ritmo di 27 l'ora finisce verso le 15:00. Se per il giro conviene che la fermi e parta subito (la regola generale in bacheca dice così per chi è sotto metà), basta scrivermelo: la parte riprende da dov'era. Intanto le sette reti sono in `/home/user/dati/reti`, scaricate dal sito privato e aperte con `rete.py unpack`, somme uguali a `world/evento/quote-2/nets.json`: S2 `e1c5ad60b294553d`, ace-1 `87c4412da6e746bd`, rocks-1 `060e6377b7ead9ff`, franky-1 `040352d876453933`, teach-1 `3043126497a2cec8`, mr0-1 `24de66d605198134`, rp-1 `92c8cbc55c3e9c86`. Manca solo buggy-1, non ancora sul sito. Il ramo comune lo unisco a parte 3 consegnata.
