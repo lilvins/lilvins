@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """site.py: the central site (one private claude.ai artifact) and the kit that lets any chat rebuild it and run the bot. SITO.md says how to use it.
-  site.py build KIT OUT [--front] [--over=SITE.json]   makes the site's files in OUT from KIT (and this checkout); --front leaves the sparring table as it is in OUT; --over keeps, as they are online, the art, weights and kit files that are not in OUT: no need to download the pictures to change the front pages
+  site.py build KIT OUT [--front] [--over=SITE.json]   makes the site's files in OUT from KIT (and this checkout); --front leaves the sparring table as it is in OUT; --over keeps, as they are online, the art, weights and kit files that are not in OUT: no need to download the pictures, neither for the front pages nor for the sparring table: without KIT/art, OUT must hold the site's art.json
   site.py batches SITE.json [bot|art|world|all]   the files to ask the artifact for, in groups a chat can read in one call
   site.py unpack DOWNLOADS KIT      puts the files a chat has downloaded, whatever their names, back into KIT
   site.py check SITE.json           is what is online already inside this checkout? If not, says what to merge first
@@ -22,8 +22,8 @@ def build(kit, out, *flags):
     if git("status", "--porcelain", "--", here).stdout.strip(): sys.exit("commit first: the site remembers which commit it was made from")
     os.makedirs(out, exist_ok=True); kit, out = map(os.path.abspath, (kit, out)); text = f"--text={kit}/printed.json"; run = lambda *a: subprocess.run([here + "/run.sh", *a], check=True)
     if "--front" not in flags:
-        for d in ("weights", "art"): shutil.rmtree(f"{out}/{d}", ignore_errors=True)
-        run("page/build.ts", kit + "/net", kit + "/net.wasm", out + "/sparring.html", "--online", text, f"--art={kit}/art", f"--nets={kit}/nets")
+        pics = os.path.isdir(kit + "/art"); [shutil.rmtree(f"{out}/{d}", ignore_errors=True) for d in ("weights", "art")[:1 + pics]]
+        run("page/build.ts", kit + "/net", kit + "/net.wasm", out + "/sparring.html", "--online", text, f"--art={kit}/art" if pics else f"--art-index={out}/art.json", f"--nets={kit}/nets")
         for n, x in (load(here + "/world/nets.json") if os.path.exists(here + "/world/nets.json") else {}).items(): # networks of their own: the weights must be the ones that passed the exam
             w = base64.b64decode(load(f"{kit}/nets/{n}/scorer-model.json")["data"]); assert hashlib.sha256(w).hexdigest()[:16] == x["weights"], f"{n} in {kit}/nets is another network"; shutil.rmtree(f"{out}/nets/{n}", ignore_errors=True); subprocess.run([sys.executable, here + "/rete.py", "pack", f"{kit}/nets/{n}", f"{out}/nets/{n}"], check=True)
         m = load(kit + "/net/scorer-model.json"); m.pop("data"); save(out + "/kit/model.json", m); save(out + "/kit/hands.json", open(kit + "/net/hands.json", "rb").read()); save(out + "/kit/net.wasm", open(kit + "/net.wasm", "rb").read()); save(out + "/kit/printed.json", open(kit + "/printed.json", "rb").read())
