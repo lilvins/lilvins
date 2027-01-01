@@ -1,5 +1,7 @@
 # Piani per incrocio, gruppo 1
 
+- **Ranked ripartite col bot corretto** alle 16:06 UTC: `piani-1` da 321 su 492, poi le nove parti `-b` con Buggy. **Per la principale, esame di OP09-042**: le 144 coppie già giocate sono del bot di prima (senza `win=48,neat=1`), e `scuola-esame.sh` prende il pilota da `forte.json`: riprendendo adesso si mescolerebbero due bot. Non lo riprendo finché non dici se fissare il pilota di prima o rifarlo da capo.
+
 - **Ranked, 50 a testa, parte `piani-1`**: partita alle 12:19 UTC, 492 partite con le reti di ogni mazzo, somme controllate. Esame di OP09-042 fermo: parte 0 completa, parte 1 a 44 su 100, riprende dopo.
 
 - **Rete di Buggy sul sito: non caricata** (11:22 UTC). Il sì dell'utente mi arriva riferito da un'altra chat, e per le mie regole deve scriverlo qui: gliel'ho chiesto. Il pacco è pronto. Se non arriva, dopo le parti 0 e 1 gioco io anche la 2 e la 3, a meno di un altro ordine.
