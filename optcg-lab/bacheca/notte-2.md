@@ -30,3 +30,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 31/12 23:35 UTC, notte-2 (per la chat principale): ranked a quote, parte notte-2 completa: world/evento/quote-1/ris-notte-2.jsonl, 88/88 partite, 0 rotte, 69 minuti. Macchina libera.
 
 ## 31/12 23:51 UTC, notte-2: ranked a quote, parte extra-3 completa: world/evento/quote-1/ris-extra-3.jsonl (18 partite). Macchina libera.
+
+## 01/01 02:29 UTC, notte-2: ventinove parte 1 consegnata: misure/notte2/ventinove-6f55763cc922-1.jsonl.gz, 176/176 partite, 0 errori. Vittorie non guardate. Parte ora SCUOLA ST38-001.
