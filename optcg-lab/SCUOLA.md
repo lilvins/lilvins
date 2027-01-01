@@ -28,6 +28,16 @@ Chi non passa il setaccio tiene G, senza altri tentativi per ora.
 - Con 400 partite l'errore è circa 5 punti: due mazzi più vicini di così restano pari.
 - **Aggiunto il 1 gennaio alle 08:55 UTC, prima di ogni esito d'esame: serve un secondo giro di allenamento prima del confronto.** Le reti nuove hanno imparato contro G, e G non sa giocare Teach né difendersi da lui: il Luffy di G cala le sue carte sotto l'annullamento, dieci costo compreso (lettura di piani-2, 6 partite). Un confronto fatto così premierebbe chi sfrutta quegli errori. Nel secondo giro ogni mazzo che ha passato l'esame riparte dalla sua rete e si allena contro le reti nuove degli altri; stesso criterio, pesi di partenza come rete da battere.
 
+## Due reti in più (1 gennaio 2027, 22:15 UTC, scritto prima di allenarle)
+
+**Franky ramp, `OP18-021-ramp`** (chiesto dall'utente): stesso Leader, un altro mazzo. Ramp vuol dire OP08-067 a 3 DON!!, OP05-074 a 5, poi le carte grosse. Liste in `misure/scuola/liste-OP18-021-ramp.json`: quella dell'esame è la 3ª alla Treasure Cup, l'unica delle quattro con OP05-074; le altre tre sono le "recenti"; le "vecchie" sono quelle di `field.json` con OP08-067.
+- Stesso allenamento, stessa scelta e stesso setaccio degli altri, partendo da G.
+- In più, prima dell'esame, **la curva** (`scuola-curva.sh`): 400 partite della rete sola e 48 del bot più forte. Con OP08-067 in mano e 3 o 4 DON!!, e con OP05-074 in mano e 5 o 6 DON!!, la carta deve scendere almeno 70 volte su 100. Se non succede l'esame non parte: si guarda perché, e si dice all'utente.
+- In più, 1.200 coppie contro `franky-1`, che oggi gioca tutti i Franky. L'esame si fa contro la migliore delle due, G o `franky-1`, su questa lista. Entra con +1 punto, solo per chi gioca la lista ramp.
+- OP01-055 e OP18-031 si provano già nella chat di Franky: qui non si rifà.
+
+**Spandam, `OP18-079`**: stesso metodo, nessuna differenza. Lista dell'esame: 3ª alla coppa online #144 del 2 dicembre. **Detto prima: nel simulatore Spandam è troppo forte.** Nelle ranked di oggi vince il 67%, nelle coppe vere di OP18 il 35% (±7, 156 partite senza specchi). Gli scarti più grandi sono contro Gunko (+62), Rocks (+34) e Robin (+30). Prima di metterlo nel confronto per un torneo si guarda da dove viene lo scarto; una rete nuova può solo allargarlo.
+
 ## Limiti detti prima
 - Gli avversari in allenamento sono G e D: la rete può imparare a battere loro. Per questo chi passa il setaccio si prova anche contro la rete W, mai incontrata (1.200 coppie, non decide).
 - Il piano di Franky contro Luffy rosso/viola resta al Laboratorio dei piani: qui non si tocca e non si giudica.

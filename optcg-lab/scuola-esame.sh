@@ -1,9 +1,9 @@
 #!/bin/bash
-# scuola-esame.sh LEADER P N SEED: part P (0 to N-1) of the exam of a network trained on one deck (SCUOLA.md, point 3), on the four processors of one machine: 400 pairs, the strongest bot on both sides. NET: folder of network G. NETA: folder of the new network, checked against the sum in misure/scuola/LEADER.txt. The same command goes on from where it was; it stops by itself a little before two hours.
-set -e; L=$1 P=$2 N=$3 SEED=$4; here=$(cd "$(dirname "$0")" && pwd); out=$here/.work/scuola-esame/$SEED-$P; mkdir -p "$out"
+# scuola-esame.sh DECK P N SEED: part P (0 to N-1) of the exam of a network trained on one deck (SCUOLA.md, point 3), on the four processors of one machine: 400 pairs, the strongest bot on both sides. NET: folder of network G. NETA: folder of the new network, checked against the sum in misure/scuola/DECK.txt. The same command goes on from where it was; it stops by itself a little before two hours.
+set -e; V=$1 P=$2 N=$3 SEED=$4; L=$(cut -d- -f1-2 <<< "$V"); here=$(cd "$(dirname "$0")" && pwd); out=$here/.work/scuola-esame/$SEED-$P; mkdir -p "$out"
 sum() { python3 -c "import json,base64,hashlib,sys;print(hashlib.sha256(base64.b64decode(json.load(open(sys.argv[1]+'/scorer-model.json'))['data'])).hexdigest()[:16])" "$1"; }
-[ "$(sum "$NET")" = dd45d5e90defcce2 ] || { echo "NET is not network G"; exit 1; }; grep -q "somma $(sum "$NETA")" "$here/misure/scuola/$L.txt" || { echo "NETA is not the network of $L"; exit 1; }
-python3 "$here/scuola-liste.py" "$L" "$out"
+[ "$(sum "$NET")" = dd45d5e90defcce2 ] || { echo "NET is not network G"; exit 1; }; grep -q "somma $(sum "$NETA")" "$here/misure/scuola/$V.txt" || { echo "NETA is not the network of $V"; exit 1; }
+python3 "$here/scuola-liste.py" "$V" "$out"
 ALL=$(grep -o 'ALL=OP[^;]*' "$here/scuola.sh" | head -1 | cut -d= -f2); FOES=$(tr , '\n' <<< "$ALL" | grep -v "^$L:" | paste -sd,); NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=${HEAP:-2800}"; export FOES NODE_OPTIONS FIELD_FILE=$out/field.json; last=$((SECONDS + 7000))
 for k in 0 1 2 3; do (for try in 1 2 3 4 5 6; do t=$((last - SECONDS)); [ $t -gt 0 ] || break; code=0; SHARD=$((P + N * k))/$((4 * N)) AT_ONCE=${AT_ONCE:-3} timeout $t "$here/run.sh" pair.ts "$NETA" "$NET" "$out/heroes.json" ${GAMES:-400} "$SEED" "$out/$k.jsonl" 2>> "$out/$k.err" || code=$?; [ $code = 0 ] || [ $code = 124 ] && break; done) & done; wait
 cat "$out"/?.jsonl | gzip -9 > "$here/misure/scuola/$SEED-$P.jsonl.gz"; echo "$SEED part $P: $(cat "$out"/?.jsonl | wc -l) of $(python3 -c "print(len([i for i in range(${GAMES:-400}) if (i >> 1) % $N == $P]))") pairs"

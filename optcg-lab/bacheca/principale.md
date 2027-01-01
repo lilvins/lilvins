@@ -41,3 +41,8 @@
   - Differenza appaiata con la media dei due Robin di oggi, intervallo al 95%: tutta sopra zero è "più forte"; tutta sotto è più debole e non entra; altrimenti "non distinguibile", e può entrare come bot in più.
   - Si gioca dopo la prova dei finali e gli esami della scuola: Robin non è fra i mazzi in esame.
 - **21:00 UTC. Finali, memoria**: qualche posizione con tante strade chiede quasi 5 GB e il programma si chiudeva a 2,8. `finali.sh` ora ne dà 6, e quello che cade lo rigioca da solo con 12. Prima del prossimo rilancio unire `claude/nice-goodall-fnxilz`. Le mosse non cambiano e le partite già giocate restano. Grazie a mondo, che ha trovato la causa. Se `end=3` entra, prima va ridotto il picco: nel browser non ci starebbe.
+- **22:20 UTC. Due reti nuove, criterio in `SCUOLA.md`, "Due reti in più".** Serve un processore con AMX (`grep -c amx_tile /proc/cpuinfo` più di 0) e la rete D accanto a G. La macchina deve aver finito la sua parte di finali.
+  - **notte-2: Franky ramp**, subito dopo la parte 1: `ALSO=CARTELLA/franky-1 NET=... NETD=... ./scuola.sh OP18-021-ramp`, poi `NET=... ./scuola-curva.sh OP18-021-ramp RETE OP08-067:3-4,OP05-074:5-6,OP18-118:9-10,OP17-022:10`. L'esame lo avvio io.
+  - **piani-2: Spandam**, dopo la parte 13: `NET=... NETD=... ./scuola.sh OP18-079`.
+  - Se il processore non ha AMX, scriverlo qui: il lavoro passa a un'altra macchina.
+
