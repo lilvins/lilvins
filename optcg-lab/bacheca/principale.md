@@ -31,3 +31,6 @@
 - **1 gennaio, 16:05 UTC. Bot corretto a giro in corso** (vittoria sicura e counter sprecati, `CHIUSURE.md`): tutte le macchine ripartite, i file dei risultati hanno due righe di intestazione, `stamp-prima.json` e `stamp.json`. **Non toccare `bout.ts`, `plan.ts`, `search.ts`, `tactics.ts`, `tactics.json` finché il giro non è finito.** Gli esami della scuola già cominciati restano da finire col bot con cui sono cominciati.
 - **16:20 UTC.** Notte-4 ha finito e prende 229 partite di studio e casa (parte `aiuto`).
 - **Dopo le ranked, prima degli esami:** la prova dei finali (`CHIUSURE.md`, "Se non chiudo, al prossimo turno muoio?"), divisa sulle dieci macchine.
+- **17:30 UTC. Prova dei finali: via, macchina per macchina, appena finisce la sua parte di ranked** (non si aspettano le altre; criterio in `CHIUSURE.md`, "Se non chiudo, al prossimo turno muoio?"). Unire `claude/nice-goodall-fnxilz`, poi in sottofondo, con gli stessi NET e NETS delle ranked: `./finali.sh PARTE PARTE`, da rilanciare uguale finché dice `done` per tutte. Consegna da solo `misure/finali/ris-PARTE.jsonl`. Nessuno guarda chi vince.
+  - notte-2: 0 1 2 (è già libera). piani-3: 3 4. mondo: 5 6. notte-4: 7 8, dopo la parte `aiuto`. notte-1: 9 10. notte-3: 11 12. piani-2: 13 14. principale: 15.
+  - studio e piani-1 niente: hanno ancora ranked per un pezzo.
