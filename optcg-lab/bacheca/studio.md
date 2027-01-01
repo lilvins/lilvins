@@ -9,6 +9,8 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Esame di Franky, parte 2 di 4: consegnata intera alle 11:17 UTC del 1 gennaio.** 100 coppie su 100, 0 errori, 0 id mancanti, 0 in più (id con `(i >> 1) % 4 == 2`); file `misure/scuola/esame-franky-da1e877d-2.jsonl.gz`, sha256 `3030a419b935f4eb…`. Durata: circa 3 ore e 55 minuti di gioco in tre tratti (07:11–07:45 fino al riavvio del contenitore, 07:51–09:48, 09:48–11:16), nessun processo caduto da solo. Chi vince non l'ho guardato. **Parte 3 partita alle 11:17 UTC**, stesso comando con 3 al posto di 2.
+
 **Esame di Franky, parte 2: 67 coppie su 100 alle 09:48 UTC**, 0 errori, file parziale sul ramo; rilanciato lo stesso comando per le 33 che mancano (circa 27 coppie l'ora).
 
 **Esame di Franky, parte 2: il contenitore si è riavviato verso le 07:45 UTC; ripresa alle 07:51 con lo stesso comando.** Fermati solo i processi: file e reti sono rimasti (G `dd45d5e90defcce2`, franky-1 `040352d876453933`, ricontrollate). Salve le 14 coppie già finite, righe intere; perse solo quelle a metà.
