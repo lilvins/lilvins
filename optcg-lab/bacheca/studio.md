@@ -9,6 +9,8 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Esame di Franky, parte 2: il contenitore si è riavviato verso le 07:45 UTC; ripresa alle 07:51 con lo stesso comando.** Fermati solo i processi: file e reti sono rimasti (G `dd45d5e90defcce2`, franky-1 `040352d876453933`, ricontrollate). Salve le 14 coppie già finite, righe intere; perse solo quelle a metà.
+
 **Esame della rete di Franky (`SCUOLA.md`, punto 3), parti 2 e 3 di 4: la 2 è partita alle 07:11 UTC del 1 gennaio**, dopo aver unito il ramo comune (`0f13699`). Rete scaricata dal sito privato (`nets/franky-1/`, sei file, sha256 uguali all'elenco del sito) e aperta con `rete.py unpack` in `.work/nets/franky-1`: pesi `040352d876453933`, uguali a `misure/scuola/OP18-021.txt`. Comando: `NET=/home/user/dati/G-sito NETA=$PWD/.work/nets/franky-1 ./scuola-esame.sh OP18-021 2 4 esame-franky-da1e877d`; 100 coppie per parte, rilancio finché ci sono tutte, poi la parte 3. Chi vince non lo guardo.
 
 **Bot di oggi contro quello del 29 dicembre, parte 7 di 9: consegnata intera alle 02:53 UTC del 1 gennaio.** 176 partite su 176, 0 errori, 0 id mancanti, 0 in più (gruppi 28–31 di 36); file `misure/notte2/ventinove-6f55763cc922-7.jsonl.gz`, sha256 `e534896da3c7e8b5…`. Durata: 1 ora e 41 minuti, un tratto solo, nessun processo caduto. Le vittorie non le ho contate né guardate. Macchina libera; non inizio altro.
