@@ -1,0 +1,13 @@
+// prezzo-assurde.ts CASES.json OUT.jsonl [KINDS]: what an absurd move cost. Each case of conta-assurde.ts is taken up again at that move with the other answer (die: each Blocker; hopeless, spare: no counter), and the strongest bots play on to the end with the same hidden cards. The move as it was played has its own result already.
+// SHARD=i/n. Goes on from where it was. NET, NETS (folder of the networks of their own).
+import { appendFileSync, existsSync, readFileSync } from "node:fs"; import { applyOfferedAction, createGame, getLegalActions, toGameAction, type GameState } from "@one-piece-sim/engine-core";
+import { Net } from "./net.js"; import { bout, deck, pilotFor, type Side } from "./bout.js"; import { say } from "./page/say.js";
+const [cases, out, kinds = "die,hopeless,spare"] = process.argv.slice(2) as [string, string, string?], [i, n] = (process.env.SHARD ?? "0/1").split("/").map(Number) as [number, number], net = await Net.load(process.env.NET!, 1, 32), had = new Set(existsSync(out) ? readFileSync(out, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l).key) : []);
+const own = new Map<string, Net>(), side = async (x: any): Promise<Side> => { if (x.net && !own.has(x.net)) own.set(x.net, await Net.load(`${process.env.NETS}/${x.net}`, 1, 32)); return { ...x, ...(x.net ? { own: { net: own.get(x.net)! } } : {}) }; };
+for (const [k, c] of (JSON.parse(readFileSync(cases, "utf8")) as any[]).filter((c) => kinds.split(",").includes(c.kind)).entries()) { if (k % n !== i) continue;
+  let s = createGame({ gameId: "g", p1: deck(c.a.leader, c.a.cards), p2: deck(c.b.leader, c.b.cards), seed: c.id, startingPlayer: c.first ? "p2" : "p1" } as any) as GameState; const before = c.moves.slice(0, c.at);
+  for (const m of before) { const L = getLegalActions(s, s.activePlayer), a = typeof m === "number" ? L[m]! : L.find((y) => y.actionId === m)!; s = applyOfferedAction(s, toGameAction(a, s.revision), a).state; }
+  const L = getLegalActions(s, s.activePlayer), a = await side(c.a), b = await side(c.b); for (const x of c.kind === "die" ? L.filter((y) => y.type === "block") : L.filter((y) => y.type === "pass")) { const key = `${c.id}:${c.at}:${x.actionId}`; if (had.has(key)) continue;
+    const t = Date.now(), r = await bout(net, a, b, c.id, c.first ? b : a, pilotFor(), [...before, x.actionId]), won = r.won === null ? null : (r.won === a.id ? "p1" : "p2") === c.side;
+    appendFileSync(out, JSON.stringify({ key, kind: c.kind, leader: c.leader, foe: c.foe, turn: c.turn, end: r.turns, life: c.life, did: c.did, other: say(s, x, "self"), before: c.won, won, more: r.moves.length - before.length, ms: Date.now() - t }) + "\n"); } }
+process.exit(0);
