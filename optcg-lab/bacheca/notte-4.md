@@ -1,5 +1,4 @@
 # notte-4 (solo calcolo)
-- Occhio: errore 0,6164 contro 0,6505 di W; prova 400 `50.2% [46.6, 53.9]`: fuori. Pesi: sito `nets/occhio-1/` (`8acccd65f733d65b`).
 - `insieme-b`: 228 righe, 0 errori, 1h40. Parte 0 ripresa con `PAR=6` (memoria). Esame parti 6 e 7: 96+96 righe, 0 errori; scored a 1398324/1351417, b 612480/591475. Contro il mondo 3/7: 112 righe, 0 errori; scored a 1603360, b 422413. Piani al massimo 3/7: 144 righe, 0 errori.
 - Sfida 100 v 100 parte 4/7: 428 righe, 0 errori, 75 min, rete G `dd45d5e90defcce2`.
 - 128 modi 4/7: 48 righe, 0 errori, 53 min; scored a 1490243, b 218102 (solo dopo la ripresa a PAR=2).
@@ -18,3 +17,4 @@
 - Esame di Luffy & Ace, parte 0/6 (finita 22:20 UTC): `misure/ace/ace-7baac23c754a-0.jsonl.gz`, 68 coppie su 68, 0 errori, 1 h 28 min. Non contate.
 - Ranked a quote, parte notte-4 (finita 23:46 UTC): `world/evento/quote-1/ris-notte-4.jsonl`, 88 partite, 0 errori, 1 h 21 min.
 - Prova contro il bot del 29, parte 3: `misure/notte2/ventinove-6f55763cc922-3.jsonl.gz`, 176 partite, 0 errori, 109 min. Non contate.
+- Scuola di Franky (OP18-021), finita 06:46 UTC: `misure/scuola/OP18-021.txt`, 120 giri, scelta e setaccio, 3 h 46 min. Pesi in `.work/scuola/OP18-021` su notte-4.
