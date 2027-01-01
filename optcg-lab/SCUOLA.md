@@ -11,6 +11,7 @@ Le sei reti servono anche a un confronto onesto fra questi sei mazzi: oggi un ma
 - Avversari pesati come il campo di oggi, arrotondato: Rocks, Buggy e Franky 4, Luffy rosso/viola 3, Gunko, Robin, Enel viola, Luffy rosso/verde, Luffy & Ace e Mr. 0 2, Spandam, Law, Enel giallo e Teach 1. Mai contro lo stesso Leader.
 - Liste in `misure/scuola/liste.json`: 45 volte su 100 la lista dell'esame, 35 le altre meglio piazzate di novembre e dicembre, 20 quelle di prima.
 - **Una lista sola per mazzo in tutte le prove**, scelta adesso: l'ultimo piazzamento importante, oppure la lista già indicata dall'utente (Franky, Buggy, Luffy & Ace).
+- **Aggiunto alle 03:05 UTC, prima di ogni risultato: anche Rocks OP17-039**, lo stesso metodo e lo stesso criterio. È il Leader più iscritto nelle coppe e nel confronto fra i mazzi deve essere giocato bene anche lui. Lista: 1ª alla coppa online #153 del 23 dicembre (`misure/scuola/liste-OP17-039.json`). Gli esami diventano sei.
 
 ## Criterio, per ogni mazzo (lo stesso di `ACE.md`)
 Coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una volta il mazzo ha la rete nuova, una volta G.
@@ -18,6 +19,7 @@ Coppie di partite con le stesse liste e le stesse mescolate, metà da primo: una
 2. **Setaccio**: 3.000 coppie nuove, sola rete. Passa solo se tutto l'intervallo sta sopra zero.
 3. **Esame col bot più forte** dai due lati: 400 coppie nuove, seme tirato al momento, contate una volta sola. Entra da +1 punto in su; è dimostrata solo se tutto l'intervallo sta sopra zero. Sono cinque esami: per dire che il metodo funziona in generale si guarda la media dei cinque, non il migliore.
 4. La rete nuova si dà solo a chi gioca quel Leader.
+L'esame si gioca con `scuola-esame.sh LEADER P N SEME`, stesse liste e stesso campo dell'allenamento.
 Chi non passa il setaccio tiene G, senza altri tentativi per ora.
 
 ## Confronto fra i sei mazzi
@@ -30,3 +32,19 @@ Chi non passa il setaccio tiene G, senza altri tentativi per ora.
 - Il piano di Franky contro Luffy rosso/viola resta al Laboratorio dei piani: qui non si tocca e non si giudica.
 
 ## Esiti
+Rete sola, prime due tappe (il bot al massimo viene con l'esame). Fra parentesi l'intervallo al 95%.
+
+| Mazzo | Scelta: giri 40 / 80 / 120 | Setaccio su 3.000 coppie | Passa |
+|---|---|---|---|
+| Mr. 0 ST38-001 | +11,7 / +15,1 / +17,8 | 68,0 contro 53,3: **+14,7** (12,9-16,6) | sì, giro 120 |
+| Franky OP18-021 | +1,7 / +4,4 / +6,5 | 66,6 contro 58,3: **+8,3** (6,4-10,2) | sì, giro 120 |
+| Rocks OP17-039 | +5,8 / +8,2 / +11,4 | 70,1 contro 58,4: **+11,7** (9,9-13,6) | sì, giro 120 |
+| Buggy OP09-042 | +5,0 / +8,0 / +8,5 | 61,8 contro 55,8: **+6,0** (4,2-7,9) | sì, giro 120 |
+
+- In tutti il giro migliore è l'ultimo e la crescita non si era ancora fermata: se gli esami danno ragione al metodo, vale la pena allenare di più. Prima si finisce questo giro, senza cambiare niente a metà.
+- Franky contro Spandam peggiora: 9,6 contro 18,3, −8,7 ± 8,5 su 104 coppie. Su tredici avversari uno così può uscire per caso; si riguarda nell'esame.
+- Buggy contro Franky resta il suo incontro peggiore: 34,0 contro 30,8 (+3,2 ± 3,9, non dimostrato).
+- Mr. 0 guadagna contro ogni avversario del campo, di meno dove vinceva già più di 8 partite su 10 (Enel viola, Teach).
+
+### Esami col bot più forte
+Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci: Mr. 0 `esame-mr0-858d1ae2`, Franky `esame-franky-da1e877d`. Si contano una volta sola, a parti tutte arrivate. Rocks `esame-rocks-45088d89`, tirato alle 07:14 UTC, sempre dopo il setaccio. Buggy `esame-buggy-b3ad4223`, tirato alle 07:28 UTC, dopo il setaccio.
