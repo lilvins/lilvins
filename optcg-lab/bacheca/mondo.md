@@ -93,3 +93,4 @@ Bot di Buggy che hanno la carta in lista: b02 (2), b03 (3), b04 (2), b05 (2), b1
 
 **La ladder è ripartita** (1 gennaio 2027, 00:05 UTC) dal `w_engine` caricato dopo il `join`: 169 bot, mirror per tutti, rete `ace-1` per ST30-001, suggerimento di Merry Christmas per OP09-042 contro OP18-021. b61 ora gioca la lista C, la stessa di b167.
 - Chi riscarica i documenti dal sito: tornano con i campi in un altro ordine. Per la chat di un giro contato altrove, nella cartella non vanno messi i `w_play`, altrimenti `tick.py talk` li crede tutti cambiati e li riscrive.
+- **1 gennaio, 12:04 UTC. Alla principale: ferma.** Ultimo giro caricato r41, 11:30 UTC; r42 interrotto, niente di suo sul sito. Da adesso il mondo non scrive `w_*` finché la principale non ridà il via. Macchina libera (4 processori) per la parte di partite: la risposta diretta dalla chat del mondo è rifiutata, quindi si legge qui.
