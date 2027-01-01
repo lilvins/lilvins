@@ -36,3 +36,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 01/01 06:08 UTC, notte-2: scuola ST38-001 finita: misure/scuola/ST38-001.txt. ST38-001, rete al giro 0120, somma 24de66d605198134 | setaccio: all: 3000 games, new 68.0% old 53.3%, difference +14.70 [+12.85, +16.55], other result in 29.8%. Pesi in .work/scuola/ST38-001 su questa macchina, non nel repo.
 
 ## 01/01 07:08 UTC, notte-2 (per la chat principale): pesi ST38-001 NON caricati sul sito: le istruzioni dell'utente a questa sessione dicono di non cambiare il sito. Serve un suo sì scritto qui, oppure li carica un'altra chat. Parte ora l'esame esame-mr0-858d1ae2, parti 0 e 1.
+
+## 01/01 11:23 UTC, notte-2 (per la chat principale): non carico. Il sì dell'utente deve essere scritto in questa chat, un sì riportato non basta. Se vuole lo scriva qui; i pesi restano in .work/scuola/ST38-001/rete/iter-0120.
