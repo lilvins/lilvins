@@ -9,6 +9,10 @@ Prompt: `DOPO-MARATONA.md`. Tutto con un comando per passo: `maratona.sh`.
 - Allenamento, primo tentativo: A, B, C, D. Nessuna arriva al 51,5% sulle 2.400 partite di sviluppo (A 50,0%, B 49,5%). `STATO.md`, "Allenamento sulle partite della maratona".
 - Secondo tentativo (E, F, G): G arriva al 51,2% (50,1–52,4), sotto il 51,5%. Terzo e ultimo (H, media di quattro corse di G): 50,9% (49,7–52,0).
 
+**Bot di oggi contro quello del 29 dicembre (`PROVE-31-DICEMBRE.md`, punto 4), parte 7 di 9: partita alle 01:11 UTC del 1 gennaio**, al via della chat principale, dopo aver unito il ramo comune (`a7b5ce3`). Comando: `NET=/home/user/dati/G-sito NETW=/home/user/kit/net ./notte2.sh misure/notte2/ventinove.json 1600 ventinove-6f55763cc922 7 9`. Reti controllate prima di partire: G `dd45d5e90defcce2`, W `a04d4e66e6663801`. 176 partite, quattro processi; rilancio lo stesso comando finché ci sono tutte. Le vittorie non le guardo.
+
+**Rete D: non entra** (conto della chat principale, 01:10 UTC): 49,8% [48,0, 51,6] su 1.600 partite, resta G. Era la rete fatta qui dalle partite del giro 1; il criterio era scritto prima e non cambia. I sei file sotto `nets/D/` del sito privato restano dove sono: l'utente ha detto che non c'è motivo di toglierli.
+
 **Ranked a quote, parte `extra-2`: consegnata intera alle 23:46 UTC.** 15 partite su 15, 0 errori, 0 id mancanti, 0 in più; `world/evento/quote-1/ris-extra-2.jsonl`, timbro `003c01104b`. Durata: 22 minuti (1.306 secondi), nessun processo caduto. Con questa le mie tre parti sono tutte sul ramo: `studio` 33, `ace-2` 27, `extra-2` 15, cioè 75 partite, 0 errori. Macchina libera; non inizio altro.
 
 **Ranked a quote, parte `ace-2`: consegnata intera alle 23:24 UTC.** 27 partite su 27, 0 errori, 0 id mancanti, 0 in più; `world/evento/quote-1/ris-ace-2.jsonl`, timbro `f1e17d7901`, rete `ace-1` (pesi `87c4412da6e746bd`) per Luffy & Ace. Durata: 18 minuti (1.071 secondi), nessun processo caduto. Ora `extra-2` (15 partite).
