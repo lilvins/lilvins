@@ -12,6 +12,7 @@
   tick.py event jobs ENGINE OUT [--parts 3 --delay MIN]   pairs of the next block, OUT/block.json, and its matches, OUT/part-N.jsonl
   tick.py event play PART RESULTS [--net]   plays a part; run again, it goes on from where it was
   tick.py event join ENGINE OUT BLOCK RESULTS...   points, times and documents of the block
+  tick.py since FOLDER OUT --from MS [--name N]   closes the season and starts another that counts only the ranked matches begun from that real moment on; FOLDER has all the documents
   tick.py add   ENGINE OUT FILE.json    new bots in a world already going, or a new list or style for a bot added this way: FILE is [{name, leader, cards, style, plans, bio, goal, voice, hours}], or [{name, cards?, plans?, style?, why}] for a change. They play from the moment the world is written up to; nothing already written changes
   tick.py show  ENGINE                  a summary, for whoever looks after the world
 
@@ -28,7 +29,7 @@ dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 FIELD = load(LAB + "/field.json"); BOOK = load(LAB + "/tactics.json")["tactics"]
 PLANS = load(HERE + "/plans.json") if os.path.exists(HERE + "/plans.json") else {} # what matchup.py found, Leader by Leader
 PILOT = os.environ.get("PILOT", load(LAB + "/forte.json")["pilot"]) # like the site's sparring at its highest level (forte.json), as the user wants; the pilot that won the challenge of the 100 thinks 2.3 times longer and an hour of world would no longer fit in an hour (SFIDA-MODELLI.md); the matches the site shows are played by the bot that plans whole turns (plan.ts), with these options on top of its own; the trials of the groups too, since the evening of 30 December 2026
-NETS = load(HERE + "/nets.json") if os.path.exists(HERE + "/nets.json") else {} # networks of their own: name -> {leaders, bots, weights}. Their folders are $NETS/NAME, taken from nets/NAME/ of the site (rete.py unpack)
+NETS = load(os.environ.get("NETS_FILE", HERE + "/nets.json")) # networks of their own: name -> {leaders, bots, weights}. Their folders are $NETS/NAME, taken from nets/NAME/ of the site (rete.py unpack)
 def own_net(b):
     """The folder of the network this bot plays with, None for the common one. A network that should be there and is not stops the world: nobody plays with the wrong one unnoticed."""
     n = next((n for n, x in NETS.items() if b["id"] in x.get("bots", []) or b["leader"] in x.get("leaders", [])), None)
@@ -53,7 +54,7 @@ class Bench:
         self.w = [self.worker() for _ in range(n)]; self.fell = 0
         for w in self.w: assert w.stdout.readline().strip() == "ready"
         self.played = 0
-    def worker(self): return subprocess.Popen([LAB + "/run.sh", "bench.ts"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+    def worker(self): return subprocess.Popen([LAB + "/run.sh", "bench.ts"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1, env={**os.environ, "NODE_OPTIONS": os.environ.get("NODE_OPTIONS", "") + " --max-old-space-size=" + os.environ.get("HEAP", "2800")}) # the last limit counts: with many workers the machine has no room for the 8 GB each may take otherwise
     def play(self, jobs):
         """Plays them all and gives the results in the same order."""
         import threading
@@ -107,7 +108,7 @@ def rome(ms):
 
 class World:
     def __init__(self, s): global AHEAD; AHEAD = s.get("ahead", 0); self.own, self.minds, self.event, self.hold, self.fresh = {}, {}, None, [], {}; self.__dict__.update(s); self.by = {b["id"]: b for b in self.bots}; self.home = {m: g for g in self.groups for m in g["members"]}
-    rules = RULES; ver = os.environ.get("BOT", "G con i piani di turno")
+    rules = RULES; ver = os.environ.get("BOT", load(LAB + "/forte.json")["name"])
     def state(self): return {k: v for k, v in self.__dict__.items() if k not in ("by", "home", "r", "bench", "facts")}
 
     def seed(self, t):
@@ -607,6 +608,37 @@ def season(W, now, name):
     W.duels, W.start_games, W.since, W.season, W.seasonEnds, W.event = {}, 0, now, n + 1, now + 28 * DAY, None
 
 
+def since(W, folder, S, now, name):
+    """The season is closed as in season(), then everybody starts again from 1500 with only the ranked matches begun from S on: points, records, streaks and opponents are worked out again from those, in the order they were played. FOLDER has every w_play document from S on. What is written and still to come stays to come."""
+    assert not W.event or W.event["played"] == W.event["turns"], "a marathon is still on"
+    plays = {int(f[len(folder) + 9:-5]): load(f)["games"] for f in glob.glob(folder + "/w_play__*.json")}; miss = [p for p in W.docs if p.startswith("w_play/") and int(p[7:]) >= S // QUARTER and int(p[7:]) not in plays]; assert not miss, f"documents missing: {miss}"
+    W.settle(now); n = sum(bool(re.fullmatch(r"w_seasons/\d+", p)) for p in W.docs); begun = W.__dict__.get("since", W.start); how = strength([b["id"] for b in W.bots], W.duels, True); line = sorted(W.bots, key=lambda b: (-b["now"][0], -b["now"][3]))
+    past = lambda b: [h for h in b["hist"] if h[0] <= now]
+    W.fresh[f"w_seasons/{n}"] = dict(v=1, id=n, name=name, start=begun, end=now, ranked=sum(b["now"][2] for b in W.bots) // 2, placement=W.start_games, rules=W.rules, bot=W.ver, table=[dict(id=b["id"], leader=b["leader"], elo=b["now"][0], peak=b["now"][1], games=b["now"][2], won=b["now"][3], force=how[b["id"]][0], off=how[b["id"]][1]) for b in line])
+    for k in range(8): W.fresh[f"w_seasons/{n}-{k}"] = dict(v=1, season=n, bots=[dict(id=b["id"], plans=b["plans"], hist=dump(past(b)), last=dump([x for x in b["last"] if x[0] <= now]), foes=dump(b["foes"]), decks=[{x: d[x] for x in ("key", "name", "from", "to", "games", "won")} for d in b["decks"]]) for i, b in enumerate(W.bots) if i % 8 == k])
+    W.hold.append([begun // QUARTER, now // QUARTER])
+    for d in W.decks.values(): d["hold"] = True
+    old = {b["id"]: sum(h[0] > S for h in b["hist"]) for b in W.bots}; W.later = [x for x in W.later if x[1] != "game"]; W.duels = {}
+    for b in W.bots:
+        b.update(elo=1500, peak=1500, games=0, won=0, streak=0, now=[1500, 1500, 0, 0, 0], hist=[[S, 1500, 0, 0]], last=[], foes={}, sofar={})
+        for d in b["decks"]: d["games"] = d["won"] = 0
+    games = sorted((g for x in plays.values() for g in x if g["start"] >= S), key=lambda g: g["start"]); m = 0
+    for g in games:
+        W.lately(g)
+        if g["kind"] != "ranked": continue
+        a, b = W.by[g["a"]], W.by[g["b"]]; s = 0.5 if g["won"] is None else 1 - g["won"]; e = 1 / (1 + 10 ** ((b["elo"] - a["elo"]) / 400)); m += 1
+        for x, y, r, up, key_, side in ((a, b, s, e, "da", "la"), (b, a, 1 - s, 1 - e, "db", "lb")):
+            g[key_] = d = round((32 if x["games"] < 30 else 20) * (r - up)); x["elo"] += d; x["games"] += 1; x["won"] += r == 1; x["peak"] = max(x["peak"], x["elo"]); x["hist"].append([g["end"], x["elo"], x["games"], x["won"]])
+            x["streak"] = (max(x["streak"], 0) + 1 if r == 1 else min(x["streak"], 0) - 1) if r != 0.5 else 0; f = x["sofar"].setdefault(y["leader"], [0, 0]); f[0] += r == 1; f[1] += 1
+            W.later.append([g["end"], "game", dict(who=x["id"], foe=y["leader"], won=int(r == 1), deck=g[side], now=[x["elo"], x["peak"], x["games"], x["won"], x["streak"]], duel=[a["id"] + " " + b["id"], s] if key_ == "da" else None)])
+    W.later.sort(key=lambda x: x[0])
+    for b in W.bots: b["last"].sort(reverse=True)
+    for q, g in plays.items():
+        if any(x["start"] >= S for x in g): W.plays[str(q)] = g
+    W.start_games, W.since, W.season, W.seasonEnds, W.event = 0, S, n + 1, now + 28 * DAY, None
+    W.settle(now); print(m, "ranked from", time.strftime("%d/%m %H:%M", time.gmtime((S - AHEAD) / 1000)), "UTC;", sum(b["now"][2] for b in W.bots) // 2, "already over;", sum(b["games"] == 0 for b in W.bots), "bots without one")
+
+
 def add(W, new, now):
     """Bots with a coach come in like everybody at a reset: 1500 points, no match, the same pilot. They queue from W.until on, so what is written stays as it is."""
     assert not W.event or W.event["played"] == W.event["turns"], "a marathon is on: wait for its end"
@@ -653,7 +685,7 @@ def stamp(net):
 def event(what, a, opt, now):
     if what == "play":
         import queue, threading
-        part, out = a[0], a[1]; mark = stamp("--net" in a); jobs = [json.loads(l) for l in open(part)]; done = [json.loads(l) for l in open(out)] if os.path.exists(out) else []
+        part, out = a[0], a[1]; mark = stamp("--net" in a); jobs = [json.loads(l) for l in open(part)]; [x.update(net=own_net(x)) for j in jobs for x in (j["a"], j["b"]) if x.get("net")]; done = [json.loads(l) for l in open(out)] if os.path.exists(out) else []
         assert not done or done[0] == mark, "these results were played with other rules, code or network: start a new file"
         ok = [x for x in done[1:] if "error" not in x]; have = {x["id"] for x in ok}; todo = queue.SimpleQueue(); [todo.put(j) for j in jobs if j["id"] not in have]; left = todo.qsize(); print(len(have), "already played,", left, "to go", flush=True)
         with open(out, "w") as f:
@@ -750,6 +782,7 @@ def main():
     if mode == "event": return event(a[0], a[1:], opt, now)
     if mode == "add": W = World(engine(a[0])); now += 0 if "--at" in a else AHEAD; add(W, load(a[2]), now); return write(W, a[1], now)
     if mode == "season": W = World(engine(a[0])); now += 0 if "--at" in a else AHEAD; season(W, now, opt("--name", "Season di prova")); return write(W, a[1], now)
+    if mode == "since": W = World(engine(a[0])); now += AHEAD; since(W, a[0], int(opt("--from", "0")) + AHEAD, now, opt("--name", "Prima")); return write(W, a[1], now)
     if mode == "cut":
         W = World(engine(a[0])); T = int(opt("--from", "0")) // MIN * MIN; assert now < T < W.until, "choose a moment between now and the end of what is written"; cut(W, a[1], a[2], T); os.makedirs(a[3], exist_ok=True)
         z = base64.b64encode(zlib.compress(dump(W.state()).encode(), 9)).decode(); open(a[3] + "/w_engine__0.json", "w").write(dump(dict(i=0, n=1, z=z))); return
@@ -764,6 +797,9 @@ def main():
         W.until = max(W.until, now + int(float(opt("--lead", "0")) * MIN)) # to be watched: the first match starts when its documents are on the site
     W.r, W.bench, W.facts, W.t0 = random.Random(secrets.token_hex(8)), bench, [], W.until; n0 = W.count; k0 = len(W.tests)
     W.equip(); W.recheck(); W.run(now + int(float(opt("--hours", "3")) * HOUR)); bench.close()
+    if W.__dict__.get("pilot") != PILOT: # the whole world has changed bot: said once, at the start of the first match played with it
+        new = sorted((g["start"], g["a"], g["b"]) for q in W.plays.values() for g in q if g["start"] >= W.t0)
+        if new: W.fact(new[0][0], "bot nuovo", list(new[0][1:]), pilot=PILOT); W.pilot = PILOT
     ev = sorted([(g["start"], 1) for q in W.plays.values() for g in q if g["start"] >= W.t0] + [(g["end"], -1) for q in W.plays.values() for g in q if g["start"] >= W.t0]); live, best, low = 0, 0, 99
     for x, d in ev:
         live += d; best = max(best, live)
