@@ -38,10 +38,11 @@ Rete sola, prime due tappe (il bot al massimo viene con l'esame). Fra parentesi 
 |---|---|---|---|
 | Mr. 0 ST38-001 | +11,7 / +15,1 / +17,8 | 68,0 contro 53,3: **+14,7** (12,9-16,6) | sì, giro 120 |
 | Franky OP18-021 | +1,7 / +4,4 / +6,5 | 66,6 contro 58,3: **+8,3** (6,4-10,2) | sì, giro 120 |
+| Rocks OP17-039 | +5,8 / +8,2 / +11,4 | 70,1 contro 58,4: **+11,7** (9,9-13,6) | sì, giro 120 |
 
-- In tutti e due il giro migliore è l'ultimo e la crescita non si era ancora fermata: se gli esami danno ragione al metodo, vale la pena allenare di più. Prima si finisce questo giro, senza cambiare niente a metà.
+- In tutti e tre il giro migliore è l'ultimo e la crescita non si era ancora fermata: se gli esami danno ragione al metodo, vale la pena allenare di più. Prima si finisce questo giro, senza cambiare niente a metà.
 - Franky contro Spandam peggiora: 9,6 contro 18,3, −8,7 ± 8,5 su 104 coppie. Su tredici avversari uno così può uscire per caso; si riguarda nell'esame.
 - Mr. 0 guadagna contro ogni avversario del campo, di meno dove vinceva già più di 8 partite su 10 (Enel viola, Teach).
 
 ### Esami col bot più forte
-Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci: Mr. 0 `esame-mr0-858d1ae2`, Franky `esame-franky-da1e877d`. Si contano una volta sola, a parti tutte arrivate.
+Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci: Mr. 0 `esame-mr0-858d1ae2`, Franky `esame-franky-da1e877d`. Si contano una volta sola, a parti tutte arrivate. Rocks `esame-rocks-45088d89`, tirato alle 07:14 UTC, sempre dopo il setaccio.
