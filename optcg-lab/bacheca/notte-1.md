@@ -28,3 +28,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 00:56 UTC rete D parte 0, parziale: 188 partite su 192, errori 0; mancano i 1454 1596 1597 1599; il comando sta ancora girando (quarto giro)
 - 01:10 UTC rete D parte 0 finale: 192 partite su 192, errori 0, nessuna mancante; il comando è finito da solo alle 01:09 UTC. Ho finito i lavori
 - 01:13 UTC prendo la prova contro il bot del 29 dicembre, parte 0 (ventinove-6f55763cc922 0 9), rete G e rete W verificate
+- 04:00 UTC ventinove parte 0 finale: 192 partite su 192, errori 0, nessuna mancante; il comando è finito da solo alle 04:00 UTC
