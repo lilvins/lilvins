@@ -100,3 +100,4 @@ Segnalata dall'utente su una ranked: `1998772_e06504`, turno 14, Rocks (b55) con
 - **Entra se** il bot corretto chiude più turni di oggi, con l'intervallo al 95% (a partite intere) tutto sopra lo zero, **e** quando la regola scatta il turno si chiude almeno 95 volte su 100.
 - Si riportano anche i turni in cui oggi chiudeva e corretto no.
 - Precisazione, prima di giocare (1 gennaio, 14:30 UTC): **decidono i turni di tutti**, di chi poi ha vinto e di chi ha perso, in 300 partite del giro `quote-2`, un seme a testa. Cercare solo fra chi ha perso sceglierebbe proprio i casi in cui oggi sbaglia. I turni di chi ha perso, in tutte le partite, con 3 semi, servono solo a stimare quante partite si recuperano.
+- Nota (1 gennaio, 15:00 UTC), nessun risultato ancora guardato: la rete nuova di Buggy non è su questa macchina e la prova si era fermata lì. Nei turni in cui gioca un Buggy con quella rete, al suo posto gioca G, uguale per tutti e due i bot.
