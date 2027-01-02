@@ -94,6 +94,8 @@ Serve perché le reti nuove hanno imparato contro G: nel confronto fra mazzi vin
 - Comandi: `ROUND=2 NETS=CARTELLA ./scuola.sh LEADER` e `ROUND=2 NETS=CARTELLA ./scuola-esame.sh LEADER P N SEME`.
 
 ### Curva di Franky ramp (2 gennaio, 04:05 UTC): non passa, l'esame aspetta
+
+**In sospeso dal 2 gennaio, 13:00 UTC, per scelta dell'utente**, che non è sicuro di OP05-074 a 5 DON!!: né esame né altro allenamento finché non ne riparla. I pesi restano su notte-2.
 Da `misure/scuola/curva-OP18-021-ramp.txt`, criterio scritto prima: almeno 70 volte su 100 quando la carta è in mano coi DON!! giusti.
 
 | Carta | Rete sola | Bot più forte |
