@@ -179,10 +179,30 @@ L'effetto di Teach OP09-081 costa una carta della mano e non ha un limite per tu
 - **77 volte ha vinto in quel turno.** In 64 il bot aveva già trovato la vittoria certa (`win=48`): ogni scarto alza di poco quello che la riga chiede, quindi l'effetto torna sempre davanti all'attacco. Non fa perdere, ma butta carte che non servono.
 - **49 volte non ha vinto in quel turno**, e in 48 il bot non credeva di vincere: era la scelta normale. Di quelle 49 partite ne ha vinte 5. Molte possono essere state già perse, quindi il costo va misurato.
 
-**Correzione 1**, senza criterio perché non cambia chi vince: fra vittorie certe uguali si preferisce attaccare subito, senza carte o effetti prima. Si controlla che ogni vittoria certa resti tale.
+**Causa dei 77 (trovata alle 15:05 UTC): un errore nel conto, che riguarda tutti i mazzi.** Alla rete due carte uguali si mostrano una volta sola (`table` in `net-core.ts`), perché per lei sono la stessa scelta. Il conto della chiusura (`front`, `look`, `resist` in `plan.ts`) leggeva quello stesso elenco, quindi **due Personaggi uguali in campo valevano come un attaccante solo**, sia nell'attacco del bot sia in quello che si aspetta dall'avversario. Lo stesso elenco lascia fuori anche gli attacchi troppo deboli per arrivare al Leader: chi ci arriva **solo con dei DON!!** non era contato affatto (trovato alle 16:04 UTC da `gemelli-test.ts`). Dopo un effetto, invece, il conto era fatto sull'elenco intero: l'effetto sembrava alzare quello che la riga chiede anche quando non cambiava niente, e con il Leader di Teach si poteva ripetere all'infinito.
 
-**Correzione 2, criterio scritto alle 15:10 UTC, prima di giocare.** `una.ts`: 65 posizioni, tutte quelle delle 517 partite in cui, prima del secondo uso nello stesso turno, il bot non era sicuro di vincere. Stesse carte nascoste, stessi semi, tre partite per modo, fino alla fine: il bot com'è contro lo stesso bot che nel suo turno usa l'effetto una volta sola (a meno che il secondo uso sia dentro una vittoria certa). Conto una volta sola con `una.py`, quando ci sono tutte le 390 partite.
+**Correzione 1.** Il conto legge tutte le mosse; nella riga attacca per primo il primo dei due uguali, che è quello offerto; a chi è troppo debole si danno prima i DON!!; una carta o un effetto prima degli attacchi solo se, contro le stesse 16 mani, rende la vittoria migliore degli attacchi da soli.
+
+- `gemelli-test.ts`, 64 partite finite: 5.338 scelte, 8.709 righe proposte, la prima mossa di ognuna è sempre fra quelle offerte (prima della seconda parte della correzione ne mancavano 7 su 2.642).
+- Con la sola prima parte: i 62 turni di Teach con la vittoria certa, rigiocati dal bot corretto, sono vinti tutti nel turno (62 su 62). Usi del Leader per turno: da 3,8 a 0,2.
+- Quanto costava: `chiusure-mancate.ts` su un decimo del giro `quote-2` (424 partite) trova 32 turni vinti secondo la somma della forza che il bot non poteva vedere; in 10 di quelli poi ha perso la partita. È una somma che esagera (vedi sopra), quindi si rigiocano.
+- **Criterio, scritto alle 15:13 UTC prima di rigiocarli:** `gemelli.ts`, quei 32 turni col bot di prima e con quello corretto, stesse carte nascoste. Entra se ne chiude almeno tanti quanti prima. Il bot corretto li rigioca da capo con la correzione completa (16:06 UTC); le sue partite con la sola prima parte sono messe da parte, senza guardare chi vinceva.
+
+**Esito (17:50 UTC): passa il criterio, entra a girone finito.** 32 turni su 32, nessun errore.
+
+| | Bot di prima | Bot corretto |
+|---|---|---|
+| Turni chiusi | 14 | 16 (2 in più, nessuno in meno) |
+| Partite vinte alla fine | 25 | 23 |
+
+- +6,3 punti di turni chiusi, con pochissimi casi: **non è provato** che faccia vincere di più. Le partite vinte vanno di due nell'altro verso, e con un seme a testa può essere fortuna.
+- **I 10 persi qui sopra erano gonfiati**, come la volta scorsa: in 19 turni su 32 nemmeno il bot corretto è sicuro di vincere.
+- In un caso era sicuro e non ha chiuso: l'avversario aveva in mano più counter di tutte le 48 mani immaginate. Nell'ultimo attacco però ha lasciato 5 DON!! fermi, senza darli al Leader: è la scelta normale del pianificatore, da guardare a parte.
+- I 62 turni di Teach, rigiocati con la versione completa: 62 vinti su 62, da 3,8 a 0,2 usi del Leader. `certa-test.ts`: rimescolate le carte coperte, stessa mossa 25 volte su 25, 14 vittorie sicure giocate.
+
+**Correzione 2, criterio scritto alle 14:59 UTC, prima di giocare.** `una.ts`: 65 posizioni, tutte quelle delle 517 partite in cui, prima del secondo uso nello stesso turno, il bot non era sicuro di vincere. Stesse carte nascoste, stessi semi, tre partite per modo, fino alla fine: il bot com'è contro lo stesso bot che nel suo turno usa l'effetto una volta sola (a meno che il secondo uso sia dentro una vittoria certa). Conto una volta sola con `una.py`, quando ci sono tutte le 390 partite.
 
 - Entra se la differenza è zero o più: a parità si tiene la mano.
 - "Provato" si scrive solo se l'intervallo al 95% è tutto sopra zero. Con 65 posizioni si vedono solo differenze grandi.
 - Se la differenza è sotto zero resta fuori, e si scrive.
+- **Ricominciata da capo** (15:13 UTC): la prima volta è stata fermata a 119 partite su 390, senza guardare chi vinceva, perché il bot aveva l'errore qui sopra. Stesse 65 posizioni e stesso criterio, ma tutti e due i modi con il bot corretto (la versione completa).
