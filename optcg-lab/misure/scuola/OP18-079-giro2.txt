@@ -1,0 +1,22 @@
+secondo giro, da battere spandam-1, avversari con la loro rete: OP17-039 rocks-1,OP18-021 franky-1,OP09-081 teach-1,ST38-001 mr0-1,ST10-002 rp-1,ST30-001 ace-1
+OP18-079, rete al giro 0120, somma ec9e6bd1f7814830
+scelta, giro 0040: all: 1200 games, new 72.1% old 69.8%, difference +2.33 [-0.38, +5.04], other result in 22.3%
+scelta, giro 0080: all: 1200 games, new 73.0% old 69.8%, difference +3.25 [+0.56, +5.94], other result in 23.4%
+scelta, giro 0120: all: 1200 games, new 73.9% old 69.8%, difference +4.17 [+1.36, +6.98], other result in 25.3%
+setaccio: all: 3000 games, new 74.0% old 69.6%, difference +4.37 [+2.63, +6.10], other result in 23.8%
+TUTTE      3000 nuova  74.0 G  69.6    +4.4 ± 1.7  durata 16.2/15.7
+pari       1500 nuova  69.2 G  64.3    +4.9 ± 2.6  durata 16.5/16.0
+dispari    1500 nuova  78.7 G  74.9    +3.8 ± 2.3  durata 16.0/15.5
+Rocks       402 nuova  69.9 G  61.7    +8.2 ± 5.4  durata 16.0/15.9
+Franky      396 nuova  83.3 G  84.3    -1.0 ± 4.5  durata 15.7/15.6
+Buggy       376 nuova  41.0 G  43.6    -2.7 ± 5.1  durata 14.7/14.1
+Luffy RP    334 nuova  80.2 G  72.8    +7.5 ± 5.7  durata 18.8/17.3
+ST30-001    218 nuova  88.5 G  88.1    +0.5 ± 4.5  durata 14.2/13.8
+Gunko       210 nuova  83.3 G  79.5    +3.8 ± 5.1  durata 16.4/16.0
+Enel P      210 nuova  78.1 G  75.2    +2.9 ± 6.7  durata 16.3/15.9
+Mr. 0       188 nuova  79.3 G  60.6   +18.6 ± 7.4  durata 17.6/16.8
+Robin       184 nuova  58.7 G  56.5    +2.2 ± 8.0  durata 15.8/15.4
+Luffy RG    174 nuova  92.0 G  87.9    +4.0 ± 4.6  durata 16.8/16.3
+Teach       110 nuova  57.3 G  49.1    +8.2 ±10.1  durata 14.9/14.6
+Enel Y      100 nuova  86.0 G  81.0    +5.0 ± 9.8  durata 18.5/18.5
+Law          98 nuova  89.8 G  77.6   +12.2 ± 8.1  durata 17.1/16.5
