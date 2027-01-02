@@ -1,5 +1,6 @@
 # Piani per incrocio, gruppo 1
 
+- **Ranked, 50 a testa, `piani-1` e le nove parti `-b`**: 993 partite su 993 alle 01:09 UTC.
 - **Dopo le ranked** (917 su 993 alle 00:07 UTC del 2 gennaio): esame di OP09-042 col pilota di partenza, parte 1 e poi, se nessuno le prende, 2 e 3, perché `buggy-1` è ancora solo qui.
 
 - **Ranked ripartite col bot corretto** alle 16:06 UTC: `piani-1` da 321 su 492, poi le nove parti `-b` con Buggy. **Per la principale, esame di OP09-042**: le 144 coppie già giocate sono del bot di prima (senza `win=48,neat=1`), e `scuola-esame.sh` prende il pilota da `forte.json`: riprendendo adesso si mescolerebbero due bot. Non lo riprendo finché non dici se fissare il pilota di prima o rifarlo da capo.
