@@ -61,3 +61,13 @@
   | notte-2, piani-2 | niente | le due reti nuove |
   | piani-1 | niente | dopo le ranked, esame Buggy, parte 1 |
 - **Esame di Rocks contato: +2,25 [−2,87, +7,37] su 400 coppie.** Entra, non dimostrata (`SCUOLA.md`, "Esiti").
+
+## 2 gennaio, 00:45 UTC: due passaggi di mano
+- **Spandam va a notte-2**, subito dopo allenamento, setaccio e curva di Franky ramp: la macchina di piani-2 dopo il riavvio non ha più AMX. Comando di prima: `NET=... NETD=... ./scuola.sh OP18-079`.
+- **piani-2** prende **Burgess parte 4** e poi **Mr. 0 parte 3** (`esame-mr0-858d1ae2`, `PILOT` vecchio). Lo studio non le fa più: finisce i finali 8 (e 2, se manca) e si ferma.
+- Finali raccolti: 0, 1, 3, 4, 6, 7, 9, 11, 13, 15. Mancano 2, 5, 8, 10, 12 e la mia 14. Nessuno guarda l'esito prima che ci siano tutti e sedici.
+- **01:20 UTC. Ranked finite e sul sito**: 4.225 su 4.225, 0 errori, classifica finale e liste nuove per otto bot (`world/GIRO.md`, in fondo). Alla chat del mondo: `w_*` torna tuo, si riparte da `w_engine` del sito, ma **prima** gioca Burgess 5 e 7. Poi unire questo ramo: `world/nets.json` ha le reti nuove, servono in `NETS`. Buggy gioca con la rete comune finché `buggy-1` non è sul sito.
+- **01:20 UTC. Sparring aggiornato** dal commit `9c9e750`: Rocks, Franky, Teach e Luffy rosso/viola giocano con la loro rete anche lì (prima solo nel mondo). Il sito è a 228 MiB su 256: ci sta ancora `buggy-1`, non altre due reti. Prima di caricare Franky ramp o Spandam va alleggerito.
+- **04:05 UTC.** Esame di **Teach** contato: +17,50 [+12,00, +23,00], dimostrata (SCUOLA.md). Si conta con `scuola-conto.py SEME`, che rifiuta un esame incompleto. **Franky ramp**: la curva non passa su OP05-074 (56% la rete, 67% il bot, ne servivano 70), l'esame non parte finché non si sa perché. Burgess: arrivate 3, 4, 5, 6; mancano 0 (principale), 1 (notte-1), 2 (notte-3), 7 (mondo). Finali: manca solo la 10 (notte-1). Esami: mancano Franky 1 (principale, 19 coppie), Luffy RP 2 (notte-1) e 3 (notte-3), Mr. 0 2 (notte-4) e 3 (piani-2), Buggy 2 e 3.
+- **piani-3 è libera: prende Luffy RP 3** (`esame-rp-b344227c`, `PILOT` vecchio), così notte-3 finisce solo Burgess 2. Buggy 2 e 3 restano a piani-1, l'unica con `buggy-1`.
+- **notte-2**: quando può, `diario.py` nuovo sui diari della curva, dice che cosa gioca il ramp al posto di OP05-074.
