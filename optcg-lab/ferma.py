@@ -1,7 +1,7 @@
-"""ferma.py CASES.jsonl RESULT.jsonl ...: reads ferma.ts play (FERMA.md). The match is the unit: its games are averaged first. Prints the difference in wins between "in piedi" and "com'è" with the 95% interval, then splits that decide nothing."""
+"""ferma.py CASES.jsonl RESULT.jsonl ... [--split=CARD]: reads ferma.ts play (FERMA.md). The match is the unit: its games are averaged first. Prints the difference in wins between "in piedi" and "com'è" with the 95% interval, then splits that decide nothing; --split: lists that play CARD and lists that do not."""
 import collections, glob, json, math, sys
 cases = {r["id"]: r for r in map(json.loads, open(sys.argv[1]))}; rows = {}
-for f in (g for a in sys.argv[2:] for g in sorted(glob.glob(a))):
+for f in (g for a in sys.argv[2:] if a[0] != "-" for g in sorted(glob.glob(a))):
     for r in map(json.loads, open(f)): rows[r["id"], r["arm"], r["time"]] = r
 bad = collections.Counter(r["arm"] for r in rows.values() if "won" not in r); D = {}
 for i in cases:
@@ -19,3 +19,5 @@ second = lambda r: (r["first"] == 0) != (r["side"] == "p1"); print("\nnon decido
 say("da primo", {i for i, r in cases.items() if not second(r)}); say("da secondo", {i for i, r in cases.items() if second(r)})
 for t in sorted({r["mine"] for r in cases.values()}): say(f"dal turno proprio {t}", {i for i, r in cases.items() if r["mine"] == t})
 for l, n in collections.Counter(r["foe"] for r in cases.values()).most_common(8): say(f"contro {l}", {i for i, r in cases.items() if r["foe"] == l})
+for c in (a[8:] for a in sys.argv if a.startswith("--split=")):
+    has = {i for i, r in cases.items() if c in r["a" if r["side"] == "p1" else "b"]["cards"]}; say(f"liste con {c}", has); say(f"liste senza {c}", set(cases) - has)

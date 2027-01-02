@@ -1,0 +1,27 @@
+== rete
+curva, Charlotte Pudding 3 (OP08-067) con 3-4 DON!!: in mano 54% (219/403), giocata quando c'è 94% (206/219); nella partita giocata 53% (212/400), di solito al turno proprio 2
+  3 DON!!, da primo: giocata 96% (94/98); le altre volte Iceburg 2 (OP18-061) 4
+  4 DON!!, da secondo: giocata 93% (112/121); le altre volte Iceburg 2 (OP18-061) 9
+
+curva, Eustass"Captain"Kid 5 (OP05-074) con 5-6 DON!!: in mano 42% (134/321), giocata quando c'è 56% (75/134); nella partita giocata 26% (104/400), di solito al turno proprio 3
+  5 DON!!, da primo: giocata 98% (54/55); le altre volte niente 1
+  6 DON!!, da primo: giocata 42% (14/33); le altre volte Franky 6 (OP18-034) 4; Zoro & Sogeking 5 (OP18-027) + Franky 6 (OP18-034) 3; Zoro & Sogeking 5 (OP18-027) + Franky 6 (OP18-034) + Iceburg 2 (OP18-061) 2; Franky 6 (OP18-034) + The Franky Family 5 (OP18-072) 2; Nami 1 (EB02-017) + Zoro & Sogeking 5 (OP18-027) 1
+  6 DON!!, da secondo: giocata 13% (6/45); le altre volte Zoro & Sogeking 5 (OP18-027) + Franky 6 (OP18-034) 22; Franky 6 (OP18-034) + The Franky Family 5 (OP18-072) 6; Nami 1 (EB02-017) + Zoro & Sogeking 5 (OP18-027) + Franky 6 (OP18-034) 4; Zoro & Sogeking 5 (OP18-027) + Franky 6 (OP18-034) + Iceburg 2 (OP18-061) 3; Franky 6 (OP18-034) 2
+
+curva, Franky 6 (OP18-034) con 5-6 DON!!: in mano 73% (235/321), giocata quando c'è 51% (121/235); nella partita giocata 89% (355/400), di solito al turno proprio 3
+  5 DON!!, da primo: giocata 0% (0/106); le altre volte Eustass"Captain"Kid 5 (OP05-074) 39; Zoro & Sogeking 5 (OP18-027) + Iceburg 2 (OP18-061) 24; Zoro & Sogeking 5 (OP18-027) 15; Nami 1 (EB02-017) + Eustass"Captain"Kid 5 (OP05-074) 5; Charlotte Pudding 3 (OP08-067) + Iceburg 2 (OP18-061) 5
+  6 DON!!, da primo: giocata 95% (38/40); le altre volte niente 2
+  6 DON!!, da secondo: giocata 94% (83/88); le altre volte niente 3; Nami 1 (EB02-017) 1; Zoro & Sogeking 5 (OP18-027) 1
+== forte
+curva, Charlotte Pudding 3 (OP08-067) con 3-4 DON!!: in mano 49% (24/49), giocata quando c'è 96% (23/24); nella partita giocata 48% (23/48), di solito al turno proprio 2
+  3 DON!!, da primo: giocata 100% (12/12); le altre volte -
+  4 DON!!, da secondo: giocata 92% (11/12); le altre volte Iceburg 2 (OP18-061) 1
+
+curva, Eustass"Captain"Kid 5 (OP05-074) con 5-6 DON!!: in mano 37% (15/41), giocata quando c'è 67% (10/15); nella partita giocata 25% (12/48), di solito al turno proprio 3
+  5 DON!!, da primo: giocata 100% (5/5); le altre volte -
+  6 DON!!, da secondo: giocata 20% (1/5); le altre volte Zoro & Sogeking 5 (OP18-027) + Franky 6 (OP18-034) 2; Franky 6 (OP18-034) + The Franky Family 5 (OP18-072) 1; niente 1
+
+curva, Franky 6 (OP18-034) con 5-6 DON!!: in mano 73% (30/41), giocata quando c'è 53% (16/30); nella partita giocata 85% (41/48), di solito al turno proprio 3
+  5 DON!!, da primo: giocata 0% (0/12); le altre volte Eustass"Captain"Kid 5 (OP05-074) 5; The Franky Family 5 (OP18-072) 2; Zoro & Sogeking 5 (OP18-027) 2; niente 1; Zoro & Sogeking 5 (OP18-027) + Iceburg 2 (OP18-061) 1
+  6 DON!!, da primo: giocata 80% (4/5); le altre volte niente 1
+  6 DON!!, da secondo: giocata 100% (12/12); le altre volte -

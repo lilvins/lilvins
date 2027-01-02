@@ -1,0 +1,88 @@
+{
+ "niente": {},
+ "sceglie": {
+  "foeHints": [
+   [
+    {
+     "say": "play and attack first, then give DON!! back down to 6",
+     "source": "user",
+     "when": {
+      "foe": "ST10-002",
+      "foeDon": 8,
+      "canAttack": false
+     },
+     "lean": {},
+     "purse": {
+      "max": 6,
+      "by": 3,
+      "worth": 0,
+      "only": "turn"
+     }
+    }
+   ],
+   [
+    {
+     "say": "down to 6 at any time of the turn",
+     "source": "user",
+     "when": {
+      "foe": "ST10-002",
+      "foeDon": 8
+     },
+     "lean": {},
+     "purse": {
+      "max": 6,
+      "by": 3,
+      "worth": 0,
+      "only": "turn"
+     }
+    }
+   ],
+   [
+    {
+     "say": "with OP09-078 in hand and an active DON!! for it, play and attack first, then down to 8",
+     "source": "user",
+     "when": {
+      "foe": "ST10-002",
+      "foeDon": 8,
+      "canAttack": false,
+      "hand": [
+       "OP09-078"
+      ]
+     },
+     "lean": {},
+     "purse": {
+      "max": 8,
+      "by": 3,
+      "worth": 0,
+      "only": "turn"
+     }
+    }
+   ]
+  ]
+ },
+ "resta": {
+  "foePlan": [
+   {
+    "say": "with Luffy about to have 10 DON!!, the turn ends on 6 DON!! or fewer, or 8 with OP09-078 in hand and a DON!! for it; how to get there is for the planner",
+    "source": "user",
+    "when": {
+     "leader": "OP18-021",
+     "foe": "ST10-002",
+     "foeDon": 8
+    },
+    "lean": {},
+    "purse": {
+     "max": 6,
+     "by": 3,
+     "worth": 0.5,
+     "only": "turn",
+     "rescue": {
+      "card": "OP09-078",
+      "max": 8,
+      "by": 0
+     }
+    }
+   }
+  ]
+ }
+}
