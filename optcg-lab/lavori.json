@@ -1,5 +1,5 @@
 {
-  "updated": "1 gennaio 2027",
+  "updated": "2 gennaio 2027",
   "groups": [
     {
       "name": "Funziona già",
@@ -58,7 +58,7 @@
         },
         {
           "title": "Ladder dei bot",
-          "text": "169 bot con mazzo e gruppo propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. La notte di Capodanno hanno giocato 740 ranked: 5 a testa, 15 i primi 50, 50 i tre bot nuovi."
+          "text": "169 bot con mazzo e gruppo propri giocano ranked. Si vedono la classifica con i gradi, le partite in corso, i profili, i gruppi con le loro prove e il laboratorio. Dal 1 gennaio ripartita da zero: 50 ranked a testa, 4.225 in tutto, poi 435 fra i primi 30, tutti contro tutti."
         },
         {
           "title": "Mondo dei bot",
@@ -67,6 +67,10 @@
         {
           "title": "Tutti i bot al massimo",
           "text": "Nessun bot sbaglia più apposta. Prima di ogni turno ognuno prova più modi di giocarlo e sceglie il migliore, come il bot dello sparring. Il gusto personale conta solo fra mosse che per il bot valgono quasi uguale."
+        },
+        {
+          "title": "Chiudere la partita",
+          "text": "Quando nessuna mano possibile può fermare l'attacco, il bot chiude. Dal 2 gennaio conta bene anche due carte uguali e quelle che vogliono DON!! prima di attaccare: prima ne saltava qualcuna. Teach non scarta più la mano a ripetizione col Leader, a meno che non stia vincendo di sicuro: in quei turni vince 71 partite su 195 invece di 68, scarto troppo piccolo per dirlo dimostrato."
         },
         {
           "title": "Tornei in diretta",
@@ -95,7 +99,7 @@
         },
         {
           "title": "Training arc di Spritz",
-          "text": "Finite le 100 partite: 61 vinte, e le 39 sconfitte sono tutte analizzate. Provata una lista nuova su 1.200 partite: 71,8% contro 70,7%, troppo poco per cambiarla. Ora si prova l'ordine del turno: prima pesca, poi attacca, poi cala. In più, Buggy impara a tenere dritti i pezzi grossi contro Enel Giallo."
+          "text": "Finite le 100 partite: 61 vinte, e le 39 sconfitte sono tutte analizzate. Provata una lista nuova su 1.200 partite: 71,8% contro 70,7%, troppo poco per cambiarla. Provato anche l'ordine del turno (prima pesca, poi attacca, poi cala): 68,8% contro 70,7% su 600 partite, nessun guadagno dimostrato. Buggy che tiene dritti i pezzi grossi contro Enel Giallo perde di più: 19,2% contro 26,5%. A 2 vite prendere il colpo e tenere la carta sembra meglio (70,4% contro 65,3%, non dimostrato), e Spritz lo fa già 66 volte su 71."
         },
         {
           "title": "Lista di Franky",
