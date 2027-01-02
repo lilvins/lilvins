@@ -37,3 +37,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 18:29 UTC ranked notte-1 finite: 306 su 306, 0 rotte, consegnate; notte-1-b non la gioco (va a piani-1)
 - 20:25 UTC prova dei finali, parti 9 e 10: al primo giro due processi su quattro caduti per memoria (heap 2800 MB) nella parte 9; rilanciato lo stesso comando, riprende
 - 00:54 UTC finali parte 9 consegnata. Il rilancio di './finali.sh 9 10' si ferma con errore sulla parte già consegnata (git commit senza niente da committare): lancio './finali.sh 10' da solo. Codice non cambiato
+- 04:06 UTC finali parti 9 e 10 consegnate: 150 righe ciascuna, 0 rotte. Prendo ferma.sh 1
