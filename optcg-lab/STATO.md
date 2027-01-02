@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 1 gennaio 2027.
+Traguardo: uno sparring partner da primo posto in rated, dimostrato con misure. Aggiornato il 2 gennaio 2027.
 
 Quanti bot e quanti piani ci sono: `REGISTRO.md`. Come si unisce tutto ogni giorno: `UNIFICAZIONE.md`.
 
@@ -680,3 +680,12 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 - **I puzzle "Batti il bot"** erano rimasti senza le impostazioni del bot più forte: ora ci sono, e il bot pensa circa il doppio.
 - **Da provare**: "se non chiudo, al prossimo turno muoio?" (`CHIUSURE.md`, `finali.ts`), sulle dieci macchine a ranked finite.
 - Il giro di ranked è giocato metà dal bot di prima e metà da quello corretto: dice com'è andata, non misura la correzione.
+
+## 2 gennaio 2027
+
+- **Il giro di ranked è finito**: 4.225 partite, 50 per ciascuno dei 169 bot, 0 errori (`world/GIRO.md`).
+- **"Se non chiudo, muoio?"** è nel bot più forte (`end=3`): +1,5 [−1,2, +4,2] su 800 finali, non dimostrato. Nei finali pensa circa quattro volte tanto (`CHIUSURE.md`).
+- **Esami delle reti di mazzo** col bot più forte, 400 coppie l'uno (`SCUOLA.md`): Luffy rosso/viola +19,00 [+13,73, +24,27], Teach +17,50 [+12,00, +23,00] e Mr. 0 +11,75 [+6,60, +16,90], dimostrate; Buggy +3,25 [−1,76, +8,26], Franky +2,75 [−2,50, +8,00] e Rocks +2,25 [−2,87, +7,37], entrano ma non dimostrate. Media dei sei +9,4 [+7,3, +11,5]. Quello di Spandam aspetta che finisca il secondo giro di allenamento, partito su quattro macchine.
+- **Franky ramp** ha una rete sua: con la rete sola +16,7 contro G. La curva torna a 3 e a 5 DON!!, a 6 spesso cala altro. L'esame non è partito.
+- **Burgess in piedi** nei primi turni: smentito, −16,8 [−21,6, −12,0] su 319 posizioni (`FERMA.md`).
+- Ogni scelta fa alla rete la stessa domanda una volta sola: stesse mosse, dal 7 al 22% di tempo in meno nei finali provati.
