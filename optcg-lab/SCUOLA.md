@@ -67,8 +67,27 @@ Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci:
 | Mazzo | Coppie | Rete nuova contro G | Differenza (95%) | Esito |
 |---|---|---|---|---|
 | Rocks OP17-039 | 400, errori 0 | 61,2% contro 59,0% | **+2,25** [−2,87, +7,37] | entra (sopra +1), **non dimostrata** |
+| Franky OP18-021 | 400, errori 0 | 62,2% contro 59,5% | **+2,75** [−2,50, +8,00] | entra (sopra +1), **non dimostrata** |
+| Teach OP09-081 | 400, errori 0 | 64,5% contro 47,0% | **+17,50** [+12,00, +23,00] | entra, **dimostrata** |
+| Luffy RP ST10-002 | 400, errori 0 | 59,8% contro 40,8% | **+19,00** [+13,73, +24,27] | entra, **dimostrata** |
 
 - **Rocks**, contato il 1 gennaio alle 22:15 UTC: col pianificatore il vantaggio cala da +11,7 (rete sola) a +2. Gli incontri presi uno per uno sono troppo pochi per dire qualcosa: contro Buggy −10 ± 14, contro Luffy RP +10 ± 14. I bot di Rocks giocano già con `rocks-1`, e resta.
+- **Franky**, contato il 2 gennaio alle 05:20 UTC: +8,3 la rete sola, +2,75 col pianificatore. Il guadagno sta tutto da secondo (+7,0 ± 7,8; da primo −1,5 ± 7,5), ma nessuna delle due metà è dimostrata. Spandam, che nel setaccio sembrava peggiorare, qui va meglio (28,6% contro 14,3%, solo 14 coppie). I bot di Franky giocano già con `franky-1`, e resta.
+- **Teach**, contato il 2 gennaio alle 04:05 UTC (`scuola-conto.py`): col pianificatore il vantaggio cala da +41,8 a +17,5 ma resta netto, da primo (+16,5) e da secondo (+18,5). Da secondo vince di più: 70,5% contro 58,5% da primo (12 punti ± 9). Gli incontri peggiori restano Rocks (19,6% su 46) e Luffy & Ace (23% su 26). **24 vittorie su 24 contro Luffy RP non sono credibili come forza del mazzo**: o il nostro Luffy RP (rete G) non sa difendersi da Teach, o c'è un errore nelle regole di qualche carta. **Guardato alle 05:30 UTC: nessun errore trovato.** Nelle ranked, con `rp-1` dall'altra parte, Teach vince comunque 38 su 44 (86%). Il suo Leader, scartando una carta, annulla a ogni turno gli effetti "quando entra in campo" dell'avversario (`op09-main.ts`), e Luffy RP vince con quelli: OP05-119, P-107, EB05-033. Due partite lette per intero: Luffy cala P-107 e non succede niente. L'incontro è davvero sfavorevole; quanto, nelle coppe vere di OP18 non si sa (nessuna partita fra i due). I bot di Teach giocano già con `teach-1`, e resta.
+- **Luffy RP**, contato il 2 gennaio alle 08:00 UTC: qui il pianificatore non mangia il vantaggio, anzi: +15,2 la rete sola, +19,0 col bot più forte. Da primo +26,5 [+19,1, +33,9], da secondo +11,5 [+4,4, +18,6]; con la rete nuova va meglio da primo (66,0% contro 53,5%). Meglio contro quasi tutti: Rocks +22, Buggy +27, Franky +16. Contro Enel (OP05-098) 0 vittorie su 18 con tutte e due le reti: è l'incontro da cui il mazzo non esce. Contro Luffy & Ace peggiora (70,8% contro 83,3%, solo 24 coppie). I bot di Luffy RP giocano già con `rp-1`, e resta.
+- **Spandam OP18-079** ha la sua rete (giro 120, somma `e47893f6dac19b99`): setaccio +6,20 [+4,49, +7,91], 76,2% contro 70,0% con la rete sola. Un mazzo che nei tornei veri fa 35% qui ne fa 76: prima di confrontarlo con gli altri va capito perché.
+
+### Curva di Franky ramp (2 gennaio, 04:05 UTC): non passa, l'esame aspetta
+Da `misure/scuola/curva-OP18-021-ramp.txt`, criterio scritto prima: almeno 70 volte su 100 quando la carta è in mano coi DON!! giusti.
+
+| Carta | Rete sola | Bot più forte |
+|---|---|---|
+| OP08-067 a 3 o 4 DON!! | 94% (206 su 219) | 96% (23 su 24) |
+| OP05-074 a 5 o 6 DON!! | **56%** (75 su 134) | **67%** (10 su 15) |
+
+La rete è forte (setaccio +16,7, e +10,4 contro `franky-1`), ma sull'intervallo scritto OP05-074 non arriva a 70.
+
+**Perché** (`misure/scuola/curva-perche-OP18-021-ramp.txt`): a **5 DON!! esatti** la cala 54 volte su 55 (il bot 5 su 5). A 6 DON!! no: 14 su 33 da primo, 6 su 45 da secondo, e quasi sempre al suo posto scende OP18-034, spesso con OP18-027. L'utente aveva chiesto "OP05-074 a 5"; i 6 DON!! li avevo aggiunti io nel criterio. Il criterio non si cambia dopo: per com'è scritto non passa, e se far partire l'esame lo decide l'utente.
 
 ### Teach sono due mazzi (1 gennaio, 23:00 UTC)
 Nelle ranked in corso 4 bot su 10 giocano la lista di oggi (4 OP18-080, 4 OP09-086, quella dell'esame o quasi) e 6 quella di prima (OP09-083 e OP09-090, senza OP18-080). Stessa rete, stesso bot, mirror esclusi:
