@@ -38,3 +38,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 - 13:02 UTC: esame rp parti 0 e 1 consegnate (100+100 coppie). Esami fermi, passo alle ranked.
 - 19:03 UTC: ranked quote-2 notte-3 finita, 405 su 405, 0 errori (round.sh esce con 1 dopo il riepilogo; tutto pushato). Passo a finali.sh 11 12.
 - 03:41 UTC: finali parti 11 e 12 finite (150+150 righe, 0 errori). Avvio ferma.sh 2.
+- 04:44 UTC: Burgess parte 2 consegnata: misure/ferma/burgess-2.jsonl, 160 righe, 0 errori. Fermo (l'esame rp parte 3 va a piani-3).
