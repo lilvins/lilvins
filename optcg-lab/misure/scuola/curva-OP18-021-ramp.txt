@@ -1,0 +1,89 @@
+== la rete da sola
+400 partite, vinte 62% ±5 su 400
+
+== da primo: 63% ±7 su 200
+ turno 1, 1.0 DON!!, 200 volte, attacchi 0.0, DON!! lasciati 0.0: Nami 1 (EB02-017) 32%
+ turno 2, 3.0 DON!!, 200 volte, attacchi 1.1, DON!! lasciati 0.0: Charlotte Pudding 3 (OP08-067) 47%; Iceburg 2 (OP18-061) 33%; Nami 1 (EB02-017) 10%
+ turno 3, 5.3 DON!!, 200 volte, attacchi 1.5, DON!! lasciati 0.0: Zoro & Sogeking 5 (OP18-027) 42%; Iceburg 2 (OP18-061) 34%; Eustass"Captain"Kid 5 (OP05-074) 34%; Franky 6 (OP18-034) 19%; Nami 1 (EB02-017) 13%; The Franky Family 5 (OP18-072) 6%; Charlotte Pudding 3 (OP08-067) 4%
+ turno 4, 8.0 DON!!, 200 volte, attacchi 2.5, DON!! lasciati 0.3: Franky 6 (OP18-034) 70%; Zoro & Sogeking 5 (OP18-027) 55%; Iceburg 2 (OP18-061) 35%; Nami 1 (EB02-017) 14%; The Franky Family 5 (OP18-072) 14%; Luffy 9 (OP18-118) 11%; Shanks 10 (OP17-022) 4%
+ turno 5, 9.6 DON!!, 200 volte, attacchi 3.9, DON!! lasciati 0.7: Luffy 9 (OP18-118) 34%; Shanks 10 (OP17-022) 26%; Zoro & Sogeking 5 (OP18-027) 26%; Franky 6 (OP18-034) 21%; Iceburg 2 (OP18-061) 18%; Nami 1 (EB02-017) 11%; The Franky Family 5 (OP18-072) 8%
+ turno 6, 9.6 DON!!, 174 volte, attacchi 4.0, DON!! lasciati 1.2: Luffy 9 (OP18-118) 31%; Zoro & Sogeking 5 (OP18-027) 19%; Shanks 10 (OP17-022) 18%; Iceburg 2 (OP18-061) 17%; Nami 1 (EB02-017) 12%; Franky 6 (OP18-034) 9%; The Franky Family 5 (OP18-072) 7%
+
+== da secondo: 62% ±7 su 200
+ turno 1, 2.0 DON!!, 200 volte, attacchi 0.0, DON!! lasciati 0.0: Iceburg 2 (OP18-061) 53%; Nami 1 (EB02-017) 24%
+ turno 2, 4.0 DON!!, 200 volte, attacchi 1.1, DON!! lasciati 0.0: Charlotte Pudding 3 (OP08-067) 57%; Nami 1 (EB02-017) 28%; Iceburg 2 (OP18-061) 21%
+ turno 3, 6.5 DON!!, 200 volte, attacchi 1.9, DON!! lasciati 0.1: Franky 6 (OP18-034) 83%; Zoro & Sogeking 5 (OP18-027) 76%; Iceburg 2 (OP18-061) 28%; Nami 1 (EB02-017) 11%; The Franky Family 5 (OP18-072) 9%; Eustass"Captain"Kid 5 (OP05-074) 5%; Charlotte Pudding 3 (OP08-067) 1%
+ turno 4, 9.0 DON!!, 199 volte, attacchi 3.5, DON!! lasciati 0.5: Franky 6 (OP18-034) 44%; Zoro & Sogeking 5 (OP18-027) 41%; Iceburg 2 (OP18-061) 24%; Luffy 9 (OP18-118) 19%; Shanks 10 (OP17-022) 16%; The Franky Family 5 (OP18-072) 13%; Nami 1 (EB02-017) 9%
+ turno 5, 9.5 DON!!, 196 volte, attacchi 4.2, DON!! lasciati 1.0: Luffy 9 (OP18-118) 32%; Shanks 10 (OP17-022) 27%; Iceburg 2 (OP18-061) 17%; Zoro & Sogeking 5 (OP18-027) 16%; Franky 6 (OP18-034) 12%; Nami 1 (EB02-017) 7%; The Franky Family 5 (OP18-072) 6%
+ turno 6, 9.4 DON!!, 160 volte, attacchi 3.9, DON!! lasciati 1.0: Luffy 9 (OP18-118) 22%; Zoro & Sogeking 5 (OP18-027) 16%; Iceburg 2 (OP18-061) 12%; Shanks 10 (OP17-022) 12%; Nami 1 (EB02-017) 10%; Franky 6 (OP18-034) 5%; The Franky Family 5 (OP18-072) 4%
+
+effetti usati, in quante partite almeno una volta e quante volte a partita
+  Leader: 100%, 3.4
+  Mini-Merry 5 (OP18-078): 68%, 1.9
+  White Hobby Horse 1 5 (OP18-077): 36%, 0.8
+  Thousand Sunny 5 (OP18-075): 40%, 0.8
+  The Franky Family 5 (OP18-072): 27%, 0.3
+
+attacchi: {'Leader': 5042, 'Personaggi': 1191}
+  Leader: 5.1 a partita, al Leader 92%
+  Franky 6 (OP18-034): 3.1 a partita, al Leader 82%
+  Zoro & Sogeking 5 (OP18-027): 2.7 a partita, al Leader 88%
+  Shanks 10 (OP17-022): 1.3 a partita, al Leader 49%
+  Luffy 9 (OP18-118): 1.1 a partita, al Leader 70%
+  Charlotte Pudding 3 (OP08-067): 1.0 a partita, al Leader 79%
+  Nami 1 (EB02-017): 0.5 a partita, al Leader 37%
+  Eustass"Captain"Kid 5 (OP05-074): 0.4 a partita, al Leader 85%
+  The Franky Family 5 (OP18-072): 0.3 a partita, al Leader 86%
+  Iceburg 2 (OP18-061): 0.1 a partita, al Leader 12%
+
+curva, Charlotte Pudding 3 (OP08-067) con 3-4 DON!!: in mano 54% (219/403), giocata quando c'è 94% (206/219); nella partita giocata 53% (212/400), di solito al turno proprio 2
+
+curva, Eustass"Captain"Kid 5 (OP05-074) con 5-6 DON!!: in mano 42% (134/321), giocata quando c'è 56% (75/134); nella partita giocata 26% (104/400), di solito al turno proprio 3
+
+curva, Luffy 9 (OP18-118) con 9-10 DON!!: in mano 50% (516/1024), giocata quando c'è 60% (310/516); nella partita giocata 59% (236/400), di solito al turno proprio 5
+
+curva, Shanks 10 (OP17-022) con 10 DON!!: in mano 42% (354/837), giocata quando c'è 63% (222/354); nella partita giocata 45% (179/400), di solito al turno proprio 5
+== il bot più forte
+48 partite, vinte 50% ±14 su 48
+
+== da primo: 58% ±20 su 24
+ turno 1, 1.0 DON!!, 24 volte, attacchi 0.0, DON!! lasciati 0.0: Nami 1 (EB02-017) 33%
+ turno 2, 3.0 DON!!, 24 volte, attacchi 1.1, DON!! lasciati 0.0: Charlotte Pudding 3 (OP08-067) 50%; Iceburg 2 (OP18-061) 29%; Nami 1 (EB02-017) 4%
+ turno 3, 5.4 DON!!, 24 volte, attacchi 1.5, DON!! lasciati 0.1: Zoro & Sogeking 5 (OP18-027) 33%; Eustass"Captain"Kid 5 (OP05-074) 33%; Iceburg 2 (OP18-061) 25%; Franky 6 (OP18-034) 17%; Nami 1 (EB02-017) 17%; The Franky Family 5 (OP18-072) 12%; Charlotte Pudding 3 (OP08-067) 4%
+ turno 4, 8.1 DON!!, 24 volte, attacchi 2.5, DON!! lasciati 0.2: Zoro & Sogeking 5 (OP18-027) 62%; Franky 6 (OP18-034) 62%; Iceburg 2 (OP18-061) 42%; Luffy 9 (OP18-118) 12%; Nami 1 (EB02-017) 12%; The Franky Family 5 (OP18-072) 8%; Shanks 10 (OP17-022) 4%
+ turno 5, 9.7 DON!!, 24 volte, attacchi 3.8, DON!! lasciati 0.7: Shanks 10 (OP17-022) 42%; Luffy 9 (OP18-118) 21%; Zoro & Sogeking 5 (OP18-027) 21%; Franky 6 (OP18-034) 21%; Iceburg 2 (OP18-061) 17%; The Franky Family 5 (OP18-072) 12%; Nami 1 (EB02-017) 8%
+ turno 6, 9.7 DON!!, 23 volte, attacchi 3.6, DON!! lasciati 1.4: Luffy 9 (OP18-118) 30%; Zoro & Sogeking 5 (OP18-027) 22%; Shanks 10 (OP17-022) 22%; Iceburg 2 (OP18-061) 17%; Nami 1 (EB02-017) 17%; Franky 6 (OP18-034) 9%; Tom 1 (OP18-070) 4%
+
+== da secondo: 42% ±20 su 24
+ turno 1, 2.0 DON!!, 24 volte, attacchi 0.0, DON!! lasciati 0.0: Iceburg 2 (OP18-061) 50%; Nami 1 (EB02-017) 25%
+ turno 2, 4.0 DON!!, 24 volte, attacchi 1.2, DON!! lasciati 0.1: Charlotte Pudding 3 (OP08-067) 46%; Nami 1 (EB02-017) 42%; Iceburg 2 (OP18-061) 33%
+ turno 3, 6.4 DON!!, 24 volte, attacchi 2.0, DON!! lasciati 0.0: Franky 6 (OP18-034) 88%; Zoro & Sogeking 5 (OP18-027) 75%; Iceburg 2 (OP18-061) 21%; The Franky Family 5 (OP18-072) 8%; Nami 1 (EB02-017) 8%; Eustass"Captain"Kid 5 (OP05-074) 8%
+ turno 4, 8.8 DON!!, 24 volte, attacchi 3.2, DON!! lasciati 0.6: Zoro & Sogeking 5 (OP18-027) 54%; Franky 6 (OP18-034) 54%; Iceburg 2 (OP18-061) 38%; The Franky Family 5 (OP18-072) 17%; Luffy 9 (OP18-118) 17%; Shanks 10 (OP17-022) 8%; Nami 1 (EB02-017) 4%
+ turno 5, 9.7 DON!!, 24 volte, attacchi 3.9, DON!! lasciati 1.0: Luffy 9 (OP18-118) 38%; Shanks 10 (OP17-022) 21%; The Franky Family 5 (OP18-072) 17%; Iceburg 2 (OP18-061) 12%; Zoro & Sogeking 5 (OP18-027) 12%; Franky 6 (OP18-034) 8%; Nami 1 (EB02-017) 4%
+
+effetti usati, in quante partite almeno una volta e quante volte a partita
+  Leader: 100%, 3.6
+  Mini-Merry 5 (OP18-078): 69%, 2.0
+  Thousand Sunny 5 (OP18-075): 48%, 0.9
+  White Hobby Horse 1 5 (OP18-077): 33%, 0.7
+  The Franky Family 5 (OP18-072): 33%, 0.4
+
+attacchi: {'Leader': 601, 'Personaggi': 149}
+  Leader: 5.3 a partita, al Leader 90%
+  Franky 6 (OP18-034): 2.8 a partita, al Leader 84%
+  Zoro & Sogeking 5 (OP18-027): 2.6 a partita, al Leader 89%
+  Shanks 10 (OP17-022): 1.3 a partita, al Leader 45%
+  Charlotte Pudding 3 (OP08-067): 1.1 a partita, al Leader 75%
+  Luffy 9 (OP18-118): 1.0 a partita, al Leader 64%
+  Nami 1 (EB02-017): 0.6 a partita, al Leader 43%
+  The Franky Family 5 (OP18-072): 0.5 a partita, al Leader 88%
+  Eustass"Captain"Kid 5 (OP05-074): 0.4 a partita, al Leader 100%
+  Iceburg 2 (OP18-061): 0.1 a partita, al Leader 0%
+
+curva, Charlotte Pudding 3 (OP08-067) con 3-4 DON!!: in mano 49% (24/49), giocata quando c'è 96% (23/24); nella partita giocata 48% (23/48), di solito al turno proprio 2
+
+curva, Eustass"Captain"Kid 5 (OP05-074) con 5-6 DON!!: in mano 37% (15/41), giocata quando c'è 67% (10/15); nella partita giocata 25% (12/48), di solito al turno proprio 3
+
+curva, Luffy 9 (OP18-118) con 9-10 DON!!: in mano 50% (63/125), giocata quando c'è 60% (38/63); nella partita giocata 60% (29/48), di solito al turno proprio 5
+
+curva, Shanks 10 (OP17-022) con 10 DON!!: in mano 36% (38/107), giocata quando c'è 76% (29/38); nella partita giocata 48% (23/48), di solito al turno proprio 5
