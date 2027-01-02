@@ -188,9 +188,33 @@ L'effetto di Teach OP09-081 costa una carta della mano e non ha un limite per tu
 - Quanto costava: `chiusure-mancate.ts` su un decimo del giro `quote-2` (424 partite) trova 32 turni vinti secondo la somma della forza che il bot non poteva vedere; in 10 di quelli poi ha perso la partita. È una somma che esagera (vedi sopra), quindi si rigiocano.
 - **Criterio, scritto alle 15:13 UTC prima di rigiocarli:** `gemelli.ts`, quei 32 turni col bot di prima e con quello corretto, stesse carte nascoste. Entra se ne chiude almeno tanti quanti prima. Il bot corretto li rigioca da capo con la correzione completa (16:06 UTC); le sue partite con la sola prima parte sono messe da parte, senza guardare chi vinceva.
 
+**Esito (17:50 UTC): passa il criterio, entra a girone finito.** 32 turni su 32, nessun errore.
+
+| | Bot di prima | Bot corretto |
+|---|---|---|
+| Turni chiusi | 14 | 16 (2 in più, nessuno in meno) |
+| Partite vinte alla fine | 25 | 23 |
+
+- +6,3 punti di turni chiusi, con pochissimi casi: **non è provato** che faccia vincere di più. Le partite vinte vanno di due nell'altro verso, e con un seme a testa può essere fortuna.
+- **I 10 persi qui sopra erano gonfiati**, come la volta scorsa: in 19 turni su 32 nemmeno il bot corretto è sicuro di vincere.
+- In un caso era sicuro e non ha chiuso: l'avversario aveva in mano più counter di tutte le 48 mani immaginate. Nell'ultimo attacco però ha lasciato 5 DON!! fermi, senza darli al Leader: è la scelta normale del pianificatore, da guardare a parte.
+- I 62 turni di Teach, rigiocati con la versione completa: 62 vinti su 62, da 3,8 a 0,2 usi del Leader. `certa-test.ts`: rimescolate le carte coperte, stessa mossa 25 volte su 25, 14 vittorie sicure giocate.
+
 **Correzione 2, criterio scritto alle 14:59 UTC, prima di giocare.** `una.ts`: 65 posizioni, tutte quelle delle 517 partite in cui, prima del secondo uso nello stesso turno, il bot non era sicuro di vincere. Stesse carte nascoste, stessi semi, tre partite per modo, fino alla fine: il bot com'è contro lo stesso bot che nel suo turno usa l'effetto una volta sola (a meno che il secondo uso sia dentro una vittoria certa). Conto una volta sola con `una.py`, quando ci sono tutte le 390 partite.
 
 - Entra se la differenza è zero o più: a parità si tiene la mano.
 - "Provato" si scrive solo se l'intervallo al 95% è tutto sopra zero. Con 65 posizioni si vedono solo differenze grandi.
 - Se la differenza è sotto zero resta fuori, e si scrive.
 - **Ricominciata da capo** (15:13 UTC): la prima volta è stata fermata a 119 partite su 390, senza guardare chi vinceva, perché il bot aveva l'errore qui sopra. Stesse 65 posizioni e stesso criterio, ma tutti e due i modi con il bot corretto (la versione completa).
+
+**Esito (18:22 UTC): entra, ma non è provata.** 65 posizioni, 390 partite, nessun errore.
+
+| | Una volta | Com'è |
+|---|---|---|
+| Partite vinte | 71 su 195 (36,4%) | 68 su 195 (34,9%) |
+| Usi in più nello stesso turno, a partita | 0,01 | 1,97 |
+
+- Differenza **+1,5 punti, intervallo al 95% da −1,5 a +4,6**: è sopra zero, quindi entra per il criterio; l'intervallo tocca lo zero, quindi non si può dire che faccia vincere di più.
+- Non decide: nelle 16 posizioni che nella partita vera aveva vinto in quel turno, vince 48 volte su 48 in tutti e due i modi. Lo scarto viene tutto dalle altre 49. Quelle posizioni erano quasi tutte già perse: buttare la mano era più un sintomo che la causa.
+- Ora la regola è dentro `plan.ts` (`ONCE`), solo per OP09-081. Gli altri Leader non cambiano: Buggy OP09-042, per esempio, con 10 DON!! può usare il suo due volte, ed è giusto.
+- **Controllo della versione che va nei bot, scritto alle 18:24 UTC prima di giocarlo:** le stesse 65 posizioni con la regola dentro il bot (`ARMS="nel bot"`), 195 partite. Dentro il bot le probabilità si riportano a somma uno, nella prova no. Si tiene se vince almeno quanto "com'è", 68 su 195; se no si mette la versione della prova.
