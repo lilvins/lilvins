@@ -41,3 +41,27 @@ Azzerare la ladder tenendo le partite da un certo momento in poi: `python3 world
 **Giro a quote** (`quote.py`, chiesto dall'utente il 31 dicembre 2026): ogni bot gioca un numero fisso di ranked, 5 a testa, 15 ai primi 50, 50 ai tre bot nuovi: 740 partite. Gli accoppiamenti si fanno tutti insieme, le partite si dividono fra più macchine (`tick.py event play`), i punti si contano alla fine. I tre bot nuovi in questo giro non fanno mirror e non si incontrano fra loro; gli altri fanno i mirror come sempre. Fra `jobs` e `join` la ladder si ferma. **Giocato** il 31 dicembre fra le 22:24 e le 23:53 UTC su nove macchine: 740 partite, 0 errori, 61 giocate per sicurezza su due macchine e uguali mossa per mossa, tutte e 740 rigiocate dal sito con lo stesso finale. La ladder si è mossa dal vivo ogni dieci minuti (`quote.py live`). Quote rispettate: 116 bot con 5 partite, 50 con 15, 3 con 50. I tre nuovi: b168 (ST38-001) 32 vinte su 50, 16º con 1599 punti; b169 (OP09-081) 25 su 50, 62º con 1520; b167 (ST30-001, con la sua rete) 27 su 50, 67º con 1517. Con 50 partite l'intervallo è largo circa 14 punti per parte: sono piazzamenti, non prove sui mazzi.
 
 **Season nuova con altri mazzi** (`switch.py`, chiesto dall'utente il 1 gennaio 2027: "meno rogue"): chiude la season come `tick.py season` e cambia Leader, lista, piani e presentazione ai bot di un file (`cambi.json`); nome, gruppo e voce restano, la lista di prima resta nella storia del bot. Campo di adesso, 169 bot: 21 Buggy, 21 Rocks, 21 Franky, 13 Luffy rosso/viola, 10 Gunko, 10 Teach, 10 Luffy & Ace, 9 Luffy rosso/verde, 9 Mr. 0, 8 Robin, 8 Enel OP15-058, 7 Spandam, 5 Law, 2 Enel OP05-098 e 15 rogue, uno per Leader. Il peso segue il campo atteso delle coppe, con più Teach, Luffy & Ace e Mr. 0 per volere dell'utente. **50 a testa:** `quote.py jobs … --even 50`, `split.py`, `round.sh`; per la classifica dal vivo `quote.py live` come nel primo giro.
+
+**Liste di oggi a chi ha quelle vecchie** (`renew.py`, chiesto dall'utente il 1 gennaio 2027 per Teach): sei Teach su dieci (b28, b50, b90, b109, b113, b118) giocano ancora la lista senza OP18-080, che in questo giro vince il 41% contro il 58% di quella di oggi (`SCUOLA.md`, "Teach sono due mazzi"). Passano alle quattro liste recenti con OP18-080; punti, partite, piani e voce restano, la lista di prima resta nella storia. Si applica a giro finito, subito dopo `quote.py join`: `python3 renew.py STATO OUT OP09-081:OP18-080`. Provato su una copia: cambiano solo loro sei.
+
+**Giro da 50 a testa, finito il 2 gennaio 2027 all'01:09 UTC.** 4.225 ranked, 0 errori, 50 per ciascuno dei 169 bot. 2.314 le ha giocate il bot di prima e 1.911 quello che chiude quando è sicuro. Vinte per mazzo, mirror esclusi, intervallo al 95%:
+
+| Mazzo | Bot | Vinte | Da primo | Da secondo |
+|---|---|---|---|---|
+| Spandam OP18-079 | 7 | 65,5 ±5,1 | 60 | 72 |
+| Rocks OP17-039 | 21 | 59,7 ±3,1 | 58 | 61 |
+| Luffy rosso/viola ST10-002 | 13 | 57,9 ±4,0 | 61 | 55 |
+| Mr. 0 ST38-001, senza la lista della scatola | 8 | 56,2 ±4,9 (mirror compresi) | | |
+| Law OP14-001 | 5 | 55,6 ±6,2 | 62 | 50 |
+| Luffy rosso/verde OP13-001 | 9 | 52,8 ±4,7 | 46 | 60 |
+| Franky OP18-021 | 21 | 51,2 ±3,2 | 48 | 54 |
+| Luffy & Ace ST30-001, senza la lista della scatola | 9 | 50,7 ±4,6 (mirror compresi) | | |
+| Buggy OP09-042 | 21 | 49,6 ±3,2 | 58 | 41 |
+| Teach OP09-081 (due liste diverse, `SCUOLA.md`) | 10 | 47,9 ±4,5 | 44 | 52 |
+| Robin EB05-010 | 8 | 47,6 ±5,0 | 43 | 52 |
+| Gunko OP18-060 | 10 | 37,7 ±4,3 | 34 | 41 |
+| Enel viola OP15-058 | 8 | 33,5 ±4,8 | 44 | 24 |
+
+- Non è una prova sulla forza dei mazzi: contano le liste, e contro le coppe vere Spandam è molto sopravvalutato (35% ±7 su 156 partite negli stessi incroci), Gunko ed Enel viola sottovalutati.
+- **Errore del cambio di season, corretto:** `switch.py` aveva dato a due bot il mazzo della scatola così com'è (b48 con ST38-001, 0 vinte su 50; b79 con ST30-001, 5 su 50). Stava in `field.json` fra le liste da torneo. Ora `switch.py` non lo dà più e i due hanno una lista da torneo (`renew.py … ST38-001:OP14-120 ST30-001:EB02-017`). Le loro partite restano nella classifica.
+- A giro finito sono passati alla lista di oggi anche i sei Teach. Il mondo può ripartire da `w_engine` del sito.

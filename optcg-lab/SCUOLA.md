@@ -70,3 +70,15 @@ Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci:
 
 - **Rocks**, contato il 1 gennaio alle 22:15 UTC: col pianificatore il vantaggio cala da +11,7 (rete sola) a +2. Gli incontri presi uno per uno sono troppo pochi per dire qualcosa: contro Buggy −10 ± 14, contro Luffy RP +10 ± 14. I bot di Rocks giocano già con `rocks-1`, e resta.
 
+### Teach sono due mazzi (1 gennaio, 23:00 UTC)
+Nelle ranked in corso 4 bot su 10 giocano la lista di oggi (4 OP18-080, 4 OP09-086, quella dell'esame o quasi) e 6 quella di prima (OP09-083 e OP09-090, senza OP18-080). Stessa rete, stesso bot, mirror esclusi:
+
+| Lista | Vinte | Rocks | Buggy | Franky |
+|---|---|---|---|---|
+| di oggi | **57,7% ±7,0** (189) | 19% (31) | 82% (28) | 73% (22) |
+| di prima | 40,9% ±5,7 (286) | 10% (40) | 56% (36) | 49% (35) |
+
+- Il 47% di Teach nella classifica è quindi la media di due mazzi diversi: nel confronto fra i mazzi entra solo la lista di oggi.
+- È una lettura a posteriori, con pochi bot per lista: la conferma viene dall'esame e dal confronto.
+- Con OP18-080 in mano a 4 DON!! (da secondo) o 5 (da primo) la rete la gioca sempre, 90 volte su 90.
+
