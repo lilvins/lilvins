@@ -87,3 +87,27 @@ La prima è la prima partita bloccata della misura; le altre due le ho scelte pe
 - Le mani nascoste sono quelle vere della partita; si rimescolano solo i mazzi, comprese le carte che una ricerca aveva messo in fondo.
 - Sul blocco si confronta con un DON!! in più, non con un Franky che non gioca Luffy: Luffy resta in campo.
 - Per rifarlo: `alvida.ts play`, semi `36008412b73c1000-net`, `-world`, `-full`. I dati sono in `misure/alvida-*.jsonl.gz`; i finali dentro un braccio sono in ordine di arrivo, non di mescolata.
+
+## Quanto conta lo stage per vedere Alvida (2 gennaio 2027)
+
+Domanda: quanto alza Emptee Bluffs Island (OP09-060) la probabilità di avere Alvida EB05-021 quando il Leader ha i primi 5 DON!! (terzo turno proprio). `stage-buggy.mjs`: 200.000 mani per riga, 4 Alvida, 8 carte da 1 DON!! che cercano, chi gioca scava sempre finché non la trova e mulliga al meglio. Lo stage prende il posto di carte che non cercano. Conta solo Alvida **giocabile** in quel turno, con una carta da scartare.
+
+| Copie | Primo, terzo turno | Primo, quarto | Secondo, terzo turno | Secondo, quarto |
+|---|---|---|---|---|
+| 0 | 81,2 | 86,3 | 89,8 | 93,0 |
+| 1 | 83,6 | 89,8 | 92,0 | 95,4 |
+| 2 | 85,6 | 91,8 | 93,4 | 96,8 |
+| 3 | 87,2 | 93,4 | 94,4 | 97,8 |
+| 4 | 88,2 | 94,5 | 95,2 | 98,2 |
+
+Con 4 Alvida da 4 (ST25-001) e 4 Mr.3 da 4 (OP16-056) nel mazzo; senza, da secondo si va da 86,3 a 93,8 e da primo non cambia.
+
+Nelle ranked già giocate (`stage-viste.ts`, 1.076 Buggy con 4 Alvida, arrivati al terzo turno) Alvida è in campo al terzo turno:
+
+| Copie | Primo | Secondo |
+|---|---|---|
+| 0 | 82,1 [77,9-85,6] su 379 | 91,3 [88,1-93,7] su 390 |
+| 2 | 84,7 [74,7-91,2] su 72 | 91,8 [84,0-96,0] su 85 |
+| 4 | 85,9 [76,9-91,7] su 85 | 93,8 [85,2-97,6] su 65 |
+
+Il conto torna con le partite senza stage. Con lo stage la direzione è la stessa, ma le partite sono poche e gli intervalli si coprono: nelle partite non è provato. Sono liste diverse, e i bot hanno lo stage in campo entro il terzo turno solo una volta su tre. Quante partite in più faccia vincere non è misurato.
