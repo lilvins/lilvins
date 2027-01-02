@@ -37,3 +37,6 @@
 **ST10-002 contro OP18-021, OP05-119 sempre prima degli attacchi quando la combo è pronta** (`rp-1` contro `franky-1`, 21 situazioni per 4 mescolate): 50/84 senza, 38/84 con la regola, −14,3 ±18,2. Non si propone. Indizio: con Luffy a 0 vite 23/40 contro 9/40, con almeno 1 vita pari. Nessuna richiesta per la chat principale.
 
 **Ripetizione solo con almeno 1 vita** (13 situazioni nuove per 8 mescolate): 58/104 senza, 49/104 con la regola, −8,7 ±20,3 al 97,5%. Idea chiusa, niente da mettere nei bot. Motivo probabile: la regola rinuncia agli attacchi del turno, e il turno in più da solo non chiude mai (0 su 104, contro 27 del bot libero).
+
+**OP18-021 a 6 o a 8 DON contro ST10-002** (`lab-sei-2`, `franky-1` contro `rp-1`, 40 partite per braccio): com'è 31 vittorie, immaginando anche le strade per scendere 31, con penalità forte 28 (−7,5 ±17,5 al 97,5%). La combo cala da 9 a 2, le vittorie no. Niente da mettere nei bot.
+**Per il metodo, da sapere prima di usare i piani coi bot nuovi**: `purse.worth` non aveva effetto col pianificatore che guarda due turni; corretto in `plan.ts` su questo ramo. E quando la rete è sicura al 99,9% di una risposta, il pianificatore non immagina mai l'altra: un motivo che si ripete per cui il bot non trova un piano da solo. `purse.open` in `tactics.ts` lo risolve per i DON.
