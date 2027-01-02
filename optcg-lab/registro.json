@@ -47,8 +47,8 @@
   },
   {
    "nome": "mr0-1",
-   "stato": "in uso, esame a metà",
-   "nota": "G allenata solo su ST38-001 (pesi `24de66d605198134`): +14,7 punti con la rete sola su 3.000 coppie; esame col bot più forte in corso (`SCUOLA.md`)"
+   "stato": "in uso, esame fatto",
+   "nota": "G allenata solo su ST38-001 (pesi `24de66d605198134`): +14,7 punti con la rete sola su 3.000 coppie; esame col bot più forte 66,2% contro 54,5%, **+11,75 [+6,60, +16,90]** su 400: dimostrata (`SCUOLA.md`)"
   },
   {
    "nome": "rp-1",
@@ -67,7 +67,7 @@
   },
   {
    "nome": "spandam-1",
-   "stato": "esame da fare",
+   "stato": "esame in corso",
    "nota": "G allenata solo su OP18-079 (pesi `e47893f6dac19b99`): +6,2 punti con la rete sola su 3.000 coppie (`SCUOLA.md`)"
   }
  ],

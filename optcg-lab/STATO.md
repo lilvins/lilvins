@@ -685,7 +685,7 @@ L'utente, guardando le partite, trova troppi errori. Erano di tre tipi, tutti vo
 
 - **Il giro di ranked è finito**: 4.225 partite, 50 per ciascuno dei 169 bot, 0 errori (`world/GIRO.md`).
 - **"Se non chiudo, muoio?"** è nel bot più forte (`end=3`): +1,5 [−1,2, +4,2] su 800 finali, non dimostrato. Nei finali pensa circa quattro volte tanto (`CHIUSURE.md`).
-- **Esami delle reti di mazzo** col bot più forte, 400 coppie l'uno (`SCUOLA.md`): Luffy rosso/viola +19,00 [+13,73, +24,27] e Teach +17,50 [+12,00, +23,00], dimostrate; Franky +2,75 [−2,50, +8,00] e Rocks +2,25 [−2,87, +7,37], entrano ma non dimostrate. Mr. 0 e Buggy sono quasi finiti. Spandam ha la rete, l'esame è da fare.
+- **Esami delle reti di mazzo** col bot più forte, 400 coppie l'uno (`SCUOLA.md`): Luffy rosso/viola +19,00 [+13,73, +24,27], Teach +17,50 [+12,00, +23,00] e Mr. 0 +11,75 [+6,60, +16,90], dimostrate; Franky +2,75 [−2,50, +8,00] e Rocks +2,25 [−2,87, +7,37], entrano ma non dimostrate. Buggy è quasi finito, Spandam è partito.
 - **Franky ramp** ha una rete sua: con la rete sola +16,7 contro G. La curva torna a 3 e a 5 DON!!, a 6 spesso cala altro. L'esame non è partito.
 - **Burgess in piedi** nei primi turni: smentito, −16,8 [−21,6, −12,0] su 319 posizioni (`FERMA.md`).
 - Ogni scelta fa alla rete la stessa domanda una volta sola: stesse mosse, dal 7 al 22% di tempo in meno nei finali provati.
