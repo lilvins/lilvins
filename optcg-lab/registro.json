@@ -32,33 +32,43 @@
   },
   {
    "nome": "rocks-1",
-   "stato": "in uso nelle ranked, esame a metà",
+   "stato": "in uso, esame fatto",
    "nota": "G allenata solo su OP17-039 (pesi `060e6377b7ead9ff`): +11,7 punti con la rete sola su 3.000 coppie; esame col bot più forte +2,25 [−2,87, +7,37] su 400: entra, non dimostrata (`SCUOLA.md`)"
   },
   {
    "nome": "franky-1",
-   "stato": "in uso nelle ranked, esame a metà",
-   "nota": "G allenata solo su OP18-021 (pesi `040352d876453933`): +8,3 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`)"
+   "stato": "in uso, esame fatto",
+   "nota": "G allenata solo su OP18-021 (pesi `040352d876453933`): +8,3 punti con la rete sola su 3.000 coppie; esame col bot più forte +2,75 [−2,50, +8,00] su 400: entra, non dimostrata (`SCUOLA.md`)"
   },
   {
    "nome": "teach-1",
-   "stato": "in uso nelle ranked, esame a metà",
-   "nota": "G allenata solo su OP09-081 (pesi `3043126497a2cec8`): +41,8 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`)"
+   "stato": "in uso, esame fatto",
+   "nota": "G allenata solo su OP09-081 (pesi `3043126497a2cec8`): +41,8 punti con la rete sola su 3.000 coppie; esame col bot più forte 64,5% contro 47,0%, **+17,50 [+12,00, +23,00]** su 400: dimostrata (`SCUOLA.md`)"
   },
   {
    "nome": "mr0-1",
-   "stato": "in uso nelle ranked, esame a metà",
-   "nota": "G allenata solo su ST38-001 (pesi `24de66d605198134`): +14,7 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`)"
+   "stato": "in uso, esame a metà",
+   "nota": "G allenata solo su ST38-001 (pesi `24de66d605198134`): +14,7 punti con la rete sola su 3.000 coppie; esame col bot più forte in corso (`SCUOLA.md`)"
   },
   {
    "nome": "rp-1",
-   "stato": "in uso nelle ranked, esame a metà",
-   "nota": "G allenata solo su ST10-002 (pesi `92c8cbc55c3e9c86`): +15,2 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`)"
+   "stato": "in uso, esame fatto",
+   "nota": "G allenata solo su ST10-002 (pesi `92c8cbc55c3e9c86`): +15,2 punti con la rete sola su 3.000 coppie; esame col bot più forte 59,8% contro 40,8%, **+19,00 [+13,73, +24,27]** su 400: dimostrata (`SCUOLA.md`)"
   },
   {
    "nome": "buggy-1",
-   "stato": "in uso nelle ranked, esame a metà",
-   "nota": "G allenata solo su OP09-042 (pesi `664dea243433e829`): +6,0 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`)"
+   "stato": "in uso solo dove ci sono i pesi, esame a metà",
+   "nota": "G allenata solo su OP09-042 (pesi `664dea243433e829`): +6,0 punti con la rete sola su 3.000 coppie; esame col bot più forte in corso (`SCUOLA.md`)"
+  },
+  {
+   "nome": "ramp",
+   "stato": "esame da fare",
+   "nota": "G allenata solo sulle liste ramp di OP18-021 (pesi `fb8ab94044d3fb5b`): +16,7 punti con la rete sola su 3.000 coppie, +10,4 contro `franky-1` (`SCUOLA.md`)"
+  },
+  {
+   "nome": "spandam-1",
+   "stato": "esame da fare",
+   "nota": "G allenata solo su OP18-079 (pesi `e47893f6dac19b99`): +6,2 punti con la rete sola su 3.000 coppie (`SCUOLA.md`)"
   }
  ],
  "piloti": [
@@ -83,9 +93,14 @@
    "nota": "`forte.json`: come sopra, più prove per ogni modo di giocare il turno, ricorda le carte cercate, 16 mani possibili quando difende, dà più peso a quello che misura, va secondo in 18 incroci: **55,0% (53,0–57,0)** contro quello del 30 dicembre, 1.600 partite (`NOTTE2.md`); 2,07 volte il calcolo. In uso fino al 1 gennaio 2027"
   },
   {
+   "nome": "sparring al massimo, 1 gennaio",
+   "stato": "sostituito",
+   "nota": "`forte.json`: come sopra, più `win=48` (se nessuna mano possibile ferma l'attacco, chiude) e `neat=1` (non butta counter che non possono bastare o non servono). Messo in uso il 1 gennaio 2027 per scelta dell'utente, prima della prova. Esito: +1,3 punti di turni chiusi (−0,7 / +3,3), non dimostrato, nessun danno (`CHIUSURE.md`). In uso fino al 2 gennaio 2027"
+  },
+  {
    "nome": "sparring al massimo",
    "stato": "in uso",
-   "nota": "`forte.json`: come sopra, più `win=48` (se nessuna mano possibile ferma l'attacco, chiude) e `neat=1` (non butta counter che non possono bastare o non servono). Messo in uso il 1 gennaio 2027 per scelta dell'utente, prima della prova. Esito: +1,3 punti di turni chiusi (−0,7 / +3,3), non dimostrato, nessun danno (`CHIUSURE.md`)"
+   "nota": "`forte.json`: come sopra, più `end=3`: quando uno dei due è a 1 vita o meno guarda ogni modo di giocare il turno in tre volte le posizioni e conta gli attacchi che l'avversario può fare dopo. 427 finali vinti su 800 contro 415, +1,5 [−1,2, +4,2]: entra, non dimostrato. In quei turni pensa circa quattro volte tanto (`CHIUSURE.md`)"
   },
   {
    "nome": "pilota della sfida",
@@ -98,9 +113,9 @@
    "nota": "400 partite contro lo sparring al massimo; va avanti da 52%"
   },
   {
-   "nome": "chiudo adesso o sopravvivo e chiudo dopo",
-   "stato": "in prova",
-   "nota": "`end=3`, e con `kill=48,last=48`: a 1 vita o meno conta se il turno dopo si muore. Nel laboratorio 32 finali su 80 contro 26, non provato. Criterio in `CHIUSURE.md`, si gioca con `finali.ts`"
+   "nome": "chiudo adesso contro aspetto, fino in fondo",
+   "stato": "spento",
+   "nota": "`end=3,kill=48,last=48`: +1,2 [−1,7, +4,2] su 800 finali, non aggiunge niente a `end=3` da solo (`CHIUSURE.md`)"
   }
  ],
  "piani": [
