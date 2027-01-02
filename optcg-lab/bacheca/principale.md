@@ -61,3 +61,8 @@
   | notte-2, piani-2 | niente | le due reti nuove |
   | piani-1 | niente | dopo le ranked, esame Buggy, parte 1 |
 - **Esame di Rocks contato: +2,25 [−2,87, +7,37] su 400 coppie.** Entra, non dimostrata (`SCUOLA.md`, "Esiti").
+
+## 2 gennaio, 00:45 UTC: due passaggi di mano
+- **Spandam va a notte-2**, subito dopo allenamento, setaccio e curva di Franky ramp: la macchina di piani-2 dopo il riavvio non ha più AMX. Comando di prima: `NET=... NETD=... ./scuola.sh OP18-079`.
+- **piani-2** prende **Burgess parte 4** e poi **Mr. 0 parte 3** (`esame-mr0-858d1ae2`, `PILOT` vecchio). Lo studio non le fa più: finisce i finali 8 (e 2, se manca) e si ferma.
+- Finali raccolti: 0, 1, 3, 4, 6, 7, 9, 11, 13, 15. Mancano 2, 5, 8, 10, 12 e la mia 14. Nessuno guarda l'esito prima che ci siano tutti e sedici.
