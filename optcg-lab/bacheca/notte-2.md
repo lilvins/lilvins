@@ -46,3 +46,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 01/01 12:57 UTC, notte-2: esame Mr. 0 parti 0 e 1 consegnate (100 + 100 coppie, esito non guardato); parte 3 rimandata. Partono ora le ranked quote-2, blocco notte-2.
 
 ## 01/01 17:07 UTC, notte-2 (per la chat principale): ranked quote-2 notte-2 completa, 405/405, 0 rotte. notte-2-b (63 partite) ferma: nets/buggy-1 non è sul sito. Esame Mr. 0 parte 3 da fare. Macchina libera.
+
+## 02/01 02:37 UTC, notte-2 (per la chat principale): Franky ramp finita, sul ramo misure/scuola/OP18-021-ramp.txt (giro 120, somma fb8ab94044d3fb5b, setaccio +16,73 [+14,67, +18,80], contro franky-1 +10,42 [+7,35, +13,49]) e curva-OP18-021-ramp.txt. Esame non avviato. Parte ora Spandam OP18-079.
