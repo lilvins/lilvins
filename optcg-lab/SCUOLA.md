@@ -70,9 +70,9 @@ Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci:
 | Teach OP09-081 | 400, errori 0 | 64,5% contro 47,0% | **+17,50** [+12,00, +23,00] | entra, **dimostrata** |
 
 - **Rocks**, contato il 1 gennaio alle 22:15 UTC: col pianificatore il vantaggio cala da +11,7 (rete sola) a +2. Gli incontri presi uno per uno sono troppo pochi per dire qualcosa: contro Buggy −10 ± 14, contro Luffy RP +10 ± 14. I bot di Rocks giocano già con `rocks-1`, e resta.
-- **Teach**, contato il 2 gennaio alle 04:20 UTC (`scuola-conto.py`): col pianificatore il vantaggio cala da +41,8 a +17,5 ma resta netto, da primo (+16,5) e da secondo (+18,5). Da secondo vince di più: 70,5% contro 58,5% da primo (12 punti ± 9). Gli incontri peggiori restano Rocks (19,6% su 46) e Luffy & Ace (23% su 26). **24 vittorie su 24 contro Luffy RP non sono credibili come forza del mazzo**: o il nostro Luffy RP (rete G) non sa difendersi da Teach, o c'è un errore nelle regole di qualche carta. Si guarda prima del confronto fra i mazzi. I bot di Teach giocano già con `teach-1`, e resta.
+- **Teach**, contato il 2 gennaio alle 04:05 UTC (`scuola-conto.py`): col pianificatore il vantaggio cala da +41,8 a +17,5 ma resta netto, da primo (+16,5) e da secondo (+18,5). Da secondo vince di più: 70,5% contro 58,5% da primo (12 punti ± 9). Gli incontri peggiori restano Rocks (19,6% su 46) e Luffy & Ace (23% su 26). **24 vittorie su 24 contro Luffy RP non sono credibili come forza del mazzo**: o il nostro Luffy RP (rete G) non sa difendersi da Teach, o c'è un errore nelle regole di qualche carta. Si guarda prima del confronto fra i mazzi. I bot di Teach giocano già con `teach-1`, e resta.
 
-### Curva di Franky ramp (2 gennaio, 04:20 UTC): non passa, l'esame aspetta
+### Curva di Franky ramp (2 gennaio, 04:05 UTC): non passa, l'esame aspetta
 Da `misure/scuola/curva-OP18-021-ramp.txt`, criterio scritto prima: almeno 70 volte su 100 quando la carta è in mano coi DON!! giusti.
 
 | Carta | Rete sola | Bot più forte |
