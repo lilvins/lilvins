@@ -1,6 +1,6 @@
 # Spritz torna a scuola
 
-Scritto il 2 gennaio 2027, 18:30 UTC, prima di allenare. L'utente: "fai diventare spritz PIÙ FORTE".
+Scritto il 2 gennaio 2027, 18:21 UTC, prima di ogni risultato. L'utente: "fai diventare spritz PIÙ FORTE".
 
 **Perché.** Cambiare lista, ordine del turno e difesa a 2 vite non ha dato niente di dimostrato. "Una rete per mazzo" (`SCUOLA.md` sul ramo comune) ha dato in media +9,4 punti a sei mazzi, e Enel giallo non c'era. Spritz ha già una rete sua, S2, ma ha imparato contro G: non ha mai incontrato le reti nuove degli altri mazzi.
 
