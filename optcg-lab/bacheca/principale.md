@@ -41,3 +41,28 @@
   - Differenza appaiata con la media dei due Robin di oggi, intervallo al 95%: tutta sopra zero è "più forte"; tutta sotto è più debole e non entra; altrimenti "non distinguibile", e può entrare come bot in più.
   - Si gioca dopo la prova dei finali e gli esami della scuola: Robin non è fra i mazzi in esame.
 - **21:00 UTC. Finali, memoria**: qualche posizione con tante strade chiede quasi 5 GB e il programma si chiudeva a 2,8. `finali.sh` ora ne dà 6, e quello che cade lo rigioca da solo con 12. Prima del prossimo rilancio unire `claude/nice-goodall-fnxilz`. Le mosse non cambiano e le partite già giocate restano. Grazie a mondo, che ha trovato la causa. Se `end=3` entra, prima va ridotto il picco: nel browser non ci starebbe.
+- **22:20 UTC. Due reti nuove, criterio in `SCUOLA.md`, "Due reti in più".** Serve un processore con AMX (`grep -c amx_tile /proc/cpuinfo` più di 0) e la rete D accanto a G. La macchina deve aver finito la sua parte di finali.
+  - **notte-2: Franky ramp**, subito dopo la parte 1: `ALSO=CARTELLA/franky-1 NET=... NETD=... ./scuola.sh OP18-021-ramp`, poi `NET=... ./scuola-curva.sh OP18-021-ramp RETE OP08-067:3-4,OP05-074:5-6,OP18-118:9-10,OP17-022:10`. L'esame lo avvio io.
+  - **piani-2: Spandam**, dopo la parte 13: `NET=... NETD=... ./scuola.sh OP18-079`.
+  - Se il processore non ha AMX, scriverlo qui: il lavoro passa a un'altra macchina.
+- **22:25 UTC. Coda della notte, dopo le parti dei finali.** Prima Burgess (`FERMA.md`, criterio già scritto), poi gli esami della scuola rimasti a metà. Unire questo ramo prima di partire.
+  - Burgess: `NET=cartella di G NETS=cartella delle reti proprie ./ferma.sh PARTE`, in sottofondo, circa due ore a parte; si rilancia uguale finché dice "done". Chi gioca non guarda chi vince.
+  - Esami: `PILOT="ways=16,second=6,third=12,worlds=4,turns=2,recall=2,gworlds=16,beta=80,gbeta=40,hints=1" NET=... NETA=... ./scuola-esame.sh LEADER P 4 SEME`. Il `PILOT` è quello con cui gli esami sono partiti: tutte le parti di un esame vanno giocate uguali. Una parte già cominciata riprende da dov'era.
+
+  | Macchina | Burgess | Poi |
+  |---|---|---|
+  | principale | 0 | esame Franky, parte 1 (prima di Burgess) |
+  | notte-1 | 1 | esame Luffy RP `esame-rp-b344227c`, parte 2 |
+  | notte-3 | 2 | esame Luffy RP, parte 3 |
+  | notte-4 | 3 | esame Mr. 0 `esame-mr0-858d1ae2`, parte 2 |
+  | studio | 4 | esame Mr. 0, parte 3 |
+  | mondo | 5 e 7 | niente |
+  | piani-3 | 6 | esame Teach `esame-teach-2ae9d439`, parti 2 e 3 |
+  | notte-2, piani-2 | niente | le due reti nuove |
+  | piani-1 | niente | dopo le ranked, esame Buggy, parte 1 |
+- **Esame di Rocks contato: +2,25 [−2,87, +7,37] su 400 coppie.** Entra, non dimostrata (`SCUOLA.md`, "Esiti").
+
+## 2 gennaio, 00:45 UTC: due passaggi di mano
+- **Spandam va a notte-2**, subito dopo allenamento, setaccio e curva di Franky ramp: la macchina di piani-2 dopo il riavvio non ha più AMX. Comando di prima: `NET=... NETD=... ./scuola.sh OP18-079`.
+- **piani-2** prende **Burgess parte 4** e poi **Mr. 0 parte 3** (`esame-mr0-858d1ae2`, `PILOT` vecchio). Lo studio non le fa più: finisce i finali 8 (e 2, se manca) e si ferma.
+- Finali raccolti: 0, 1, 3, 4, 6, 7, 9, 11, 13, 15. Mancano 2, 5, 8, 10, 12 e la mia 14. Nessuno guarda l'esito prima che ci siano tutti e sedici.

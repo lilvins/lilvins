@@ -29,7 +29,7 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | D | scartata | G allenata sulle mosse che il bot forte ha misurato nella notte: 49,8% (48,0-51,6) su 1.600 partite nel bot nuovo contro lo stesso bot con G: non entra (`PROVE-31-DICEMBRE.md`) |
 | H | scartata | media di quattro corse: 50,9% (49,7-52,0), meno di G |
 | ace-1 | in uso, solo Luffy & Ace (ST30-001) | G allenata 120 giri su un mazzo solo: 55,5% contro 47,2%, +8,25 (3,35-13,15) su 400 coppie col bot al massimo (`ACE.md`) |
-| rocks-1 | in uso nelle ranked, esame a metà | G allenata solo su OP17-039 (pesi `060e6377b7ead9ff`): +11,7 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
+| rocks-1 | in uso nelle ranked, esame a metà | G allenata solo su OP17-039 (pesi `060e6377b7ead9ff`): +11,7 punti con la rete sola su 3.000 coppie; esame col bot più forte +2,25 [−2,87, +7,37] su 400: entra, non dimostrata (`SCUOLA.md`) |
 | franky-1 | in uso nelle ranked, esame a metà | G allenata solo su OP18-021 (pesi `040352d876453933`): +8,3 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
 | teach-1 | in uso nelle ranked, esame a metà | G allenata solo su OP09-081 (pesi `3043126497a2cec8`): +41,8 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
 | mr0-1 | in uso nelle ranked, esame a metà | G allenata solo su ST38-001 (pesi `24de66d605198134`): +14,7 punti con la rete sola su 3.000 coppie; l'esame col bot più forte riprende dopo le ranked (`SCUOLA.md`) |
