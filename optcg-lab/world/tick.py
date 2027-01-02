@@ -680,7 +680,7 @@ def stamp(net):
     """What must be the same on every machine that plays a part."""
     d = os.environ["NET"]; h = hashlib.sha1(); [h.update(open(f, "rb").read()) for f in ([d] if os.path.isfile(d) else sorted(f for f in glob.glob(d + "/*") if os.path.isfile(f)))]
     h.update(dump(NETS).encode()) if NETS else None
-    for f in ("bout.ts", "plan.ts", "search.ts", "tactics.ts", "tactics.json"): h.update(open(f"{LAB}/{f}", "rb").read())
+    for f in ("bout.ts", "plan.ts", "lethal.ts", "absurd.ts", "search.ts", "tactics.ts", "tactics.json"): h.update(open(f"{LAB}/{f}", "rb").read())
     return dict(rules=RULES, code=h.hexdigest()[:10], pilot=None if net else PILOT)
 def event(what, a, opt, now):
     if what == "play":

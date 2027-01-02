@@ -218,3 +218,6 @@ L'effetto di Teach OP09-081 costa una carta della mano e non ha un limite per tu
 - Non decide: nelle 16 posizioni che nella partita vera aveva vinto in quel turno, vince 48 volte su 48 in tutti e due i modi. Lo scarto viene tutto dalle altre 49. Quelle posizioni erano quasi tutte già perse: buttare la mano era più un sintomo che la causa.
 - Ora la regola è dentro `plan.ts` (`ONCE`), solo per OP09-081. Gli altri Leader non cambiano: Buggy OP09-042, per esempio, con 10 DON!! può usare il suo due volte, ed è giusto.
 - **Controllo della versione che va nei bot, scritto alle 18:24 UTC prima di giocarlo:** le stesse 65 posizioni con la regola dentro il bot (`ARMS="nel bot"`), 195 partite. Dentro il bot le probabilità si riportano a somma uno, nella prova no. Si tiene se vince almeno quanto "com'è", 68 su 195; se no si mette la versione della prova.
+- **Esito (18:54 UTC): si tiene.** 71 su 195, +1,5 [−1,5, +4,6] su "com'è", 0,01 usi in più a partita, nessun errore.
+
+**Le due correzioni sono in tutti i bot dalla sera del 2 gennaio 2027.** Prima ha finito il girone dei primi 30, giocato tutto col bot di prima. `lethal.ts` e `absurd.ts` ora entrano nell'impronta (`world/tick.py`, `stamp`): decidono delle mosse anche loro, e prima una macchina con un `lethal.ts` diverso sarebbe passata.
