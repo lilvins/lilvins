@@ -29,3 +29,15 @@ Avversario: Spritz con la sua rete S2 (`arc/buggy-enel-avversario.json`). Bot di
 `export NETS=CARTELLA_RETI; export NET=$NETS/G MODEL=$NETS/G NODE_OPTIONS="--use-openssl-ca --max-old-space-size=2800"; unset PILOT; python3 drink.py play arc/buggy-enel-avversario.json arc/buggy-enel.json USCITA.jsonl --seed dritti-7c41e09ab2 --games 400 --from 0 --plan`, poi `python3 drink.py show USCITA.jsonl --base oggi --k 2`.
 
 Un piano passa se l'intervallo della differenza, corretto per due confronti, sta tutto sopra lo zero. Il migliore si riconferma con un seme nuovo prima di darlo ai Buggy del mondo. Si divide in blocchi con `--from`.
+
+## Esito (2 gennaio 2027, 00:45 UTC): nessun piano passa
+
+1.200 partite, 0 rotte, contate una volta sola dalla chat che le ha giocate (`misure/buggy-enel/ESITO.md` su `claude/laughing-lamport-krvibq`, commit `8b1d0be`) e ricontrollate qui.
+
+| Buggy | Vittorie | Differenza da `oggi` |
+|---|---|---|
+| `oggi` | 26,5% | |
+| `dritti-3` | 22,2% | −4,2 (da −9,5 a +1,0) |
+| `dritti-4` | 19,2% | −7,2 (da −12,6 a −1,9) |
+
+Aspettare di averne quattro, come regola fissa, fa perdere di più. I Buggy del mondo restano come sono. La regola conta solo i pezzi: non guarda la vita, la mano, né se conviene attaccare lo stesso. Che cosa renda di una persona che decide turno per turno non è misurato.
