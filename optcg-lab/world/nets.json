@@ -54,5 +54,21 @@
     ],
     "bots": [],
     "weights": "92c8cbc55c3e9c86"
+  },
+  "buggy-1": {
+    "it": "La rete di Buggy: G più 120 giri di allenamento su un mazzo solo; esame superato, +3,25 punti, non dimostrato",
+    "leaders": [
+      "OP09-042"
+    ],
+    "bots": [],
+    "weights": "664dea243433e829"
+  },
+  "spandam-1": {
+    "it": "La rete di Spandam: G più 120 giri di allenamento su un mazzo solo; in uso prima dell'esame, per scelta dell'utente",
+    "leaders": [
+      "OP18-079"
+    ],
+    "bots": [],
+    "weights": "e47893f6dac19b99"
   }
 }
