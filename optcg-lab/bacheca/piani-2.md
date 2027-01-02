@@ -102,3 +102,4 @@ Completa: `misure/notte/lontano-esame-4.jsonl.gz`, 192 righe (48 per file), ognu
 - **Finali, parte 13: completa, 2 gennaio 00:01 UTC.** 50 finali in tre modi, 150 righe, 0 rotte, esito non guardato. **Macchina libera, senza AMX:** può giocare parti di Burgess o degli esami, non allenare Spandam.
 - **Burgess parte 4 in corso dalle 00:42 UTC del 2 gennaio**, poi da solo Mr. 0 parte 3 (`esame-mr0-858d1ae2`, `PILOT` vecchio).
 - **Burgess parte 4: completa, 2 gennaio, entro le 02:20 UTC**, 160 righe, 0 rotte, esito non guardato. **Mr. 0 parte 3: 28 coppie su 100 alle 04:16 UTC**, continua. Senza AMX va circa a un quarto della velocità di Teach: fine prevista verso le 09-10 UTC.
+- **Mr. 0 parte 3: completa, 2 gennaio, 08:56 UTC.** 100 coppie su 100, 0 errori, indici giusti, esito non guardato. Macchina libera, senza AMX.
