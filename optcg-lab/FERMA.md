@@ -13,7 +13,7 @@ Ipotesi dell'utente (1 gennaio 2027): la rete di Teach non lascia mai in piedi u
   - tutto sopra zero: la regola entra nei bot di Teach;
   - tutto sotto zero: l'ipotesi è smentita, il bot fa bene ad attaccare;
   - lo zero dentro: non provato, il bot resta com'è. Se il valore è almeno +3, una sola ripetizione con partite nuove di Teach, contata da sola.
-- Da primo o da secondo, per turno e per avversario si legge, ma non decide.
+- Da primo o da secondo, per turno e per avversario si legge, ma non decide. Lo stesso per le due liste di Teach, con OP18-080 e senza (`--split=OP18-080`; riga aggiunta il 1 gennaio alle 23:00 UTC, prima di ogni risultato).
 - Si conta una volta sola, con tutte e otto le parti (`ferma.py`).
 
 **Limite detto prima:** è una regola rigida. Se perde, non vuol dire che tenerlo in piedi sia sempre sbagliato: il bot può ancora farlo quando gli conviene.
