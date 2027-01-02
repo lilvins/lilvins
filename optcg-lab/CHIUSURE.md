@@ -171,3 +171,18 @@ Come si gioca, deciso prima di vedere un risultato (1 gennaio, 17:20 UTC):
 - **Nel browser**, macchina libera con 4 core: in due finali con molte strade la scelta più lunga passa da 27 a 108 secondi e da 24 a 124. Quasi tutto è la rete, divisa fra i core: con 8 core circa la metà. Fuori dai finali non cambia niente. L'utente preferisce un bot più lento a uno più scarso.
 - **Regola 1:** 1.152 scelte di sei partite intere, carte nascoste rimescolate ogni volta: nessuna mossa cambiata (`mind-test.ts` col pilota intero).
 - **Provato e non messo:** smettere prima di provare i modi chiaramente peggiori fa risparmiare un altro 20-25%, ma in un finale su quattro cambia la mossa. Sarebbe un altro bot, da misurare da capo.
+
+## Il Leader usato più volte nello stesso turno (2 gennaio 2027)
+
+L'effetto di Teach OP09-081 costa una carta della mano e non ha un limite per turno. L'utente ha visto un Teach buttare via tutta la mano da solo. Contato su 517 partite con Teach (ranked del 1 e 2 gennaio): 2.585 turni con l'effetto, in 126 usato due o più volte.
+
+- **77 volte ha vinto in quel turno.** In 64 il bot aveva già trovato la vittoria certa (`win=48`): ogni scarto alza di poco quello che la riga chiede, quindi l'effetto torna sempre davanti all'attacco. Non fa perdere, ma butta carte che non servono.
+- **49 volte non ha vinto in quel turno**, e in 48 il bot non credeva di vincere: era la scelta normale. Di quelle 49 partite ne ha vinte 5. Molte possono essere state già perse, quindi il costo va misurato.
+
+**Correzione 1**, senza criterio perché non cambia chi vince: fra vittorie certe uguali si preferisce attaccare subito, senza carte o effetti prima. Si controlla che ogni vittoria certa resti tale.
+
+**Correzione 2, criterio scritto alle 15:10 UTC, prima di giocare.** `una.ts`: 65 posizioni, tutte quelle delle 517 partite in cui, prima del secondo uso nello stesso turno, il bot non era sicuro di vincere. Stesse carte nascoste, stessi semi, tre partite per modo, fino alla fine: il bot com'è contro lo stesso bot che nel suo turno usa l'effetto una volta sola (a meno che il secondo uso sia dentro una vittoria certa). Conto una volta sola con `una.py`, quando ci sono tutte le 390 partite.
+
+- Entra se la differenza è zero o più: a parità si tiene la mano.
+- "Provato" si scrive solo se l'intervallo al 95% è tutto sopra zero. Con 65 posizioni si vedono solo differenze grandi.
+- Se la differenza è sotto zero resta fuori, e si scrive.
