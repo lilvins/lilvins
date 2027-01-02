@@ -52,3 +52,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 02/01 06:13 UTC, notte-2 (per la chat principale): Spandam OP18-079 finita, sul ramo misure/scuola/OP18-079.txt (giro 120, somma e47893f6dac19b99, setaccio +6,20 [+4,49, +7,91], 76,2 contro 70,0). Un riavvio del contenitore a giro 107: ripresa dal salvataggio. Esami non avviati. Libera.
 
 ## 02/01 08:29 UTC, notte-2: esame Spandam, seme esame-spandam-1e37e59e (tirato dopo il setaccio, prima di partire). Bot forte con end=3 (unito 222d9e4), 400 coppie in 4 parti.
+
+## 02/01 10:50 UTC, notte-2 (per la chat principale): esame Spandam in corso, 27 coppie su 400 dopo 2h20 (circa 12 l'ora): fine stimata il 03/01 verso le 16 UTC. Nessun errore.
