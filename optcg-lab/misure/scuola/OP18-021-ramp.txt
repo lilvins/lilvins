@@ -1,0 +1,22 @@
+OP18-021-ramp, rete al giro 0120, somma fb8ab94044d3fb5b
+scelta, giro 0040: all: 1200 games, new 54.8% old 43.8%, difference +11.00 [+7.99, +14.01], other result in 31.7%
+scelta, giro 0080: all: 1200 games, new 57.3% old 43.8%, difference +13.58 [+10.34, +16.82], other result in 35.9%
+scelta, giro 0120: all: 1200 games, new 59.9% old 43.8%, difference +16.17 [+13.08, +19.26], other result in 35.0%
+setaccio: all: 3000 games, new 59.0% old 42.2%, difference +16.73 [+14.67, +18.80], other result in 34.7%
+contro franky-1, somma 040352d876453933: all: 1200 games, new 59.1% old 48.7%, difference +10.42 [+7.35, +13.49], other result in 31.6%
+TUTTE      3000 nuova  59.0 G  42.2   +16.7 ± 2.0  durata 12.9/13.0
+pari       1500 nuova  58.8 G  43.2   +15.6 ± 2.9  durata 12.9/13.1
+dispari    1500 nuova  59.1 G  41.3   +17.9 ± 2.8  durata 13.0/13.0
+Buggy       446 nuova  63.0 G  44.2   +18.8 ± 5.2  durata 12.1/12.6
+Rocks       408 nuova  60.5 G  40.9   +19.6 ± 5.7  durata 13.8/13.7
+Luffy RP    386 nuova  53.1 G  32.4   +20.7 ± 5.9  durata 13.2/13.1
+Enel P      256 nuova  82.8 G  70.3   +12.5 ± 5.9  durata 12.8/13.2
+Mr. 0       250 nuova  53.6 G  36.4   +17.2 ± 6.7  durata 12.9/13.0
+Gunko       224 nuova  62.1 G  50.4   +11.6 ± 7.6  durata 12.5/12.7
+Robin       218 nuova  55.5 G  42.7   +12.8 ± 8.2  durata 12.4/12.3
+ST30-001    212 nuova  67.5 G  48.6   +18.9 ± 8.0  durata 11.2/11.2
+Luffy RG    204 nuova  50.5 G  33.3   +17.2 ± 7.6  durata 12.9/13.2
+Spandam     132 nuova  25.8 G  14.4   +11.4 ± 7.5  durata 16.2/16.6
+Teach       104 nuova  62.5 G  50.0   +12.5 ±10.6  durata 13.0/12.5
+Enel Y       82 nuova  59.8 G  43.9   +15.9 ±12.4  durata 14.6/14.4
+Law          78 nuova  46.2 G  29.5   +16.7 ±12.0  durata 12.5/12.8
