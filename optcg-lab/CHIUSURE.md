@@ -151,3 +151,15 @@ Come si gioca, deciso prima di vedere un risultato (1 gennaio, 17:20 UTC):
 - Chi gioca un finale con Buggy usa la rete G: `buggy-1` non è su tutte le macchine. Vale per tutti e tre i modi.
 - 16 parti da 50, `finali.sh PARTE`. Cominciano le macchine che hanno finito le ranked, senza aspettare le altre.
 - Nessuno guarda chi vince prima che ci siano tutte le parti. Poi un conto solo: `python3 finali.py misure/finali/ris-*.jsonl`.
+
+**Esito, contato una volta sola il 2 gennaio alle 05:25 UTC**, 16 parti su 16, 800 finali, 0 errori:
+
+| Modo | Finali vinti | Contro com'è | Differenza (97,5%) | Secondi a scelta |
+|---|---|---|---|---|
+| `end=3` ("se non chiudo, muoio?") | 427 | 415 | **+1,5** [−1,2, +4,2] | 4,4 contro 1,2 |
+| `end=3,kill=48,last=48` | 425 | 415 | +1,2 [−1,7, +4,2] | 4,6 contro 1,2 |
+
+- **Entra `end=3`**: è quello che vince di più ed è sopra il punto fissato prima. **Non è dimostrato**: l'intervallo tocca lo zero. Su 800 finali cambia il primo turno in 334, ne vince 54 che prima perdeva e ne perde 42 che prima vinceva.
+- Il +7,5 del laboratorio su un incrocio solo non si è ripetuto: era in gran parte fortuna.
+- Giocare fino in fondo "chiudo adesso" contro "aspetto" (`kill`, `last`) non aggiunge niente a `end=3`: resta spento.
+- Prima di metterlo nei bot va tolto il picco di memoria (fino a 5 GB in un finale con tante strade): nel browser non ci starebbe. Le mosse devono restare le stesse.
