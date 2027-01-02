@@ -11,7 +11,7 @@ import { Rng } from "./imagine.js";
 /** One card as a defence: thousands of counter from the hand, and an Event's thousands with its cost. */
 interface Guard { plain: number; event: number; cost: number; /** cards the hand gains when the Event is used, itself and what it throws away counted (OP09-078: 1). Only `resist` counts them */ draw?: number }
 /** An attacker: thousands above the Leader's power (0 = just hits), Life it takes, whether it can be blocked, whether the Life goes to the trash. */
-export interface Swing { id: string; over: number; double: boolean; sure: boolean; banish: boolean; /** what stands this attacker up again: the move to make once it has attacked */ again?: string }
+export interface Swing { id: string; over: number; double: boolean; sure: boolean; banish: boolean; /** what stands this attacker up again: the move to make once it has attacked */ again?: string; /** Characters with the same kind are the same attacker twice */ kind?: string }
 export interface Front { swings: Swing[]; don: number; life: number; blockers: number; theirDon: number }
 /** A hand and the Life cards under it, top first. */
 export interface Hold { hand: Guard[]; life: Guard[]; /** the top of the deck, for Events that draw. Left out: draws are not counted */ deck?: Guard[] }
@@ -65,8 +65,8 @@ const back = (s: GameState, me: PlayerId, id: string, wall: number): Swing | und
 export function front(s: GameState, me: PlayerId, legal: readonly LegalAction[], probe?: Probe): Front {
   const foe = other(me), f = s.players[foe], goal = `${foe}-leader`, wall = currentPower(s, foe, goal, false), swings: Swing[] = [];
   for (const a of legal) if (a.type === "attack" && a.targetInstanceId === goal && !swings.some((x) => x.id === a.attackerInstanceId)) {
-    const id = a.attackerInstanceId, has = (k: "Double Attack" | "Unblockable" | "Banish") => hasKeyword(s, me, id, k);
-    swings.push({ id, over: Math.floor((currentPower(s, me, id, true) - wall) / 1000) + (probe?.mine.get(id) ?? 0), double: has("Double Attack"), sure: has("Unblockable"), banish: has("Banish") });
+    const id = a.attackerInstanceId, c = s.players[me].board.find((x) => x.instanceId === id), has = (k: "Double Attack" | "Unblockable" | "Banish") => hasKeyword(s, me, id, k);
+    swings.push({ id, over: Math.floor((currentPower(s, me, id, true) - wall) / 1000) + (probe?.mine.get(id) ?? 0), double: has("Double Attack"), sure: has("Unblockable"), banish: has("Banish") }); if (c) { const y = swings.at(-1)!; y.kind = `${c.cardNumber}|${c.attachedDon?.length ?? 0}|${y.over}${y.double}${y.sure}${y.banish}`; }
   }
   for (const x of probe?.again ?? []) { const y = swings.find((z) => z.id === x.id && !z.again) ?? back(s, me, x.id, wall); if (y && !swings.some((z) => z.again === x.key) && legal.some((a) => bare(a) === x.key)) swings.push({ ...y, again: x.key }); }
   return { swings, don: s.players[me].activeDon.length, life: f.life.length, blockers: f.board.filter((c) => canBlock(s, foe, c)).length, theirDon: f.activeDon.length };
@@ -133,6 +133,11 @@ function orders(at: { x: Swing; g: number }[], most: number): { x: Swing; g: num
 }
 /** Hits the opponent must let through before the game can end: with fewer attacks than this there is nothing to work out. */
 export const enough = (f: Front, extra = 0) => { const n = f.swings.filter((x) => x.over + f.don >= 0), big = n.filter((x) => x.double).length; return n.length + Math.min(big, Math.floor(f.life / 2)) + extra > f.life; };
+/** Equal attackers are one choice for the network, which is offered only the first of them (net-core.ts, `table`): in a line the first of them to move is the first on the table, so that its move is there to be chosen. */
+function tidy(order: Swing[], all: readonly Swing[]): Swing[] {
+  const up = new Set(all.filter((x) => x.again).map((x) => x.id)), ids = new Map<string, string[]>(); for (const x of all) if (x.kind && !up.has(x.id)) ids.set(x.kind, [...(ids.get(x.kind) ?? []), x.id]);
+  return order.map((x) => { const id = x.kind && !up.has(x.id) ? ids.get(x.kind)?.shift() : undefined; return id && id !== x.id ? { ...x, id } : x; });
+}
 /** The attacks that win against most hands. `p` is the share of the hands beaten. */
 export function solve(f: Front, holds: readonly Hold[], every = true): Line | undefined {
   if (!enough(f) || !holds.length) return; const seen = new Set<string>(); let lines: { order: Swing[]; give: number[]; won: number; ask?: number }[] = [], next: typeof lines = [];
@@ -152,7 +157,7 @@ export function solve(f: Front, holds: readonly Hold[], every = true): Line | un
       const best = lines.slice(0, 12), now = new Set(lines.map((l) => l.order.map((x) => `${x.id}${x.again ?? ""}${x.over}`).join())); for (const b of best) for (const o of orders(b.order.map((x, i) => ({ x, g: b.give[i]! })), 240)) { const k = o.map((y) => `${y.x.id}${y.x.again ?? ""}${y.x.over}`).join(); if (now.has(k)) continue; now.add(k); const l = { order: o.map((y) => y.x), give: o.map((y) => y.g), won: 0 }; for (let j = 0; j < from; j++) if (!survives(l.order, f, holds[j]!)) l.won++; lines.push(l); }
     }
   }
-  const b = lines[0], more = next.filter((l) => l.order !== b?.order).slice(0, 5).map((l) => ({ order: l.order, give: l.give, p: l.won / Math.min(16, holds.length), asks: ask(l) })); return b && { order: b.order, give: b.give, p: b.won / holds.length, asks: ask(b), more };
+  const b = lines[0], more = next.filter((l) => l.order !== b?.order).slice(0, 5).map((l) => ({ order: tidy(l.order, f.swings), give: l.give, p: l.won / Math.min(16, holds.length), asks: ask(l) })); return b && { order: tidy(b.order, f.swings), give: b.give, p: b.won / holds.length, asks: ask(b), more };
 }
 /** The next move of a line: the DON!! its first attacker still needs, or the attack. */
 export function firstMove(l: Line, legal: readonly LegalAction[], me: PlayerId): LegalAction | undefined {
@@ -162,11 +167,13 @@ export function firstMove(l: Line, legal: readonly LegalAction[], me: PlayerId):
 export class March {
   private at = 0; private paid = 0;
   constructor(readonly line: Line) {}
-  next(legal: readonly LegalAction[], me: PlayerId): LegalAction | undefined {
+  /** `s`: the table now. An attack too weak to reach the Leader is not offered until the DON!! make it strong enough, so with an attacker still standing the DON!! come first. */
+  next(legal: readonly LegalAction[], me: PlayerId, s?: GameState): LegalAction | undefined {
+    const q = s?.players[me], up = (id: string) => !!q && (id === `${me}-leader` ? !q.leaderRested : q.board.some((c) => c.instanceId === id && !c.rested));
     for (; this.at < this.line.order.length; this.at++, this.paid = 0) {
       const w = this.line.order[this.at]!, hit = legal.find((a) => a.type === "attack" && a.attackerInstanceId === w.id && a.targetInstanceId === `${other(me)}-leader`);
-      if (!hit && w.again) { const up = legal.find((a) => bare(a) === w.again); if (up) return up; } if (!hit) continue;
-      if (this.paid < this.line.give[this.at]!) { this.paid++; const d = legal.find((a) => a.type === "attach-don" && a.targetInstanceId === w.id); if (d) return d; }
+      if (!hit && w.again) { const up = legal.find((a) => bare(a) === w.again); if (up) return up; } if (!hit && !(this.paid < this.line.give[this.at]! && up(w.id))) continue;
+      if (this.paid < this.line.give[this.at]!) { this.paid++; const d = legal.find((a) => a.type === "attach-don" && a.targetInstanceId === w.id); if (d) return d; if (!hit) continue; }
       this.at++; this.paid = 0; return hit;
     } return;
   }
