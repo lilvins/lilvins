@@ -28,3 +28,21 @@ Sono due domande: "sì" solo se l'intervallo al 97,5% sta tutto sopra zero, "no"
 - Uso di OP01-055 con la rete da sola, 200 partite per lista, risultati non guardati: giocata in 145 e 133 partite su 200, sempre girando due Personaggi attivi. Il bot la sa usare.
 - Seme, tirato ora: `franky-samurai-f88b740e`. Circa 6 minuti a partita, otto insieme: 1.200 partite sono circa 15 ore.
 - Si gioca con `franky-prova.ts`, su una copia di `bout.ts` che in più conta OP01-055. Le liste restano fuori dal repo.
+
+## Risultati (2 gennaio 2027, 1.200 partite, zero errori, contate una volta con `franky_liste.py`)
+
+| Lista | Vince | Da primo | Da secondo |
+|---|---|---|---|
+| `normale` | 62,5 ±4,9 | 55,5 | 69,5 |
+| `samurai` | 64,8 ±4,7 | 58,5 | 71,0 |
+| `samurai-robin` | 67,2 ±4,9 | 63,0 | 71,5 |
+
+| Domanda | Differenza | 95% | 97,5% | Esito |
+|---|---|---|---|---|
+| 1. `samurai` meno `normale` | +2,2 | −2,9; +7,4 | −3,7; +8,2 | non si distingue |
+| 2. `samurai` meno `samurai-robin` | −2,5 | −7,3; +2,3 | −8,0; +3,0 | non si distingue |
+
+- Guardato dopo, non era una domanda: `samurai-robin` meno `normale` +4,8 (−0,8; +10,3 al 95%). È un indizio, non una prova.
+- Il bot gioca OP01-055 in 328 e 326 partite su 400, quasi sempre girando due Personaggi: il risultato non viene dal non usarla.
+- OP18-031 scende in 81 partite su 400 in `samurai-robin` e in 57 in `normale`.
+- Il singolo avversario ha da 10 a 62 partite per lista: troppo poche per dire qualcosa.
