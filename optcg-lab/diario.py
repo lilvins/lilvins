@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""diario.py CARDS.json FILE... [--card CODE] [--early N] [--curve CODE:DON,...]: reads what diario.ts wrote. Curve by own turn (going first and second apart), effects used, what attacks and what it attacks; with --card, what that card does in the own turns up to N: left active or rested at the end, and how it fares; with --curve, how often each of those cards is played with that much DON!! when the turn begins with it in hand. CARDS.json is the output of cardinfo.ts."""
+"""diario.py CARDS.json FILE... [--card CODE] [--early N] [--curve CODE:DON,...]: reads what diario.ts wrote. Curve by own turn (going first and second apart), effects used, what attacks and what it attacks; with --card, what that card does in the own turns up to N: left active or rested at the end, and how it fares; with --curve, how often each of those cards is played with that much DON!! when the turn begins with it in hand, and what is played instead. CARDS.json is the output of cardinfo.ts."""
 import collections, json, math, sys
 a = sys.argv[1:]; opt = lambda n, d: a[a.index(n) + 1] if n in a else d
 card, early = opt("--card", None), int(opt("--early", 4)); names = json.load(open(a[0])); files = [x for k, x in enumerate(a[1:], 1) if not x.startswith("--") and not a[k - 1].startswith("--")]
@@ -28,6 +28,10 @@ plan = opt("--curve", "")
 for x in filter(None, plan.split(",")):  # CODE:DON or CODE:LOW-HIGH
     c, d = x.split(":"); lo, hi = (d.split("-") + [d])[:2]; T = [(t, r) for r in R for t in r["turns"] if int(lo) <= t["don"] <= int(hi)]; H = [(t, r) for t, r in T if c in t["had"]]; P = [t for t, _ in H if any(y.rstrip("*") == c for y in t["put"])]; F = [next((k for k, t in enumerate(r["turns"], 1) if any(y.rstrip("*") == c for y in t["put"])), None) for r in R]; F = sorted(k for k in F if k)
     print(f"\ncurva, {nm(c)} con {d} DON!!: in mano {pc(len(H), len(T))}, giocata quando c'è {pc(len(P), len(H))}; nella partita giocata {pc(len(F), len(R))}, di solito al turno proprio {F[len(F) // 2] if F else '-'}")
+    for don in range(int(lo), int(hi) + 1):  # with the card in hand, by DON!! and turn order: played or not, and what was put in play instead
+        for first in (True, False):
+            K = [t for t, r in H if t["don"] == don and r["first"] == first]; N = [t for t in K if not any(y.rstrip("*") == c for y in t["put"])]
+            if len(K) > 4: print(f"  {don} DON!!, {'da primo' if first else 'da secondo'}: giocata {pc(len(K) - len(N), len(K))}; le altre volte " + ("; ".join(f"{' + '.join(nm(z) for z in q) or 'niente'} {n}" for q, n in C(tuple(sorted({y.rstrip('*') for y in t['put']})) for t in N).most_common(5)) or "-"))
 if card:
     print(f"\n{nm(card)}: fine turno, per turno proprio"); E = []
     for r in R:

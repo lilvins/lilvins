@@ -2,6 +2,7 @@
 
   quote.py jobs ENGINE OUT --new b167,b168,b169 [--each 50 --top 50 --best 15 --rest 5 --parts 12 --slot 5]   the pairs: OUT/quote.json and OUT/part-N.jsonl (Leaders, lists and numbers of bots, no names)
   quote.py jobs ENGINE OUT --even 50 [--late OP09-042] [--slot 10]   the same number of matches for everybody, right after a reset: OUT/part-tutti.jsonl and OUT/part-dopo.jsonl in the order of the turns, to be divided with split.py
+  quote.py jobs ENGINE OUT --first 30 [--slot 10]                  the first 30 of the ladder only, each against every other once; the others play nothing. OUT/part-tutti.jsonl, to be divided with split.py (user, 2 January 2027)
   tick.py event play PART RESULTS                                 plays a part, on any machine with the same code and networks; run again, it goes on from where it was
   quote.py join ENGINE OUT QUOTE.json RESULTS... [--late LEADER]   points, times and documents, as after any round (GIRO.md, from point 3)
 
@@ -53,6 +54,14 @@ def even(bots, each, r):
     return out, {i: each for i in ids}
 
 
+def everyone(bots, top, r):
+    """The first TOP of the ladder at this moment, each against every other once: TOP - 1 turns, nobody twice in a turn, mirrors included. The others play nothing in this round."""
+    ring = [b["id"] for b in sorted(bots, key=lambda b: -b["elo"])[:top]]; assert top % 2 == 0 and len(ring) == top; r.shuffle(ring); out = []
+    for k, s in enumerate(r.sample(range(top - 1), top - 1)):
+        row = ring[:1] + ring[1 + s:] + ring[1:1 + s]; out += [(k, row[i], row[top - 1 - i]) for i in range(top // 2)]
+    return out, {b["id"]: (top - 1) * (b["id"] in ring) for b in bots}
+
+
 def check(bots, new, pairs, want):
     by = {b["id"]: b for b in bots}; n = collections.Counter(i for p in pairs for i in p); assert all(n[i] == want[i] for i in want) and sum(n.values()) == sum(want.values())
     assert len({frozenset(p) for p in pairs}) == len(pairs) and all(a != b for a, b in pairs), "a pair twice"
@@ -75,7 +84,7 @@ def main():
     if mode == "jobs":
         assert not os.path.exists(out + "/quote.json"), "this round has its pairs already: a new draw goes in a new folder"
         new = [x for x in opt("--new", "").split(",") if x]; assert all(i in W.by and W.by[i]["games"] == 0 for i in new), "the new bots have to be in the world, with no match played"
-        flat = "--even" in a; at, want = even(W.bots, int(opt("--even", "50")), r) if flat else (None, None); pairs, want = ([list(x[1:]) for x in at], want) if flat else draw(W.bots, new, *(int(opt(k, d)) for k, d in (("--each", "50"), ("--top", "50"), ("--best", "15"), ("--rest", "5"))), r); check(W.bots, new, pairs, want); at = at or turns(pairs, r); [T.SEEN.add(os.path.abspath(os.path.join(os.environ["NETS"], n))) for n, x in T.NETS.items() if set(x["leaders"]) & set(opt("--late", "").split(","))]; sides = {b["id"]: W.side(b) for b in W.bots}; [x.update(net=os.path.basename(x["net"])) for x in sides.values() if x.get("net")]; games, jobs = [], [] # the folder of a network is found again on the machine that plays
+        first = int(opt("--first", "0")); flat = "--even" in a or first > 0; at, want = everyone(W.bots, first, r) if first else even(W.bots, int(opt("--even", "50")), r) if flat else (None, None); pairs, want = ([list(x[1:]) for x in at], want) if flat else draw(W.bots, new, *(int(opt(k, d)) for k, d in (("--each", "50"), ("--top", "50"), ("--best", "15"), ("--rest", "5"))), r); check(W.bots, new, pairs, want); at = at or turns(pairs, r); [T.SEEN.add(os.path.abspath(os.path.join(os.environ["NETS"], n))) for n, x in T.NETS.items() if set(x["leaders"]) & set(opt("--late", "").split(","))]; sides = {b["id"]: W.side(b) for b in W.bots}; [x.update(net=os.path.basename(x["net"])) for x in sides.values() if x.get("net")]; games, jobs = [], [] # the folder of a network is found again on the machine that plays
         real, slot = int(time.time() * 1000) // MIN * MIN, int(opt("--slot", "5")) * MIN; t0 = max(W.until, real + T.AHEAD) // MIN * MIN + MIN # the id of a match holds its quarter of an hour and is the seed of its shuffles: its place in time is chosen before it is played
         for k, x, y in at:
             if r.random() < 0.5: x, y = y, x
