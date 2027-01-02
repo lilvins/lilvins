@@ -39,3 +39,4 @@ scored, somma dei 4 processi [a, b]: [1573939, 1537740]
 - 00:54 UTC finali parte 9 consegnata. Il rilancio di './finali.sh 9 10' si ferma con errore sulla parte già consegnata (git commit senza niente da committare): lancio './finali.sh 10' da solo. Codice non cambiato
 - 04:06 UTC finali parti 9 e 10 consegnate: 150 righe ciascuna, 0 rotte. Prendo ferma.sh 1
 - 04:59 UTC Burgess parte 1 consegnata (160 righe, 0 rotte). Prendo esame Luffy RP esame-rp-b344227c parte 2 di 4 col PILOT della bacheca
+- 07:23 UTC esame Luffy RP parte 2 finale: 100 coppie su 100, errori 0. Coda della notte finita (finali 9 e 10, Burgess 1, esame RP 2)
