@@ -46,6 +46,24 @@ Azzerare la ladder tenendo le partite da un certo momento in poi: `python3 world
 
 **Girone dei primi 30** (`quote.py jobs ENGINE OUT --first 30 --slot 10`, chiesto dall'utente il 2 gennaio 2027): i primi 30 della classifica in quel momento, ognuno contro tutti gli altri una volta, 435 partite, 29 a testa, mirror compresi (68). Gli altri non giocano. Contano per la classifica come le altre ranked. In `evento/top30-1`, diviso con `split.py` fra cinque macchine: `ROUND=top30-1 ./world/round.sh NOME`. Il giro normale che era in corso (r52) si ferma e non si carica, perché gli accoppiamenti partono dal motore di prima. Fra `jobs` e `join` il mondo non scrive `w_*`. Spandam, Buggy e Law giocano con G: `buggy-1` e `spandam-1` non sono sul sito.
 
+Finito il 2 gennaio 2027 alle 18:26 UTC: 435 partite, 0 errori, rigiocate tutte con lo stesso esito (`world-check.ts`). Le ultime 27 sono state divise fra altre due macchine (`aiuto-4`, `aiuto-5`). Vinte per mazzo, mirror esclusi, intervallo al 95%:
+
+| Mazzo | Bot | Vinte | Da primo | Da secondo |
+|---|---|---|---|---|
+| Teach OP09-081 | 2 | 36 su 56, 64,3 ±12,5 | 62 | 68 |
+| Spandam OP18-079 | 6 | 89 su 144, 61,8 ±7,9 | 62 | 61 |
+| Enel OP05-098 | 1 | 17 su 29, 58,6 ±17,9 | 50 | 67 |
+| Rocks OP17-039 | 9 | 107 su 189, 56,6 ±7,1 | 53 | 61 |
+| Mr. 0 ST38-001 | 1 | 14 su 29, 48,3 ±18,2 | 44 | 50 |
+| Luffy rosso/viola ST10-002 | 5 | 47 su 125, 37,6 ±8,5 | 26 | 48 |
+| Franky OP18-021 | 4 | 38 su 104, 36,5 ±9,3 | 32 | 42 |
+| Buggy OP09-042 | 1 | 10 su 29, 34,5 ±17,3 | 45 | 28 |
+| Law OP14-001 | 1 | 9 su 29, 31,0 ±16,8 | 38 | 25 |
+
+Dice quanto sono forti questi 30 bot fra loro, non qual è il mazzo migliore: il campo è fatto di Rocks (9) e Spandam (6), e 29 partite a testa sono poche. Scontri con almeno 12 partite che pesano: Teach 10 su 12 con Spandam ma 3 su 18 con Rocks; Spandam 31 su 54 con Rocks, 23 su 30 con Luffy rosso/viola, 18 su 24 con Franky. Primo in classifica un Teach (b97, 1.676 punti), poi tre Spandam e due Rocks.
+
+È stato giocato prima delle correzioni del 2 gennaio sulle chiusure e sul Leader di Teach (`CHIUSURE.md`, ultima parte).
+
 **Giro da 50 a testa, finito il 2 gennaio 2027 all'01:09 UTC.** 4.225 ranked, 0 errori, 50 per ciascuno dei 169 bot. 2.314 le ha giocate il bot di prima e 1.911 quello che chiude quando è sicuro. Vinte per mazzo, mirror esclusi, intervallo al 95%:
 
 | Mazzo | Bot | Vinte | Da primo | Da secondo |
