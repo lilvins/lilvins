@@ -1,5 +1,6 @@
 # Piani per incrocio, gruppo 1
 
+- **Esame di OP09-042 (`esame-buggy-b3ad4223`), parte 3 di 4**: 100 coppie su 100, consegnata alle 11:08 UTC, pilota di partenza, risultato non guardato.
 - **Esame di OP09-042 (`esame-buggy-b3ad4223`), parte 2 di 4**: 100 coppie su 100, consegnata alle 07:31 UTC, pilota di partenza, risultato non guardato.
 - **Esame di OP09-042 (`esame-buggy-b3ad4223`), parte 1 di 4**: 100 coppie su 100, consegnata alle 03:56 UTC, pilota di partenza, risultato non guardato.
 - **Ranked, 50 a testa, `piani-1` e le nove parti `-b`**: 993 partite su 993 alle 01:09 UTC.
