@@ -79,6 +79,15 @@ Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci:
 - **Mr. 0**, contato il 2 gennaio alle 10:25 UTC: +14,7 la rete sola, +11,75 col pianificatore, uguale da primo (+12,5) e da secondo (+11,0). Il guadagno più grande è contro Rocks (56,2% contro 25,0%, 48 coppie), poi Franky (+20 ± 15) e Buggy (+13 ± 11). Contro Luffy rosso/verde peggiora (41,7% contro 75,0%), ma sono 12 coppie. È il mazzo che vince di più in questi esami; però gli avversari giocano con G, non con le loro reti nuove, quindi **non è ancora un confronto fra mazzi**. I bot di Mr. 0 giocano già con `mr0-1`, e resta.
 - **Spandam OP18-079** ha la sua rete (giro 120, somma `e47893f6dac19b99`): setaccio +6,20 [+4,49, +7,91], 76,2% contro 70,0% con la rete sola. Un mazzo che nei tornei veri fa 35% qui ne fa 76: prima di confrontarlo con gli altri va capito perché.
 
+### Secondo giro (criterio scritto il 2 gennaio 2027 alle 10:45 UTC, prima di allenare)
+Serve perché le reti nuove hanno imparato contro G: nel confronto fra mazzi vincerebbe chi sfrutta gli errori di G.
+
+- **Mazzi:** Teach, Mr. 0, Luffy RP, Franky, Buggy, Spandam, Luffy & Ace e Rocks. Ognuno riparte dalla sua rete del primo giro, altri 120 giri, stessi numeri.
+- **Avversari:** chi ha una rete sua gioca con quella (`proprie.ts`, `proprie.sh`), gli altri con G o D come prima. Se su una macchina manca una rete, quell'avversario gioca con G e il file dell'esito lo dice.
+- **Scelta** fra i giri 40, 80 e 120 (1.200 coppie) e **setaccio** (3.000 coppie nuove), sola rete, contro la rete del primo giro e non contro G. Passa solo se tutto l'intervallo sta sopra zero; se no il mazzo tiene la rete del primo giro, senza altri tentativi.
+- **Esame e confronto insieme:** 400 coppie per mazzo col bot più forte, rete del secondo giro contro quella del primo, avversari con la loro rete migliore, stesso campo per tutti, mai lo stesso Leader. La rete nuova entra da +1 punto; il confronto fra i mazzi usa la percentuale della rete che hanno passato al setaccio. Si conta quando ci sono tutti i mazzi.
+- Comandi: `ROUND=2 NETS=CARTELLA ./scuola.sh LEADER` e `ROUND=2 NETS=CARTELLA ./scuola-esame.sh LEADER P N SEME`.
+
 ### Curva di Franky ramp (2 gennaio, 04:05 UTC): non passa, l'esame aspetta
 Da `misure/scuola/curva-OP18-021-ramp.txt`, criterio scritto prima: almeno 70 volte su 100 quando la carta è in mano coi DON!! giusti.
 
