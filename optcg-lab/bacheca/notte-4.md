@@ -1,5 +1,4 @@
 # notte-4 (solo calcolo)
-- Guarda lontano 4/7 (`turns=3`, `2`, `5`; rete G): `misure/notte/lontano-{3,2,5}-4.jsonl.gz`, 48 righe ciascuno, errori 0.
 - Spritz, giudice 4/7 (`school.ts` di `d379fa2`, rete G): `misure/spritz/judge-4.jsonl.gz`, 569 righe, 12 partite su 12, errori 0.
 - Primo o secondo, parti 8-11 di 16: `misure/turno/turno-1-{8..11}.jsonl.gz`, 4 × 3300 partite, errori 0, 30 min (rete G). Non contate.
 - Esame guarda lontano (`turns=2`), parte 2/6: `misure/notte/lontano-esame-2.jsonl.gz`, 208 righe su 208, errori 0, 83 min (PAR=10). Non contata.
@@ -18,3 +17,4 @@
 - Esame di Franky, parte 0/4 (11:56 UTC): `misure/scuola/esame-franky-da1e877d-0.jsonl.gz`, 100 coppie su 100, 0 errori. Non contate.
 - Ranked quote-2, notte-4 (finita 16:03 UTC): 255 su 255, 0 errori. notte-4-b aspetta nets/buggy-1 sul sito; macchina libera, esame Mr. 0 parte 2 sospeso.
 - Esame di Mr. 0, parte 2/4 (parziale, 02:46 UTC): `misure/scuola/esame-mr0-858d1ae2-2.jsonl.gz`, 45 coppie su 100, in corso; fine verso le 07. Burgess parte 3 consegnata (00:49). Non contate.
+- Coda della notte: Burgess parte 3 consegnata; esame Mr. 0 parte 2/4: `misure/scuola/esame-mr0-858d1ae2-2.jsonl.gz`, 100 coppie su 100, 0 errori. Non contate.
