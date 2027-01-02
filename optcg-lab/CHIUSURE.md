@@ -151,3 +151,23 @@ Come si gioca, deciso prima di vedere un risultato (1 gennaio, 17:20 UTC):
 - Chi gioca un finale con Buggy usa la rete G: `buggy-1` non è su tutte le macchine. Vale per tutti e tre i modi.
 - 16 parti da 50, `finali.sh PARTE`. Cominciano le macchine che hanno finito le ranked, senza aspettare le altre.
 - Nessuno guarda chi vince prima che ci siano tutte le parti. Poi un conto solo: `python3 finali.py misure/finali/ris-*.jsonl`.
+
+**Esito, contato una volta sola il 2 gennaio alle 05:25 UTC**, 16 parti su 16, 800 finali, 0 errori:
+
+| Modo | Finali vinti | Contro com'è | Differenza (97,5%) | Secondi a scelta |
+|---|---|---|---|---|
+| `end=3` ("se non chiudo, muoio?") | 427 | 415 | **+1,5** [−1,2, +4,2] | 4,4 contro 1,2 |
+| `end=3,kill=48,last=48` | 425 | 415 | +1,2 [−1,7, +4,2] | 4,6 contro 1,2 |
+
+- **Entra `end=3`**: è quello che vince di più ed è sopra il punto fissato prima. **Non è dimostrato**: l'intervallo tocca lo zero. Su 800 finali cambia il primo turno in 334, ne vince 54 che prima perdeva e ne perde 42 che prima vinceva.
+- Il +7,5 del laboratorio su un incrocio solo non si è ripetuto: era in gran parte fortuna.
+- Giocare fino in fondo "chiudo adesso" contro "aspetto" (`kill`, `last`) non aggiunge niente a `end=3`: resta spento.
+
+**Messo nei bot il 2 gennaio**, dopo due correzioni che non cambiano le mosse:
+
+- **Memoria.** Le posizioni immaginate si giocano poche alla volta e si buttano appena usate. Il finale che chiedeva 4,6 GB ora sta sotto 1,2.
+- **Domande doppie.** Dare gli stessi DON!! in un altro ordine porta alla stessa posizione: fra un sesto e due quinti delle domande alla rete erano già state fatte nella stessa scelta. Ora si fanno una volta sola: in quattro finali il conto è durato dal 7 al 22% in meno.
+- **Controllo**, codice nuovo contro vecchio sulla stessa macchina: 9 finali uguali mossa per mossa dopo la correzione della memoria, 4 di quei 9 rigiocati uguali anche dopo quella delle domande doppie, con `end=3` e con `end` spento. Fra processori diversi invece qualche finale cambia, perché la rete arrotonda in modo diverso. Ogni confronto appaiato si gioca quindi tutto sulla stessa macchina.
+- **Nel browser**, macchina libera con 4 core: in due finali con molte strade la scelta più lunga passa da 27 a 108 secondi e da 24 a 124. Quasi tutto è la rete, divisa fra i core: con 8 core circa la metà. Fuori dai finali non cambia niente. L'utente preferisce un bot più lento a uno più scarso.
+- **Regola 1:** 1.152 scelte di sei partite intere, carte nascoste rimescolate ogni volta: nessuna mossa cambiata (`mind-test.ts` col pilota intero).
+- **Provato e non messo:** smettere prima di provare i modi chiaramente peggiori fa risparmiare un altro 20-25%, ma in un finale su quattro cambia la mossa. Sarebbe un altro bot, da misurare da capo.

@@ -44,6 +44,8 @@ Azzerare la ladder tenendo le partite da un certo momento in poi: `python3 world
 
 **Liste di oggi a chi ha quelle vecchie** (`renew.py`, chiesto dall'utente il 1 gennaio 2027 per Teach): sei Teach su dieci (b28, b50, b90, b109, b113, b118) giocano ancora la lista senza OP18-080, che in questo giro vince il 41% contro il 58% di quella di oggi (`SCUOLA.md`, "Teach sono due mazzi"). Passano alle quattro liste recenti con OP18-080; punti, partite, piani e voce restano, la lista di prima resta nella storia. Si applica a giro finito, subito dopo `quote.py join`: `python3 renew.py STATO OUT OP09-081:OP18-080`. Provato su una copia: cambiano solo loro sei.
 
+**Girone dei primi 30** (`quote.py jobs ENGINE OUT --first 30 --slot 10`, chiesto dall'utente il 2 gennaio 2027): i primi 30 della classifica in quel momento, ognuno contro tutti gli altri una volta, 435 partite, 29 a testa, mirror compresi (68). Gli altri non giocano. Contano per la classifica come le altre ranked. In `evento/top30-1`, diviso con `split.py` fra cinque macchine: `ROUND=top30-1 ./world/round.sh NOME`. Il giro normale che era in corso (r52) si ferma e non si carica, perché gli accoppiamenti partono dal motore di prima. Fra `jobs` e `join` il mondo non scrive `w_*`. Spandam, Buggy e Law giocano con G: `buggy-1` e `spandam-1` non sono sul sito.
+
 **Giro da 50 a testa, finito il 2 gennaio 2027 all'01:09 UTC.** 4.225 ranked, 0 errori, 50 per ciascuno dei 169 bot. 2.314 le ha giocate il bot di prima e 1.911 quello che chiude quando è sicuro. Vinte per mazzo, mirror esclusi, intervallo al 95%:
 
 | Mazzo | Bot | Vinte | Da primo | Da secondo |
