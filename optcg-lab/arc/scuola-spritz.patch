@@ -1,0 +1,38 @@
+diff --git a/optcg-lab/proprie.sh b/optcg-lab/proprie.sh
+index 7511f10c..6ffe786e 100644
+--- a/optcg-lab/proprie.sh
++++ b/optcg-lab/proprie.sh
+@@ -1,5 +1,5 @@
+ # proprie.sh, to be sourced: own_nets LEADER prints OWN for proprie.ts: the networks of the first round of the school (SCUOLA.md) found in $NETS, all but that Leader's own, each checked against its sum. SKIP="NAME ...": networks to leave out.
+-OWNERS="OP17-039=rocks-1=060e6377b7ead9ff OP18-021=franky-1=040352d876453933 OP09-081=teach-1=3043126497a2cec8 ST38-001=mr0-1=24de66d605198134 ST10-002=rp-1=92c8cbc55c3e9c86 ST30-001=ace-1=87c4412da6e746bd OP09-042=buggy-1=664dea243433e829 OP18-079=spandam-1=e47893f6dac19b99"
++OWNERS="OP05-098=S2=e1c5ad60b294553d OP17-039=rocks-1=060e6377b7ead9ff OP18-021=franky-1=040352d876453933 OP09-081=teach-1=3043126497a2cec8 ST38-001=mr0-1=24de66d605198134 ST10-002=rp-1=92c8cbc55c3e9c86 ST30-001=ace-1=87c4412da6e746bd OP09-042=buggy-1=664dea243433e829 OP18-079=spandam-1=e47893f6dac19b99"
+ netsum() { python3 -c "import json,base64,hashlib,sys;print(hashlib.sha256(base64.b64decode(json.load(open(sys.argv[1]+'/scorer-model.json'))['data'])).hexdigest()[:16])" "$1"; }
+ own_nets() { local x l n s r=""; for x in $OWNERS; do IFS== read -r l n s <<< "$x"; [ "$l" != "$1" ] && [[ " ${SKIP:-} " != *" $n "* ]] && [ -f "$NETS/$n/scorer-model.json" ] || continue; [ "$(netsum "$NETS/$n")" = "$s" ] || { echo "$NETS/$n is not $n" >&2; return 1; }; r="$r,$l=$NETS/$n"; done; echo "${r#,}"; }
+ first_net() { local x l n s; for x in $OWNERS; do IFS== read -r l n s <<< "$x"; [ "$l" = "$1" ] && { [ "$(netsum "$NETS/$n")" = "$s" ] && echo "$NETS/$n"; return; }; done; echo "no network of the first round for $1" >&2; return 1; }
+diff --git a/optcg-lab/scuola.sh b/optcg-lab/scuola.sh
+index 91ccb588..c8dc0404 100755
+--- a/optcg-lab/scuola.sh
++++ b/optcg-lab/scuola.sh
+@@ -4,12 +4,12 @@
+ # The same command goes on from where it was; it stops by itself a little before two hours. It ends with "finished" and writes misure/scuola/DECK.txt.
+ set -e; V=$1; L=$(cut -d- -f1-2 <<< "$V"); here=$(cd "$(dirname "$0")" && pwd); cd "$here"; R=${ROUND:-1}; [ $R = 1 ] && T= || T=$R; out=$here/.work/scuola$T/$V; mkdir -p "$out"; last=$((SECONDS + ${MAX:-7000})); left() { local t=$((last - SECONDS)); [ $t -gt 5 ] && echo $t || echo 5; }
+ sum() { python3 -c "import json,base64,hashlib,sys;print(hashlib.sha256(base64.b64decode(json.load(open(sys.argv[1]+'/scorer-model.json'))['data'])).hexdigest()[:16])" "$1"; }
+-[ "$(sum "$NET")" = dd45d5e90defcce2 ] || { echo "NET is not network G"; exit 1; }; [ "$(sum "$NETD")" = 4e0278e401b7e8cd ] || { echo "NETD is not network D"; exit 1; }
++[ "$(sum "$NET")" = dd45d5e90defcce2 ] || { echo "NET is not network G"; exit 1; }; [ -z "${NETD:-}" ] || [ "$(sum "$NETD")" = 4e0278e401b7e8cd ] || { echo "NETD is not network D"; exit 1; }
+ BASE=$NET; if [ -n "$T" ]; then . ./proprie.sh; BASE=$(first_net "$L"); OWN=$(own_nets "$L"); export OWN; echo "from $(basename "$BASE"), against ${OWN//"$NETS"\//}"; fi
+ python3 scuola-liste.py "$V" "$out"
+ ALL=OP17-039:4,OP09-042:4,OP18-021:4,ST10-002:3,OP18-060:2,EB05-010:2,OP15-058:2,OP13-001:2,ST30-001:2,ST38-001:2,OP18-079:1,OP14-001:1,OP05-098:1,OP09-081:1; FOES=$(tr , '\n' <<< "$ALL" | grep -v "^$L:" | paste -sd,); N=${N:-120}; NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=${HEAP:-2500}"; export FOES NODE_OPTIONS FIELD_FILE=$out/field.json
+ if [ ! -f "$out/rete/iter-$(printf %04d $N)/scorer-model.json" ]; then
+-  MODEL=$NET timeout "$(left)" python3 ppo.py "$out/rete" init="$BASE" iterations=$N decisions=${DEC:-65536} minibatch=2048 workers=${W:-4} par=24 lr=6e-5 lr_final=2e-5 kl=0.04 lam=0.5 turnlam=0.95 entropy=0.01 entropy_final=0.004 slow=0.1 pull=0.1 save=${SAVE:-20} league=0.7 greedy=1 rules=0 frozen="$NET,$NETD" field=1 twist=0 \
++  MODEL=$NET timeout "$(left)" python3 ppo.py "$out/rete" init="$BASE" iterations=$N decisions=${DEC:-65536} minibatch=2048 workers=${W:-4} par=24 lr=6e-5 lr_final=2e-5 kl=0.04 lam=0.5 turnlam=0.95 entropy=0.01 entropy_final=0.004 slow=0.1 pull=0.1 save=${SAVE:-20} league=0.7 greedy=1 rules=0 frozen="$NET${NETD:+,$NETD}" field=1 twist=0 \
+     hero="$L" foes="$FOES" combo=0 habit=0.1 seed="scuola$T-$V" >> "$out/rete.txt" 2>&1 || true
+   echo "$(date -u +%H:%M) $(tail -1 "$out/rete/log.txt" | cut -c1-60)"; [ -f "$out/rete/iter-$(printf %04d $N)/scorer-model.json" ] || { echo "to be continued: same command"; exit 0; }; fi
+ pairs() { for n in 0 1 2 3; do (FOE_NET=$NET PILOT=net SHARD=$n/4 timeout "$(left)" ./run.sh pair.ts "$1" "$BASE" "$out/heroes.json" $2 "$3" "$out/$4-$n.jsonl" >> "$out/pair.txt" 2>&1 || true) & done; wait; [ "$(cat "$out/$4"-?.jsonl | wc -l)" -ge "$2" ]; }
+diff --git a/optcg-lab/misure/scuola/liste-OP05-098.json b/optcg-lab/misure/scuola/liste-OP05-098.json
+new file mode 100644
+index 00000000..36112247
+--- /dev/null
++++ b/optcg-lab/misure/scuola/liste-OP05-098.json
+@@ -0,0 +1 @@
++{"about": "As liste.json, for Spritz (yellow Enel): its list of today; the older ones are the 19 of field.json.", "OP05-098": {"exam": {"event": "Spritz, LISTE-SPRITZ.md", "cards": {"EB04-058": 3, "EB05-059": 3, "OP06-115": 4, "OP07-107": 4, "OP11-106": 4, "OP15-103": 4, "OP16-119": 4, "OP17-102": 4, "OP17-107": 4, "OP17-109": 4, "OP17-112": 4, "OP17-113": 4, "OP17-114": 4}}, "recent": []}}
+\ No newline at end of file
