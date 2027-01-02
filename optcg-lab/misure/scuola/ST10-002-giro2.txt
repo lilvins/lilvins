@@ -1,0 +1,22 @@
+secondo giro, da battere rp-1, avversari con la loro rete: OP17-039 rocks-1,OP18-021 franky-1,OP09-081 teach-1,ST38-001 mr0-1,ST30-001 ace-1,OP09-042 buggy-1
+ST10-002, rete al giro 0120, somma b1013bd0b078cea7
+scelta, giro 0040: all: 1200 games, new 60.4% old 58.2%, difference +2.25 [-0.14, +4.64], other result in 18.1%
+scelta, giro 0080: all: 1200 games, new 65.0% old 58.2%, difference +6.83 [+4.16, +9.50], other result in 23.3%
+scelta, giro 0120: all: 1200 games, new 66.3% old 58.2%, difference +8.17 [+5.49, +10.84], other result in 24.2%
+setaccio: all: 3000 games, new 63.4% old 58.8%, difference +4.57 [+2.98, +6.16], other result in 20.9%
+TUTTE      3000 nuova  63.4 G  58.8    +4.6 ± 1.6  durata 13.6/13.7
+dispari    1500 nuova  62.7 G  58.3    +4.4 ± 2.3  durata 13.6/13.7
+pari       1500 nuova  64.1 G  59.3    +4.7 ± 2.3  durata 13.7/13.7
+Rocks       448 nuova  64.7 G  54.9    +9.8 ± 4.8  durata 14.5/14.7
+Franky      434 nuova  68.2 G  65.9    +2.3 ± 4.6  durata 13.0/13.2
+Buggy       430 nuova  73.5 G  64.7    +8.8 ± 4.4  durata 13.5/13.6
+ST30-001    232 nuova  76.7 G  70.7    +6.0 ± 5.4  durata 10.7/10.8
+Enel P      230 nuova  52.6 G  54.8    -2.2 ± 6.3  durata 13.8/13.7
+Luffy RG    196 nuova  85.7 G  79.1    +6.6 ± 5.5  durata 13.3/13.4
+Robin       194 nuova  90.2 G  87.6    +2.6 ± 3.9  durata 14.4/14.7
+Mr. 0       192 nuova  68.8 G  60.9    +7.8 ± 6.9  durata 13.2/13.5
+Gunko       172 nuova  79.1 G  80.2    -1.2 ± 6.6  durata 13.5/13.4
+Law         128 nuova  17.2 G  12.5    +4.7 ± 5.2  durata 12.2/12.3
+Teach       122 nuova   7.4 G   7.4    +0.0 ± 5.1  durata 13.1/12.8
+Enel Y      114 nuova  21.9 G  22.8    -0.9 ± 8.6  durata 16.8/16.5
+Spandam     108 nuova  30.6 G  30.6    +0.0 ±10.6  durata 17.8/17.9
