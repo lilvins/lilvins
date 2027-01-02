@@ -51,3 +51,16 @@ La domanda dell'utente: a 2 vite, col Leader che ne rimette una, e al massimo un
 - **Conto**: vittorie prendendo meno vittorie parando, intervallo al 95% sulle posizioni (ognuna pesa uguale).
 - Tutto sopra lo zero: l'utente ha ragione in generale, e si prepara una modifica alla difesa. Tutto sotto: parare è giusto. In mezzo: la differenza è piccola e non si tocca niente.
 - Limite: si misura contro un bot, e sulle posizioni in cui Spritz arriva giocando come gioca.
+
+### Esito (2 gennaio 2027, 18:18 UTC): pende dalla parte dell'utente, non dimostrato, niente da cambiare
+
+426 coppie su 71 posizioni, tutte presenti, 0 errori, contate una volta sola. Righe in `arc/parare-esito.jsonl`.
+
+| | Vittorie di Spritz |
+|---|---|
+| Prende il colpo | 70,4% |
+| Para | 65,3% |
+
+Differenza: **+5,2 punti per chi prende il colpo (da −0,5 a +10,8)**. È il caso "in mezzo" del criterio, di poco. Poca differenza fra zero altri attaccanti (+4,2) e uno (+6,0), ma sono gruppi piccoli.
+
+Nelle partite vere Spritz aveva già preso il colpo in 66 di queste 71 posizioni: ha parato 5 volte in 100 partite. Anche se il vantaggio fosse proprio di 5 punti, correggere quelle 5 parate varrebbe circa un quarto di punto: la difesa resta com'è.
