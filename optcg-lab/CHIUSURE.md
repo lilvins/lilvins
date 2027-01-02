@@ -196,7 +196,7 @@ L'effetto di Teach OP09-081 costa una carta della mano e non ha un limite per tu
 | Partite vinte alla fine | 25 | 23 |
 
 - +6,3 punti di turni chiusi, con pochissimi casi: **non è provato** che faccia vincere di più. Le partite vinte vanno di due nell'altro verso, e con un seme a testa può essere fortuna.
-- **I 10 persi qui sopra erano gonfiati**, come la volta scorsa: in 18 turni su 32 nemmeno il bot corretto è sicuro di vincere.
+- **I 10 persi qui sopra erano gonfiati**, come la volta scorsa: in 19 turni su 32 nemmeno il bot corretto è sicuro di vincere.
 - In un caso era sicuro e non ha chiuso: l'avversario aveva in mano più counter di tutte le 48 mani immaginate. Nell'ultimo attacco però ha lasciato 5 DON!! fermi, senza darli al Leader: è la scelta normale del pianificatore, da guardare a parte.
 - I 62 turni di Teach, rigiocati con la versione completa: 62 vinti su 62, da 3,8 a 0,2 usi del Leader. `certa-test.ts`: rimescolate le carte coperte, stessa mossa 25 volte su 25, 14 vittorie sicure giocate.
 
