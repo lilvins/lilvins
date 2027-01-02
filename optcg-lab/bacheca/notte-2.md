@@ -50,3 +50,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 02/01 02:37 UTC, notte-2 (per la chat principale): Franky ramp finita, sul ramo misure/scuola/OP18-021-ramp.txt (giro 120, somma fb8ab94044d3fb5b, setaccio +16,73 [+14,67, +18,80], contro franky-1 +10,42 [+7,35, +13,49]) e curva-OP18-021-ramp.txt. Esame non avviato. Parte ora Spandam OP18-079.
 
 ## 02/01 06:13 UTC, notte-2 (per la chat principale): Spandam OP18-079 finita, sul ramo misure/scuola/OP18-079.txt (giro 120, somma e47893f6dac19b99, setaccio +6,20 [+4,49, +7,91], 76,2 contro 70,0). Un riavvio del contenitore a giro 107: ripresa dal salvataggio. Esami non avviati. Libera.
+
+## 02/01 08:29 UTC, notte-2: esame Spandam, seme esame-spandam-1e37e59e (tirato dopo il setaccio, prima di partire). Bot forte con end=3 (unito 222d9e4), 400 coppie in 4 parti.
