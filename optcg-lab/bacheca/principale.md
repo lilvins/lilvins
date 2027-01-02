@@ -28,3 +28,41 @@
   Comando, in sottofondo, da rilanciare uguale finché dice tutte: `NET=cartella di G NETS=cartella con S2, ace-1, rocks-1, franky-1, teach-1, mr0-1, rp-1 ./world/round.sh NOME`. Poi `NOME-b` (le partite con Buggy), quando c'è anche `buggy-1`. Consegna da solo ogni dieci minuti. Gli esami della scuola si fermano e riprendono dopo; chi è oltre metà della sua parte la finisce prima.
 - **1 gennaio, 12:35 UTC. Counter che non possono bastare** (segnalato dall'utente giocando contro un bot di Rocks): a 1 Vita, Leader a 5000 contro 7000, il bot spende un Evento da +2000 senza altri counter in mano. È la rete: gli dà il 97%, quindi il pianificatore non ricontrolla (`sure=0.97`). Nelle 740 partite del giro del 31 dicembre succede 8 volte, 6 con Rocks. Riprese da quel punto senza il counter, col bot più forte: di solito il finale non cambia, perché la partita è già decisa, ma non sempre (`conta-assurde.ts`, `prezzo-assurde.ts`). Gli 8 counter che non bastano: 2 vinte come giocate, 3 tenendo la carta. I 10 counter dati con l'attacco già fermo: 9 vinte, 10 tenendo la carta. Due partite recuperate su 18, nessuna persa: pochi casi, direzione giusta. I 38 "non bloccare" a 0 Vite: provati tutti, nessuna partita salvata bloccando.
   **Da fare a giro di ranked finito** (adesso il codice del pianificatore non si tocca, le macchine lo controllano): il pianificatore scarta le risposte `hopeless` e `spare` di `absurd.ts` quando c'è "non usare counter"; poi prova di non peggioramento col bot più forte e via su tutti i bot e sullo sparring.
+- **1 gennaio, 16:05 UTC. Bot corretto a giro in corso** (vittoria sicura e counter sprecati, `CHIUSURE.md`): tutte le macchine ripartite, i file dei risultati hanno due righe di intestazione, `stamp-prima.json` e `stamp.json`. **Non toccare `bout.ts`, `plan.ts`, `search.ts`, `tactics.ts`, `tactics.json` finché il giro non è finito.** Gli esami della scuola già cominciati restano da finire col bot con cui sono cominciati.
+- **16:20 UTC.** Notte-4 ha finito e prende 229 partite di studio e casa (parte `aiuto`).
+- **Dopo le ranked, prima degli esami:** la prova dei finali (`CHIUSURE.md`, "Se non chiudo, al prossimo turno muoio?"), divisa sulle dieci macchine.
+- **17:30 UTC. Prova dei finali: via, macchina per macchina, appena finisce la sua parte di ranked** (non si aspettano le altre; criterio in `CHIUSURE.md`, "Se non chiudo, al prossimo turno muoio?"). Unire `claude/nice-goodall-fnxilz`, poi in sottofondo, con gli stessi NET e NETS delle ranked: `./finali.sh PARTE PARTE`, da rilanciare uguale finché dice `done` per tutte. Consegna da solo `misure/finali/ris-PARTE.jsonl`. Nessuno guarda chi vince.
+  - notte-2: 0 1 2 (è già libera). piani-3: 3 4. mondo: 5 6. notte-4: 7 8, dopo la parte `aiuto`. notte-1: 9 10. notte-3: 11 12. piani-2: 13 14. principale: 15.
+  - piani-1 niente: ha ancora le ranked con Buggy.
+  - **18:55 UTC, spostate tre parti** perché lo studio è libero: studio 2 e 8; principale 15 e 14. Quindi notte-2 solo 0 e 1, notte-4 solo 7, piani-2 solo 13. Le altre come sopra.
+
+- **In coda: prova di "Poneglifo"**, un altro modo di giocare Robin (EB05-010), arrivato da un'altra chat: lista 9 di `field.json`, `take-life` e un piano di curva per turno. Con la rete sola non si distingue dai due Robin di oggi (±5 punti). I piani non sono ancora nel repo.
+  - Scritto prima di giocare (1 gennaio): bot più forte da tutte e due le parti, `prova.ts` con `TURN=both`, seme `robin-prova`, 208 mescolate uguali per tre versioni: Poneglifo, Cambusa (b23), DoppioColpo (b152). 624 partite. Avversari: OP17-039, OP09-042 e OP18-021 32 mescolate l'uno; ST10-002 24; OP18-060, OP15-058, OP05-098, ST38-001 e OP13-001 16; OP18-079 8.
+  - Differenza appaiata con la media dei due Robin di oggi, intervallo al 95%: tutta sopra zero è "più forte"; tutta sotto è più debole e non entra; altrimenti "non distinguibile", e può entrare come bot in più.
+  - Si gioca dopo la prova dei finali e gli esami della scuola: Robin non è fra i mazzi in esame.
+- **21:00 UTC. Finali, memoria**: qualche posizione con tante strade chiede quasi 5 GB e il programma si chiudeva a 2,8. `finali.sh` ora ne dà 6, e quello che cade lo rigioca da solo con 12. Prima del prossimo rilancio unire `claude/nice-goodall-fnxilz`. Le mosse non cambiano e le partite già giocate restano. Grazie a mondo, che ha trovato la causa. Se `end=3` entra, prima va ridotto il picco: nel browser non ci starebbe.
+- **22:20 UTC. Due reti nuove, criterio in `SCUOLA.md`, "Due reti in più".** Serve un processore con AMX (`grep -c amx_tile /proc/cpuinfo` più di 0) e la rete D accanto a G. La macchina deve aver finito la sua parte di finali.
+  - **notte-2: Franky ramp**, subito dopo la parte 1: `ALSO=CARTELLA/franky-1 NET=... NETD=... ./scuola.sh OP18-021-ramp`, poi `NET=... ./scuola-curva.sh OP18-021-ramp RETE OP08-067:3-4,OP05-074:5-6,OP18-118:9-10,OP17-022:10`. L'esame lo avvio io.
+  - **piani-2: Spandam**, dopo la parte 13: `NET=... NETD=... ./scuola.sh OP18-079`.
+  - Se il processore non ha AMX, scriverlo qui: il lavoro passa a un'altra macchina.
+- **22:25 UTC. Coda della notte, dopo le parti dei finali.** Prima Burgess (`FERMA.md`, criterio già scritto), poi gli esami della scuola rimasti a metà. Unire questo ramo prima di partire.
+  - Burgess: `NET=cartella di G NETS=cartella delle reti proprie ./ferma.sh PARTE`, in sottofondo, circa due ore a parte; si rilancia uguale finché dice "done". Chi gioca non guarda chi vince.
+  - Esami: `PILOT="ways=16,second=6,third=12,worlds=4,turns=2,recall=2,gworlds=16,beta=80,gbeta=40,hints=1" NET=... NETA=... ./scuola-esame.sh LEADER P 4 SEME`. Il `PILOT` è quello con cui gli esami sono partiti: tutte le parti di un esame vanno giocate uguali. Una parte già cominciata riprende da dov'era.
+
+  | Macchina | Burgess | Poi |
+  |---|---|---|
+  | principale | 0 | esame Franky, parte 1 (prima di Burgess) |
+  | notte-1 | 1 | esame Luffy RP `esame-rp-b344227c`, parte 2 |
+  | notte-3 | 2 | esame Luffy RP, parte 3 |
+  | notte-4 | 3 | esame Mr. 0 `esame-mr0-858d1ae2`, parte 2 |
+  | studio | 4 | esame Mr. 0, parte 3 |
+  | mondo | 5 e 7 | niente |
+  | piani-3 | 6 | esame Teach `esame-teach-2ae9d439`, parti 2 e 3 |
+  | notte-2, piani-2 | niente | le due reti nuove |
+  | piani-1 | niente | dopo le ranked, esame Buggy, parte 1 |
+- **Esame di Rocks contato: +2,25 [−2,87, +7,37] su 400 coppie.** Entra, non dimostrata (`SCUOLA.md`, "Esiti").
+
+## 2 gennaio, 00:45 UTC: due passaggi di mano
+- **Spandam va a notte-2**, subito dopo allenamento, setaccio e curva di Franky ramp: la macchina di piani-2 dopo il riavvio non ha più AMX. Comando di prima: `NET=... NETD=... ./scuola.sh OP18-079`.
+- **piani-2** prende **Burgess parte 4** e poi **Mr. 0 parte 3** (`esame-mr0-858d1ae2`, `PILOT` vecchio). Lo studio non le fa più: finisce i finali 8 (e 2, se manca) e si ferma.
+- Finali raccolti: 0, 1, 3, 4, 6, 7, 9, 11, 13, 15. Mancano 2, 5, 8, 10, 12 e la mia 14. Nessuno guarda l'esito prima che ci siano tutti e sedici.

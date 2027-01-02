@@ -106,9 +106,48 @@ Segnalata dall'utente su una ranked: `1998772_e06504`, turno 14, Rocks (b55) con
 - Il giro `quote-2` è quindi giocato da due bot: `stamp-prima.json` quello di prima, `stamp.json` quello corretto. Nei file dei risultati una riga con la firma dice da dove comincia il secondo. Ogni partita ha lo stesso bot da tutte e due le parti.
 - `certa-test.ts`: rimescolate le carte che il bot non vede, la mossa non cambia.
 
+## Esito (1 gennaio 2027, 17:07 UTC): non è provata, non fa danni, resta in uso
+
+310 turni in 260 partite, tutti giocati dai due bot, nessuno in errore.
+
+| | Bot di prima | Bot corretto |
+|---|---|---|
+| Turni chiusi | 266 (85,8%) | 270 (87,1%) |
+| Chiusi solo da lui | 3 | 7 |
+
+- **+1,3 punti, intervallo da −0,7 a +3,3: il primo criterio non è passato.** Il secondo sì: quando la regola scatta il turno si chiude 255 volte su 260, il 98,1%.
+- Resta in uso per la decisione dell'utente: non c'è nessun segno che faccia danni, e nel caso segnalato chiude 3 volte su 3.
+- **Il conto iniziale era gonfiato.** `chiusure-mancate.ts` somma solo la forza. In 50 turni su 310 la regola non scatta: ne sono stati ricontrollati 46: in 29 con le mani che il bot ritiene probabili la vittoria non è sicura, in 17 la linea giocata sul motore non vince. I nove rifiutati più nettamente sono stati guardati mossa per mossa: effetti dell'altro Leader, trigger delle Vite, bloccanti che tolgono un attaccante, Eventi. La regola fa bene a tacere.
+- Quindi le vittorie sicure buttate via sono rare: in 300 partite 19 sconfitte con un turno vinto secondo la somma, ma solo 5 anche secondo il motore, e 2 recuperate dal bot corretto. Il conto di 109 partite su 1.790 (una sconfitta su 16) va letto come circa una su 60, o meno.
+- Il turno costa 32 secondi invece di 19 su una macchina carica.
+
 # I counter che non cambiano niente (1 gennaio 2027)
 
 `neat=1` in `plan.ts`: mai spendere un counter con l'attacco già fermato, o quando nemmeno tutta la mano basta (`absurd.ts`, tipi `spare` e `hopeless`). Al suo posto la risposta migliore della rete fra quelle che restano. In uso dallo stesso momento, per la stessa decisione.
 - Sui 18 casi noti del giro del 31 dicembre il bot di prima ne rispende 16, quello corretto 0.
 - Prezzo già misurato di quei counter: 2 partite salvate tenendo la carta, 0 perse, su 18.
 - Controllo, scritto prima di giocarlo: a giro finito si raccolgono i casi con `conta-assurde.ts` nelle partite giocate dal bot di prima e ognuno si gioca fino in fondo dal momento del counter, stesse carte nascoste, coi due bot, 2 semi a testa. Si toglie se vince meno di prima, o se il limite basso dell'intervallo al 95% sta sotto -3 punti.
+
+# Se non chiudo, al prossimo turno muoio? (1 gennaio 2027)
+
+Richiesta dell'utente, 1 gennaio: oltre a prendere la vittoria sicura, il bot deve chiedersi se il turno dopo muore, o se può sopravvivere e uccidere quello dopo ancora.
+
+Il conto c'è già in `plan.ts`, spento, nato nel laboratorio per Luffy rosso/viola. Vale quando uno dei due ha 1 vita o meno, nel proprio turno:
+
+- `end=3`: ogni modo di giocare il turno si guarda in tre volte le posizioni, e prima di dargli un valore si contano gli attacchi migliori che l'avversario può fare dopo. Un turno che lascia morire vale un quarto.
+- `kill=48,last=48`: la chiusura non sicura entra fra i modi di giocare il turno, e alla fine "chiudo adesso" e il migliore degli altri modi si giocano tutti e due fino in fondo alla partita, in 48 posizioni nuove. Resta quello che vince di più.
+
+Nel laboratorio `end=3` aveva dato 32 finali vinti su 80 contro 26, +7,5 ±7,54: buono, ma su un incrocio solo e senza prova.
+
+**Prova, scritta prima di giocarla.** `finali.ts`: un finale per partita, preso a sorte dalle ranked del giro 2, dal primo turno con uno dei due a 1 vita o meno. Lo stesso finale si gioca fino in fondo in tre modi: il bot com'è (già con la vittoria sicura), con `end=3`, con `end=3,kill=48,last=48`. Stesse carte coperte, stesso ordine dei mazzi, stesso avversario, il bot più forte senza le opzioni. Almeno 800 finali, sulle dieci macchine, a ranked finite.
+
+- Entra il modo che vince di più, se è almeno un punto sopra al bot com'è.
+- "Provato" si scrive solo se l'intervallo è tutto sopra zero; i confronti sono due, quindi intervallo al 97,5%.
+- Se nessuno dei due arriva a un punto resta spento, e si scrive.
+
+Come si gioca, deciso prima di vedere un risultato (1 gennaio, 17:20 UTC):
+
+- I finali sono in `misure/finali/casi.jsonl`, seme `finali-quote-2`, presi fra le prime 2.900 partite finite. Fuori i tre usati per cercare errori nel programma.
+- Chi gioca un finale con Buggy usa la rete G: `buggy-1` non è su tutte le macchine. Vale per tutti e tre i modi.
+- 16 parti da 50, `finali.sh PARTE`. Cominciano le macchine che hanno finito le ranked, senza aspettare le altre.
+- Nessuno guarda chi vince prima che ci siano tutte le parti. Poi un conto solo: `python3 finali.py misure/finali/ris-*.jsonl`.
