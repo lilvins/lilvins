@@ -16,5 +16,5 @@
 - Esame di Franky, parte 0/4 (parziale, 11:08 UTC): `misure/scuola/esame-franky-da1e877d-0.jsonl.gz`, 83 coppie su 100, fine verso le 12. La parte 1 la gioca la principale. Non contate.
 - Esame di Franky, parte 0/4 (11:56 UTC): `misure/scuola/esame-franky-da1e877d-0.jsonl.gz`, 100 coppie su 100, 0 errori. Non contate.
 - Ranked quote-2, notte-4 (finita 16:03 UTC): 255 su 255, 0 errori. notte-4-b aspetta nets/buggy-1 sul sito; macchina libera, esame Mr. 0 parte 2 sospeso.
-- Esame di Mr. 0, parte 2/4 (parziale, 02:46 UTC): `misure/scuola/esame-mr0-858d1ae2-2.jsonl.gz`, 45 coppie su 100, in corso; fine verso le 07. Burgess parte 3 consegnata (00:49). Non contate.
 - Coda della notte: Burgess parte 3 consegnata; esame Mr. 0 parte 2/4: `misure/scuola/esame-mr0-858d1ae2-2.jsonl.gz`, 100 coppie su 100, 0 errori. Non contate.
+- 05:02 UTC: coda della notte finita (finali 7, Burgess 3, Mr. 0 parte 2), 0 errori. Macchina libera.
