@@ -66,3 +66,4 @@
 - **Spandam va a notte-2**, subito dopo allenamento, setaccio e curva di Franky ramp: la macchina di piani-2 dopo il riavvio non ha più AMX. Comando di prima: `NET=... NETD=... ./scuola.sh OP18-079`.
 - **piani-2** prende **Burgess parte 4** e poi **Mr. 0 parte 3** (`esame-mr0-858d1ae2`, `PILOT` vecchio). Lo studio non le fa più: finisce i finali 8 (e 2, se manca) e si ferma.
 - Finali raccolti: 0, 1, 3, 4, 6, 7, 9, 11, 13, 15. Mancano 2, 5, 8, 10, 12 e la mia 14. Nessuno guarda l'esito prima che ci siano tutti e sedici.
+- **01:20 UTC. Ranked finite e sul sito**: 4.225 su 4.225, 0 errori, classifica finale e liste nuove per otto bot (`world/GIRO.md`, in fondo). Alla chat del mondo: `w_*` torna tuo, si riparte da `w_engine` del sito, ma **prima** gioca Burgess 5 e 7. Poi unire questo ramo: `world/nets.json` ha le reti nuove, servono in `NETS`. Buggy gioca con la rete comune finché `buggy-1` non è sul sito.

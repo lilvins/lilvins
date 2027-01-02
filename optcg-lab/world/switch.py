@@ -13,6 +13,7 @@ def lists(leader):
     out = []
     for f in sorted(glob.glob(T.LAB + "/misure/scuola/liste*.json")): d = T.load(f).get(leader); out += [d["exam"]["cards"]] + [x["cards"] for x in d["recent"]] if isinstance(d, dict) else []
     out += [c for _, c in sorted(T.FIELD.get(leader, []), key=lambda x: -x[0])]; seen, kept = set(), []
+    out = [c for c in out if any(k.split("-")[0] != leader.split("-")[0] for k in c)] # never the deck as it comes in the box: on 1 January 2027 two bots got it and won 0 and 5 of 50
     for c in out:
         k = T.key(leader, c)
         if k not in seen and not WITHOUT.get(leader, set()) & set(c): seen.add(k); kept.append(c)
