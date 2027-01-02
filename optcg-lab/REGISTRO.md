@@ -35,7 +35,7 @@ Scritto da `registro.py`: non modificarlo a mano. Il programma di ogni giorno è
 | mr0-1 | in uso, esame fatto | G allenata solo su ST38-001 (pesi `24de66d605198134`): +14,7 punti con la rete sola su 3.000 coppie; esame col bot più forte 66,2% contro 54,5%, **+11,75 [+6,60, +16,90]** su 400: dimostrata (`SCUOLA.md`) |
 | rp-1 | in uso, esame fatto | G allenata solo su ST10-002 (pesi `92c8cbc55c3e9c86`): +15,2 punti con la rete sola su 3.000 coppie; esame col bot più forte 59,8% contro 40,8%, **+19,00 [+13,73, +24,27]** su 400: dimostrata (`SCUOLA.md`) |
 | buggy-1 | in uso solo dove ci sono i pesi, esame fatto | G allenata solo su OP09-042 (pesi `664dea243433e829`): +6,0 punti con la rete sola su 3.000 coppie; esame col bot più forte 56,0% contro 52,8%, +3,25 [−1,76, +8,26] su 400: entra, non dimostrata (`SCUOLA.md`) |
-| ramp | esame da fare | G allenata solo sulle liste ramp di OP18-021 (pesi `fb8ab94044d3fb5b`): +16,7 punti con la rete sola su 3.000 coppie, +10,4 contro `franky-1` (`SCUOLA.md`) |
+| ramp | in sospeso, lo ha chiesto l'utente | G allenata solo sulle liste ramp di OP18-021 (pesi `fb8ab94044d3fb5b`): +16,7 punti con la rete sola su 3.000 coppie, +10,4 contro `franky-1` (`SCUOLA.md`) |
 | spandam-1 | esame sospeso, prima il secondo giro | G allenata solo su OP18-079 (pesi `e47893f6dac19b99`): +6,2 punti con la rete sola su 3.000 coppie (`SCUOLA.md`) |
 
 ## Piloti, cioè come il bot usa la rete per pensare

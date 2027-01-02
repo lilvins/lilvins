@@ -62,7 +62,7 @@
   },
   {
    "nome": "ramp",
-   "stato": "esame da fare",
+   "stato": "in sospeso, lo ha chiesto l'utente",
    "nota": "G allenata solo sulle liste ramp di OP18-021 (pesi `fb8ab94044d3fb5b`): +16,7 punti con la rete sola su 3.000 coppie, +10,4 contro `franky-1` (`SCUOLA.md`)"
   },
   {
