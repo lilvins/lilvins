@@ -206,3 +206,15 @@ L'effetto di Teach OP09-081 costa una carta della mano e non ha un limite per tu
 - "Provato" si scrive solo se l'intervallo al 95% è tutto sopra zero. Con 65 posizioni si vedono solo differenze grandi.
 - Se la differenza è sotto zero resta fuori, e si scrive.
 - **Ricominciata da capo** (15:13 UTC): la prima volta è stata fermata a 119 partite su 390, senza guardare chi vinceva, perché il bot aveva l'errore qui sopra. Stesse 65 posizioni e stesso criterio, ma tutti e due i modi con il bot corretto (la versione completa).
+
+**Esito (18:22 UTC): entra, ma non è provata.** 65 posizioni, 390 partite, nessun errore.
+
+| | Una volta | Com'è |
+|---|---|---|
+| Partite vinte | 71 su 195 (36,4%) | 68 su 195 (34,9%) |
+| Usi in più nello stesso turno, a partita | 0,01 | 1,97 |
+
+- Differenza **+1,5 punti, intervallo al 95% da −1,5 a +4,6**: è sopra zero, quindi entra per il criterio; l'intervallo tocca lo zero, quindi non si può dire che faccia vincere di più.
+- Non decide: nelle 16 posizioni che nella partita vera aveva vinto in quel turno, vince 48 volte su 48 in tutti e due i modi. Lo scarto viene tutto dalle altre 49. Quelle posizioni erano quasi tutte già perse: buttare la mano era più un sintomo che la causa.
+- Ora la regola è dentro `plan.ts` (`ONCE`), solo per OP09-081. Gli altri Leader non cambiano: Buggy OP09-042, per esempio, con 10 DON!! può usare il suo due volte, ed è giusto.
+- **Controllo della versione che va nei bot, scritto alle 18:24 UTC prima di giocarlo:** le stesse 65 posizioni con la regola dentro il bot (`ARMS="nel bot"`), 195 partite. Dentro il bot le probabilità si riportano a somma uno, nella prova no. Si tiene se vince almeno quanto "com'è", 68 su 195; se no si mette la versione della prova.
