@@ -8,9 +8,8 @@
 - **Rete D, parte 6**: FINITA, 176 partite su 176 in `misure/notte2/reteD-e7b159a0-6.jsonl.gz`, 0 errori, 0 ripetute, risultati non guardati.
 - **Prova dei finali, parti 3 e 4**: CONSEGNATE, 300 righe su 300, 0 errori (fine 23:48 UTC del 1° gennaio).
 - **Burgess, parte 6**: CONSEGNATA alle 00:37 UTC del 2 gennaio, 160 righe su 160, 0 errori.
-- **Esame di Teach**: RIPRESO alle 00:37 UTC dalle 38 coppie della parte 2, poi parte 3, col `PILOT` della bacheca principale.
+- **Esame di Teach, parti 2 e 3**: CONSEGNATE, 100 coppie su 100 ciascuna, 0 errori, nessuna doppia, nessuna mancante (`misure/scuola/esame-teach-2ae9d439-2.jsonl.gz` e `-3`). Vittorie non guardate. **Coda della notte finita, macchina libera.**
 - **Ranked 50 a testa, parte `piani-3`**: CONSEGNATA, 426 partite su 426, 0 errori; 325 col bot di prima, 101 con quello corretto. `piani-3-b` la gioca piani-1.
-- **Esame della rete di Teach (OP09-081), parti 2 e 3 di 4**: FERMO alle 12:20 UTC per le ranked, 38 coppie su 100 della parte 2 salvate; riprende dopo, parte 3 non cominciata.
 - **Esame della rete di Rocks (OP17-039), parte 3 di 4**: CONSEGNATA, 100 coppie su 100 in `misure/scuola/esame-rocks-45088d89-3.jsonl.gz`, 0 errori, nessuna doppia, nessuna mancante; 07:13-11:39 UTC del 1° gennaio, con un riavvio della macchina in mezzo. Vittorie non guardate. **Macchina libera.**
 - **Bot di oggi contro quello del 29 dicembre, parte 6**: CONSEGNATA, 176 partite su 176 in `misure/notte2/ventinove-6f55763cc922-6.jsonl.gz`, 0 errori, nessuna doppia, nessuna mancante; 01:11-03:03 UTC del 1° gennaio. Vittorie non guardate. **Macchina libera.**
 - **Ranked a quote, parte `piani-3`**: CONSEGNATA, 88 partite su 88 in `world/evento/quote-1/ris-piani-3.jsonl`, 0 errori, nessuna doppia, nessuna mancante; 22:28-23:39 UTC. **Macchina libera.** Al primo lancio `quote.sh` ha detto di no: `code 787297ccb0` invece di `003c01104b`. Codice e pesi erano giusti: `stamp()` conta i byte dei file della rete, e la mia G era scritta senza spazi nel JSON (stesso contenuto, confrontato). Riscritta con `rete.py pack` e poi `rete.py unpack`, l'impronta è quella giusta. Se succede ad altre macchine, basta questo.
