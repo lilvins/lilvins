@@ -57,7 +57,7 @@
   },
   {
    "nome": "buggy-1",
-   "stato": "in uso solo dove ci sono i pesi, esame fatto",
+   "stato": "in uso, esame fatto",
    "nota": "G allenata solo su OP09-042 (pesi `664dea243433e829`): +6,0 punti con la rete sola su 3.000 coppie; esame col bot più forte 56,0% contro 52,8%, +3,25 [−1,76, +8,26] su 400: entra, non dimostrata (`SCUOLA.md`)"
   },
   {
@@ -67,7 +67,7 @@
   },
   {
    "nome": "spandam-1",
-   "stato": "esame sospeso, prima il secondo giro",
+   "stato": "in uso prima dell'esame, che è sospeso",
    "nota": "G allenata solo su OP18-079 (pesi `e47893f6dac19b99`): +6,2 punti con la rete sola su 3.000 coppie (`SCUOLA.md`)"
   }
  ],

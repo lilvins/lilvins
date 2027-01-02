@@ -20,9 +20,9 @@ import { proxy } from "./proxy.js";
 import { swapCard, unseen } from "./swap.js";
 import type { Look } from "./seen.js";
 import { resolveMatchDecks } from "@one-piece-sim/decks";
-import { rerun, tale, type Tale } from "./tale.js"; import { mountViewer, type Mark, type Viewer } from "./viewer.js";
+import { rerun, tale, type Tale } from "./tale.js"; import { grow } from "./grow.js"; import { mountViewer, type Mark, type Viewer } from "./viewer.js";
 
-declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __ART_FILES__: string[]; declare const __BUILT_IN_PRINTED_TEXT__: Record<string, { effect: string; trigger: string }> | null; declare const __BUILT_IN_CARD_ART__: Readonly<Record<string, string>>; declare const __NETS__: Record<string, { leaders: string[]; bots: string[]; size: number; parts: number }>; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
+declare const __BOT_SOURCE__: string; declare const __ONLINE__: boolean; declare const __ART_FILES__: string[]; declare const __BUILT_IN_PRINTED_TEXT__: Record<string, { effect: string; trigger: string }> | null; declare const __BUILT_IN_CARD_ART__: Readonly<Record<string, string>>; declare const __NETS__: Record<string, { leaders: string[]; bots: string[]; size: number }>; declare const __SHARE__: Record<string, number>; declare const __BOT__: { name: string; levels: string[] };
 type Mistake = { index: number; turn: number; phase: string; played: string; best: string; before: number; after: number; cost: number; margin: number; why: string; /** the turn after the better move: the person's own, or the bot's */ rest?: "own" | "net"; /** the same comparison played to the end of the game */ far?: { cost: number; margin: number; worlds: number } };
 /** `v`: how it was judged (review.ts); without `stage` it is finished. */
 type Stage = "careful" | "far" | "hands"; type Report = { v?: number; stage?: Stage; mistakes: Mistake[]; choices: { index: number; turn: number; text: string }[] };
@@ -63,10 +63,17 @@ async function weights(from = "weights", all = Number(text("bot-size") || 0), co
   for (let i = 0; i < count; i++) { const r = await fetch(`${from}/${i}.bin`); if (!r.ok || !r.body) throw new Error(`rete non trovata (${r.status})`); for (const s = r.body.getReader(); ; ) { const { done, value } = await s.read(); if (done) break; if (n + value.length > all) throw new Error("file della rete non valido"); out.set(value, n); n += value.length; const b = document.querySelector("#go"); if (b) b.textContent = `Scarico il bot… ${Math.floor((100 * n) / all)}%`; } }
   if (n !== all) throw new Error("scaricamento interrotto"); return out;
 }
+/** The common network, fetched once. */
+let whole: Promise<Uint8Array> | undefined; const common = () => (whole ??= weights().catch((e) => { whole = undefined; throw e; }));
+/** A network of its own says beside it how it is packed: whole, or as what differs from the common one. */
+async function ownNet(name: string, size: number) {
+  const r = await fetch(`nets/${name}/net.json`); if (!r.ok) throw new Error(`rete non trovata (${r.status})`); const h = await r.json() as { parts: string[]; sha: string; from?: string; size?: number };
+  return h.from ? grow(await common(), await weights(`nets/${name}`, h.size, h.parts.length), h.sha) : weights(`nets/${name}`, size, h.parts.length);
+}
 /** Some decks play with a network of their own (world/nets.json): fetched the first time one of them sits down. Its shape and the cards it knows are those of the common one. */
 const netOf = (leader: string, id?: string) => (__ONLINE__ ? Object.entries(__NETS__).find(([, x]) => x.leaders.includes(leader) || (id && x.bots.includes(id)))?.[0] : undefined), fetched = new Map<string, Promise<void>>(), readyNet = new Map<string, () => void>();
-const fetchNet = (name: string) => { let p = fetched.get(name); if (!p) { const x = __NETS__[name]; p = x ? new Promise<void>((ok, bad) => { readyNet.set(name, ok); wake(name, () => weights(`nets/${name}`, x.size, x.parts)).catch(bad); }) : Promise.reject(new Error(`rete ${name} non più sul sito`)); fetched.set(name, p); p.catch(() => fetched.delete(name)); } return p; };
-async function wake(name?: string, get = () => weights()) {
+const fetchNet = (name: string) => { let p = fetched.get(name); if (!p) { const x = __NETS__[name]; p = x ? new Promise<void>((ok, bad) => { readyNet.set(name, ok); wake(name, () => ownNet(name, x.size)).catch(bad); }) : Promise.reject(new Error(`rete ${name} non più sul sito`)); fetched.set(name, p); p.catch(() => fetched.delete(name)); } return p; };
+async function wake(name?: string, get = common) {
   const pack = JSON.parse(text("bot-pack")), raw = await get(), wasm = bytes(text("bot-code")), hands = JSON.parse(text("bot-hands") || "null"), n = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1)), ports: MessagePort[] = [];
   for (let i = 0; i < n; i++) { const c = new MessageChannel(); new Worker(src).postMessage({ kind: "helper", wasm, pack, raw, port: c.port1 }, [c.port1]); ports.push(c.port2); }
   bot.postMessage({ kind: "bot", pack: { cards: pack.cards, tensors: pack.tensors, config: pack.config }, ports, hands, name }, ports);
