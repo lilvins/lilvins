@@ -12,7 +12,7 @@ import { FIELD, Rng, imagine, knowledge, listWeights } from "./imagine.js";
 import { follow } from "./search.js";
 import { ALL } from "./leaders.js";
 import { pickLeader, pickList as worldList } from "./drawing.js";
-import { CATENA, chained } from "./catena-idea.js";
+import { CATENA, chained } from "./catena-idea.js"; import { OWN } from "./proprie.js";
 type List = Record<string, number>;
 const cfg = { par: 32, gamma: 0.995, lam: 0.5, turnlam: 0.95, vlam: 0.95, field: 0.5, twist: 0, leaders: LEADERS as string[], greedy: 0.5, ways: 1, side: 0.3, world: 0, habit: 0, ponder: 0, tries: 4, soft: 0.03, trust: 0.6, hero: "", foes: {} as Record<string, number>, combo: 0, ...JSON.parse(process.argv[2] ?? "{}") };
 /** A decision in flat arrays: as nested lists, tens of thousands of them would fill the memory. */
@@ -63,6 +63,7 @@ async function game() {
   let u = r.unit(), foe: (typeof league)[number] | undefined; for (const m of league) { if ((u -= m.share) < 0) { foe = m; break; } }
   const rulesSeat = !foe && u < (order.rules ?? 0), seat = cfg.hero ? side : r.int(2), greedy = r.unit() < cfg.greedy, bot = rulesSeat ? new RegistryRulesAgent(two[seat]!) : undefined; // `seat` is the opponent's, when there is one
   const habits: (Habit | undefined)[] = [0, 1].map((p) => (cfg.hero && p !== seat && r.unit() < cfg.combo ? CATENA(r) : r.unit() < cfg.habit ? pickHabit(r, lists[p]!) : undefined)); let chains = 0; const idea = !!cfg.hero && !!cfg.combo && habits[1 - seat]?.idea === true;
+  const across = foe && ((cfg.hero && OWN.get(two[seat]!)) || foe.net); // the opponent's network: its deck's own, if it has one
   if (foe) busy.set(foe.net, (busy.get(foe.net) ?? 0) + 1); // in use until this game ends
   let s: GameState = createGame({ gameId: "g", p1: deck(two[0]!, lists[0]!), p2: deck(two[1]!, lists[1]!), seed: me, startingPlayer: r.int(2) ? "p2" : "p1" } as any); const mine: Row[] = [];
   for (let k = 0; s.phase !== "finished" && k < 2500; k++) {
@@ -73,7 +74,7 @@ async function game() {
       const o = observe(s, s.activePlayer, undefined, legal), { d, off } = table(o, learner.rows, lists[p]!, legal);
       if (!d) a = off[0]!;
       else {
-        const other = foe && p === seat, q = other ? await foe!.net.score(d) : await ask(d); let pick = 0, chance = 0; const habit = habits[p] && s.turn < habits[p]!.until ? habits[p] : undefined;
+        const other = foe && p === seat, q = other ? await across!.score(d) : await ask(d); let pick = 0, chance = 0; const habit = habits[p] && s.turn < habits[p]!.until ? habits[p] : undefined;
         if (habit) { const w = off.map((a, i) => Math.exp(Math.log(q.probs[i]! + 1e-4) + habit.like(s, a))); let z = r.unit() * w.reduce((a, b) => a + b, 0); while (pick < off.length - 1 && (z -= w[pick]!) > 0) pick++; chance = w[pick]! / w.reduce((a, b) => a + b, 0); }
         else if (other && greedy) q.probs.forEach((v, i) => { if (v > q.probs[pick]!) pick = i; }); else { let z = r.unit(); while (pick < off.length - 1 && (z -= q.probs[pick]!) > 0) pick++; }
         a = off[pick]!; const teach = !other && !habit && cfg.ponder && s.phase !== "mulligan" && r.unit() < cfg.ponder * (Math.max(...q.probs) > 0.97 ? 0.25 : 1) ? await ponder(s, legal, off, q.probs, lists[p]!, r) : undefined;

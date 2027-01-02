@@ -1,0 +1,58 @@
+{
+  "S2": {
+    "it": "La rete di Spritz: G più 100 partite sue rigiudicate",
+    "leaders": [],
+    "bots": [
+      "b164"
+    ],
+    "weights": "e1c5ad60b294553d"
+  },
+  "ace-1": {
+    "it": "La rete di Luffy & Ace: G più 120 giri di allenamento su un mazzo solo",
+    "leaders": [
+      "ST30-001"
+    ],
+    "bots": [],
+    "weights": "87c4412da6e746bd"
+  },
+  "mr0-1": {
+    "it": "La rete di Mr. 0: G più 120 giri di allenamento su un mazzo solo; in uso prima dell'esame, per scelta dell'utente",
+    "leaders": [
+      "ST38-001"
+    ],
+    "bots": [],
+    "weights": "24de66d605198134"
+  },
+  "rocks-1": {
+    "it": "La rete di Rocks: G più 120 giri di allenamento su un mazzo solo; esame superato, +2,25 punti, non dimostrato",
+    "leaders": [
+      "OP17-039"
+    ],
+    "bots": [],
+    "weights": "060e6377b7ead9ff"
+  },
+  "franky-1": {
+    "it": "La rete di Franky: G più 120 giri di allenamento su un mazzo solo; in uso prima dell'esame, per scelta dell'utente",
+    "leaders": [
+      "OP18-021"
+    ],
+    "bots": [],
+    "weights": "040352d876453933"
+  },
+  "teach-1": {
+    "it": "La rete di Teach: G più 120 giri di allenamento su un mazzo solo; in uso prima dell'esame, per scelta dell'utente",
+    "leaders": [
+      "OP09-081"
+    ],
+    "bots": [],
+    "weights": "3043126497a2cec8"
+  },
+  "rp-1": {
+    "it": "La rete di Luffy rosso/viola: G più 120 giri di allenamento su un mazzo solo; in uso prima dell'esame, per scelta dell'utente",
+    "leaders": [
+      "ST10-002"
+    ],
+    "bots": [],
+    "weights": "92c8cbc55c3e9c86"
+  }
+}
