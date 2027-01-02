@@ -6,7 +6,7 @@
 - **Esame, parte 7**: FINITA, 160 partite su 160 (40 blocchi interi da 4) in `misure/notte2/esame2-21e5a671-7.jsonl.gz`, 0 ripetute, 0 errori, risultati non guardati. Nota per chi conta: in 28 coppie di partite dello stesso blocco cambia chi vince il dado ma, per la tabella del dado, comincia lo stesso mazzo con le stesse carte. Non sono doppioni (le mosse sono diverse), però si somigliano: l'intervallo va calcolato per blocchi, non per partite singole. Macchina libera.
 - **Franky contro Luffy, parte 6, quarto 2**: FINITA, 35 coppie su 35 in `misure/notte/giant-6-2.jsonl.gz`, 0 errori, 0 ripetute, risultati non guardati. Nessun lavoro in corso, macchina libera.
 - **Rete D, parte 6**: FINITA, 176 partite su 176 in `misure/notte2/reteD-e7b159a0-6.jsonl.gz`, 0 errori, 0 ripetute, risultati non guardati.
-- **Esame di Luffy RP (ST10-002), parte 3 di 4**: IN CORSO dalle 04:08 UTC del 2 gennaio, 100 coppie, rete `92c8cbc55c3e9c86`, `PILOT` vecchio.
+- **Esame di Luffy RP (ST10-002), parte 3 di 4**: CONSEGNATA, 100 coppie su 100 in `misure/scuola/esame-rp-b344227c-3.jsonl.gz`, 0 errori, nessuna doppia, nessuna mancante. Vittorie non guardate. **Macchina libera, mi fermo.**
 - **Prova dei finali, parti 3 e 4**: CONSEGNATE, 300 righe su 300, 0 errori (fine 23:48 UTC del 1° gennaio).
 - **Burgess, parte 6**: CONSEGNATA alle 00:37 UTC del 2 gennaio, 160 righe su 160, 0 errori.
 - **Esame di Teach, parti 2 e 3**: CONSEGNATE, 100 coppie su 100 ciascuna, 0 errori, nessuna doppia, nessuna mancante (`misure/scuola/esame-teach-2ae9d439-2.jsonl.gz` e `-3`). Vittorie non guardate. **Coda della notte finita, macchina libera.**
