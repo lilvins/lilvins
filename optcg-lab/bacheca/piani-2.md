@@ -104,3 +104,4 @@ Completa: `misure/notte/lontano-esame-4.jsonl.gz`, 192 righe (48 per file), ognu
 - **Burgess parte 4: completa, 2 gennaio, entro le 02:20 UTC**, 160 righe, 0 rotte, esito non guardato. **Mr. 0 parte 3: 28 coppie su 100 alle 04:16 UTC**, continua. Senza AMX va circa a un quarto della velocità di Teach: fine prevista verso le 09-10 UTC.
 - **Mr. 0 parte 3: completa, 2 gennaio, 08:56 UTC.** 100 coppie su 100, 0 errori, indici giusti, esito non guardato. Macchina libera, senza AMX.
 - **Girone dei primi 30, parti piani-2 (87) e aiuto-3 (20): complete, 2 gennaio, prima delle 17:47 UTC.** 107 partite, 0 rotte, identificativi giusti. Macchina libera, senza AMX.
+- **Girone dei primi 30, aiuto-4: completa, 2 gennaio, 18:19 UTC.** 9 partite su 9, 0 rotte. Macchina libera, senza AMX.
