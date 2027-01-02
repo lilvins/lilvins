@@ -1,5 +1,4 @@
 # notte-4 (solo calcolo)
-- Spritz, giudice 4/7 (`school.ts` di `d379fa2`, rete G): `misure/spritz/judge-4.jsonl.gz`, 569 righe, 12 partite su 12, errori 0.
 - Primo o secondo, parti 8-11 di 16: `misure/turno/turno-1-{8..11}.jsonl.gz`, 4 × 3300 partite, errori 0, 30 min (rete G). Non contate.
 - Esame guarda lontano (`turns=2`), parte 2/6: `misure/notte/lontano-esame-2.jsonl.gz`, 208 righe su 208, errori 0, 83 min (PAR=10). Non contata.
 - Misura memoria (`recall=2`), parte 3/6: `misure/notte/ricorda-3.jsonl.gz`, 400 righe su 400, errori 0, 79 min (PAR=10). Non contata.
@@ -18,3 +17,4 @@
 - Ranked quote-2, notte-4 (finita 16:03 UTC): 255 su 255, 0 errori. notte-4-b aspetta nets/buggy-1 sul sito; macchina libera, esame Mr. 0 parte 2 sospeso.
 - Coda della notte: Burgess parte 3 consegnata; esame Mr. 0 parte 2/4: `misure/scuola/esame-mr0-858d1ae2-2.jsonl.gz`, 100 coppie su 100, 0 errori. Non contate.
 - 05:02 UTC: coda della notte finita (finali 7, Burgess 3, Mr. 0 parte 2), 0 errori. Macchina libera.
+- Scuola, secondo giro, OP09-081 (finito 16:54 UTC): `misure/scuola/OP09-081-giro2.txt`. Pesi in `.work/scuola2/OP09-081` su notte-4, non caricati.
