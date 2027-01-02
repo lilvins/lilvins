@@ -28,6 +28,16 @@ Chi non passa il setaccio tiene G, senza altri tentativi per ora.
 - Con 400 partite l'errore è circa 5 punti: due mazzi più vicini di così restano pari.
 - **Aggiunto il 1 gennaio alle 08:55 UTC, prima di ogni esito d'esame: serve un secondo giro di allenamento prima del confronto.** Le reti nuove hanno imparato contro G, e G non sa giocare Teach né difendersi da lui: il Luffy di G cala le sue carte sotto l'annullamento, dieci costo compreso (lettura di piani-2, 6 partite). Un confronto fatto così premierebbe chi sfrutta quegli errori. Nel secondo giro ogni mazzo che ha passato l'esame riparte dalla sua rete e si allena contro le reti nuove degli altri; stesso criterio, pesi di partenza come rete da battere.
 
+## Due reti in più (1 gennaio 2027, 22:15 UTC, scritto prima di allenarle)
+
+**Franky ramp, `OP18-021-ramp`** (chiesto dall'utente): stesso Leader, un altro mazzo. Ramp vuol dire OP08-067 a 3 DON!!, OP05-074 a 5, poi le carte grosse. Liste in `misure/scuola/liste-OP18-021-ramp.json`: quella dell'esame è la 3ª alla Treasure Cup, l'unica delle quattro con OP05-074; le altre tre sono le "recenti"; le "vecchie" sono quelle di `field.json` con OP08-067.
+- Stesso allenamento, stessa scelta e stesso setaccio degli altri, partendo da G.
+- In più, prima dell'esame, **la curva** (`scuola-curva.sh`): 400 partite della rete sola e 48 del bot più forte. Con OP08-067 in mano e 3 o 4 DON!!, e con OP05-074 in mano e 5 o 6 DON!!, la carta deve scendere almeno 70 volte su 100. Se non succede l'esame non parte: si guarda perché, e si dice all'utente.
+- In più, 1.200 coppie contro `franky-1`, che oggi gioca tutti i Franky. L'esame si fa contro la migliore delle due, G o `franky-1`, su questa lista. Entra con +1 punto, solo per chi gioca la lista ramp.
+- OP01-055 e OP18-031 si provano già nella chat di Franky: qui non si rifà.
+
+**Spandam, `OP18-079`**: stesso metodo, nessuna differenza. Lista dell'esame: 3ª alla coppa online #144 del 2 dicembre. **Detto prima: nel simulatore Spandam è troppo forte.** Nelle ranked di oggi vince il 67%, nelle coppe vere di OP18 il 35% (±7, 156 partite senza specchi). Gli scarti più grandi sono contro Gunko (+62), Rocks (+34) e Robin (+30). Prima di metterlo nel confronto per un torneo si guarda da dove viene lo scarto; una rete nuova può solo allargarlo.
+
 ## Limiti detti prima
 - Gli avversari in allenamento sono G e D: la rete può imparare a battere loro. Per questo chi passa il setaccio si prova anche contro la rete W, mai incontrata (1.200 coppie, non decide).
 - Il piano di Franky contro Luffy rosso/viola resta al Laboratorio dei piani: qui non si tocca e non si giudica.
@@ -53,3 +63,22 @@ Rete sola, prime due tappe (il bot al massimo viene con l'esame). Fra parentesi 
 
 ### Esami col bot più forte
 Quattro parti ciascuno, semi tirati il 1 gennaio alle 07:00 UTC, dopo i setacci: Mr. 0 `esame-mr0-858d1ae2`, Franky `esame-franky-da1e877d`. Si contano una volta sola, a parti tutte arrivate. Rocks `esame-rocks-45088d89`, tirato alle 07:14 UTC, sempre dopo il setaccio. Buggy `esame-buggy-b3ad4223`, tirato alle 07:28 UTC, dopo il setaccio. Luffy RP `esame-rp-b344227c`, tirato alle 07:33 UTC, dopo il setaccio. Teach `esame-teach-2ae9d439`, tirato alle 08:50 UTC, dopo il setaccio.
+
+| Mazzo | Coppie | Rete nuova contro G | Differenza (95%) | Esito |
+|---|---|---|---|---|
+| Rocks OP17-039 | 400, errori 0 | 61,2% contro 59,0% | **+2,25** [−2,87, +7,37] | entra (sopra +1), **non dimostrata** |
+
+- **Rocks**, contato il 1 gennaio alle 22:15 UTC: col pianificatore il vantaggio cala da +11,7 (rete sola) a +2. Gli incontri presi uno per uno sono troppo pochi per dire qualcosa: contro Buggy −10 ± 14, contro Luffy RP +10 ± 14. I bot di Rocks giocano già con `rocks-1`, e resta.
+
+### Teach sono due mazzi (1 gennaio, 23:00 UTC)
+Nelle ranked in corso 4 bot su 10 giocano la lista di oggi (4 OP18-080, 4 OP09-086, quella dell'esame o quasi) e 6 quella di prima (OP09-083 e OP09-090, senza OP18-080). Stessa rete, stesso bot, mirror esclusi:
+
+| Lista | Vinte | Rocks | Buggy | Franky |
+|---|---|---|---|---|
+| di oggi | **57,7% ±7,0** (189) | 19% (31) | 82% (28) | 73% (22) |
+| di prima | 40,9% ±5,7 (286) | 10% (40) | 56% (36) | 49% (35) |
+
+- Il 47% di Teach nella classifica è quindi la media di due mazzi diversi: nel confronto fra i mazzi entra solo la lista di oggi.
+- È una lettura a posteriori, con pochi bot per lista: la conferma viene dall'esame e dal confronto.
+- Con OP18-080 in mano a 4 DON!! (da secondo) o 5 (da primo) la rete la gioca sempre, 90 volte su 90.
+
