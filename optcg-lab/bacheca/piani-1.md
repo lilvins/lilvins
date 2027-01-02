@@ -1,6 +1,6 @@
 # Piani per incrocio, gruppo 1
 
-- **Scuola, secondo giro**: partita alle 11:08 UTC del 2 gennaio con ST10-002, poi OP09-042, OP18-021, OP17-039. Avversari con la loro rete: rocks-1, franky-1, teach-1, mr0-1, rp-1, ace-1, buggy-1 (tolta quella del mazzo). Circa 5-6 ore a mazzo, fine prevista la mattina del 3 gennaio. L'esame `esame-buggy-b3ad4223` e' consegnato intero: 400 coppie, 0 errori.
+- **Scuola, secondo giro**: partita alle 11:08 UTC del 2 gennaio con ST10-002, poi OP09-042 e ST30-001 (OP18-021 e OP17-039 passati a notte-4 e notte-3). Avversari con la loro rete: rocks-1, franky-1, teach-1, mr0-1, rp-1, ace-1, buggy-1 (tolta quella del mazzo). Circa 5-6 ore a mazzo, fine prevista verso le 05:00 UTC del 3 gennaio. L'esame `esame-buggy-b3ad4223` e' consegnato intero: 400 coppie, 0 errori.
 - **Esame di OP09-042 (`esame-buggy-b3ad4223`), parte 3 di 4**: 100 coppie su 100, consegnata alle 11:08 UTC, pilota di partenza, risultato non guardato.
 - **Esame di OP09-042 (`esame-buggy-b3ad4223`), parte 2 di 4**: 100 coppie su 100, consegnata alle 07:31 UTC, pilota di partenza, risultato non guardato.
 - **Esame di OP09-042 (`esame-buggy-b3ad4223`), parte 1 di 4**: 100 coppie su 100, consegnata alle 03:56 UTC, pilota di partenza, risultato non guardato.
