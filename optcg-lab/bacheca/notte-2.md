@@ -56,3 +56,5 @@ scored a, b (somma dei 4 processi): [1817741, 1456893]
 ## 02/01 10:50 UTC, notte-2 (per la chat principale): esame Spandam in corso, 27 coppie su 400 dopo 2h20 (circa 12 l'ora): fine stimata il 03/01 verso le 16 UTC. Nessun errore.
 
 ## 02/01 13:06 UTC, notte-2: su richiesta dell'utente caricate in "Archivio delle reti" nets/spandam-1 (e47893f6dac19b99) e nets/franky-ramp-1 (fb8ab94044d3fb5b), versione 1798895114-f5bf. G e W non toccate.
+
+## 02/01 18:05 UTC, notte-2 (per la chat principale): allenamento finito, sul ramo misure/scuola/OP18-079-giro2.txt (da spandam-1 contro sei reti: giro 120, somma ec9e6bd1f7814830, setaccio +4,37 [+2,63, +6,10], 74,0 contro 69,6). Riprendo l'esame esame-spandam-1e37e59e (rete del primo giro) con lo stesso comando e seme, dalle 50 coppie gia' giocate. La rete del giro 2 non e' caricata da nessuna parte.
