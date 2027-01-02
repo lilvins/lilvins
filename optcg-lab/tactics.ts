@@ -12,7 +12,7 @@ export interface Tactic { say: string; source: string; /** never offered to the 
   /** load attackers and send them at the Leader, one after the other in this order ("leader" is mine): the first that can still attack gets DON!! up to `power`, or as near as the active DON!! allow but not below `least` (default `power`), then attacks. Who cannot reach it is passed over. `by`: how much each of these moves is liked */ arm?: { cards: string[]; power: number; least?: number; by: number };
   /** when this Character of mine is attacked (`leader`: only by the Leader), blocking and countering are liked by `by`; below zero: let it go */ rescue?: { card: string; by: number; leader?: true };
   /** a ceiling on my own DON!! cards: above `max`, giving some back is liked by `by` for each and taking more is disliked as much; a turn that ends above it is worth `worth` less (from -1, lost, to 1, won; only for the bot that plans whole turns). Against cards that need the opponent to be ahead in DON!! */
-  purse?: { max: number; by: number; worth: number; /** "refuse": all it does is not taking back a DON!! that would go above `max`, in my own turn. "turn": that, and giving DON!! back, in my own turn only */ only?: "refuse" | "turn"; /** the ceiling is the DON!! of the opponent instead of `max` */ even?: true; /** a DON!! is refused only if without it I am at the ceiling or below: refusing one and staying above it is worth nothing */ near?: true; /** only these cards give DON!! back for it */ with?: string[];
+  purse?: { max: number; by: number; worth: number; /** "refuse": all it does is not taking back a DON!! that would go above `max`, in my own turn. "turn": that, and giving DON!! back, in my own turn only */ only?: "refuse" | "turn"; /** the ceiling is the DON!! of the opponent instead of `max` */ even?: true; /** a DON!! is refused only if without it I am at the ceiling or below: refusing one and staying above it is worth nothing */ near?: true; /** only these cards give DON!! back for it */ with?: string[]; /** in my own turn, above the ceiling or about to be: every option that gives DON!! back, and both answers to taking one, are tried at least this often when I imagine the turn. It says nothing of which is better: that is judged afterwards */ open?: number;
     /** with this counter Event in hand, and an active DON!! to pay for it, the ceiling is `max` instead: used in the opponent's turn it gives DON!! back. Then, on the first attack that comes while I am above the ceiling, using it is liked by `by` */ rescue?: { card: string; max: number; by: number } } }
 export const read = (file: string): Record<string, Tactic> => JSON.parse(readFileSync(file, "utf8")).tactics;
 export function kind(a: LegalAction, me: PlayerId): Kind | undefined {
@@ -103,5 +103,13 @@ export function liking(s: GameState, me: PlayerId, tactics: readonly Tactic[], l
 /** The network's liking for each move, leaned by the tactics that hold now. `probs` is not changed. */
 export function lean(probs: ArrayLike<number>, off: readonly LegalAction[], s: GameState, me: PlayerId, tactics: readonly Tactic[], legal = off): number[] {
   const like = liking(s, me, tactics, legal); if (!like) return Array.from(probs);
-  const l = off.map((a, i) => Math.max(probs[i]!, 1e-6) * Math.exp(like(a))), z = l.reduce((a, b) => a + b, 0); return l.map((x) => x / z);
+  const l = off.map((a, i) => Math.max(probs[i]!, 1e-6) * Math.exp(like(a))), z = l.reduce((a, b) => a + b, 0); return opened(l.map((x) => x / z), off, s, me, tactics, legal);
+}
+/** `purse.open`: the ways down to the ceiling get a share of the odds, the others keep theirs in proportion. */
+function opened(p: number[], off: readonly LegalAction[], s: GameState, me: PlayerId, tactics: readonly Tactic[], legal: readonly LegalAction[]): number[] {
+  if (s.turnPlayerId !== me) return p; const n = dons(s.players[me]), moves = off.map(donMove), most = Math.max(0, ...moves);
+  for (const t of tactics) { const f = t.purse?.open; if (!f || n + most <= ceiling(t, s, me) || !holds(t.when, s, me, legal)) continue;
+    const up = new Set(off.map((_, i) => i).filter((i) => moves[i]! < 0 || most > 0)); if (!up.size) continue;
+    const low = [...up].filter((i) => p[i]! < f), share = Math.min(f, 0.6 / Math.max(1, low.length)); if (!low.length) continue; p = p.map((x, i) => (low.includes(i) ? Math.max(x, share) : x)); const z = p.reduce((a, x) => a + x, 0); p = p.map((x) => x / z); }
+  return p;
 }
