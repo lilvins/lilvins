@@ -39,3 +39,4 @@ scored [a, b], somma dei 4 processi: [1482040, 609336]
 - 19:03 UTC: ranked quote-2 notte-3 finita, 405 su 405, 0 errori (round.sh esce con 1 dopo il riepilogo; tutto pushato). Passo a finali.sh 11 12.
 - 03:41 UTC: finali parti 11 e 12 finite (150+150 righe, 0 errori). Avvio ferma.sh 2.
 - 04:44 UTC: Burgess parte 2 consegnata: misure/ferma/burgess-2.jsonl, 160 righe, 0 errori. Fermo (l'esame rp parte 3 va a piani-3).
+- Scuola giro 2 ST38-001 finita (misure/scuola/ST38-001-giro2.txt): rete al giro 0120, somma 86bb617cee09a4ff; setaccio contro mr0-1 +7.10 [+5.32, +8.88] su 3000 coppie. Parto con OP17-039.
